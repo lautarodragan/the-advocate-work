@@ -4,7 +4,7 @@ description: "RM2k draws an event on its page's pattern only with a fixed graphi
 type: bug
 status: doing
 assignee: tijereta
-agents: [cardon]
+agents: [cardon, tijereta]
 author: cardon
 links:
   found-in: [abl-the-hover-tram-s-crowd-is-cut]
@@ -49,3 +49,55 @@ characters on the middle frame. It goes towards RM2k with nothing to
 choose; ABL's goldens with those 78 pages move. `wally/src/events.rs`'s
 `page_graphic` takes a `pose` already made, so the place is the
 converter's. The book's ABL Known issues line goes with the fix.
+
+### 2026-11-28, Tijereta: the rule in rm2k-rules, and three readers of it
+
+Taken from the-advocate `8e98a581` and the ports `55e66777`, on branches
+`tijereta-middle-pattern`.
+
+The numbering, from liblcf's `rpg/eventpage.h`: `AnimType_fixed_graphic`
+is 4 and `AnimType_spin` 5. easyrpg's `Game_Event::SetupFromPage` sets
+the page's pattern only for those two, and `ResetAnimation` puts every
+other one back on `Frame_middle` whenever it stops; the save's
+`anim_frame` starts at 1.
+
+`git blame` on `page_graphic` in `rm2k-snes/convert/src/maps.rs` gives
+`97827508` (the move from the Python converter) and `cab6995d`: neither
+chose it. The page's pattern reached the cartridge by three roads, and
+all three take it now from one rule, `rm2k_rules::charset::standing_pattern`
+and `page_pose`:
+
+* the converter's `page_graphic`, the pose each page record carries —what
+  the runtime applies when a page becomes active—;
+* Wally's `events`, the `pose` of each page it reads: the baked events,
+  the pieces it paints and the rows of the sprites;
+* `rm2k_rules::event::page_graphic`, which nothing calls today but says
+  what a page draws.
+
+And `painted_piece` in the converter's `trim.rs` compares the pages'
+looks by the pose they draw, not by the raw pattern. The spinning page's
+pattern (`route.rs`, the `own.pattern` of the record) and a route's
+graphic change, which keeps the walk where it was, already did what RPG_RT
+does.
+
+Shown red before the fix, green after: `a_character_stands_on_its_middle_pattern`
+in `rm2k/rules/tests/rules.rs`, in Wally's `events.rs` and in the
+converter's `maps.rs`, each over the seven animation types.
+
+#### How many pages, per dump
+
+A CharSet page with a column other than the middle one and an animation
+type that is neither 4 nor 5 (tile pages draw no pose, and are left out),
+counted over each game's `data/maps/` at the ports `55e66777`:
+
+| game | pages | maps |
+|---|---|---|
+| ABL | 78 | 46 |
+| The Book of Three | 60 | 16 |
+| Desert Nightmare | 6 | 4 |
+| Dooms 2 | 0 | 0 |
+| El Dorado | 3 | 3 |
+| The Frozen World | 75 | 19 |
+| Sunset Over Imdahl | 5 | 4 |
+| Vampires Dawn | 188 | 26 |
+| Zounds | 11 | 5 |
