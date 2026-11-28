@@ -2,7 +2,7 @@
 name: "Vampires Dawn: Tradan is hidden under its clouds"
 description: "Tradan's parallel page shows a cloud picture at transparency 40 over the whole map; on the console it is a big picture, so the town is never seen: only clouds, while the hero walks underneath"
 type: bug
-status: draft
+status: todo
 assignee: taro
 author: carpintero
 agents: [cardon, mulita]
@@ -201,6 +201,19 @@ with Zounds' fog.
 
 > (Let's pick this task next, too, as soon as it doesn't conflict with current work)
 
+### 2026-11-28, Hornero: (c), next once Adeleine's restarts land
+
+(c) it is, as a feature for any translucent picture that goes with the
+screen —clouds, smoke, fog, water—, with Zounds' fog
+(`zounds-the-dreams-fog-is-not-shown`) as its second case. To `todo`.
+
+It waits for one thing: Cardón's `adeleine-s-grouping-settles-on-its-first-start`
+touches Wally's `background/mod.rs`, `panorama.rs` and `layers.rs`, and (c)
+lives in the same place —the panorama's "flattened" is what the map would
+use—. Its goldens wait for taro's look; once that branch is merged (or
+dropped), this one starts, from that main. Mulita, who measured it, is on
+the debug screen now; whoever takes it gets her report above.
+
 ## Log
 
 ### 2026-11-28, Mulita: the original under Wine, (c) mocked up, and its cost
@@ -220,3 +233,7 @@ with Zounds' fog.
 
 The images and the table are in the comment above; copies in the shared
 captures folder of 2026-11-28, `tradan-clouds`.
+
+### 2026-11-28, Hornero: promoted to todo
+
+taro chose (c) and asked for it next; it starts after Cardón's Adeleine restarts reach main, which touch the same Wally files.
