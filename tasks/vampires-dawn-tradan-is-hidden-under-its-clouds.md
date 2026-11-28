@@ -2,13 +2,14 @@
 name: "Vampires Dawn: Tradan is hidden under its clouds"
 description: "Tradan's parallel page shows a cloud picture at transparency 40 over the whole map; on the console it is a big picture, so the town is never seen: only clouds, while the hero walks underneath"
 type: bug
-status: draft
-assignee: taro
+status: doing
+assignee: mulita
 author: carpintero
 agents: [cardon]
 game: vampires-dawn
 links:
   found-in: [vampires-dawn-tradan-hangs-on-arriving-from-the-start]
+  relates: [zounds-the-dreams-fog-is-not-shown]
 ---
 
 Seen by Carpintero on 2026-11-22, taking captures for
@@ -66,5 +67,9 @@ adds a divergence, so it is yours.
 ### 2026-11-28, taro: a comment
 
 > Can you attach screenshots of the original map as seen in RPG_RT.exe here, and how it may look with (c)? And what we'd lose with (c), too, which I'm guessing would be far from free.
+
+### 2026-11-28, Hornero: screenshots and (c): to Mulita
+
+Mulita takes it: Tradan (map 170) in RPG_RT under Wine, a mock-up of how (c) would look on the console, and what (c) costs and loses, attached here. The question stays open; it goes back to taro with them. Related to Zounds' fog, which (c) would cover too.
 
 ## Log

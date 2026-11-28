@@ -8,6 +8,7 @@ author: aguara
 agents: [Aguará, cardon]
 links:
   found-in: [a-200x200-map-does-not-fit-the-cell-stream]
+  relates: [vampires-dawn-tradan-is-hidden-under-its-clouds]
 ---
 
 Seen by Aguará on 2026-10-17, while bringing map 30 into the cartridge
@@ -60,6 +61,26 @@ scene, and (b) is a new feature for it.
 ### 2026-11-28, taro: a comment
 
 > Is this related to vampires-dawn-tradan-is-hidden-under-its-clouds?
+
+### 2026-11-28, Hornero: yes: the same family as Tradan's clouds
+
+Yes, they are the same family. Both are a big picture laid over a whole
+map —Tradan's `cloudsky`, translucent (40) and drifting; Zounds' `fog2`,
+reddish and zoomed to 110%—, and in both the console has no way today to
+draw a picture that big over the map: as sprites it does not fit, and
+drawn into the map it passes the tiles a background can hold (map 30 is
+200x200). What differs is only why it fails first —Tradan shows the
+clouds and hides the town; the fog, zoomed, is not shown at all, since
+the ROM only shrinks pictures—.
+
+And they share a way out: Tradan's (c) and the fog's (b) are the same
+feature —a layer that repeats a small piece of the picture and is blended
+over the map with the console's colour math—. If it gets built for one,
+the other comes almost free, and so would any game with a fog or clouds.
+
+So I would decide them together, once the screenshots for Tradan's (c)
+—the original, and how (c) would look and what it costs— are in that
+task; Mulita takes them now. Linked as related.
 
 ## Log
 

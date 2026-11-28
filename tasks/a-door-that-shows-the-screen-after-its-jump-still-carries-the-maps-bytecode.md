@@ -2,8 +2,7 @@
 name: "A door that shows the screen after its jump still carries the map's bytecode"
 description: "Desert Nightmare's doors are EraseScreen, a sound, Wait, Teleport, ShowScreen: the page goes on after the jump, so the whole bytecode of the map left is still decompressed on every door"
 type: refactor
-status: draft
-assignee: taro
+status: todo
 agents: [cardon]
 author: cardon
 links:
@@ -53,6 +52,10 @@ the `TintScreen` and `PlayBGM` doors of A Blurred Line too.
 ### 2026-11-28, taro: an answer: (a)
 
 > (a)
+
+### 2026-11-28, Hornero: (a), to todo
+
+taro chose (a): to `todo`. The compiler tells the runtime the length of a `Teleport`'s short forward-only tail, and `code_carry_before` copies it to a small far-RAM buffer, as `ROUTE_CARRY` does; measured on Desert Nightmare's doors and ABL's `TintScreen`/`PlayBGM` doors, before and after. Not started.
 
 ## Log
 

@@ -2,8 +2,7 @@
 name: "Holding an arrow scrolls a list slower than RM2k"
 description: "On the composed screens a held arrow waits for the text, and a step that scrolls takes 6-12 frames to typeset where RM2k repeats every 4"
 type: feature
-status: draft
-assignee: taro
+status: todo
 agents: [cardon]
 author: huron
 links:
@@ -52,5 +51,9 @@ reason for `FAR4`); measure it again after them.
 ### 2026-11-28, taro: an answer: (a)
 
 > (a)
+
+### 2026-11-28, Hornero: (a), to todo
+
+taro chose (a), against the recommendation: to `todo`. First step: measure where a scrolling step's 6-12 frames go (`tl_adopt`, `tl_choose`, the description's lines), then make the text layer faster towards RM2k's 4; the book's divergence "A held arrow waits for the text" shrinks or goes with it. Not started.
 
 ## Log

@@ -54,6 +54,36 @@ are yours.
 
 > Can you elaborate on (a)?
 
+### 2026-11-28, Hornero: what (a) is
+
+What happens today, on a door: while the screen fades out, the new map's
+audio package goes up to the sound chip's memory. What comes from the ROM
+goes up **block by block**, a slice in each tick of the fade, so it hides
+inside the fade's own frames. What comes from the `.msu` —Vampires Dawn's
+sound effects, and samples spilled there— goes up **whole**, each one in
+one go: a whole effect in a tick of the fade would overrun it and hold a
+step of the brightness for a frame. So they all wait for the fade's last
+black tick (`whole_ones` in `runtime/audio_package.s`), where an overrun
+does not show, and that black tick stretches: 78 frames on average, up to
+215 on map 195.
+
+(a) is uploading the `.msu` ones block by block too, like the ROM's: each
+fade tick reads the next slice from the `.msu`'s data port and sends it,
+so part of the work happens during frames the fade spends anyway. What it
+needs is keeping the `.msu`'s read position between ticks —it reads as a
+stream, and a seek costs; anything else reading the `.msu` in between
+(the battle backgrounds, the debug screen) would have to seek back—.
+
+What it buys: at most what the fade's own ticks can hide, so the black
+gets shorter by about the fade's length, not to zero; with up to 215
+frames to hide, much would likely be left on the slowest maps. Nothing
+heard changes: the same effects, ready at the same point. That is why the
+recommendation is (a) measured first, and only then (b) —effects loaded
+the first time each plays, heard a little late— or (d), with the number of
+frames (a) leaves.
+
+Still a question for you.
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
