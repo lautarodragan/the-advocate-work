@@ -108,6 +108,26 @@ lag is all typesetting; Mednafen does, at 2.8 frames a miss.
   ~1.9 MB of `.msu`, the most work (150-250 lines of runtime and the
   converter rendering); only worth it for fixed 512-wide screens elsewhere.
 
+### 2026-11-28, taro: the FX Pak, at a glance
+
+> hmm a simple vista, en el fxpak tarda más o menos lo mismo que en
+> mednafen.
+>
+> sea cual sea la solución, debería ser una mejora para todos los casos.
+>
+> a+b mejoraría los tres?
+
+In the chat.
+
+### 2026-11-28, Hornero: (a)+(b) improves all three, on paper
+
+Yes, by Mulita's numbers: (a) takes Mesen2's page flip from ~45 to ~26
+frames, and (b) leaves one seek a step, so Mednafen —and the FX Pak, if
+its seeks cost about what Mednafen's do, as taro sees— land a few frames
+over that, from 2-5 s today. With (b) the cache's size stops mattering,
+which is what made (a) alone worse in Mednafen. Caveats: (b) is computed,
+not prototyped; the FX Pak is not measured; the `.msu` grows 0.83-1.3 MB.
+
 ## Log
 
 ### 2026-11-28, Hornero: opened from taro's question in the chat
