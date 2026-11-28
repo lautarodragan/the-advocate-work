@@ -193,6 +193,14 @@ mock-up shows; what it costs is felt walking, under every roof and tree
 of the town. (a) or (b) now, and (c) as its own feature, weighed together
 with Zounds' fog.
 
+### 2026-11-28, taro: a comment
+
+> Let's try (c)! The pictures look beautiful. It'll be hard, but it may be worth it, and it's a nice effect to support in generarl (clouds, smoke, fog, an "underwater effect", etc; all could be achieved with this feature).
+
+### 2026-11-28, taro: a comment
+
+> (Let's pick this task next, too, as soon as it doesn't conflict with current work)
+
 ## Log
 
 ### 2026-11-28, Mulita: the original under Wine, (c) mocked up, and its cost
@@ -212,4 +220,3 @@ with Zounds' fog.
 
 The images and the table are in the comment above; copies in the shared
 captures folder of 2026-11-28, `tradan-clouds`.
-
