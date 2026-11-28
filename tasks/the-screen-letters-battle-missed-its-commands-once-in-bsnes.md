@@ -35,3 +35,14 @@ Hurón, verifying `huron-gold-palette` with main merged:
 battle did not reach its commands" and passed rerun alone (`--lf`), with
 the CPU full of seven agents' suites. Same test, same core, same message
 as the first time: it looks like load, not the change.
+
+### 2026-11-28, Cardón: twice in a row under load
+
+Cardón, on `cardon-adeleine-restarts` (Adeleine's restarts and wally's
+memo, `689ccac1`): the same test, same core, same message, red in two
+consecutive `just test-game --lf` runs while the other games' `just
+boot` rounds ran beside it; then green five times alone
+(`just test-game tests/test_screen_letters.py -k battle`). The
+restarts change no battle timing the test game reaches —its battle
+background did not move a golden—, so it is still the flake, but it can
+repeat.
