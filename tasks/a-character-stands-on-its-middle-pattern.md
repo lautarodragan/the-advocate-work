@@ -2,8 +2,8 @@
 name: "A character stands on its middle pattern"
 description: "RM2k draws an event on its page's pattern only with a fixed graphic or spinning; any other stands on the middle one, and the ROM draws the page's pattern: a step where RM2k shows feet together"
 type: bug
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 agents: [cardon, tijereta]
 author: cardon
 links:
@@ -166,3 +166,61 @@ moved without being counted are explained:
 
 Map 13 moves in ABL, but not through EV0016-20: its EV0027, `BLPeople` 0
 with animation 2 and pattern 0, is one of the 78.
+
+### 2026-11-28, Tijereta: the goldens, the book, and what was run; to testing
+
+#### The goldens
+
+ABL's suite with the fix: twenty-two captures moved. Nineteen are a
+character going from mid-step to feet together and nothing else —map 3's
+EV0008 (`3-down-54/56/58/60`, `panorama-3-arrival`, `talan-200/400/700/1200`),
+map 13's EV0027 (`panorama-13-arrival`, `tram-900`, `tram-trip-10/30/60`),
+the fire scene's two (`fire-20/40`) and the corridor's under the flash
+(`lightning-2/5/9`)—, committed in the ports, `ABL goldens: characters
+stand on their middle pattern`. The Hover-Tram's EV0016-20 do not move:
+the fork already bakes them on the middle pattern. And the root's
+`book-of-three-m-race` (`just boot`): map 64's two `Monster1` 5, the same;
+committed apart.
+
+**Three held back, not committed, and red**: `panorama-94-a`,
+`panorama-94-arrival` and `panorama-99-arrival`. The missiles of maps 94
+and 99, `ShquaMissiles` 2 with pattern 2 and animation 1 (continuous):
+what changes is the step of the flame's cycle, not a character standing.
+RM2k starts a continuous character's cycle on the middle frame too
+—`anim_frame` starts at 1 and `SetupFromPage` does not set it—, so the
+after is RM2k's first frame, but the assignment said to stop at anything
+that is not a character going to feet together. To bless them is to copy
+the three captures of `abl/tests/snapshots/suite/` onto
+`abl/tests/golden/suite/`.
+
+Before, after, difference and contact sheets, with a README, in
+`/shared/captures/2026-11-28-middle-pattern/`: `blessed/`,
+`blessed-book-of-three/` and `held-back/`.
+
+#### The book
+
+The ABL Known issues line for this goes, in the-advocate-docs'
+`tijereta-middle-pattern`. And "Baked decorative events" said RM2k starts
+each one on its page's pattern: it starts them on the middle one. No other
+port's Known issues named it.
+
+#### What was run
+
+With this branch's `advocate` installed in `.local-tools` (the only
+binary that links `rm2k-rules`, Wally, the converter and the cartridge):
+
+* the-advocate: `just lint` (`SOUNDFONT` FluidR3_GM) green; `just test`, 31
+  passed; `env -u SOUNDFONT just rust-test`, 1,284 passed; `just
+  test-game`, 235 passed and 6 skipped.
+* the ports: `just boot`, 208 passed and the race golden red, then green
+  with it (`--lf`); ABL's `just tests` with the new goldens, 1,620 passed,
+  2 skipped and the three held back red.
+* `abl.sfc` of the release, sha256 `8adb602f…7f47`.
+
+What no test covers: a page that becomes active later with a side
+pattern —the page records of Desert Nightmare 132, El Dorado 4 and 7 and
+Vampires Dawn 52 and 160 move, and no golden shows them—; and the other
+seven games' maps that moved, which are measured above but not looked
+at, apart from the Book of Three's race.
+
+When merging: `just install advocate`.
