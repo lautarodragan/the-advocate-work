@@ -2,9 +2,10 @@
 name: "The debug screen takes half a second per step"
 description: "Each step that changes the debug screen's list shows whole some 30 to 42 frames after the press, measured in the suite's snes9x, and taro feels the lag on every input; in Mednafen and on the FX Pak each letter its font cache misses is also a seek in the .msu, not measured"
 type: perf
-status: draft
+status: doing
 author: hornero
-assignee: taro
+assignee: Mulita
+agents: [Mulita]
 ---
 
 > Pregunta random: hay chance de que el debug menu sea más rápido? Tiene
@@ -67,6 +68,31 @@ whether to change it.
 * **(c) Leave it**: the screen is a test tool and RPG_RT's own is not
   instant either.
 
+### 2026-11-28, taro: (a), measure every idea
+
+> Genial! Vamos con (a).
+>
+> Midamos todas tus ideas.
+>
+> Si esto sale bien, me gustaría considerar este modo gráfico para otras
+> cosas, también. La pantalla de debug se ve MUY bien.
+
+In the chat.
+
+### 2026-11-28, Hornero: Mulita measures the three
+
+(a), to Mulita: the frames of a range step and a page flip in snes9x and
+in Mednafen, how many are font-cache misses, and each of the three ideas
+measured —a prototype is fine where the measurement needs one— with its
+price in frames, bytes of `.msu` and lines of runtime. No FX Pak until
+taro says when it can be booted. taro's wish to use the 512-wide mode
+elsewhere is noted: the report says, of each option, whether it is the
+debug screen's alone or serves any 512-wide text.
+
 ## Log
 
 ### 2026-11-28, Hornero: opened from taro's question in the chat
+
+### 2026-11-28, Hornero: to doing, Mulita measures
+
+taro chose (a) and asked for every idea measured.
