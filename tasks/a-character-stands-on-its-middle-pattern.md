@@ -224,3 +224,7 @@ seven games' maps that moved, which are measured above but not looked
 at, apart from the Book of Three's race.
 
 When merging: `just install advocate`.
+
+### 2026-11-28, Hornero: the three held back, taken
+
+Looked at: on maps 94 and 99 only one missile's flame is on another frame, and RM2k starts that continuous cycle on the middle frame too. Towards RM2k with nothing to choose: blessed in their own ports commit, `ce9650a9`. The packing's guard also fixes `share-data-on-the-rom-s-last-byte-does-not-link`, closed.

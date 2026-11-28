@@ -3,7 +3,7 @@ name: "share_data on the ROM's last byte does not link"
 description: "When no map shares slots, share_data is one byte, and if the bank packer puts it at $FFFFFF ld65 refuses `lda f:share_data + 4, x` with a range error: a cartridge that fits fails to build"
 type: bug
 game: advocate
-status: todo
+status: done
 author: cardon
 agents: [cardon]
 links:
@@ -55,3 +55,7 @@ places, a label read with an offset cannot end a bank —look for the other
 `f:label + n` reads before choosing, since `share_data` is only the one
 that showed it—; four padding bytes for `share_data` alone would leave the
 next one waiting.
+
+### 2026-11-28, Hornero: done by the packing's guard
+
+Fixed by Tijereta in [`a-character-stands-on-its-middle-pattern`](a-character-stands-on-its-middle-pattern.md), the-advocate `26546791`: the packing leaves the last 256 bytes of bank `$FF` empty (`TOP_GUARD` in `rm2k-snes/cartridge/src/banks.rs`), so no table ends on the ROM's last byte and a `+2` past it never leaves the 24 bits; with a test, red before.
