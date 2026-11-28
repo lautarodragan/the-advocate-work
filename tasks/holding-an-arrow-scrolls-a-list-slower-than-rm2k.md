@@ -56,4 +56,12 @@ reason for `FAR4`); measure it again after them.
 
 taro chose (a), against the recommendation: to `todo`. First step: measure where a scrolling step's 6-12 frames go (`tl_adopt`, `tl_choose`, the description's lines), then make the text layer faster towards RM2k's 4; the book's divergence "A held arrow waits for the text" shrinks or goes with it. Not started.
 
+### 2026-11-28, taro: analyse it first
+
+> Respecto a esto, igualmente me gustaría analizarlo antes de decidir. No tiene sentido sacrificar otra cosa para esto. Si sale gratis, entonces está perfecto.
+
+### 2026-11-28, Hornero: the analysis first; lands only if free
+
+Understood: the task is the analysis, not the change. Whoever takes it measures where a scrolling step's 6-12 frames go and what would bring it towards RM2k's 4, with each way's cost —ROM, WRAM, frames elsewhere, the text layer's complexity—. It lands only a way that costs nothing else; anything with a cost comes back here as options for taro, with numbers. Still `todo`.
+
 ## Log
