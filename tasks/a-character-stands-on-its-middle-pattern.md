@@ -119,3 +119,50 @@ test red before and green after
 its own, `cartridge: the packing leaves the last 256 bytes of $FF empty`;
 it costs 256 bytes of one bank in every cartridge whose packing reaches
 that far.
+
+### 2026-11-28, Tijereta: the nine games built before and after
+
+Each game's `release` built in the ports worktree with the global tools
+(the-advocate `8e98a581`) and with this branch's (`advocate`, `wally`,
+`convert` installed locally, the packing's guard included), and compared
+map by map: each map's row of `map_table` and its entry of `map_code` with
+every label they name replaced by the hash of its block, recursively
+—so a block that only got another number or bank is not a change—, and
+its images in `adeleine/`. `map_table` and `adeleine/` are what is drawn
+on load; `map_code` alone is the page records and the bytecode, what a
+page that becomes active later draws.
+
+| game | maps moved | which |
+|---|---|---|
+| ABL | 47 | 1 3 8 9 13 20 21 23 26 28 32 37 38 40 47 48 57 59 68 69 74 83 94 95 99 114 121 130 152 159 160 165 166 178 199 203 205 206 207 235 245 246 261 271 278 300 310 |
+| The Book of Three | 16 | 7 16 20 27 31 41 46 52 53 56 61 62 64 76 78 82 |
+| Desert Nightmare | 13 | 18 27 33 48 57 71 82 83 84 87 126 132 170 |
+| Dooms 2 | 0 | |
+| El Dorado | 3 | 4 7 11 |
+| The Frozen World | 19 | 1 10 22 37 38 39 44 45 53 58 95 101 114 115 120 131 133 140 147 |
+| Sunset Over Imdahl | 4 | 39 46 50 57 |
+| Vampires Dawn | 26 | 17 25 29 39 44 47 50 51 52 58 72 75 92 96 97 101 102 103 160 201 219 236 240 241 301 338 |
+| Zounds | 7 | 13 17 21 85 96 110 184 |
+
+Against the count, every counted map moved but two, and the maps that
+moved without being counted are explained:
+
+* **Tile pages** —an event drawn with a ChipSet tile, pattern not the
+  middle one—: their record's pose byte moves, but the made-up sheet of a
+  tile carries the same tile in its twelve poses (`tile_sheet` in
+  `rm2k-render`), so nothing drawn changes. ABL 245; Desert Nightmare 18,
+  27, 33, 57, 71, 82, 83, 84, 87, 126; Zounds 96, 110.
+* **Vampires Dawn 58**: two events whose first page has no graphic and
+  pattern 0, which a route dresses; their row's pose goes to the middle
+  one, which is what RPG_RT shows for a dressed character
+  (`SetSpriteGraphic` does not touch the frame).
+* **Counted, not moved**: Desert Nightmare 117 —`Todesposen2` 2, whose
+  columns 0 and 1 are the same drawing, so the pose block is the same—
+  and Vampires Dawn 164 —`blacksmith` with animation 3, fixed and
+  continuous: baked as decoration, whose phase starts on column 0
+  whatever the page says (the divergence "Baked decorative events")—.
+* **Page records only**: Desert Nightmare 132, El Dorado 4 and 7, Vampires
+  Dawn 52 and 160: the page that changes is not the one active on load.
+
+Map 13 moves in ABL, but not through EV0016-20: its EV0027, `BLPeople` 0
+with animation 2 and pattern 0, is one of the 78.
