@@ -101,3 +101,21 @@ counted over each game's `data/maps/` at the ports `55e66777`:
 | Sunset Over Imdahl | 5 | 4 |
 | Vampires Dawn | 188 | 26 |
 | Zounds | 11 | 5 |
+
+### 2026-11-28, Tijereta: ABL's release stopped linking, and the packing's guard
+
+Built with the fix, ABL's release did not link: `ld65: Range error in
+module runtime/message_face.s, line 335`, `lda f:message_face_ptr + 2, x`.
+ABL has no faces, so `message_face_ptr` is a one-byte table, and the new
+maps left the packing ending with it on `$FF:FFFF` —in `BANKFF`, where
+before it sat at `$E9FFFF`—: `+ 2` is past 24 bits. Making that table three
+bytes only moved the failure to the next one, `share_data`, also one byte
+and read at `+ 4` (`runtime/shared_poses.s`, line 64).
+
+So the packing leaves the last 256 bytes of `$FF`, the end of the address
+space, empty: `TOP_GUARD` in `rm2k-snes/cartridge/src/banks.rs`, with a
+test red before and green after
+(`nothing_ends_on_the_last_byte_of_the_address_space`). It is a commit of
+its own, `cartridge: the packing leaves the last 256 bytes of $FF empty`;
+it costs 256 bytes of one bank in every cartridge whose packing reaches
+that far.
