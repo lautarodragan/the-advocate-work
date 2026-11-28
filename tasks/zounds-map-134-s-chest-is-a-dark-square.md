@@ -2,8 +2,7 @@
 name: "Zounds: map 134's chest is a dark square"
 description: "The chest at (2, 30) of map 134, the cave north of Misërenia, is drawn as a dark brown square on the console, closed and opened; RM2k draws it red"
 type: bug
-status: draft
-assignee: taro
+status: todo
 author: cardon
 agents: [cardon]
 game: zounds
@@ -58,6 +57,14 @@ every game that moves other maps' colours too—; (b) a Zounds patch for map
 **Recommendation**: (a) if the measurement shows which graphic would take
 the chest's place and it looks better; it changes what is seen on several
 maps, so it is yours.
+
+### 2026-11-28, taro: a comment
+
+> (a) as a research/experiment. I'd like to see how it affects other maps and games before deciding.
+
+### 2026-11-28, Hornero: (a) as a research, to todo
+
+taro chose (a) as a research, before deciding: to `todo`. The lending rule that keeps what the player interacts with (chests) in its own palette, built on a branch and **not landed**: every map of the nine games whose colours move, with captures before and after, and a research page in the book; taro decides from it. Not started.
 
 ## Log
 

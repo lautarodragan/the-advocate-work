@@ -77,6 +77,14 @@ decide then.
 **Recommendation**: (b) now, and look again after (c) lands: it is the
 constant `UNUSED_FOR` in `cache.rs`, one line.
 
+### 2026-11-28, taro: 4 days
+
+> Vamos con 4
+
+### 2026-11-28, Hornero: 4 days, after the verification
+
+taro answered in the chat, quoted above: `UNUSED_FOR` goes to 4 days. Hornero changes it once the verification running on main ends (nothing is touched while a suite runs), with the eviction's tests rerun.
+
 ## Log
 
 ### 2026-11-28, Carpintero: taken; the cache measured
@@ -167,3 +175,10 @@ nothing until 2026-12-07, two weeks after its oldest entry.
 
 **When merging**: `just install advocate` (it compiles in `rm2k-project`
 and `rm2k-snes-audio`); every MSU-1 track renders once more, see above.
+
+### 2026-11-28, Hornero: four days
+
+`UNUSED_FOR` is four days (taro's, in the comments), on the-advocate with
+its comments and the eviction tests' wording; the book's
+`internals/pipeline.md`, the ports' `machine.just` and AGENTS.md say the
+same. The eviction tests pass (3 days stays, 20 goes).

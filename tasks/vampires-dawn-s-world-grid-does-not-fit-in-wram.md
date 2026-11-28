@@ -2,8 +2,7 @@
 name: "Vampires Dawn's world grid does not fit in WRAM"
 description: "Map 1 of Vampires Dawn, the world (300x300), has a map_cells stream of 147,232 bytes against 64 KB of WRAM, so it is left out; the code half of the problem was solved by putting map code in ROM, the grid was not"
 type: feature
-status: draft
-assignee: taro
+status: todo
 author: hornero
 agents: [cardon]
 links:
@@ -35,5 +34,13 @@ the world into maps; (d) leave the world out.
 WRAM, and whether map 1 substitutes tiles—, since the ROM has room
 (ExHiROM) and the console's view does not change. It is a new runtime path
 with a cost, so it is yours.
+
+### 2026-11-28, taro: an answer: (a)
+
+> (a)
+
+### 2026-11-28, Hornero: (a), to todo
+
+taro chose (a): to `todo`. Designed first: how many reads of the grid assume WRAM (`ptr_more`/`ptr_minus` and their callers), whether map 1 substitutes tiles, and the cost; then the grid read from ROM when it does not fit, with what changes kept apart in WRAM. Not started.
 
 ## Log
