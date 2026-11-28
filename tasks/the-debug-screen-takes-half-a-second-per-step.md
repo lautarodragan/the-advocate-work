@@ -2,9 +2,9 @@
 name: "The debug screen takes half a second per step"
 description: "Each step that changes the debug screen's list shows whole some 30 to 42 frames after the press, measured in the suite's snes9x, and taro feels the lag on every input; in Mednafen and on the FX Pak each letter its font cache misses is also a seek in the .msu, not measured"
 type: perf
-status: doing
+status: testing
 author: hornero
-assignee: Mulita
+assignee: taro
 agents: [Mulita]
 ---
 
@@ -96,3 +96,294 @@ debug screen's alone or serves any 512-wide text.
 ### 2026-11-28, Hornero: to doing, Mulita measures
 
 taro chose (a) and asked for every idea measured.
+
+### 2026-11-28, Mulita: taken, worktrees
+
+Worktrees `mulita-debug-speed` from the-advocate 7e13f372 and the ports
+1d98b3c6, in `~/scratch/mulita/debug-speed/`; `just install-local
+.local-tools advocate` there, so ABL builds with that checkout's runtime.
+
+What the sources already say, before measuring:
+
+* **Mednafen's seek is a constant**: `MSU1_WriteDataSeek` sets the busy
+  bit for 400,000 master cycles, 1.12 frames, whatever the distance
+  (`snes_faust/msu1.cpp`, Mednafen 1.32.1), as
+  [`maps-uncompressed-in-the-msu`](maps-uncompressed-in-the-msu.md)
+  wrote down. `dbg_seek` spins on the busy bit with `MSU_WAIT` = $FFFF
+  tries, far longer than that, so in Mednafen every miss of the font's
+  cache stops typesetting for over a frame and the screen's loop loses
+  that frame's turn.
+* **The FX Pak** serves the data port from a 16 KB buffer; a seek outside
+  it reads 16 KB from the card, and when no MSU-1 audio is playing the
+  firmware first checks the SRAM's CRC (`prepare_data` in sd2snes's
+  `src/msu1.c`). The font's eight phases are eight pieces some 10 KB
+  each, so consecutive misses of different phases are almost always
+  outside the buffer. Not measured (no FX Pak for this task).
+* **The whole font does not fit**: eight phases of every glyph at
+  `FONT_PRE_CHAR` bytes each, where the screen has `LZ2_BUFFER` up to
+  `ANIM_DRAWINGS_END`, 32 KB, less the wide stage, the frame, the two
+  page buffers and the index. Numbers below.
+
+### 2026-11-28, Mulita: the baseline, snes9x and Mesen2
+
+ABL's `release` built in my worktree of the ports (1d98b3c6) with
+`advocate` from the-advocate 7e13f372. A throwaway test,
+`tests/rpgmaker/test_mulita_probe.py` in that worktree (not committed),
+opens the screen on `party-11` at map 278 as `test_debug_screen_golden.py`
+does, presses each button for two frames and runs frame by frame: the
+first and the last frame whose image differs from the one before, counted
+from the first held frame as 1, and the font cache's misses (`DBG_CSLOT`'s
+moves). `PROCESSES=0 just tests tests/rpgmaker/test_mulita_probe.py -s`.
+The font: 97 glyphs, `FONT_PRE_CHAR` 104, a cache of 179 slots.
+
+| step | snes9x first / settled | Mesen2 first / settled | misses |
+|---|---|---|---|
+| A, the screen's first page | 1 / 26 | 2 / 27 | 126 |
+| range down (page 0) | 3 / 35 | 4 / 36 | 35 |
+| range down | 3 / 34 | 4 / 35 | 30 |
+| range up (back to a cached one) | 3 / 35 | 4 / 36 | 4 |
+| page right | **42 / 48** | **43 / 43** | 52 |
+| page right | 44 / 49 | 45 / 45 | 22 |
+| page left | 44 / 49 | 45 / 45 | 28 |
+| A into the list, list down, B back | 4 / 4 | 5 / 5 | 0 |
+
+**A step in the list costs nothing**: only the bar moves, in the next
+vblank. **A range step** shows its bar at once and its ten rows about 35
+frames later; **a page flip shows nothing for 42-45 frames** —its bar
+does not move, the range keeps its place— and then the whole page at
+once (snes9x: nine rows, the tenth six frames later). That is taro's
+~45 static frames before each visible change in
+`/shared/bug-reports-etc/debug-menu-lag-2/` (right held, a page every
+~52 frames): they are lag, not taro waiting. And taro's first capture's
+~100-frame runs are ~45 of lag plus the time before the next press.
+
+**Mesen2 does not model the MSU-1's seek time**: `_dataBusy` is "Always
+false" (`Core/SNES/Coprocessors/MSU1/Msu1.h`, Mesen2 at `~/ref/mesen2`),
+like the suite's cores. So in Mesen2, and in snes9x, a miss is a
+104-byte DMA and costs nothing: **the lag taro sees in Mesen2 is all
+typesetting**.
+
+#### Where a page flip's frames go, profiled on Mesen2
+
+The harness's Mesen2 line profiler (`tests/harness/mesen2.py`'s
+`Mesen2.watch`) on the text layer's routines and labels, the lines from
+each hit to the next given to the first: `-k profile` in the same file.
+A page flip, the second right (page 1 to 2), 60 frames:
+
+* frame 1: `compose`, 524 lines —two frames' worth: it writes the twenty
+  records whole—;
+* then **per row, a cycle of four to five frames**: one and a half to two
+  frames typesetting its letters (15-21 letters a frame, ~11 lines a
+  letter, of which `tl_paint_hi` is 7.8), and then **two frames doing
+  nothing** —`tl_step::busy` every time—, because in the wide mode a row
+  waits for the last one's quads to go up (its stage is one row) and
+  `tl_dma_quads` sends `TL_QUADS_PER_VBLANK` = 8 a vblank, so a row of
+  15-20 quads waits two or three vblanks;
+* the switch on frame 50, and everything shows.
+
+Of the 60 frames' 15,454 lines: letters 3,899 (25%: `tl_paint_hi`
+2,697, the rest the loop, `tl_glyph_hi`, `dbg_glyph`), the font's 50
+misses 140 lines (**0.9%, half a frame**), the rows' bookkeeping
+(`tl_choose`, `tl_split`, `tl_stage_clear_hi`, `tl_finish_hi`,
+`tl_resolve`) ~900 lines, `compose` 524, and the rest waiting: ~20 of
+the page's ~48 frames are rows waiting for their quads to go up.
+
+A range step is the same cycle, the ten rows' list half only, ~35
+frames.
+
+### 2026-11-28, Mulita: Mednafen, run here
+
+Mednafen runs headless here: Xvfb, `-force_module snes_faust` —the
+default SNES module, `snes`, has no MSU-1, so without forcing faust the
+pause menu does not offer the screen—, `SDL_AUDIODRIVER=dummy` (with
+`-sound 0` its QuickTime recorder aborts), keys from `xdotool`, every
+emulated frame recorded with `-qtrecord` and compared frame by frame.
+The game is loaded from an SRAM the harness saved on map 278
+(`save_through_the_menu`). Scripts in `~/scratch/mulita/debug-speed/`
+(`med.sh`, `med-steps.txt`, `movdiff.py`). A range step's bar marks the
+press (three frames after it, as in the other cores); a page flip has no
+marker, so its press is placed from the script's real-time spacing,
+±5 frames.
+
+The same eight steps on the three cores, ABL's `release` at 7e13f372:
+
+| step | snes9x | Mesen2 | misses | Mednafen | Mednafen's extra per miss |
+|---|---|---|---|---|---|
+| range down | 35 | 36 | 35 | ~133 | 2.77 |
+| range down | 34 | 35 | 30 | ~117 | 2.73 |
+| range down | 35 | 36 | 54 | ~187 | 2.80 |
+| page right | 52 | 54 | 84 | ~287 | 2.77 |
+| page right | 52 | 53 | 71 | ~262 | 2.94 |
+| page right | 53 | 55 | 80 | ~286 | 2.89 |
+| page left | 52 | 54 | 47 | ~185 | 2.79 |
+
+(frames from the press to settled; the first column's frames were
+taken with `-k mednafen_sequence` in the probe.) **In Mednafen every miss
+of the font's cache costs 2.8 frames**, steadily: the 1.12 frames of
+the seek's busy bit, which clears at the end of its frame, and the
+screen's loop losing its vblank —and with it the quads' upload— while
+`dbg_seek` spins. So in Mednafen a range step takes 2 to 3 seconds and a
+page flip 3 to 5, **three quarters of it seeks**; in Mesen2 and snes9x a
+miss costs nothing and it is all typesetting.
+
+### 2026-11-28, Mulita: idea 3, typesetting's own cost
+
+**Where it goes**, from the profile above: a letter is ~11 lines
+(`tl_paint_hi` 7.8, the loop with its line check 1.7, `tl_glyph_hi` 0.7,
+`dbg_glyph` 0.55, `tl_letter_hi` 0.25); `compose` 2 frames a step; the
+rows' bookkeeping ~1 frame; and **20 of a flip's ~45 frames idle**, rows
+waiting for the last row's quads.
+
+**Prototype**, the-advocate `mulita-debug-speed-stages` (5ded9650,
+67fbc0ca), `runtime/text_layer.s` only, 38 lines in and 10 out:
+
+* **two wide stages**: a row typesets in one while the last row's quads
+  go up from the other; a row still waits before *finishing* for the
+  last one's quads (one upload list);
+* **12 quads a vblank** instead of 8. Measured on the audited bsnes
+  (`watch_the_display`, accurate PPU, the probe's ten steps): 12 and 14
+  lose no access, 16 and 32 lose VRAM writes on 34 frames. 14 is the
+  edge, 12 leaves margin for the FX Pak's slower NMI;
+* a row starts no later than line 120, so the stage's 4 KB clear does
+  not run into the vblank (it did once, at line 207, and cost a frame).
+
+| | range step | page flip |
+|---|---|---|
+| Mesen2, 7e13f372 | 36 | 43-45 |
+| only 12 quads a vblank | 30 | 36-38 |
+| only 14 quads a vblank | 25-26 | 34-36 |
+| two stages, 8 quads | 27 | 30-34 |
+| **two stages, 12 quads** | **23-25** | **26-27** |
+
+(snes9x the same within two frames.) After it, a flip is typesetting:
+frames 3 to 26 full of letters, then three frames for the last quads and
+the switch. `test_debug_screen_golden.py` green on it, its goldens
+unchanged, and `test_no_range_runs_out_of_quads` with the same least free
+quads, [44, 8], as at 7e13f372.
+
+**Its price**: the second stage's 4 KB come out of the font's cache,
+179 slots to 140, **which makes Mednafen worse** —measured there:
+range steps ~152-210 frames, flips ~270-360, against ~117-187 and
+~185-287—. ROM: bank 1 20 B (1,044 → 1,024; it is `tl_step`, shared by
+every screen: a version to merge keeps bank 1 as it is by moving the
+wide mode's decisions to `FAR3`, as `tl_finish_hi` is), `$C1` 33 B. No
+cycle more for the 256-wide screens: the wide mode's check in `tl_step`
+moved from every call to the row's start and end.
+
+**What is left to shave in the letter itself is small**: 30% of the
+letters composed fit in one 8-pixel column (phase + reach ≤ 8) and
+`tl_paint_hi` paints both anyway, ~1.2 lines saved on those, 3% of the
+total; checking the line every other letter, ~1%; `TL_LAST_LINE` to 220
+in the wide mode, ~3%. `compose` writing only the list on a range step,
+about one frame. Painting with the System's gradient is what a letter
+costs.
+
+**For other 512-wide screens**: this is the text layer's wide mode, so
+any 512-wide text screen gets it.
+
+### 2026-11-28, Mulita: idea 1, the font in WRAM
+
+**It does not fit**, measured: the walk over every range of ABL
+(`test_walk_keys` in the probe: every step's records read from RAM and
+replayed with the font's advances) composes **509 distinct
+letter-phases, 52,936 bytes**, of 74 letters; the whole font is 776 of
+them, 80,704 bytes. The screen's WRAM is 32 KB and the cache's slots are
+179 of it (18.6 KB); a step needs 78 on average, 150 at most.
+
+`cachesim.py` replays the walk's 163 steps through `dbg_glyph`'s cache
+(the next slot in turn) and **gives the ROM's misses exactly** —6,766
+both, at 140 slots—, so the variants are priced by it, and Mednafen's
+frames by its 2.8 frames a miss:
+
+| cache | open | range step, mean misses | flip, mean | Mednafen, range / flip |
+|---|---|---|---|---|
+| 179 slots, a ring (today) | 126 | 31.4 | 51.6 | ~124 / ~190 |
+| 140, a ring (two stages) | 126 | 39.6 | 61.4 | ~135 / ~199 |
+| 179: 128 hottest pinned, read on opening with one seek, + a ring of 51 | 50 | 19.4 | 32.9 | ~90 / ~137 |
+| 140: 96 pinned + 44 | 66 | 25.7 | 48.6 | ~96 / ~163 |
+
+A hot set helps Mednafen by a third and Mesen2 nothing. **What removes
+the seeks** is reading a step's letters with one: the converter knows
+every name and its position, so it can write, per range, the
+letter-phases its list composes (mean 49, max 110 outside the screen's
+fixed letters) and per page those of the ranges' column, as `.msu`
+pieces —**0.83 MB of `.msu` in ABL** for the walk's 163 steps, 1.3 MB if
+the fixed letters go in each block too—, read with one seek into the
+cache when the step starts: Mednafen ≈ Mesen2 + ~3 frames. The fixed
+letters (digits, `:`, `[ ]`, `ON`/`OFF`, `S V D -`) take 136 keys,
+14 KB, so they cannot all stay pinned beside a 110-key block in 18.6 KB:
+a variable's value's digits would still go through the ring. Not
+prototyped: it is `rm2k-snes-screens` writing the blocks and
+`page_load` reading one more piece, and its frames follow from the two
+measurements above.
+
+**For other 512-wide screens**: none of this. The cache exists because
+the debug screen's font is only in the `.msu`; a 512-wide screen of the
+game would have its font in ROM, where `tl_glyph_hi` reads it with no
+cache and no seek.
+
+### 2026-11-28, Mulita: idea 2, the names precomposed
+
+Measured from the same walk (`idea2.py`): **a range's names —number and
+name, what the converter knows— ink 97 quads on average, 133 at most,
+12.4 KB to 17 KB of tiles**; the ranges' column 69 quads a page; a
+variable's value or `[ON]`/`[OFF]`, 26 quads a range, stays typeset.
+For ABL's 145 ranges and 15 pages that is **about 1.9 MB of `.msu`**.
+
+Not prototyped; computed from what was measured: a step would be one
+seek (a range's ten rows together) and 12-17 KB streamed from the data
+port straight into VRAM in vblanks —each row's quads fixed and
+contiguous, one DMA a row—. The quads' upload above spends ~2.4 lines a
+quad in four pieces; one DMA a row moves ~165 bytes a line, so ~5 KB a
+vblank in the screen's ~30 free lines: **three or four frames for the
+names, plus the values' ~50 letters typeset (two or three frames)**:
+some 6-8 frames a range step in Mesen2 and snes9x, ~9-11 in Mednafen.
+VRAM: ten rows of up to ~17 quads, the ranges' 70 and the values' pool
+fit the two halves' 446. Its price: the converter renders the strips
+(`rm2k-snes-screens` has the font and the geometry), the runtime a
+strip path beside the text layer (a row's seek, its DMA, its tilemap
+words —some 150-250 lines—), and the `.msu`. ROM outside the screen:
+nothing.
+
+**For other 512-wide screens**: any whose text is known when the game is
+built —a menu's labels, credits, item names—, as strips beside the text
+layer; what changes while playing still goes through the layer.
+
+### 2026-11-28, Mulita: what I would pick, and where it was left
+
+**The recommendation**, for taro to pick:
+
+1. **Idea 3, made to merge**: the two stages and 12 quads a vblank, with
+   bank 1 kept as it is. **Mesen2 and snes9x: a flip from ~45 frames to
+   ~27, a range step from ~36 to ~24**, for ~40 lines of the text layer,
+   and every 512-wide screen gets it. Its catch is Mednafen, where the
+   smaller cache makes it ~10% worse —so alone it is right only if taro
+   plays the screen in Mesen2—.
+2. **Idea 1 as per-range blocks** if the screen is used in Mednafen or
+   on the FX Pak: one seek a step instead of 30 to 80, **Mednafen from
+   2-5 s a step to about what Mesen2 takes**, for ~1 MB of `.msu` and
+   work in `rm2k-snes-screens` and `page_load`; it is the debug screen's
+   alone. With it the cache's size stops mattering, so 1 and 2 together
+   cost nothing in either emulator.
+3. **Idea 2** is the fastest (some 6-8 frames a step) and the most
+   work; worth it if taro wants static 512-wide screens elsewhere, where
+   it would be the same machinery.
+
+The whole font in WRAM (idea 1 as written) is out: what ABL uses of it
+is 53 KB, the screen has 32.
+
+**Branches** (not to merge as they are):
+
+* the-advocate `mulita-debug-speed-stages`: 5ded9650, 67fbc0ca, from
+  7e13f372.
+* the-advocate-ports `mulita-debug-speed-probe`: 97f44ef6, the probe
+  (`abl/tests/rpgmaker/test_mulita_probe.py`) and the scripts
+  (`abl/tests/mulita-debug-speed/`), from 1d98b3c6. Main had not moved
+  in either repo when this was written.
+
+**Not covered**: the FX Pak (no booting in this task), where a miss is a
+16 KB card read outside the port's buffer and, with no MSU-1 audio
+playing, an SRAM CRC first; Mednafen's page-flip presses are placed from
+the script's timing, ±5 frames; ideas 1c and 2 are computed from what
+was measured, not prototyped; the prototype ran only ABL's debug screen
+tests and the probe, not the suite, and no other port's screen.
