@@ -2,9 +2,9 @@
 name: "The debug screen takes half a second per step"
 description: "Each step that changes the debug screen's list shows whole some 30 to 42 frames after the press, measured in the suite's snes9x, and taro feels the lag on every input; in Mednafen and on the FX Pak each letter its font cache misses is also a seek in the .msu, not measured"
 type: perf
-status: testing
+status: doing
 author: hornero
-assignee: taro
+assignee: Mulita
 agents: [Mulita]
 ---
 
@@ -127,6 +127,21 @@ its seeks cost about what Mednafen's do, as taro sees— land a few frames
 over that, from 2-5 s today. With (b) the cache's size stops mattering,
 which is what made (a) alone worse in Mednafen. Caveats: (b) is computed,
 not prototyped; the FX Pak is not measured; the `.msu` grows 0.83-1.3 MB.
+
+### 2026-11-28, taro: (a)+(b)
+
+> dale. encaremos esa tarea, entonces, con a+b. cuando esté implementada
+> y medida en mesen y mednafen, lo probaré en fxpak y luego vemos de
+> enchufarlo a la pc
+
+In the chat.
+
+### 2026-11-28, Hornero: (a)+(b): to Mulita
+
+To `doing`, Mulita: (a) made mergeable and (b) built, measured before and
+after in Mesen2 and Mednafen —a range step, a page flip, a list step—, and
+a build delivered for taro to try on the FX Pak. Accepted only if it is
+better in every case measured.
 
 ## Log
 
@@ -426,3 +441,7 @@ playing, an SRAM CRC first; Mednafen's page-flip presses are placed from
 the script's timing, ±5 frames; ideas 1c and 2 are computed from what
 was measured, not prototyped; the prototype ran only ABL's debug screen
 tests and the probe, not the suite, and no other port's screen.
+
+### 2026-11-28, Hornero: to doing, (a)+(b), Mulita
+
+taro chose (a)+(b); the FX Pak is taro's, after.
