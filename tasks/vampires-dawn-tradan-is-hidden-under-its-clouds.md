@@ -2,10 +2,10 @@
 name: "Vampires Dawn: Tradan is hidden under its clouds"
 description: "Tradan's parallel page shows a cloud picture at transparency 40 over the whole map; on the console it is a big picture, so the town is never seen: only clouds, while the hero walks underneath"
 type: bug
-status: doing
-assignee: mulita
+status: draft
+assignee: taro
 author: carpintero
-agents: [cardon]
+agents: [cardon, mulita]
 game: vampires-dawn
 links:
   found-in: [vampires-dawn-tradan-hangs-on-arriving-from-the-start]
@@ -72,4 +72,144 @@ adds a divergence, so it is yours.
 
 Mulita takes it: Tradan (map 170) in RPG_RT under Wine, a mock-up of how (c) would look on the console, and what (c) costs and loses, attached here. The question stays open; it goes back to taro with them. Related to Zounds' fog, which (c) would cover too.
 
+### 2026-11-28, Mulita: the original, (c) mocked up, and what (c) costs
+
+Measured on the ports `55e66777` with the global tools, the same day.
+
+**The original**, RM2k's own `RPG_RT.exe` under Wine, on a copy of the
+game whose only retouch is the new game starting on Tradan at (49, 27),
+the cell the suite arrives at (`maps.json`'s `start`, through `advocate
+import`/`export`). Three frames 2.5 s apart, at RM2k's 320x240:
+
+![Tradan in RPG_RT, first frame](images/vampires-dawn-tradan-is-hidden-under-its-clouds/original-1.png)
+![2.5 s later](images/vampires-dawn-tradan-is-hidden-under-its-clouds/original-2.png)
+![5 s later](images/vampires-dawn-tradan-is-hidden-under-its-clouds/original-3.png)
+
+`cloudsky` is 640x242 and is **two copies of one 320x242 period**
+(shifted by 320 it matches pixel for pixel), 59 greys and no transparent
+pixel. Shown at (0, 120) and moved to (320, 120) in 10 s, the loop slides
+it exactly one period, so the jump back is invisible: an endless drift of
+32 px a second. Transparency 40 is 60 % clouds over 40 % town.
+
+**Our ROM today**, snes9x, 900 frames after the jump of
+`test_vampires_dawn_tradan.py`: still only the clouds, and still.
+
+![Our ROM on Tradan today](images/vampires-dawn-tradan-is-hidden-under-its-clouds/rom-today.png)
+
+**(c), a mock-up, not a ROM.** How it was made:
+
+1. The base is **our own ROM's drawing of Tradan**, the same steps, from a
+   throwaway build with a fork of map 170 whose `EV0029` is emptied (never
+   committed):
+   ![The ROM without the cloud loop](images/vampires-dawn-tradan-is-hidden-under-its-clouds/rom-without-the-loop.png)
+2. The clouds as a 4bpp layer: one period scaled to 256x224 (what the
+   ROM's big picture already does with it), so a 32-wide tilemap wraps it;
+   15 greys at 5 bits, evenly spread over its range, every pixel opaque;
+   and its 896 tiles fused to **128** by k-means, as the background's are
+   fused when they do not fit. Left the layer with all its tiles (879
+   distinct), right with 128:
+   ![The clouds layer, 879 tiles and 128](images/vampires-dawn-tradan-is-hidden-under-its-clouds/clouds-layer-879-and-128-tiles.png)
+3. Blended with the console's colour math, **add and halve**, per 5-bit
+   channel: `(cloud + scene) >> 1`. The console has 50 % or a plain add;
+   RM2k's 60 % is not there, so the clouds come out a bit fainter. The
+   layer scrolled 43 px between frames: the same drift, 256 px per 10 s.
+
+![(c), frame 1](images/vampires-dawn-tradan-is-hidden-under-its-clouds/mock-c-1.png)
+![(c), frame 2](images/vampires-dawn-tradan-is-hidden-under-its-clouds/mock-c-2.png)
+![(c), frame 3](images/vampires-dawn-tradan-is-hidden-under-its-clouds/mock-c-3.png)
+
+All of it side by side, at 2x —the original's three frames above; today,
+and (c)'s first and third below—:
+[sheet.png](images/vampires-dawn-tradan-is-hidden-under-its-clouds/sheet.png).
+The scripts are in Mulita's scratch, `vd-wine/`.
+
+**What (c) costs, on this map.** From the book (`internals/mode-3.md`,
+`vram.md`, `cgram.md`), the release build's `mapdata.inc` and
+`converter.log`, and the runtime:
+
+* **VRAM is already full.** Map 170 is in the layout "window+bg": sprites
+  256, background 480, layer above 128, window 256. Its background
+  already fuses 263 tiles to fit the 480, and its "Tradan" and "totenk"
+  pictures and the battle animations are already left out for room. The
+  clouds whole are 879 tiles, 28 KB: there is no room for them on any
+  map. What there is room for is **128 tiles, 4 KB, and one palette: the
+  layer above's**, which is what the mock-up spends.
+* **So the layer above leaves BG2.** In mode 3 BG2 is the only second
+  layer, and it is the layer above and the window. The converter already
+  has a way for a map whose BG2 is taken —a panorama's "flattened", in
+  `panorama.rs`—: what is above the hero goes into the background, and the
+  8x8 cells it covers at least half of go to BG1's priority 1. On
+  Tradan the layer above draws on 1053 8x8 cells: **963 would hide the
+  hero by whole 8x8 squares**, where RM2k shows him between the roof's or
+  the tree's pixels, and **90 would go behind him**. And the background's
+  distinct tiles grow by about half (+274 by my count over Adeleine's
+  images, which does not count flips as the converter does), into the
+  same 480: more of the ground fused. **That is not in the mock-up**: its
+  base still has the layer above.
+* **The colour math changes hands.** BG2 is under the characters in mode
+  3, so the clouds would be the only layer on the main screen and the
+  map and the characters on the subscreen: every pixel is (cloud + scene)
+  / 2, the characters under the clouds as in RM2k. While the clouds are
+  up, **the translucent sprite pictures and the hero's feet in a bush**
+  —`pic_blend`, `bush_blend`, which blend sprite palettes 4 to 7 with the
+  characters on the main screen— **would be drawn opaque**.
+* **The window's lines need their own registers**: on them BG2 already
+  becomes the window by HDMA, and the colour math and the main screen
+  have to go back to normal there. The eight DMA channels are all named
+  (0 and 7 DMA; 1 to 3 the window; 4 the big picture's wave; 5 the face;
+  6 the flattened map's mask). Channel 4 is idle on a map that shows no
+  big picture, or the colour window could reuse window 1, which already
+  masks the objects under the message window. Not tried.
+* **ROM**: 4 KB of tiles, 1.8 KB of tilemap, a palette. Vampires Dawn's
+  release has no free data bank; what does not fit goes to its `.msu`,
+  which the game already requires.
+* **The work**: a rule in the converter that recognises a big picture
+  that goes with the screen, is translucent, and is still or slides in a
+  loop; the layer, with "flattened" for the map; and in the runtime BG2's
+  scroll from the picture's position, the main and sub screens and the
+  window's lines. A feature, not a fix.
+* **It also serves Zounds' fog**: `fog2` at transparency 50 is exactly
+  the half blend, still, and on map 30 BG2 is nearly empty already —32508
+  cells draw their tiles above the hero below— so flattening costs little
+  there; the 110 % zoom would be done when converting. Not measured: the
+  fog's tiles at 128.
+
+**The other way to (c)**, for the record: mode 1, the clouds in BG3 at 2
+bits, which can go above everything with no main/sub juggling and has
+room ("panorama_m1" leaves 768 tiles of 2 bits). But the clouds get three
+greys, and the town goes to 4 bits: its tiles with more than 15 colours
+merge, which is why maps are in mode 3.
+
+| Option | What is seen | What is lost | Cost |
+| --- | --- | --- | --- |
+| (a) leave the picture out | the town, no clouds | the clouds, on any game with such a picture | a converter rule and a divergence |
+| (b) VD patch, map 170 | the town, no clouds | the clouds, only here | a fork of one map |
+| (c) clouds in BG2, colour math | the town under drifting clouds, 50 % instead of 60 %, a bit blockier (128 tiles) | the layer above: the hero hidden by 8x8 squares under roofs and trees, or over 90 cells; more ground fused; translucent pictures and bush feet opaque while the clouds are up | a feature: converter, Wally's "flattened", runtime; 4 KB of VRAM taken from the layer above; serves Zounds' fog |
+| (c') clouds in BG3, mode 1 | the clouds in three greys | the town at 4 bits | the same feature, plus the map in mode 1 |
+| (d) as it is | only clouds | the town | nothing |
+
+My read, if it helps: (c) looks right when standing still, as the
+mock-up shows; what it costs is felt walking, under every roof and tree
+of the town. (a) or (b) now, and (c) as its own feature, weighed together
+with Zounds' fog.
+
 ## Log
+
+### 2026-11-28, Mulita: the original under Wine, (c) mocked up, and its cost
+
+#### What was run
+
+* RM2k's `RPG_RT.exe` from Vampires Dawn's directory, under Wine and
+  Xvfb, on a copy in scratch whose only retouch is the start on map 170
+  at (49, 27): `advocate import` to a scratch dump, `maps.json`'s `start`
+  changed, `advocate export` back. Three captures 2.5 s apart.
+* Our ROM: a ports worktree at `55e66777`, `just cartridges release`, and
+  the steps of `test_vampires_dawn_tradan.py` with captures at 900, 1000
+  and 1100 frames, in snes9x. Then the same with a throwaway fork of map
+  170 in `patches/manual/maps/` whose `EV0029` is emptied: the base of the
+  mock-up. Not committed; the worktree was removed.
+* The mock-up: Python over those captures, as the comment says.
+
+The images and the table are in the comment above; copies in the shared
+captures folder of 2026-11-28, `tradan-clouds`.
+
