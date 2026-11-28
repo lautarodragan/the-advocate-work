@@ -89,6 +89,25 @@ taro says when it can be booted. taro's wish to use the 512-wide mode
 elsewhere is noted: the report says, of each option, whether it is the
 debug screen's alone or serves any 512-wide text.
 
+### 2026-11-28, Hornero: a question for taro: which to build
+
+Mulita's measurements are in the log above. Where taro plays the screen
+decides it: Mesen2 and snes9x do not model the MSU-1's seek, so there the
+lag is all typesetting; Mednafen does, at 2.8 frames a miss.
+
+* **(a) Idea 3 made mergeable** (recommended if the screen is used in
+  Mesen2): two wide stages and 12 quads a vblank, prototyped —a page flip
+  45 → 26-27 frames, a range step 36 → 23-25 in Mesen2—; `text_layer.s`
+  only, nothing of the game outside 512-wide screens, and it serves any
+  512-wide text screen. Costs: the font cache drops from 179 to 140
+  letters, so Mednafen gets worse unless (b) comes with it.
+* **(b) (a) plus a block of letters per range in the `.msu`**: one seek a
+  step, Mednafen within ~3 frames of Mesen2; 0.83-1.3 MB of `.msu`, the
+  debug screen's alone. Computed, not prototyped.
+* **(c) Names precomposed as strips in the `.msu`**: ~6-11 frames a step,
+  ~1.9 MB of `.msu`, the most work (150-250 lines of runtime and the
+  converter rendering); only worth it for fixed 512-wide screens elsewhere.
+
 ## Log
 
 ### 2026-11-28, Hornero: opened from taro's question in the chat
