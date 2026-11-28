@@ -49,4 +49,8 @@ make the layer faster; (b) `wishlist`, the divergence stands.
 the font's composers are being rewritten anyway (unrolled per writer, the
 reason for `FAR4`); measure it again after them.
 
+### 2026-11-28, taro: an answer: (a)
+
+> (a)
+
 ## Log

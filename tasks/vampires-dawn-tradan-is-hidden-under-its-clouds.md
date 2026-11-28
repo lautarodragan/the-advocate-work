@@ -63,4 +63,8 @@ room; (d) as it is.
 rule protects any game with the same picture. It changes what is seen and
 adds a divergence, so it is yours.
 
+### 2026-11-28, taro: a comment
+
+> Can you attach screenshots of the original map as seen in RPG_RT.exe here, and how it may look with (c)? And what we'd lose with (c), too, which I'm guessing would be far from free.
+
 ## Log

@@ -50,6 +50,10 @@ it.
 decide between (b) and (d) by how much is left. Costs and what is heard
 are yours.
 
+### 2026-11-28, taro: a question for Hornero
+
+> Can you elaborate on (a)?
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked

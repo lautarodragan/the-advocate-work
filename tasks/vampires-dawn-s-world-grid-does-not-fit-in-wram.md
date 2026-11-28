@@ -36,4 +36,8 @@ WRAM, and whether map 1 substitutes tiles—, since the ROM has room
 (ExHiROM) and the console's view does not change. It is a new runtime path
 with a cost, so it is yours.
 
+### 2026-11-28, taro: an answer: (a)
+
+> (a)
+
 ## Log

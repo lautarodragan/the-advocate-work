@@ -59,6 +59,10 @@ every game that moves other maps' colours too—; (b) a Zounds patch for map
 the chest's place and it looks better; it changes what is seen on several
 maps, so it is yours.
 
+### 2026-11-28, taro: a comment
+
+> (a) as a research/experiment. I'd like to see how it affects other maps and games before deciding.
+
 ## Log
 
 ### 2026-11-22, Carpintero: the captures, in the task

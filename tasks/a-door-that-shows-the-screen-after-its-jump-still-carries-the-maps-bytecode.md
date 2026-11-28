@@ -50,6 +50,10 @@ fade: the map left, not `$FFFF`.
 **Recommendation**: (a), measured on Desert Nightmare's doors; it covers
 the `TintScreen` and `PlayBGM` doors of A Blurred Line too.
 
+### 2026-11-28, taro: an answer: (a)
+
+> (a)
+
 ## Log
 
 ### 2026-11-28, Cardón: found

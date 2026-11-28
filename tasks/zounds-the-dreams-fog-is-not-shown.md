@@ -57,6 +57,10 @@ and not Zounds' other three—.
 **Recommendation**: (a), and cancel this draft: it is a few seconds of one
 scene, and (b) is a new feature for it.
 
+### 2026-11-28, taro: a comment
+
+> Is this related to vampires-dawn-tradan-is-hidden-under-its-clouds?
+
 ## Log
 
 ### 2026-11-22, Carpintero: still so, and 100 % alone is not enough
