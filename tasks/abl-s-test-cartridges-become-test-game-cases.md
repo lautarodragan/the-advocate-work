@@ -215,6 +215,14 @@ you agree with B, `test-vblank`.
        `test-special` is empty.
    11. Music, if (3) is (a); and the MSU pair.
 
+### 2026-11-29, taro: a comment
+
+> Let's go with your recommendations for 1, 3 and 4.
+>
+> For the test-vblank: can you elaborate? Sounds like we're testing an implementation detail. It's okay to do so if it helps (I don't want to be overly dogmatic about this), but I don't understand what you mean but "the terrace is made as heavy as the memory", nor why keeping it in ABL offers something migrating it to the Test Game doesn't.
+>
+> For the public-domain midi: we could probably pick one of Vilvadi's from Sunset Over Imdahl.
+
 ## Log
 
 ### 2026-11-24, Hornero: written
