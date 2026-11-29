@@ -1,0 +1,39 @@
+---
+name: "A veil's black takes a brightening tint"
+description: "Under a veil the map is drawn over black so that BG1 is opaque; a TintScreen that brightens brightens that black too, where RM2k leaves it black: Zounds' dream comes out some 16 levels of 255 lighter around its corridor"
+type: bug
+status: draft
+author: mulita
+agents: [mulita]
+game: zounds
+links:
+  found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
+  relates: [zounds-the-dreams-fog-is-not-shown]
+---
+
+Seen by Mulita on 2026-11-28, building the veil —see
+[`vampires-dawn-tradan-is-hidden-under-its-clouds`](vampires-dawn-tradan-is-hidden-under-its-clouds.md)—,
+on the-advocate's branch `mulita-tradan-clouds` (`63f837bb` and after)
+and the ports' of the same name, Zounds' map 30 in snes9x against RPG_RT
+under Wine.
+
+![Zounds' dream: RPG_RT left, ours right, at the start and three boxes later](images/a-veil-s-black-takes-a-brightening-tint/dream-original-and-ours.png)
+
+**What is seen**: around the dream's corridor RM2k shows the fog over
+black, about (24, 14, 12) in 8 bits; ours shows about (40, 30, 28). The
+fog's own colours are right —the veil is not tinted, as RM2k does not tint
+a picture— but the map under it is drawn on black where it draws nothing,
+and the dream's autostart brightens the screen to 110: that black becomes
+some (26, 26, 26), and half of it is added under the fog.
+
+**Why**: a veil needs an opaque subscreen, because where the subscreen
+shows nothing the hardware does not halve and the veil would come out
+whole (`on_black` in Wally, `veil_way` in `layers.rs`); and that black is
+one of the map's colours, which `apply_tint` tints with the rest. RM2k's
+"nothing" is its clear colour, which the tone does not reach. A tint that
+darkens leaves black black, so only a brightening one shows it.
+
+**How to reproduce**: a one-map cartridge of Zounds that starts on map
+30 —`start_map = 30`, `maps = [30]`, `flags = ["--no-title"]`—, the boot,
+and a capture some 100 ticks in; the original, RPG_RT with a new game
+started on map 30 at the same cell, (100, 90).
