@@ -3,7 +3,7 @@ name: "Adeleine's grouping settles on its first start"
 description: "reduce_colors refines one starting grouping to its local minimum; on ABL's map 3 that leaves a palette with only white. Other starts, judged by the same cost, halve the error of the mode-1 maps"
 type: research
 game: advocate
-status: doing
+status: testing
 assignee: taro
 author: carpintero
 agents: [Carpintero, cardon]
@@ -76,6 +76,22 @@ costs a third of the extra time, but map 3's grouping that reddens the
 blood is found at the 13th start—; (c)
 not yet, with what to look at again.
 **Recommendation**: (a).
+
+### 2026-11-28, taro: merge them
+
+> Respecto a las goldens de Adeleine: las quiero ver bien, en la PC, pero
+> en el celu se ven todas igual o mejor que la anterior. [...] El tiempo
+> extra de build time por 15 starts no me molesta en lo más mínimo — es
+> muy buen tradeoff.
+
+And, to merging now and looking on the PC after: "dale!". In the chat.
+
+### 2026-11-28, Hornero: (a), merged
+
+(a): merged with its 15 restarts and the 222 goldens, verified on the
+merged tree with Mulita's debug screen already in main. taro looks at them
+on the PC when they can; anything off goes in a task of its own. No cost
+at run time: only which colours share a palette changes.
 
 ## Log
 
@@ -252,3 +268,7 @@ there is the tile's own colours—.
 
 Captures for taro in `/shared/captures/2026-11-28-adeleine-restarts/`,
 with a README.
+
+### 2026-11-28, Hornero: merged, to testing
+
+taro approved from the phone; the PC look is theirs, in testing.
