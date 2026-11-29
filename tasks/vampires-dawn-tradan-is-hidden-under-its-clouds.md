@@ -2,8 +2,8 @@
 name: "Vampires Dawn: Tradan is hidden under its clouds"
 description: "Tradan's parallel page shows a cloud picture at transparency 40 over the whole map; on the console it is a big picture, so the town is never seen: only clouds, while the hero walks underneath"
 type: bug
-status: todo
-assignee: taro
+status: doing
+assignee: Mulita
 author: carpintero
 agents: [cardon, mulita]
 game: vampires-dawn
@@ -237,3 +237,7 @@ captures folder of 2026-11-28, `tradan-clouds`.
 ### 2026-11-28, Hornero: promoted to todo
 
 taro chose (c) and asked for it next; it starts after Cardón's Adeleine restarts reach main, which touch the same Wally files.
+
+### 2026-11-28, Hornero: to doing, Mulita
+
+Adeleine's restarts are in main (the-advocate 3171d9e3), so (c) starts from there, as taro asked.
