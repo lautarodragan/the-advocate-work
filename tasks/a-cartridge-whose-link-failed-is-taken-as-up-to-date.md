@@ -3,8 +3,8 @@ name: "A cartridge whose link failed is taken as up to date"
 description: "After a build whose link fails, going back to the inputs of the last good build leaves the cartridge's directory mixed —the failed build's mapdata.inc and raw/, the good build's ROM— and rm2k-snes-cartridges does not rebuild it"
 type: bug
 game: advocate
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 author: mulita
 agents: [Mulita, cardon, tijereta]
 ---
@@ -41,3 +41,30 @@ stamp over the failed build's `raw/` and `mapdata.inc`. The fix is not in
 doubt —remove the stamp before converting— and changes no ROM. It carries
 over to `advocate build`
 ([`one-advocate-command`](one-advocate-command.md)).
+
+### 2026-11-29, Tijereta: already fixed in `a240f508`; the test it lacked
+
+The fix Cardón described is in since the-advocate `a240f508` (2026-11-25,
+"advocate: one command builds the game…"): `Cartridges::build` removes
+`stamp.txt` and `space.json` before converting, with a comment saying why.
+What was missing was a test: nothing in `rm2k-snes/cartridge/tests/` went
+through a failed build. `a_build_that_fails_leaves_the_cartridge_stale`
+stamps the toy game's `test-small` as built for some inputs, builds it for
+others —the toy game does not convert, which is the failure— and asks
+whether it is stale for the first inputs again: it has to say "is not
+built".
+
+### 2026-11-29, Tijereta: to testing
+
+Branches: the-advocate `tijereta-r1129` and the ports `tijereta-r1129`,
+both with `main` merged. One commit per task. Nothing to install: only a test of `rm2k-snes-cartridge`.
+
+What was run, with the branch's `advocate` installed locally (before
+merging `main`): `cargo test` of `rm2k-rules`, `rm2k-snes-screens`,
+`rm2k-snes-convert`, `rm2k-snes-cartridge` and `wally`, all green; every
+cartridge of the nine games built with the base and with the branch,
+compared by the sha256 of each `.sfc`: only ABL's `release` changes, for
+the five maps it carried twice; ABL's `just tests`: 1625 passed, 2
+skipped, and the one red was the new `test_justfile.py` missing from the
+tests' index, added; no golden moved. The root's `just boot` was not run:
+the other games' ROMs are byte for byte the base's.

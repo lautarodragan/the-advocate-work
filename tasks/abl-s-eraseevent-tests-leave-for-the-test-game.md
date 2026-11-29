@@ -2,8 +2,8 @@
 name: "ABL's EraseEvent tests leave for the test game"
 description: "The test game's test_erase_event.py now asks everything ABL's test_erase_event_for_real.py asked, of an event with a graphic; ABL's test and its two cases in test-special are left over"
 type: test
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 agents: [cardon, carpintero]
 author: tijereta
 game: abl
@@ -53,3 +53,47 @@ The test game's `tests/test_erase_event.py` (the-advocate `e93c89ae`) asks
 everything ABL's `test_erase_event_for_real.py` asks; deleting that test
 and its two cases changes only `test-special`, not `release`. ABL's
 `test_erase_event.py` (map 311, played) stays, as the draft says.
+
+### 2026-11-29, Carpintero: ABL's test and its two cases out; to testing
+
+ABL's `tests/rpgmaker/test_erase_event_for_real.py` and its cases
+`erase-event` and `erase-event-after` deleted, with their lines in
+`advocate.toml` (`release`'s `excluded_cases` and `test-special`'s
+`cases`) and in `tests/README.md`. Checked first that nothing else read
+them: no other test, harness module or tooling test names the cases, they
+had no goldens, and their variables (17, 40, 41) and switch 1023 are only
+named by the deleted test. `release` excluded them, so the cartridge taro
+plays carries the same cases; `test-special` loses two pages, which
+`test_text`'s assertion confirms leaves `push`'s bank crossing in place
+(they carry no text).
+
+The prose that cited the test as alive now says it in the past: ABL's
+`test_erase_event.py` docstring (map 311's, which stays), the test game's
+`test_erase_event.py` docstring, and the book's divergence "What erasing an
+event does not model", which now names the test game's test as what
+enforces it.
+
+#### Branches
+
+* the ports `carpintero-erase-event-out`, from `e1fba762`: `9ce14d87`.
+* the-advocate `carpintero-erase-event-out`, from `e9c2f5fe`: a docstring
+  of `test-game/tests/test_erase_event.py`.
+* the docs `carpintero-erase-event-out`, from `b070d1d`: the divergence
+  page; no link touched.
+
+Nothing to install: no Rust changed.
+
+#### Run
+
+ABL's whole suite on the branch, with the global tools (the-advocate
+`e9c2f5fe`): 1622 passed, 2 skipped. Before it, `tests/tooling/test_index.py`,
+`tests/tooling/test_cartridges.py` and `test_text` of
+`test_commands_golden.py`. `abl.sfc` (release): sha256 `e975ee9e…592f`.
+The test game's suite was not run: its change is a docstring.
+
+#### Still tested nowhere
+
+As the task above says: the ROM side of an `EraseEvent` in a common event,
+which does nothing. And ABL's `test_erase_event.py` (map 311) stays until
+the test game has a touched event that jumps to another map and then
+erases.
