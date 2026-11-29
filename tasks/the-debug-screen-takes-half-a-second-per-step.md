@@ -1,7 +1,7 @@
 ---
 name: "The debug screen takes half a second per step"
 description: "Each step that changes the debug screen's list shows whole some 30 to 42 frames after the press, measured in the suite's snes9x, and taro feels the lag on every input; in Mednafen and on the FX Pak each letter its font cache misses is also a seek in the .msu, not measured"
-type: perf
+type: optimization
 status: doing
 author: hornero
 assignee: Mulita
