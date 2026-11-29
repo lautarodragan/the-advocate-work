@@ -55,3 +55,22 @@ fades.
 second golden around tick 600 of the up walk, inside the first cloud
 pass, so it stays red until this is decided; its first golden, and every
 assertion about the grid's banks and the walk's stops, pass.
+
+## Comments
+
+### 2026-11-29, Hornero: a question for taro
+
+**What to decide**: how the world's night clouds (picture 19, `Night1`,
+faded in from 100 to 60 and out by event 70) are drawn, now that a big
+picture shown at 100 goes on top and replaces the map: the world is black
+with clouds about three quarters of the time.
+
+**Options** (the body has the detail): (a) a fading veil —`veil_for_map`
+taking a picture that goes from 100 to a translucency, on BG2, which map 1
+has free—; (b) a patch taking that page's pictures out on map 1, so no
+night clouds; (c) a big picture at 100 does not count as on top: black
+some 40 % of the time instead of 75 %.
+
+**Recommendation**: (a), Cardón's too: the veil already does this for
+Tradan, and the clouds stay. Until it lands, the world's test captures its
+"up" golden inside a cloud pass and is red.
