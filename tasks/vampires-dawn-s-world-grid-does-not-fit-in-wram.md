@@ -8,6 +8,7 @@ author: hornero
 agents: [cardon]
 links:
   relates: [map-streams-that-dont-fit-in-wram]
+  found: [vampires-dawn-the-world-keeps-its-chipset-as-a-bat]
 ---
 
 Left open when taro closed
@@ -119,3 +120,88 @@ assumes WRAM is what **builds or moves** the pointer:
   which the game requires: the grid pushes as many bytes of LZ2 streams
   there. No choice of taro's in it that (a) did not already carry, so I
   go on.
+
+### 2026-11-29, Cardón: the grid read from the cartridge, and the world back
+
+Branches `cardon-rom-grid` in the-advocate (`0a99aa02` the tools,
+`ce89cfb4` and `23b7def7` the test game), the ports (`eeeff933`, and
+`88ab127f` the goldens) and the docs (`1d1fcaa`), each with main merged.
+
+#### What
+
+* **The converter** (`rm2k-snes/mapdata`): `Map::grid_in_rom`, when
+  `cell_bytes` fits neither way. Such a map's `map_cells` streams are
+  empty, its grid goes raw as one `.block` of more than a bank
+  (`rom_grid_N`), bit 1 of the record's narrow byte says so, and
+  `rom_grid_table` plus `rom_grids = 1` go in the `.inc`. `code_behind_grid`
+  counts no grid in WRAM for it, and `posed_table` refuses an event drawn
+  into its background. `convert.rs` leaves a map out only when its block
+  table does not fit behind an empty grid.
+* **The runtime**: `runtime/rom_grid.s` (`grid_find`, `grid_ptr`, in
+  `FAR4`), and the tests in `ptr_more`, `ptr_minus`, `ptr_more_far`,
+  `window_start`, `cell_ptr`, `wrap_ptr` and `enter_map`, all under
+  `.ifdef rom_grids`.
+* **The test game**: the vast, 330x200, which was its left-out map, now
+  carries its grid in the cartridge, one byte a cell from the start of a
+  bank; flowers and three bushes around (196, 198), the first cell of the
+  next bank, and the case `map-left-out` became `vast-map`.
+  `test_big_maps.py` walks down, left, right and up across that cell, three
+  goldens; `test_hub.py` stops expecting the box.
+* **Vampires Dawn**: map 1 out of `excluded`;
+  `tests/test_vampires_dawn_world.py` walks column 95 down across rows
+  108/109, where the world's grid goes from bank `$D7` into `$D8`, to the
+  lake at (95, 121) and back up to the coast at (95, 76), checking the
+  hero's pointer goes through both banks, two goldens. Encounters held off
+  by writing `ENC_BASE` every tick.
+* **The book**: Maps' new section, the grid in WRAM's page, the
+  converter's stages, and Vampires Dawn's known issues.
+
+#### Measured
+
+* **Every other cartridge is byte for byte what it was**: each port built
+  with the tools of `e9c2f5fe` and with the branch's (before merging main),
+  sha256 of every ROM: A Blurred Line's 11, the Book of Three, Desert
+  Nightmare, Dooms 2, El Dorado, The Frozen World, Sunset over Imdahl and
+  Zounds' 2, all equal. Only Vampires Dawn changes.
+* **`just space`, Vampires Dawn** (before → after): bank 0 3,005 → 2,946 B,
+  bank `$C1` 3,010 → 2,979, bank `$FF` 26,510 → 26,298, BSS 78 → 73, far
+  RAM 1,104 → 1,097; the `.msu` 6,667,856 → 6,983,937 bytes (the world's
+  grid and the rest of map 1 push that many bytes of streams out of the
+  full ROM). The other ports, as before.
+* Red before: the test game's vast test with the tools before ("the vast
+  is not in the cartridge"), and Vampires Dawn's world test (map 1 left
+  out: the jump finds no map).
+* Green: the test game's suite whole (snes9x and bsnes) once, with the
+  vast's tests again after their goldens; its `just lint` (Goombario over
+  its three cartridges, which carry `rom_grid.s`); `just test`,
+  `just lint-rust`, `just crate-test mapdata` and `convert`, with a unit
+  test for the emission; Vampires Dawn's world test.
+
+#### Not covered, in so many words
+
+* No test plays a **battle on the world and back**, nor **loading a save
+  on it**: `grid_base` is set by `enter_map` and nothing else writes it,
+  and `back_from_battle` decompresses only what lives behind the grid, but
+  neither path ran.
+* No test **walks across the world's seams**: they are sea. Its corner,
+  (297, 296), was looked at once by hand, and drew whole.
+* `ptr_more_far`'s cartridge path —a looping map's row that crosses a
+  bank of its grid— may not run in the world's test: the test game's vast
+  does not loop.
+* Vampires Dawn's test runs in snes9x only, as its others; the test game's
+  in both.
+* The frames each path costs were not measured.
+* A Blurred Line's suite was not run: its eleven ROMs are byte for byte
+  the base's.
+
+#### Found and not fixed
+
+* [`vampires-dawn-the-world-keeps-its-chipset-as-a-bat`](vampires-dawn-the-world-keeps-its-chipset-as-a-bat.md):
+  the converter still refuses the world's bat ChipSet for its grid; not
+  seen when playing until the bat compiles.
+
+Captures: `/shared/captures/2026-11-29-vampires-dawn-world/`, with a GIF of
+the walk.
+
+To install when merging: `advocate` (mapdata and convert are compiled
+into it).
