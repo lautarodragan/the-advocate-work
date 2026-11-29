@@ -223,6 +223,65 @@ you agree with B, `test-vblank`.
 >
 > For the public-domain midi: we could probably pick one of Vilvadi's from Sunset Over Imdahl.
 
+### 2026-11-29, Hornero: test-vblank, elaborated; the MIDI
+
+1 (a), 3 (a) and 4 noted. Question 2 is still open, so the task stays with you.
+
+**What `test-vblank` tests.** It is not an implementation detail. It checks
+a property of the console: every frame's writes to VRAM, CGRAM and the HDMA
+tables end before the vblank does.
+
+- **What a late write does.** On the console it is lost, or lands on the
+  wrong colour.
+- **Why the goldens cannot see it.** No emulator the goldens run shows it.
+  On 2026-11-15 A Blurred Line's memory scene was green in every golden.
+  On the console it broke map 5's palettes and cut letters in half.
+- **Why it reads a probe.** The screen cannot show the problem, so the test
+  reads the line each write ended on. The ROM leaves that line in RAM,
+  built with `--vblank-probe`. The probe is only how the test sees it; what
+  it asks is the hardware's limit.
+
+**"As heavy as the memory".** An overrun depends on how much work lands in
+one vblank. That memory stacks the heaviest load any real game has given
+us:
+
+- the sepia tint;
+- a message window without its background over tiles of the layer above,
+  which the window reads and carries in its cells, a 1920-byte line;
+- the arrow's colours;
+- the ChipSet's animated water.
+
+The test game's terrace measures the same window code over a scrolling
+panorama, with walkers and rain. It has no tint, no layer-above tiles under
+the box and no water. So today it is lighter, and a vblank budget that
+breaks only under the memory's load would pass there.
+
+**Why keeping it in ABL gives something.** ABL's memory is heavy because the
+game is like that; a twin is heavy only as far as we remembered to make
+it. That is the same argument as for B, which is why Carpintero put it with
+B. Against it: one more cartridge in ABL, built from cold on every change to
+the converter.
+
+**A third option, which I now recommend over (a):**
+
+- **(c) move it, with proof.** Load the terrace, or a map next to it, with
+  the same things: a tint, layer-above tiles under the box, animated water.
+  Then show that its test goes red with the runtime from before the
+  2026-11-15 fix, as ABL's does: 62 frames late. If it does, the twin is
+  proven as heavy, and ABL's cartridge goes. If it cannot be made red, it
+  stays as (a).
+
+That answers your doubt with a measurement and not with my judgement, and
+it leaves ABL with `release` alone. It costs one more step in the move.
+
+**The MIDI.** One of Vivaldi's from Sunset Over Imdahl works musically.
+But Vivaldi's composition being public domain does not make the MIDI
+sequence free: whoever sequenced it holds its own rights. The test game is
+public, under CC BY 4.0, so we would need to know where Sunset's MIDI comes
+from and under what licence. If that is unknown, a sequence with a stated
+licence, for example from Mutopia (CC or public domain), is the safe
+choice.
+
 ## Log
 
 ### 2026-11-24, Hornero: written
