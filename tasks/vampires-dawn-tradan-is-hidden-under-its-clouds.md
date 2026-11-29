@@ -217,6 +217,15 @@ the debug screen now; whoever takes it gets her report above.
 
 ## Log
 
+### 2026-11-29, Hornero: merged with taro's yes
+
+taro looked at the captures in the shared folder:
+
+> mergealo! ya vi las capturas. están perfectas
+
+Merged in all four repos, the three goldens with it; it stays in
+`testing` for taro to play Tradan and Zounds' dream.
+
 ### 2026-11-28, Mulita: the original under Wine, (c) mocked up, and its cost
 
 #### What was run

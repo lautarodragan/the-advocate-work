@@ -2,7 +2,7 @@
 name: "A veil's black takes a brightening tint"
 description: "Under a veil the map is drawn over black so that BG1 is opaque; a TintScreen that brightens brightens that black too, where RM2k leaves it black: Zounds' dream comes out some 16 levels of 255 lighter around its corridor"
 type: bug
-status: draft
+status: todo
 author: mulita
 agents: [mulita]
 game: zounds
@@ -37,3 +37,11 @@ darkens leaves black black, so only a brightening one shows it.
 30 —`start_map = 30`, `maps = [30]`, `flags = ["--no-title"]`—, the boot,
 and a capture some 100 ticks in; the original, RPG_RT with a new game
 started on map 30 at the same cell, (100, 90).
+
+## Log
+
+### 2026-11-29, Hornero: promoted
+
+Promoted by Hornero: reproduced against RPG_RT with the case above, and
+the fix goes towards RM2k with nothing to choose: the black a veil's map
+is drawn on stays out of a tint, as RM2k's clear colour does.
