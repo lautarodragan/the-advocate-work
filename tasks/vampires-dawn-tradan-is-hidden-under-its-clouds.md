@@ -2,14 +2,15 @@
 name: "Vampires Dawn: Tradan is hidden under its clouds"
 description: "Tradan's parallel page shows a cloud picture at transparency 40 over the whole map; on the console it is a big picture, so the town is never seen: only clouds, while the hero walks underneath"
 type: bug
-status: doing
-assignee: Mulita
+status: testing
+assignee: taro
 author: carpintero
 agents: [cardon, mulita]
 game: vampires-dawn
 links:
   found-in: [vampires-dawn-tradan-hangs-on-arriving-from-the-start]
   relates: [zounds-the-dreams-fog-is-not-shown]
+  found: [a-veil-s-black-takes-a-brightening-tint, vampires-dawn-clouds-over-a-panorama-still-hide-the-map]
 ---
 
 Seen by Carpintero on 2026-11-22, taking captures for
@@ -290,3 +291,89 @@ the veil's colours took the screen's tint, which RM2k 2000 does not give a
 picture (easyrpg's `affected_by_tint` is off by default). Left as a loss:
 under a tint that brightens, the black where the map draws nothing
 brightens too —Zounds' dream comes out some 16 levels of 255 lighter—.
+
+### 2026-11-29, Mulita: built, tested, to testing
+
+#### What there is
+
+* **the-advocate**, `mulita-tradan-clouds`: `2682b9fc` the veil (the
+  converter's `veil_for_map`, Wally's `veil_way` and `veil_panorama`,
+  `OP_VEIL` = **0x5D**, the runtime's `veil.s` in `FAR4`, the hooks in
+  `pano.s`, `picture.s`, `picture_far.s`, `message_place.s`, `vblank.s`
+  and `tint.s`), `63f837bb` a veil's map fusing from past 1024 tiles and
+  in steps of eight, `c370ca24` a map with its own panorama keeping its
+  clouds as a big picture.
+* **the ports**, `mulita-tradan-clouds`: `df7e3776` the tests
+  —`test_tradan_shows_the_town_under_its_drifting_clouds`, new, and the
+  dream's golden in `test_the_dream_turns_switch_47_on_and_goes_back_to_the_room`—,
+  `cb00a51e` the three new goldens, in their own commit.
+* **the book**, `mulita-tradan-clouds`: [What a veil does not
+  model](https://lautarodragan.github.io/the-advocate-docs/divergences/what-a-veil-does-not-model.html),
+  the large pictures' page and `internals/vram.md` pointing to it, and
+  both ports' Known issues: Tradan's line replaced, Zounds' "no fog"
+  replaced, one more for the eight maps below.
+
+#### What is seen
+
+Captures against RPG_RT under Wine, with a README:
+`/shared/captures/2026-11-28-tradan-clouds/built/`. Tradan's clouds
+drift over the town at 50 %; the hero walks under the tree's crown and
+is covered by whole 8x8 cells; a message box comes out as it is over
+the clouds. The losses are shown, not described: a throwaway fork of
+map 435 (never committed) with the cloud loop and a picture at
+transparency 50 —the picture and the hero's feet in the poisoned water
+lose their blend while the clouds are up—.
+
+**The same clouds are a veil on 33 more of Vampires Dawn's maps**
+—forests, deserts, shrines, houses; 18 of them wave in RM2k and go still
+here—, which until now showed only clouds while they were up. **Eight
+more** (8, 11, 12, 121, 128, 134, 135, 136) show them over a panorama of
+their own, which takes the veil's layer: they keep the big picture, the
+map hidden, as before. A question for taro in the draft
+[`vampires-dawn-clouds-over-a-panorama-still-hide-the-map`](vampires-dawn-clouds-over-a-panorama-still-hide-the-map.md).
+
+**Zounds' fog** is a veil too: `fog2` at 110 %, half, reddish, still
+(RM2k waves it), and a bit lighter around the corridor under the dream's
+tint, draft
+[`a-veil-s-black-takes-a-brightening-tint`](a-veil-s-black-takes-a-brightening-tint.md).
+Its draft goes to `testing` with this.
+
+#### Measured
+
+* **Frames**: on Tradan, 600 ticks in 600 frames standing and pacing
+  under the tree, the same with the veil's code turned off by poke.
+* **VRAM**: Tradan goes from "window+bg" (background 480, layer above
+  128) to the panorama's "ceiling" layout: background 448 —440 used,
+  605 distinct cells fused, where it fused 263 into 480—, the clouds 249
+  4bpp tiles (7.8 KB) at `$6800`, their 64x29 tilemap where the layer
+  above's was.
+* **ROM**: bank 0 97 bytes less (`op_veil`, the blend's call and the
+  untinted palette's copy), `FAR4` 714, `FAR2` 31, bank 1 8, `FAR3` 4;
+  far RAM 51 bytes. Vampires Dawn's data banks were already full: its
+  `.msu` grows 202,752 bytes (35,837,696 to 36,040,448). Zounds takes one
+  more data bank (50 free of 126), its `.msu` the same.
+* **The other games**: their `mapdata.inc` byte for byte equal to main's
+  build, and `event_opcodes.inc` only with `OP_VEIL` and its dispatch
+  entry; their ROMs move by `op_veil` in bank 0, which skips its
+  operands. ABL's `abl.sfc` `e975ee9ea8a8165d…` (sha256).
+* **Cores**: snes9x and bsnes differ on Tradan's veil by one 5-bit step
+  on 6408 pixels, the colour math's rounding; nothing larger.
+
+#### Run
+
+`just test` and `just rust-test` in the-advocate (then `crate-test`
+again for convert and wally after the last changes): green. The ports'
+`just boot`: 208 passed, and the two new tests red only for their missing
+goldens, which are in; green after. ABL's `just tests`: 1625 passed, 2
+skipped.
+
+**What the suite does not cover**: the veil under a big picture shown on
+its map, a battle on a veil map and back, a saved game loaded on one, a
+window without its background over a veil, and `ShowWindow`'s windows
+over one —read from the code, not run—; and the 33 other Vampires Dawn
+maps, looked at in two captures (179 and 380), not against the original.
+
+#### To install when merging
+
+`just install advocate wally convert`: `rm2k-snes-events`, `-convert`,
+`-mapdata`, `-bytecode` and Wally changed, all compiled into those.

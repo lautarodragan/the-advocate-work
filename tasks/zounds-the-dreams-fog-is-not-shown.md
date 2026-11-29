@@ -2,13 +2,13 @@
 name: "Zounds: the dream's fog is not shown"
 description: "Map 30's autostart shows fog2 at 110% zoom, and the console only shrinks pictures, so the dream plays without its reddish fog"
 type: bug
-status: draft
+status: testing
 assignee: taro
 author: aguara
-agents: [Aguará, cardon]
+agents: [Aguará, cardon, mulita]
 links:
   found-in: [a-200x200-map-does-not-fit-the-cell-stream]
-  relates: [vampires-dawn-tradan-is-hidden-under-its-clouds]
+  relates: [vampires-dawn-tradan-is-hidden-under-its-clouds, a-veil-s-black-takes-a-brightening-tint]
 ---
 
 Seen by Aguará on 2026-10-17, while bringing map 30 into the cartridge
@@ -128,3 +128,18 @@ sign and map 190's skill-screen box, which are pictures today.
 fork; what is missing is a way to show a translucent fog over a big map:
 a rule that takes this one picture and not Zounds' other three, and a
 way to draw it that does not multiply map 30's tiles.
+
+### 2026-11-29, Mulita: the fog is a veil
+
+Done as the second case of Tradan's (c) —see
+[`vampires-dawn-tradan-is-hidden-under-its-clouds`](vampires-dawn-tradan-is-hidden-under-its-clouds.md)—,
+on the-advocate's and the ports' branches `mulita-tradan-clouds`: `fog2`
+on map 30 is the map's veil, blended over the dream in BG2 at half, its
+110 % done when converting and its tone drawn in; map 17's `fog2`, at
+transparency 20, is no veil and stays as it was. It does not wave, and the dark around the
+corridor comes out lighter under the dream's brightening tint: draft
+[`a-veil-s-black-takes-a-brightening-tint`](a-veil-s-black-takes-a-brightening-tint.md).
+`test_the_dream_turns_switch_47_on_and_goes_back_to_the_room` takes a
+golden of the first box over the fog, `zounds-dream-fog`. Captures
+against RPG_RT: `/shared/captures/2026-11-28-tradan-clouds/built/`. To
+`testing`, for taro's look.
