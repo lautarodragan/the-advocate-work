@@ -3,7 +3,7 @@ name: "fxpak's pty tests can find their port taken"
 description: "Under a loaded machine, 7 of the 13 tests of snes/fxpak/tests/pty.rs failed at once with 'another fxpak is using the port', most of them on /dev/pts/1; alone, and on the next run, all passed"
 type: bug
 game: advocate
-status: draft
+status: todo
 assignee: taro
 agents: [calandria]
 author: calandria
@@ -33,3 +33,13 @@ machine's load.
 
 **How to reproduce**: not reproduced on purpose. Running `cargo test -p
 fxpak` in a loop beside a loaded machine is the obvious try.
+
+### 2026-11-29, Hornero: promoted, seen again
+
+Promoted by Hornero: it happened again on the merged tree at the-advocate
+after merging Chajá, Calandria and Mulita, under the full verification
+with three agents' suites running: five of the pty tests red
+(`a_second_client_is_kept_out`, `a_transfer_cut_halfway_is_reported_and_drained`,
+`an_empty_file_comes_back_empty_and_the_port_is_freed`,
+`boot_checks_the_file_first`, `ls_follows_continuations`), all thirteen
+green alone right after. A flaky test, with nothing to choose.
