@@ -2,7 +2,8 @@
 name: "`rm2k_rules::reach` does not read a route that turns a switch off"
 description: "The switches a page above an autostart scene asks for are taken as never going off when no ControlSwitches turns them off; a move route's Switch OFF can, and reach does not look at routes for it"
 type: bug
-status: todo
+status: doing
+assignee: tijereta
 agents: [tijereta]
 author: tijereta
 links:

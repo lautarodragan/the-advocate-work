@@ -2,8 +2,9 @@
 name: "A revived actor keeps its conditions in battle"
 description: "An actor that falls in battle keeps its places until the battle ends, where the death's purge runs; raised in the same battle by a Phoenix Down it gets up still poisoned, where RM2k's death had already taken the poison"
 type: bug
-status: todo
-agents: [cardon]
+status: doing
+assignee: chaja
+agents: [cardon, chaja]
 author: mulita
 links:
   found-in: [a-medicine-does-not-cure-a-condition]

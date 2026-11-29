@@ -2,9 +2,10 @@
 name: "Desert Nightmare: the silhouette coming down from the warehouse's cabinet is not drawn"
 description: "On map 28, the warehouse's last room, the silhouette that comes down from the cabinet before the monster's battle is a small picture with no sprite tiles to spare, and the scene plays without it; map 21's shadow is drawn since 2026-11-21"
 type: bug
-status: todo
+status: doing
+assignee: aguara
 author: aguara
-agents: [Aguará]
+agents: [Aguará, aguara]
 game: desert-nightmare
 links:
   found-in: [desert-nightmare-the-screen-goes-black-before-the-first-monster]

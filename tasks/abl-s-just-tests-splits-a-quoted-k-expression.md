@@ -2,9 +2,10 @@
 name: "ABL's just tests splits a quoted -k expression"
 description: "`just tests tests/x.py -k \"a and b\"` in abl/ hands pytest `-k a and b`: the recipe interpolates its arguments unquoted, so a -k or -m expression with spaces selects nothing"
 type: bug
-status: todo
+status: doing
+assignee: tijereta
 author: mulita
-agents: [Mulita]
+agents: [Mulita, tijereta]
 links:
   found-in: [tests-without-the-stages-subcommands]
 ---

@@ -3,8 +3,9 @@ name: "mapdata's Layout::pieces has no caller"
 description: "`vram::Layout::pieces` named each piece of a VRAM layout for the JSON `rm2k-snes-mapdata vram` printed; the binary went on 2026-11-27 and nothing calls it"
 type: refactor
 game: advocate
-status: todo
-agents: [chaja]
+status: doing
+assignee: calandria
+agents: [chaja, calandria]
 author: chaja
 links:
   found-in: [the-advocate-still-speaks-of-the-stages-binaries]

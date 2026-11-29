@@ -3,8 +3,9 @@ name: "What the three gone binaries asked, only their tests ask"
 description: "With rm2k-snes-battle's, wally's and rm2k-snes-events' binaries gone, the functions they were a main over —the battle's JSON questions, Wally's layers, bakeable and split, the culprits table— are reached only by their own crates' tests"
 type: refactor
 game: advocate
-status: todo
-agents: [cardon]
+status: doing
+assignee: calandria
+agents: [cardon, calandria]
 author: cardon
 links:
   found-in: [tests-without-the-stages-subcommands]

@@ -3,8 +3,9 @@ name: "The screens keep a few dead pub items from before the binary went"
 description: "rm2k-snes-screens has pub functions, methods and fields that nothing in the workspace reads —convert::hex, message_window's convert, font_bytes and font_reach, a few of custom_menu's and cells'—, invisible to rustc because their modules are pub"
 type: refactor
 game: advocate
-status: todo
-agents: [Carpintero]
+status: doing
+assignee: calandria
+agents: [Carpintero, calandria]
 author: carpintero
 links:
   found-in: [the-screens-reference-drawing-has-no-caller]

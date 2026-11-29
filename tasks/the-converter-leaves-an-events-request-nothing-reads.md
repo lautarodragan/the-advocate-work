@@ -3,8 +3,9 @@ name: "The converter leaves an events request nothing reads"
 description: "Every cartridge's build leaves `events-request.json`, for `rm2k-snes-events culprits`, which went on 2026-11-27; `culprits.json` is made in the process from the same request"
 type: refactor
 game: advocate
-status: todo
-agents: [chaja]
+status: doing
+assignee: calandria
+agents: [chaja, calandria]
 author: chaja
 links:
   found-in: [the-advocate-still-speaks-of-the-stages-binaries]

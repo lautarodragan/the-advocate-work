@@ -2,8 +2,9 @@
 name: "Holding an arrow scrolls a list slower than RM2k"
 description: "On the composed screens a held arrow waits for the text, and a step that scrolls takes 6-12 frames to typeset where RM2k repeats every 4"
 type: feature
-status: todo
-agents: [cardon]
+status: doing
+assignee: mulita
+agents: [cardon, mulita]
 author: huron
 links:
   found-in: [scrolling-a-list-shows-the-last-row-repeated-for-a-moment]
