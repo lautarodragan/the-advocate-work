@@ -276,3 +276,17 @@ building it, so that a cut leaves it readable:
   opaque while it is up; every sprite —small pictures, rain, timer—
   under the veil; 50 % instead of RM2k's percentage; the map's tint goes
   over the veil's colours too.
+
+### 2026-11-28, Mulita: the veil works on Tradan and on Zounds' dream
+
+Built as planned, on one-map scratch cartridges of each game (not
+committed): `cloudsky` drifts over Tradan, blended, and the message
+window comes out as it is on its lines; Zounds' `fog2` (map 30, at 110 %,
+50, reddish, with a wave) is a veil too, still. Found and fixed on the
+way: the ground's fusion counted only the layer below, so a veil's map
+was fused to 117 tiles —it flattens before fusing now—; it took the
+worst conversion's layouts and left Tradan's ground at 384 where 448 fit;
+the veil's colours took the screen's tint, which RM2k 2000 does not give a
+picture (easyrpg's `affected_by_tint` is off by default). Left as a loss:
+under a tint that brightens, the black where the map draws nothing
+brightens too —Zounds' dream comes out some 16 levels of 255 lighter—.
