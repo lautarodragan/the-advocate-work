@@ -2,8 +2,8 @@
 name: "Still events into the background on a map with a panorama"
 description: "posed_events skips every map whose panorama is seen —baked, mode 3, flattened, mode 1—; in A Blurred Line that alone keeps 62 candidate events on 13 maps objects, Linkage Block's fading screens among them"
 type: feature
-status: doing
-assignee: aguara
+status: testing
+assignee: taro
 author: cardon
 agents: [Cardón, Aguará]
 links:
@@ -261,3 +261,7 @@ Captures, before and after, in
 ROM —the golden of 175 is a single pose, and map 3's capture is not in
 the suite—, and the baked path with substitution rows, which refuses on
 purpose and no game reaches.
+
+### 2026-11-28, Hornero: to testing
+
+Merged and delivered earlier today; it was left in `doing` by mistake.
