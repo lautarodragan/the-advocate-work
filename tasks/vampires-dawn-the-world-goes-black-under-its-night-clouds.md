@@ -2,9 +2,9 @@
 name: "Vampires Dawn: the world goes black under its night clouds"
 description: "Since the big picture under the one shown (Aguará, 2026-11-29), the world's parallel page that fades picture 19, Night1, in from transparency 100 to 60 and out again puts it up as a big picture: the map is replaced by clouds over black about three quarters of the time"
 type: bug
-status: draft
-assignee: taro
-agents: [cardon]
+status: doing
+assignee: mulita
+agents: [cardon, mulita]
 author: cardon
 links:
   relates: [vampires-dawn-clouds-over-a-panorama-still-hide-the-map, vampires-dawn-s-world-grid-does-not-fit-in-wram]
@@ -74,3 +74,12 @@ some 40 % of the time instead of 75 %.
 **Recommendation**: (a), Cardón's too: the veil already does this for
 Tradan, and the clouds stay. Until it lands, the world's test captures its
 "up" golden inside a cloud pass and is red.
+
+### 2026-11-29, Hornero: (a), to Mulita
+
+taro, in the chat:
+
+> Dale! Marcalo y pushealo así, y arrancá con (a)
+
+The world's test is a strict xfail meanwhile (ports, linked to this task).
+(a) goes to Mulita, who built the veil for Tradan.
