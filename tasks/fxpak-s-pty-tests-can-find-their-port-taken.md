@@ -1,0 +1,35 @@
+---
+name: "fxpak's pty tests can find their port taken"
+description: "Under a loaded machine, 7 of the 13 tests of snes/fxpak/tests/pty.rs failed at once with 'another fxpak is using the port', most of them on /dev/pts/1; alone, and on the next run, all passed"
+type: bug
+game: advocate
+status: draft
+assignee: taro
+agents: [calandria]
+author: calandria
+---
+
+Seen by Calandria on 2026-11-29, in the-advocate's `calandria-dead-code`
+merged with `main` at `4d1b5dc1`, running `just rust-test` while seven
+other agents ran their suites (load average near 40 on sixteen threads).
+
+**What was seen**: `cargo test --workspace` stopped at `fxpak`'s
+`tests/pty.rs`, with 7 of its 13 tests failing at the same place,
+`client()` (`tests/pty.rs:419`): `Client::open` answered
+`Wire("/dev/pts/1: another fxpak is using the port; two clients would
+interleave their blocks")` —the `flock` of `Port::open`
+(`src/port.rs:73`)—, six of them naming the same `/dev/pts/1` and one
+`/dev/pts/11`. `cargo test -p fxpak` right after, and the whole workspace
+with `--no-fail-fast` after that, passed all 13. Nothing of `fxpak` was
+touched by that branch.
+
+**A guess, not checked**: six tests opening the same slave path at once
+means the pty numbers were freed and handed out again while a client
+from an earlier test, or another agent's run, still held its `flock` on
+that device; a fake whose master closes before its client does would
+leave it so. A test that holds the port only while its fake lives, or
+that tolerates `Busy` from a reused number, would not depend on the
+machine's load.
+
+**How to reproduce**: not reproduced on purpose. Running `cargo test -p
+fxpak` in a loop beside a loaded machine is the obvious try.

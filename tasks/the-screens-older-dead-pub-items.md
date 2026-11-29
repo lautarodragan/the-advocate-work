@@ -3,8 +3,8 @@ name: "The screens keep a few dead pub items from before the binary went"
 description: "rm2k-snes-screens has pub functions, methods and fields that nothing in the workspace reads —convert::hex, message_window's convert, font_bytes and font_reach, a few of custom_menu's and cells'—, invisible to rustc because their modules are pub"
 type: refactor
 game: advocate
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [Carpintero, calandria]
 author: carpintero
 links:
@@ -63,3 +63,27 @@ changes.
 Promoted by Hornero: reproduced with the steps above, dead code is debt
 with no doubt about the fix, nothing seen or heard changes, and the task
 says what to do.
+
+### 2026-11-29, Calandria: deleted, three kept
+
+In the-advocate's `calandria-dead-code` (`005edf23`). The reproduction
+named eleven; each was checked by `grep` over the workspace, since its
+roots were only the converter's calls through `stage` and a few names:
+
+* **Gone**: `convert::hex`; `message_window::convert`, `font_bytes` and
+  `font_reach` —the two tests that called the plain forms call
+  `convert_with(.., None)` and `font_bytes_with(.., &[])`, which is what
+  they were—; `Menu::befores`, `variables` and the field
+  `replaces_common` —the converter reads all three from the menu's TOML
+  in its own `settings.rs`; the file's `replaces_common` is still held to
+  be a number, so a wrong menu file is refused as before—;
+  `FaceSide::ALL`; `Counts::get` and `contains`. `git log -S` shows each
+  left behind by a refactor that moved its users to a sibling.
+* **Kept**: `custom_menu::Built::layouts`, which the emission reads
+  (`mapdata/src/emit/custom_menu.rs`) —the reproduction's roots did not
+  include mapdata—; `FaceSide::None` and `Left`, which only a unit test
+  builds but which name the cartridge's three `MSG_FACE_DRAW` values
+  `choice_bar` answers for; and both `is_empty`, as the task said.
+
+Verification, with the round's, in
+[`mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code`](mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code.md).

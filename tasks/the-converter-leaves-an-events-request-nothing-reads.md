@@ -3,8 +3,8 @@ name: "The converter leaves an events request nothing reads"
 description: "Every cartridge's build leaves `events-request.json`, for `rm2k-snes-events culprits`, which went on 2026-11-27; `culprits.json` is made in the process from the same request"
 type: refactor
 game: advocate
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [chaja, calandria]
 author: chaja
 links:
@@ -35,3 +35,17 @@ Nothing seen or heard changes.
 ### 2026-11-28, Hornero: promoted to todo
 
 Promoted by Hornero: code debt, verified: its only reader, `rm2k-snes-events culprits`, went on 2026-11-27; the fix is not writing it, every ROM the same; nothing seen changes.
+
+### 2026-11-29, Calandria: the file goes
+
+Decided as Hornero promoted it: `events-request.json` is no longer
+written, in the-advocate's `calandria-dead-code` (`1e0a6c78`). Nothing
+reads it —`grep` over the-advocate, the ports and the book finds it only
+in two dated researches of the book, which are snapshots—, and what a
+person wanted from it, what the compiler was asked, is rebuilt from the
+dump and the project file by any build. `keep_request` was then only the
+switch for `culprits.json`, so it is `culprits_to`, that file's own path,
+and `keep` goes. The order of `Asked`'s fields stays: it is part of the
+conversion cache's key now and nothing else, which `request.rs` says.
+Verification, with the round's, in
+[`mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code`](mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code.md).
