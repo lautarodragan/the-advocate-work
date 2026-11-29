@@ -657,7 +657,8 @@ def "main html" [
 # and `all` last—, and one per type, game and author —the most used first
 # over every task, so that the order does not jump when the state changes;
 # counted in the default state, the one the page shows first; `none` last
-# for the tasks that name no game or author—. In the page as it is served,
+# for the tasks that name no game or author, labelled `unset` so that it
+# does not read as "no filter", which is `all`'s (taro's, 2026-11-28)—. In the page as it is served,
 # so that they are there on the first paint and nothing moves when the
 # script arrives.
 def filters_html [states: list, default: string] {
@@ -671,11 +672,11 @@ def filters_html [states: list, default: string] {
   }
   let games = [all] | append ($tasks | get games | flatten | by_use) | append [none] | each { |g|
     let n = match $g { all => ($shown | length), none => ($shown | where { $in.games | is-empty } | length), _ => ($shown | where { $g in $in.games } | length) }
-    filter_button game $g ($g | game_label) $n ($g == all) true
+    filter_button game $g (if $g == none { 'unset' } else { $g | game_label }) $n ($g == all) true
   }
   let authors = [all] | append ($tasks | get author | where $it != "" | by_use) | append [none] | each { |a|
     let n = match $a { all => ($shown | length), none => ($shown | where author == "" | length), _ => ($shown | where author == $a | length) }
-    filter_button author $a $a $n ($a == all) true
+    filter_button author $a (if $a == none { 'unset' } else { $a }) $n ($a == all) true
   }
   [
     (filter_row filters "Filter by status" $status)

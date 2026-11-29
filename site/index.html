@@ -376,7 +376,7 @@
     const narrowing = was && was.q && q.startsWith(was.q) && was.status === status
       && was.type === type && was.game === game && was.author === author && was.waiting === waiting;
     press();
-    if (!was || was.status !== status) recount();
+    if (!was || was.status !== status || was.type !== type || was.game !== game || was.author !== author) recount();
     const candidates = narrowing ? visible : tasks;
     visible = [];
     const shown = new Set();
@@ -404,23 +404,50 @@
     highlight(narrowing ? was.q : '');
   }
 
-  // The counts of the types, games and authors, in the chosen state —the
-  // states' own are the totals the build wrote—, in one pass.
+  // The counts, top down (taro's, 2026-11-28): each row's counts are the
+  // tasks the rows above it let through, so a button says how many would
+  // show if pressed, the rows below left as they are. The state's are the
+  // totals the build wrote; the types' are in the chosen state; the games',
+  // in it and the chosen type; the authors', in those and the chosen game;
+  // and "waiting for you", which sets the state to `all`, in the chosen
+  // type, game and author. The search does not count: the numbers would
+  // jump on every key.
   function recount() {
     const n = {type: {all: 0}, game: {all: 0, none: 0}, author: {all: 0, none: 0}};
     const add = (o, k) => o[k] = (o[k] || 0) + 1;
+    let w = 0;
     for (const t of tasks) {
+      const ofType = type === 'all' || t.type === type;
+      const ofGame = game === 'all' || (game === 'none' ? t.games.length === 0 : t.games.includes(game));
+      const ofAuthor = author === 'all' || (t.author || 'none') === author;
+      if (ofType && ofGame && ofAuthor && t.el.hasAttribute('data-waiting')) w++;
       if (status !== 'all' && t.status !== status) continue;
-      n.type.all++; n.game.all++; n.author.all++;
-      add(n.type, t.type);
+      n.type.all++; add(n.type, t.type);
+      if (!ofType) continue;
+      n.game.all++;
       if (t.games.length === 0) n.game.none++;
       for (const g of t.games) add(n.game, g);
-      add(n.author, t.author || 'none');
+      if (!ofGame) continue;
+      n.author.all++; add(n.author, t.author || 'none');
     }
     for (const [nav, key] of rows.slice(1)) for (const b of nav.children) {
       const c = n[key][b.dataset[key]] || 0;
       b.lastChild.textContent = c;
       b.classList.toggle('empty', c === 0);
+    }
+    waitingButton.lastChild.textContent = w;
+  }
+
+  // Each row scrolled sideways so that its pressed button is in sight: a
+  // filter chosen off the edge, kept in the URL, hid tasks with nothing on
+  // screen saying so (taro's, 2026-11-28). Only the row moves, not the page.
+  function reveal() {
+    for (const [nav] of rows) {
+      const b = nav.querySelector('[aria-pressed="true"]');
+      if (!b) continue;
+      const r = nav.getBoundingClientRect(), q = b.getBoundingClientRect();
+      if (q.right > r.right) nav.scrollLeft += q.right - r.right;
+      else if (q.left < r.left) nav.scrollLeft -= r.left - q.left;
     }
   }
 
@@ -609,6 +636,7 @@
     showSelection();
     // A search the browser restored on a reload counts as one typed.
     if (root.classList.contains('pending') || search.value.trim()) apply();
+    reveal();
     openHash();
     window.addEventListener('hashchange', openHash);
   });
