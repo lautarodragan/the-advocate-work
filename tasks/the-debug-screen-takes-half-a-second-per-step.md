@@ -2,9 +2,9 @@
 name: "The debug screen takes half a second per step"
 description: "Each step that changes the debug screen's list shows whole some 30 to 42 frames after the press, measured in the suite's snes9x, and taro feels the lag on every input; in Mednafen and on the FX Pak each letter its font cache misses is also a seek in the .msu, not measured"
 type: perf
-status: doing
+status: testing
 author: hornero
-assignee: Mulita
+assignee: taro
 agents: [Mulita]
 ---
 
@@ -445,3 +445,176 @@ tests and the probe, not the suite, and no other port's screen.
 ### 2026-11-28, Hornero: to doing, (a)+(b), Mulita
 
 taro chose (a)+(b); the FX Pak is taro's, after.
+
+### 2026-11-28, Mulita: (a)+(b) built
+
+Branches `mulita-debug-speed-ab` from the-advocate 7e13f372 and the ports
+1d98b3c6.
+
+**(a), mergeable**, `runtime/text_layer.s`, all of it under `.if
+::DEBUG_SCREEN` with the old code in the `.else`, so a cartridge without
+the screen assembles what it did:
+
+* two wide stages; the quads waiting to go up are a list of their own in
+  the screen's WRAM, `TL_HI_LIST`, each with its source in its row's
+  stage, so a row finishes while the last one's still go up and nothing
+  in bank 1 waits for it;
+* `tl_hi_hold`, in `FAR4` (see below): a row does not start while the quads of the
+  row before the last are listed —it would clear their stage— nor from
+  line 120;
+* 12 quads a vblank;
+* bank 1: the old four instructions of the wide mode's wait in `tl_step`
+  are now a `jsl` to `tl_hi_hold`, one byte more, and the `cmp #$FFFF`
+  after it an `inc a`, two less: **bank 1 has one byte more free** (1,044
+  → 1,045 in ABL's `release`), and the 256-wide screens run one cycle
+  less there.
+
+**(b)**, `rm2k-snes-screens`' `debug_screen.rs` writes, after each page's
+names, each range's block: the letter-phases the screen composes for it
+—its list's numbers, names and both `[ON]` and `[OFF]`, by how often,
+then its page's ranges' labels— and those letters precomposed; the page's
+names get a table of where each block is. The state's page gets a block
+too, and its names come from the converter now (`STATE_SWITCHES` and
+`STATE_COUNTS`, `DBG_STATE_NAME_k` in `debug_switches.s`): without it, a
+step into that page was worse in Mednafen than before. `block_load`, in
+the runtime, reads a range's block with one seek into the cache from its
+first slot —past `DBG_BSLOTS` it goes on into the ring, which keeps 32
+slots for what the blocks do not hold: a variable's value—, before
+`compose`. ABL: 168 letter-phases in the largest block, 137 slots.
+
+A new Rust test, `a_range_s_block_holds_the_letters_its_step_composes`.
+Two new ROM tests in ABL's `test_debug_screen_golden.py`, **red at
+7e13f372** (global tools, the ports at 1d98b3c6):
+`test_a_step_shows_whole_in_what_it_measured` ("a range step took 35
+frames to show whole, more than 26") and
+`test_a_step_reads_its_letters_with_one_seek`, on the audited bsnes's
+MSU-1 log ("down seeked the .msu 35 times, where 1 read what it shows").
+
+### 2026-11-28, Mulita: before and after, Mesen2 and Mednafen
+
+ABL's `release`, before = the-advocate 7e13f372 with the global tools,
+after = the branch's. The same steps on both: open, three range steps,
+three flips right, two left, left into the state's page, left into the
+variables', two range steps there, left, a range step, into the list, two
+steps down it, B. Frames from the press to the screen whole.
+
+**Mesen2** (the probe's `test_seeks_mesen2`: the harness's Mesen2 core,
+counting `dbg_seek`'s entries):
+
+| step | before: frames, seeks | after: frames, seeks |
+|---|---|---|
+| open (A) | 27, 129 | 26, 4 |
+| range steps | 36, 35, 36 / 35, 30, 54 | 23, 23, 25 / 1, 1, 1 |
+| flips right | 54, 53, 55 / 85, 72, 81 | 32, 34, 35 / 2, 3, 11 |
+| flips left | 54, 54, 54 / 48, 58, 59 | 34, 32, 33 / 3, 2, 2 |
+| into the state's page | 21, 10 | 15, 2 |
+| into the variables' | 30, 29 | 21, 4 |
+| variables' range steps | 15, 15 / 2, 1 | 14, 14 / 1, 1 |
+| a variables' flip | 48, 57 | 27, 3 |
+| a range step after it | 31, 33 | 21, 1 |
+| list steps (A, down, down, B) | 4 each, 0 | 4 each, 0 |
+
+**Mednafen** (snes_faust, on Xvfb, `med-steps2.txt`; a range step's or
+the state page's bar marks its press, the rest placed from the script's
+timing fitted on those, ±5 frames):
+
+| step | before | after |
+|---|---|---|
+| range steps | 133, 117, 186 | 20, 20, 23 |
+| flips right | 288, 264, 282 | 30, 34, 59 |
+| flips left | 179, 219, 221 | 36, 35, 35 |
+| into the state's page | 52 | 26 |
+| into the variables' | 121 | 28 |
+| variables' range steps | 14, 14 | 13, 12 |
+| a variables' flip | 218 | 27 |
+| a range step after it | 126 | 19 |
+| list steps | 3 | 3 |
+
+**Better in every step, in both.** The third flip right is the page whose
+block does not fit the cache —9 letters through the ring, 59 frames in
+Mednafen against 282—. The list's steps never read the `.msu`, so they
+did not move.
+
+### 2026-11-28, Mulita: nothing outside the screen changes, shown
+
+* **A cartridge without the debug screen is byte for byte what it was**:
+  the test game's, built with the tools at 7e13f372 (a detached worktree,
+  the global `advocate`) and with the branch's, `SOUNDFONT=FluidR3_GM.sf2
+  just -f test-game/justfile cartridges` in each: `release` and
+  `test-vblank` (`DEBUG_SCREEN = 0`), the `.sfc` and the `.msu`,
+  identical.
+* **A cartridge with it**: every byte that differs outside the debug
+  screen's code and the wide mode's is an address of something that
+  moved, the header's checksum or the `.msu` region's signature.
+  `reloc.py` (in `~/scratch/mulita/debug-speed/`) walks every label of
+  both builds' `.sym`, from one label to the next, and accepts a
+  differing byte only inside a 24-, 16- or 8-bit operand naming the same
+  label in both; the routines of `debug_screen.s` and `debug_switches.s`,
+  the wide mode's and `tl_step` are left out. ABL's `release`: 12,137
+  labels compared, 1,135 moved, nothing unexplained but `ARAM_END + 28`
+  —an equate that falls on the header's checksum— and the spans of the
+  last label before the free space of `FAR3` and of `FAR4`, which the new
+  code shortened: `tl_paint_hi`, the last in `FAR4`, is its same 1,247
+  bytes. The test game's `test-lint`, which carries the screen: the same.
+* The room, each game's `release` against the main checkout's build at
+  7e13f372 (`space.json`): bank 1 one byte more free in all nine; `FAR3`
+  186 bytes less and `FAR4` 320 less in all nine; bank 0, `$C0` and far
+  RAM the same. The tightest `FAR3` now: Desert Nightmare's, 190 bytes
+  —see below—, then Zounds', 705.
+
+### 2026-11-28, Mulita: Desert Nightmare's FAR3, and the verification
+
+`just boot` refused Desert Nightmare: `FAR3` overflowed by 130 bytes
+(376 free at 7e13f372, and the change put 506 there). `tl_hi_hold` and
+the debug build's `tl_dma_quads` went to `FAR4` —both are entered with
+`jsl` and read everything long or through the text layer's data bank—:
+6178d637. ABL's ROM changed with it, so the probe ran again: the same
+frames and seeks on Mesen2, and in Mednafen the same within three
+frames (range steps 20, 20, 23; flips 30, 35, 60 and 36, 33, 36; the
+state's page 23; the variables' 25, 13, 13, 25, 19).
+
+**`.msu` growth**, each game's `release` against the main checkout's
+build at 7e13f372:
+
+| game | before | after | grows |
+|---|---|---|---|
+| A Blurred Line | 8,068,096 | 9,676,032 | 1,607,936 |
+| The Book of Three | 2,973,440 | 3,425,024 | 451,584 |
+| Desert Nightmare | 8,753,664 | 9,721,344 | 967,680 |
+| Doom's 2 | 1,934,592 | 2,145,024 | 210,432 |
+| El Dorado | 1,166,848 | 1,474,304 | 307,456 |
+| The Frozen World | 4,378,112 | 6,350,080 | 1,971,968 |
+| Sunset over Imdahl | 2,056,192 | 2,280,960 | 224,768 |
+| Vampires Dawn | 33,811,712 | 35,838,720 | 2,027,008 |
+| Zounds | 5,554,944 | 6,234,624 | 679,680 |
+
+The largest block, in letter-phases, against the cache's 137 slots: ABL
+168, The Book of Three 155, Desert Nightmare 136, Doom's 2 120, El
+Dorado 132, The Frozen World 165, Sunset 163, Vampires Dawn 141, Zounds
+139. Where a block does not fit, its least composed letters go through
+the ring, as ABL's third page does (nine).
+
+**Verified on the branches** (main had not moved in any repo; tools
+`just install-local .local-tools advocate` from 6178d637):
+
+* ABL's `just tests`: 1,625 passed, 2 skipped; no golden moved.
+* `just boot` at the ports' root, the nine games: 209 passed.
+* the-advocate: `just test` 31 passed; `just rust-test` green; `just
+  lint` green (`lint-runtime` with `SOUNDFONT=FluidR3_GM.sf2`); `just
+  test-game` 235 passed, 6 skipped.
+
+**Not covered**: the FX Pak —taro's, next—; Mednafen's page flips are
+placed by the script's timing, ±5 frames; no test runs a block that the
+`.msu` does not deliver in time (the cache keeps what it had and the
+letters go through the ring); `test_a_step_reads_its_letters_with_one_seek`
+counts seeks on bsnes, where they are instant, and not their time.
+
+**Branches**, `mulita-debug-speed-ab`:
+
+* the-advocate: 2bf1f6c5 (a), 128f8eab (b), 6178d637 (`FAR4`);
+* the-advocate-ports: 70b43d60, the two tests;
+* the-advocate-docs: 29c966a, `internals/the-msu-file.md` and
+  `internals/the-pause-menu.md`.
+
+**To install when merging**: `just install advocate`. Every game's `.msu`
+changes with its `.sfc`: they go together.
