@@ -241,3 +241,38 @@ taro chose (c) and asked for it next; it starts after Cardón's Adeleine restart
 ### 2026-11-28, Hornero: to doing, Mulita
 
 Adeleine's restarts are in main (the-advocate 3171d9e3), so (c) starts from there, as taro asked.
+
+### 2026-11-28, Mulita: (c) as a feature, the plan
+
+From the-advocate `3171d9e3`, the ports `bd460737`, the book `c68e488`;
+branches `mulita-tradan-clouds` in the three. What I am building, before
+building it, so that a cut leaves it readable:
+
+* **A veil**: a big picture that goes with the screen, translucent (25
+  to 75, the console's half), opaque in every pixel, covering the whole
+  screen wherever its map's commands put it, shown and moved by constants
+  —still, or sliding— on a map with no panorama of its own and no
+  `ChangePBG`. The converter picks it (`veil_for_map` in
+  `pictures.rs`), one per map, and it leaves the big pictures.
+* **In Wally it is the map's panorama in mode 3, flattened**: the
+  picture scaled to the console's screen as a big picture is, each side
+  rounded up to a cell, both axes looping so the whole picture is
+  carried; the map's layers drawn over black, so BG1 is opaque and the
+  veil, behind it, is never seen while it is not up; and what the map
+  draws above the hero raised to BG1's priority 1, as "flattened" does.
+  The layouts, the record, the ring and its loading are the panorama's.
+* **In the runtime**, `veil.s`: `OP_VEIL` (0x5D, the next free one:
+  show, move, erase), the veil's scroll as BG2's —with a 16.16 move so a
+  600-frame `MovePicture` fits—, which `pano_where` answers instead of the
+  parallax when the record says veil (bit 3 of its flags). While it is
+  up, BG2 alone on the main screen, the map and the characters on the
+  subscreen, and add-and-halve on BG2; on the message window's lines
+  HDMA channel 4 puts the main screen back and empties the subscreen, so
+  the colour math adds the black fixed colour without halving: nothing.
+  Channel 4 is the big picture's wave, which a map with its veil up does
+  not show.
+* What it loses, to show: the hero hidden by whole 8x8 cells under
+  roofs and trees; the translucent small pictures and the bush's feet
+  opaque while it is up; every sprite —small pictures, rain, timer—
+  under the veil; 50 % instead of RM2k's percentage; the map's tint goes
+  over the veil's colours too.
