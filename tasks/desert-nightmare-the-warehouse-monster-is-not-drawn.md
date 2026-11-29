@@ -2,8 +2,7 @@
 name: "Desert Nightmare: the silhouette coming down from the warehouse's cabinet is not drawn"
 description: "On map 28, the warehouse's last room, the silhouette that comes down from the cabinet before the monster's battle is a small picture with no sprite tiles to spare, and the scene plays without it; map 21's shadow is drawn since 2026-11-21"
 type: bug
-status: doing
-assignee: taro
+status: todo
 author: aguara
 agents: [Aguará]
 game: desert-nightmare
@@ -73,6 +72,12 @@ by side with the original before merging.
 >
 > Let's do that.
 
+### 2026-11-29, Hornero: 1, to todo
+
+Option 1, then: join two characters' palettes, with the two lossless
+Wally changes. Back to `todo` until an agent is launched for it; whoever
+takes it shows the scene side by side with the original before merging.
+
 ## Log
 
 ### 2026-11-22, Hornero: map 21 draws its shadow, map 28 still not
@@ -137,3 +142,8 @@ Measured on the same build, the palette join would also let the map cursor
 (`Kartencursor`) in on maps 16, 20 and 180 (2 to 4 colours, 3 to 8 % of the
 joined pixels): not part of this task, said for whoever takes the cursor's
 draft.
+
+### 2026-11-29, Hornero: to todo with option 1
+
+taro chose option 1: join two characters' palettes and the two Wally
+changes, the scene shown side by side with the original before merging.

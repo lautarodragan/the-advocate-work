@@ -2,8 +2,7 @@
 name: "Holding an arrow scrolls a list slower than RM2k"
 description: "On the composed screens a held arrow waits for the text, and a step that scrolls takes 6-12 frames to typeset where RM2k repeats every 4"
 type: feature
-status: doing
-assignee: taro
+status: done
 agents: [cardon, mulita]
 author: huron
 links:
@@ -104,6 +103,13 @@ frames for its cost.
 ### 2026-11-29, taro: an answer: (a)
 
 > (a)
+
+### 2026-11-29, Hornero: (a), closed
+
+Done, then: the free part —the tilemap going up with the last tiles on
+Items and Tech Skill— is on `main` since the merge of `mulita-scroll-pace`,
+and the divergence "A held arrow waits for the text" stays in the book.
+The two lost frames on some scrolling steps are their own draft.
 
 ## Log
 
@@ -254,3 +260,8 @@ When merging: the-advocate `mulita-scroll-pace` (main merged in), and
 `just install advocate`. Nothing in the ports. The book's divergence
 "A held arrow waits for the text" still holds; its numbers are dated
 2026-10-18.
+
+### 2026-11-29, Hornero: closed with (a)
+
+taro chose (a): stop at the free part, already merged. The divergence
+stays.
