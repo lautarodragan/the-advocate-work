@@ -67,6 +67,12 @@ My recommendation is 1: the colours lost are hard to see, and the two
 Wally changes are worth having anyway. If 1, I would show the scene side
 by side with the original before merging.
 
+### 2026-11-29, taro: a comment
+
+> > My recommendation is 1: the colours lost are hard to see, and the two Wally changes are worth having anyway. If 1, I would show the scene side by side with the original before merging.
+>
+> Let's do that.
+
 ## Log
 
 ### 2026-11-22, Hornero: map 21 draws its shadow, map 28 still not

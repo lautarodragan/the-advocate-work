@@ -101,6 +101,10 @@ frames that are only felt holding over a long list, and (d) costs ROM or
 what is seen. If you want more anyway, (b) is the one with the most
 frames for its cost.
 
+### 2026-11-29, taro: an answer: (a)
+
+> (a)
+
 ## Log
 
 ### 2026-11-29, Mulita: taken, worktrees
