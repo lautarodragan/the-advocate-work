@@ -9,7 +9,7 @@ agents: [cardon]
 author: taro
 links:
   blocks: [abl-s-test-cartridges-become-test-game-cases]
-  relates: [one-advocate-command, the-stages-speak-json-nobody-types, tests-without-the-stages-subcommands]
+  relates: [one-advocate-command, the-stages-speak-json-nobody-types, tests-without-the-stages-subcommands, the-battle-model-is-played-only-by-its-tests]
   found: [a-hit-that-does-nothing-does-1-half-the-time-in-rm2k, the-encounter-rate-test-expects-our-own-dice]
 ---
 

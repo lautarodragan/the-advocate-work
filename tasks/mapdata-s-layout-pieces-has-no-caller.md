@@ -3,8 +3,8 @@ name: "mapdata's Layout::pieces has no caller"
 description: "`vram::Layout::pieces` named each piece of a VRAM layout for the JSON `rm2k-snes-mapdata vram` printed; the binary went on 2026-11-27 and nothing calls it"
 type: refactor
 game: advocate
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [chaja, calandria]
 author: chaja
 links:
@@ -29,3 +29,12 @@ it is dead in the branch of the task above, so it is not wrong meanwhile.
 ### 2026-11-28, Hornero: promoted to todo
 
 Promoted by Hornero: code debt, verified by grep (no caller of `Layout::pieces` since its binary went); the fix is removing it, with every ROM byte for byte the same; nothing seen changes.
+
+### 2026-11-29, Calandria: deleted
+
+`Layout::pieces` goes, in the-advocate's `calandria-dead-code`
+(`dd09765e`, from `e9c2f5fe`). `rg 'pieces\(\)'` still found no caller,
+the crate's tests included; `Piece` stays, the layouts' fields are of
+it. The verification of the five tasks of this round is in the last one's
+log,
+[`mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code`](mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code.md).
