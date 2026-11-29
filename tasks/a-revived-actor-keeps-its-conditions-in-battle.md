@@ -2,8 +2,8 @@
 name: "A revived actor keeps its conditions in battle"
 description: "An actor that falls in battle keeps its places until the battle ends, where the death's purge runs; raised in the same battle by a Phoenix Down it gets up still poisoned, where RM2k's death had already taken the poison"
 type: bug
-status: doing
-assignee: chaja
+status: testing
+assignee: taro
 agents: [cardon, chaja]
 author: mulita
 links:
@@ -45,3 +45,50 @@ revives without a purge; `27727355` (cure lists) did not touch it. RM2k's
 `State::Add(kDeathID)` purges at the fall. Towards RM2k with nothing to
 choose; reproducing it is the first step (the draft's steps). It is in
 ABL's Known issues. Watch FAR2 in Sunset over Imdahl with `just space`.
+
+### 2026-11-29, Chajá: reproduced in the test game, and purged at the fall
+
+From the-advocate `e9c2f5fe`, branch `chaja-conditions`.
+
+#### Reproduced
+
+Not in A Blurred Line but in the test game, where a new engine case goes:
+the tester's new "Battle" group, case `revived-conditions` —Ivo, poisoned
+and at 5 of his 50 HP, and Una, against the Thorn, whose only action is
+Sting, 30 HP on the whole party; turn 1 fells Ivo, turn 2 Una gives him a
+Phoenix—. `test-game/tests/test_revived_conditions.py` reads his places in
+`ba_states`. Red in both cores with the runtime as it was: fallen, Ivo
+held `[2]`, and raised, still `[2]`.
+
+#### The fix: at the fall, as RM2k
+
+easyrpg's `Game_Battler::ChangeHp` adds the dead state when the HP reach
+zero, and `State::Add` drops everything ten points below the significant
+state, which for a dead one is death whatever its priority
+(`GetSignificantState`). So the purge goes at the fall, not at the
+revival: `ba_st_purge` is `ba_st_add`'s purge taken out, with death's
+priority as the significant one for a combatant at zero HP, and
+`ba_st_fallen` runs it and the parameters where a hit (`ba_attack`), a
+damaging skill (`ba_skill_hp`), a skill's death (`ba_st_skill`) and a troop
+page's `ChangeMonsterCondition` (`ba_st_change`) leave one at zero. Not on
+`ChangeMonsterHP`'s lethal path: nothing raises an enemy, so what a fallen
+enemy holds is not seen. `act_st_battle_end` keeps its purge as a net.
+The test is green in both cores.
+
+#### Space
+
+56 bytes more of `FAR2`. `just space` in every port with the-advocate
+`chaja-conditions` (this task's change and the flash's, in `FAR3`): FAR2
+left is Desert Nightmare 102 B, Sunset over Imdahl 1,909 B and Vampires
+Dawn 1,909 B, ABL 2,069 B, the rest above 2,000 B.
+
+#### What ran, to testing
+
+Branches `chaja-conditions` in the-advocate, the ports and the book, with
+`main` merged. Both tasks' changes together, with the-advocate's
+`.local-tools` (`advocate`): the test game's `just test` 239 passed and 6
+skipped, the-advocate's `just test` 31 passed, ABL's `just tests` 1625
+passed and 2 skipped, the ports' `just boot` 211 passed; no golden moved.
+`abl.sfc` `96e755aa082ac901` (sha256, before merging `main`). Nothing to
+reinstall when merging: only the runtime and the test game changed, no
+Rust.
