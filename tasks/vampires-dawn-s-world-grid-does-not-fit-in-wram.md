@@ -2,8 +2,8 @@
 name: "Vampires Dawn's world grid does not fit in WRAM"
 description: "Map 1 of Vampires Dawn, the world (300x300), has a map_cells stream of 147,232 bytes against 64 KB of WRAM, so it is left out; the code half of the problem was solved by putting map code in ROM, the grid was not"
 type: feature
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 author: hornero
 agents: [cardon]
 links:
@@ -171,11 +171,18 @@ Branches `cardon-rom-grid` in the-advocate (`0a99aa02` the tools,
 * Red before: the test game's vast test with the tools before ("the vast
   is not in the cartridge"), and Vampires Dawn's world test (map 1 left
   out: the jump finds no map).
-* Green: the test game's suite whole (snes9x and bsnes) once, with the
-  vast's tests again after their goldens; its `just lint` (Goombario over
-  its three cartridges, which carry `rom_grid.s`); `just test`,
-  `just lint-rust`, `just crate-test mapdata` and `convert`, with a unit
-  test for the emission; Vampires Dawn's world test.
+* Green, before merging main: `just test`, `just lint-rust`,
+  `just crate-test mapdata` and `convert`, with a unit test for the
+  emission; the test game's `just lint` (Goombario over its three
+  cartridges, which carry `rom_grid.s`).
+* Green, with main merged (`2c8b1ca2`, ports `35eba305`): the test game's
+  suite whole, snes9x and bsnes, 238 passed and one red in bsnes,
+  `test_revived_conditions.py`, which then passed alone six times in a row
+  —a draft, [`the-revived-conditions-test-missed-command-once-in-bsnes`](the-revived-conditions-test-missed-command-once-in-bsnes.md)—;
+  the ports' `just boot -k vampires`, 11 passed, the world's among them;
+  and the ports' whole `just boot`: 212 passed. With main merged, Vampires
+  Dawn's `just space` gives bank 0 2,946 B, bank 1 450, `$C0` 1,909, `$C1`
+  2,948, `$FF` 26,258, BSS 73.
 
 #### Not covered, in so many words
 
