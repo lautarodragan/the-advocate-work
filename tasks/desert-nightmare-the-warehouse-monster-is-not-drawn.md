@@ -3,9 +3,9 @@ name: "Desert Nightmare: the silhouette coming down from the warehouse's cabinet
 description: "On map 28, the warehouse's last room, the silhouette that comes down from the cabinet before the monster's battle is a small picture with no sprite tiles to spare, and the scene plays without it; map 21's shadow is drawn since 2026-11-21"
 type: bug
 status: doing
-assignee: aguara
+assignee: taro
 author: aguara
-agents: [Aguará, aguara]
+agents: [Aguará]
 game: desert-nightmare
 links:
   found-in: [desert-nightmare-the-screen-goes-black-before-the-first-monster]
@@ -41,6 +41,32 @@ pictures could go in without the ones that never fit —see
 [`a-map-s-small-pictures-go-in-all-or-none`](a-map-s-small-pictures-go-in-all-or-none.md)—,
 though on map 28 that alone does not make room.
 
+## Comments
+
+### 2026-11-29, Aguará: a question for taro
+
+Map 28's silhouette (and its three green marks) need a sprite palette of
+their own, and the map's eight are taken: seven by its characters and one
+by the battle animation's box. Every way I found loses something seen:
+
+1. **Join two characters' palettes** (as the inn's gold window does): the
+   glass, `Charakter2:0`, with the monster's and another's (`Charakter2:4`,
+   `Charakter3:5`) —4 colours lost, 24 of their 2896 pixels (0.83 %) in
+   another colour—. It needs two lossless changes in Wally too: slots or a
+   cache tried before dropping the pictures, and the picture's 9 tiles
+   packed beside the cache's blocks, so the cache keeps 10 slots, as many
+   events as are ever in view. The silhouette and the marks come back; the
+   characters lose a shade here and there.
+2. **No battle animation on map 28**: the glass breaking ("Durch Glas") is
+   not drawn, and its palette and 64 tiles go to the pictures —probably
+   with the cache intact—. The silhouette and marks come back; the glass
+   breaks with its sound only.
+3. **Leave it**: the room stays still six seconds, as today.
+
+My recommendation is 1: the colours lost are hard to see, and the two
+Wally changes are worth having anyway. If 1, I would show the scene side
+by side with the original before merging.
+
 ## Log
 
 ### 2026-11-22, Hornero: map 21 draws its shadow, map 28 still not
@@ -58,3 +84,50 @@ taro: the monster shows now, so the title names what is still missing,
 map 28's silhouette. To be taken up with Hurón's
 [`desert-nightmare-interiors-painted-now-that-the-box-is-a-window`](desert-nightmare-interiors-painted-now-that-the-box-is-a-window.md),
 which changes what map 28's sprites have to share.
+
+### 2026-11-29, Aguará: measured; what is left loses something seen
+
+At the-advocate `e9c2f5fe` plus my branch `aguara-dn-pictures` (nothing of
+this in it: the trials below were a local patch, kept in my scratch
+folder) and the ports `e1fba762`, with Hurón's interiors merged —map 28
+is painted now—.
+
+#### What map 28's sprites hold
+
+The release's sprite bank, 256 tiles of 256, in 32x32 blocks of 16 tiles:
+the hero's block, a cache of 11 slots (the converter gives it every block
+left, `wanted` is 11: 7 still poses and 4 events of their own), and the
+battle animation's box, 64 tiles from 192, for `ShowBattleAnimation` 3
+("Durch Glas", the glass breaking, on event 22) in the same scene. By
+where they start, at most 10 events are on screen at once. The pictures
+—the silhouette `LagerhausDach_Szene2` to `4`, pure black at 50 %, and the
+three green marks `Interaktion`, three greens— are 37 8x8 objects in 9
+tiles, and one palette, which they need of their own: their transparency
+tints their palette.
+
+#### Two walls, one behind the other
+
+1. **The tiles.** `convert_fitting` in Wally drops the pictures as soon as
+   the map does not fit with them in plain mode, before trying slots taken
+   in turns or a cache: an order from 2026-10-02, the day before the cache
+   existed. Trying those first when nobody waits (a patch of a dozen
+   lines) moves map 28 past the tiles... and onto the palettes: "the map
+   uses 7 sprite palettes and the battle animation's box one and they need
+   1 more". On its own it draws nothing more in Desert Nightmare (map 48's
+   `Interaktion` stops at the same wall), so it is not committed.
+2. **The palettes**: eight, seven the characters' and one the box's. With
+   two characters' palettes joined into one (`join_two`, what the inn's
+   gold window already does), the cheapest pair is `Charakter2:0` with
+   `Charakter2:4` and `Charakter3:5`: **4 colours lost, 24 of their 2896
+   shown pixels (0.83 %) drawn in another colour**. The palettes then fit,
+   but the cache falls from 11 slots to 7, because the 9 tiles are put at
+   tile 128 and spoil a whole band of four blocks; 7 slots for 10 events in
+   view is three that wait for one. Putting the picture's tiles in the
+   free columns of a band —four tiles a row beside three blocks, 16 tiles,
+   enough for 9— would leave 10 slots, as many as are ever in view: that
+   is Wally's packing to improve, and it loses nothing.
+
+Measured on the same build, the palette join would also let the map cursor
+(`Kartencursor`) in on maps 16, 20 and 180 (2 to 4 colours, 3 to 8 % of the
+joined pixels): not part of this task, said for whoever takes the cursor's
+draft.
