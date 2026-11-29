@@ -7,7 +7,7 @@ assignee: taro
 author: hornero
 agents: [cardon]
 links:
-  relates: [map-streams-that-dont-fit-in-wram]
+  relates: [map-streams-that-dont-fit-in-wram, vampires-dawn-the-world-goes-black-under-its-night-clouds]
   found: [vampires-dawn-the-world-keeps-its-chipset-as-a-bat]
 ---
 

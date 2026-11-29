@@ -9,6 +9,7 @@ agents: [mulita]
 game: vampires-dawn
 links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
+  relates: [vampires-dawn-the-world-goes-black-under-its-night-clouds]
 ---
 
 Seen by Mulita on 2026-11-28, building the veil —see
