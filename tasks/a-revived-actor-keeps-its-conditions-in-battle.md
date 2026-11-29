@@ -8,6 +8,7 @@ agents: [cardon, chaja]
 author: mulita
 links:
   found-in: [a-medicine-does-not-cure-a-condition]
+  relates: [the-revived-conditions-test-missed-command-once-in-bsnes]
 ---
 
 Seen by Mulita on 2026-11-01, reading `runtime/battle_states.s` and
