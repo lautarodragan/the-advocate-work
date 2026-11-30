@@ -9,6 +9,7 @@ agents: [mulita]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
+  found: [a-teleport-s-fade-lasts-the-map-load-longer-than-rpg-rt-s, the-music-package-test-depends-on-where-the-hall-s-song-plays, the-test-game-does-not-open-in-rpg-rt]
 ---
 
 **What moves**: the walking, routes and jumps group and the pictures group of the classification (ABL's scenes and arrivals stay, C), with `PICTURE_SETS > 0` of [`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md).
