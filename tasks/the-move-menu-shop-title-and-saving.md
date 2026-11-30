@@ -3,8 +3,8 @@ name: "The move: the menu, the shop, the title and saving"
 description: "ABL's pause menu, shop, title and saving tests move to the test game, with test-title-4bpp, test-special's --text-padding (a database past 255 items), the empty party, a custom menu and a game-over picture"
 type: test
 game: test-game
-status: testing
-assignee: taro
+status: doing
+assignee: calandria
 agents: [calandria]
 author: hornero
 links:
