@@ -9,7 +9,7 @@ agents: [carpintero]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
-  has-part: [the-pages-the-arena, the-pages-the-camp, the-pages-the-msu-kiosk, the-pages-an-animation-under-the-menu]
+  has-part: [the-pages-the-arena, the-pages-the-camp, the-pages-the-msu-kiosk, the-pages-an-animation-under-the-menu, the-b-twins-walking-and-events, the-b-twins-pictures-panoramas-and-talk, the-b-twins-sound-and-parallel-commons, the-b-twins-terrain-numbers-and-the-inn]
 ---
 
 After the move's three rounds ABL builds `release` alone, but `release`
@@ -455,3 +455,20 @@ batch, which also has to drop their cases.
 * **`nothing` and `debug-map`** stay: they are page 0 and
   `[cases] real_game`. The `[cases]` machinery can only go once every
   other page has, and `debug-map` is the debug map's door, not a test.
+
+### 2026-11-30, Hornero: taro chose (a); the rest handed out
+
+taro answered the parent's second question with (a): the line is what
+ABL's existing legs reach, the harness's door jump included. Carpintero
+goes on here with ABL's side: the C tests on reached maps (`ag7-components`,
+the console's four —look at where the story gives item 81—,
+`test_debug_screen_ranges.py`), the B tests on reached maps
+(`test_auditorium_routes.py`, the pumps and the factory, `sorbe-message`,
+`party-11-in-4`), the twins already covered (`test_page[route-74]`,
+`test_heal.py`), and the D checks over reached states. The B paths
+without a twin go to four tasks, each with whole ABL test files, which
+delete ABL's copy in the same change:
+[`the-b-twins-walking-and-events`](the-b-twins-walking-and-events.md),
+[`the-b-twins-pictures-panoramas-and-talk`](the-b-twins-pictures-panoramas-and-talk.md),
+[`the-b-twins-sound-and-parallel-commons`](the-b-twins-sound-and-parallel-commons.md),
+[`the-b-twins-terrain-numbers-and-the-inn`](the-b-twins-terrain-numbers-and-the-inn.md).

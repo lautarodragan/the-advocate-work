@@ -4,7 +4,7 @@ description: "ABL builds eleven cartridges, ten of them only for engine tests th
 type: test
 game: test-game
 status: doing
-assignee: taro
+assignee: hornero
 agents: [carpintero]
 author: taro
 links:
@@ -383,6 +383,21 @@ no test page at all. The harness's jump only lives in the tests, and does
 what a door does through the ROM's own path. (b) throws away most of the
 suite that found real bugs on ABL's maps; (c) is the right end, and can be
 its own task, leg by leg.
+
+### 2026-11-30, Hornero: (a), and how the rest is handed out
+
+taro answered in the chat, the same day:
+
+> (a)
+
+So the line is what ABL's existing legs reach, the harness's door jump
+included; `release` ends with no test page. What is left goes as follows:
+Carpintero finishes ABL's side in
+[`abl-s-release-test-pages-leave`](abl-s-release-test-pages-leave.md) —the
+C and B tests on reached maps rewritten, the twins already covered
+deleted, the D checks over reached states—, and the B paths without a twin
+get one in the test game in four groups, each deleting ABL's copy in the
+same change.
 
 ## Log
 
