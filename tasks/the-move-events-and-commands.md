@@ -9,7 +9,7 @@ agents: [tijereta]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
-  found: [a-page-that-jumped-names-the-new-map-s-events-by-the-old-map-s-ids]
+  found: [a-page-that-jumped-names-the-new-map-s-events-by-the-old-map-s-ids, an-actor-with-no-parameter-curves-boots-at-0-hp]
 ---
 
 **What moves**: the events and commands group of the classification, in three or four batches by command family, each its own commit; `test-special`'s `--hero-above` and `test_above` (already covered by `test_above_the_hero_by_its_page.py`), and `release`'s `test_graphics` (Future1, nobodyhere, Crown7, order 34) as an event's own pages.
@@ -196,3 +196,102 @@ by side, are in `/shared/captures/2026-11-29-move-events-and-commands/`.
 
 Branches `tijereta-move`: the-advocate `3f8cb1f7`, the ports `ceb77c7b`,
 the docs `d37e572`.
+
+### 2026-11-30, Tijereta: the second round
+
+From the merged and pushed first round: the-advocate `a79d5543`, the
+ports `3eaf2a86`, the docs `c22f01a`; branches `tijereta-move2`. Hurón
+takes `counter`, `test_talk_golden.py`, `test_choose.py`,
+`test_substitution.py` and `test_shared_call.py`; the rest of the row is
+mine. Switches 1200, 1201, 1210, 1211… are `nested-calls`', so mine are
+the ones past them: 1202-1209 and the like.
+
+#### Batch 6: the screen erased, the tint's wait, the refresh
+
+* `test_erase_screen.py`, `test_tint_wait.py` (`tint-wait-vago` as
+  `tint-wait-speed`) and `test_refresh_with_autostart.py` → the same files
+  in the test game, six "Commands" cases on the workshop. The refresh is
+  ABL's cars made the workshop's: the Called and the Uncalled, one page
+  each on switches 1202 and 1203, and the Director's page 9, an autostart
+  of two seconds.
+* `in-4` stays in ABL: `test_save_at_save_point.py` uses it.
+
+the-advocate `f9685715`; the ports `29b5f107`.
+
+#### Batch 7: the party's state
+
+* A new tester group, "Party": `inventory`, `gold`,
+  `sprite-actor-crosses` and `equipment-and-skills`, on the workshop →
+  `test_party_state.py`, each also through a save with the pause menu and
+  the WRAM dirtied before loading.
+* ABL keeps what is its own: `test_gold.py`'s waking scene and toll,
+  `test_items.py`'s `ITEMS_N` against the LDB, and
+  `test_equipment_and_skills.py`'s pages that compile.
+  `test_sprite_actor.py` goes whole.
+* Variable 2275 was to hold the gold at 999999: a variable holds sixteen
+  bits —the book's divergence "Variables saturate at sixteen bits"—, so
+  the test reads the gold from RAM.
+
+the-advocate `20d5d569`; the ports `4bb8ce38`.
+
+#### Batch 8: the vault, and the autofire
+
+* A new map, the **vault** (25), under the workshop in the map tree: the
+  workshop allows saving and escaping, the vault forbids both; its Sentry
+  and Spy have a parallel first page and a second on switches 1204 and
+  1205, and its Lever, an autostart on variable 2284, turns them on and off
+  a second apart, noting the step in 2285. It has its line in the guide.
+* `test_map_permissions.py` → the test game's, with four cases in "Maps"
+  (`vault`, `vault-allowed-saved`, `forbidden-and-teleported`,
+  `forbidden-and-teleported-same`) and the table against the dump's tree
+  for every map. ABL keeps its Surl Save, which its common events write.
+* `test_parallels.py`'s list → the test game's, case `parallels`. ABL
+  keeps the HQ's frame, its own map.
+* `test_autofire.py` → the test game's, cases `autofire` and
+  `autofire-stand` in "Hero and keys"; `test_cores.py` loses `autofire`.
+* The book's divergences "Autofire of A with X" and "The teleport
+  transitions" say where their tests are now; ABL's `UNTESTED.md` too.
+
+the-advocate `9ef8cd75`; the ports `597f9979`; the docs `af39c65`.
+
+#### Batch 9: `ChangeHP` and `ChangeSP`
+
+* `test_heal.py`'s `heal-add` and `heal-subtract` halves →
+  `test_change_hp.py`, case `change-hp` in "Party", on Kael, Mira and Tobb,
+  who are in no party, and `FullHeal` of the party. `heal-subtract` goes;
+  `heal-add` stays, `test_game_over.py` uses it.
+* The Hero is left out: with no parameter curves he boots at 0 HP where
+  his maximum is 1, and a `ChangeHP` that is not lethal leaves him at 0. A
+  draft: `an-actor-with-no-parameter-curves-boots-at-0-hp`.
+
+the-advocate `c402e360`; the ports `a32b736e`.
+
+### 2026-11-30, Tijereta: what is left, case by case
+
+My numbers still free: maps 26-28, variables 2208-2209,
+2211-2219, 2224-2229, 2234-2239, 2248-2249, 2297-2399, switches 1206-1209,
+1212-1219 and the like (not 12x0/12x1, `nested-calls`'), common events
+13-20, items 22-30, actor 14, skills 4-5. The Director's next page is 10.
+
+* `test_heal.py`'s `FullHeal` after losing (`battle-82-heal`): a battle
+  lost on purpose, whose defeat handler is a `FullHeal`, and the encounter
+  after it fought and not given up. In the test game: a fighter of the
+  arena whose page's `EnemyEncounter` has a defeat branch with `FullHeal`,
+  the team at 0 HP —poked, as ABL's does, or by a `ChangeHP` lethal before
+  the battle—, and `ENC_ASKS` or a step on the strip. The Life Bucket of
+  map 23 is ABL's and stays.
+* `test_party_conditions.py`: needs a condition that ends with the battle
+  —Blind, `type` 0— beside the test game's Poison, which the database
+  lacks; and a battle the party wins standing: the arena's Sentry, with
+  the enemies' HP poked to 1 as ABL's `won` does.
+* `test_medicine_conditions.py`: an Antidote and an OmniAntidote (items
+  22-23), a skill Antidote (skill 4) for an actor, the pause menu's items
+  and skills used on the map, and the battle list offering them: the camp
+  or the arena, with Blind from the above.
+* `test_event_experience.py`: `ChangeExp` and `ChangeLevel` on actors with
+  skills by level —Kael and Mira learn at 3 and 9— and the level-up
+  message's two pages with goldens, and the party's. Its expectations are
+  already the test game's `experience.py` and `rules.py`.
+
+`release`'s `test_graphics` still cannot go: `test_talk_golden.py` is
+Hurón's in this round, and Mulita's `test_routes_golden.py` sets the rest.
