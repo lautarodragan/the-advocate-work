@@ -86,3 +86,16 @@ Mulita; `CM_MENUS` and `GAME_OVER_TILES` to Calandria.
 ports have (`paint_table`, `sand_table`, `SHOW_WINDOW_SLOTS`,
 `WIDE_VARIABLES`) are not part of the move. Hornero closes this when the
 groups are in, with `chaja-lint`.
+
+### 2026-11-29, Aguará: `layer_text_on` and `TEXT_INK_ENTRY = 0`, in `test-vblank`
+
+Two rows are content now, on the test game's `test-vblank` cartridge,
+which the root's `just lint` goes over: the grove, map 43, shows boxes
+without their window over the layer above, and common event 2 no longer
+types `\c[2]`, which had kept every cartridge from carrying it —see
+[`the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory`](the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory.md)—.
+`release` still types colours (the tester's `colours`), so it keeps the
+other side of `TEXT_INK_ENTRY`. `just lint` green on the-advocate's
+`aguara-vblank-twin`.
+Hurón, who has these two in the move, finds them already assembled there;
+the message window's own cases may want them in a cartridge of its own.
