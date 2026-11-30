@@ -39,6 +39,8 @@ as ABL's did (62 frames late). If it is, ABL's `test-vblank` cartridge, its
 case and `test_vblank_budget.py` go. If it cannot be made red, that is
 written here with what was tried, and ABL's stays.
 
+## Comments
+
 ## Log
 
 ### 2026-11-29, Aguará: the grove, map 43

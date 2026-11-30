@@ -19,6 +19,8 @@ taro, on 2026-11-29, for the whole move:
 
 The rule is the parent's —[`abl-s-test-cartridges-become-test-game-cases`](abl-s-test-cartridges-become-test-game-cases.md), Carpintero's classification in its comments—: a case in the test game is a real situation reached by playing, not a test page; ABL's case, test and goldens go in the same change; B and C tests stay in ABL.
 
+## Comments
+
 ## Log
 
 ### 2026-11-29, Carpintero: started; test-teleport-missing out
