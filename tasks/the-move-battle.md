@@ -3,8 +3,8 @@ name: "The move: battle"
 description: "ABL's battle tests move to the test game's arena, with test-encounter-every-step and test-special's --test-encounters 8 as maps' own encounter steps; then test-special is empty and goes"
 type: test
 game: test-game
-status: doing
-assignee: chaja
+status: testing
+assignee: taro
 agents: [chaja]
 author: hornero
 links:
@@ -383,4 +383,62 @@ Run: the whole test game 893 passed; `just test` 31; ABL 1127 passed.
   `test_animation_frames.py` and `test_battle_scene_drawing.py`.
 
 The annex has room for these: its row is empty but for 14 to 24.
+
+### 2026-11-30, Chajá: the rest of the group, and the group done
+
+Four more batches, each verified and committed on its own:
+
+* **Flash, tint, `TerminateBattle` and conditions**
+  (`test_battle_flash.py`, `test_battle_conditions.py`): the annex's
+  Carver (Grove, troop 16: a flash the page waits for, and the Barbs on the
+  Ogre, state 4), Captain (troop 17: turn 0 tint back, turn 10 black and
+  `TerminateBattle`, the fighter's page goes on) and Tamer (Scrap, troop
+  18: Charm on the Scrapper, state 5). Four goldens.
+* **Victory and experience** (`test_victory.py`, `test_experience.py`): the
+  Assessor, Mentor, Looter and Hoarder, and the Undertaker, Sage, Healer
+  and Elder, all with `ChangeExp`, `ChangeHP` and `ChangeItems` where ABL
+  wrote RAM. Kael's, Mira's and Tobb's curves reach level 50 —past its end
+  a curve reads 0—, and Tobb learns skills 62-67 at 6 to 11. Three
+  goldens: the menu at level 10, at the top level's dashes, and the slot
+  with the saved level. The Draught moved the Ladle one place again: the
+  junk dealer sells 42 to 275.
+* **The transition, the scene and ABL's troops' engine paths**
+  (`test_battle_fade.py`, `test_battle_scene.py`): the Sentry's way in and
+  out over the audio's load; the Pyro's Huddle, troop 22, three Wasps that
+  cover each other —the middle one's fall, all of them down, Firestorm on
+  the three—, and the Drake choosing both actions by rating. Two goldens.
+* A fix on the way: the Drainer's save test left its game in the SRAM, and
+  bsnes keeps it between tests; on a worker after it, `game-over-title`
+  came out with Continue lit. It runs in snes9x alone and forgets its save,
+  as `test_save.py` does.
+
+**What stays in ABL, as its own content (class C)**:
+`test_ag7_and_the_plant.py` (AG7's skills by its parts, its plant's
+troops), `test_animation_frames.py` (every frame of its own animations; the
+test game's `test_battle_animation.py` has the path, with frames 7 to 9 of
+the Blow empty) and `test_battle_scene_drawing.py` (its backdrops and
+troops); their engine paths' twins are named in ABL's tests README. And
+`test_game_over.py`'s two tests that compile its Rat Tracks pages.
+`test_stack.py` (D) and `test_encounter_rates.py` (B) stay as the
+classification says.
+
+**`test-special`**: this group's part is out. Left in it:
+`party-11-12-13`, `battle-82-party-11-12` and `--test-encounters 8` for
+`test_menu_battle_hp_drawing.py`, Calandria's, and `standing-covered`,
+Mulita's.
+
+Numbers of these batches: states 4-5, enemies 12-16, troops 16-22, skills
+62-67, item 19, switches 1365-1367. All of this group's, past its ranges
+where named: maps 37, 38, 40, 50 (tree node 39 is the field's area);
+actors 7-10; items 5-19 and 301; skills 6-30, 61-67; troops 3-22; enemies
+3-16; states 3-5; attributes 1-3; terrain 5; ChipSet 8; common event 27;
+switches 1350-1367; variables 2600-2603.
+
+The docs' divergence pages that named the moved tests name the test
+game's now.
+
+Run on the last commits: the whole test game 951 passed, 38 skipped, 1
+xfailed; `just test` 31; ABL's `just tests` 1097 passed, 2 skipped. No
+runtime or Rust touched: nothing to install. Captures, old beside new, in
+`/shared/captures/2026-11-30-move2-battle/`.
 
