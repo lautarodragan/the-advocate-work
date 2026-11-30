@@ -10,6 +10,7 @@ author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
   found: [the-boot-turns-the-screen-on-mid-frame]
+  relates: [abl-s-step-to-3-becomes-a-test-game-case]
 ---
 
 **What moves**: the music group of the classification —a bandstand: a map with its own theme and volume, a musician who plays one—, with the public domain MIDIs Hornero fetched (`~/assets/mutopia-vivaldi/`, its `SOURCES.txt`: Op. 3 and RV 540, public domain; the Four Seasons are CC BY-SA 3.0 and are not used); and `test-msu`/`test-msu-rom` (`--msu-everything`) as two test game cartridges.
@@ -37,6 +38,14 @@ One case of A Blurred Line's `test_music_package.py` did not move, and what to d
 - **(c) Drop the test.** The path would only be covered by reading the code.
 
 **I recommend (a) for now.** A Blurred Line's case is tied to its own songs in the same way, and it has held since 2026-09-30. Once the title cases move, (b) can be tried with one task for both.
+
+### 2026-11-30, taro: step-to-3
+
+> Vamos con (a) para no bloquear el merge, pero cuando terminemos con toda esta etapa, arranquemos con (b)
+
+### 2026-11-30, hornero: step-to-3, answered
+
+Recorded from the chat. (a) now: `step-to-3` stays in ABL. (b), the fourth theme, is its own task, [`abl-s-step-to-3-becomes-a-test-game-case`](abl-s-step-to-3-becomes-a-test-game-case.md), blocked by the whole move.
 
 ## Log
 
