@@ -9,7 +9,7 @@ agents: [calandria]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
-  found: [the-boot-without-a-title-loads-slot-0-untested, the-test-game-s-first-actors-have-no-stats, the-hub-s-graphicless-events-wander, the-test-game-s-shop-shows-no-party]
+  found: [the-boot-without-a-title-loads-slot-0-untested, the-test-game-s-first-actors-have-no-stats, the-hub-s-graphicless-events-wander, the-test-game-s-shop-shows-no-party, a-heal-from-the-menu-rolls-on-uninitialised-ram]
 ---
 
 **What moves**: the pause menu and shop group and the title and saving group of the classification; `test-title-4bpp` (a title picture that does not fit at 8 bits); `test-special`'s `--text-padding 200` (a database with more than 255 items, written by a script); `test-special`'s empty party (`party-empty`, `party-empty-enters`: a start with nobody); and `CM_MENUS > 0` and `GAME_OVER_TILES > 0` of [`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md).
@@ -389,3 +389,71 @@ gear (no new number); no switch, variable, map or actor.
   only because of the draft
   [`the-test-game-s-first-actors-have-no-stats`](the-test-game-s-first-actors-have-no-stats.md),
   and a test leaning on it breaks the day it is fixed.
+
+### 2026-11-30, Calandria: skills, medicines, the party panel
+
+Hornero's numbers: skills 31-60, actors 15-16. Used: skills 31-55 and 57,
+actors 15 and 16, switches 1755-1758, common event 25, items 269-273
+(trinkets turned medicines, carried already). Free: skills 56, 58-60.
+
+#### The camp
+
+* **Ossie** (15) at (18, 7) joins worn out, SP 0 of 10, with Whistle Up
+  (switch 1755, no cost; common event 25 asks for a tune) and Forage
+  (switch 1756, four SP). **Pim** (16) at (5, 7), who knows none, takes the
+  Hero's place: RM2k's party is four at most, and the Hero's 0 HP from the
+  stats draft is out of the way. The party is Wren, Bartholomew, Ossie,
+  Pim, and the menu's panel scrolls a row.
+* **Wren** knows 31-50: Salve, Campfire Song (party), Second Wind
+  (revives), Deep Salve (12 SP), and sixteen strikes; Volley's description
+  takes two lines. **Bartholomew** knows Hearty Broth, Ladle Bash (a foe:
+  grey on the map) and Taste Test (himself).
+* **The fire-eater** asks which trick: the small one (57 off everyone),
+  the big finish (Bartholomew knocked out, `ChangeHP` that can kill), the
+  smoke (Poison on the party). A fallen one for real.
+* **The medicine chest** (10, 6), beside the pedlar: Hardtack (30 HP; its
+  `actor_set` leaves out Bartholomew), Mulled Wine (20 SP), Cloudy Draught
+  (special: casts skill 57; leaves out Pim), Ember Feather (`ko_only`,
+  revives), Agility Pill (material).
+* Ossie and Pim wear People1's looks of the night watch and the
+  fire-eater: with People2's, three characters borrowed palettes and the
+  tinker lost his colours.
+
+#### Moved
+
+* `test_skills_menu.py`: `test_menu_skills_drawing`, `_golden`,
+  `test_switch_skills`, `test_healing_skills`.
+* `test_medicines.py`: `test_menu_heal_drawing`, `test_item_uses` (the
+  Tonic, three sips), five of `test_menu_special_items`, two of
+  `test_materials`.
+* `test_party_panel.py`: `test_menu_party_scroll`, `test_menu_conditions`
+  (its elixir case is the feather's in `test_medicines.py`).
+* `test_menu_after_battle.py`: the menu after the arena's sentry, from
+  `test_menu_battle_hp_drawing`.
+
+#### Stays in ABL
+
+* `test_menu_special_items`' caster told by the mean of five heals with
+  Kersh at level 50: the camp has no actor whose range stands apart.
+* `test_materials`' battle, save and every-material tests: the battle's
+  half is Chajá's arena, and "every material of the database" is ABL's.
+* `test_menu_battle_hp_drawing`'s two encounters in a row, on ABL's troops.
+* `test_skills_weapons_drawing`: the test game's database has no
+  attributes, and they were not handed out.
+
+#### Found
+
+* [`a-heal-from-the-menu-rolls-on-uninitialised-ram`](a-heal-from-the-menu-rolls-on-uninitialised-ram.md):
+  `BA_SEED` is not cleared at power-on, so a menu heal rolls on garbage;
+  the `-healed` goldens are compared on snes9x alone, saying so.
+* [`the-test-game-s-shop-shows-no-party`](the-test-game-s-shop-shows-no-party.md).
+* In the skills screen's status line "Bartholomew" runs into "Lv12": the
+  name is wider than its cell. Not looked into whether RM2k does the same.
+
+#### What is left of the group
+
+Nothing of the pause menu, the shop, the title or saving that the test
+game can hold: what stays in ABL is listed above, each with its reason, and
+in the entries before (the busiest lists, the empty items list, the shop's
+party window, `Order::Apart`, the 8-bit title, the song in the save, the
+widest leaders, ABL's console, the debug screen).
