@@ -4,7 +4,7 @@ description: "ABL's release still carries 107 cases of tests/cases/ as test page
 type: test
 game: test-game
 status: doing
-assignee: carpintero
+assignee: hornero
 agents: [carpintero]
 author: hornero
 links:
@@ -237,3 +237,21 @@ bank 1 739 B. Not compared against `main`'s numbers.
 
 Nothing moves yet besides the U cases: the A cases wait to be handed
 out, and the rest waits on taro's answer in the parent.
+
+### 2026-11-30, Hornero: the A cases are out
+
+The four groups —[`the-pages-the-arena`](the-pages-the-arena.md),
+[`the-pages-the-camp`](the-pages-the-camp.md),
+[`the-pages-the-msu-kiosk`](the-pages-the-msu-kiosk.md),
+[`the-pages-an-animation-under-the-menu`](the-pages-an-animation-under-the-menu.md)—
+and step-to-3 are merged and pushed (the-advocate `9014c749`, the ports
+`c9003c9e`, the docs `4a64f25`). Verified on that tree: `just test` 31,
+`just lint` green, the workspace's Rust 1292 passed, the test game 1416
+passed / 49 skipped / 1 xfailed with one flaky red, green alone five times
+([`the-kiosk-s-route-effect-test-is-flaky-in-bsnes`](the-kiosk-s-route-effect-test-is-flaky-in-bsnes.md)),
+the ports' `just boot` 211, ABL's `just tests` 802 passed / 2 skipped.
+
+Two A pages stay, because a test that is not A also asks for them:
+`animation-drawing` (the D check over every ABL animation) and
+`battle-113` (`test_cores.py` and `test_display_accesses.py`). What is
+left —B, C, D— waits on taro's answer in the parent.
