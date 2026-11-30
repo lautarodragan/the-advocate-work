@@ -4,7 +4,7 @@ description: "ABL's pause menu, shop, title and saving tests move to the test ga
 type: test
 game: test-game
 status: doing
-assignee: taro
+assignee: hornero
 agents: [calandria]
 author: hornero
 links:
@@ -44,6 +44,16 @@ deleted. What did go from ABL's title files is what the test game now asks
 —the options, the slots, the torn and the foreign saves, the 4bpp half—;
 also left in ABL: the song a save carries (the test game has no music yet)
 and ABL's widest leaders on the slot screen.
+
+### 2026-11-30, taro: the title at 8 bits
+
+> Agreed
+
+(on (a): ABL keeps its 8-bit title goldens as real content.)
+
+### 2026-11-30, hornero: the title at 8 bits, answered
+
+Recorded taro's answer from the chat: **(a)**, as Calandria left it. Nothing to change; ABL's `test_title_golden.py::test_title` stays as class B.
 
 ## Log
 
