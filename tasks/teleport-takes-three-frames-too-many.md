@@ -5,6 +5,8 @@ type: bug
 status: done
 assignee: taro
 author: hornero
+links:
+  relates: [a-teleport-s-fade-lasts-the-map-load-longer-than-rpg-rt-s]
 ---
 
 It showed up on 2026-09-29 while measuring against RPG_RT the three

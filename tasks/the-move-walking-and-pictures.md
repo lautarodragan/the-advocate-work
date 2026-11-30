@@ -3,12 +3,13 @@ name: "The move: walking, routes, jumps and pictures"
 description: "ABL's walking, routes, jumps and pictures tests move to the test game, with the pictures' common sets (PICTURE_SETS)"
 type: test
 game: test-game
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 agents: [mulita]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
+  found: [a-teleport-s-fade-lasts-the-map-load-longer-than-rpg-rt-s, the-music-package-test-depends-on-where-the-hall-s-song-plays, the-test-game-does-not-open-in-rpg-rt]
 ---
 
 **What moves**: the walking, routes and jumps group and the pictures group of the classification (ABL's scenes and arrivals stay, C), with `PICTURE_SETS > 0` of [`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md).
@@ -179,3 +180,129 @@ skipped, 1 xfailed; none of the failures is this group's (`test_routes`,
 `test_bandstand` and `test_change_system`, the other groups' reds.
 the-advocate's `just test`: 30 passed, 1 failed, `test_no_game_names` on
 `battle.py`'s `ARDEN` alone.
+
+### 2026-11-30, Mulita: the second round
+
+Worktrees and branches `mulita-move2`: the-advocate from `a79d5543`, the
+ports from `3eaf2a86`, the docs from `c22f01a`.
+
+#### Moved (test game test ← ABL test)
+
+* `sprite-actor`'s case, which no ABL test asked for since the first round,
+  and with it `Future1` from `release`'s `test_graphics`: no golden moved.
+  `test_sprite_actor.py` stays in ABL (it is the save of the byte, on
+  `save-198`, and Tijereta's group's by the classification).
+* `test_speed_keys.py` ← `test_speed_with_l_and_r.py`: the clearing's
+  `speed` case for the caps, R on the meadow before the tester's teleport,
+  the yard's `route-speed` after two presses, and the tester's board open
+  for "a box open". The first press after the boot is lost, as the board's A
+  is: `press` runs five ticks first. ABL's `route-speed` case goes.
+* `test_big_pictures.py` ← `test_big_pictures_golden.py`'s engine paths:
+  the zoom (and the zoom with music), the instructions' scroll, the
+  ending's tone, the waves, and the return, with four pictures of ours
+  drawn by script (`Static`, `Scroll`, `Sunrise`, `Ripple`) on the gallery
+  and, for the return, the yard. The ticks counted from the arrival land
+  where ABL's did: mode 7 from 91 in both. `test_cores.py` keeps only the
+  photo. Two traps: RM2k's `Wait` and a move's duration are tenths of a
+  second, and a core is one console per process, so the music's and the
+  return's two sessions run one after the other.
+  Static's index 0 is an unused magenta: the zoom shows it with the
+  transparent colour on, and with a sky colour there the sky came out with
+  black holes.
+* `test_promenade.py` ← `test_walk_golden.py`'s `standing` and `walking`,
+  on a new map 31, the promenade: what each ABL case stood for, read from
+  its first commits in the-advocate (`b88b3af0`, `a0b76c4a`): `edge` was
+  the hero under the layer above (here a crown), `halves` and `covered` the
+  walkers in the band of Y 224-255 and peeking at the bottom (four walkers
+  8 and 9 cells below), `package` an event on the layer above in front of a
+  lower hero (a sign). The walks: by the pond, the water stepping between 50
+  and 52 pixels; down to the animated tiles, stepping at 60; and the yard
+  mid-scroll right and down. The test asserts the pixels walked and that the
+  animation steps where it says.
+  ABL keeps `standing-covered`'s case: `test-special` carries it too, and
+  `tooling/test_cartridges.py` needs a case in two cartridges.
+
+#### Found
+
+* **The conversion cache handed back a stale `release`**: I deleted a case
+  file while `just cartridges` was running, the next build said "up to
+  date", and 99 ABL tests ran the wrong case pages. `NO_CACHE=1` built a
+  different ROM and those tests passed. Most likely my own edit mid-build
+  (the stage read the cases before the deletion and the key after), which
+  AGENTS.md already forbids; not reproduced cleanly, so no draft.
+* `test_pan_axes.py` ← ABL's, on the yard's director (`pan-up` is ABL's
+  `pan`, the one the others are measured against). The pans wait a second
+  so they start after the arrival's fade; the test drops the still frames
+  before the first that moves.
+* `test_sound_in_route.py` ← ABL's, on the yard with `Knock`. ABL keeps
+  `sound-in-route`'s case for `test_msu_effects.py`.
+* `test_remembered_place.py` ← ABL's, tester pages between the yard and the
+  promenade, with `Estro4-2` and `Estro5-1`; `test_cores.py`'s
+  `test_remembered_place` goes too, as the test game runs both cores.
+
+* The remembered songs are the yard's director's and play `Estro4-2` and
+  `Rv540-1`. With `Estro5-1` —the hall's theme— played on the meadow or the
+  yard, `test_music_package.py`'s two cases on the shed went red ("the
+  shed's package went in whole beside the hall's theme"): a song played on
+  another map changes what fits beside it in ARAM. Measured by swapping the
+  song (red with `Estro5-1` at volume 100 or 70, green with `Rv540-1`); why
+  it changes was not looked into. Worth knowing for whoever adds music:
+  those two cases depend on which maps play the hall's theme.
+* The promenade's two animated walks wait, after control, for the tick
+  that makes the animation step at the case's pixels: the phase depended on
+  how long the tester's menus took, and adding a tester group moved it.
+
+Numbers used this round: map 31 (the promenade); yard and gallery case
+values 72-87; variables 2406-2413. Not used: map 32, common events 22-23,
+chipset 6, animation 11, opcode 0x66.
+
+#### Left, case by case
+
+* `test_route_transparency_golden.py`: 40 and 41 on four events drawn with
+  ChipSet tiles over a panorama, and on the hero. It needs a map with a
+  panorama and tile events —map 32 is free for it—; none of the test
+  game's maps with a panorama is this group's.
+* `test_teleport_against_rm2k.py`: its numbers were measured in the 2015
+  RPG_RT on ABL's map 16 with Wine. Moving it means measuring a test game
+  scene in RPG_RT the same way; until then it stays.
+* `test_walk_golden.py`'s `test_hero`, the door, `several`, `event` and
+  `page`, and `test_cores.py`'s `test_walking` on map 73: ABL's own maps
+  (C).
+* ABL's `golden/suite/bsnes-73-right-60.png` is referenced by no test that
+  I could find; left as it was.
+
+Captures: `/shared/captures/2026-11-30-move2-walking-and-pictures/`.
+
+### 2026-11-30, Mulita: the last two, and the drafts
+
+* `test_route_transparency.py` ← `test_route_transparency_golden.py`, on a
+  new map 32, the window: the starry panorama over a strip of grass, and a
+  tree drawn by four events with the ChipSet's tiles (4, 5, 10, 11) that
+  five 40s fade into the stars, and the hero with four. Its director takes
+  case value 88.
+* `test_teleport_against_rm2k.py` ← ABL's, measured again in RPG_RT. The
+  window's runner (an autostart page on variable 2414, laps counted in
+  2415): twelve steps right, `Wait 15`, `Teleport` to the same cell, four
+  laps. RPG_RT 2015 under Wine (a copy of the prefix, its own Xvfb), on an
+  exported copy of the game starting on the window with the runner always
+  on, recorded with ffmpeg `x11grab` at 60 fps and read frame by frame
+  (`~/scratch/mulita/move2/wine/`: `run.sh`, `marks.py`, `fill.py`): 89,
+  67, 2, 158 and 90 frames the hero moved, the same in every lap of two
+  recordings. The ROM gives exactly that **in ticks**; in hardware frames
+  its fade is 70 (the map load inside the black), so the test counts ticks
+  and says why.
+  * RPG_RT did not open the game at first: "Invalid Common Event was
+    specified", because the database's lists have gaps. Filled in the copy
+    only.
+* Drafts:
+  [`the-music-package-test-depends-on-where-the-hall-s-song-plays`](the-music-package-test-depends-on-where-the-hall-s-song-plays.md),
+  [`a-teleport-s-fade-lasts-the-map-load-longer-than-rpg-rt-s`](a-teleport-s-fade-lasts-the-map-load-longer-than-rpg-rt-s.md),
+  [`the-test-game-does-not-open-in-rpg-rt`](the-test-game-does-not-open-in-rpg-rt.md).
+
+Numbers used: map 32, case value 88, variables 2414 and 2415.
+
+With this, the group's list is done: what stays in ABL is its own maps
+(the hero on each, the door, `several`, `event`, `page`, `test_cores`'
+walking on 73) and its story's pictures.
+
+To install when merging: nothing; no Rust or runtime was touched.
