@@ -51,3 +51,10 @@ green alone right after. A flaky test, with nothing to choose.
 On the move's merged tree, under the full verification:
 `a_second_client_is_kept_out` and
 `a_transfer_cut_halfway_is_reported_and_drained` red, the rest green.
+
+### 2026-11-30, Hornero: seen once more
+
+On the move's second round, under the full verification: five pty tests
+red (`a_second_client_is_kept_out`, `boot_checks_the_file_first`,
+`ls_follows_continuations`, `nothing_is_written_outside_advocate`,
+`peek_reads_memory_across_blocks`), all thirteen green alone right after.
