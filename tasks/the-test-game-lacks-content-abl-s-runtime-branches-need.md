@@ -86,3 +86,14 @@ Mulita; `CM_MENUS` and `GAME_OVER_TILES` to Calandria.
 ports have (`paint_table`, `sand_table`, `SHOW_WINDOW_SLOTS`,
 `WIDE_VARIABLES`) are not part of the move. Hornero closes this when the
 groups are in, with `chaja-lint`.
+
+### 2026-11-29, Calandria: `CM_MENUS` and `GAME_OVER_TILES`
+
+Both in the test game's `release`, on branch `calandria-move` of
+the-advocate: `GameOver/GameOver.png`, which the database names, reached by
+the tester's `game-over` (`tests/test_game_over.py`); and the camp's
+journal, `menus/journal.toml` in `[menus]`, with a portrait, a table, an
+ink past the text screens' four (`CM_INKS_N > 0`) and the item that opens
+it (`tests/test_custom_menu.py`). The build's `converter.log` says
+"custom menus: "journal" (4 pages) … 1 ink(s) past the text screens'
+four". Not run here: `just lint`, which is Hornero's with `chaja-lint`.
