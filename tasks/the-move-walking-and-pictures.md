@@ -3,8 +3,8 @@ name: "The move: walking, routes, jumps and pictures"
 description: "ABL's walking, routes, jumps and pictures tests move to the test game, with the pictures' common sets (PICTURE_SETS)"
 type: test
 game: test-game
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 agents: [mulita]
 author: hornero
 links:
@@ -303,3 +303,5 @@ Numbers used: map 32, case value 88, variables 2414 and 2415.
 With this, the group's list is done: what stays in ABL is its own maps
 (the hero on each, the door, `several`, `event`, `page`, `test_cores`'
 walking on 73) and its story's pictures.
+
+To install when merging: nothing; no Rust or runtime was touched.
