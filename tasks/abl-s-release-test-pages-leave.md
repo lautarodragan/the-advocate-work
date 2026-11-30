@@ -9,6 +9,7 @@ agents: [carpintero]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
+  has-part: [the-pages-the-arena, the-pages-the-camp, the-pages-the-msu-kiosk, the-pages-an-animation-under-the-menu]
 ---
 
 After the move's three rounds ABL builds `release` alone, but `release`
