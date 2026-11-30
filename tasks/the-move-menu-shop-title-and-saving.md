@@ -4,11 +4,12 @@ description: "ABL's pause menu, shop, title and saving tests move to the test ga
 type: test
 game: test-game
 status: doing
-assignee: calandria
+assignee: hornero
 agents: [calandria]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
+  found: [the-boot-without-a-title-loads-slot-0-untested, the-test-game-s-first-actors-have-no-stats]
 ---
 
 **What moves**: the pause menu and shop group and the title and saving group of the classification; `test-title-4bpp` (a title picture that does not fit at 8 bits); `test-special`'s `--text-padding 200` (a database with more than 255 items, written by a script); `test-special`'s empty party (`party-empty`, `party-empty-enters`: a start with nobody); and `CM_MENUS > 0` and `GAME_OVER_TILES > 0` of [`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md).
@@ -19,4 +20,203 @@ taro, on 2026-11-29, for the whole move:
 
 The rule is the parent's —[`abl-s-test-cartridges-become-test-game-cases`](abl-s-test-cartridges-become-test-game-cases.md), Carpintero's classification in its comments—: a case in the test game is a real situation reached by playing, not a test page; ABL's case, test and goldens go in the same change; B and C tests stay in ABL.
 
+## Comments
+
+### 2026-11-29, Calandria: a question for taro
+
+**The title at 8 bits.** The test game's `release` now has its title, and
+its picture does not fit at 8 bits, as Hornero's brief asked: the 4bpp path
+is the game's own and ABL's `test-title-4bpp` cartridge is gone. That
+leaves the **8-bit title** —A Blurred Line's, which fits— tested only by
+ABL's `test_title_golden.py::test_title` (seven goldens on `release`, no
+extra cartridge). A game has one title, so the test game cannot carry both.
+
+* (a) **ABL keeps its 8-bit title goldens**, as real content (class B): it
+  costs no cartridge, `release` has the title anyway.
+* (b) They go too, and the 8-bit path is tested by no golden; only booted
+  by the ports' `test_title_first.py` and `test_boot.py`.
+* (c) The test game's title goes back to one that fits at 8 bits, and a
+  test game cartridge with `--title-4bpp` (the flag `lint` already carries)
+  tests the 4bpp path.
+
+I recommend **(a)**, and left it so: nothing of ABL's 8-bit title was
+deleted. What did go from ABL's title files is what the test game now asks
+—the options, the slots, the torn and the foreign saves, the 4bpp half—;
+also left in ABL: the song a save carries (the test game has no music yet)
+and ABL's widest leaders on the slot screen.
+
+### 2026-11-30, taro: the title at 8 bits
+
+> Agreed
+
+(on (a): ABL keeps its 8-bit title goldens as real content.)
+
+### 2026-11-30, hornero: the title at 8 bits, answered
+
+Recorded taro's answer from the chat: **(a)**, as Calandria left it. Nothing to change; ABL's `test_title_golden.py::test_title` stays as class B.
+
 ## Log
+
+### 2026-11-29, Calandria: the plan, in batches
+
+Started from the-advocate `fc1845ae`, the ports `876295f0`, the docs
+`7fc76d7`, on branches `calandria-move` in `~/scratch/calandria/move/`.
+The numbers: maps 33-36, switches and variables 2500-2599, common events
+24-26, items 41-300, actors 11-12, opcode 0x67.
+
+The batches, each a commit on both sides and verified before the next:
+
+1. **The title and saving**: the test game's `release` gets its title
+   —RM2k's games have one; `--no-title` goes from it— and a title picture
+   that does not fit at 8 bits, so the 4bpp path is the game's own and
+   ABL's `test-title-4bpp` goes; a save point on the meadow; ABL's
+   `test_save`, `test_save_golden`, `test_title_drawing`,
+   `test_title_golden`'s 4bpp half and `test_repeat`'s slot half move.
+2. **A game-over picture**: `GAME_OVER_TILES > 0`, reached by a
+   `GameOver` from the tester, which goes back to the title.
+3. **A custom menu**: `CM_MENUS > 0`.
+4. **The empty party**.
+5. **The pause menu**, by screen.
+6. **Items past the 255th, and the shop**.
+
+### 2026-11-29, Calandria: the title, saving, the game over, the journal and the empty party
+
+#### The test game
+
+* **`release` has its title** —`--no-title` went—, and `play.py` passes it:
+  `boot` chooses "New Game", `load` resets and chooses "Continue" and a
+  slot, so the tests that loaded by resetting (`test_variables.py`,
+  `test_speed.py`, `test_leader_name.py`, `test_save_slots.py`) load from
+  the title. `Title/Title.png` is a dusk drawn by a script whose 896 tiles
+  are all different, so the title goes at 4 bits on its own
+  (`TITLE_BPP 4`); `lint` keeps `--title-4bpp`.
+* **The camp, map 33**, from the guide: a save point —the ChipSet's
+  crystal under an event with no graphic, as the hub's—, and Wren (actor
+  11, face 1 of Actor1) and Bartholomew (12, face 4), who join when talked
+  to. Not on the meadow, as the brief said: a tile there would move every
+  golden of the meadow, the other groups' too.
+* **Terms**: the database had none, so the pause menu had no labels and
+  the slot screen no "File". The title's, the slot screen's and the menu's
+  are in `terms.json` now —not the shop's nor the battle's, which are
+  other groups' screens—; that moved five goldens already here
+  (`screen-letters-menu`, `screen-letters-shop` —"Owned", "Equipped", "G"—,
+  `renamed-menu`, `rename-slot`, `slot-damaged`), looked at side by side.
+* **Switches**: the ROM's table ends at 2047 (`SWITCH_BYTES <= 256`, a byte
+  index), so the brief's 2500-2599 cannot be switches; mine are
+  **1750-1753**. Variables 2500-2502 are fine.
+* `GameOver/GameOver.png` in the database, the tester's `game-over` in a
+  new "Camp" group with `party-empty` and `party-empty-enters`; the journal,
+  `menus/journal.toml`, with item 41 (the Journal) and common event 24.
+* New tests: `test_title.py`, `test_save.py`, `test_repeat.py`,
+  `test_game_over.py`, `test_custom_menu.py`, `test_empty_party.py`, and
+  two more in `test_save_slots.py` (the torn slot from the title, a save
+  from another build).
+
+#### A Blurred Line
+
+Deleted: `test_save.py`, `test_save_golden.py`, `test_repeat.py`,
+`test_empty_party.py`; from `test_title_drawing.py` everything but the song
+in the save and the widest leaders; from `test_title_golden.py` the 4bpp
+half; the cartridge `test-title-4bpp`; the cases `party-empty` and
+`party-empty-enters` (and their place in `test-special` and in `release`'s
+exclusions); 18 goldens. The cases `save` and `save-198` stay: other tests
+use them. Kept, and why: the 8-bit title (question above), the song a save
+carries (the test game has no music), the widest leaders (ABL's names in
+`release`'s bank), and ABL's portable console (its own content, B).
+
+#### Not covered any more
+
+* **The boot without a title loading slot 0**: only `test-vblank` and the
+  ports' test cartridges boot without a title, and none saves. When ABL's
+  test cartridges are gone, nothing runs that path.
+
+### 2026-11-29, Calandria: items past the 255th
+
+The database has items 42-300 now (41 is the Journal), written by a
+throwaway script —`plain` names like "Acorn 300", and five with a type:
+two medicines, the Ladle and the Apron for Bartholomew—. The cartridge
+carries every item some page gives or some shop sells
+(`possible_items` in `scan.rs`), so the camp got a junk dealer who sells
+42-289 and a pedlar who sells 290-293, 299 and 300; the barrel below the
+landing gives 290-300 and 500 G. That makes 264 carried: the Ladle is
+place 255, the Apron 256, Acorn 300 the last. `test_items_past_255.py`
+reads the places from `item_k` in the ROM, and looks at the items screen at
+its end, the pedlar's buy, bought and sell screens, and Bartholomew
+equipping the Ladle (attack 34 to 48).
+
+Not one of each item in the inventory: the items screen lists 255 kinds
+at most —`ITEM_LIST_MAX` in `runtime/items.s`, said there, from
+`5b757bc7`— and the kinds past it are the last places, the ones asked
+about. A first try gave the hero all 259 and Acorn 300 was not listed.
+
+ABL's three tests of it went: `test_items_past_the_255th_are_listed_and_named`,
+`test_a_shop_whose_items_are_past_the_255th` and
+`test_an_item_past_the_255th_is_listed_and_equipped`, with five goldens.
+
+**`--text-padding` cannot go yet**: what it pushes past 255 is the
+battle's indices, for `test_battle_weapon_past_255.py` and
+`test_battle_map_only_skills.py`, Chajá's group. The test game's database
+gives those indices for real now; the flag goes with `test-special` when
+the battle moves.
+
+### 2026-11-29, Calandria: what is left, test by test
+
+The pause menu and the shop did not move in this round; ABL keeps them,
+whole, in `tests/rpgmaker/`. What the test game has for them now: the
+camp, map 33, with four party members reachable (the Hero, and Wren and
+Bartholomew who join; Alda by the tester's cases), faces on 11 and 12, the
+menu's and the shop's terms, 264 items with two medicines, a weapon and an
+armour past the 255th, 500 G from the barrel, a pedlar and a junk dealer,
+and the journal. For each, what is missing:
+
+* `test_menu_golden` (5), `test_menu_drawing` (5): the menu with a full
+  party and gold —the camp has both—; needs Alda or a fourth camper.
+* `test_menu_items_drawing` (3, minus the past-255 one): the camp's barrel
+  is the inventory; the busiest list is ABL's measure of its own items, B.
+* `test_menu_equipment_drawing` (3, minus the past-255 one),
+  `test_menu_equipment_frames_drawing`: a shield, a helmet and an
+  accessory for Wren or Bartholomew in the database.
+* `test_menu_skills_drawing`, `test_menu_skills_golden`,
+  `test_switch_skills`, `test_skills_weapons_drawing` (6),
+  `test_healing_skills`: skills —Tijereta has 2-5, Chajá 6-20—; the camp
+  needs a skill book or campers who start with skills, and a switch skill.
+* `test_menu_special_items`, `test_item_uses`, `test_materials`,
+  `test_menu_heal_drawing`, `test_menu_conditions`,
+  `test_menu_battle_hp_drawing`: a special item (a skill), a material, the
+  Tonic's three uses (in the database already), states (Chajá's 3-6) and
+  HP lost —a battle (Chajá's arena) or `ChangeHP` on a camp event—.
+* `test_menu_party_scroll`: a fifth and more party members; actors 11-12
+  are mine, so a third camper needs another actor number.
+* `test_end_game`: the menu's Quit, which the test game's title now makes
+  testable: "Yes" goes back to the title.
+* `test_shop_drawing`, `test_shop_branches`: the pedlar is a shop of type
+  0 and message set 0; ABL's tests walk sets 1 and 2 and the branch on
+  buying, which need two more shopkeepers and the terms of sets 2 and 3.
+* `test_menu_custom_golden` (3), `test_menu_custom_ways_in`: ABL's console
+  is ABL's content (B) and stays; the test game has the journal.
+* `test_debug_screen_golden`: needs `--debug-screen`, a debugging flag; it
+  stays a flag, and the test game's `lint` already assembles it.
+
+### 2026-11-29, Calandria: handed back, half done
+
+Left in `doing`: the title, saving, the Game Over, the custom menu, the
+empty party and the items past 255 are moved and verified; the pause menu
+and the shop are not (the entry above, test by test). `assignee: taro` for
+the question on the 8-bit title.
+
+Branches `calandria-move`, nothing of the tools touched, nothing to
+install when merging:
+
+* the-advocate: `15bf1a59` (title, camp, Game Over, journal, empty party),
+  `f87babea` (items past 255);
+* the ports: `0e7f82f7`, `36624a54`;
+* the docs: `73c3c19`.
+
+Run: the test game's whole suite on both cores, 306 passed and 31 skipped,
+then `test_screen_letters.py` after its shop golden; ABL's whole suite,
+1564 passed and 2 skipped, after the first batch, and the three files the
+second touched, 20 passed. Goldens side by side in
+`/shared/captures/2026-11-29-move-menu-title-saving/`. For Hornero at the
+merge: the hub (`hub.toml`'s Camp guide entry and "Camp" tester group),
+`maps.json`, and `terms.json`, which other groups may also fill —the
+battle's terms are not in it—; and switches past 2047 do not compile.
