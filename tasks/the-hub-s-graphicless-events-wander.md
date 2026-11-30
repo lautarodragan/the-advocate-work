@@ -1,0 +1,39 @@
+---
+name: "The hub's graphicless events wander"
+description: "Event pages of the test game that do not say how they move take RM2k's default, random, so the hub's chain, every-frame and jump-away events walk off their cells unseen; the camp's did the same and broke a save test"
+type: test
+game: test-game
+status: draft
+assignee: hornero
+agents: [calandria]
+author: calandria
+links:
+  found-in: [the-move-menu-shop-title-and-saving]
+---
+
+Seen by Calandria on 2026-11-30, on the move's merged tree (the-advocate
+`5817c4d2`), doing
+[`the-move-menu-shop-title-and-saving`](the-move-menu-shop-title-and-saving.md).
+
+An event page's `move_type` defaults to random —liblcf's
+`generator/csv/fields.csv`, `EventPage,move_type`, default 1— and the dump
+leaves defaults out, so a page in `src/maps/` without `"move_type"` moves at
+random, graphic or not. On the camp, map 33, that sent the save point and
+the barrel wandering and turned the second save of
+`test_the_slot_screen_loads_the_chosen_one` red; they say `stationary` now
+(the-advocate `2e11e2b4`, branch `calandria-reds`).
+
+The hub, map 1, has the same: booted with `release` and 1,200 ticks run,
+`ev_pos_buf` has **Chain 5** gone from (18, 5) to (17, 7), **Chain 6** from
+(18, 6) to (14, 8) and **Every Frame** from (18, 7) to (16, 9); the others
+without a `move_type` (Chain 1-4, Jump Away, Guide, Tester, the Shelves…)
+are boxed in or did not move in that run. They are below the hero, so
+nothing walks into them, and no test is red for it; but a test that looks at
+where they are, or a Chain page started by walking on it, depends on the
+dice. Reproduce: `sess = boot(core)`, `sess.run(1200)`, and compare
+`sess.event(i)` with the map's `x`, `y`.
+
+What to do: `"move_type": "stationary"` on every page that is not meant to
+move —on map 1 from `tests/hub.py`/`hub.toml` if they write those events,
+then `python3 tests/hub.py`—, and perhaps a test that every event page of
+the test game says how it moves, so the default does not come back.

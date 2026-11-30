@@ -9,7 +9,7 @@ agents: [calandria]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
-  found: [the-boot-without-a-title-loads-slot-0-untested, the-test-game-s-first-actors-have-no-stats]
+  found: [the-boot-without-a-title-loads-slot-0-untested, the-test-game-s-first-actors-have-no-stats, the-hub-s-graphicless-events-wander]
 ---
 
 **What moves**: the pause menu and shop group and the title and saving group of the classification; `test-title-4bpp` (a title picture that does not fit at 8 bits); `test-special`'s `--text-padding 200` (a database with more than 255 items, written by a script); `test-special`'s empty party (`party-empty`, `party-empty-enters`: a start with nobody); and `CM_MENUS > 0` and `GAME_OVER_TILES > 0` of [`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md).
@@ -220,3 +220,31 @@ second touched, 20 passed. Goldens side by side in
 merge: the hub (`hub.toml`'s Camp guide entry and "Camp" tester group),
 `maps.json`, and `terms.json`, which other groups may also fill —the
 battle's terms are not in it—; and switches past 2047 do not compile.
+
+### 2026-11-30, Calandria: the merged tree's reds
+
+From the-advocate `5817c4d2`, the ports `2ae3443c`, on branches
+`calandria-reds` in `~/scratch/calandria/reds/`. Three causes, all in the
+test game, none in the runtime:
+
+* **The camp's save point and barrel wandered** (`2e11e2b4`). A page with no
+  `move_type` is RM2k's default, random —liblcf's default is 1, and the dump
+  leaves defaults out—, so both, with no graphic, walked off their cells
+  from the first ticks. The first save, right after landing, found the save
+  point; the second, some hundred ticks later, talked to nothing. It held on
+  `calandria-move` by the timing of the way to the camp, which the merge
+  changed. That was `test_the_slot_screen_loads_the_chosen_one`, the torn
+  slot and the three saves from another build. They say `stationary` now.
+  The hub has the same default on its graphicless events, and three of them
+  wander: the draft
+  [`the-hub-s-graphicless-events-wander`](the-hub-s-graphicless-events-wander.md).
+* **The bandstand's and the System's save tests loaded by resetting**
+  (`37102987`): Cardón's `test_the_level_travels_in_the_saved_game` and
+  Hurón's `test_the_system_travels_in_the_save` were written against a
+  title-less `release`, which boots into slot 0; with my title the reset
+  stops on it, where no tick runs, and the harness reads a hung ROM. They
+  load with `play.load` now, through the title's Continue.
+* **The Ladle was the 264th** (`dc4e6505`): the union brought Chajá's items
+  5-12 and Tijereta's 21, nine more carried before it. The junk dealer is
+  the slack: it sells 42 to 280 now, and the test's message says so when
+  it happens again.
