@@ -1021,6 +1021,13 @@ What always has to be done:
   `goldens-textos`…) and 2 GB of old audio. What is already in git or is
   rebuilt from a commit can be deleted once taro has declared it looked at.
 
+  **Every such folder has a `README.txt`, and its first line names the
+  task it is for**, as `Task: tasks/<name>.md` —more than one if it
+  serves several—, and the task's log names the folder back. taro's, from
+  2026-11-30: on that day 56 of the 76 folders in `/shared/captures/` did
+  not say which task they belonged to, and five had no README at all, so
+  finding out what a capture was waiting for meant grepping the tasks.
+
   **The MSU-1 tracks go in every build, of every game**, next to the
   `.sfc` with its `.msu`: the folder is whole, and a card plays it with
   MSU-1 as it is copied. It is taro's, from 2026-10-16, knowing that it

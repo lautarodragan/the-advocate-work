@@ -98,8 +98,10 @@ same thing before, start from there and do not measure it again.
 
 * The ones that change and the new ones go side by side —before, after and
   difference— to `/shared/captures/<date>-<topic>/`, with a contact sheet
-  and a `README.txt`; with the original alongside when comparing against
-  RM2k.
+  and a `README.txt` whose first line is `Task: tasks/<name>.md`, the task
+  they are for (AGENTS.md; the same for `/shared/audio/`); with the
+  original alongside when comparing against RM2k. Your task's log names
+  the folder.
 * **Repeat until no new red golden shows up**: a test with several
   goldens stops at the first red one, and the ones behind it only show up
   on the next round. Repeat with `--lf`, only what failed, not the whole
