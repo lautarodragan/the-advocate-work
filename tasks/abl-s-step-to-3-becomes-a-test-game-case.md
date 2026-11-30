@@ -3,9 +3,9 @@ name: "ABL's step-to-3 becomes a test game case"
 description: "The last music test page in ABL's release, step-to-3 (a song past the package that does not fit an empty ARAM), moves to the test game with a fourth theme sized to land in that range"
 type: test
 game: test-game
-status: todo
-assignee: hornero
-agents: []
+status: doing
+assignee: cardon
+agents: [cardon]
 author: hornero
 links:
   blocked-by: [abl-s-test-cartridges-become-test-game-cases]
@@ -43,3 +43,9 @@ is done.
 ### 2026-11-30, Hornero: opened
 
 From taro's answer to Cardón's question.
+
+### 2026-11-30, Hornero: started, to Cardón
+
+taro, the same day:
+
+> vamos con step-to-3, y las páginas de pruebas de abl release (pasarlos al test game)

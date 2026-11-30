@@ -4,11 +4,11 @@ description: "ABL builds eleven cartridges, ten of them only for engine tests th
 type: test
 game: test-game
 status: doing
-assignee: hornero
+assignee: taro
 agents: [carpintero]
 author: taro
 links:
-  has-part: [abl-s-eraseevent-tests-leave-for-the-test-game, the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory, the-test-game-lacks-content-abl-s-runtime-branches-need, the-move-the-small-cartridges, the-move-the-message-window, the-move-events-and-commands, the-move-walking-and-pictures, the-move-menu-shop-title-and-saving, the-move-battle, the-move-music-and-the-msu-pair]
+  has-part: [abl-s-eraseevent-tests-leave-for-the-test-game, the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory, the-test-game-lacks-content-abl-s-runtime-branches-need, the-move-the-small-cartridges, the-move-the-message-window, the-move-events-and-commands, the-move-walking-and-pictures, the-move-menu-shop-title-and-saving, the-move-battle, the-move-music-and-the-msu-pair, abl-s-release-test-pages-leave]
   blocked-by: [battle-tests-without-simulate, tests-without-the-stages-subcommands]
   part-of: [golden-game-and-two-repos]
   relates: [a-stage-s-cache-key-once-it-is-a-library, the-test-game-lacks-content-abl-s-runtime-branches-need]
@@ -283,6 +283,51 @@ public, under CC BY 4.0, so we would need to know where Sunset's MIDI comes
 from and under what licence. If that is unknown, a sequence with a stated
 licence, for example from Mutopia (CC or public domain), is the safe
 choice.
+
+### 2026-11-30, Hornero: a question for taro
+
+How A Blurred Line's own tests reach their place once `release` has no
+test pages ([`abl-s-release-test-pages-leave`](abl-s-release-test-pages-leave.md)).
+
+The engine's tests that build their state with a page move to the test
+game, as in the move's rounds: nothing to choose there. What is to choose
+is the rest. Carpintero's classification of 2026-11-29 kept three kinds in
+ABL, and all three get to their map through a page today, mostly an
+`in-<map>` door that teleports there:
+
+* **ABL's own content**, `tests/abl/`: the scenes, the stones, the debug
+  map, the hover tram, the MSU-1 effects, the rain, Sorbe, the playthroughs'
+  later legs.
+* **Engine paths found on ABL's maps**: the tile door, the auditorium's
+  routes, the walk goldens (`party-11-in-<map>`), the inn on map 20, the
+  portable console, the timer of Tangle on fire.
+* **Checks over the whole cartridge**: the two cores, the stack, the
+  display accesses, the decompressed load.
+
+Options:
+
+* **(a) Real saves.** Each place is reached once by playing `release` from
+  New Game with the harness pressing the pad, and the SRAM it leaves is
+  committed beside the tests and loaded with the title's Continue. No
+  page, real states. Cost: a change to the save's format or to what the
+  game does before that point means playing it again, and recording them
+  is long work, with ABL's whole story to walk.
+* **(b) ABL keeps only what playing from New Game reaches.** The engine
+  paths get twins in the test game (the first rounds did this with the
+  pumps and the parallel common event) and ABL's copies go; the checks over
+  the whole cartridge run over what the playthroughs reach; ABL's own
+  tests that need a place deeper than the playthroughs go, or wait until a
+  playthrough gets there.
+* **(c) The `in-<map>` doors stay as the only pages.** Every page that
+  builds a state goes; one teleport per map stays, and the tests start
+  there. Cheapest, but it is still a page that jumps into a state.
+
+**Recommendation: (b).** It is the rule of the whole move —the engine's
+cases live in the test game, without mocks— and what ABL keeps is the test
+only real content finds, reached as a player does. What is lost is
+ABL-only coverage deep in the story, which taro playing covers. (a) keeps
+that coverage, but at the price of a set of saves that age with every
+change before their point.
 
 ## Log
 
