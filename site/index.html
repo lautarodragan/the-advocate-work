@@ -362,6 +362,15 @@
     update();
   });
   search.oninput = update;
+  // Ctrl+F (⌘F on a Mac) goes to the filter (taro's, 2026-11-30). Pressed
+  // again with the filter already focused, it is the browser's own find.
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() !== 'f' || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+    if (document.activeElement === search) return;
+    e.preventDefault();
+    search.focus();
+    search.select();
+  });
 
   // What the last pass chose, and the tasks it showed: a search that only
   // grows, with the same filters, can only keep some of those —each task
