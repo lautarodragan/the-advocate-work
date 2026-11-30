@@ -356,3 +356,20 @@ go with the group they belong to; the held `chaja-lint` commit (ABL's
 `test_linter.py` out) goes in when they are all in. The test game's
 numbers were handed out in advance —maps, switches and variables,
 common events, database entries, opcodes— in Hornero's brief.
+
+### 2026-11-30, Hornero: the third round merged; ABL builds release alone
+
+Calandria's third round took out `test-special` —its two encounters in a
+row are `test_two_encounters.py` in the test game, at the arena— and the
+converter's `--hero-above`, with both games' ROMs byte for byte the same
+without it. Merged and verified on main (the-advocate `299cce8a`, the
+ports `71a7d23b`, the docs `8ca6c52`): `just test` 31 passed, `just lint`
+green, the test game 1349 passed / 47 skipped / 1 xfailed, the ports'
+`just boot` 211 passed, ABL's `just tests` 835 passed / 2 skipped; the
+workspace's Rust red only in the flaky fxpak pty tests, green alone. Every
+game's `advocate.toml`, ABL's included, has `[cartridges.release]` alone.
+
+What this task still names and is not done: `release` carries
+`tests/cases/`, 107 of them, behind ABL's remaining tests; the content
+task waits on taro's answer about the slot screen's lint; and the
+step-to-3 case, which taro asked to start once this stage ends.
