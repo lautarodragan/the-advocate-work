@@ -215,3 +215,24 @@ tests with a twin —the pump and the factory, `party-11-in-17`; the
 parallel common, `without-save`— were not touched: taro chose B stays
 (1 (a) in the parent), and deleting them is option (b) of the question
 still open.
+
+### 2026-11-30, Carpintero: the deletion, verified
+
+On the ports' `carpintero-pages` (`32cb9e86`, `90f6be27`), with the
+global tools (nothing of the-advocate touched), `just cartridges` and
+then ABL's `just tests`: the first run 834 passed, 2 skipped and 1
+failed, `test_farm.py`'s celebration, two goldens of map 127 a frame
+apart. Seven fewer pages moved the bank packing, and on a map that does
+not fit in VRAM some poses come up through the slot cache a frame
+earlier: four farmers in the other frame of their idle animation. It is
+the ports' `a67dddf8` of 2026-11-01 back the other way —both captures are
+byte for byte the goldens from before that commit—. Looked at side by
+side, in `/shared/captures/2026-11-30-abl-test-pages-farm/`, and committed
+on their own (`90f6be27`). Then `test_farm.py` alone, green, and the whole
+suite again: **835 passed, 2 skipped**, `release/abl.sfc` md5
+`9ee50888bf03e0324a3ebb77fac31975`. `just space` on `release`: 108 of 126
+data banks used, no whole bank free and 18 halves; bank 0 3,067 B free,
+bank 1 739 B. Not compared against `main`'s numbers.
+
+Nothing moves yet besides the U cases: the A cases wait to be handed
+out, and the rest waits on taro's answer in the parent.
