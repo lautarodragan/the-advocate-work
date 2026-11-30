@@ -4,7 +4,7 @@ description: "ABL's message window tests —window, layer above, arrow and bar, 
 type: test
 game: test-game
 status: doing
-assignee: taro
+assignee: hornero
 agents: [huron]
 author: hornero
 links:
@@ -58,6 +58,14 @@ for last, without it.
 `TEXT_INK_ENTRY = 0` and `layer_text_on` are Aguará's, in the test game's
 `test-vblank` (branch `aguara-vblank-twin`): common event 2 stops typing
 `\c[2]` there, so they are not part of this question.
+
+### 2026-11-30, taro: the window over one colour
+
+> Coincido. Vamos con (b)
+
+### 2026-11-30, hornero: the window over one colour, answered
+
+Recorded from the chat: (b), a cartridge key `[cartridges.x] system = "Dusk"`, and the test game's `plain-window` cartridge on the reading room. It goes in the second wave with the rest of this group.
 
 ## Log
 
