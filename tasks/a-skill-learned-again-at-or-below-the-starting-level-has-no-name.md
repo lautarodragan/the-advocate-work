@@ -1,0 +1,43 @@
+---
+name: "A skill learned again at or below the starting level has no name in the level-up message"
+description: "The level-up message of ChangeLevel or ChangeExp says \" learned!\" with no skill name when the skill is one the actor's table teaches at or below its starting level —forgotten, the level dropped, and the level raised again—: the converter only carries the names of skills taught past the starting level, which is all a victory can teach"
+type: bug
+status: draft
+assignee: taro
+agents: [tijereta]
+author: tijereta
+links:
+  found-in: [the-move-events-and-commands]
+---
+
+Seen by Tijereta on 2026-11-30, with the-advocate `tijereta-move2` (from
+`a79d5543`), in the test game's `release`, snes9x, moving
+`test_event_experience.py`.
+
+**What is seen**: a page that makes Kael —actor 7, starting at level 5,
+whose table teaches Weaken at 3— forget Weaken with `ChangeSkills`, drops
+him to level 1 with `ChangeExp` and raises him two levels with
+`ChangeLevel` and its message shows two lines, "Kael  3 reached!" and
+" learned!": the second without "Weaken". RM2k's `LearnLevelSkills` teaches
+Weaken again, and its line says it. The skill itself is learned: only its
+name is missing.
+
+**Why**: `taught` in `rm2k-snes/battle/src/model.rs` keeps the skills an
+actor's table teaches **past its starting level** —"whose whole name the
+victory says"—, and `skill_pair_learns_txt` in
+`rm2k-snes/mapdata/src/emit.rs` gives $FFFF to every other pair, which
+`runtime/level.s` writes as no name. That is right for a victory, which
+only goes up from where the actor is; `ChangeLevel` and `ChangeExp` can
+take an actor below its start and back.
+
+**To reproduce**: the test game's `level-with-message` case as it was
+first written in `tijereta-move2` —`ChangeSkills [1, 7, 1, 0, 9]`,
+`ChangeExp [1, 7, 1, 0, 999999, 0]`, `ChangeLevel [1, 7, 0, 0, 2, 1]`—
+and `test_event_experience.py`'s `pages`. The test went to Mira and
+Firestorm, at 9, which is taught past her start.
+
+How likely a game is to do it: a skill has to be forgotten, or the level
+dropped below where it is taught and the skill forgotten; a debug room
+that sets levels could. Fixing it is carrying the name of every pair that
+`ChangeLevel` or `ChangeExp` can reach, at a few bytes of text each, when
+some page uses those commands with a message.

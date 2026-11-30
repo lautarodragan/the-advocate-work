@@ -3,13 +3,13 @@ name: "The move: events and commands"
 description: "ABL's events and commands tests —commands, talk, branches, transitions and the rest of the group— move to the test game in batches by command family, with test-special's --hero-above and release's test_graphics gone"
 type: test
 game: test-game
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 agents: [tijereta]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
-  found: [a-page-that-jumped-names-the-new-map-s-events-by-the-old-map-s-ids, an-actor-with-no-parameter-curves-boots-at-0-hp]
+  found: [a-page-that-jumped-names-the-new-map-s-events-by-the-old-map-s-ids, an-actor-with-no-parameter-curves-boots-at-0-hp, a-skill-learned-again-at-or-below-the-starting-level-has-no-name]
 ---
 
 **What moves**: the events and commands group of the classification, in three or four batches by command family, each its own commit; `test-special`'s `--hero-above` and `test_above` (already covered by `test_above_the_hero_by_its_page.py`), and `release`'s `test_graphics` (Future1, nobodyhere, Crown7, order 34) as an event's own pages.
@@ -316,3 +316,56 @@ goldens, old and new side by side, are in
 
 Branches `tijereta-move2`: the-advocate `c402e360`, the ports `ff0c0567`,
 the docs `af39c65`. The task stays in `doing`: the four above are left.
+
+### 2026-11-30, Tijereta: the last four, and to testing
+
+Hornero asked for the four, with Blind past Chajá's conditions 3-6. My
+draft on the Hero's 0 HP was Calandria's
+`the-test-game-s-first-actors-have-no-stats`: closed as its duplicate, and
+what I measured in its comments.
+
+#### Batch 10: FullHeal after losing, conditions, medicines, experience
+
+All on the arena's team —Kael, Mira, Tobb—, which each case makes the
+party as the arena's Team does; the cases in "Battle" and "Party".
+
+* `test_heal.py`'s first half → `test_full_heal_after_losing.py`, case
+  `lost-and-healed`: the Champion's battle lost on purpose, a defeat
+  handler with `FullHeal`, Wren at 1 outside the party, and the strip's
+  first step a battle. ABL keeps the Life Bucket; `battle-82-heal` stays
+  for `test_experience_drawing.py`.
+* `test_party_conditions.py` → the test game's, case `party-conditions`,
+  with a new condition **Blind, 7**, which ends with the battle; the
+  Wasps' battle won with the enemies poked to 1, as ABL's.
+* `test_medicine_conditions.py` → the test game's, cases
+  `medicine-conditions` and `medicine-battle`, with items **22 Antidote**
+  and **23 Remedy** and skill **4 Cure**. Two more items carried, so the
+  junk dealer sells to 278 and the Ladle stays the 255th.
+* `test_event_experience.py` → the test game's, four cases. The team's
+  curves stop at 5, so the levels looked at stay there; the four-skill,
+  two-page message of ABL's Arden has no twin. The written-message
+  comparison crops the whole screen: the box is at the top here, and
+  ABL's crop below `WINDOW_LINE` would have compared the meadow.
+* Found and not fixed: a skill taught at or below the starting level,
+  learned again after a drop, has no name in the level-up message. A
+  draft: `a-skill-learned-again-at-or-below-the-starting-level-has-no-name`.
+  The test asks Mira for Firestorm, at 9.
+
+Numbers used in this batch: variables 2300-2307, 2310, 2311; switch 1206;
+condition 7; items 22, 23; skill 4.
+
+the-advocate `91022992`; the ports `162d3c1c`; the docs `9755bef`.
+
+#### Verified
+
+* The test game whole at `91022992`: 848 passed, 40 skipped, 1 xfailed.
+* ABL's `just tests` at `162d3c1c`: 1145 passed, 2 skipped. `abl.sfc`
+  sha256 `8466637b4affca40…`.
+* Not run: the-advocate's `just test` and `just lint` —nothing outside
+  `test-game/`— and the ports' `just boot`.
+
+Nothing to install when merging; `main` had not moved in any repo.
+Branches `tijereta-move2`: the-advocate `91022992`, the ports `162d3c1c`,
+the docs `9755bef`. My whole row has moved but `release`'s
+`test_graphics`, which waits on Hurón's `test_talk_golden.py` and Mulita's
+`test_routes_golden.py`.
