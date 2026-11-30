@@ -271,3 +271,35 @@ chipset 6, animation 11, opcode 0x66.
   I could find; left as it was.
 
 Captures: `/shared/captures/2026-11-30-move2-walking-and-pictures/`.
+
+### 2026-11-30, Mulita: the last two, and the drafts
+
+* `test_route_transparency.py` ← `test_route_transparency_golden.py`, on a
+  new map 32, the window: the starry panorama over a strip of grass, and a
+  tree drawn by four events with the ChipSet's tiles (4, 5, 10, 11) that
+  five 40s fade into the stars, and the hero with four. Its director takes
+  case value 88.
+* `test_teleport_against_rm2k.py` ← ABL's, measured again in RPG_RT. The
+  window's runner (an autostart page on variable 2414, laps counted in
+  2415): twelve steps right, `Wait 15`, `Teleport` to the same cell, four
+  laps. RPG_RT 2015 under Wine (a copy of the prefix, its own Xvfb), on an
+  exported copy of the game starting on the window with the runner always
+  on, recorded with ffmpeg `x11grab` at 60 fps and read frame by frame
+  (`~/scratch/mulita/move2/wine/`: `run.sh`, `marks.py`, `fill.py`): 89,
+  67, 2, 158 and 90 frames the hero moved, the same in every lap of two
+  recordings. The ROM gives exactly that **in ticks**; in hardware frames
+  its fade is 70 (the map load inside the black), so the test counts ticks
+  and says why.
+  * RPG_RT did not open the game at first: "Invalid Common Event was
+    specified", because the database's lists have gaps. Filled in the copy
+    only.
+* Drafts:
+  [`the-music-package-test-depends-on-where-the-hall-s-song-plays`](the-music-package-test-depends-on-where-the-hall-s-song-plays.md),
+  [`a-teleport-s-fade-lasts-the-map-load-longer-than-rpg-rt-s`](a-teleport-s-fade-lasts-the-map-load-longer-than-rpg-rt-s.md),
+  [`the-test-game-does-not-open-in-rpg-rt`](the-test-game-does-not-open-in-rpg-rt.md).
+
+Numbers used: map 32, case value 88, variables 2414 and 2415.
+
+With this, the group's list is done: what stays in ABL is its own maps
+(the hero on each, the door, `several`, `event`, `page`, `test_cores`'
+walking on 73) and its story's pictures.
