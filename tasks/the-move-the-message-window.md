@@ -143,3 +143,18 @@ The seven tests, 32 cases, 28 goldens, `test-faces`, `test-change-system`,
 - `WINDOW_BACKDROP_LINES = 1`: waits for taro's answer in the comments.
 - The book: the divergence page on the window without a background says
   where its tests are now (the docs `huron-move`).
+
+### 2026-11-29, Hurón: the suites
+
+With `advocate` installed from the-advocate `huron-move` (`3e337833`):
+the test game's `just test`, 279 passed, 10 skipped, 1 xfailed; the root's
+`just test`, 31 passed, and `rm2k-snes-events`' crate tests; the root's
+`just lint`, green over `no-ink` too. ABL's `just tests` on the ports
+`huron-move`: 1568 passed, 2 skipped, and one red,
+`test_a_song_at_tempo_150_runs_one_and_a_half_frames_per_frame`, which
+counted ticks as frames and got a two-frame tick once release lost the
+moved cases: green on the base, red on the branch, green on both counting
+the console's frames (ports `2de014f1`). No other red.
+
+The task stays `doing`, with taro, for the question in the comments: the
+window over one colour is the only branch of this group left.
