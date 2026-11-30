@@ -167,3 +167,15 @@ Worktree and branch `mulita-reds` in the-advocate, from `5817c4d2`.
   not touched here.
 
 Before, after and difference: `/shared/captures/2026-11-30-move-reds-walking-and-pictures/`.
+
+#### Run
+
+With the global tools (no Rust touched), on `mulita-reds`: the two tests,
+both cores, 8 passed. The whole test game, 745 passed, 25 failed, 35
+skipped, 1 xfailed; none of the failures is this group's (`test_routes`,
+`test_gallery`, the jumps and turns all pass): they are in
+`test_battle_screens`, `test_encounters`, `test_items_past_255`,
+`test_long_book`, `test_msu_twins`, `test_save_slots`, `test_title`,
+`test_bandstand` and `test_change_system`, the other groups' reds.
+the-advocate's `just test`: 30 passed, 1 failed, `test_no_game_names` on
+`battle.py`'s `ARDEN` alone.
