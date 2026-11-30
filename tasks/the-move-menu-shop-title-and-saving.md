@@ -472,3 +472,44 @@ ones it had, and `actors.json` 15-16 after 13; Chajá's 11-30 and anything
 else others add go in between by number. The camp's `Map0033.json` is mine
 alone. Any item a group starts giving before the Ladle moves it off the
 255th: the junk dealer's list is the slack, and the test says so.
+
+### 2026-11-30, Calandria: the third round, A Blurred Line with `release` alone
+
+From the-advocate `2956ea89`, the ports `bee2d775`, the docs `7b16ec3`, on
+branches `calandria-move3` in `~/scratch/calandria/move3/`. Numbers: skill
+56, event 16 of the camp; nothing else new.
+
+#### `test-special` went
+
+* Its last test, two random encounters in a row building their enemies
+  whole, is the test game's `test_two_encounters.py`, on the arena's field
+  with the arena's team, which beats the Wasps.
+* `test_a_case_in_two_runs_in_the_one_with_all` went from
+  `tests/tooling/test_cartridges.py`: with one cartridge no case is in two.
+  The order rule is charged by the cartridge library's
+  `where_a_case_runs_does_not_depend_on_the_order_of_the_file`
+  (`rm2k-snes/cartridge/tests/cartridges.rs`), which builds two cartridges
+  in both orders and asks `where_is` the same; the README says so.
+* With it: `battle.with_encounters`, the cases `standing-covered` (no test
+  used it) and `party-11-12-13`, the comments in the justfile,
+  `test_linter.py` and `test_save_at_save_point.py`. Its maps
+  `[74, 1, 2, 5, 21, 255]` are all `release`'s by the rule: none was there
+  only for it. `release` keeps `excluded_cases = []`: `advocate build`
+  asks for the key when `cases = "all"`.
+
+#### `--hero-above` went
+
+From `options.rs`, the converter's request, `emit.rs`'s `HERO_PRIORITY`
+(always `OBJ_PRIORITY` now) and the two fixtures of `rm2k-snes/mapdata`.
+A Blurred Line's `release` and the test game's are byte for byte the same
+with the tools of the change as with main's: `abl.sfc` `0cf64f90…`,
+`test-game.sfc` `5b498aba…`.
+
+#### The weapon a skill asks for
+
+Chajá's attributes serve: Cut is physical. Wren's Field Dressing (skill
+56), a heal, carries Cut, and her Hunting Knife does now: grey without it,
+white with it, in the menu —which A Blurred Line's skills could not show,
+all aimed at enemies— and in the battle of a wasp nest at (15, 12), troop
+3. `test_skills_weapons.py`; A Blurred Line's test, its four cases and two
+goldens went.
