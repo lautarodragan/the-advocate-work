@@ -196,3 +196,13 @@ by side, are in `/shared/captures/2026-11-29-move-events-and-commands/`.
 
 Branches `tijereta-move`: the-advocate `3f8cb1f7`, the ports `ceb77c7b`,
 the docs `d37e572`.
+
+### 2026-11-30, Hurón: five of this list, to the message window's group
+
+Hornero gave Hurón the message-shaped cases of "what is left, case by
+case", for the second round: `counter` (common event 9 as a counter, the
+`[events] counters` key and the digit pictures), `test_talk_golden.py`
+(what is A or B; ABL's own scenes stay as C), `test_choose.py`,
+`test_substitution.py` and `test_shared_call.py`. They are written in
+[`the-move-the-message-window`](the-move-the-message-window.md); the rest
+of the list stays Tijereta's.
