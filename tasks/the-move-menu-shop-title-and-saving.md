@@ -248,3 +248,74 @@ test game, none in the runtime:
   5-12 and Tijereta's 21, nine more carried before it. The junk dealer is
   the slack: it sells 42 to 280 now, and the test's message says so when
   it happens again.
+
+### 2026-11-30, Calandria: the second round, the pause menu and the shop's branches
+
+From the-advocate `a79d5543`, the ports `3eaf2a86`, the docs `c22f01a`, on
+branches `calandria-move2` in `~/scratch/calandria/move2/`. Numbers used:
+variables 2503-2505; no new map, switch or item.
+
+#### The pause menu and End Game
+
+The camp has two more people: **the night watch** (17, 9), whose question
+takes saving, the menu or running away off-limits —`ChangeSaveAccess`,
+`ChangeMainMenuAccess`, `ChangeEscapeAccess`— or gives the three back; and
+**the fire-eater** (6, 9), whose trick takes 57 HP from the party, leaving
+Wren 7 of 64 and Bartholomew 155 of 212. Both are reached from below the
+landing, where the barrel leaves the hero. The joined campers' empty pages
+say `stationary` too.
+
+The test game's `test_pause_menu.py`, with the three campers and the
+barrel's 500 G: the menu's goldens with the cursor on 0, 2 and Quit —up
+from the first wraps there; with the Journal the menu has six rows—, the
+clock stopped and B not reopening it, the map after closing it; B halfway
+through a step; the HP the fire-eater left and the control that its golden
+differs from the whole party's; saving from the menu and back to it, and B
+from the slot screen opened again; Save greyed and doing nothing, the menu
+not opening, escaping its bit alone, and saving and escaping forbidden
+travelling in a save made at the save point; End Game's two goldens, No and
+B back to the menu on Quit, and Yes on the bandstand, fading its song, to
+the title and a new game. ABL's `test_end_game.py` went, the menu half of
+`test_menu_golden.py`, `test_menu_drawing.py` but one test, six cases and
+nine goldens.
+
+**Stays in ABL**: `test_the_menu_after_the_slot_screen_wrote_a_name`, the
+slot screen composing a leader's name over the menu's text. That is the
+bank's `Order::Apart`, which only ABL's whole leaders reach; the test game's
+bank fits as it is drawn.
+
+#### The shop's branches
+
+**The tinker** (10, 10), left of the barrel, opens a shop twice in a row,
+each `OpenShop` with `Transaction` and `NoTransaction` writing variable
+2503 and 2504, and 2505 at the page's end. `test_shop_branches.py` leaves,
+buys a Herb Tea and sells one. ABL's `test_shop_branches.py` and its case
+went. The sell list starts with the Way Home, which the hero carries from
+the start, and has no price.
+
+#### Goldens
+
+New: `menu-cursor-0`, `menu-cursor-2`, `menu-cursor-quit`, `menu-closed`,
+`menu-hp`, `menu-saved`, `menu-without-save`, `end`, `end-no`. Retaken for
+the new people on the camp: `save-returns`, `journal-back-to-the-map`, each
+in its own commit. Side by side in
+`/shared/captures/2026-11-30-move2-menu-shop-title-saving/`. They show the
+Hero as "Death, HP 0 / 1": the draft
+[`the-test-game-s-first-actors-have-no-stats`](the-test-game-s-first-actors-have-no-stats.md).
+
+#### What is left, test by test
+
+The entry of 2026-11-29 holds, but these are done now: `test_menu_golden`'s
+menu and End Game, `test_menu_drawing` (but the `Order::Apart` one),
+`test_end_game`, `test_shop_branches`. Still in ABL: `test_menu_golden`'s
+items and equipment, `test_menu_items_drawing`,
+`test_menu_equipment_drawing`, `test_menu_equipment_frames_drawing`, the
+skills ones, `test_menu_special_items`, `test_item_uses`, `test_materials`,
+`test_menu_heal_drawing`, `test_menu_conditions`,
+`test_menu_battle_hp_drawing`, `test_menu_party_scroll`,
+`test_shop_drawing`, `test_shop_frames_drawing`. A thought for the items
+screen: a larder below the landing giving 13 Herb Teas makes the "one
+repeated thirteen times" list with the barrel's, the Ladle as the grey
+item and the Journal as the switch item; the hold-the-arrow and busiest
+list tests write the inventory in RAM in ABL and would want a long list
+the game gives, the junk dealer's wares bought.
