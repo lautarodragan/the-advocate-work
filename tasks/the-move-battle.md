@@ -137,3 +137,25 @@ with this branch's tools once, 1606 passed and one red,
 on `fc1845ae`/`876295f0` too: not this branch's. The runtime's digit fix
 moved no golden, in ABL nor in the test game.
 
+
+### 2026-11-30, Chajá: the merged tree's reds
+
+Worktrees from the-advocate `5817c4d2` and the ports `2ae3443c`, branch
+`chaja-reds` in both.
+
+* **The test game's battle goldens** —`battle`, `battle-white`,
+  `battle-sentry`, `battle-item-white`, `battle-skill-white` and
+  `encounter`— moved because `terms.json` now carries the camp's terms: the
+  band shows the condition, HP and MP, and the command window Skill and
+  Item, which were blank. Looked at side by side, that is all that
+  changed, and bsnes agrees at 15 bits: retaken in their own commit.
+* **`ARDEN = 15`** in the test game's `tests/battle.py`, with its comment,
+  came over from ABL's helper and nothing used it: gone.
+  `test_no_game_names.py` also flags `People3` in `test_routes.py`, which is
+  Mulita's yard and EasyRPG's RTP's CharSet name, not ABL's: left to that
+  group.
+* **The Book of Three's `m-dathyl-battle`** golden had the text layer's
+  zero bug baked in —414 for 404, 610 for 600—: this group's `tl_number`
+  fix is what moved it. Retaken in the ports.
+
+Side by side in `/shared/captures/2026-11-30-move-reds-battle/`.
