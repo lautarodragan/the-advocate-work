@@ -3,8 +3,8 @@ name: "The move: the message window"
 description: "ABL's message window tests —window, layer above, arrow and bar, faces, ChangeSystemGraphics, the box across a bank, the rest of the group— move to the test game, with test-faces and test-change-system gone and the content branches of the window"
 type: test
 game: test-game
-status: doing
-assignee: huron
+status: testing
+assignee: taro
 agents: [huron]
 author: hornero
 links:
@@ -217,3 +217,133 @@ group's: `test_battle_screens` (10), `test_save_slots` (4),
 `test_bandstand` and `test_title`'s slot screen (1 each).
 `test_msu_twins` and `test_items_past_255` are red the same with the
 1200-page book, measured.
+
+### 2026-11-30, Hurón: the second round
+
+From the-advocate `a79d5543`, the ports `3eaf2a86`, the docs `c22f01a`,
+on branches `huron-move2`. Hornero's assignment: taro's (b), the book's
+divergence page, and five cases of
+[`the-move-events-and-commands`](the-move-events-and-commands.md)'s list
+—`counter`, `test_talk_golden.py`'s A and B, `test_choose.py`,
+`test_substitution.py` and `test_shared_call.py`—, written in that task's
+log too.
+
+#### The window over one colour
+
+A cartridge key, `system`, which the cartridge library passes to the
+converter as `--system NAME`, over `[graphics] system` and the database's
+(a test in `rm2k-snes/cartridge/tests/cartridges.rs`). The test game's
+`plain-window` is the reading room alone with `system = "Dusk"`: its
+`.inc` says `WINDOW_BACKDROP_LINES = 1`, `no-ink`'s 4. Its test,
+`test_plain_window.py`, asks each of the notice board's three boxes for
+one background colour under its four lines —red on `no-ink`, four
+colours— and takes three goldens. `9d8f0201`. The book's decision on the
+windows' background says where it is (docs `0cb5e57`).
+[`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md)'s
+row for it is Hornero's to close.
+
+#### The book's divergence page
+
+The divergence page on the window without a background now keeps what was measured on ABL's
+memory as history and lists where its tests are: `test_message_layer_above.py`,
+`test_message_window.py` and `test_arrow_and_bar.py`, in the test game
+(docs `ad0ace0`).
+
+#### The parlour and its back room, maps 46 and 47
+
+- `test_choose.py` (9 tests): a staff door —Yes/No, cancel 2—, a barber
+  —cancel 4, past the options— and a dreamer —the editor's cancel branch,
+  in a choice of four and one of two—. ABL's file goes, with
+  `choose-cancel-branch`.
+- `test_talk.py` (9 tests, 5 goldens): a chatter nine times in a row, a
+  doorman whose page needs 2041 —the guide's "Parlour" turns it off,
+  "Parlour, let in" on—, and four twins of one graphic: the first turned
+  to from each side, the third after a route faced it right, the fourth
+  with its facing locked (command 26), routes a parallel stagehand gives
+  them on load. ABL's `test_talk_golden.py` keeps its scenes (tram, fire,
+  cars9) and what the parlour does not have: the walkers —mechanic, bum,
+  bum-returns— and Arden in her cache map. 8 cases and 23 goldens gone.
+- `test_shared_call.py` (2 cases): a caller and a porter call common event
+  10, a tape deck's choice, and a parallel clock jumps to the other map
+  while it is open; the page goes on after the return, from home and
+  carried. The jump is a real parallel's now, not RAM written by the test,
+  and the test also asks where the frame was before the jump. ABL's file
+  goes, with its two cases.
+- `test_counter.py` (5 goldens): a scoreboard on a signpost, common event
+  11 —written as RM2k needs it, a branch per digit— declared in
+  `[events] counters` over variable 2102, and ten digit pictures,
+  `Picture/0.png` to `9.png`, drawn by a script (CC0): `digit_image` wants
+  a picture named as a digit, which Digit1-3 are not. ABL's
+  `test_commands_golden.py` goes whole, with `counter` and five goldens;
+  its `[events] counters` stays, for its map 95.
+- `test_substitution.py` (4 tests): the back room's lever swaps a plank
+  floor (lower 36) for a stone the room lacks (72) and back, and the
+  crowns (upper 2) for the big tree's top (4), against a pull that swaps
+  each for itself. ABL's file goes, with its four cases.
+
+Numbers: maps 46-47; common events 10 and 11; variables 2100-2103;
+switches 2040-2046 —the switch table holds 2048, so the first round's
+2100-2199 can only be variables—.
+
+None of these tests was shown red: they guard bugs fixed long ago, whose
+reds are in ABL's history. The shared call's checks on the frame before
+the jump are new and pass.
+
+Commits: the-advocate `9d8f0201`, `c31547ab`, `7cdb0116` and `e988c308`; the ports `a9fdbe7b`, `222a9500`, `a3c0d27d`; the docs `ad0ace0`,
+`0cb5e57`.
+
+#### What is left of Tijereta's five
+
+- `test_talk_golden.py`'s walkers and Arden: a walker that turns in its
+  own slot, and a map with a cache of slots. The parlour has room for
+  neither in its sprite palettes (seven characters' are taken).
+
+#### Verified
+
+With `advocate` installed locally from the-advocate `huron-move2`: the
+test game's `just test`, 828 passed, 35 skipped, 1 xfailed; the root's
+`just test`, 31 passed, and `just crate-test cartridge`; ABL's `just tests`
+on the ports `huron-move2`, 1170 passed, 2 skipped and one red,
+`test_index.py`, which read the README's new path to the test game's
+`test_substitution.py` as a missing test of ABL's: fixed (`12175502`) and
+green. The runtime is not touched. Captures, new beside the ABL goldens
+they replace, in `/shared/captures/2026-11-30-move2-message-window/`.
+
+To install when merging: `advocate` (the converter's `--system` and the
+cartridge library's `system` key).
+
+### 2026-11-30, Hurón: the walkers, and what stays in ABL
+
+Hornero gave maps 48 and 49 for what was left of `test_talk_golden.py`.
+
+- **The square**, map 48: the sweeper and the pacer stand on their pages,
+  and a parallel stagehand walks each a step and back when the square
+  loads —as ABL's scenes walk its mechanic and its bum—, so their rows
+  walk. A custom move type does not do it: an event whose own route runs
+  does not turn (`turn_fire`).
+- **The fair**, map 49: a 44-wide field of thirty-six people from People1-3,
+  thirty-five pacing; Wally gives it a cache of 30 slots, 18 on screen at
+  most. Its first stands and is walked a step on arriving: Arden's case.
+- `test_walkers.py`: `TURN_EV`, `TURN_DIR`, the silhouette against the
+  CharSet's cell —`sheet.py`, ABL's helper, on snes9x only: bsnes does not
+  expose the VRAM— and, in the square, the pose it goes back to. Five
+  goldens. Not shown red: the cache's bug was fixed on 2026-11-17.
+
+The-advocate `3eab9034`, the ports `1fffb304`.
+
+**What stays in ABL as its own scenes, class C**, in `test_talk_golden.py`:
+`tram-trip` (the Hover-Tram's ride, which locks map 13), `fire` (the
+barrels' translucent fires baked into the graphic), `tram` (the Tram
+Officer of map 9, the `CallEvent` into the Hover-Tram) and `cars9` (map 9's
+parallel cars). Nothing else of the file is left.
+
+#### Verified, to testing
+
+With `advocate` installed locally from the-advocate `huron-move2`
+(`3eab9034`): the test game's `just test`, 838 passed, 35 skipped, 1
+xfailed; ABL's whole `just tests` on the ports `huron-move2` (`1fffb304`,
+after `12175502`), 1167 passed, 2 skipped. The walkers' goldens, beside
+ABL's they replace, were added to
+`/shared/captures/2026-11-30-move2-message-window/`.
+
+To install when merging: `advocate`. The group is done.

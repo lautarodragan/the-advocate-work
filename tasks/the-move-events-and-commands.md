@@ -369,3 +369,13 @@ Branches `tijereta-move2`: the-advocate `91022992`, the ports `162d3c1c`,
 the docs `9755bef`. My whole row has moved but `release`'s
 `test_graphics`, which waits on Hurón's `test_talk_golden.py` and Mulita's
 `test_routes_golden.py`.
+
+### 2026-11-30, Hurón: five of this list, to the message window's group
+
+Hornero gave Hurón the message-shaped cases of "what is left, case by
+case", for the second round: `counter` (common event 9 as a counter, the
+`[events] counters` key and the digit pictures), `test_talk_golden.py`
+(what is A or B; ABL's own scenes stay as C), `test_choose.py`,
+`test_substitution.py` and `test_shared_call.py`. They are written in
+[`the-move-the-message-window`](the-move-the-message-window.md); the rest
+of the list stays Tijereta's.
