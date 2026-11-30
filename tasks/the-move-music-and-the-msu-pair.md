@@ -3,8 +3,8 @@ name: "The move: music and the MSU-1 pair"
 description: "ABL's music tests move to the test game with public domain MIDIs from the Mutopia Project, and test-msu and test-msu-rom become two test game cartridges"
 type: test
 game: test-game
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 agents: [cardon]
 author: hornero
 links:
@@ -166,3 +166,49 @@ no panning per note)—. No switch or variable was used.
 **For taro**: the three themes as the cartridge plays them, in
 `/shared/audio/2026-11-29-move-music/`; the new golden beside ABL's and
 the draft's captures in `/shared/captures/2026-11-29-move-music/`.
+
+### 2026-11-30, Cardón: the merged tree's red, the boot twins
+
+On the merged tree `test_msu_twins.py::test_the_boot_looks_the_same` was
+red on both cores: test-msu's screen came on at frame 15 and its twin's
+at 14.
+
+**The frame is legitimate, and the test was wrong.** Measured frame by
+frame on both cores: `test-msu-rom` lights about a third of frame 14 —its
+load ends two thirds down it—, and `test-msu` about two thirds of frame
+15 —its load ends a third down that one—; from frame 16 on the two are
+equal, which is what `BOOT_FRAMES` promises. The `.msu`'s load is slower
+by most of a frame, as on 2026-11-29 (then the ROM's ended a quarter down
+frame 11 and the `.msu`'s at the bottom of the same one): `lz2_msu` reads
+byte by byte. What changed is the phase: the merge's boot loads more —the
+title, the db, the maps—, and the ROM's load now ends late enough in its
+frame that the `.msu`'s crosses into the next. So the frame the screen
+comes on in was never a property of the `.msu`, and what I wrote in the
+test on 2026-11-29 —that a frame later would be the difference it looks
+for— did not hold.
+
+The test now skips the frames from the ROM's screen-on to the `.msu`'s,
+asks that the `.msu`'s not be the earlier one, and compares the rest.
+Waiting for the vblank before turning the screen on, the draft
+[`the-boot-turns-the-screen-on-mid-frame`](the-boot-turns-the-screen-on-mid-frame.md),
+would not make them come on in the same frame either.
+
+#### The bandstand's saved game, which is Calandria's
+
+`test_bandstand.py::test_the_level_travels_in_the_saved_game[snes9x]`
+does not hang: since the merge `release` has a title (`TITLE_TILES` in its
+symbols), so the reset after saving stops on the title screen, which has
+no ticks, instead of loading the save on its own as a cartridge without a
+title does. The test, and its comment on bsnes, assume the latter. Left to
+Calandria with the other save reds.
+
+#### Ran, and to testing
+
+`cardon-reds` in the-advocate, `0bf54148`, from `5817c4d2`: only
+`test-game/tests/test_msu_twins.py`; no Rust, nothing to reinstall.
+`test_msu_twins.py` alone, 5 passed. The whole test game with the global
+tools: 743 passed, 35 skipped, 1 xfailed and 27 failed, none of this
+group's —the bandstand's saved game above, the battle screens, the
+encounters, the gallery, the items past 255, the long book, the routes,
+the save slots, the title and the System in the save—, which are the
+other groups' reds.
