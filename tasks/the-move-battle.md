@@ -9,7 +9,7 @@ agents: [chaja]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
-  found: [an-actor-who-joins-only-through-a-common-event-is-left-out]
+  found: [an-actor-who-joins-only-through-a-common-event-is-left-out, a-controlvars-with-six-parameters-leaves-its-page-out]
 ---
 
 **What moves**: the battle group of the classification, on top of [`battle-tests-without-simulate`](battle-tests-without-simulate.md); `test-encounter-every-step` (a map whose encounter steps are 1) and `test-special`'s `--test-encounters 8` (the arena's field with 8); the engine paths of `test_ag7_and_the_plant`, `test_animation_frames` and `test_battle_scene_drawing` (ABL's troops stay, C). When the others' moves are in, `test-special` is empty and goes —Hornero says when—.
@@ -312,7 +312,9 @@ counts is read from the database. A page met all along runs once a turn,
 which ABL checked by turning a switch on by hand. Detect Aura's message is
 `test_battle_messages.py`'s Sense line. ABL's `test_troop.py` and the last
 of its `test_battle.py` go. A `ControlVars` needs its seven parameters, or
-the page is left out: the first try had six.
+the page is left out with only a count in the log: the first try had six,
+a draft,
+[`a-controlvars-with-six-parameters-leaves-its-page-out`](a-controlvars-with-six-parameters-leaves-its-page-out.md).
 
 **The fifth batch**, `test_troop_events.py`: the Beekeeper's Hive (column
 1) —the Queen calls two hidden guards at 60 % and 30 % of her HP, and
