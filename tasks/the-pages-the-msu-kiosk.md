@@ -9,7 +9,7 @@ agents: [huron]
 author: hornero
 links:
   part-of: [abl-s-release-test-pages-leave]
-  found: [a-fresh-checkout-s-just-tests-asks-for-xdist, the-test-game-does-not-check-its-tracks-stay-out-of-the-core]
+  found: [a-fresh-checkout-s-just-tests-asks-for-xdist, the-test-game-does-not-check-its-tracks-stay-out-of-the-core, the-kiosk-s-route-effect-test-is-flaky-in-bsnes]
 ---
 
 The A cases of [`abl-s-release-test-pages-leave`](abl-s-release-test-pages-leave.md) of `test_msu.py` and `test_msu_effects.py`: `effect-after-fade`, `effect-of-quality`, `song-hzstream`, `song-requested-two-times`, `song-that-low`, `three-effects`, `sound-in-route`. The table there says what each page does.
