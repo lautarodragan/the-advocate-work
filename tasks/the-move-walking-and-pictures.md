@@ -141,3 +141,29 @@ case), 2401-2405; switch 1349; common event 21. Not used: 31, 32, 22, 23,
 chipset 6, animation 11, opcode 0x66.
 
 The task stays `doing`: what is left is the list above.
+
+### 2026-11-30, Mulita: the merged move's reds
+
+Worktree and branch `mulita-reds` in the-advocate, from `5817c4d2`.
+
+* `test_routes.py::test_step_on[through-chest]`, 42 pixels: the petals
+  below the chest (`@tile:Exterior:33` and `:65`, which borrow another's
+  sprite palette) come out browner. Nothing on the yard changed: the db's
+  actors are the union of every group's, so the game has 8 possible leaders
+  instead of 4 (`ACTOR_COUNT` in `mapdata.inc`, against the `mulita-move`
+  build), and their graphics take more of the yard's sprite palettes.
+  Retaken.
+* `test_gallery.py::test_return_from_the_menu`, 840 pixels: the pause menu
+  now has its terms (Item, Skill, Equip, Save, Quit, Lv, HP, MP, Ex, G),
+  from the camp's `terms.json`; before, the test game had none. The party is
+  the same, Hero at level 1. Retaken.
+* the-advocate's `tests/test_no_game_names.py` flagged `People3` in
+  `test_routes.py`'s `graphic-hero-own`. A `LINE_EXCEPTIONS` entry, with its
+  reason: it is EasyRPG's RTP file, and no other CharSet the test game
+  carries can stand in —the case needs one that no leader and no event of
+  the yard uses, and People1 (the actors), People2 and Nobody (the other
+  routes) and Object1 (the chest) are taken—. The same test also flags
+  `test-game/tests/battle.py:867`, `ARDEN`, the arena's (Chajá's group):
+  not touched here.
+
+Before, after and difference: `/shared/captures/2026-11-30-move-reds-walking-and-pictures/`.
