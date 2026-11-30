@@ -166,3 +166,54 @@ the console's frames (ports `2de014f1`). No other red.
 
 The task stays `doing`, with taro, for the question in the comments: the
 window over one colour is the only branch of this group left.
+
+### 2026-11-30, Hurón: the merged tree's reds
+
+From the merged `main` (the-advocate `5817c4d2`, the ports `2ae3443c`),
+on the-advocate `huron-reds`.
+
+#### The long book stopped crossing
+
+`test_long_book.py` was red in both cores before playing: no page of the
+book crossed a bank. Not because the book was short —it ran from byte 4696
+of the block to 91094, over the boundary at 65536— but because a page
+began exactly there: every box starts at a multiple of `MESSAGES_STEP`, 8,
+and so does a bank, and every page of the book takes 72 bytes with its
+padding (65 to 70 of text). With the merge's text before the library the
+book started at 4696, 65536 − 4696 = 60840 = 845 × 72, and page 845 began
+at the boundary. Wherever the text before it leaves the book, that happens
+one time in nine.
+
+Longer alone does not fix it; what does is that one bank further on the
+boundary falls 16 bytes later inside the 72-byte grid (65536 mod 72), so
+of two boundaries in a row at most one lies between two pages. The book
+now spans two banks and some, 1840 pages (132,477 bytes, from 1200 and
+86,398): the worst case, a book starting just past a boundary, needs
+1823. The test reads the page past the one that crosses as the one after
+it, not the first past the first bank, and its message says what has to
+hold. In this cartridge the page that crosses is 1755, at the second
+boundary, 131072.
+
+#### The System's save test, after the title
+
+`test_the_system_travels_in_the_save[snes9x]` hung after the reset ("no
+tick in 3000 frames, on map 1"): the merge gave the release its title
+(Calandria's move), so a reset stops at the title and no longer loads the
+save on its own. The test is this group's; it loads with `play.load`, the
+title's Continue, as the other save tests do: red before, green after,
+`test_change_system.py` 4 passed and 1 skipped (`8fce3988`). Calandria has
+the other save reds, so Hornero picks one fix if both come.
+
+The book: `3a2ca359`. `test_long_book.py`, both cores, 2 passed in 314 s
+(the golden, the first page, unchanged).
+The book costs `release` and `lint` one data bank each (95 to 94, 98 to
+97 free); the text block ends at byte 138,157 of `$C40000`.
+
+The whole test game on `huron-reds`, global tools (no Rust touched): 26
+failed, 744 passed, 35 skipped, 1 xfailed. None of the reds is this
+group's: `test_battle_screens` (10), `test_save_slots` (4),
+`test_encounters`, `test_gallery`, `test_items_past_255`,
+`test_msu_twins`, `test_routes`' `through-chest` (2 each),
+`test_bandstand` and `test_title`'s slot screen (1 each).
+`test_msu_twins` and `test_items_past_255` are red the same with the
+1200-page book, measured.
