@@ -168,3 +168,119 @@ The test game's battle files, 34 passed after the retake; the ports'
 this group —bandstand, change-system, gallery, items past 255, long book,
 MSU twins, routes, save slots, title—, none of them battle. `just test`:
 only `People3`, Mulita's.
+
+### 2026-11-30, Chajá: the second round, first batch
+
+Worktrees from the-advocate `a79d5543`, the ports `3eaf2a86` and the docs
+`c22f01a`, branch `chaja-move2` in all three.
+
+What `test-special` carried for this group, out of it:
+
+* **The battle's texts past the 255th** (`battle-texts-far`, with
+  `--text-padding 200`): the test game's items, past 255 since the camp,
+  already put the battle's texts there, so `test_battle_screens.py`'s
+  `battle` golden is that menu; it asserts `BA_TXT_BASE > 255` so it says
+  when it stops looking at it. The case, the golden, `test_battle_golden.py`
+  and the flag in `test-special` are gone.
+* **The long list** (`test_long_list.py`, `test-special`'s `battle` with
+  Talan's skills written to RAM): the arena's Scholar teaches Kael sixteen
+  skills —the game's other six and ten lessons, skills 11-20— and fights
+  the Sentry; the list scrolls just enough. The place looked at is the
+  14th, not the 30th: the test game has 18 skills to know.
+* **The Game Over from a battle** (`test_game_over.py`, test pages that
+  wrote the HP to RAM and `--test-encounters 8`): the Reaper fells the team
+  with a lethal `ChangeHP` and calls the Sentry with no defeat handler, the
+  Mourner the same with one, and the Hexer fells it and sends it to the
+  field. `ReturntoTitleScreen` is the tester's `return-to-title`, in
+  "Camp". The goldens are the test game's `game-over` and
+  `game-over-title`, which the command already had. ABL keeps only the two
+  tests that compile its Rat Tracks pages, and its cases `battle-82` and
+  `return-to-title` go.
+* **The bush** (`test_bush.py`, map 5 with `party-11-12-13`): the thicket,
+  map 40, with terrain 5 (a bush of a third) on ChipSet 8 —a copy of the
+  Exterior whose second terrain autotile is the thicket— and six folk that
+  take palettes past the third with the hero. Measured that it watches
+  something: with one folk the bush's objects come out in palette 4 and it
+  goes red. (People3 is out of its folk: `test_no_game_names.py` reads it
+  as ABL's CharSet.)
+
+`party-11-12-13` and `--test-encounters 8` stay in `test-special` for
+Calandria's `test_menu_battle_hp_drawing.py`; `standing-covered` is
+Mulita's.
+
+Numbers: map 40; skills 11-20; actors none; terrain 5 (no range had
+terrains: the next free) and ChipSet 8 (the next after Carpintero's 7; 5 is
+Hurón's, though nobody uses it yet).
+
+### 2026-11-30, Chajá: the second batch, the database's battle
+
+Seven of ABL's tests, which asked its troops 114 and 69, test pages and
+RAM writes, are the arena's now, each a fighter on an odd column out of
+the view the arena's return goldens show:
+
+* `test_battle_attributes.py` (ABL's `test_battle_attributes.py` and
+  `test_battle_attribute_shift.py`): the Smith arms Kael with the Ray
+  Blaster and Tobb with the Cleaver, teaches Mira Fire Bolt, and calls the
+  Golem, weak to Ray and resisting Cut and Flame; the Warden leaves Kael
+  alone with Heat Barrier against the Drake's Flame Field.
+* `test_battle_special_items.py`: the Tinker's Mending Draught, which
+  Tobb's `actor_set` leaves out, and Firebombs; Mira at 1 HP by a
+  `ChangeHP` that does not kill, instead of RAM.
+* `test_battle_skill_results.py`: Fire Bolt's line and its golden, the
+  Tinker's items under their line, and the Lamplighter's Wisp, with 1 HP:
+  Kael's Hex lowers three parameters and dazes it (state 3, Daze), and
+  Mira's Searing Bolt, which lowers the agility too, kills it and lowers
+  nothing. ABL's last case patched a copy of its cartridge so a skill
+  lowered the agility; here the skill does.
+* `test_battle_attack_results.py`: a miss at the Sentry by seeds, and a
+  hit of zero on the Mason's Bulwark (defense 999), instead of RAM.
+* `test_battle_switch_skills.py` (ABL's `test_battle_map_only_skills.py`):
+  the Herald teaches Kael Recall, for the map, and Rally, for battle.
+* `test_battle_weapon_past_255.py`: the Armorer's Steel Gauntlet, item
+  301, two-handed, on Kael alone against the Golem.
+
+The four new items before the Ladle moved it from the 255th place to the
+259th: the camp's junk dealer sells four fewer (42 to 276), as
+`test_items_past_255.py` says to do. Kael's new pairs made
+`test_long_list.py` count skills he does not know at the Scholar's: it
+counts the ones he knows.
+
+Numbers: attributes 1-3 (no range had them); skills 21-28 (the next after
+the ranges); items 13-16 and 301 (the next after Calandria's 300); enemies
+6-9; troops 7-10; state 3; switches 1352-1353.
+
+ABL's cases `battle-114-attributes`, `battle-114-special-items`,
+`battle-69-attribute-shift` and `battle-114-emily-413` go with their tests
+and goldens.
+
+#### Left, case by case, after this round
+
+* `test_battle.py` in ABL: the HP and SP through the save (the camp's save
+  point is in now), the battle's audio —its song, the victory song, the
+  map's song back, `ChangeSystemBGM`, the hit's sound effects, the MSU-1
+  track— (the test game's `System` names no battle music and no sound
+  effects yet), the long messages (the Elixir's, Detect Aura's).
+* `test_troop.py`, `test_troop_events.py`, `test_troop_systems.py`: troops
+  with pages by switch, turn and HP, hidden enemies, a summon,
+  `LifeForStrength` and `Sacrifice`, the radio's equipment and its song.
+  Troops past 10 and skills past 28 are free.
+* `test_battle_flash_golden.py` (`FlashScreen`, `TintScreen` and
+  `TerminateBattle` from a troop page), `test_battle_conditions_golden.py`
+  (`ChangeMonsterCondition`: Control and a lowering), `test_victory.py`,
+  `test_experience_drawing.py`, `test_battle_fade.py`.
+* The engine paths of `test_ag7_and_the_plant.py`,
+  `test_animation_frames.py` and `test_battle_scene_drawing.py`.
+* `test-special`: this group's part is out of it; `party-11-12-13` and
+  `--test-encounters 8` are left for `test_menu_battle_hp_drawing.py`
+  (Calandria's), `standing-covered` for Mulita's.
+
+#### Run
+
+On the branches as handed back —the-advocate `29493542`, the ports
+`b71c18d9`, the docs `158bfe3`—: the whole test game, 834 passed, 35
+skipped, 1 xfailed; the root's `just test`, 31 passed; ABL's `just tests`,
+1160 passed, 2 skipped. ABL's `test_troop_systems.py`'s summon went red
+once this batch's cases left `release`: the test read one attack's message
+twice; it counts one hit per entry of the turn's order now (its own commit
+in the ports). No runtime or Rust touched, so nothing to install.
+
