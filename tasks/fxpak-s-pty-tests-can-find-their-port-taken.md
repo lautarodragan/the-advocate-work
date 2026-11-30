@@ -34,6 +34,8 @@ machine's load.
 **How to reproduce**: not reproduced on purpose. Running `cargo test -p
 fxpak` in a loop beside a loaded machine is the obvious try.
 
+## Log
+
 ### 2026-11-29, Hornero: promoted, seen again
 
 Promoted by Hornero: it happened again on the merged tree at the-advocate
@@ -43,3 +45,9 @@ with three agents' suites running: five of the pty tests red
 `an_empty_file_comes_back_empty_and_the_port_is_freed`,
 `boot_checks_the_file_first`, `ls_follows_continuations`), all thirteen
 green alone right after. A flaky test, with nothing to choose.
+
+### 2026-11-30, Hornero: seen again
+
+On the move's merged tree, under the full verification:
+`a_second_client_is_kept_out` and
+`a_transfer_cut_halfway_is_reported_and_drained` red, the rest green.
