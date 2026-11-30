@@ -4,7 +4,7 @@ description: "ABL's release still carries 107 cases of tests/cases/ as test page
 type: test
 game: test-game
 status: doing
-assignee: hornero
+assignee: carpintero
 agents: [carpintero]
 author: hornero
 links:
@@ -255,3 +255,8 @@ Two A pages stay, because a test that is not A also asks for them:
 `animation-drawing` (the D check over every ABL animation) and
 `battle-113` (`test_cores.py` and `test_display_accesses.py`). What is
 left —B, C, D— waits on taro's answer in the parent.
+
+### 2026-11-30, Hornero: taro chose (b); to Carpintero
+
+taro answered the parent's question with (b): ABL keeps only what playing
+from New Game reaches. Carpintero applies it to the B, C and D cases.

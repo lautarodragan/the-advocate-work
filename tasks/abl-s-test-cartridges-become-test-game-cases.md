@@ -4,7 +4,7 @@ description: "ABL builds eleven cartridges, ten of them only for engine tests th
 type: test
 game: test-game
 status: doing
-assignee: taro
+assignee: hornero
 agents: [carpintero]
 author: taro
 links:
@@ -332,6 +332,15 @@ change before their point.
 ### 2026-11-30, taro: an answer: (b)
 
 > (b)
+
+### 2026-11-30, Hornero: (b), applied in the test pages' task
+
+Taken: ABL keeps only what playing from New Game reaches. It goes to
+[`abl-s-release-test-pages-leave`](abl-s-release-test-pages-leave.md), with
+Carpintero: the checks over the whole cartridge run over what the
+playthroughs reach, ABL's own tests that need a place deeper than them go,
+and each engine path found on ABL's maps either has a twin in the test
+game already —and ABL's copy goes— or gets one, handed out after his list.
 
 ## Log
 
