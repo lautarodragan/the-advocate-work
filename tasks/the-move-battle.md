@@ -302,3 +302,44 @@ save— and `test_battle_messages.py`. ABL keeps only Detect Aura's message,
 which goes with the troops. Fighters at columns 35, 37 and 38.
 
 Run: the whole test game 851 passed; `just test` 31; ABL 1150 passed.
+
+### 2026-11-30, Chajá: the troops' pages, two batches
+
+**The fourth batch**, `test_troop.py`: the Oracle (column 36) leaves Kael
+alone, teaches him Sense and calls the Aura, troop 11, whose pages run on
+Sense's switch, on Absorb's and on a variable; what each says, teaches and
+counts is read from the database. A page met all along runs once a turn,
+which ABL checked by turning a switch on by hand. Detect Aura's message is
+`test_battle_messages.py`'s Sense line. ABL's `test_troop.py` and the last
+of its `test_battle.py` go. A `ControlVars` needs its seven parameters, or
+the page is left out: the first try had six.
+
+**The fifth batch**, `test_troop_events.py`: the Beekeeper's Hive (column
+1) —the Queen calls two hidden guards at 60 % and 30 % of her HP, and
+"asleep" they never come, so a hidden one is no target nor counted—, the
+Skipper's Skiff (column 2) —a turn 1 page with a `PlaySound`, Knock, in the
+battle's package by `troop_effects_in_package`, a shake and a long box—
+and the Sculptor's Statues (column 27) —a turn page every three turns,
+with no RAM writes: they only defend—. ABL's test and four cases go.
+`BA_PAGE_MSG` is only written when a page starts: read in PAGE mode alone.
+
+Numbers: skills 29-30, variables 2600-2601, troops 11-14, enemies 10-11,
+switches 1354-1357.
+
+Run on the last: the whole test game 871 passed; `just test` 31; ABL 1139
+passed.
+
+#### Left, case by case
+
+* `test_troop_systems.py`: a summon that swaps an actor for another in
+  her slot, the common event that puts her back after the battle,
+  `LifeForStrength` (an actor's HP in a variable, a lethal `ChangeHP`, an
+  enemy's HP), `Sacrifice` (the party revived, one killed), and the radio
+  (`ChangeEquipment` or a heal by a random variable, and a `PlayBGM` in
+  battle). The arena's free columns are few now: 11 to 25 are in the
+  return goldens' view, so the next fighters want a second arena row or a
+  map 39.
+* `test_battle_flash_golden.py`, `test_battle_conditions_golden.py`,
+  `test_victory.py`, `test_experience_drawing.py`, `test_battle_fade.py`.
+* The engine paths of `test_ag7_and_the_plant.py`,
+  `test_animation_frames.py` and `test_battle_scene_drawing.py`.
