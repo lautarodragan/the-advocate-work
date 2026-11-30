@@ -2,7 +2,7 @@
 name: "ABL: the moved tests' cases leave its maps"
 description: "The ten M1 tests moved to the test game, but their 16 cases are still pages in ABL's release; taking them out gives maps 17, 199, 307 and 315 more colours, and moves a golden of the factory's pump"
 type: feature
-status: testing
+status: done
 assignee: taro
 agents: [Tijereta]
 author: taro
@@ -162,3 +162,13 @@ So the egg drawn into the background is right: no entrance reaches
 (60,61). What is left is whether taro looked at the uncovered maps'
 captures (199, 307, 315 and 17 away from the pumps), whose folder in
 `/shared/captures/2026-11-22-abl-cases-out/` is gone.
+
+### 2026-11-30, Hornero: done
+
+taro restored the captures and looked at the uncovered maps (199, 307, 315
+and 17 away from the pumps):
+
+> Listo! LGTM. Creo que podemos cerrar esa tarea, entonces, no?
+
+With the pump goldens approved on 2026-11-22 and the egg confirmed by
+playing, nothing is left.
