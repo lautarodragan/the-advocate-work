@@ -34,3 +34,13 @@ conftest (`python3 -c 'import xdist'`, or `pytest --noconftest -p xdist
 ### 2026-11-25, Hornero: written
 
 Not reproduced; left as a draft.
+
+### 2026-11-30, Cardón: reproduced, on a fresh worktree
+
+The first `just tests` in a new worktree of the ports (`git worktree add`
+at `71a7d23b`, so no `abl/build/` yet), with xdist installed, stopped in
+`_xdist` with the same message; after `PROCESSES=0 just tests --co`, which
+built `release` first, `just tests` went past it. So one cause is the
+order of `tests: _xdist cartridges`: the check runs before the build, and
+ABL's harness reads `build/advocate.json` (`tests/harness/project.py`),
+which a fresh checkout does not have. Not looked at further.
