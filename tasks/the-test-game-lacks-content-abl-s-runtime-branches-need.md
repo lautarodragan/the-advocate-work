@@ -3,7 +3,8 @@ name: "The test game lacks the content some of the runtime's branches need"
 description: "`just lint` runs Goombario over the test game's cartridges only, and the runtime assembles about 2,000 lines on what a game has —a parallel common event, a box without its window over the layer above, still events drawn into the background, a game-over picture, a ChangeSystem, a custom menu…— that ABL's cartridges assemble and the test game's do not; with ABL's `test_linter.py` gone, nothing lints them"
 type: test
 game: test-game
-status: todo
+status: doing
+assignee: hornero
 author: chaja
 links:
   found-in: [tests-without-the-stages-subcommands]
@@ -75,6 +76,17 @@ asks the test game to have anyway. Until it is done, ABL's
 linted. It is removed in the same change that makes the test game
 assemble them.
 
+### 2026-11-29, Hornero: split among the move's groups
+
+Each branch goes with the move's group it belongs to: `COMPAR_N` and
+`posed_stills` to Carpintero; `layer_text_on`, `WINDOW_SYSTEMS`,
+`TEXT_INK_ENTRY` and `WINDOW_BACKDROP_LINES` to Hurón; `PICTURE_SETS` to
+Mulita; `CM_MENUS` and `GAME_OVER_TILES` to Calandria.
+`SLOT_MENU_TILES` stays ABL's `release`'s, by space. The four only other
+ports have (`paint_table`, `sand_table`, `SHOW_WINDOW_SLOTS`,
+`WIDE_VARIABLES`) are not part of the move. Hornero closes this when the
+groups are in, with `chaja-lint`.
+
 ### 2026-11-29, Aguará: `layer_text_on` and `TEXT_INK_ENTRY = 0`, in `test-vblank`
 
 Two rows are content now, on the test game's `test-vblank` cartridge,
@@ -85,3 +97,5 @@ types `\c[2]`, which had kept every cartridge from carrying it —see
 `release` still types colours (the tester's `colours`), so it keeps the
 other side of `TEXT_INK_ENTRY`. `just lint` green on the-advocate's
 `aguara-vblank-twin`.
+Hurón, who has these two in the move, finds them already assembled there;
+the message window's own cases may want them in a cartridge of its own.

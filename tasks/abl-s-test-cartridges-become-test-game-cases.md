@@ -3,11 +3,12 @@ name: "ABL's test cartridges become test game cases"
 description: "ABL builds eleven cartridges, ten of them only for engine tests that need what A Blurred Line does not have —faces, ChangeSystemGraphics, twins, a missing teleport, a 4bpp title, the MSU-1 path, a vblank probe—, and its release carries 367 test pages besides the game; those are the engine's cases, and they move to the test game as real situations, without test pages that jump into a state"
 type: test
 game: test-game
-status: todo
+status: doing
+assignee: hornero
 agents: [carpintero]
 author: taro
 links:
-  has-part: [abl-s-eraseevent-tests-leave-for-the-test-game, the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory, the-test-game-lacks-content-abl-s-runtime-branches-need]
+  has-part: [abl-s-eraseevent-tests-leave-for-the-test-game, the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory, the-test-game-lacks-content-abl-s-runtime-branches-need, the-move-the-small-cartridges, the-move-the-message-window, the-move-events-and-commands, the-move-walking-and-pictures, the-move-menu-shop-title-and-saving, the-move-battle, the-move-music-and-the-msu-pair]
   blocked-by: [battle-tests-without-simulate, tests-without-the-stages-subcommands]
   part-of: [golden-game-and-two-repos]
   relates: [a-stage-s-cache-key-once-it-is-a-library, the-test-game-lacks-content-abl-s-runtime-branches-need]
@@ -164,6 +165,7 @@ lists.
 | `test-encounter-every-step` | `--test-encounters 1` | Yes: a map whose encounter steps are 1, which RM2k's map properties allow; the flag goes from it |
 | `test-special`'s `--test-encounters 8` | the suite's battle on the eighth step | Yes: the arena's field with 8 steps in its properties. With battles started by talking to a fighter, most tests need no encounter at all |
 | `test-twins` | `--test-events-max 16`: map 255's 61 boards past a cap of 16 | Yes, at a cost: a map with more events than the RAM holds (`EV_MAX`, 120 today), a bridge of 130 boards written by a script. It needs `EV_MAX` to stay where it is; if it rises, the map grows. My recommendation: the real map, and the flag goes from ABL; it can stay in the converter for the tools' own tests |
+| Zounds's `test-exits` (added by Hornero, 2026-11-29) | `--test-events-max 12`: maps 47 and 51 as if the RAM held 12 events, so 47's east exits are left out and the box that says so is what the player finds (`test_an_exit_left_out_says_so` in the ports' `tests/test_zounds.py`) | Yes, with `test-twins`' map: past `EV_MAX` for real, with an exit among what is left out. Then Zounds keeps only `release` |
 | `test-special`'s `--hero-above` | the hero at priority 2, which no RM2k game asks for | No game asks for it, and the path it tests is the one of an "above" event's sprite, which `test_above_the_hero_by_its_page.py` already covers on an event. The flag and `test_above` can go |
 | `test-special`'s `--text-padding 200` | battle indices past 255 | Yes: a database with more than 255 items —written by a script, as the maps' tiles are—, which also gives the menu and the shop their "past the 255th" for real. The flag goes |
 | `test-special`'s `push` case | a box across the bank boundary | Only by measuring, as now: a library whose books are long enough that one box crosses, with the same assertion before the golden that says when it stopped crossing. It stays a layout test, not a flag |
@@ -201,7 +203,7 @@ you agree with B, `test-vblank`.
    2. `test-teleport-missing`: delete, already covered.
    3. `test-faces`: a choice with a face, in the existing `faces` case.
    4. `test-change-system`, with the content task's `WINDOW_SYSTEMS` pair.
-   5. `test-title-4bpp`, `test-encounter-every-step` and `test-twins`: one
+   5. `test-title-4bpp`, `test-encounter-every-step` and `test-twins` —with Zounds's `test-exits`—: one
       situation each.
    6. The message window (the rest of it), which also brings `layer_text_on`
       to the linter.
@@ -317,3 +319,39 @@ to Aguará—. The goal, theirs:
 
 The music's MIDIs: public domain, with a stated licence, fetched by
 Hornero.
+
+### 2026-11-29, Hornero: the MIDIs, fetched
+
+From the Mutopia Project, in `~/assets/mutopia-vivaldi/` with a
+`SOURCES.txt` of each piece's URL and licence: L'estro armonico, Op. 3,
+and the concerto RV 540, **public domain**, 195 MIDIs counting each part;
+and the Four Seasons, Op. 8 —Sunset Over Imdahl's Summer among them, but
+another sequence—, under **CC BY-SA 3.0**, whose share-alike would reach
+what is converted from it. The public domain ones go first; the Seasons
+only if taro wants that piece.
+
+### 2026-11-29, Hornero: Zounds's test-exits joins the move
+
+taro agreed to fold it in: Zounds's `test-exits` uses the same flag as
+`test-twins` (`--test-events-max`), and the test game's map past
+`EV_MAX` asks both —what is trimmed, and the box for an exit left out—.
+Then every port keeps only `release`, and the test game its own
+`test-vblank` and `lint`. A row in the table and in step 5.
+
+### 2026-11-29, Hornero: the whole move, to eight agents at once
+
+taro asked for the whole move, in whatever order and parallelism fits,
+until only the ports' `release` is left:
+
+> Continuá con toda la mudanza en el orden y paralelismo que puedas, hasta que solo queden los `release` de los juegos que no son el test game.
+
+One group each, its own task: Aguará the vblank probe's twin; Carpintero
+the small cartridges and the B twins; Hurón the message window; Tijereta
+events and commands; Mulita walking and pictures; Calandria the menu, the
+shop, the title and saving; Chajá battle; Cardón music and the MSU pair.
+The content branches of
+[`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md)
+go with the group they belong to; the held `chaja-lint` commit (ABL's
+`test_linter.py` out) goes in when they are all in. The test game's
+numbers were handed out in advance —maps, switches and variables,
+common events, database entries, opcodes— in Hornero's brief.
