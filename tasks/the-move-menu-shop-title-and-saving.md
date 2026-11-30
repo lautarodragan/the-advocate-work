@@ -3,8 +3,8 @@ name: "The move: the menu, the shop, the title and saving"
 description: "ABL's pause menu, shop, title and saving tests move to the test game, with test-title-4bpp, test-special's --text-padding (a database past 255 items), the empty party, a custom menu and a game-over picture"
 type: test
 game: test-game
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [calandria]
 author: hornero
 links:
@@ -458,3 +458,17 @@ game can hold: what stays in ABL is listed above, each with its reason, and
 in the entries before (the busiest lists, the empty items list, the shop's
 party window, `Order::Apart`, the 8-bit title, the song in the save, the
 widest leaders, ABL's console, the debug screen).
+
+### 2026-11-30, Calandria: the group done, to testing
+
+The test game's whole suite on `calandria-move2` (`909ffb62`): 941 passed,
+39 skipped, 1 xfailed. ABL's whole suite on the ports' `calandria-move2`
+(`3fa49c37`): 1078 passed, 2 skipped; `abl.sfc` `3ac7c212…`. Nothing of the
+tools touched: nothing to install when merging. Captures in
+`/shared/captures/2026-11-30-move2-menu-shop-title-saving/`.
+
+For the merge: the test game's `skills.json` gains 31-55 and 57 after the
+ones it had, and `actors.json` 15-16 after 13; Chajá's 11-30 and anything
+else others add go in between by number. The camp's `Map0033.json` is mine
+alone. Any item a group starts giving before the Ladle moves it off the
+255th: the junk dealer's list is the slack, and the test says so.
