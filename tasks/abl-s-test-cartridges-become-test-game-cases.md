@@ -4,7 +4,7 @@ description: "ABL builds eleven cartridges, ten of them only for engine tests th
 type: test
 game: test-game
 status: doing
-assignee: hornero
+assignee: taro
 agents: [carpintero]
 author: taro
 links:
@@ -341,6 +341,48 @@ Carpintero: the checks over the whole cartridge run over what the
 playthroughs reach, ABL's own tests that need a place deeper than them go,
 and each engine path found on ABL's maps either has a twin in the test
 game already —and ABL's copy goes— or gets one, handed out after his list.
+
+### 2026-11-30, Hornero: a question for taro: what (b)'s 'reached by playing' counts
+
+Applying (b), Carpintero measured what ABL's playthroughs reach
+([`abl-s-release-test-pages-leave`](abl-s-release-test-pages-leave.md), its
+log). Only two legs are played from New Game with nothing written from
+outside: the opening (maps 1000, 4, 1, 2) and Talan's house (7, 8, 16, 17,
+18). Every other leg —the plant, Lashe, Tangle, the world…— starts the
+same way: the real title, its switches and party written in RAM, and the
+harness's `go_to_map`, which writes the destination in RAM and asks the ROM
+for a door's fade. It is the same jump as an `in-<map>` page, done by the
+harness instead of by a page in the ROM.
+
+Counting those legs, "reached" is some 130 maps; without them, nine.
+Carpintero's first batch (merged, the ports `4f3e841a`) used the wide
+reading: the C tests deeper than every leg went (the memory, the stones,
+the doors of 10, Yun Town, Drust Camp, Paradise's houses…), and the ones on
+a leg's maps were rewritten to start from it. The rest (about 25 B paths
+without a twin, the D checks, a few C) waits on this.
+
+Options:
+
+* **(a) Wide: the harness's door jump counts.** No test page is left in
+  the ROM; the legs that start with `go_to_map` stay, and so do the tests
+  on their maps. ABL keeps most of its coverage, but a test still appears
+  on a map without having played there.
+* **(b) Strict: only what is played from New Game.** The legs that start
+  with a jump go, and with them every test on maps past Talan's house;
+  the D checks run over the opening and the house. ABL's suite shrinks to
+  a fraction, and what it loses is covered by taro playing and by the test
+  game's twins.
+* **(c) Strict, and the legs are played through.** As (b), but the legs
+  are joined into a real playthrough from New Game, pressing the pad, as
+  far as it is worth: real, but it costs suite time (minutes per leg) and
+  breaks with any change to what comes before.
+
+**Recommendation: (a)** for now. What the move was about —test pages in
+the ROM, a game shaped by its tests— is solved by it: `release` would carry
+no test page at all. The harness's jump only lives in the tests, and does
+what a door does through the ROM's own path. (b) throws away most of the
+suite that found real bugs on ABL's maps; (c) is the right end, and can be
+its own task, leg by leg.
 
 ## Log
 
