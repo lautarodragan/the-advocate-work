@@ -319,3 +319,73 @@ repeated thirteen times" list with the barrel's, the Ladle as the grey
 item and the Journal as the switch item; the hold-the-arrow and busiest
 list tests write the inventory in RAM in ABL and would want a long list
 the game gives, the junk dealer's wares bought.
+
+### 2026-11-30, Calandria: the items, the equipment and the shop
+
+Same branches. Numbers: items 281-286 turned from trinkets into Wren's
+gear (no new number); no switch, variable, map or actor.
+
+#### The camp
+
+* **Wren** joins wearing a Leather Vest —her initial equipment— and hands
+  over two Hunting Knives, a two-handed Boar Spear, a Pot Lid, a Straw Hat
+  and a Scout's Cloak, all hers alone (items 281-286). They are carried
+  now, six places before the Ladle, so the junk dealer sells 42 to 274.
+* **The larder** (12, 10) gives twelve Herb Teas; **the heap** (13, 12)
+  one each of trinkets 42-61. Neither has a graphic.
+* **The armourer** (13, 6), People2's first, sells Wren's kind of gear with
+  the shops' second set of words —terms `shop_*2`, a two-line
+  re-greeting—.
+* **The experience**: Wren's base 999 and Bartholomew's 100, so the menu
+  shows 2797/5757 and 11588/14494 —four and five digits— beside the Hero's
+  0/30, the widths A Blurred Line's menu looked at.
+
+#### Moved
+
+* `test_items_screen.py`: its goldens, the Way Home used and not used up,
+  the grey Ladle, the Herb Tea's actor choice not spent on a whole
+  Bartholomew, the list scrolling, frame by frame, an arrow held over the
+  heap's 32 kinds, and the camp after. From ABL's `test_menu_golden`'s
+  items and `test_menu_items_drawing`.
+* `test_equipment.py`: who to equip, Wren's slots and lists, a knife, the
+  spear removing the Pot Lid, the empty line, the colours, the save, the
+  camp after, and every frame of each press with its cap —four measured a
+  frame or two above Talan's—. From `test_menu_golden`'s equipment,
+  `test_menu_equipment_drawing` and `test_menu_equipment_frames_drawing`.
+* `test_shop.py`: the pedlar's modes, the armourer's set, the junk dealer's
+  scroll, every switch frame by frame and the opening on a whole frame. The
+  sell list's last is the acorn, which sells for nothing, so the zither
+  before it is sold. Two caps measured above ABL's (main to sell 12, back
+  5): the sell list is longer. From `test_shop_drawing` and
+  `test_shop_frames_drawing`.
+* `screens.py`, ABL's `settle` and `transition`; `close_the_boxes` and
+  `step` in `play.py`.
+
+#### Stays in ABL, and why
+
+* The items screen's busiest list and Emily's weapons with it: the
+  converter's measure of ABL's own items (B).
+* The empty items list: the test game's hero always carries the Way Home.
+* The shop's party window: the test game's cartridge has no room for it.
+  Its converter says "the shop shows no party", because a map's layout
+  (`VENTANA_FONDO`) takes the BG1 bank up to $4C00.
+
+#### What is left, case by case
+
+* **Needs numbers from Hornero**: `test_menu_skills_drawing`,
+  `test_menu_skills_golden`, `test_switch_skills`,
+  `test_skills_weapons_drawing`, `test_healing_skills` and
+  `test_menu_special_items` (a skill item) need skills: the camp's actors
+  have none and the move gave me no skill numbers; a list that scrolls
+  needs some twenty. `test_menu_party_scroll` needs a fourth and fifth
+  camper, actors past 12.
+* **Doable with what there is**: `test_item_uses` (the Tonic, three uses,
+  on Wren singed by the fire-eater); `test_menu_heal_drawing`,
+  `test_materials` (a wine, an elixir, a medicine Bartholomew cannot take,
+  a pill: trinkets 271-274 can become them, the junk dealer three shorter
+  each time); `test_menu_conditions` (Chajá's states 3-6);
+  `test_menu_battle_hp_drawing` (Chajá's arena). The fallen cases want an
+  actor at zero HP that is not the Hero by accident: the Hero is "dead"
+  only because of the draft
+  [`the-test-game-s-first-actors-have-no-stats`](the-test-game-s-first-actors-have-no-stats.md),
+  and a test leaning on it breaks the day it is fixed.
