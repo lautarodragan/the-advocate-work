@@ -202,7 +202,7 @@ you agree with B, `test-vblank`.
    2. `test-teleport-missing`: delete, already covered.
    3. `test-faces`: a choice with a face, in the existing `faces` case.
    4. `test-change-system`, with the content task's `WINDOW_SYSTEMS` pair.
-   5. `test-title-4bpp`, `test-encounter-every-step` and `test-twins`: one
+   5. `test-title-4bpp`, `test-encounter-every-step` and `test-twins` —with Zounds's `test-exits`—: one
       situation each.
    6. The message window (the rest of it), which also brings `layer_text_on`
       to the linter.
