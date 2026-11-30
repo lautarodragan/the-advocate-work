@@ -9,7 +9,7 @@ agents: [calandria]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
-  found: [the-boot-without-a-title-loads-slot-0-untested, the-test-game-s-first-actors-have-no-stats, the-hub-s-graphicless-events-wander, the-test-game-s-shop-shows-no-party, a-heal-from-the-menu-rolls-on-uninitialised-ram]
+  found: [the-boot-without-a-title-loads-slot-0-untested, the-test-game-s-first-actors-have-no-stats, the-hub-s-graphicless-events-wander, the-test-game-s-shop-shows-no-party, a-heal-from-the-menu-rolls-on-uninitialised-ram, a-long-name-runs-into-the-skills-screen-s-level]
 ---
 
 **What moves**: the pause menu and shop group and the title and saving group of the classification; `test-title-4bpp` (a title picture that does not fit at 8 bits); `test-special`'s `--text-padding 200` (a database with more than 255 items, written by a script); `test-special`'s empty party (`party-empty`, `party-empty-enters`: a start with nobody); and `CM_MENUS > 0` and `GAME_OVER_TILES > 0` of [`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md).
@@ -447,7 +447,8 @@ actors 15 and 16, switches 1755-1758, common event 25, items 269-273
   `BA_SEED` is not cleared at power-on, so a menu heal rolls on garbage;
   the `-healed` goldens are compared on snes9x alone, saying so.
 * [`the-test-game-s-shop-shows-no-party`](the-test-game-s-shop-shows-no-party.md).
-* In the skills screen's status line "Bartholomew" runs into "Lv12": the
+* [`a-long-name-runs-into-the-skills-screen-s-level`](a-long-name-runs-into-the-skills-screen-s-level.md):
+  in the skills screen's status line "Bartholomew" runs into "Lv12": the
   name is wider than its cell. Not looked into whether RM2k does the same.
 
 #### What is left of the group
