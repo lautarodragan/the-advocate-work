@@ -1,0 +1,41 @@
+---
+name: "A page that jumped to another map names that map's events by the old map's ids"
+description: "After a Teleport to another map, a page that goes on there and names an event —MoveEvent, ControlVars of a character, ChangeEventLocation, FlashSprite— reaches the event that has that id's index on the map the page came from, not the event with that id on the new one, as RM2k does"
+type: bug
+status: draft
+assignee: taro
+agents: [tijereta]
+author: tijereta
+links:
+  found-in: [the-move-events-and-commands]
+---
+
+Seen by Tijereta on 2026-11-29, with the-advocate `tijereta-move` (from
+`fc1845ae`), in the test game's `release`.
+
+**What happens**: a case of the meadow's tester —a page of the meadow's
+shelf— did `Teleport` to the workshop (map 24), then `MoveEvent` on event
+1 and `ControlVars` from event 1's cell. RM2k moves and reads the
+workshop's event 1, the Mover; the ROM moved the Still, the workshop's
+event 2. The case's commands are compiled against the meadow's id→index
+table, and the event compiler keeps it after the jump:
+`MapEvents::after_jump` in `rm2k-snes/events/src/pages.rs` says so —"an
+event named by id after the jump is translated against this map and not
+against the destination. No page of the game that compiles today does
+it."—. A game whose cutscene teleports and then moves someone on the new
+map would move the wrong one, silently.
+
+**To reproduce**: a page on map A with `Teleport` to map B and then
+`MoveEvent` naming an id of B whose index differs from that id's on A.
+In the test game, a tester case with `Teleport [24, 22, 12]`,
+`MoveEvent [1, 8, 0, 0, 2, 2, 2, 2]`, `ProceedWithMovement` and
+`ControlVars [0, 2206, 2206, 0, 6, 1, 2]`: the variable reads 16, the
+Still moved four cells down from (16, 12), and not 13, the Mover from
+(24, 9). The case `variables-cells` does it through the workshop's
+Director instead, for this.
+
+**The fix is not in doubt**: after a `Teleport` to a map of the
+cartridge, translate ids against the destination's table, which the
+compiler knows as it knows `ctx.jump`. It changes no game that compiles
+today, by the comment's own account; the test game's case could then
+name the Mover itself, as RM2k's would.
