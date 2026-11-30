@@ -45,3 +45,36 @@ ABL: `test_menu_special_items.py` and the cases go; `test_materials.py`
 keeps `test_every_material_raises_what_the_dump_says` (C, no page).
 `test_medicines.py` whole, both cores, and `test_items_past_255.py`:
 green. ABL's suite not run yet.
+
+### 2026-11-30, Calandria: the scrolling save and the shop's party
+
+**`save-198`.** The observatory, map 53: a slab of grass in the `Stars`
+sky, scrolling on its own on both axes, a save point in its middle and a
+line in the guide. `test_panorama_in_the_save.py` lets it scroll 300
+ticks, saves there, checks the slot holds the position —its offset found
+by walking `save_table` in the ROM, since ABL's "count back from the end"
+no longer lands on it with the lines added after `PANO_AX`— and loads
+with Continue: back within half of what it scrolled before saving, not
+at zero. snes9x alone. ABL keeps the arrivals, the two that scroll and
+the tram's `ChangePBG`; its save part, golden and page go.
+
+**`in-10`.** Measured, not a map's room: the shop's party goes as objects
+right after the shop windows' tiles, inside every layout's BG1 bank, and
+the RTP's System takes 159 tiles for them (merged to 96), so the party
+falls at `$4C00..$5000`, past `VENTANA_FONDO`'s bank, in every cartridge
+drawn with it —`release`, `no-ink`, `lint`—; `plain-window`, drawn with
+`Dusk`, has no warning. So the outfitter's, map 54 (in `release` too,
+through the guide): Wren brings Bartholomew, Ossie and 500 G; the
+outfitter sells the Leather Vest and three coats, items 305-307 (2, 3 and
+5 defense, the Mail Shirt not for Ossie). `plain-window` starts there now
+and its gate leads to the reading room, so `test_plain_window.py` walks
+down through it first. `test_shop_party.py`: each ware's greys and
+arrows —up, down, level, "E"— and the walk. Found on the way: the vest's
+`actor_set` has thirteen entries, so Ossie, the fifteenth, can wear it,
+as easyrpg's `Game_Actor::IsItemUsable` says of a short list; the ROM
+does the same, and the test says so. ABL's `test_shop_drawing.py`,
+`harness/shop.py`, `in-10` and its four goldens go.
+
+Items 305-307, past 300, do not move the Ladle either. Switch 1851 used
+(Wren's at the outfitter). Green: `test_hub.py`, `test_items_past_255.py`,
+`test_shop.py`, `test_plain_window.py`, `test_shop_party.py`, both cores.
