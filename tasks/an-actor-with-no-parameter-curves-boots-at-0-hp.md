@@ -2,12 +2,13 @@
 name: "An actor with no parameter curves boots at 0 HP"
 description: "The test game's Hero, whose database entry has no parameter curves, starts the game at 0 HP where his maximum is 1: `FullHeal` gives him 1, and the battle rules say 1, but the reset leaves 0, and a ChangeHP that is not lethal leaves him at 0 instead of RM2k's 1"
 type: bug
-status: draft
+status: cancelled
 assignee: taro
 agents: [tijereta]
 author: tijereta
 links:
   found-in: [the-move-events-and-commands]
+  duplicates: [the-test-game-s-first-actors-have-no-stats]
 ---
 
 Seen by Tijereta on 2026-11-30, with the-advocate `tijereta-move2` (from
@@ -34,3 +35,11 @@ To reproduce: the test game's case `change-hp`, from the tester's "Party",
 with a `ChangeHP` on the Hero added before the others, or `battle.hp(sess,
 1)` right after `play.boot`. The test game's `test_change_hp.py` leaves
 the Hero out for this reason, and says so.
+
+## Log
+
+### 2026-11-30, Tijereta: closed as a duplicate
+
+It is [`the-test-game-s-first-actors-have-no-stats`](the-test-game-s-first-actors-have-no-stats.md),
+Calandria's, from the day before: the same missing curves, seen in the
+menu. What I measured went to its comments.

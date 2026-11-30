@@ -262,7 +262,8 @@ the-advocate `9ef8cd75`; the ports `597f9979`; the docs `af39c65`.
   `heal-add` stays, `test_game_over.py` uses it.
 * The Hero is left out: with no parameter curves he boots at 0 HP where
   his maximum is 1, and a `ChangeHP` that is not lethal leaves him at 0. A
-  draft: `an-actor-with-no-parameter-curves-boots-at-0-hp`.
+  draft: `an-actor-with-no-parameter-curves-boots-at-0-hp`, closed the same
+  day as a duplicate of Calandria's `the-test-game-s-first-actors-have-no-stats`.
 
 the-advocate `c402e360`; the ports `a32b736e`.
 
