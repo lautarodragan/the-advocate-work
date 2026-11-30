@@ -3,8 +3,8 @@ name: "The pages: the camp's caster, pills, a scrolling save, the shop's party a
 description: "ABL's potion-menu, potions-and-key, save-198, in-10 and the debug screen's party-11 become the camp's: who casts an item, a pill before a fight and before saving, a save point over a self-scrolling panorama, the shop's party window, and a test game cartridge with debug_screen"
 type: test
 game: test-game
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [calandria]
 author: hornero
 links:
@@ -112,3 +112,26 @@ the densest of any port, as the root walks the others'), on the
 
 Goldens, new and the ABL ones they replace, in
 `/shared/captures/2026-11-30-pages-camp/`, with a README.
+
+### 2026-11-30, Calandria: verified, to testing
+
+Branches `calandria-pages`, main merged into both: the-advocate
+`cff3eb9e` (one conflict, the hub, the map tree and `skills.json` with
+Chajá's inn: both kept, and `python3 tests/hub.py` again), the ports
+`c7496c1c`.
+
+* The whole test game, `pytest tests -n 8` after `just -f
+  test-game/justfile cartridges`: **1395 passed, 49 skipped, 1 xfailed**.
+* ABL's `just tests`, after `just cartridges` (see
+  `the-xdist-check-hides-why-pytest-failed`): **812 passed, 2 skipped**;
+  `release/abl.sfc` md5 `b7eaea016a3fa6d8f2aa6fce82982a13`.
+  `test_debug_screen_ranges.py` alone: passed.
+* Nothing of the-advocate outside `test-game/` touched, no Rust, no
+  runtime: no `just test`, `just lint` or `just space` run, and nothing to
+  install when merging.
+
+Numbers used: items 304-307, skill 71, switch 1851, variable 2346, maps 53
+and 54. Not used: common events 28-29.
+
+Not run: the ports' root `test_debug_screen_room.py`, whose docstrings
+alone changed.
