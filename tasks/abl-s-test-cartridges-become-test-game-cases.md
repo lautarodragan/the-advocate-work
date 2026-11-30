@@ -317,3 +317,13 @@ to Aguará—. The goal, theirs:
 
 The music's MIDIs: public domain, with a stated licence, fetched by
 Hornero.
+
+### 2026-11-29, Hornero: the MIDIs, fetched
+
+From the Mutopia Project, in `~/assets/mutopia-vivaldi/` with a
+`SOURCES.txt` of each piece's URL and licence: L'estro armonico, Op. 3,
+and the concerto RV 540, **public domain**, 195 MIDIs counting each part;
+and the Four Seasons, Op. 8 —Sunset Over Imdahl's Summer among them, but
+another sequence—, under **CC BY-SA 3.0**, whose share-alike would reach
+what is converted from it. The public domain ones go first; the Seasons
+only if taro wants that piece.
