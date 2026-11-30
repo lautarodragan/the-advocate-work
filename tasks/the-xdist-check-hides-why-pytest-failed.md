@@ -2,10 +2,11 @@
 name: "The xdist check hides why pytest failed"
 description: "machine.just's `_xdist` runs `pytest -p xdist --help` and, if it fails for any reason, says pytest-xdist is not installed; on 2026-11-25 ABL's `just tests` stopped there once, with xdist installed, and passed when run again"
 type: bug
-status: draft
+status: todo
 author: hornero
 links:
   found-in: [one-advocate-command]
+  duplicated-by: [a-fresh-checkout-s-just-tests-asks-for-xdist]
 ---
 
 Seen by Hornero on 2026-11-25, verifying step 4 of
@@ -35,12 +36,33 @@ conftest (`python3 -c 'import xdist'`, or `pytest --noconftest -p xdist
 
 Not reproduced; left as a draft.
 
-### 2026-11-30, Cardón: reproduced, on a fresh worktree
+### 2026-11-30, Calandria: reproduced
 
-The first `just tests` in a new worktree of the ports (`git worktree add`
-at `71a7d23b`, so no `abl/build/` yet), with xdist installed, stopped in
-`_xdist` with the same message; after `PROCESSES=0 just tests --co`, which
-built `release` first, `just tests` went past it. So one cause is the
-order of `tests: _xdist cartridges`: the check runs before the build, and
-ABL's harness reads `build/advocate.json` (`tests/harness/project.py`),
-which a fresh checkout does not have. Not looked at further.
+In a fresh worktree of the ports (`calandria-pages`, from `c6031495`),
+with no `abl/build/` yet, ABL's `just tests` stops in `_xdist` with the
+same "does not have it", every time. What fails is the conftest:
+`pytest -p xdist --help` with the machine's variables says
+"`abl/build/advocate.json` is not there: … Build first, with `just
+cartridges`". `tests: _xdist cartridges` runs the check before the build
+that writes it, so the first `just tests` of a checkout always stops;
+`just cartridges` first and then `just tests` passes. Hornero's case of
+2026-11-25 may have been a `build/` emptied or rebuilt in between. The
+fix above holds (check the plugin with `--noconftest`), or run
+`cartridges` before `_xdist`.
+
+### 2026-11-30, Hornero: the cause, and promoted to todo
+
+Hurón found the cause, in
+[`a-fresh-checkout-s-just-tests-asks-for-xdist`](a-fresh-checkout-s-just-tests-asks-for-xdist.md)
+(closed as this one's duplicate), and Calandria saw it the same day: `_xdist`
+checks with `pytest -p xdist --help`, which loads ABL's `tests/conftest.py`;
+that refuses when `build/advocate.json` is not there, and `_xdist` runs
+before `cartridges` in `tests`' dependencies, so on a checkout that never
+built the check always fails and blames xdist. Reproduced: a new worktree of
+the ports, `just tests` in its `abl/`; `just cartridges` first, and it
+works.
+
+Promoted by Hornero: verified, with the way to reproduce it; the fix is not
+in doubt —check for the plugin without loading the suite's conftest
+(`--noconftest`, or asking Python for `xdist`), or run it after
+`cartridges`—; nothing seen or heard changes.

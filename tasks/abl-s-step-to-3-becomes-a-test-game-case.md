@@ -122,5 +122,5 @@ singer's theme and then the flautist's, in
 `/shared/audio/2026-11-30-step-to-3/`.
 
 **Found**: the first `just tests` of a new ports worktree stops in
-`_xdist` saying xdist is missing: written in the existing draft
+`_xdist` saying xdist is missing. Already known and in `todo`:
 [`the-xdist-check-hides-why-pytest-failed`](the-xdist-check-hides-why-pytest-failed.md).
