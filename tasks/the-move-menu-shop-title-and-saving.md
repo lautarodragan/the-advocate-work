@@ -3,13 +3,13 @@ name: "The move: the menu, the shop, the title and saving"
 description: "ABL's pause menu, shop, title and saving tests move to the test game, with test-title-4bpp, test-special's --text-padding (a database past 255 items), the empty party, a custom menu and a game-over picture"
 type: test
 game: test-game
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [calandria]
 author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
-  found: [the-boot-without-a-title-loads-slot-0-untested, the-test-game-s-first-actors-have-no-stats, the-hub-s-graphicless-events-wander]
+  found: [the-boot-without-a-title-loads-slot-0-untested, the-test-game-s-first-actors-have-no-stats, the-hub-s-graphicless-events-wander, the-test-game-s-shop-shows-no-party, a-heal-from-the-menu-rolls-on-uninitialised-ram, a-long-name-runs-into-the-skills-screen-s-level]
 ---
 
 **What moves**: the pause menu and shop group and the title and saving group of the classification; `test-title-4bpp` (a title picture that does not fit at 8 bits); `test-special`'s `--text-padding 200` (a database with more than 255 items, written by a script); `test-special`'s empty party (`party-empty`, `party-empty-enters`: a start with nobody); and `CM_MENUS > 0` and `GAME_OVER_TILES > 0` of [`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md).
@@ -248,3 +248,227 @@ test game, none in the runtime:
   5-12 and Tijereta's 21, nine more carried before it. The junk dealer is
   the slack: it sells 42 to 280 now, and the test's message says so when
   it happens again.
+
+### 2026-11-30, Calandria: the second round, the pause menu and the shop's branches
+
+From the-advocate `a79d5543`, the ports `3eaf2a86`, the docs `c22f01a`, on
+branches `calandria-move2` in `~/scratch/calandria/move2/`. Numbers used:
+variables 2503-2505; no new map, switch or item.
+
+#### The pause menu and End Game
+
+The camp has two more people: **the night watch** (17, 9), whose question
+takes saving, the menu or running away off-limits —`ChangeSaveAccess`,
+`ChangeMainMenuAccess`, `ChangeEscapeAccess`— or gives the three back; and
+**the fire-eater** (6, 9), whose trick takes 57 HP from the party, leaving
+Wren 7 of 64 and Bartholomew 155 of 212. Both are reached from below the
+landing, where the barrel leaves the hero. The joined campers' empty pages
+say `stationary` too.
+
+The test game's `test_pause_menu.py`, with the three campers and the
+barrel's 500 G: the menu's goldens with the cursor on 0, 2 and Quit —up
+from the first wraps there; with the Journal the menu has six rows—, the
+clock stopped and B not reopening it, the map after closing it; B halfway
+through a step; the HP the fire-eater left and the control that its golden
+differs from the whole party's; saving from the menu and back to it, and B
+from the slot screen opened again; Save greyed and doing nothing, the menu
+not opening, escaping its bit alone, and saving and escaping forbidden
+travelling in a save made at the save point; End Game's two goldens, No and
+B back to the menu on Quit, and Yes on the bandstand, fading its song, to
+the title and a new game. ABL's `test_end_game.py` went, the menu half of
+`test_menu_golden.py`, `test_menu_drawing.py` but one test, six cases and
+nine goldens.
+
+**Stays in ABL**: `test_the_menu_after_the_slot_screen_wrote_a_name`, the
+slot screen composing a leader's name over the menu's text. That is the
+bank's `Order::Apart`, which only ABL's whole leaders reach; the test game's
+bank fits as it is drawn.
+
+#### The shop's branches
+
+**The tinker** (10, 10), left of the barrel, opens a shop twice in a row,
+each `OpenShop` with `Transaction` and `NoTransaction` writing variable
+2503 and 2504, and 2505 at the page's end. `test_shop_branches.py` leaves,
+buys a Herb Tea and sells one. ABL's `test_shop_branches.py` and its case
+went. The sell list starts with the Way Home, which the hero carries from
+the start, and has no price.
+
+#### Goldens
+
+New: `menu-cursor-0`, `menu-cursor-2`, `menu-cursor-quit`, `menu-closed`,
+`menu-hp`, `menu-saved`, `menu-without-save`, `end`, `end-no`. Retaken for
+the new people on the camp: `save-returns`, `journal-back-to-the-map`, each
+in its own commit. Side by side in
+`/shared/captures/2026-11-30-move2-menu-shop-title-saving/`. They show the
+Hero as "Death, HP 0 / 1": the draft
+[`the-test-game-s-first-actors-have-no-stats`](the-test-game-s-first-actors-have-no-stats.md).
+
+#### What is left, test by test
+
+The entry of 2026-11-29 holds, but these are done now: `test_menu_golden`'s
+menu and End Game, `test_menu_drawing` (but the `Order::Apart` one),
+`test_end_game`, `test_shop_branches`. Still in ABL: `test_menu_golden`'s
+items and equipment, `test_menu_items_drawing`,
+`test_menu_equipment_drawing`, `test_menu_equipment_frames_drawing`, the
+skills ones, `test_menu_special_items`, `test_item_uses`, `test_materials`,
+`test_menu_heal_drawing`, `test_menu_conditions`,
+`test_menu_battle_hp_drawing`, `test_menu_party_scroll`,
+`test_shop_drawing`, `test_shop_frames_drawing`. A thought for the items
+screen: a larder below the landing giving 13 Herb Teas makes the "one
+repeated thirteen times" list with the barrel's, the Ladle as the grey
+item and the Journal as the switch item; the hold-the-arrow and busiest
+list tests write the inventory in RAM in ABL and would want a long list
+the game gives, the junk dealer's wares bought.
+
+### 2026-11-30, Calandria: the items, the equipment and the shop
+
+Same branches. Numbers: items 281-286 turned from trinkets into Wren's
+gear (no new number); no switch, variable, map or actor.
+
+#### The camp
+
+* **Wren** joins wearing a Leather Vest —her initial equipment— and hands
+  over two Hunting Knives, a two-handed Boar Spear, a Pot Lid, a Straw Hat
+  and a Scout's Cloak, all hers alone (items 281-286). They are carried
+  now, six places before the Ladle, so the junk dealer sells 42 to 274.
+* **The larder** (12, 10) gives twelve Herb Teas; **the heap** (13, 12)
+  one each of trinkets 42-61. Neither has a graphic.
+* **The armourer** (13, 6), People2's first, sells Wren's kind of gear with
+  the shops' second set of words —terms `shop_*2`, a two-line
+  re-greeting—.
+* **The experience**: Wren's base 999 and Bartholomew's 100, so the menu
+  shows 2797/5757 and 11588/14494 —four and five digits— beside the Hero's
+  0/30, the widths A Blurred Line's menu looked at.
+
+#### Moved
+
+* `test_items_screen.py`: its goldens, the Way Home used and not used up,
+  the grey Ladle, the Herb Tea's actor choice not spent on a whole
+  Bartholomew, the list scrolling, frame by frame, an arrow held over the
+  heap's 32 kinds, and the camp after. From ABL's `test_menu_golden`'s
+  items and `test_menu_items_drawing`.
+* `test_equipment.py`: who to equip, Wren's slots and lists, a knife, the
+  spear removing the Pot Lid, the empty line, the colours, the save, the
+  camp after, and every frame of each press with its cap —four measured a
+  frame or two above Talan's—. From `test_menu_golden`'s equipment,
+  `test_menu_equipment_drawing` and `test_menu_equipment_frames_drawing`.
+* `test_shop.py`: the pedlar's modes, the armourer's set, the junk dealer's
+  scroll, every switch frame by frame and the opening on a whole frame. The
+  sell list's last is the acorn, which sells for nothing, so the zither
+  before it is sold. Two caps measured above ABL's (main to sell 12, back
+  5): the sell list is longer. From `test_shop_drawing` and
+  `test_shop_frames_drawing`.
+* `screens.py`, ABL's `settle` and `transition`; `close_the_boxes` and
+  `step` in `play.py`.
+
+#### Stays in ABL, and why
+
+* The items screen's busiest list and Emily's weapons with it: the
+  converter's measure of ABL's own items (B).
+* The empty items list: the test game's hero always carries the Way Home.
+* The shop's party window: the test game's cartridge has no room for it.
+  Its converter says "the shop shows no party", because a map's layout
+  (`VENTANA_FONDO`) takes the BG1 bank up to $4C00.
+
+#### What is left, case by case
+
+* **Needs numbers from Hornero**: `test_menu_skills_drawing`,
+  `test_menu_skills_golden`, `test_switch_skills`,
+  `test_skills_weapons_drawing`, `test_healing_skills` and
+  `test_menu_special_items` (a skill item) need skills: the camp's actors
+  have none and the move gave me no skill numbers; a list that scrolls
+  needs some twenty. `test_menu_party_scroll` needs a fourth and fifth
+  camper, actors past 12.
+* **Doable with what there is**: `test_item_uses` (the Tonic, three uses,
+  on Wren singed by the fire-eater); `test_menu_heal_drawing`,
+  `test_materials` (a wine, an elixir, a medicine Bartholomew cannot take,
+  a pill: trinkets 271-274 can become them, the junk dealer three shorter
+  each time); `test_menu_conditions` (Chajá's states 3-6);
+  `test_menu_battle_hp_drawing` (Chajá's arena). The fallen cases want an
+  actor at zero HP that is not the Hero by accident: the Hero is "dead"
+  only because of the draft
+  [`the-test-game-s-first-actors-have-no-stats`](the-test-game-s-first-actors-have-no-stats.md),
+  and a test leaning on it breaks the day it is fixed.
+
+### 2026-11-30, Calandria: skills, medicines, the party panel
+
+Hornero's numbers: skills 31-60, actors 15-16. Used: skills 31-55 and 57,
+actors 15 and 16, switches 1755-1758, common event 25, items 269-273
+(trinkets turned medicines, carried already). Free: skills 56, 58-60.
+
+#### The camp
+
+* **Ossie** (15) at (18, 7) joins worn out, SP 0 of 10, with Whistle Up
+  (switch 1755, no cost; common event 25 asks for a tune) and Forage
+  (switch 1756, four SP). **Pim** (16) at (5, 7), who knows none, takes the
+  Hero's place: RM2k's party is four at most, and the Hero's 0 HP from the
+  stats draft is out of the way. The party is Wren, Bartholomew, Ossie,
+  Pim, and the menu's panel scrolls a row.
+* **Wren** knows 31-50: Salve, Campfire Song (party), Second Wind
+  (revives), Deep Salve (12 SP), and sixteen strikes; Volley's description
+  takes two lines. **Bartholomew** knows Hearty Broth, Ladle Bash (a foe:
+  grey on the map) and Taste Test (himself).
+* **The fire-eater** asks which trick: the small one (57 off everyone),
+  the big finish (Bartholomew knocked out, `ChangeHP` that can kill), the
+  smoke (Poison on the party). A fallen one for real.
+* **The medicine chest** (10, 6), beside the pedlar: Hardtack (30 HP; its
+  `actor_set` leaves out Bartholomew), Mulled Wine (20 SP), Cloudy Draught
+  (special: casts skill 57; leaves out Pim), Ember Feather (`ko_only`,
+  revives), Agility Pill (material).
+* Ossie and Pim wear People1's looks of the night watch and the
+  fire-eater: with People2's, three characters borrowed palettes and the
+  tinker lost his colours.
+
+#### Moved
+
+* `test_skills_menu.py`: `test_menu_skills_drawing`, `_golden`,
+  `test_switch_skills`, `test_healing_skills`.
+* `test_medicines.py`: `test_menu_heal_drawing`, `test_item_uses` (the
+  Tonic, three sips), five of `test_menu_special_items`, two of
+  `test_materials`.
+* `test_party_panel.py`: `test_menu_party_scroll`, `test_menu_conditions`
+  (its elixir case is the feather's in `test_medicines.py`).
+* `test_menu_after_battle.py`: the menu after the arena's sentry, from
+  `test_menu_battle_hp_drawing`.
+
+#### Stays in ABL
+
+* `test_menu_special_items`' caster told by the mean of five heals with
+  Kersh at level 50: the camp has no actor whose range stands apart.
+* `test_materials`' battle, save and every-material tests: the battle's
+  half is Chajá's arena, and "every material of the database" is ABL's.
+* `test_menu_battle_hp_drawing`'s two encounters in a row, on ABL's troops.
+* `test_skills_weapons_drawing`: the test game's database has no
+  attributes, and they were not handed out.
+
+#### Found
+
+* [`a-heal-from-the-menu-rolls-on-uninitialised-ram`](a-heal-from-the-menu-rolls-on-uninitialised-ram.md):
+  `BA_SEED` is not cleared at power-on, so a menu heal rolls on garbage;
+  the `-healed` goldens are compared on snes9x alone, saying so.
+* [`the-test-game-s-shop-shows-no-party`](the-test-game-s-shop-shows-no-party.md).
+* [`a-long-name-runs-into-the-skills-screen-s-level`](a-long-name-runs-into-the-skills-screen-s-level.md):
+  in the skills screen's status line "Bartholomew" runs into "Lv12": the
+  name is wider than its cell. Not looked into whether RM2k does the same.
+
+#### What is left of the group
+
+Nothing of the pause menu, the shop, the title or saving that the test
+game can hold: what stays in ABL is listed above, each with its reason, and
+in the entries before (the busiest lists, the empty items list, the shop's
+party window, `Order::Apart`, the 8-bit title, the song in the save, the
+widest leaders, ABL's console, the debug screen).
+
+### 2026-11-30, Calandria: the group done, to testing
+
+The test game's whole suite on `calandria-move2` (`909ffb62`): 941 passed,
+39 skipped, 1 xfailed. ABL's whole suite on the ports' `calandria-move2`
+(`3fa49c37`): 1078 passed, 2 skipped; `abl.sfc` `3ac7c212…`. Nothing of the
+tools touched: nothing to install when merging. Captures in
+`/shared/captures/2026-11-30-move2-menu-shop-title-saving/`.
+
+For the merge: the test game's `skills.json` gains 31-55 and 57 after the
+ones it had, and `actors.json` 15-16 after 13; Chajá's 11-30 and anything
+else others add go in between by number. The camp's `Map0033.json` is mine
+alone. Any item a group starts giving before the Ladle moves it off the
+255th: the junk dealer's list is the slack, and the test says so.
