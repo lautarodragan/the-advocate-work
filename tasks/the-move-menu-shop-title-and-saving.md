@@ -3,8 +3,8 @@ name: "The move: the menu, the shop, the title and saving"
 description: "ABL's pause menu, shop, title and saving tests move to the test game, with test-title-4bpp, test-special's --text-padding (a database past 255 items), the empty party, a custom menu and a game-over picture"
 type: test
 game: test-game
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [calandria]
 author: hornero
 links:
@@ -513,3 +513,13 @@ white with it, in the menu —which A Blurred Line's skills could not show,
 all aimed at enemies— and in the battle of a wasp nest at (15, 12), troop
 3. `test_skills_weapons.py`; A Blurred Line's test, its four cases and two
 goldens went.
+
+#### Run, and to testing
+
+With the tools of `calandria-move3` (`advocate` and `convert` installed
+locally): the test game's whole suite, 1349 passed, 47 skipped, 1 xfailed;
+`just test`, 31 passed; `just lint` green; ABL's whole suite on the ports'
+`calandria-move3` (`573ec5f3`), 835 passed, 2 skipped, and `just space`;
+`abl.sfc` `25144c9d…`. When merging, reinstall `advocate` (the converter
+is compiled into it): the ROMs do not change. Captures in
+`/shared/captures/2026-11-30-move3-menu-shop-title-saving/`.
