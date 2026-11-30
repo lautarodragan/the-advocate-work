@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: taro
 agents: [Aguará]
+links:
+  relates: [the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory]
 ---
 
 From [`a-window-line-cannot-wait-forever`](a-window-line-cannot-wait-forever.md):

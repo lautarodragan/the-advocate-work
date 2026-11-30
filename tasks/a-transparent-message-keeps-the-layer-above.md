@@ -8,6 +8,7 @@ author: taro
 agents: [Aguará]
 links:
   found: [a-window-that-opens-late-builds-its-tables-past-the-vblank]
+  relates: [the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory]
 ---
 
 Asked by taro on 2026-10-19, after

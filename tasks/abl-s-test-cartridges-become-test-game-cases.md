@@ -3,12 +3,11 @@ name: "ABL's test cartridges become test game cases"
 description: "ABL builds eleven cartridges, ten of them only for engine tests that need what A Blurred Line does not have —faces, ChangeSystemGraphics, twins, a missing teleport, a 4bpp title, the MSU-1 path, a vblank probe—, and its release carries 367 test pages besides the game; those are the engine's cases, and they move to the test game as real situations, without test pages that jump into a state"
 type: test
 game: test-game
-status: doing
-assignee: taro
+status: todo
 agents: [carpintero]
 author: taro
 links:
-  has-part: [abl-s-eraseevent-tests-leave-for-the-test-game, the-test-game-lacks-content-abl-s-runtime-branches-need]
+  has-part: [abl-s-eraseevent-tests-leave-for-the-test-game, the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory, the-test-game-lacks-content-abl-s-runtime-branches-need]
   blocked-by: [battle-tests-without-simulate, tests-without-the-stages-subcommands]
   part-of: [golden-game-and-two-repos]
   relates: [a-stage-s-cache-key-once-it-is-a-library, the-test-game-lacks-content-abl-s-runtime-branches-need]
@@ -305,3 +304,16 @@ the-advocate `e9c2f5fe`; the converter's flags from
 
 Found on the way: `test-teleport-missing` is already covered by the test
 game's `test_missing_teleport.py`, so its move needs no test game work.
+
+### 2026-11-29, Hornero: decided, to todo
+
+taro chose 1 (a), 3 (a), 4 as recommended, and for 2 the (c) of
+Hornero's comment: `test-vblank` moves to the test game once its twin
+goes red on the runtime before the 2026-11-15 fix —
+[`the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory`](the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory.md),
+to Aguará—. The goal, theirs:
+
+> Apuntemos a eliminar todos los cartuchos de ABL (excepto release, obvio, y eventualmente release y debug separados).
+
+The music's MIDIs: public domain, with a stated licence, fetched by
+Hornero.
