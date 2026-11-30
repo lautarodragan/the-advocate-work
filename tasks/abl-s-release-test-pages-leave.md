@@ -472,3 +472,68 @@ delete ABL's copy in the same change:
 [`the-b-twins-pictures-panoramas-and-talk`](the-b-twins-pictures-panoramas-and-talk.md),
 [`the-b-twins-sound-and-parallel-commons`](the-b-twins-sound-and-parallel-commons.md),
 [`the-b-twins-terrain-numbers-and-the-inn`](the-b-twins-terrain-numbers-and-the-inn.md).
+
+### 2026-11-30, Carpintero: ABL's side on reached maps
+
+On the ports' branch `carpintero-b`, from `4f3e841a`, with the global
+tools (nothing of the-advocate touched). Every rewritten test starts as the
+stretches start —the real game, the story's party, switches, variables and
+items written in RAM, and a door's jump— on a map a stretch reaches. Small
+harness additions: `Session.set_variable`, `Session.set_item` (which
+refuses an item the cartridge does not carry: nothing in the game gives
+it), `battle.teach`, `battle.encounter` and its places and seeds, and
+`stretch_plant.the_tangle_wire`.
+
+#### The C and B tests
+
+* `test_heal.py` and `heal-bucket` go: the test game's `test_change_hp.py`
+  is the same `FullHeal`.
+* AG7's skills on floor 1, 60; its battle list in floor 0's random
+  encounter, troop 113 with seed 1.
+* The console: **item 81 is given by the story on map 4**, page 3 of
+  event 1, which the stretch of Talan's house plays. `menu.with_the_console`
+  writes it with the party and the counters, on 310. The mode-1 map of
+  `test_menu_custom_ways_in.py` is 105 instead of 32. The Saldra state is
+  led by Talan: the cartridge carries walking graphics only for actors a
+  game page makes leader, and Saldra, Lerle, Sern, Emily and Arden were
+  leaders only on the deleted pages, so leading they walk invisible.
+* The debug screen's ranges on 310 instead of 278; the auditorium (18), the
+  pumps (17, 83) and the factory (17) with Talan; Sorbe's window with the
+  man by the entrance; the returning rain of map 1 with the opening's party.
+* `test_page[route-74]` was **not** touched: it is in `test_walk_golden.py`,
+  which Tijereta owns whole.
+
+#### The D checks
+
+* `test_cores`: the event is the real game's boot on map 4; walking on
+  Lashe City, 8; the scene in the world's encounter with three Oblings
+  (66, troop 139, seed 9); the plant's battle; the Game Over losing the
+  encounter outside the plant (59); the big picture is the race's sign on
+  49. **Drust Camp's digits (68) went**: no `InputNumber` is on a reached
+  map; `test_number.py`'s twin (Chajá) is what will run it in both cores.
+* `test_stack`: the droid's battle fought out and closed; the race's map 52
+  for the parallels (forty, against Lazer Teeth's eleven); the menu,
+  equipment and items on 310; the shop of Sector 33 (56), buying and
+  selling sandwiches; Lashe City's save point (8); Detect Aura's troop page
+  in the world's east (66, troop 121, seed 42).
+* `test_display_accesses`: **CORE and MANTA's memory goes** with `manta`
+  (maps 5 and 6); the opening is the nearest box-heavy scene it audits. The
+  battle, items and equipment as above.
+* `test_decompressed_load`'s battle: the droid's, on 2. What the battle
+  tramples in $7F is what lives behind the grid, whichever map.
+* `test_animation_frames`: CORE's FURY PUNCH on 2 (event 22, page 3,
+  switch 7) shows 78; the test lets its page end and then sets every
+  animation. No golden moved.
+* `test_battle_scene_drawing` and `test_msu_data`: the backdrop and every
+  troop outside the plant (59, area 180, the same `ABLBackdropSJ03` as
+  Sector 27): none of the 154 troop goldens moved. The composed and
+  dead-enemy scenes are the world's Oblings, two new goldens.
+
+#### Goldens
+
+Side by side in `/shared/captures/2026-11-30-b-carpintero/`. Besides the
+ones the new places move, removing pages moves others: every map carries the
+graphics of every possible leader, so without the deleted pages' leaders
+the maps where they appear as people pack their sprite palettes differently
+(110, 127 and the debug map's doors to them), and item 9, which only a page
+gave, leaves the items screen's busiest list.
