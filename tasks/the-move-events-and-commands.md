@@ -295,3 +295,23 @@ My numbers still free: maps 26-28, variables 2208-2209,
 
 `release`'s `test_graphics` still cannot go: `test_talk_golden.py` is
 Hurón's in this round, and Mulita's `test_routes_golden.py` sets the rest.
+
+### 2026-11-30, Tijereta: verified, handed back with four left
+
+* The test game, whole, in my worktree of the-advocate at `c402e360`
+  (`SOUNDFONT=FluidR3_GM.sf2`, `just cartridges` and pytest standing in
+  `test-game/`): 824 passed, 40 skipped, 1 xfailed.
+* ABL's `just tests` on the ports at `a32b736e`: one red,
+  `test_speed_with_l_and_r.py`'s box open, which uses the `autofire` case
+  that had gone with `test_autofire.py`. The case is back in `ff0c0567`,
+  and the whole suite again: 1159 passed, 2 skipped. `abl.sfc` sha256
+  `68f35e5849d92566…`.
+* Not run: the-advocate's `just test` and `just lint` —nothing outside
+  `test-game/` changed— and the ports' `just boot`.
+
+Nothing to install when merging. `main` had not moved in any repo. The
+goldens, old and new side by side, are in
+`/shared/captures/2026-11-30-move2-events-and-commands/`.
+
+Branches `tijereta-move2`: the-advocate `c402e360`, the ports `ff0c0567`,
+the docs `af39c65`. The task stays in `doing`: the four above are left.
