@@ -1,0 +1,49 @@
+---
+name: "A ControlVars with six parameters leaves its page out"
+description: "The event compiler refuses a ControlVars with fewer than seven parameters, and the page that holds it is left out with only a count in the converter's log: EasyRPG runs a constant one with six"
+type: bug
+status: draft
+assignee: taro
+agents: [chaja]
+author: chaja
+links:
+  found-in: [the-move-battle]
+---
+
+Seen by Chajá on 2026-11-30, doing
+[`the-move-battle`](the-move-battle.md), with the-advocate `chaja-move2`
+(from `a79d5543`), building the test game's `release`.
+
+**What was seen**: the arena's Aura, troop 11, has three pages. Its first
+two each held a `ControlVars` written by hand with six parameters,
+`[0, 2600, 2600, 0, 0, 3]` (set variable 2600 to the constant 3), and both
+pages were left out whole. In the battle, Sense turned its switch on and
+nothing ran: the turn ended. The build said nothing but a count among its
+lines, in `build/release/converter.log`:
+
+    troop pages: 1 of 3 in 1 distinct body(ies), ...
+
+Only `build/release/culprits.json` names the command, under `pages`:
+troop 11, pages 1 and 2, culprit `ControlVars` with those parameters.
+With the seventh parameter, `[0, 2600, 2600, 0, 0, 3, 0]`, all three
+compile.
+
+**Where**: `CONTROL_VARS` in `rm2k-snes/events/src/compile.rs`, in
+the-advocate, begins with `if n < 7 { return cannot(); }`.
+
+**Against RM2k**: RPG Maker 2000's editor writes the seven parameters
+always, so a game made with it does not run into this. EasyRPG Player's
+`CommandControlVariables` reads `parameters[6]` only for the random
+operand (`arg2`); a constant reads `parameters[5]` alone, so it runs a
+six-parameter one. A dump written by hand —as the test game's is— or by
+another tool can have six.
+
+**What is in question**, for whoever takes it: whether the compiler should
+take a missing last parameter as 0 where RM2k's reader would, and whether
+a page left out for one command should say so in the build's output, not
+only in `culprits.json`. Not fixed: the test game's pages carry seven.
+
+**How to see it again**: in the test game's `src/db/troops.json`, take the
+last `0` off one of troop 11's `ControlVars`, build with `just -f
+test-game/justfile cartridges` and read the troop pages' line in
+`build/release/converter.log`.
