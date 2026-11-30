@@ -333,7 +333,18 @@ passed.
 
 #### Left, case by case
 
-(superseded by the next entry)
+* `test_troop_systems.py`: a summon that swaps an actor for another in
+  her slot, the common event that puts her back after the battle,
+  `LifeForStrength` (an actor's HP in a variable, a lethal `ChangeHP`, an
+  enemy's HP), `Sacrifice` (the party revived, one killed), and the radio
+  (`ChangeEquipment` or a heal by a random variable, and a `PlayBGM` in
+  battle). The arena's free columns are few now: 11 to 25 are in the
+  return goldens' view, so the next fighters want a second arena row or a
+  map of their own (39 is the field's tree node; the next free after 47).
+* `test_battle_flash_golden.py`, `test_battle_conditions_golden.py`,
+  `test_victory.py`, `test_experience_drawing.py`, `test_battle_fade.py`.
+* The engine paths of `test_ag7_and_the_plant.py`,
+  `test_animation_frames.py` and `test_battle_scene_drawing.py`.
 
 ### 2026-11-30, Chajá: the annex, and the pages that change the party
 
