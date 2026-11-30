@@ -151,3 +151,14 @@ front), after (in the background, behind), and the difference.
 taro will try it by hand:
 
 > Nah, it's fine. I'll test it by hand.
+
+### 2026-11-30, Hornero: map 17's egg confirmed by taro
+
+taro played it:
+
+> Lo probé y está perfecto. Sí, es imposible entrar a ese cuarto, normalmente.
+
+So the egg drawn into the background is right: no entrance reaches
+(60,61). What is left is whether taro looked at the uncovered maps'
+captures (199, 307, 315 and 17 away from the pumps), whose folder in
+`/shared/captures/2026-11-22-abl-cases-out/` is gone.
