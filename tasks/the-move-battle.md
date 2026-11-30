@@ -333,15 +333,43 @@ passed.
 
 #### Left, case by case
 
-* `test_troop_systems.py`: a summon that swaps an actor for another in
-  her slot, the common event that puts her back after the battle,
-  `LifeForStrength` (an actor's HP in a variable, a lethal `ChangeHP`, an
-  enemy's HP), `Sacrifice` (the party revived, one killed), and the radio
-  (`ChangeEquipment` or a heal by a random variable, and a `PlayBGM` in
-  battle). The arena's free columns are few now: 11 to 25 are in the
-  return goldens' view, so the next fighters want a second arena row or a
-  map of their own (39 is the field's tree node; the next free after 47).
-* `test_battle_flash_golden.py`, `test_battle_conditions_golden.py`,
-  `test_victory.py`, `test_experience_drawing.py`, `test_battle_fade.py`.
+(superseded by the next entry)
+
+### 2026-11-30, Chajá: the annex, and the pages that change the party
+
+The draft Hornero asked for:
+[`a-controlvars-with-six-parameters-leaves-its-page-out`](a-controlvars-with-six-parameters-leaves-its-page-out.md).
+
+**The sixth batch**, `test_troop_systems.py`: the annex, map 50 (Hornero's),
+is the arena's second row —same team, same landing, reached from the
+guide— and its fighters call the Trial, troop 15: a summon that seats Pell
+in Mira's slot (the party appends him, as `ChangePartyMembers` does), a
+turn 0 page that marks the battle and the annex's autostart that calls
+common event 27 to undo it; Life for Strength by `ControlVars` of Kael's
+HP, a lethal `ChangeHP` and `ChangeMonsterHP`, and the same at 30 HP that
+only says so; the Sacrifice; and a radio that equips, heals or plays a
+tape's song by a random variable, its seed written as the DJ is talked to.
+ABL's test and five cases go.
+
+Numbers: map 50, skill 61, items 17-18, troop 15, common event 27,
+switches 1358-1364, variables 2602-2603.
+
+Run: the whole test game 893 passed; `just test` 31; ABL 1127 passed.
+
+#### Left, case by case
+
+* `test_battle_flash_golden.py`: a troop page's `FlashScreen` and
+  `TintScreen` over the scene and not the windows, with goldens, and a
+  `TerminateBattle` that ends without victory and lets the map's page go
+  on.
+* `test_battle_conditions_golden.py`: `ChangeMonsterCondition` —a
+  condition that turns an enemy on its own side, one that lowers
+  parameters—, turn by turn, with its messages.
+* `test_victory.py`, `test_experience_drawing.py`: what victory gives and
+  tells, experience and levels in RAM and on the menu.
+* `test_battle_fade.py`: the transition in and out over the audio's load.
 * The engine paths of `test_ag7_and_the_plant.py`,
   `test_animation_frames.py` and `test_battle_scene_drawing.py`.
+
+The annex has room for these: its row is empty but for 14 to 24.
+
