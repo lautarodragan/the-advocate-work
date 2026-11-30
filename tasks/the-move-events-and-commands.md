@@ -3,8 +3,8 @@ name: "The move: events and commands"
 description: "ABL's events and commands tests —commands, talk, branches, transitions and the rest of the group— move to the test game in batches by command family, with test-special's --hero-above and release's test_graphics gone"
 type: test
 game: test-game
-status: testing
-assignee: taro
+status: doing
+assignee: hornero
 agents: [tijereta]
 author: hornero
 links:

@@ -4,7 +4,7 @@ description: "ABL's message window tests —window, layer above, arrow and bar, 
 type: test
 game: test-game
 status: doing
-assignee: hornero
+assignee: huron
 agents: [huron]
 author: hornero
 links:

@@ -4,7 +4,7 @@ description: "ABL's pause menu, shop, title and saving tests move to the test ga
 type: test
 game: test-game
 status: doing
-assignee: hornero
+assignee: calandria
 agents: [calandria]
 author: hornero
 links:
