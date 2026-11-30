@@ -9,6 +9,7 @@ agents: [calandria]
 author: calandria
 links:
   found-in: [the-move-menu-shop-title-and-saving]
+  duplicated-by: [an-actor-with-no-parameter-curves-boots-at-0-hp]
 ---
 
 Seen by Calandria on 2026-11-29, doing
@@ -33,3 +34,14 @@ values each—, and move the goldens that show the menu
 `journal-back-to-the-menu`, the slot screens with the Hero's level) in
 their own commit. Nothing reads their HP today; a battle with the Hero
 would.
+
+## Comments
+
+### 2026-11-30, tijereta: what Tijereta measured
+
+Measured by Tijereta on 2026-11-30, on the-advocate `tijereta-move2` (from `a79d5543`), in `release`, snes9x, while moving `test_heal.py`:
+
+* right after the title's "New Game", `FAR_HP` of the Hero is 0, and `rules.maxima(1)` says 1; a `FullHeal [0, 0]` gives him 1;
+* a `ChangeHP [1, 1, 1, 0, 999, 0]` —999 off, not lethal— leaves him at 0, where RM2k's `Game_Battler::ChangeHp` leaves `max(1, hp - 999)`, 1: a 0 that is not the Death condition is not dead. So `hp_initial_set` (`runtime/level.s`) copies a 0 from `actor_hpmax` for an actor with no curve, where `FullHeal` takes 1.
+
+The test game's `test_change_hp.py` leaves the Hero out for this reason. With curves on actors 1 to 3 none of this is reachable; whether the ROM should take 1 for a missing curve, as RM2k does, only matters for a hand-written database.
