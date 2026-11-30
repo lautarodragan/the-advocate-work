@@ -284,3 +284,21 @@ once this batch's cases left `release`: the test read one attack's message
 twice; it counts one hit per entry of the turn's order now (its own commit
 in the ports). No runtime or Rust touched, so nothing to install.
 
+
+### 2026-11-30, Chajá: the bush measured again, and the battle's audio
+
+**The thicket's bush, measured red again** with the cast as it is
+(People1, People2 and Object1): with a single folk the bush's four objects
+come out in palette 4 in front of the hero, and the test goes red.
+
+**The third batch**: the database's `battle_music` and `battle_end_music`
+are RV 540 —already the bandstand's, public domain— and its five battle
+sound effects the RTP's CC0 `Attack1`, `Blow2`, `Damage2`, `Evade1` and
+`Collapse1`, credited in AUTHORS.md. ABL's `test_battle.py` is now the
+arena's `test_battle_audio.py` —the song, the victory's going on, a sound
+per hit, the Bard's song back after his battle and with an MSU-1 track,
+the Piper's `ChangeSystemBGM`, the Drainer's HP and SP through the camp's
+save— and `test_battle_messages.py`. ABL keeps only Detect Aura's message,
+which goes with the troops. Fighters at columns 35, 37 and 38.
+
+Run: the whole test game 851 passed; `just test` 31; ABL 1150 passed.
