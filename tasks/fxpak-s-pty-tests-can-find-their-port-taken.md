@@ -58,3 +58,10 @@ On the move's second round, under the full verification: five pty tests
 red (`a_second_client_is_kept_out`, `boot_checks_the_file_first`,
 `ls_follows_continuations`, `nothing_is_written_outside_advocate`,
 `peek_reads_memory_across_blocks`), all thirteen green alone right after.
+
+### 2026-11-30, Hornero: three at once under the move's fourth verify
+
+`a_second_client_is_kept_out`, `boot_checks_the_file_first` and
+`put_and_get_round_trip_under_advocate` went red in the whole workspace's
+`cargo test` while the test game's suite ran beside it; `cargo test -p
+fxpak` alone, right after, passed all of `pty.rs`.
