@@ -2,12 +2,13 @@
 name: "A fresh checkout's `just tests` asks for pytest-xdist"
 description: "In a ports checkout with no build yet, ABL's `just tests` stops before building, saying pytest-xdist is missing when it is installed: `_xdist` asks pytest for its help, and the conftest refuses without `build/advocate.json`"
 type: bug
-status: draft
+status: cancelled
 assignee: taro
 agents: [huron]
 author: huron
 links:
   found-in: [the-pages-the-msu-kiosk]
+  duplicates: [the-xdist-check-hides-why-pytest-failed]
 ---
 
 Seen by Hurón on 2026-11-30, doing
@@ -35,3 +36,12 @@ then `just tests` in `<dir>/abl`. `just cartridges` first, and then
 **What is not in doubt**: the check has to look at whether the plugin is
 installed without loading the suite's conftest —`--noconftest`, or asking
 Python for `xdist`—, or run after `cartridges`.
+
+## Log
+
+### 2026-11-30, Hornero: closed as a duplicate
+
+The same check as
+[`the-xdist-check-hides-why-pytest-failed`](the-xdist-check-hides-why-pytest-failed.md),
+opened on 2026-11-25; the cause found here went there, which is now
+`todo`.
