@@ -4,7 +4,7 @@ description: "`just lint` runs Goombario over the test game's cartridges only, a
 type: test
 game: test-game
 status: doing
-assignee: hornero
+assignee: taro
 author: chaja
 links:
   found-in: [tests-without-the-stages-subcommands]
@@ -63,6 +63,20 @@ moves anyway —`ChangeSystemGraphics`, the faces—. What is to decide is
 whether ABL's `tests/tooling/test_linter.py` stays until it is done:
 it was removed in the same change, as taro asked, and with it the lint
 of these lines.
+
+## Comments
+
+### 2026-11-30, hornero: a question for taro: the slot screen's branch and ABL's linter
+
+Every row of the table is now content of the test game, linted by the root's `just lint` —the last, `WINDOW_BACKDROP_LINES = 1`, on Hurón's `plain-window` cartridge, 2026-11-30— except one: **`SLOT_MENU_TILES <> SLOT_TILES`** (`menu.s`, `text_layer.s`, 11 lines), the slot screen's text going last because the menu bank is full. Only A Blurred Line's `release` assembles it, by space: its widest leaders' names. Calandria left its golden test in ABL as ABL's own (`Order::Apart`).
+
+Taking ABL's `test_linter.py` out (Chajá's `chaja-lint`, held since 2026-11-29) leaves those 11 lines linted by nobody. The options:
+
+* (a) **A knob for the `lint` cartridge** that forces the slot screen's text to go last, as `lint` already carries every flag the runtime assembles code on. A few lines in the converter, and a flag only the test game's `lint` carries.
+* (b) **Keep ABL's `test_linter.py`** for that one branch: Goombario keeps running in ABL's suite over `release`, about what it costs today.
+* (c) **Take it out and accept** 11 lines no linter walks.
+
+I recommend **(a)**: it is the same as every other branch of the table, a flag on the one cartridge that exists to assemble everything, and ABL's suite stops linting.
 
 ## Log
 
