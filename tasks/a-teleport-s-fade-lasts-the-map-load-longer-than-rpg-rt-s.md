@@ -2,6 +2,7 @@
 name: "A teleport's fade lasts the map load longer than RPG_RT's"
 description: "On the test game's window and promenade the console's teleport fade is 3 and 6 hardware frames longer than RPG_RT's 67: the map load inside the black runs no ticks but takes frames"
 type: bug
+assignee: hornero
 status: draft
 agents: [mulita]
 author: mulita

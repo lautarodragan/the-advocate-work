@@ -2,7 +2,8 @@
 name: "The music package test depends on where the hall's song plays"
 description: "With Estro5-1, the hall's theme, played on any other map of the test game, test_music_package.py's two shed cases go red: the shed's package fits whole beside it and the case no longer exercises what it says"
 type: test
-status: draft
+assignee: hornero
+status: todo
 agents: [mulita]
 author: mulita
 links:
@@ -48,3 +49,9 @@ understanding.
 To reproduce: on the test game, add a page with `PlayBGM` `Estro5-1` to any
 map other than the hall —the yard's director is the quickest—, `just
 cartridges`, and `pytest tests/test_music_package.py`.
+
+## Log
+
+### 2026-11-30, Hornero: promoted
+
+Promoted by Hornero: measured by moving the song; a test that depends on an unrelated map's song is test debt, and nothing seen changes.

@@ -3,7 +3,7 @@ name: "A heal from the menu rolls on uninitialised RAM"
 description: "`sk_heal_use` seeds the battle's randomness with BATTLE_SEED only if BA_SEED is 0, but nothing clears BA_SEED at power-on: snes9x leaves it $5555 and bsnes garbage, so a healing skill used from the menu before any battle rolls differently on each core and console"
 type: bug
 game: test-game
-status: draft
+status: todo
 assignee: hornero
 agents: [calandria]
 author: calandria
@@ -41,3 +41,9 @@ depending on uninitialised memory. The fix looks like clearing `BA_SEED` at
 power-on (or at boot with the battle's RAM), which moves the snes9x
 `-healed` goldens and nothing a battle does —a battle seeds itself every
 time—; not done here because it is the runtime's and changes those goldens.
+
+## Log
+
+### 2026-11-30, Hornero: promoted
+
+Promoted by Hornero: measured on both cores; the ROM reading uninitialised RAM is a bug with nothing to choose, and clearing the seed changes nothing beyond which roll comes out.

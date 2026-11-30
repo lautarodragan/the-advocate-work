@@ -2,8 +2,8 @@
 name: "A ControlVars with six parameters leaves its page out"
 description: "The event compiler refuses a ControlVars with fewer than seven parameters, and the page that holds it is left out with only a count in the converter's log: EasyRPG runs a constant one with six"
 type: bug
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [chaja]
 author: chaja
 links:
@@ -47,3 +47,9 @@ only in `culprits.json`. Not fixed: the test game's pages carry seven.
 last `0` off one of troop 11's `ControlVars`, build with `just -f
 test-game/justfile cartridges` and read the troop pages' line in
 `build/release/converter.log`.
+
+## Log
+
+### 2026-11-30, Hornero: promoted
+
+Promoted by Hornero: verified with the test game's troop 11; compiling a six-parameter constant ControlVars as EasyRPG runs it, or at least naming the dropped page in the build, is not in doubt, and nothing seen changes.

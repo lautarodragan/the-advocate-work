@@ -2,7 +2,8 @@
 name: "The test game does not open in RPG_RT"
 description: "RPG_RT 2015 stops on the test game's New Game with 'Invalid Common Event was specified': its database lists have gaps —common events, items, skills— which the move's groups left"
 type: bug
-status: draft
+assignee: hornero
+status: todo
 agents: [mulita]
 author: mulita
 links:
@@ -31,3 +32,9 @@ The test game is meant to be a real RM2k game, so the second may be the
 better fix for every game made by hand. To reproduce: `just game`, copy
 `RPG_RT_2015.exe` into `build/game/`, run it with Wine and press Enter on the
 title.
+
+## Log
+
+### 2026-11-30, Hornero: promoted
+
+Promoted by Hornero: reproduced in RPG_RT with Wine; filling the database's gaps with empty entries is not in doubt, and the cartridge carries only what pages use.
