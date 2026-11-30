@@ -3,11 +3,12 @@ name: "ABL's test cartridges become test game cases"
 description: "ABL builds eleven cartridges, ten of them only for engine tests that need what A Blurred Line does not have —faces, ChangeSystemGraphics, twins, a missing teleport, a 4bpp title, the MSU-1 path, a vblank probe—, and its release carries 367 test pages besides the game; those are the engine's cases, and they move to the test game as real situations, without test pages that jump into a state"
 type: test
 game: test-game
-status: todo
+status: doing
+assignee: hornero
 agents: [carpintero]
 author: taro
 links:
-  has-part: [abl-s-eraseevent-tests-leave-for-the-test-game, the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory, the-test-game-lacks-content-abl-s-runtime-branches-need]
+  has-part: [abl-s-eraseevent-tests-leave-for-the-test-game, the-test-game-s-vblank-probe-as-heavy-as-abl-s-memory, the-test-game-lacks-content-abl-s-runtime-branches-need, the-move-the-small-cartridges, the-move-the-message-window, the-move-events-and-commands, the-move-walking-and-pictures, the-move-menu-shop-title-and-saving, the-move-battle, the-move-music-and-the-msu-pair]
   blocked-by: [battle-tests-without-simulate, tests-without-the-stages-subcommands]
   part-of: [golden-game-and-two-repos]
   relates: [a-stage-s-cache-key-once-it-is-a-library, the-test-game-lacks-content-abl-s-runtime-branches-need]
@@ -336,3 +337,21 @@ taro agreed to fold it in: Zounds's `test-exits` uses the same flag as
 `EV_MAX` asks both —what is trimmed, and the box for an exit left out—.
 Then every port keeps only `release`, and the test game its own
 `test-vblank` and `lint`. A row in the table and in step 5.
+
+### 2026-11-29, Hornero: the whole move, to eight agents at once
+
+taro asked for the whole move, in whatever order and parallelism fits,
+until only the ports' `release` is left:
+
+> Continuá con toda la mudanza en el orden y paralelismo que puedas, hasta que solo queden los `release` de los juegos que no son el test game.
+
+One group each, its own task: Aguará the vblank probe's twin; Carpintero
+the small cartridges and the B twins; Hurón the message window; Tijereta
+events and commands; Mulita walking and pictures; Calandria the menu, the
+shop, the title and saving; Chajá battle; Cardón music and the MSU pair.
+The content branches of
+[`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md)
+go with the group they belong to; the held `chaja-lint` commit (ABL's
+`test_linter.py` out) goes in when they are all in. The test game's
+numbers were handed out in advance —maps, switches and variables,
+common events, database entries, opcodes— in Hornero's brief.
