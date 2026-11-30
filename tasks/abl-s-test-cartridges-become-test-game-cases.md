@@ -329,6 +329,10 @@ ABL-only coverage deep in the story, which taro playing covers. (a) keeps
 that coverage, but at the price of a set of saves that age with every
 change before their point.
 
+### 2026-11-30, taro: an answer: (b)
+
+> (b)
+
 ## Log
 
 ### 2026-11-24, Hornero: written
