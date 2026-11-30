@@ -159,3 +159,12 @@ Worktrees from the-advocate `5817c4d2` and the ports `2ae3443c`, branch
   fix is what moved it. Retaken in the ports.
 
 Side by side in `/shared/captures/2026-11-30-move-reds-battle/`.
+
+#### Run
+
+The test game's battle files, 34 passed after the retake; the ports'
+`test_the_end`, passed on both cores. The whole test game on the branch:
+753 passed, 35 skipped and 17 red, the same 17 the merged tree had outside
+this group —bandstand, change-system, gallery, items past 255, long book,
+MSU twins, routes, save slots, title—, none of them battle. `just test`:
+only `People3`, Mulita's.
