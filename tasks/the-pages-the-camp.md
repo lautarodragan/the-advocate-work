@@ -78,3 +78,37 @@ does the same, and the test says so. ABL's `test_shop_drawing.py`,
 Items 305-307, past 300, do not move the Ladle either. Switch 1851 used
 (Wren's at the outfitter). Green: `test_hub.py`, `test_items_past_255.py`,
 `test_shop.py`, `test_plain_window.py`, `test_shop_party.py`, both cores.
+
+### 2026-11-30, Calandria: the debug screen
+
+**`party-11` for `test_debug_screen_golden.py`.** A test game cartridge
+`debug`, `--no-title --debug-screen`, maps 54 and 53; the build leaves
+`test.msu` beside it. Content, so that nothing is written in RAM but one
+line: at the outfitter's a weathercock with no graphic leaves a dusk tint
+(100, 100, 100, 40), a 90-second timer shown and the weakest rain, and
+adds to variable 2346 (named "Gusts"); Wren's second page is on switch
+1851 (named "Wren came along"); a gate at (14, 10) leads to the
+observatory, which gets a wider slab and ten stargazers in a row, more
+slivers on a line than the PPU fetches. `test_debug_screen.py` is ABL's
+ten tests on that: switch, variable, step frames (ABL's bounds hold),
+seeks on the audit core, scrolling, every range's quads and the `.msu`'s
+bytes, the menu without the `.msu`, the state's switches played to, the
+PPU's counts against the OAM, and the counts' page. That last one still
+writes the counts, with the reason on the line: a count played to moves
+with any timing change. `ppu_objects.py` is copied from ABL's harness,
+which the ports' root scripts import.
+
+Measured on the way: snes9x counts six frames of range over at boot,
+before the first map, with the OAM all zeros (bsnes, none), so the
+counts test measures from where it starts and the state's golden shows
+"Range over 6". The Hero's "Death 0/1" in the menu is the known draft
+`the-test-game-s-first-actors-have-no-stats`.
+
+ABL: the golden test and its eleven goldens go; the walk over ABL's own
+names stays, as `test_debug_screen_ranges.py` (a check of ABL's names,
+the densest of any port, as the root walks the others'), on the
+`party-11` page, which stays for `test_walk_golden.py`. ABL keeps its
+`[debug] debug_screen = true`; there was no separate debug cartridge.
+
+Goldens, new and the ABL ones they replace, in
+`/shared/captures/2026-11-30-pages-camp/`, with a README.
