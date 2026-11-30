@@ -164,6 +164,7 @@ lists.
 | `test-encounter-every-step` | `--test-encounters 1` | Yes: a map whose encounter steps are 1, which RM2k's map properties allow; the flag goes from it |
 | `test-special`'s `--test-encounters 8` | the suite's battle on the eighth step | Yes: the arena's field with 8 steps in its properties. With battles started by talking to a fighter, most tests need no encounter at all |
 | `test-twins` | `--test-events-max 16`: map 255's 61 boards past a cap of 16 | Yes, at a cost: a map with more events than the RAM holds (`EV_MAX`, 120 today), a bridge of 130 boards written by a script. It needs `EV_MAX` to stay where it is; if it rises, the map grows. My recommendation: the real map, and the flag goes from ABL; it can stay in the converter for the tools' own tests |
+| Zounds's `test-exits` (added by Hornero, 2026-11-29) | `--test-events-max 12`: maps 47 and 51 as if the RAM held 12 events, so 47's east exits are left out and the box that says so is what the player finds (`test_an_exit_left_out_says_so` in the ports' `tests/test_zounds.py`) | Yes, with `test-twins`' map: past `EV_MAX` for real, with an exit among what is left out. Then Zounds keeps only `release` |
 | `test-special`'s `--hero-above` | the hero at priority 2, which no RM2k game asks for | No game asks for it, and the path it tests is the one of an "above" event's sprite, which `test_above_the_hero_by_its_page.py` already covers on an event. The flag and `test_above` can go |
 | `test-special`'s `--text-padding 200` | battle indices past 255 | Yes: a database with more than 255 items —written by a script, as the maps' tiles are—, which also gives the menu and the shop their "past the 255th" for real. The flag goes |
 | `test-special`'s `push` case | a box across the bank boundary | Only by measuring, as now: a library whose books are long enough that one box crosses, with the same assertion before the golden that says when it stopped crossing. It stays a layout test, not a flag |
@@ -327,3 +328,11 @@ and the Four Seasons, Op. 8 —Sunset Over Imdahl's Summer among them, but
 another sequence—, under **CC BY-SA 3.0**, whose share-alike would reach
 what is converted from it. The public domain ones go first; the Seasons
 only if taro wants that piece.
+
+### 2026-11-29, Hornero: Zounds's test-exits joins the move
+
+taro agreed to fold it in: Zounds's `test-exits` uses the same flag as
+`test-twins` (`--test-events-max`), and the test game's map past
+`EV_MAX` asks both —what is trimmed, and the box for an exit left out—.
+Then every port keeps only `release`, and the test game its own
+`test-vblank` and `lint`. A row in the table and in step 5.
