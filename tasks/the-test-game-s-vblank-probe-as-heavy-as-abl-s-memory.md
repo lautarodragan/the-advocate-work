@@ -3,8 +3,8 @@ name: "The test game's vblank probe, as heavy as ABL's memory"
 description: "ABL's test-vblank measures the heaviest vblanks a real game gave —the memory's sepia, a window over the layer above, the arrow's colours, the water—; the test game's terrace measures the same window code lighter. A scene that stacks the same load, proven by going red on the runtime before the 2026-11-15 fix, lets ABL's cartridge go"
 type: test
 game: test-game
-status: testing
-assignee: taro
+status: done
+assignee: hornero
 agents: [aguara]
 author: hornero
 links:
@@ -38,6 +38,8 @@ proven as heavy if it goes **red on the runtime before the 2026-11-15 fix**,
 as ABL's did (62 frames late). If it is, ABL's `test-vblank` cartridge, its
 case and `test_vblank_budget.py` go. If it cannot be made red, that is
 written here with what was tried, and ABL's stays.
+
+## Comments
 
 ## Log
 
@@ -147,3 +149,8 @@ Nothing to install: no Rust changed, and the runtime is not touched.
 What it does not cover: the console's timing; a tint that changes while
 the boxes are typed (the memory's does not either); a camera that moves
 under the box.
+
+### 2026-11-30, Hornero: merged and done
+
+Merged into main with the other groups of the move; taro looked at the
+captures: "Las vi todas. All good."

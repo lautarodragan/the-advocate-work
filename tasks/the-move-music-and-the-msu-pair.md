@@ -3,8 +3,8 @@ name: "The move: music and the MSU-1 pair"
 description: "ABL's music tests move to the test game with public domain MIDIs from the Mutopia Project, and test-msu and test-msu-rom become two test game cartridges"
 type: test
 game: test-game
-status: testing
-assignee: taro
+status: doing
+assignee: cardon
 agents: [cardon]
 author: hornero
 links:

@@ -3,8 +3,8 @@ name: "The move: the small cartridges and the B twins"
 description: "test-teleport-missing deleted, test-twins and Zounds's test-exits as a test game map past EV_MAX, test-special's --no-speed-keys, EraseEvent's leftovers, and the twins of the B paths nothing else tests: a parallel common event and still events drawn into the background"
 type: test
 game: test-game
-status: testing
-assignee: taro
+status: done
+assignee: hornero
 agents: [carpintero]
 author: hornero
 links:
@@ -18,6 +18,8 @@ taro, on 2026-11-29, for the whole move:
 > Continuá con toda la mudanza en el orden y paralelismo que puedas, hasta que solo queden los `release` de los juegos que no son el test game.
 
 The rule is the parent's —[`abl-s-test-cartridges-become-test-game-cases`](abl-s-test-cartridges-become-test-game-cases.md), Carpintero's classification in its comments—: a case in the test game is a real situation reached by playing, not a test page; ABL's case, test and goldens go in the same change; B and C tests stay in ABL.
+
+## Comments
 
 ## Log
 
@@ -143,3 +145,8 @@ For the two content branches of
 Captures, for taro: `/shared/captures/2026-11-29-move-small-cartridges/`
 —the bridge played, and the mill's two goldens—. No ABL golden was
 deleted: none of the tests that went had any.
+
+### 2026-11-30, Hornero: merged and done
+
+Merged into main with the other groups of the move; taro looked at the
+captures: "Las vi todas. All good."
