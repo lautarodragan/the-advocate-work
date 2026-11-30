@@ -20,3 +20,124 @@ taro, on 2026-11-29, for the whole move:
 The rule is the parent's —[`abl-s-test-cartridges-become-test-game-cases`](abl-s-test-cartridges-become-test-game-cases.md), Carpintero's classification in its comments—: a case in the test game is a real situation reached by playing, not a test page; ABL's case, test and goldens go in the same change; B and C tests stay in ABL.
 
 ## Log
+
+### 2026-11-29, Mulita: the yard, and the routes, turns and jumps moved
+
+Worktrees: the-advocate `mulita-move` from `fc1845ae`, the ports
+`mulita-move` from `876295f0`.
+
+#### How a case plays in the test game
+
+The yard is map 29, 100x100 of grass with a lattice of flowers (so a scroll
+shows), keeping map 6's places: the open middle at (50, 50), a walker at
+(22, 9). A tester case only sets variable 2400 and teleports there; the
+yard's **director**, an autostart event with one page per case
+(`variable 2400 >= k`), runs the rest on arrival and sets it back to 0. It
+has to be on the yard: a case on the meadow's shelf is compiled on the
+meadow, so its `MoveEvent` on event 1 moved nobody on the yard (measured:
+the walker never moved), and command 34's graphics would not be in the
+yard's bank —in ABL `--test-graphic` did that—.
+
+`tests/arrival.py` counts ticks from the turn the fade ends. Measured
+against ABL's harness: `route` on tick 18 has the hero at x = 836 px both
+ways, `npc` has the walker on the same cells on 10, 27 and 40. So ABL's
+ticks were kept.
+
+**Switches past 2047 do not build**: the converter refuses them ("the ROM's
+table holds 2048"). The handed-out ranges start at 1900, so every group
+past 2047 hits it; mine uses variables 2401-2403 where ABL's cases set
+switches 350, 351 and 360.
+
+#### Moved (test game test ← ABL test)
+
+* `test_routes.py` ← `test_routes_golden.py`, all of it (34 cases).
+  `route-event`'s ABL ticks 89 and 91 were both before its tint (the route
+  had grown slower): here 197 and 199 around the tint on 198, plus the
+  ghost's cells asserted. `npc-diagonal` gets a last step both L's refuse.
+  ABL's chest and save point (map 20) are the yard's chest (Object1) and
+  petals; map 70's touch event is the yard's mat.
+* `test_route_turns_and_diagonals.py`, `test_routes_moving_away.py`,
+  `test_locked_direction.py`, `test_blocked_jump.py`, `test_stuck_jump.py`,
+  `test_jump_speed.py`, `test_jump_in_place.py`, `test_hidden_hero.py`:
+  same names. The tram passengers (ABL's Hover-Tram, played whole) are a
+  hopper on a bush; map 9's tram is a cart with a fixed graphic; the gang
+  member is a talker.
+
+ABL: those nine files, their cases (except `route`, `route-speed`,
+`sprite-actor` and `talk-tram`, which other tests still use) and their
+goldens deleted; `test_graphics` keeps only `Future1`, for `sprite-actor`.
+
+### 2026-11-29, Mulita: the pictures, the shared set, and what is left
+
+#### Moved
+
+* `test_gallery.py` ← `test_pictures_golden.py`'s six engine cases
+  (`picture-two`, `-hue`, `-variable`, `-map`, `-battle`, `-menu`). The
+  gallery is map 30: on the yard the converter left the pictures out —its
+  characters take seven sprite palettes—. Pictures of ours, `Caption` and
+  `Rec`. `picture-hue` halfway is asked from the RAM (the blend rounds a
+  step apart in the two cores); `picture-variable`'s second golden is 40
+  (it moves on 32 with this picture). ABL keeps its scenes 81, 95 and 311;
+  `test_cores.py` drops the three picture cases.
+* `PICTURE_SETS > 0`: the Postcard, common event 21, automatic on switch
+  **1050** (outside my numbers: the switch table holds 2048), shows `Rec`
+  and a digit on the clearing; `test_gallery.py`'s
+  `test_a_common_event_shows_its_set`. (Moved to 1349 after Hornero gave this group switches 1300-1349: 1300-1334 the meadow already uses.) Not on the gallery (no room past its
+  own pictures, `picture_common_maps`) nor on the meadow (a map that turns
+  the switch on gets a copy compiled with it, `common_pages.rs`).
+
+Goldens, ABL's beside the test game's: `/shared/captures/2026-11-29-move-walking-and-pictures/`.
+
+#### Left, case by case, for whoever goes on
+
+* `test_big_pictures_golden.py`'s paths —`big-picture-zoom`, `-final`
+  (the fade), `-instructions` (the scroll), `-waves` (the tone), `-return`
+  and `-return-without`—: they need full-screen pictures of our own drawn
+  by script (a noisy photo of ~255 similar tiles for the zoom, one taller
+  than the screen, a ramp from black) on the gallery or a map of their
+  own; the cores check in `test_cores.py`'s `test_big_pictures` goes with
+  them. `big-picture-zoom-music` needs a song: after Cardón's music lands.
+  `-photo`, `-photos`, `-ship`, `-montage-photos` and `scene-49` are ABL's
+  story (C) and stay.
+* `test_walk_golden.py`'s `standing-*` and walks (the arrivals on ABL's
+  maps stay, C).
+* `test_empty_party.py` (a start with nobody: a cartridge whose `party`
+  is empty, or a case that removes everyone, on the yard), 
+  `test_sound_in_route.py` (needs a sound effect in the test game),
+  `test_route_transparency_golden.py` (40 and 41 on an event and the
+  hero), `test_remembered_place.py` (memorize and recall; the songs need
+  music), `test_pan_axes.py`, `test_speed_with_l_and_r.py` (with
+  `route-speed`, the case kept in ABL for it) and
+  `test_teleport_against_rm2k.py`.
+
+The scratch generators that wrote the yard and the gallery —the tiles, the
+director's pages from ABL's cases and the overrides— are in
+`~/scratch/mulita/move/tmp/` (`yard.py`, `director.py`,
+`director_events.py`, `overrides*.py`, `yard-cases.txt`, `rebuild.sh`);
+`Map0029.json` and `Map0030.json` are text like any map and can be edited
+by hand.
+
+### 2026-11-29, Mulita: verified, and twelve ABL goldens the cases moved
+
+Taking the cases out of `release` moved goldens of tests that stay in ABL:
+`shop-*` and `twin*-20/-160` (a sprite's shade, 14 and 6 pixels: the
+colours merged for a map's sprites depend on the graphics the pages bring)
+and `skills-returns-to-map`, `console-from-item-returns` (the water on
+another frame). Bisected: at `876295f0` those four files pass; with the
+routes' commit they fail; with its cases put back they pass; with
+`test_graphics` put back they still fail. Taken again in their own commit,
+before and after in the captures' `abl-moved-by-the-cases/`. Every group
+of the move will meet this while `release` carries the test pages.
+
+Run, on the branches as they are handed back: the test game's `just test`
+396 passed, 7 skipped; ABL's `just tests` 1541 passed, 2 skipped;
+`abl.sfc` sha256 `070bb84612f9a12d…`. Not run: `just lint` over the test
+game (it needs `install-local advocate`; the runtime is untouched, but
+`PICTURE_SETS` code is now assembled in its cartridges) and `just test` in
+the-advocate (no tool changed).
+
+Numbers used: map 29 (yard) and 30 (gallery); variables 2400 (the yard's
+case), 2401-2405; switch 1349; common event 21. Not used: 31, 32, 22, 23,
+chipset 6, animation 11, opcode 0x66.
+
+The task stays `doing`: what is left is the list above.
