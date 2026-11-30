@@ -338,7 +338,7 @@ passed.
   (`ChangeEquipment` or a heal by a random variable, and a `PlayBGM` in
   battle). The arena's free columns are few now: 11 to 25 are in the
   return goldens' view, so the next fighters want a second arena row or a
-  map 39.
+  map of their own (39 is the field's tree node; the next free after 47).
 * `test_battle_flash_golden.py`, `test_battle_conditions_golden.py`,
   `test_victory.py`, `test_experience_drawing.py`, `test_battle_fade.py`.
 * The engine paths of `test_ag7_and_the_plant.py`,
