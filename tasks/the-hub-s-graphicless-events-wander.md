@@ -38,6 +38,8 @@ move —on map 1 from `tests/hub.py`/`hub.toml` if they write those events,
 then `python3 tests/hub.py`—, and perhaps a test that every event page of
 the test game says how it moves, so the default does not come back.
 
+## Log
+
 ### 2026-11-30, Hornero: promoted
 
 Promoted by Hornero: verified by Calandria with 1200 ticks on the hub, the fix
