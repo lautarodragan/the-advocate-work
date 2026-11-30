@@ -37,3 +37,27 @@ game, with my numbers:
 * **The Inn**, map 52: a moneylender who lends 15, 5 or 4 and roughs the
   party up, so the innkeeper's greeting is met with that gold and with HP
   to heal.
+
+### 2026-11-30, Chajá: the places, and a converter gap on the way
+
+As planned, with three changes once they ran:
+
+* The Hero and Alda have no parameter curves —the Hero starts at 0 HP,
+  see `test_change_hp.py`—, so the marsh's party is **Kael and Mira**,
+  and the cobbler's choice is "Mira" or "Both". The quarry's team page
+  makes Kael the party, so its battles are won.
+* The Thicket's eighth terrain autotile is cobbles, not a forest: map 65
+  is **the quarry**, and terrain 7 is *Rubble*, worth 250.
+* **The boots spared nobody**: `possible_items` in the converter's
+  `scan.rs` swept `ChangeItems` and `OpenShop` but not `ChangeEquipment`,
+  so an item a page only puts on is not in `item_k`, and `spared` in
+  `terrain_steps.s` reads $FFFF for it. RPG_RT equips an item the party
+  does not carry. Red first —Mira, booted, went from 220 to 218 HP—, and
+  `rain_and_items_are_swept_over_every_page_and_the_test_pages` red
+  before the fix; fixed in the-advocate `d67d2a85`. It changes the ROM
+  only of a game whose pages equip an item nothing else gives: ABL's map
+  pages only unequip (the equipping ones are its troops', which this
+  sweep never read).
+
+The Inn's moneylender stands right below the landing: on screen in
+`inn-after-the-pest`, which moves, and under the box in the greetings.
