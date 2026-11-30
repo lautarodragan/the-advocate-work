@@ -38,3 +38,11 @@ title.
 ### 2026-11-30, Hornero: promoted
 
 Promoted by Hornero: reproduced in RPG_RT with Wine; filling the database's gaps with empty entries is not in doubt, and the cartridge carries only what pages use.
+
+### 2026-11-30, Hornero: one more thing RPG_RT will not find
+
+Mulita's [`the-b-twins-pictures-panoramas-and-talk`](the-b-twins-pictures-panoramas-and-talk.md)
+gave the test game its first manual patch, ChipSet 9 (`patches/manual/ChipSet/0009.json`,
+baked `from_image` from `Picture/Gondola`), for the depot, map 61: it lives
+only in the converter's database, so the test game's RM2k files cannot show
+that map either. Whoever takes this task counts it too.
