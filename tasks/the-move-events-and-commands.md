@@ -4,7 +4,7 @@ description: "ABL's events and commands tests —commands, talk, branches, trans
 type: test
 game: test-game
 status: doing
-assignee: hornero
+assignee: tijereta
 agents: [tijereta]
 author: hornero
 links:
