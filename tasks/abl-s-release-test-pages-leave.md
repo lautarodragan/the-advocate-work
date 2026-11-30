@@ -260,3 +260,198 @@ left —B, C, D— waits on taro's answer in the parent.
 
 taro answered the parent's question with (b): ABL keeps only what playing
 from New Game reaches. Carpintero applies it to the B, C and D cases.
+
+### 2026-11-30, Carpintero: what the playthroughs reach
+
+The line (b) draws. Measured on the ports' `c9003c9e` by running ABL's
+whole suite with a throwaway pytest plugin that wraps
+`Session._one_frame` and writes down every map each test stands on, frame
+by frame; the stretches' starts were read in each file.
+
+Only two stretches are played from the boot without a jump: the opening
+—"Begin the Story", the debug map's door of the normal start, 4, the
+cinematic of 1, up to 2, Kersh in the Linkage Block— and Talan's house
+—the title with switch 21 (a year later), 4's page 3, 7, 8 and the run to
+work, which `go_to_map`s into 16 where the game enters it, then 17 and
+the auditorium, 18—. **Every other stretch starts the same way**: the
+title on the real game's page 0, the story's switches written in RAM, the
+party set, and a `go_to_map` to the stretch's first cell. That is the
+shared prefix a rewritten test can take: it is what the stretches already
+do, and a `go_to_map` asks the ROM for a door's fade, as a door would.
+
+| Stretch | Starts | Maps it walks | Leaves |
+|---|---|---|---|
+| opening | the boot | 1000, 4, 1, 2 | Kersh in the Linkage Block |
+| talan | the title, switch 21 | 4, 7, 8, 16, 17, 18 | Talan at the auditorium |
+| vipers (three files) | `go_to_map` 8 | 8, 12, 14, 16 | Talan back on the street, or in 16 with the idol |
+| lashe-sectors, pad, closing | `go_to_map` 34 | 34, 36, 37, 38, 39, 47, 48, 49, 56 | the race's start line |
+| lashe-wick | `go_to_map` 37 | 37, 40–45 | the favour accepted or refused |
+| lashe-plant | `go_to_map` 48 | 48, 57, 59–63, 164 | AG7 in the party |
+| race | `go_to_map` 49 | 49–54, 64, 66, 69 | Sorbe's entrance |
+| sorbe | `go_to_map` 66 | 66, 69, 74, 76, 81–84 | Dalia at Tasgarde's entrance |
+| chapter | `go_to_map` 66 | 66, 74, 81, 85–95, 99–102, 69, 255, 259, 310 | the forest's entrance |
+| tangle | `go_to_map` 310 | 310–313, 66, 105 | Mountain Path |
+| paradise | `go_to_map` 105 | 105–108, 110 | the Council |
+| paradise-day | `go_to_map` 108 | 108–110, 113, 114, 122–127, 175–177 | the celebration |
+| farm | `go_to_map` 108 | 108, 114, 127, 128 | the end of the demo |
+
+**Reached**: 1, 2, 4, 7, 8, 12, 14, 16, 17, 18, 34, 36–45, 47–54, 56,
+57, 59–64, 66, 69, 74, 76, 81–95, 99–102, 105–110, 113, 114, 122–128,
+164, 175–177, 255, 259, 310–313, and the debug map, 1000. **Not
+reached**, among the maps the tests use: 3, 5, 6, 9, 10, 11, 13, 19, 20,
+21, 23, 28, 30, 32, 33, 67, 68, 70, 73, 94, 103, 112, 115–121, 148, 159,
+201, 213, 278, 348. The ones nearest the line: 3 is the room after the
+Linkage Block, where the opening stops; 9 and 10 are next to 8, which the
+talan and vipers stretches cross without entering them.
+
+A test's place is reached when a stretch stands on its map; the party and
+the switches it needs are written as the stretches write theirs.
+
+#### The default start leaves `in-5`
+
+An experiment first: the `session` fixture's default and every explicit
+`session("in-5")` changed to the real game (`session(None)`, page 0, then
+the test's own `go_to_map`). The whole suite: 787 passed, 15 failed. The
+goldens of every test that jumps somewhere else came out byte for byte the
+same; what failed is what stands on map 5 itself (the menus, the parallel
+commons, Core's jump, the memory) and eight panorama arrivals, whose
+self-scrolling panorama has run a different number of ticks since the
+boot.
+
+### 2026-11-30, Carpintero: three batches, and what is left
+
+On the ports' branch `carpintero-b`, from `c9003c9e`, with the global
+tools (nothing of the-advocate touched). Each commit was verified by ABL's
+whole `just tests`:
+
+* `f104975d`, **the default start leaves `in-5`**: the `session` fixture,
+  every explicit `session("in-5")` and the copies of `release` that chose
+  `in-5` by index start from the real game, and the test's `go_to_map`
+  takes it on; the three menu drawings open the menu on 310, where the
+  tangle stretch arrives (`menu.on_the_map`); `in-2` and `items-screen`
+  go. No golden moved. 802 passed, 2 skipped.
+* `8594bfe1`, **C, by reach**: gone with their cases and goldens, the
+  memory (5, 6), the stones and lights (11), the doors of 10, the walkers
+  and the arrivals of Yun Town and Drust Camp, Paradise's houses 112 and
+  115–120, the scenes on 3, 9 and 10, and the save point's `in-4` twin.
+  Kept from the real game, through the new `Session.arrive` (a door's
+  fade, both clocks counted from the arrival as a case's `Teleport`
+  counted them) and the hero's route pressed: the scenes on 2, 7 and 8 and
+  the factory on 17. Nine droid goldens move a frame. 756 passed.
+* `e14265a3`, **the pictures**: 81, 95 and 311 started as the game starts
+  them, from the step onto their event; scene-95's golden moves (the
+  camera). The race sign without its page. The big photos (maps the
+  cartridge does not carry) go. 752 passed, 2 skipped.
+
+Goldens side by side in `/shared/captures/2026-11-30-abl-b/`, with a
+README. `just space` on `release` after the three: 108 of 126 data banks,
+no whole bank free and 18 halves, bank 0 3,067 B, bank 1 739 B —the same
+as before, the pages are small—. 107 cases became 52.
+
+#### The B twins: none of them deleted
+
+Checked with a read-only search that read each ABL test and the test
+game's tests at the-advocate `9014c749`, strict about the same runtime
+path; I read the two SAME verdicts I relied on myself (test_heal against
+`test_change_hp.py`, test_several against any golden on a map that is
+not first). **SAME**: `test_walk_golden::test_several`
+(`test_promenade.py`), `test_page[route-74]` (`test_routes.py::test_route`),
+`test_heal.py` (`test_change_hp.py`'s FullHeal),
+`test_inn.py::test_the_bums_page_compiles` and
+`test_inn_golden::test_the_choice_without_the_price` (the Inn's
+`test_inn.py`), `test_panorama_golden::test_arrival[13]`, `[19]` and
+`[33]` (`test_panorama_swap.py`, `test_route_transparency.py`,
+`test_terrace.py`), and `test_talk_golden`'s `tram` (`CallEvent`,
+`test_nested_calls.py`). They were not deleted yet: they go with the next
+batch, which also has to drop their cases.
+
+**No twin, or only part of one**, with the situation a twin needs:
+
+* `test_walk_golden::test_hero` on 11, 20, 21, 32, 6, 73, 119, 348: a walk
+  **up**, a walk to a wall, and an event whose autostart page is empty
+  (map 21's idiom). 8, 17, 1 and 18 are reached and stay rewritten.
+* `test_door_30_28`: a door to another map walked on a tick plan, with the
+  landed cell and a golden.
+* `test_event`: an autostart on an empty map that tints (not black) and
+  teleports; the destination's golden, tinted.
+* `test_page[party-121]`: an autostart that removes a leader with a blank
+  CharSet while two others join.
+* `test_hover_tram.py`: an opaque prop of the layer above baked from a
+  picture, with the hero under it and beside it.
+* `test_rain.py`: a parallel page replaying a long effect shorter than it
+  lasts (overlapping copies on the free voice); a parallel common event's
+  `PlaySound` on a map that turns its switch on (map 20; 1 is reached).
+* `test_map_permissions.py`, `test_parallel_commons.py` (three of four):
+  parallel commons that allow and forbid saving, one without a switch;
+  the fourth needs a common that turns its own switch off with two
+  messages, resumed at its cursor.
+* `test_jump_passes_through.py`: a route jump with pass-through landing on
+  a closed cell.
+* `test_parallels.py`: a map with ten or more parallels, its laps per
+  frame while walking.
+* `test_still_animation_twins.py`: still events animated continuously,
+  identical, empty pages.
+* `test_terrain_damage.py`: a terrain with damage, an accessory that
+  spares it.
+* `test_touch_head_on.py`: A on a same-layer touch event in front.
+* `test_number.py`: `InputNumber`'s pad (wraps), a code over 32767 in a
+  branch, and one that saturates.
+* `test_grid_top.py`: two `baked_events` maps with drawn-in events, a door
+  between them.
+* `test_inn.py`, `test_inn_golden::test_the_greeting_with_the_gold`: the
+  Inn with 15, 5 and 4 gold: Yes, No, the night and the song.
+* `test_panorama_golden`: a mode-1 panorama (3, 6, 32; and 255 scrolling),
+  a map that is all panorama (94), and `ChangePBG` with loop and speeds
+  (the tram's).
+* `test_dma_from_zero.py`: a map with no characters and a party without a
+  CharSet.
+* `test_talk_golden`: `fire` (a translucent page), `cars9` (a looping
+  parallel page moving and relocating cars), `tram-trip` (a shake and a
+  forced route on the hero from an A).
+* `test_delcentric_pump_golden.py`, `test_factory_scene.py`: on a baked
+  map, `TradeEventLocations` and a `MoveEvent` to a CharSet NPC. Both on
+  17, which the talan stretch reaches: they can also stay rewritten.
+* `test_encounter_rates.py`: a terrain whose rate is not 100.
+* `test_page_graphic.py`, `test_turn.py`, `test_tile_door.py`,
+  `test_auditorium_routes.py`, `test_action_with_route.py`: no twin, but
+  their maps (40, 92, 64, 127, 74, 18, 8) are reached: they stay; only
+  `test_auditorium_routes.py` still asks for a page (`party-11-in-18`).
+
+#### What is left, case by case
+
+52 cases. Not done, and not verified beyond the suite being green as it is:
+
+* **C, reached, to rewrite**: `ag7-components` (60, AG7 joins in the plant
+  stretch: party, switch 150, `arrive`); `console`, `console-saldra`,
+  `console-without-item`, `console-portable` (item 81 and ABL's console:
+  where the story gives item 81 was not looked at, so whether it is
+  reached is open); `party-11` for `test_debug_screen_ranges.py` (any
+  reached map).
+* **B, reached, to rewrite like the scenes**: `party-11-in-1`, `-8`,
+  `-17`, `-18` (test_hero, the pumps, the factory, the auditorium),
+  `party-21-in-74`, `lightning` (map 1, test_rain and test_msu_effects),
+  `sorbe-message` (69: the page shows a message, so it needs one of 69's
+  own), `party-11-in-4` (map 4 with Talan; test_cores uses it too).
+* **B without a twin, waiting**: `party-11-in-11`, `-19`,
+  `-19-without-scene`, `-20`, `-21`, `-30`, `-32`, `-73`, `-119`, `-348`,
+  `in-121`, `in-11` (test_parallels), `in-surl`, `heal-bucket` (SAME: it
+  goes next), `hovertram`, `hovertram-to-side`, `without-save`, `in-5`
+  (the parallel commons, Core's jump, the panorama arrivals), `talk-*`.
+* **D**: not started. `test_cores` (`party-11-in-4`, `party-11-in-73`,
+  `battle-113`, `battle-82-game-over`, `big-picture-photo`, and the
+  battle on 28, which is not reached: the nearest reached battle is the
+  world's, 66), `test_stack` (`in-11`, `party-11-in-73`, `equipment`,
+  `items`, `save`, `return-window`, `troop-talan-aura`, `shop`: the menus
+  and the save can be opened on 310 like the menu drawings; the battles
+  need a reached one, the world's or the plant's on 60),
+  `test_display_accesses` (`manta`, not reached: the nearest is the
+  opening, which it already audits; `battle-113`, `equipment-inventory`,
+  `items-screen-many`), `test_decompressed_load` (`battle-in-52`: 52 is
+  reached by the race), `test_animation_frames` (`animation-drawing`, on 6,
+  not reached: the box can be drawn on any reached map, but the page is
+  what runs `ShowBattleAnimation`, so it needs a game page that shows one
+  —none was looked for—), `test_battle_scene_drawing` and
+  `test_msu_data` (Sector 27, 28, not reached).
+* **`nothing` and `debug-map`** stay: they are page 0 and
+  `[cases] real_game`. The `[cases]` machinery can only go once every
+  other page has, and `debug-map` is the debug map's door, not a test.
