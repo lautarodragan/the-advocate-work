@@ -5,7 +5,7 @@ type: feature
 status: todo
 author: taro
 links:
-  relates: [audio-in-two-lossy-steps, one-advocate-command, the-stages-speak-json-nobody-types]
+  relates: [audio-in-two-lossy-steps, one-advocate-command, the-stages-speak-json-nobody-types, the-lossy-optimisations-offered-as-decisions]
 ---
 
 # What

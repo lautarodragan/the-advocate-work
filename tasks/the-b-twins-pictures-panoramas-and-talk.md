@@ -3,12 +3,13 @@ name: "The B twins: pictures, panoramas and talk"
 description: "Test game twins for the engine paths ABL found on maps no leg reaches: a layer-above prop baked from a picture, mode-1 panoramas, a map that is all panorama, ChangePBG with loop and speeds, a translucent page, looping parallel cars, and a shake with a forced route"
 type: test
 game: test-game
-status: testing
-assignee: taro
+status: doing
+assignee: mulita
 agents: [mulita]
 author: hornero
 links:
   part-of: [abl-s-release-test-pages-leave]
+  relates: [the-lossy-optimisations-offered-as-decisions]
 ---
 
 ABL's `test_hover_tram.py`, `test_panorama_golden.py` (its three arrivals already have twins) and `test_talk_golden.py` (its `tram` already has one). The situations each needs are in the parent's log, "The B twins: none
@@ -104,3 +105,16 @@ cartridges`, 1439 passed, 49 skipped, 1 xfailed; ABL's `just tests`, after
 Not covered: that the depot draws as RPG_RT would —its ChipSet 9 exists
 only in the converter's database, so the RM2k files cannot show it—, and
 the twins were not compared against RPG_RT or EasyRPG.
+
+### 2026-12-01, Hornero: ABL's Hover-Tram test comes back
+
+taro, the same day, on the depot's recipe standing in for the Hover-Tram's:
+
+> por ahora, lo más razonable, inmediatamente, es restaurar ese test de ABL.
+
+The baking of a picture into a ChipSet is a tool of the-advocate's, and the
+depot tests that recipe and the `patches/manual/` system at once; how it
+should be offered and tested is
+[`the-lossy-optimisations-offered-as-decisions`](the-lossy-optimisations-offered-as-decisions.md).
+Until then ABL's `test_hover_tram.py` (deleted in the ports' `b907b37f`)
+comes back, reaching map 32 without a test page. Back to Mulita.

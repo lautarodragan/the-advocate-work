@@ -4,6 +4,8 @@ description: "Instead of stages that decide one after another, each map's decisi
 type: research
 status: wishlist
 author: taro
+links:
+  relates: [the-lossy-optimisations-offered-as-decisions]
 ---
 
 taro, on 2026-11-19, after
