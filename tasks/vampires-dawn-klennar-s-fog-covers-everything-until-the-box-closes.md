@@ -44,3 +44,22 @@ in for it, is not known yet: not measured.
 ### 2026-12-01, Hornero: opened
 
 From taro's screenshots and words.
+
+### 2026-12-01, Hornero: the next map's fog works
+
+taro, the same day, with `vampires-dawn_006.png`:
+
+> desde la niebla, puedo caminar hasta el siguiente mapa, y ese también
+> tiene niebla, pero se ve translúcida (y es jugable).
+
+The two fogs are not made the same way, read from the dump:
+
+* Klennar (6) shows the picture `klennar` with `ShowPicture` parameters
+  `[20, 0, 160, 120, 0, 100, 100, 1, …]` —its transparent colour on—, and
+  the converter's log says it is **not drawn** there ("with their 256
+  tiles the map fits no VRAM layout"), with `Valnar1…5`. So the opaque fog
+  taro sees on 6 is not that picture drawn wrong: what is on BG1 there is
+  still to be found.
+* Schauerwald (8), the next map going down, shows `cloudsky` with
+  `[18, 0, 0, 120, 0, 100, 40, 0, …]`: 40 % transparency, which is the
+  translucent fog that plays.
