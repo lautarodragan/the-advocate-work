@@ -3,9 +3,9 @@ name: "The yard's route effect test with MSU-1 is flaky in bsnes"
 description: "test_with_msu_a_routes_sound_effect_plays_whole[bsnes] went red once under the full verification —Knock's envelope correlated 0.890 with the WAV, against 0.92— and passed five times in a row alone"
 type: test
 game: test-game
-status: todo
-assignee: hornero
-agents: []
+status: testing
+assignee: taro
+agents: [huron]
 author: hornero
 links:
   found-in: [the-pages-the-msu-kiosk]
@@ -40,3 +40,23 @@ the test hold, or measure the spread and set the threshold on it.
 
 Promoted by Hornero: a flaky test, seen red with its message and green
 alone; its fix is a test's, and nothing seen or heard changes.
+
+### 2026-11-30, Hurón: it was the power-on, not the load; fixed
+
+Reproduced without load: 25 runs of the test's path in bsnes, one
+process after another, gave the likeness from 0.890 —the same 0.8898
+Hornero saw— to 1.000. bsnes powers on with other garbage each run
+(`bsnes_entropy` High), and the first sample that sounds landed between
+509 and 1444 samples into the recording, which starts on the tick the
+effect starts; the envelope's 20 ms steps fell across Knock's short attack
+differently each time. snes9x gives the same every run.
+
+The fix is the test's: both envelopes are taken from their first sample
+that sounds, `_sounding` in `test-game/tests/test_msu_effects.py`. The
+same 25 runs then give 1.000 all of them, and the recording against
+Attack1's and Chime1's WAVs still 0.62 and 0.46, so it still tells one
+effect from another. Nothing seen or heard changes.
+
+On the-advocate's branch `huron-b`, its own commit, "Test game: an
+effect's envelope is compared from its first sound". Verified:
+`test_msu_effects.py`, 10 passed in both cores.
