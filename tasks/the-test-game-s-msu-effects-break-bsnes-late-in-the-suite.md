@@ -4,7 +4,7 @@ description: "Run whole, the test game's suite crashes bsnes with a segfault, or
 type: bug
 game: test-game
 status: todo
-assignee: taro
+assignee: hornero
 agents: [chaja]
 author: chaja
 links:
