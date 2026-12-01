@@ -10,6 +10,7 @@ game: vampires-dawn
 links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
   relates: [vampires-dawn-the-world-goes-black-under-its-night-clouds]
+  duplicated-by: [vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes]
 ---
 
 Seen by Mulita on 2026-11-28, building the veil —see
@@ -62,3 +63,20 @@ Counted in the release built with the veil: 34 maps get a cloud veil,
 these eight keep the big picture. Until the converter learnt to leave
 them alone they lost the clouds altogether, which was a choice of what
 is seen made by nobody: it went back to what they were.
+
+### 2026-12-01, Hornero: taro met it playing
+
+taro reported it on 2026-12-01 on maps 8 (Schauerwald, arriving from
+Klennar's EV0023) and 12 (Gebirge2), with screenshots in
+`/shared/bug-reports-etc/vampires-dawn/` (`_004`, `_005`, and `_006`
+of map 10, where the veil plays), first as
+[`vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes`](vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes.md), now its duplicate:
+
+> no se ve nada más que la niebla.
+
+> Si paso esa pantalla de texto, _algo_ cambia y, luego de unos segundos,
+> la niebla toma su color correcto.
+
+The question above (Mulita's, 2026-11-28) is still taro's to answer; the
+second quote is new: after the box closes the clouds take their right
+colours, which the big picture's path should explain when this is taken.

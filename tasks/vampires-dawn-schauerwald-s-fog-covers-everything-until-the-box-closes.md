@@ -3,12 +3,13 @@ name: "Vampires Dawn: Schauerwald's fog covers everything until the box closes"
 description: "Arriving on Schauerwald (map 8) from Klennar, at 'Quite foggy out here!', the fog is drawn opaque, with some cells in the wrong palette, and nothing else of the map shows; seconds after the box closes the fog takes its right colours. On map 10, also Schauerwald, the same fog is a translucent veil and plays"
 type: bug
 game: vampires-dawn
-status: draft
+status: cancelled
 assignee: hornero
 agents: []
 author: taro
 links:
   relates: [vampires-dawn-the-hero-s-legs-vanish-on-a-crowded-night-map]
+  duplicates: [vampires-dawn-clouds-over-a-panorama-still-hide-the-map]
 ---
 
 taro, on 2026-12-01, with `vampires-dawn_004.png` and `_005.png` in
@@ -85,3 +86,11 @@ panorama goes mode3". So the picture's number is out: of the three, the
 two opaque ones (8 and 12) have a panorama and the one that plays (10)
 does not. The lead, still not measured: a veil over a map with a
 panorama.
+
+### 2026-12-01, Hornero: a duplicate
+
+Mulita found the same on 2026-11-28, on maps 8 and 12 among eight, with
+its cause —the clouds pass as a veil in BG2, which a map with a panorama
+holds already, so they stay the big picture that takes the map off the
+screen— and a question for taro still open:
+[`vampires-dawn-clouds-over-a-panorama-still-hide-the-map`](vampires-dawn-clouds-over-a-panorama-still-hide-the-map.md). taro's screenshots and words go there.
