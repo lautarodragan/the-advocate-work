@@ -3,8 +3,8 @@ name: "Vampires Dawn: Dr. Jarn's house shows red around its rooms"
 description: "Inside Dr. Jarn's house (map 7), where the painkiller is given at the start, what lies between the rooms is drawn solid red, and a few columns cut the roofs black"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: hornero
+status: testing
+assignee: taro
 agents: [aguara]
 author: taro
 ---
@@ -223,3 +223,17 @@ For taro, in `/shared/otros-juegos/VampiresDawn1_English/`:
 (the old one kept beside it) once Mulita's run on Vampires Dawn's clouds,
 which builds from that zip, is over; then Vampires Dawn is rebuilt and
 delivered and map 7 looked at.
+
+### 2026-12-01, Hornero: the zip in place, built and delivered
+
+`~/juegos/vampires-dawn.zip` is the rebuilt one (md5 `efbff5ed…`); the old
+one is beside it as `vampires-dawn.zip.wrong-extraction`. The ports' `data/`
+does not change: the `.lmu` and `RPG_RT.ldb` were the same in both
+extractions (Aguará), and only images and songs moved. Verified on main
+with it (the-advocate `02ba4b5d`, the ports `fa9a447f`): `just test` 31,
+`just lint` green, the workspace's Rust 1292, the test game 1529 passed /
+50 skipped / 1 xfailed, the ports' `just boot` 219, ABL's `just tests` 666
+passed / 2 skipped; every other game's ROM byte for byte the last
+delivery's, Vampires Dawn's not (this and the clouds). Delivered to
+`/shared/builds/vampires-dawn/`. Map 7 not looked at in the port by
+Hornero: that is taro's, playing it.
