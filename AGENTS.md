@@ -1234,8 +1234,9 @@ they were:
 
 The fix is always the same: an explicit `cmp #0` between the `pl*` and the
 branch. Since 2026-10-02 Goombario —`snes/goombario/`— looks for it on
-every built cartridge, in ABL's `tests/tooling/test_linter.py` and the
-test game's: a conditional branch on a flag left by a `pl*` is red, except
+every built cartridge: since 2026-12-01 on the test game's, in
+the-advocate's `just lint`, and until then also in ABL's
+`tests/tooling/test_linter.py`. A conditional branch on a flag left by a `pl*` is red, except
 those that look on purpose at what was pulled, which say so on their own
 line with a `; goombario: pull-branch: <why>` comment —what it is that was
 pulled—. A new one of those carries its own; one that no longer allows
