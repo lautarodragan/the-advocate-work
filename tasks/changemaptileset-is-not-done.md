@@ -3,7 +3,7 @@ name: "ChangeMapTileset is not done"
 description: "The command is dropped since 2026-10-16: the map keeps its ChipSet. Frozen World's frozen bazaar and temple don't show, and Vampires Dawn's bat would keep the ground's passability"
 type: feature
 game: [frozen-world, vampires-dawn]
-status: testing
+status: done
 assignee: taro
 agents: [Carpintero, Hornero, Mulita]
 author: mulita

@@ -2,7 +2,7 @@
 name: "Desert Nightmare: the scene after the bar is black"
 description: "Leaving the bar, the whole scene of the Indian painting the door and what follows plays on a black screen for some 1,867 frames, until the hotel room; holding A gets through it"
 type: bug
-status: testing
+status: done
 author: taro
 assignee: taro
 agents: [Hornero, Carpintero]
