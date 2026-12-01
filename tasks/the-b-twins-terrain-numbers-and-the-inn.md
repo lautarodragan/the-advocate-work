@@ -3,12 +3,13 @@ name: "The B twins: terrain damage, encounter rates, numbers and the inn's gold"
 description: "Test game twins for the engine paths ABL found on maps no leg reaches: a damaging terrain and the accessory that spares it, an encounter rate other than 100, InputNumber's pad and its edges, and the Inn's greeting with 15, 5 and 4 gold"
 type: test
 game: test-game
-status: doing
-assignee: chaja
+status: testing
+assignee: taro
 agents: [chaja]
 author: hornero
 links:
   part-of: [abl-s-release-test-pages-leave]
+  has-part: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]
 ---
 
 ABL's `test_terrain_damage.py`, `test_encounter_rates.py`, `test_number.py`, `test_inn.py` and `test_inn_golden.py` (two of their tests already have twins in the Inn). The situations each needs are in the parent's log, "The B twins: none
@@ -61,3 +62,37 @@ As planned, with three changes once they ran:
 
 The Inn's moneylender stands right below the landing: on screen in
 `inn-after-the-pest`, which moves, and under the box in the greetings.
+
+### 2026-11-30, Chajá: done, and what was run
+
+the-advocate `chaja-b`: `d67d2a85` (the converter's sweep), `23e5dd81`
+(the marsh, the quarry and the Inn's moneylender, with their tests),
+`e20777e8` (the Inn's goldens: `inn-greeting-15` new,
+`inn-after-the-pest` moved by the moneylender), and the merge of `main`
+(Mulita's maps 59-61 next to mine in the tree and the guide). The ports
+`chaja-b`: `5a1ff028`, ABL's five files and its two inn goldens out, and
+the merge of `main`. Goldens side by side in
+`/shared/captures/2026-11-30-b-terrain-numbers-inn/`.
+
+To install when merging: `advocate` (the converter's sweep is compiled
+into it).
+
+What ran, with the-advocate's tools of the branch:
+
+* the test game whole, before the merge: every test passed but
+  `test_msu_effects.py` in bsnes, which **crashed bsnes with a
+  segfault**, twice; `main` itself, untouched, failed the same file in
+  bsnes —an envelope—; the file alone, and every `test_m*.py` together,
+  pass. A draft:
+  [`the-test-game-s-msu-effects-break-bsnes-late-in-the-suite`](the-test-game-s-msu-effects-break-bsnes-late-in-the-suite.md).
+  From that file on, run apart: 639 passed. After the merge, the four
+  files of this task, the hub and Mulita's two: 157 passed.
+* `just test` (31 passed) and `just lint`, green; the convert crate's
+  tests, 93.
+* ABL's `just tests` on the ports branch: 737 passed, 2 skipped before
+  the merge (see the report for after it).
+
+Not covered: `InputNumber` cancelled with B, and an equipment change by a
+variable, which the sweep cannot know. Left in prose for their owners,
+who cite the deleted files: ABL's `tooling/test_encounters.py`,
+`rpgmaker/test_touch_head_on.py`.
