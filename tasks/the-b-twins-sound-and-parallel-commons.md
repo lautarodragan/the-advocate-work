@@ -3,8 +3,8 @@ name: "The B twins: sound effects and parallel commons"
 description: "Test game twins for the engine paths ABL found on maps no leg reaches: a long effect replayed by a parallel page, a parallel common's PlaySound, parallel commons that allow and forbid saving, one resumed at its cursor, and a map with ten or more parallels"
 type: test
 game: test-game
-status: doing
-assignee: huron
+status: testing
+assignee: taro
 agents: [huron]
 author: hornero
 links:
@@ -86,10 +86,10 @@ walking twins' task's.
 * **A segfault in bsnes**, twice in a row at the same place before the
   merge, in the kiosk's speaker test, inside `Emulator::Audio::process`;
   each half of the files before it passed with it, and after merging main
-  it no longer showed. A draft:
-  [`bsnes-segfaults-in-its-audio-mixer-after-many-consoles`](bsnes-segfaults-in-its-audio-mixer-after-many-consoles.md).
-  Unloading the game before each new load in the harness made it die
-  earlier, so the harness is as it was.
+  it no longer showed. Chajá had seen it too: what I found —gdb's
+  backtrace, the bisect, an unload that made it worse— is in
+  [`the-test-game-s-msu-effects-break-bsnes-late-in-the-suite`](the-test-game-s-msu-effects-break-bsnes-late-in-the-suite.md).
+  The harness is as it was.
 * **`test_speed_keys.py`'s route on the yard** lost a frame at its first
   step: a turn of two frames where main had one. The commons cost it —the
   table has five parallel common events to look at every turn, and 33,
@@ -102,3 +102,24 @@ walking twins' task's.
   `f207d425` itself, without anything of mine: Chajá's branch touched the
   converter (`scan.rs`). Run with `just install-local .local-tools
   advocate`.
+
+### 2026-11-30, Hurón: done, to testing
+
+Branches `huron-b`: the-advocate `a4a0cd7c` (with main `f207d425`
+merged), the ports `9f8c872e` (with main `dde29b8b`), the docs `6975b02`
+(main had not moved).
+
+Verified, each at its branch's head:
+
+* the test game whole, `just test-game` with `just install-local
+  .local-tools advocate` (for Chajá's converter change on main): 1489
+  passed, 49 skipped, 1 xfailed;
+* ABL's `just tests`, global tools: 712 passed, 2 skipped; `abl.sfc`
+  `01702803eb1be47b…` (sha256).
+
+No goldens: none moved, none new. Nothing of the-advocate's Rust or
+runtime changed: to install when merging, nothing of mine.
+
+What the suites do not cover: the bell's and the drizzle's tests read the
+voices' state in RAM, not the audio; the tests were not shown red with
+the old code (see above).
