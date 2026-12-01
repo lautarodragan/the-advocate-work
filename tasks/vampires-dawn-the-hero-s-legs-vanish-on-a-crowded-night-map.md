@@ -1,5 +1,5 @@
 ---
-name: "Vampires Dawn: the hero's legs vanish on a crowded night map"
+name: "Vampires Dawn: the hero's legs vanish on Klennar at night"
 description: "On a night map with a blood trail along the road, the lower half of the hero's sprite is not drawn —a floating head— on some cells, coming and going as they walk, with a lot of lag"
 type: bug
 game: vampires-dawn
@@ -7,6 +7,8 @@ status: draft
 assignee: hornero
 agents: []
 author: taro
+links:
+  relates: [vampires-dawn-klennar-s-fog-covers-everything-until-the-box-closes]
 ---
 
 taro, on 2026-12-01, with `vampires-dawn_002.png` and `_003.png` in
@@ -35,3 +37,16 @@ not measured.
 ### 2026-12-01, Hornero: opened
 
 From taro's screenshots and words; the map is to be confirmed.
+
+### 2026-12-01, Hornero: the map is Klennar
+
+taro, the same day:
+
+> El mapa de la sangre es mapa 6, Klennar
+
+So it is the same map as
+[`vampires-dawn-klennar-s-fog-covers-everything-until-the-box-closes`](vampires-dawn-klennar-s-fog-covers-everything-until-the-box-closes.md),
+and the converter's lines quoted above are its own: 115 drawn events
+against 104, 104 events through a cache of 17 slots, 21 graphics with
+another's palette, 13 walkers for 12 route slots, the map redrawn outside
+the 64x32 window. Both drafts are best looked at together.

@@ -7,6 +7,8 @@ status: draft
 assignee: hornero
 agents: []
 author: taro
+links:
+  relates: [vampires-dawn-the-hero-s-legs-vanish-on-a-crowded-night-map]
 ---
 
 taro, on 2026-12-01, with `vampires-dawn_004.png` and `_005.png` in
