@@ -11,6 +11,7 @@ links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
   relates: [vampires-dawn-the-world-goes-black-under-its-night-clouds, a-veil-over-a-scrolling-panorama-in-mode-1]
   duplicated-by: [vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes]
+  found: [the-canopy-s-veil-is-one-green-step-darker-in-bsnes]
 ---
 
 Seen by Mulita on 2026-11-28, building the veil —see
