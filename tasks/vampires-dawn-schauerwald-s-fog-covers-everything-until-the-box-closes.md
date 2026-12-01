@@ -71,3 +71,17 @@ From taro's screenshots and words. It was first opened on the wrong map,
 as [`vampires-dawn-klennar-s-fog-covers-everything-until-the-box-closes`](vampires-dawn-klennar-s-fog-covers-everything-until-the-box-closes.md),
 because the line lives on Klennar's events, which teleport first; that one
 is cancelled.
+
+### 2026-12-01, Hornero: Gebirge2 too, and the panorama is what they share
+
+taro, the same day:
+
+> Gebirge2 (map id 12) también tiene la niebla opaca.
+
+Map 12 shows the same `cloudsky` as **picture 1** —
+`[1, 0, 0, 120, 0, 100, 40, 0, …]`, as map 10, where it plays— on a map
+**with a panorama**, `Night1`; its log has no veil line either, only "its
+panorama goes mode3". So the picture's number is out: of the three, the
+two opaque ones (8 and 12) have a panorama and the one that plays (10)
+does not. The lead, still not measured: a veil over a map with a
+panorama.
