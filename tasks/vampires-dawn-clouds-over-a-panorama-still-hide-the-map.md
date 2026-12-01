@@ -2,8 +2,8 @@
 name: "Vampires Dawn: clouds over a panorama still hide the map"
 description: "Eight maps drift the same translucent clouds as Tradan over a panorama of their own; the veil cannot go there —the panorama takes its layer—, so the clouds stay a big picture and the map is not seen: only clouds, still"
 type: bug
-status: draft
-assignee: taro
+status: doing
+assignee: mulita
 author: mulita
 agents: [mulita]
 game: vampires-dawn
@@ -54,6 +54,18 @@ clouds in BG2 —another feature, map by map—.
 **Recommendation**: (a): the map is what the player needs to see, and the
 clouds over a mountain are the least of it; it is one condition in the
 converter. It changes what is seen, so it is yours.
+
+### 2026-12-01, Hornero: (a), to Mulita
+
+taro answered in the chat, 2026-12-01:
+
+> Vamos con (a) por ahora. Podrías pasarme capturas de estos mapas en
+> RPG_RT, para saber cómo deberían verse?
+
+So: on a map whose panorama takes the veil's layer, the clouds are left
+out —the map and its panorama, without clouds—, said in
+`degradations.json`; and the eight maps captured in RPG_RT for taro, next
+to ours. To Mulita, who found it.
 
 ## Log
 
