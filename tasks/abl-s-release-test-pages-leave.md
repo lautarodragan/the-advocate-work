@@ -537,3 +537,20 @@ graphics of every possible leader, so without the deleted pages' leaders
 the maps where they appear as people pack their sprite palettes differently
 (110, 127 and the debug map's doors to them), and item 9, which only a page
 gave, leaves the items screen's busiest list.
+
+### 2026-12-01, Hornero: the twins are in; the closing pass to Carpintero
+
+The four B-twin groups are merged and pushed (the-advocate `74ed7cb0`, the
+ports `ddff0881`, the docs `ebf9562`). Verified on that tree: `just test`
+31, `just lint` green, the workspace's Rust 1292, the test game 1524
+passed / 50 skipped / 1 xfailed, the ports' `just boot` 211, ABL's `just
+tests` 660 passed / 2 skipped. Book of Three's ROM changed with Chajá's
+converter fix (`d67d2a85`): items 239 and 83, which its maps 78 and 6 only
+equip, are carried now.
+
+`tests/cases/` has nine left: `party-11`, `party-11-in-4`, `-17`, `-18`,
+`-20`, `-73` and `in-5`, which no test asks for any more (only prose names
+them), and `nothing` and `debug-map`. Carpintero closes it: those seven go,
+`debug-map` is reached as the legs reach their maps, and `release` ends
+with no `tests/cases/` at all; plus `suite.TO_SAVE` and
+`test_title_golden.py`, which still jump to map 5, no leg's.
