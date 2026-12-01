@@ -4,7 +4,7 @@ description: "Inside Dr. Jarn's house (map 7), where the painkiller is given at 
 type: bug
 game: vampires-dawn
 status: doing
-assignee: aguara
+assignee: taro
 agents: [aguara]
 author: taro
 ---
@@ -28,6 +28,35 @@ for it: 117 colours for 96 CGRAM entries (21 merged); the pictures
 characters in 10 slots, 4 palettes; a route's graphic change ignored
 because the ROM's table of 8 is full. None of that names the red: not
 measured yet.
+
+## Comments
+
+### 2026-12-01, Hornero: a question for taro: which house.png
+
+Aguará's diagnosis is in the log: the download's `.lzh` carries 19 files
+twice, a 2000–2001 entry and a 2010-12-07 one; the installer extracts in
+order, so on Windows the 2010 one wins, and our zip kept the old entry for
+17 of them. `ChipSet/house.png` —ChipSet 14, `Hausinnen3`, maps 7, 82,
+132, 258 and 259— is a town's exterior in the old entry and the wooden
+interior of the playthroughs in the new one. Our dump and tools are fine.
+
+The options, none applied:
+
+* **(a) Rebuild `~/juegos/vampires-dawn.zip` from the download as the
+  installer does** —the last entry of each name, case-insensitive— and
+  re-dump. Fixes the 17 files at once, in the port and in RPG_RT and the
+  editors. It replaces the copy of the game AGENTS.md says is never
+  edited (taro's, 2026-10-11): yours to allow.
+* **(b) The 17 new files as the port's own files** in
+  `vampires-dawn/patches/manual/<Folder>/`, which replace the game's by
+  name. Fixes only the port; RPG_RT and the editors keep the town; third
+  party art goes into the ports' repo.
+* **(c) Only `house.png`**, by either way: the only one seen broken so far.
+
+**Recommendation: (a).** The zip we have is not the game as installed: it
+is a wrong extraction of it, so rebuilding it is not modifying the game but
+getting it right; the old zip is kept beside it until the new one is
+checked, and the rule stays for everything else.
 
 ## Log
 
