@@ -161,3 +161,65 @@ The moment: the clouds are RPG_RT's, the rest the port's. RM2k's
 transparency is 40 and the console's is half; the veil is scaled to the
 console's screen as every picture of the port. No message window. VRAM
 by bytes. The README says the rest.
+
+### 2026-12-01, Cardón: why map 128 goes mode 1, with its events and without
+
+taro's question, through Hornero: with all of map 128's events removed,
+does the converter still decide mode 1, and where do the 486 tiles of
+"not flattened: in mode 3 the background spends 486 tiles and the
+layouts leave it 448 at most" come from.
+
+**Without its events it decides the same**: mode 1, with the same
+line, 486 tiles. Measured with the release built from a ports worktree
+whose `data/maps/Map0128.json` had its 43 events emptied (the converter
+reads the maps from the dump; `~/juegos` untouched), the-advocate
+`02ba4b5d`'s tools.
+
+**The 486 are the map's own two layers, flattened, and nothing else.**
+No event of 128 is baked into its background (no decoration, no still
+pose drawn into it: its tile events and CharSets are all objects), and
+the panorama has tiles of its own, not the background's. Counting
+Wally's drawing of the map by distinct 8x8 cells, up to flips, as
+Voodoo dedupes them:
+
+* 268 distinct cells where the upper layer draws nothing: the lower
+  layer as it is;
+* 217 more where it draws: each upper cell (44 distinct) over each
+  ground it stands on makes a new flattened cell, and none of those
+  equals a lower-only one;
+* and the blank tile: 486.
+
+The log's "135 unique tiles" for the map today counts 64-byte units, an
+8-bit tile's: at 4 bits it is 270 tiles, the lower layer's 268 cells
+with the palettes, and the 45 of the layer above are apart. So flattening
+does not multiply the ChipSet's tiles by events: it multiplies the upper
+layer's 44 cells by the grounds under them.
+
+**And it would go mode 1 even if those tiles fitted**: flattened, the
+map puts 27047 pixels on the wrong side of the hero, against
+`ABOVE_LOST_MAX`'s 1024 (`convert_ways` in Wally's `layers.rs` keeps
+flattened only under it). The upper layer draws on 1844 of the map's
+8x8 places, trees and cliffs the hero walks behind; with whole cells in
+front or behind, a third of what it draws lands on the wrong side.
+
+**The cell taro saw —panorama, the cliff's edge, a tree event— does not
+weigh in the decision.** The tile events of 128 (tiles 84, 90, 96, 108
+and 120, the trees and rocks) stand over a lower cell with transparent
+pixels in 9 RM2k cells (events 2, 6 to 11, 15 and 16), 21 8x8 places;
+and the upper layer draws over the panorama in 44 places (11 RM2k
+cells). Neither adds a layer: the events are objects, and flattened or
+not the background is one layer with holes where the panorama shows.
+
+* **Baking the tree into the cliff's edge** would not help: a tree drawn
+  into the background adds cells (each tree over each edge is a new
+  tile), takes an object off a cache that has room, and would put the
+  tree's pixels on the background's side of the priority, so the hero
+  would walk over it instead of behind it.
+* **Inverse baking** —those cells as objects, so the background needs no
+  second transparent layer there— would fit: the 21 places are 10
+  distinct 8x8 tiles in 7 colours, one sprite palette (128 uses 7 of 8
+  for its characters), and at most 4 of them on one line of the screen
+  against the 32 objects and 34 tiles per line. It would not change the
+  decision either, since the decision is not about them; and the 44
+  places where the upper layer meets the panorama would be 8 tiles in
+  25 colours, two palettes, one more than is left.
