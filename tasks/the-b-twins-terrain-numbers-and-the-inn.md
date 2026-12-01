@@ -9,7 +9,7 @@ agents: [chaja]
 author: hornero
 links:
   part-of: [abl-s-release-test-pages-leave]
-  has-part: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]
+  found: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]
 ---
 
 ABL's `test_terrain_damage.py`, `test_encounter_rates.py`, `test_number.py`, `test_inn.py` and `test_inn_golden.py` (two of their tests already have twins in the Inn). The situations each needs are in the parent's log, "The B twins: none
