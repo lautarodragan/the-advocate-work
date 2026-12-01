@@ -9,7 +9,7 @@ agents: [mulita]
 game: vampires-dawn
 links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
-  relates: [vampires-dawn-the-world-goes-black-under-its-night-clouds]
+  relates: [vampires-dawn-the-world-goes-black-under-its-night-clouds, a-veil-over-a-scrolling-panorama-in-mode-1]
   duplicated-by: [vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes]
 ---
 
