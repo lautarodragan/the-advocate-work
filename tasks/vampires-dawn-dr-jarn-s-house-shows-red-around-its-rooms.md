@@ -65,3 +65,103 @@ in RPG_RT and in the port, map 7 is drawn with a town's exterior tiles
 —cobbles, windows, roofs— and red and green filler blocks. So map 7's
 ChipSet (14) is not the interior in the copy we have: the data, not the
 tools, is the first suspect. To Aguará, to find out.
+
+### 2026-12-01, Aguará: the copy we have kept the installer's older `house.png`
+
+Read only: `~/juegos/vampires-dawn.zip` and its download,
+`~/juegos/VampiresDawn1_English/`, were not touched; the extractions went to
+`~/scratch/aguara/jarn/`.
+
+#### What map 7 asks for
+
+`maps/Map0007.json` in the ports, at `d28b17af`: `chipset_id` 14. In
+`db/chipsets.json`, ChipSet 14 is named `Hausinnen3` ("house interior 3")
+and its image is `house`. The zip has `ChipSet/house.png`, 29,264 bytes,
+md5 `5f60971e…`: a **town's exterior** —roofs, windows, a "SHOP" sign,
+cobbles, a tree— with red and green checkers in its autotile slots. That is
+what both editors, RPG_RT and the port draw.
+
+Map 7 is not the only one: ChipSet 14 is also maps 82 `Waffenladen`, 132
+`Keller`, 258 `Haus2` and 259 `Level2`, all interiors by name, and all five
+come out as a town with that image.
+
+#### Where the interior is
+
+The download, `VampiresDawn1_English.zip`, holds only RM2k's installer:
+`Setup.exe`, `Setup.ini` (`ProjectName=Vampires Dawn - Reign of Blood`),
+`UNLHA32.DLL` and `Vampires Dawn - Reign of Blood.lzh`. The game is inside
+the `.lzh`, which our zip also carries unopened.
+
+**The `.lzh` carries 19 paths twice** (by name without regard to case): an
+older entry, dated 2000–2001, and much further on a newer one, all dated
+2010-12-07. `ChipSet/house.png` is entry 272 (29,264 bytes, 2001-04-18) and
+entry 788 (32,971 bytes, 2010-12-07, md5 `2941a85f…`). The newer one is a
+**wooden interior** —planks, chests of drawers, a blue bed, a fireplace,
+sconces, a painting—, and map 7's own tile ids drawn with it give the
+house of both YouTube playthroughs, room for room
+(`/shared/captures/2026-12-01-vd-dr-jarn-house/`). The other four maps on
+ChipSet 14 come out as interiors too.
+
+RM2k's installer extracts in archive order, so on Windows the 2010 entry
+overwrites the 2001 one: what a player installs is the interior. **Our copy
+kept the first entry** for 17 of the 19 —the two exceptions are
+`CharSet/chara02.png` and `chara03.png`, which have the second—:
+
+    ChipSet   house, bof22, chipset5, chipset8, outcastle (vs OutCastle),
+              rs3, sompalace2
+    CharSet   chara06, chara07, chara08, chara11, staroc1,
+              object3 (vs Object3), torch (vs Torch)
+    Monster   zombie2 (vs Zombie2)
+    Music     Town4.mid, Town5.mid
+
+Only `house.png` is a different picture; the other ChipSets look the same or are retouches
+of it, by eye (`OutCastle`'s trees, `sompalace2`'s and `rs3`'s autotile
+slots emptied). Everything else in the `.lzh` —every `.lmu`, `RPG_RT.ldb`,
+`RPG_RT.lmt`— is byte for byte the same as in our zip.
+
+How our copy came out that way is **not known**: `7z x -y` on the `.lzh`
+gives the last entry of all 19, `7z x -aos` the first of all 19, and ours
+is neither (chara02 and chara03). The loose folder and the zip both date
+from 2026-10-05, the survey's day, and the zip also has `Setup.exe`'s PE
+sections (`.rsrc/`, `.idata`…), the mark of a `7z x` run over the
+installer too.
+
+#### Our dump is not the cause
+
+`advocate import --game-dir ~/juegos/vampires-dawn.zip`, into scratch
+directories: "the exact dump packs back to the game byte for byte", and its
+resolved view is identical (`diff -rq`) to the ports' `vampires-dawn/data/`
+at `d28b17af`. The dump says what the zip says; the converter draws what
+the zip's `house.png` holds. Nothing to `git blame` in the tools.
+
+#### Which version this is
+
+The unofficial English translation, "Vampires Dawn - Reign of Blood": the
+`.lzh` was packed on 2012-11-25, `RPG_RT.ldb` dates 2012-11-17, the
+translation's retouched files 2010-12-07. No readme, no version number, and
+no German original in the zip or the download. Whether the 2001 entries
+are the German release's files is a guess this copy cannot settle.
+
+#### What would fix it, not applied
+
+1. **Rebuild the game's copy from the download, the way the installer
+   does**: extract the `.lzh` with the last entry winning, case-insensitively
+   (one file per name, the 2010 one), and zip that as
+   `~/juegos/vampires-dawn.zip`. It fixes RPG_RT and the editors too, and
+   the 17 files at once. It is touching the game's copy, though not the
+   game: the zip stops being what was extracted on 2026-10-05.
+2. **The port's own files**: the 17 newer files in the ports'
+   `vampires-dawn/patches/manual/<Folder>/`, which replace the game's by
+   name (`rm2k-snes/project/src/own_files.rs` in the-advocate). Only the
+   port is fixed; RPG_RT and the editors keep the town, and third parties'
+   art goes into the ports repo.
+3. Only `ChipSet/house.png`, either way: the one that is seen broken; the
+   other 16 stay as they are.
+
+There is no other ChipSet id or file in the zip with this interior: the
+fix is the file, not map 7's `chipset_id`.
+
+What was not verified: no build or RPG_RT run with the newer file —the
+renders are a rough script of mine (autotiles as their centre tile,
+animated tiles left out)—, and whether the other 16 files change something
+visible in their maps.
