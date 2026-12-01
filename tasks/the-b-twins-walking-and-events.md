@@ -9,6 +9,7 @@ agents: [tijereta]
 author: hornero
 links:
   part-of: [abl-s-release-test-pages-leave]
+  found: [the-tramway-s-goldens-move-with-the-guide-s-length]
 ---
 
 ABL's `test_walk_golden.py` (all of it, `test_several`'s twin included), `test_door_30_28`, `test_event`, `test_page[party-121]`, `test_jump_passes_through.py`, `test_still_animation_twins.py`, `test_touch_head_on.py`, `test_grid_top.py` and `test_dma_from_zero.py`. The situations each needs are in the parent's log, "The B twins: none

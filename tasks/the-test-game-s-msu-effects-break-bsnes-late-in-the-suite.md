@@ -35,6 +35,8 @@ To reproduce: `SOUNDFONT=… just test` in `test-game/`, whole, and look
 at `test_msu_effects.py`. Not looked for: which earlier file leaves
 what.
 
+## Log
+
 ### 2026-11-30, Hornero: promoted to todo
 
 Promoted by Hornero: seen twice by Chajá (a segfault in bsnes at
