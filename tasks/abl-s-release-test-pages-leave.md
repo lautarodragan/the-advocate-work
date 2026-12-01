@@ -10,6 +10,7 @@ author: hornero
 links:
   part-of: [abl-s-test-cartridges-become-test-game-cases]
   has-part: [the-pages-the-arena, the-pages-the-camp, the-pages-the-msu-kiosk, the-pages-an-animation-under-the-menu, the-b-twins-walking-and-events, the-b-twins-pictures-panoramas-and-talk, the-b-twins-sound-and-parallel-commons, the-b-twins-terrain-numbers-and-the-inn]
+  found: [a-project-with-a-debug-map-needs-no-cases]
 ---
 
 After the move's three rounds ABL builds `release` alone, but `release`

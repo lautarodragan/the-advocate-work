@@ -488,3 +488,13 @@ What this task still names and is not done: `release` carries
 `tests/cases/`, 107 of them, behind ABL's remaining tests; the content
 task waits on taro's answer about the slot screen's lint; and the
 step-to-3 case, which taro asked to start once this stage ends.
+
+### 2026-12-01, Hornero: release carries no test page
+
+[`abl-s-release-test-pages-leave`](abl-s-release-test-pages-leave.md) is
+in `testing`: ABL's `release` carries no test page —only the debug map's
+door, which "Begin the Story" goes through—, merged and pushed (the ports
+`3f7b0e5b`). What the tools still ask of a project with a debug map is
+[`a-project-with-a-debug-map-needs-no-cases`](a-project-with-a-debug-map-needs-no-cases.md).
+What this task still waits on: taro's answer about the slot screen's lint
+in [`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md).
