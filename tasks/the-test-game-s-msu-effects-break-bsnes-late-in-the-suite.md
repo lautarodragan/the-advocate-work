@@ -83,3 +83,30 @@ What was found about it, not fixed:
 What is left: what in `Audio::process` reads freed memory —a stream of a
 previous load, the platform pointer of a leaked `Program`—, with a core
 built with symbols or ASan, and a load the core expects.
+
+### 2026-11-30, Tijereta: the segfault, alone too, and where in bsnes
+
+Seen on `tijereta-b` (the-advocate, from `9014c749`, with maps 56 to 58
+and four guide entries more), in
+`test_with_msu_the_sound_effect_plays_whole_and_at_its_rate[bsnes]`:
+
+* **with that branch's ROM the file alone crashes every time**:
+  `pytest tests/test_msu_effects.py -k 'bsnes and whole'`, five runs. With
+  `9014c749`'s ROM it does not, with the same `.msu` and tracks byte for
+  byte, and the branch's ROM copied into a `9014c749` checkout crashes
+  there. In the whole suite it crashed three runs of four.
+* It is the test's **second** console, the control card with the effects
+  negated, booted while the first —which just played Attack1 from the
+  `.msu`— is alive. Two cards booted in a row without playing the effect
+  first do not crash. gdb:
+
+      #0 Emulator::Audio::process()   bsnes_libretro.so
+      #1 SuperFamicom::MSU1::main()
+      #2 SuperFamicom::MSU1::Enter()
+
+What looks likely, not checked: the harness loads the core again in the
+same process without `retro_unload_game`/`retro_deinit` (`retro.py`,
+`_PowerOn`), and bsnes's global `Emulator::Audio` keeps the first
+console's MSU-1 stream, so whether it crashes depends on where that
+stream was —which moves with what the ROM does before, and the guide's
+length moved it for this branch—.
