@@ -3,12 +3,13 @@ name: "The test game's MSU-1 effects break bsnes late in the suite"
 description: "Run whole, the test game's suite crashes bsnes with a segfault, or fails an envelope, in test_msu_effects.py; the file alone, or the test_m* files together, pass"
 type: bug
 game: test-game
-status: draft
+status: todo
 assignee: taro
 agents: [chaja]
 author: chaja
 links:
   found-in: [the-b-twins-terrain-numbers-and-the-inn]
+  relates: [the-kiosk-s-route-effect-test-is-flaky-in-bsnes]
 ---
 
 Seen by Chajá on 2026-11-30, running the test game's whole suite for
@@ -33,3 +34,13 @@ harness's MSU-1 card— by an earlier test, not the ROM.
 To reproduce: `SOUNDFONT=… just test` in `test-game/`, whole, and look
 at `test_msu_effects.py`. Not looked for: which earlier file leaves
 what.
+
+### 2026-11-30, Hornero: promoted to todo
+
+Promoted by Hornero: seen twice by Chajá (a segfault in bsnes at
+`test_msu_effects.py`, late in the whole suite) and once by Hornero the
+same day with the other symptom
+([`the-kiosk-s-route-effect-test-is-flaky-in-bsnes`](the-kiosk-s-route-effect-test-is-flaky-in-bsnes.md):
+the envelope at 0.890); green alone every time. A flaky test, whose fix is
+the tests' or the harness's; nothing seen or heard changes. Both are best
+taken together.
