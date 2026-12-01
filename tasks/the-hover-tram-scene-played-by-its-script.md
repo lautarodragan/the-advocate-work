@@ -8,7 +8,7 @@ assignee: mulita
 agents: [mulita]
 author: taro
 links:
-  relates: [the-b-twins-pictures-panoramas-and-talk, hover-tram-on-the-terrace]
+  relates: [the-b-twins-pictures-panoramas-and-talk, hover-tram-on-the-terrace, abl-the-back-alleys-and-the-rat-tracks-played-with-a-strategy]
 ---
 
 taro, on 2026-12-01, after ABL's `test_hover_tram.py` came back (it puts
