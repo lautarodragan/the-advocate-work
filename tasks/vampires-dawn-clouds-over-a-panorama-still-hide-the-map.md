@@ -2,8 +2,8 @@
 name: "Vampires Dawn: clouds over a panorama still hide the map"
 description: "Eight maps drift the same translucent clouds as Tradan over a panorama of their own; the veil cannot go there —the panorama takes its layer—, so the clouds stay a big picture and the map is not seen: only clouds, still"
 type: bug
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 author: mulita
 agents: [mulita]
 game: vampires-dawn
@@ -202,3 +202,120 @@ is hidden; 11, 12, 121, 134 and 135 go mode 3, 136 flattened (the
 panorama in BG2) and 128 mode 1 (the map in BG1 and BG2): on those the
 clouds stay left out. `veil_fate` asks `has_panorama`; it has to ask
 whether the panorama takes the veil's layer. Back to Mulita.
+
+### 2026-12-01, Mulita: a panorama that goes hidden keeps the veil
+
+![Map 8: RPG_RT, ours left out, ours with the veil](images/vampires-dawn-clouds-over-a-panorama-still-hide-the-map/map-8-rpg-rt-left-out-veil.png)
+
+#### Where each thing is decided, and the order
+
+The panorama's way is Wally's: `convert_ways` in `layers.rs` picks
+hidden only when `shows` finds no pixel of the map that lets it through
+(or the project forces it), and the rest by budget —baked, painted, mode
+3, flattened, mode 1, black—. The veil was the converter's, in `prepare`
+(`maps.rs`), **before** Wally runs, from `has_panorama` alone. So the
+converter could not ask the way without drawing the map itself. Solved by
+moving the decision after Wally, not by guessing it before:
+
+* `prepare` asks Wally for the veil on a map with its own panorama too,
+  and takes the picture out of the map's lists either way (as before).
+* Wally's `draw_converted`: if the map's own panorama comes out hidden
+  and the request has a veil, the map is drawn again as one without a
+  panorama, under the veil (`draw_with(…, own: false)`), keeping what
+  the hidden panorama dropped and `unseen`. Any other way ignores the
+  veil, as it did.
+* `map_info` (after Wally) says the fate: `veil_fate(veil, OwnPanorama)`
+  with `None`, `Hidden` (from `panorama_unseen`) and `Seen`; only `Seen`
+  leaves it out, with the same line and `veil-left-out`. The left-out
+  line moved from `prepare` to `map_info`.
+* Wally's fusion took the roomier layout when the request *asked* a veil;
+  now when one was *drawn*, so the seven maps that carry the veil in
+  their request and leave it out fuse as before.
+
+What each way does with the veil, said in `draw_converted`'s comment and
+the book: mode 3 and flattened put the panorama in BG2; mode 1 and
+painted put the map in mode 1's layers, and the veil is mode 3's BG2;
+baked and black leave BG2 to the map's layer above, but the veil
+flattens the map over black, and over a baked panorama, or on a map
+whose panorama fits no layer, that would be a way of its own nobody has
+built —no game asks for it—, so they leave it out.
+
+#### What map 8 shows
+
+The forest under `cloudsky` drifting at half (RM2k 60 %), as RPG_RT
+shows it; converter: "its own panorama goes hidden, and leaves BG2 to
+its veil", the veil drawn flattened, 3214 pixels on the wrong side of
+the hero. `degradations.json`: `veil-left-out` on 11, 12, 121, 128, 134,
+135 and 136, and map 8's `picture-as-veil`. Captures in the same folder,
+`/shared/captures/2026-12-01-vd-clouds-over-panoramas/`: `8/veil-f*.png`,
+the sheet with a fourth column (RPG_RT | big picture | left out | veil)
+and `8-from-klennar/veil-tick*.png` with its sheet, README updated.
+
+**The colours after the box stay away**: on taro's route (map 6's
+EV0023, the boxes, the door) the clouds are grey from the first frame
+they are up. What changes when the box closes is the rain's parallel
+page (EV0001) tinting the screen to 30 % after its first thunder, at the
+same tick as in the left-out build: the forest goes from bright to dark
+under clouds that stay grey.
+
+#### Tests
+
+* The converter's crate: `a_translucent_sky_over_the_whole_screen_is_the_maps_veil`
+  asks `veil_fate` for `None`, `Hidden` and `Seen`: red with `Hidden`
+  mapped to left out ("assertion failed: matches!(tradan(OwnPanorama::Hidden), Some(VeilFate::Drawn(..)))"),
+  green after; 93 passed.
+* The test game: map 66, the ridge, still leaves its picture out: its
+  `Stars` shows around the slab, and goes baked —one screen, a still
+  panorama—, the case a veil has no way for; its three tests green. Its
+  `.tiles` said "mode 3" (mine, wrong): fixed, with the test's
+  docstring, after the whole run, and its file run again green. New map 67, the canopy: the ridge with grass edge to edge,
+  so `Stars` goes hidden and `Scroll` is its veil; guide "Canopy". In
+  `test_veil_left_out.py`, `VEIL_UP` and no big picture on arriving, a
+  golden (its own commit), and `picture-as-veil` without `veil-left-out`
+  for 67. Red with the global tools (main at 02ba4b5d): 3 failed —no
+  `VEIL_UP` symbol in the cartridge at all, no test-game map having a
+  veil, and the canopy's `veil-left-out` listed—; 6 passed after. The
+  golden is snes9x's only: bsnes's capture is a step of green under it
+  on 12310 pixels, every other channel equal —snes9x's frames are
+  RGB565, and its sixth bit of green keeps the half of the blend—; said
+  in the test.
+* The ports: `test_vampires_dawn_clouds_over_a_panorama.py` expects map
+  8 with `VEIL_UP` and the seven without; red with the global tools (1
+  failed, "on map 8 the clouds are not up as its veil"), 8 passed after.
+
+#### Byte for byte
+
+Every game built in my ports worktree with the global tools (main as
+merged, 02ba4b5d) and with the branch's: Book of Three, Desert
+Nightmare, Dooms 2, El Dorado, Frozen World, Sunset Over Imdahl, Zounds
+and A Blurred Line's `release` the same; Vampires Dawn's differs, and
+of its 3504 per-map binaries in `build/release/raw/` only map 8's
+(`7.*`, its index) differ; `mapdata.inc` differs in map 8's record and
+in where the shared tables land and how they are numbered after it.
+main did not move while I worked (the merges are no-ops), so this is the
+measure after merging main.
+
+#### Run on the merged trees
+
+With the branch's tools installed (`just install-local .local-tools
+advocate convert`, reinstalled after the last code commit):
+the-advocate's `just test` 31 passed; `just lint` with FluidR3 green;
+the converter's crate 93 passed; the whole test game 1534 passed, 50
+skipped, 1 xfailed (the canopy's three among them); the ports' `just
+boot`, every game built with the branch's tools, 219 passed. A Blurred
+Line's `release` built with them, `abl.sfc` 167b51d0…, the same as
+main's. Not run: A Blurred Line's suite, which nothing here reaches.
+
+Whether a veil goes in mode 1 is Cardón's
+[`a-veil-over-a-scrolling-panorama-in-mode-1`](a-veil-over-a-scrolling-panorama-in-mode-1.md),
+which merged while I worked: this change leaves mode 1 as it was, the
+veil out.
+
+**To install when merging**: `just install advocate` (Wally and the
+converter are compiled into it); the test game's new map and test, and
+the ports' test, need nothing installed.
+
+The book: "What a veil does not model" (which ways keep the veil and
+why, map 8 among the veils: 35 of them, seven left out), "What large
+pictures do not model" and Vampires Dawn's page (seven maps without
+clouds) say it.
