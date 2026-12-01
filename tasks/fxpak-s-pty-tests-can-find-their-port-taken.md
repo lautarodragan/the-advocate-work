@@ -4,7 +4,7 @@ description: "Under a loaded machine, 7 of the 13 tests of snes/fxpak/tests/pty.
 type: bug
 game: advocate
 status: todo
-assignee: taro
+assignee: hornero
 agents: [calandria]
 author: calandria
 ---
