@@ -3,8 +3,8 @@ name: "The B twins: pictures, panoramas and talk"
 description: "Test game twins for the engine paths ABL found on maps no leg reaches: a layer-above prop baked from a picture, mode-1 panoramas, a map that is all panorama, ChangePBG with loop and speeds, a translucent page, looping parallel cars, and a shake with a forced route"
 type: test
 game: test-game
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 agents: [mulita]
 author: hornero
 links:
@@ -118,3 +118,47 @@ should be offered and tested is
 [`the-lossy-optimisations-offered-as-decisions`](the-lossy-optimisations-offered-as-decisions.md).
 Until then ABL's `test_hover_tram.py` (deleted in the ports' `b907b37f`)
 comes back, reaching map 32 without a test page. Back to Mulita.
+
+### 2026-12-01, Mulita: ABL's Hover-Tram test is back
+
+From the-advocate `74ed7cb0` and the ports `3f7b0e5b`, on the ports'
+`mulita-hovertram`, `8e16da19`.
+
+`tests/abl/test_hover_tram.py` is back without its cases: the real game
+just booted, the party written as `hovertram`'s `ChangePartyMembers` left
+it —Kersh alone—, and `arrive` at map 32's terrace, under the tram (25,8)
+and beside it (30,8). Nothing else of the story is needed: the captain's
+cinematic waits for switch 184, off in a fresh game. The docstring says map
+32 is on no playthrough and quotes taro's two lines, from this task and
+from
+[`the-lossy-optimisations-offered-as-decisions`](the-lossy-optimisations-offered-as-decisions.md).
+`tests/README.md` and `patches/manual/README.md` say it is back. It never
+had goldens, so there is none to restore; the depot and its
+`test_cable_car.py` in the-advocate are untouched.
+
+#### Seen red, and a check that did not see a shift
+
+On scratch edits of `patches/manual/ChipSet/0055.json`, rebuilt into
+`release` and reverted:
+
+* the star cleared on the 42 slots the picture fills (31 to 15): "standing
+  under the tram, 9 colour(s) that belong only to the hero still show";
+* the offset 8 pixels down, (4,1) to (4,9): **the old test passed**. Its
+  first check only asks for eight colours under the silhouette, which a
+  tram one cell off still covers. It now also looks at the cells the art
+  leaves bare inside the drawing's rectangle, where no colour the tram
+  paints and a stretch of floor does not may show: with that offset, 8
+  such cells, red; with the recipe as it is, none.
+
+#### Verified
+
+The ports' `mulita-hovertram` with `main` merged (it had not moved:
+`3f7b0e5b`), the global tools, nothing of the tools or the runtime
+touched: ABL's `just tests`, after `just cartridges`, 662 passed, 2
+skipped; `release/abl.sfc` md5 `8a2ce01e77f9306fe6362bc7309ead50`.
+Nothing to install when merging. To `testing`.
+
+Not covered: that the tram lands on the same pixel as in RPG_RT —`X0`,
+`Y0` and `SCALE` were fitted against a capture of the original when the
+recipe was made, and are not measured again here—, nor a shift of less
+than a cell, which the bare cells may miss.
