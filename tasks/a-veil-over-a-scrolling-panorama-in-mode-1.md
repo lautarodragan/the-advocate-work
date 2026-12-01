@@ -39,3 +39,201 @@ flattened way's limit (`ABOVE_LOST_MAX`), and three tilemaps in VRAM.
 layer.)
 
 ## Log
+
+### 2026-12-01, Cardón: the plan for the mock-ups
+
+From the-advocate `02ba4b5d`, the ports `fa9a447f`. Mock-ups only, no
+converter code: a scratch hook in Wally —never committed, in a scratch
+worktree of the-advocate— that, for maps 11, 12, 121, 128, 134 and 135,
+dumps what today's conversion decided and what the redistributed layout
+would, through the converter's own paths: the map flattened as
+`flattened` in `layers.rs` does, reduced to 4 bits with Adeleine's
+`reduce_colors` per 8x8 place as `mode1.rs` does it; the panorama with
+`panorama::mode3`; the veil sized as `veil_for_map` sizes it and drawn as
+`veil_panorama` draws it, reduced with `panorama::reduce` and grouped with
+`panorama::fitted` at 2 bits. Composed at screen level with the port's
+own sprites, panorama scroll and tint, captured from the release in snes9x
+with its layers toggled one by one. Map 128 added at taro's request
+(Hornero): today it already goes mode 1.
+
+### 2026-12-01, Cardón: the mock-ups, and what each map loses
+
+In `/shared/captures/2026-12-01-mode-1-veil-mockups/`: a folder per map
+with RPG_RT | mode 1 with the veil | mode 1 without the veil | today's
+port, each 256x224 at 15 bits, a strip of the panorama (RPG_RT's, today's,
+the redistributed one), the contact sheet, and a README with how each
+image was made and what is approximate. The sheet:
+
+![RPG_RT, mode 1 with the veil, mode 1 without it, today's port](images/a-veil-over-a-scrolling-panorama-in-mode-1/sheet.png)
+
+The palettes, as the layout leaves them: 0 the window's; 1 the veil's
+(BG3's 2-bit palettes 4 to 7 are colour-memory entries 16 to 31, so the
+veil gets four palettes of three colours at no extra cost); 2 to 7, six,
+shared by the map and the panorama, the map choosing first and at most
+five, as today's mode 1 does. The veil is cloudsky, sized and drawn as a
+veil is today (512x232), untinted as RM2k 2000 leaves a picture, blended
+at half. RPG_RT is Mulita's capture 5 of each map; the clouds are placed
+where it has them, the panorama's scroll, the tint and the characters are
+the port's at frame 400 (60 on 121, 240 on 128).
+
+#### The numbers
+
+Over the whole drawing, not the screen: colours are distinct 15-bit
+colours; "differ" is the drawing's pixels whose 15-bit colour is not
+RPG_RT's drawing's (Wally's own render of the map and the picture).
+
+| map | map colours: RPG_RT / today / mode 1 | map px differ: today / mode 1 | panorama colours: RPG_RT / today / mode 1 (palettes) | panorama px differ: today / mode 1 |
+|---|---|---|---|---|
+| 11 Gebirge | 13 / 13 / 13 (1 palette) | 0 / 0 of 126827 | 58 / 36 / 35 (5) | 11297 / 11413 of 307200 |
+| 12 Gebirge2 | 13 / 13 / 13 (1) | 0 / 0 of 93627 | 58 / 36 / 35 (5) | 11297 / 11413 of 307200 |
+| 121 Magiegebirge | 7 / 7 / 7 (1) | 0 / 0 of 65486 | 256 / 69 / 65 (5) | 53468 / 55490 of 76800 |
+| 128 Oberflaeche | 106 / 60 / 51 (5) | 49502 / 53888 of 1516365 | 256 / 13 at 2 bits / 15 (1) | 66775 / 67651 of 76800 |
+| 134 Gebirge21 | 13 / 13 / 13 (1) | 0 / 0 of 126827 | 255 / 72 / 63 (5) | 47417 / 49514 of 76800 |
+| 135 Gebirge22 | 13 / 13 / 13 (1) | 0 / 0 of 93627 | 255 / 72 / 63 (5) | 47417 / 49514 of 76800 |
+
+So on 11, 12, 121, 134 and 135 the map loses nothing going from 8 bits
+to 4: they draw 7 to 13 colours, one palette. What the layout costs them
+is the panorama's sixth palette: one colour on Night1 (116 more pixels
+off of 307200), 4 to 9 on the photographs (about 3 % more of their
+pixels off). With the veil hidden
+the mock-up is today's port, pixel for pixel but for those.
+
+The veil, the same on every map: cloudsky has 31 colours at 15 bits;
+at 2 bits in four palettes it keeps 12, in one palette 3. Of its 118784
+pixels 79576 differ from the full picture with four palettes (67 %),
+102858 with one (87 %): it is posterised into bands, which the half
+blend softens. Its 927 distinct cells come to 824 tiles after the
+colours, all of them in 1024; 476 in 512 (map 128).
+
+#### VRAM, estimated
+
+By bytes, not laid out: 30 KB that do not depend on the map —8 KB of
+sprites (256 tiles; these maps use 52 to 252 today), three 64x32
+tilemaps of 4 KB (BG1, the panorama's ring in BG2, the veil in BG3), the
+window's 8 KB of tiles and its 2 KB tilemap— plus each layer's tiles, at
+32 bytes a 4-bit tile and 16 a 2-bit one, counted by Voodoo in the
+conversion:
+
+| map | map tiles (4 bits) | panorama tiles | veil tiles | total of 65536 B |
+|---|---|---|---|---|
+| 11 | 67 | 576 | 824 | 64480 |
+| 12 | 58 | 576 | 824 | 64192 |
+| 121 | 13 | 576 | 824 | 62752 |
+| 128 | 486 | 320 | 476 | 64128 |
+| 134 | 67 | 576 | 824 | 64480 |
+| 135 | 58 | 576 | 824 | 64192 |
+
+All six fit, by one to three KB, and 128 only with its panorama cut from
+today's 708 2-bit tiles to 320 4-bit ones and the veil to 512. The 8 KB
+alignment of the bases is not checked: with that little to spare it has
+to be laid out before believing it.
+
+#### Map 128
+
+Today it is mode 1 already —its map at 4 bits in BG1 and BG2, its
+panorama at 2 bits in BG3—. In the redistributed layout its map has to
+be flattened, and that is what it costs: the map's 106 colours keep 51
+in five palettes (60 today), and **27047 pixels go to the wrong side of
+the hero** by whole 8x8 cells, against the 1024 of `ABOVE_LOST_MAX`; of
+the 62339 its upper layer draws. And the panorama gains little, because
+the map leaves it one palette: 15 colours at 4 bits against 13 at 2. The
+split could be the other way; at each one (same drawings, through a
+scratch binary on Wally's `mockup` code and `panorama::mode3`, 320
+tiles):
+
+| map / panorama palettes | map colours, px differ | panorama colours, px differ |
+|---|---|---|
+| 5 / 1 | 51, 53888 | 15, 67651 |
+| 4 / 2 | 46, 83051 | 29, 63982 |
+| 3 / 3 | 37, 104485 | 41, 62178 |
+| 2 / 4 | 24, 180859 | 54, 60802 |
+
+![map 128's panorama: RPG_RT, today at 2 bits, and at 4 bits in 1 to 4 palettes](images/a-veil-over-a-scrolling-panorama-in-mode-1/map-128-panorama-splits.png)
+
+Even in one palette the 4-bit panorama reads better than today's 2-bit
+one, which spends its twelve colours four to a cell and shows its blocks;
+but at this spot of the map the panorama is not on screen, so the
+mock-up's row hardly shows it: the strip does.
+
+#### Approximate
+
+The moment: the clouds are RPG_RT's, the rest the port's. RM2k's
+transparency is 40 and the console's is half; the veil is scaled to the
+console's screen as every picture of the port. No message window. VRAM
+by bytes. The README says the rest.
+
+### 2026-12-01, Cardón: why map 128 goes mode 1, with its events and without
+
+taro's question, through Hornero: with all of map 128's events removed,
+does the converter still decide mode 1, and where do the 486 tiles of
+"not flattened: in mode 3 the background spends 486 tiles and the
+layouts leave it 448 at most" come from.
+
+**Without its events it decides the same**: mode 1, with the same
+line, 486 tiles. Measured with the release built from a ports worktree
+whose `data/maps/Map0128.json` had its 43 events emptied (the converter
+reads the maps from the dump; `~/juegos` untouched), the-advocate
+`02ba4b5d`'s tools.
+
+**The 486 are the map's own two layers, flattened, and nothing else.**
+No event of 128 is baked into its background (no decoration, no still
+pose drawn into it: its tile events and CharSets are all objects), and
+the panorama has tiles of its own, not the background's. Counting
+Wally's drawing of the map by distinct 8x8 cells, up to flips, as
+Voodoo dedupes them:
+
+* 268 distinct cells where the upper layer draws nothing: the lower
+  layer as it is;
+* 217 more where it draws: each upper cell (44 distinct) over each
+  ground it stands on makes a new flattened cell, and none of those
+  equals a lower-only one;
+* and the blank tile: 486.
+
+The log's "135 unique tiles" for the map today counts 64-byte units, an
+8-bit tile's: at 4 bits it is 270 tiles, the lower layer's 268 cells
+with the palettes, and the 45 of the layer above are apart. So flattening
+does not multiply the ChipSet's tiles by events: it multiplies the upper
+layer's 44 cells by the grounds under them.
+
+**And it would go mode 1 even if those tiles fitted**: flattened, the
+map puts 27047 pixels on the wrong side of the hero, against
+`ABOVE_LOST_MAX`'s 1024 (`convert_ways` in Wally's `layers.rs` keeps
+flattened only under it). The upper layer draws on 1844 of the map's
+8x8 places, trees and cliffs the hero walks behind; with whole cells in
+front or behind, 43 % of what it draws lands on the wrong side.
+
+**The cell taro saw —panorama, the cliff's edge, a tree event— does not
+weigh in the decision.** The tile events of 128 (tiles 84, 90, 96, 108
+and 120, the trees and rocks) stand over a lower cell with transparent
+pixels in 9 RM2k cells (events 2, 6 to 11, 15 and 16), 21 8x8 places;
+and the upper layer draws over the panorama in 44 places (11 RM2k
+cells). Neither adds a layer: the events are objects, and flattened or
+not the background is one layer with holes where the panorama shows.
+
+* **Baking the tree into the cliff's edge** would not help: a tree drawn
+  into the background adds cells (each tree over each edge is a new
+  tile), takes an object off a cache that has room, and would put the
+  tree's pixels on the background's side of the priority, so the hero
+  would walk over it instead of behind it.
+* **Inverse baking** —those cells as objects, so the background needs no
+  second transparent layer there— would fit: the 21 places are 10
+  distinct 8x8 tiles in 7 colours, one sprite palette (128 uses 7 of 8
+  for its characters), and at most 4 of them on one line of the screen
+  against the 32 objects and 34 tiles per line. It would not change the
+  decision either, since the decision is not about them; and the 44
+  places where the upper layer meets the panorama would be 8 tiles in
+  25 colours, two palettes, one more than is left.
+
+### 2026-12-01, Cardón: my read, as an opinion
+
+On 11, 12, 121, 134 and 135 the layout costs almost nothing but VRAM:
+the maps fit one palette, the panorama loses its sixth, and with the
+veil hidden the mock-up is today's port. The veil comes back at 12
+colours in bands, which at half over the rain's dark tint reads as
+clouds, closer to RPG_RT than the clear map of today. What decides
+whether it is worth building is the VRAM, with one to three KB to spare
+before the bases' alignment, and the cost of a third way of laying out
+a map in the converter and the runtime for five small maps of one game
+(the eight of Mulita's survey, at most). On 128 I would not: flattening
+puts 27047 pixels on the wrong side of the hero, and its panorama only
+gains if the map gives up palettes it needs.
