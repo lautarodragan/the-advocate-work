@@ -200,7 +200,7 @@ map puts 27047 pixels on the wrong side of the hero, against
 `ABOVE_LOST_MAX`'s 1024 (`convert_ways` in Wally's `layers.rs` keeps
 flattened only under it). The upper layer draws on 1844 of the map's
 8x8 places, trees and cliffs the hero walks behind; with whole cells in
-front or behind, a third of what it draws lands on the wrong side.
+front or behind, 43 % of what it draws lands on the wrong side.
 
 **The cell taro saw —panorama, the cliff's edge, a tree event— does not
 weigh in the decision.** The tile events of 128 (tiles 84, 90, 96, 108
@@ -223,3 +223,17 @@ not the background is one layer with holes where the panorama shows.
   decision either, since the decision is not about them; and the 44
   places where the upper layer meets the panorama would be 8 tiles in
   25 colours, two palettes, one more than is left.
+
+### 2026-12-01, Cardón: my read, as an opinion
+
+On 11, 12, 121, 134 and 135 the layout costs almost nothing but VRAM:
+the maps fit one palette, the panorama loses its sixth, and with the
+veil hidden the mock-up is today's port. The veil comes back at 12
+colours in bands, which at half over the rain's dark tint reads as
+clouds, closer to RPG_RT than the clear map of today. What decides
+whether it is worth building is the VRAM, with one to three KB to spare
+before the bases' alignment, and the cost of a third way of laying out
+a map in the converter and the runtime for five small maps of one game
+(the eight of Mulita's survey, at most). On 128 I would not: flattening
+puts 27047 pixels on the wrong side of the hero, and its panorama only
+gains if the map gives up palettes it needs.
