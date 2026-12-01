@@ -2,8 +2,8 @@
 name: "Vampires Dawn: clouds over a panorama still hide the map"
 description: "Eight maps drift the same translucent clouds as Tradan over a panorama of their own; the veil cannot go there —the panorama takes its layer—, so the clouds stay a big picture and the map is not seen: only clouds, still"
 type: bug
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 author: mulita
 agents: [mulita]
 game: vampires-dawn
@@ -92,3 +92,97 @@ of map 10, where the veil plays), first as
 The question above (Mulita's, 2026-11-28) is still taro's to answer; the
 second quote is new: after the box closes the clouds take their right
 colours, which the big picture's path should explain when this is taken.
+
+### 2026-12-01, Mulita: the RPG_RT captures, for taro
+
+In `/shared/captures/2026-12-01-vd-clouds-over-panoramas/`: the eight
+maps in RPG_RT under Wine —a new game started on each, at the cell its
+door arrives at—, eight captures each while the clouds drift, next to
+ours from main, with `sheet.png` (RPG_RT | before | after, the after
+column when the change is built) and a README saying where each was
+taken. In RPG_RT the map is seen under the clouds everywhere: faintly on
+the five with rain and lightning (8, 11, 12, 134, 135), whose tint darkens
+the map more than the clouds, clearly on 128 and 136. Ours shows only the
+clouds, grey and still, on all eight. On 121 the game's own autostart
+walks the party down and jumps to 122 within seconds.
+
+### 2026-12-01, Mulita: (a), the clouds left out
+
+![Maps 8, 11 and 135: RPG_RT, ours before, ours after](images/vampires-dawn-clouds-over-a-panorama-still-hide-the-map/maps-8-11-135-rpg-rt-before-after.png)
+
+`git blame` first: the big picture on these maps was c370ca24, mine, on
+purpose until taro chose. The rule is now `veil_fate` in `pictures.rs` of
+rm2k-snes-convert: a picture `veil_for_map` takes on a map with a
+panorama of its own (`has_panorama`) is left out —`prepare`, in
+`maps.rs`, takes it out of the map's list and of its own list, so the
+compiler is not given it and its shows and moves are accepted without
+being done—. The converter's log says it per map, `WARNING, picture N
+"cloudsky" is left out: RM2k shows it over the map at 60 %, and the map's
+own panorama takes the layer a veil would go in; the map and its
+panorama are seen without it`, and `degradations.json` lists it as
+`veil-left-out`: exactly the eight maps, 8, 11, 12, 121, 128, 134, 135
+and 136. The compiler also lists each left-out show as
+`picture-not-shown`, with its event, as it does any picture it is not
+given.
+
+#### What each map shows now
+
+All eight: the map and its panorama, no clouds, no big picture.
+8 (the forest), 11, 12, 134 and 135 (the mountain paths) under the rain's
+dark tint and its flashes, darker than RPG_RT, where the clouds at 60 %
+lighten them; 11 and 12's panorama, `Night1`, is a black sky with small
+sparse clouds, so their edges are black; 134, 135 and 136 show the
+`valley` panorama; 121, the `mountainpan` landscape, until its own
+autostart walks the party on to 122; 128 the sunny plateau. The captures,
+after next to before and RPG_RT, are in the same folder,
+`/shared/captures/2026-12-01-vd-clouds-over-panoramas/`.
+
+**The colours after the box**: on map 8 reached as taro did —map 6's
+EV0023 with switch 10 on, "Aysha, hold on!", the door, "Quite foggy out
+here!"— before the change the clouds come up in the forest's greens and
+browns while the box is up and stay so some seconds after it closes,
+then turn grey around tick 840: what taro saw. After, the forest is seen
+throughout, and nothing changes colour. Captures in `8-from-klennar/`
+of the folder.
+
+#### Tests
+
+* The converter's crate: the case in
+  `a_translucent_sky_over_the_whole_screen_is_the_maps_veil`, Tradan's
+  sky drawn without a panorama and left out with one.
+* The test game, map 66, the ridge: the lookout's slab in `Stars` with a
+  parallel page that slides `Scroll` over it at 40. A still picture was
+  my first try, and the test game's `map_pictures` drew it into the map
+  instead, so it never reached the rule; sliding, it does. Its
+  `test_veil_left_out.py` was red with the tools before the change (3
+  failed: `BIG_ON` up in both cores, no `veil-left-out`), green after,
+  with a golden of its own commit.
+* The ports: no Vampires Dawn test looked at any of the eight;
+  `tests/test_vampires_dawn_clouds_over_a_panorama.py` looks at all eight
+  (no big picture, no veil), red on main's release on all eight, 8 passed
+  after.
+
+#### Byte for byte
+
+Built with the change on the-advocate 74ed7cb0 and the ports e7b5aa16,
+against the releases main's tools had built in the ports' checkout:
+Book of Three, Desert Nightmare, Dooms 2, El Dorado, Frozen World,
+Sunset Over Imdahl, Zounds and A Blurred Line's `release` the same;
+Vampires Dawn's differs (main's release there is the one I built from
+main myself, byte for byte). Not measured again after merging main.
+
+#### Run on the merged trees
+
+the-advocate's `just test` 31 passed; the converter crate 93 passed;
+`just lint` with FluidR3 green; the whole test game 1529 passed, 50
+skipped, 1 xfailed; the ports' `just boot`, every game's cartridges
+built with the merged tools and the tests of `tests/`, 219 passed, the
+eight new ones among them.
+
+**To install when merging**: `just install advocate`, which the
+converter is compiled into; the test game's new map and test, and the
+ports' new test, need nothing installed.
+
+The book: "What a veil does not model" and "What large pictures do not
+model" say it, and Vampires Dawn's page trades its known issue, eight
+maps of only clouds, for eight maps without their clouds.
