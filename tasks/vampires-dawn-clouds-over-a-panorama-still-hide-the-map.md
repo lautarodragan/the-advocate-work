@@ -2,8 +2,8 @@
 name: "Vampires Dawn: clouds over a panorama still hide the map"
 description: "Eight maps drift the same translucent clouds as Tradan over a panorama of their own; the veil cannot go there —the panorama takes its layer—, so the clouds stay a big picture and the map is not seen: only clouds, still"
 type: bug
-status: testing
-assignee: taro
+status: doing
+assignee: mulita
 author: mulita
 agents: [mulita]
 game: vampires-dawn
@@ -186,3 +186,19 @@ ports' new test, need nothing installed.
 The book: "What a veil does not model" and "What large pictures do not
 model" say it, and Vampires Dawn's page trades its known issue, eight
 maps of only clouds, for eight maps without their clouds.
+
+### 2026-12-01, Hornero: map 8's panorama is hidden, so its clouds can be the veil
+
+taro, the same day:
+
+> En Schauerwald (mapa 8) hay panorama, pero creo que es imposible verlo,
+> no? Ningún pixel del mapa permite ver el panorama?
+
+Right: the converter's log says "map 8: its panorama goes hidden" —in
+`panorama.rs` of Wally, "the layer behind the hero covers it everywhere,
+so it is never seen and nothing is spent on it"—, so on map 8 BG2 is
+free and `cloudsky` can be its veil, as on map 10. Of the eight, only 8
+is hidden; 11, 12, 121, 134 and 135 go mode 3, 136 flattened (the
+panorama in BG2) and 128 mode 1 (the map in BG1 and BG2): on those the
+clouds stay left out. `veil_fate` asks `has_panorama`; it has to ask
+whether the panorama takes the veil's layer. Back to Mulita.
