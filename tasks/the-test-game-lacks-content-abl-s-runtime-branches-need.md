@@ -4,7 +4,7 @@ description: "`just lint` runs Goombario over the test game's cartridges only, a
 type: test
 game: test-game
 status: doing
-assignee: taro
+assignee: chaja
 author: chaja
 links:
   found-in: [tests-without-the-stages-subcommands]
@@ -77,6 +77,16 @@ Taking ABL's `test_linter.py` out (Chajá's `chaja-lint`, held since 2026-11-29)
 * (c) **Take it out and accept** 11 lines no linter walks.
 
 I recommend **(a)**: it is the same as every other branch of the table, a flag on the one cartridge that exists to assemble everything, and ABL's suite stops linting.
+
+### 2026-12-01, Hornero: (a), to Chajá
+
+taro answered in the chat, 2026-12-01:
+
+> Oki. Vamos con (a), tu recomendación.
+
+A knob for the `lint` cartridge that forces the slot screen's text to go
+last, then `chaja-lint` (ABL's `test_linter.py` out) merged on top. To
+Chajá, who holds that branch.
 
 ## Log
 
