@@ -2,7 +2,7 @@
 name: "Desert Nightmare: a message's text is cut by the map"
 description: "Over some maps parts of BG1 and of the characters draw over a message's text, even with the System's frame; and while a message fades in, its frame shows as lines across the screen"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: taro
 game: desert-nightmare
