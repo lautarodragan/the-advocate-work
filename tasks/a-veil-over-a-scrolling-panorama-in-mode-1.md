@@ -4,7 +4,7 @@ description: "A converter way for a map with a panorama of its own and a veil pi
 type: research
 game: vampires-dawn
 status: doing
-assignee: cardon
+assignee: taro
 agents: [cardon]
 author: taro
 links:
@@ -37,6 +37,34 @@ flattened way's limit (`ABOVE_LOST_MAX`), and three tilemaps in VRAM.
 
 ("modo 3" there is the layout above, in mode 1: mode 3 has no third
 layer.)
+
+## Comments
+
+### 2026-12-01, Hornero: a question for taro: build it?
+
+The mock-ups are in `/shared/captures/2026-12-01-mode-1-veil-mockups/`
+(`sheet.png`, a row per map: RPG_RT | mode 1 with the veil | without it |
+today), and Cardón's measures in the log. In short: on 11, 12, 121, 134 and
+135 the map fits one palette and loses nothing at 4 bits; the panorama
+loses a sixth palette (about 3 %); the veil goes from 31 colours to 12 and
+bands; VRAM fits with 1 to 3 KB to spare, not laid out. On 128 it does not
+pay: flattening puts 27,047 pixels on the wrong side of the hero (the
+limit is 1,024), so it stays mode 1 as today with or without events.
+
+Options:
+
+* **(a) Build it**: a converter way for a map with a panorama of its own
+  and a veil, taken when it fits; the five maps get their clouds back,
+  with a test game map for it, as every lossy optimisation should have.
+* **(b) Not now**: the five keep their clouds left out, and this waits
+  for [`the-lossy-optimisations-offered-as-decisions`](the-lossy-optimisations-offered-as-decisions.md),
+  where a third layout for five maps of one game would be one decision
+  among others.
+
+**Recommendation: (b).** It is a third way to lay out a map, with a VRAM
+margin not yet laid out, for five maps of one game whose clouds are
+already a stated degradation; it fits better as one of the decisions the
+build offers than as one more fixed rule.
 
 ## Log
 
