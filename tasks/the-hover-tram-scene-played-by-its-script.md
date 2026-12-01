@@ -152,3 +152,10 @@ passed, 2 skipped (the usual two of `test_paradise.py`), in 73 s. `abl.sfc`
 What the suite does not cover: the other three branches of the scene
 (only Arden's is played), the robots' battle that closes it, and the sign
 of door 4, whose text no test reads.
+
+### 2026-12-01, Hornero: taro looked at the goldens
+
+taro, on the four scene goldens beside RPG_RT's and the nine debug map
+goldens that moved, in `/shared/captures/2026-12-01-hover-tram-scene/`:
+
+> Todas esas goldens lucen bien
