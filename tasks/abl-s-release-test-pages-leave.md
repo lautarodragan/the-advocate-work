@@ -3,8 +3,8 @@ name: "ABL's release loses its test pages"
 description: "ABL's release still carries 107 cases of tests/cases/ as test pages; the engine's move to the test game as real situations, and ABL's own tests stop needing a page to reach their place"
 type: test
 game: test-game
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 agents: [carpintero]
 author: hornero
 links:
@@ -554,3 +554,83 @@ them), and `nothing` and `debug-map`. Carpintero closes it: those seven go,
 `debug-map` is reached as the legs reach their maps, and `release` ends
 with no `tests/cases/` at all; plus `suite.TO_SAVE` and
 `test_title_golden.py`, which still jump to map 5, no leg's.
+
+### 2026-12-01, Carpintero: the closing pass
+
+On the ports' branch `carpintero-close`, from `ddff0881`, with the global
+tools: nothing of the-advocate touched, nothing to install when merging.
+Six commits, each verified on its own; `main` merged at the end (no
+change since `ddff0881`). **No golden moved** in any of them, so there is
+no `/shared/captures/` folder for this pass.
+
+#### What went
+
+* **The seven cases** no test asked for (`6e5d5662`). Beyond quoted names,
+  the built ones were looked for —`party_11_in`, `START_CASE`,
+  `suite.LINKAGE`, `stones.MAPS`, `shop.enter`— and every `session(`,
+  `case=` and `.cases` in `tests/`: none builds a case's name any more.
+* **`suite.TO_SAVE` and `test_title_golden.py`** save at
+  `menu.ON_THE_MAP`, 310, where the tangle stretch arrives, instead of map
+  5 (`d31c00ef`); `test_title_drawing.py` takes the same `TO_SAVE`.
+* **`nothing` leaves `release`** (`72787b3d`): the harness plays the real
+  game by turning `TEST_SWITCH` on before the first frame, as a saved game
+  brings it, so the page that asks for it —no code— wins over page 0
+  (`suite.real_game`, `Session`'s `past_page_zero`, used by `suite.session`
+  and the five tests that built a `Session` by hand). `advocate.toml`:
+  `excluded_cases = ["nothing"]`. With one page nothing compares the
+  case's variable, so it takes no slot: `test_pages.py` asserts that now,
+  and that the slots are the game's alone, up to 204.
+* **`Session.save_in`**, dead since the `save*` pages went (`aa4a6ee2`).
+* **`[maps] test`** (`db685a17`): 121, 133, 261, 269 and 348 are game
+  maps below `below` and not excluded, so `release` carried them anyway;
+  the list only kept their patches unversioned. Empty, the five patches
+  are versioned and the ROM is byte for byte the same.
+* The prose (`4959cd46`): `advocate.toml`'s `[cases]` and `release`
+  comments, `tests/README.md`, `suite.py`, `conftest.py`, the debug map's
+  stale `mapa-de-debug`, `UNTESTED.md`, the timer and the save tests.
+
+#### What stays, and why: `debug-map`
+
+`release` ends with **one page, `debug-map`**, and the page that turns it
+off. `debug-map` is not a test page: it is how "Begin the Story" reaches
+the debug map, taro's from 2026-09-27, and `test_debug_map.py` already
+enters it the way the player does —page 0, no case chosen—. Reaching the
+map through `go_to_map` would not take the case out: **the tools require
+it** while `[debug] debug_map = true`. What `advocate build` asks of a
+project, read in `rm2k-snes/cartridge/src/cartridges.rs` at the-advocate
+`74ed7cb0`:
+
+* `[paths] cases`, a directory (`p.cases()`, line 248);
+* `[cases] real_game` and `[cases] debug_map_entry`, both strings, always
+  (lines 260–261);
+* `[cartridges.release]` with `cases = "all"` (the check after reading
+  the cartridges: "missing [cartridges.release], with cases = \"all\"")
+  and `excluded_cases`, a list (line 295);
+* **the JSON of whichever is page 0** —`debug_map_entry`'s with the map,
+  `real_game`'s without it— (`first_case`, `manifest`). Measured: without
+  `tests/cases/debug-map.json`, `just cartridges` stops with
+  "debug-map.json: No such file or directory". Without `nothing.json` it
+  builds with the map, but the clean delivery could not.
+
+So `tests/cases/` keeps `debug-map.json` and `nothing.json`, and `[cases]`
+keeps both keys. A project with a debug map and no cases at all would need
+the tools to make the map's entry themselves —from `[debug] debug_map` and
+the map's arrival cell— and to boot the real game with no page: a task for
+the-advocate, for Hornero to open.
+
+#### What ran
+
+`just cartridges` before each suite. ABL's whole `just tests` five times:
+after the seven cases, 660 passed / 2 skipped; after `nothing` left, 659
+and one red —`test_pages.py`, the case variable's slot—, fixed, then
+660 / 2; after the prose, 660 / 2; after the test maps, 660 / 2. The title
+tests alone, 11 passed; the debug map, the opening, the MSU files, the
+title and the video together, 68 passed. `just space`: `release` 107 of
+126 data banks, 1 whole bank free and 18 halves, bank 0 3,067 B, bank 1
+739 B. `abl.sfc` `9e82dda3`. The ports' `just boot` was not run: nothing
+outside `abl/` changed.
+
+**Not covered**: the clean delivery (`debug_map = false`) is not built by
+any test; `test_debug_map.py` checks only the listing the build leaves,
+`["nothing"]` without the map. And `just display-sweep` now has a single
+case to run, page 0.
