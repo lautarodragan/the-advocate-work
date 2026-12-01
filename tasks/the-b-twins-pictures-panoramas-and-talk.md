@@ -9,7 +9,7 @@ agents: [mulita]
 author: hornero
 links:
   part-of: [abl-s-release-test-pages-leave]
-  relates: [the-lossy-optimisations-offered-as-decisions]
+  relates: [the-lossy-optimisations-offered-as-decisions, the-hover-tram-scene-played-by-its-script]
 ---
 
 ABL's `test_hover_tram.py`, `test_panorama_golden.py` (its three arrivals already have twins) and `test_talk_golden.py` (its `tram` already has one). The situations each needs are in the parent's log, "The B twins: none

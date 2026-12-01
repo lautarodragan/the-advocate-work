@@ -4,6 +4,8 @@ description: "Draw the ship on the Warehouse roof, baked into a fork of the map"
 type: feature
 status: done
 author: hornero
+links:
+  relates: [the-hover-tram-scene-played-by-its-script]
 ---
 
 **Make the Hover Tram visible** in the cutscene on the roof of the `Sector 27 Warehouse`
