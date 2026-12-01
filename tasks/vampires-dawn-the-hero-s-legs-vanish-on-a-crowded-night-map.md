@@ -8,7 +8,7 @@ assignee: hornero
 agents: []
 author: taro
 links:
-  relates: [vampires-dawn-klennar-s-fog-covers-everything-until-the-box-closes]
+  relates: [vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes]
 ---
 
 taro, on 2026-12-01, with `vampires-dawn_002.png` and `_003.png` in
@@ -50,3 +50,8 @@ and the converter's lines quoted above are its own: 115 drawn events
 against 104, 104 events through a cache of 17 slots, 21 graphics with
 another's palette, 13 walkers for 12 route slots, the map redrawn outside
 the 64x32 window. Both drafts are best looked at together.
+
+### 2026-12-01, Hornero: the fog is not on Klennar
+
+taro corrected it: the opaque fog is on map 8, Schauerwald
+([`vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes`](vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes.md)), not on Klennar. This one is Klennar's alone.

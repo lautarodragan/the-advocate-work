@@ -3,12 +3,10 @@ name: "Vampires Dawn: Klennar's fog covers everything until the box closes"
 description: "On Klennar (map 6), at 'Quite foggy out here!', the fog is drawn opaque, with some cells in the wrong palette, and nothing else of the map shows; after the box, seconds later, the fog takes its right colours"
 type: bug
 game: vampires-dawn
-status: draft
+status: cancelled
 assignee: hornero
 agents: []
 author: taro
-links:
-  relates: [vampires-dawn-the-hero-s-legs-vanish-on-a-crowded-night-map]
 ---
 
 taro, on 2026-12-01, with `vampires-dawn_004.png` and `_005.png` in
@@ -65,3 +63,15 @@ The two fogs are not made the same way, read from the dump:
 * Schauerwald (8), the next map going down, shows `cloudsky` with
   `[18, 0, 0, 120, 0, 100, 40, 0, …]`: 40 % transparency, which is the
   translucent fog that plays.
+
+### 2026-12-01, Hornero: cancelled, it was the wrong map
+
+taro, the same day:
+
+> No, la niebla opaca es en otro mapa!
+
+> En ese mapa, EV0023 te lleva a 0008:Schauerwald (011,013). Ese mapa es
+> el que está con la niebla opaca.
+
+The task goes on, with the right map in its name, in
+[`vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes`](vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes.md).
