@@ -92,3 +92,16 @@ of map 10, where the veil plays), first as
 The question above (Mulita's, 2026-11-28) is still taro's to answer; the
 second quote is new: after the box closes the clouds take their right
 colours, which the big picture's path should explain when this is taken.
+
+### 2026-12-01, Mulita: the RPG_RT captures, for taro
+
+In `/shared/captures/2026-12-01-vd-clouds-over-panoramas/`: the eight
+maps in RPG_RT under Wine —a new game started on each, at the cell its
+door arrives at—, eight captures each while the clouds drift, next to
+ours from main, with `sheet.png` (RPG_RT | before | after, the after
+column when the change is built) and a README saying where each was
+taken. In RPG_RT the map is seen under the clouds everywhere: faintly on
+the five with rain and lightning (8, 11, 12, 134, 135), whose tint darkens
+the map more than the clouds, clearly on 128 and 136. Ours shows only the
+clouds, grey and still, on all eight. On 121 the game's own autostart
+walks the party down and jumps to 122 within seconds.
