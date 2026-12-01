@@ -4,7 +4,7 @@ description: "Inside Dr. Jarn's house (map 7), where the painkiller is given at 
 type: bug
 game: vampires-dawn
 status: doing
-assignee: taro
+assignee: hornero
 agents: [aguara]
 author: taro
 ---
@@ -194,3 +194,32 @@ What was not verified: no build or RPG_RT run with the newer file —the
 renders are a rough script of mine (autotiles as their centre tile,
 animated tiles left out)—, and whether the other 16 files change something
 visible in their maps.
+
+### 2026-12-01, Hornero: (a), the zip rebuilt as the installer leaves it
+
+taro, the same day:
+
+> Wow. Qué particular. Good catch! Vamos con (a).
+>
+> Y me lo dejás en shared el .zip también? la copia que uso con EasyRPG
+> también está mal.
+
+So taro allows replacing `~/juegos/vampires-dawn.zip`, which AGENTS.md
+says is never edited: it was a wrong extraction of the game, not the game.
+The rule stands for everything else.
+
+Built in `~/scratch/hornero/vd-zip/`: the old zip unpacked, and each of
+the `.lzh`'s 19 duplicated files replaced by its **last** entry (as the
+installer does) under **the name the old zip had** —four differ only in
+case (`object3`/`Object3`, `torch`/`Torch`, `outcastle`/`OutCastle`,
+`zombie2`/`Zombie2`), and the tools already resolve the old names—. 17
+changed, the two others (`chara02`, `chara03`) were already the last
+entry, which is Aguará's count. Same 2340 files, unpacking byte for byte
+the fixed tree; `ChipSet/house.png` md5 `2941a85f…`, the interior. Zip md5
+`efbff5ed…`.
+
+For taro, in `/shared/otros-juegos/VampiresDawn1_English/`:
+`vampires-dawn-as-installed.zip` and its README. It goes into `~/juegos/`
+(the old one kept beside it) once Mulita's run on Vampires Dawn's clouds,
+which builds from that zip, is over; then Vampires Dawn is rebuilt and
+delivered and map 7 looked at.
