@@ -2,14 +2,15 @@
 name: "Vampires Dawn: clouds over a panorama still hide the map"
 description: "Eight maps drift the same translucent clouds as Tradan over a panorama of their own; the veil cannot go there —the panorama takes its layer—, so the clouds stay a big picture and the map is not seen: only clouds, still"
 type: bug
-status: draft
-assignee: taro
+status: doing
+assignee: mulita
 author: mulita
 agents: [mulita]
 game: vampires-dawn
 links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
   relates: [vampires-dawn-the-world-goes-black-under-its-night-clouds]
+  duplicated-by: [vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes]
 ---
 
 Seen by Mulita on 2026-11-28, building the veil —see
@@ -54,6 +55,18 @@ clouds in BG2 —another feature, map by map—.
 clouds over a mountain are the least of it; it is one condition in the
 converter. It changes what is seen, so it is yours.
 
+### 2026-12-01, Hornero: (a), to Mulita
+
+taro answered in the chat, 2026-12-01:
+
+> Vamos con (a) por ahora. Podrías pasarme capturas de estos mapas en
+> RPG_RT, para saber cómo deberían verse?
+
+So: on a map whose panorama takes the veil's layer, the clouds are left
+out —the map and its panorama, without clouds—, said in
+`degradations.json`; and the eight maps captured in RPG_RT for taro, next
+to ours. To Mulita, who found it.
+
 ## Log
 
 ### 2026-11-28, Mulita: found building the veil
@@ -62,3 +75,20 @@ Counted in the release built with the veil: 34 maps get a cloud veil,
 these eight keep the big picture. Until the converter learnt to leave
 them alone they lost the clouds altogether, which was a choice of what
 is seen made by nobody: it went back to what they were.
+
+### 2026-12-01, Hornero: taro met it playing
+
+taro reported it on 2026-12-01 on maps 8 (Schauerwald, arriving from
+Klennar's EV0023) and 12 (Gebirge2), with screenshots in
+`/shared/bug-reports-etc/vampires-dawn/` (`_004`, `_005`, and `_006`
+of map 10, where the veil plays), first as
+[`vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes`](vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes.md), now its duplicate:
+
+> no se ve nada más que la niebla.
+
+> Si paso esa pantalla de texto, _algo_ cambia y, luego de unos segundos,
+> la niebla toma su color correcto.
+
+The question above (Mulita's, 2026-11-28) is still taro's to answer; the
+second quote is new: after the box closes the clouds take their right
+colours, which the big picture's path should explain when this is taken.
