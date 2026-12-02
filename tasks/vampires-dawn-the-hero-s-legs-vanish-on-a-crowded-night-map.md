@@ -4,7 +4,7 @@ description: "On a night map with a blood trail along the road, the lower half o
 type: bug
 game: vampires-dawn
 status: doing
-assignee: taro
+assignee: aguara
 agents: [aguara]
 author: taro
 links:
@@ -83,6 +83,16 @@ least seen of all, and it gives the speed, the hero whole and the 14
 missing pieces); (2) merge the trail's reds instead (the trail goes
 brown); (3) leave the trail as objects, as today (the lag and the legs
 stay).
+
+### 2026-12-02, Hornero: (1), to Aguará for step 2
+
+taro, the same day:
+
+> omg. creo que sin el diff, ni podría darme cuenta que esos pixels
+> cambiaron, incluso haciendo zoom. vamos con (1)!
+
+So the 8 rare colours of the ground are merged (121 pixels, one or two
+steps), and the trail is baked as a group: step 2 of Aguará's plan.
 
 ## Log
 
