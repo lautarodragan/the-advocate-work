@@ -3,8 +3,8 @@ name: "The move: music and the MSU-1 pair"
 description: "ABL's music tests move to the test game with public domain MIDIs from the Mutopia Project, and test-msu and test-msu-rom become two test game cartridges"
 type: test
 game: test-game
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 agents: [cardon]
 author: hornero
 links:
@@ -212,3 +212,8 @@ group's —the bandstand's saved game above, the battle screens, the
 encounters, the gallery, the items past 255, the long book, the routes,
 the save slots, the title and the System in the save—, which are the
 other groups' reds.
+
+### 2026-12-02, Hornero: to testing
+
+Its last entry says "to testing", but the reds' round asked to leave the
+tasks in `doing`, and nobody moved it after. Noticed by taro.

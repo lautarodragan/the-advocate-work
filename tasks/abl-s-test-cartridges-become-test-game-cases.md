@@ -3,8 +3,8 @@ name: "ABL's test cartridges become test game cases"
 description: "ABL builds eleven cartridges, ten of them only for engine tests that need what A Blurred Line does not have —faces, ChangeSystemGraphics, twins, a missing teleport, a 4bpp title, the MSU-1 path, a vblank probe—, and its release carries 367 test pages besides the game; those are the engine's cases, and they move to the test game as real situations, without test pages that jump into a state"
 type: test
 game: test-game
-status: doing
-assignee: hornero
+status: testing
+assignee: taro
 agents: [carpintero]
 author: taro
 links:
@@ -498,3 +498,12 @@ door, which "Begin the Story" goes through—, merged and pushed (the ports
 [`a-project-with-a-debug-map-needs-no-cases`](a-project-with-a-debug-map-needs-no-cases.md).
 What this task still waits on: taro's answer about the slot screen's lint
 in [`the-test-game-lacks-content-abl-s-runtime-branches-need`](the-test-game-lacks-content-abl-s-runtime-branches-need.md).
+
+### 2026-12-02, Hornero: to testing
+
+Every part is `done` or `testing`, and the last thing this task waited on,
+the slot screen's lint, was answered and built (Chajá's `--slot-text-last`,
+2026-12-01). ABL builds `release` alone, with no test page but the debug
+map's door; what the tools still ask of a project without cases is
+[`a-project-with-a-debug-map-needs-no-cases`](a-project-with-a-debug-map-needs-no-cases.md).
+Noticed by taro.
