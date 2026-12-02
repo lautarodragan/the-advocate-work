@@ -3,8 +3,8 @@ name: "Vampires Dawn: the hero's legs vanish on Klennar at night"
 description: "On a night map with a blood trail along the road, the lower half of the hero's sprite is not drawn —a floating head— on some cells, coming and going as they walk, with a lot of lag"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: aguara
+status: testing
+assignee: taro
 agents: [aguara]
 author: taro
 links:
@@ -485,3 +485,20 @@ whose map 118 had a group of one; groups now need two members
 rebuilt with that— was running when this was cut, unchecked**; so were
 `just test`, `just lint`, the whole test game, ABL's `just tests`, `just
 boot` and `just space`: none run. Still `doing`.
+
+### 2026-12-02, Hornero: the rest of step 2, merged and delivered
+
+Aguará was cut off twice before the end of step 2; Hornero stopped her
+second build round and finished on the merged tree (the-advocate with
+`d537c91a`, the ports `3992aa43`): `just install advocate convert wally`,
+`just lint` green, the workspace's Rust 1306, the test game 1555 passed /
+50 skipped / 1 xfailed, the ports' `just boot` 228, ABL's `just tests` 666
+passed / 2 skipped; `just test` was red only because the vigil (map 69)
+names People3, EasyRPG's RTP file, and got the fair's exception
+(the-advocate `08e716c2`), then 31 passed. Every other game's ROM byte for
+byte the last delivery's, ABL's included (map 118's one-member group gone
+with `d537c91a`); Vampires Dawn's differs. The 121 against 363 pixels:
+363 = 3 x 121, the three frames of Klennar's ChipSet animation counted
+together; the captures' README says so now, and
+[`ground-lost-max-counts-each-animation-frame`](ground-lost-max-counts-each-animation-frame.md)
+is the draft for the limit. Delivered to `/shared/builds/vampires-dawn/`.
