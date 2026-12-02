@@ -336,3 +336,96 @@ taro, the same day:
 
 So: the blood baked as a group, measured first, and if map 6's VRAM does
 not hold it, the options to make room, for taro to choose. To Aguará.
+
+### 2026-12-02, Aguará: (a) measured: everything fits but 8 colours
+
+Taken again from the-advocate `e543d52e`, the ports `1c60d9a2`, this repo
+`01b391d9`; branches `aguara-blood` (nothing committed in the code repos
+yet). Measured on a scratch copy of Vampires Dawn with a cartridge of map 6
+alone, and a measuring patch of Wally that is not committed
+(`~/scratch/aguara/blood/measure-hack.patch`): the trail's pieces taken as
+decorations —painted into the map once— to see what they cost the
+background, and the rule for what is drawn past a cell with its
+"can go away" lifted, to see who it refuses.
+
+#### What baking the trail takes
+
+The 69 pieces the converter sees (`EV0118`-`EV0120` are past the RAM's 120
+and were not in the measure: three more pieces of the same CharSet, at most
+24 tiles and no colour):
+
+    map 6                       today            the trail baked
+    background tiles (8 bpp)      268   of 384     348   of 384
+    16x16 blocks                  362              395 drawn once; ~362 + 80 with both states
+    distinct colours              100              108
+    colours in CGRAM               96   of 96       96   of 96
+    colours merged                  6               14
+    layer above                   162 tiles, 1 palette, 80 merged    the same
+    drawn events                  115 (11 past the table of 104)    46
+    characters in the sprite bank  42               32
+    events through the cache      104, 17 slots     46, 18 slots, up to 14 on screen
+    sprite tiles                  384 of 384        384 of 384
+
+The layout is `VENTANA_ENCIMA` either way —the only one with 256 tiles for
+the layer above, which map 6's 162 need—, and its 384 background tiles hold
+the trail with 36 to spare. The blocks live in WRAM's table, not in VRAM.
+The sprite bank stays full because it is the layout's, not the characters':
+fewer characters do not make the six pictures (`Valnar1`… `klennar`, 256
+tiles) fit, they still need 256 sprite tiles more than the layout has.
+
+**What does not fit is colour.** The trail is 8 reds the map does not have
+(5-bit: (24,4,5), (20,3,4), (28,5,6), (30,6,8), (31,10,11), (31,14,15),
+(23,11,7), (18,8,3); 5,434 pixels in the 72 pieces), and the background's
+96 entries are full with 6 merged already. Adeleine makes room by merging 8
+of the ground's rarest colours into neighbours, one or two steps of 31 on
+one or two channels: **121 pixels of the map's 614,400**, scattered over 40
+cells, 46 of them on the well at (37, 52) and 22 on the wall's edge at
+(0, 1-3). The palette is the map's, so they move with the switch off too.
+Wally's rule for still events drawn into the background refuses exactly
+that —the same colours merged, or it stays an object: Zounds' capsule came
+out a shade off—, and the decorations' allows up to 1,024 pixels of ground
+only on a map that merged nothing before. Captures, today | baked | the
+pixels that moved, in `/shared/captures/2026-12-02-klennar-blood/`.
+
+#### Who is behind the pieces
+
+With "can go away" lifted, the rule for what is drawn past a cell still
+refused 36 of the 58 pieces it saw, "someone can stand behind it": event
+121 (`Extra2` walking toward the hero on page 1, hero's layer; page 2 on
+the layer below with **no graphic**) and event 46 (`chara07` on the hero's
+layer; pages 2 and 3 below, with no graphic). The rule counts the layer of
+every page, also of one that draws nothing; a page with no graphic draws
+nothing under the trail. So it is not a cost: the group counts only the
+pages that draw (and a route that dresses one keeps counting).
+
+#### The options to make room for 8 colours
+
+1. **Merge 8 of the ground's colours**, Adeleine's choice: the 121 pixels
+   above, one or two steps each. Everything else as RM2k: the trail whole,
+   with its 14 missing pieces, the hero whole, the lag gone.
+2. **Merge the trail's colours instead**: its three rarest shades are 41
+   pixels and give 3 entries; the other 5 would be its main reds drawn with
+   the ground's nearest browns, 4 to 13 steps away: a brown trail. No.
+3. **The message window's colours**, 15 entries of palette 0 every map
+   keeps: its reds (17,1,1), (21,2,1) and (24,0,0) match none of the
+   trail's, and the game's three Systems change them (`window_cgram`,
+   `_1`, `_2`): they cannot be lent.
+4. **The layer above's palette**: one palette, already merging 80 colours
+   into 16. Nothing to give.
+5. **The sprite banks, the rain's palette, the battle animation's slot**:
+   the objects' side —their own 128 colours and their own VRAM—; whatever
+   they free gives the background nothing. Today the rain is lent one
+   palette already.
+6. **Another layout**: not needed for the tiles, and none gives the
+   background colours.
+7. **Leave the trail as objects**: today's.
+
+**It needs something taro would see**, so this stops here, as the
+assignment says: option 1 costs 121 pixels of ground a step or two off.
+Recommendation: 1 —it is the only way the trail goes in, and the shift is
+the size the decorations already accept on maps that merged nothing—; then
+step 2, the group, as planned: members leave the table of rows (the
+console draws them as cells of the background written when the map is
+entered, after a battle, and when the page refresh changes the leader's
+page, through the substitutions' window rebuild), the three past the RAM
+painted with them as the painted pieces are.
