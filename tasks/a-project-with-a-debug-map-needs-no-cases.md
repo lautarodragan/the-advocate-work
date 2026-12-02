@@ -2,12 +2,13 @@
 name: "A project with a debug map needs no cases"
 description: "ABL's release carries no test page, but the tools still require [paths] cases, [cases] real_game and debug_map_entry, cases = \"all\" and a case JSON for page 0 and for the debug map's door; the tools could build the door from [debug] debug_map and start the real game with no page"
 type: refactor
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 agents: [carpintero]
 author: hornero
 links:
   found-in: [abl-s-release-test-pages-leave]
+  found: [a-new-map-s-own-switches-and-variables-are-not-swept, abl-s-suite-is-not-green-without-the-debug-map]
 ---
 
 Found by Carpintero on 2026-12-01, closing
@@ -160,3 +161,28 @@ frames.
   `abl-s-suite-is-not-green-without-the-debug-map`).
 * `test_debug_map.py` and the doors' goldens did not move;
   `debug-map-arrival` passes with the hero booted on the room.
+
+### 2026-12-02, Carpintero: to testing
+
+Commits: the-advocate `eeaec970`; the ports `75e4c90d` (the project and
+the harness), `9e68a32b` (the twelve goldens, alone), `32378e1e` (the
+comment on what fails without the map); the docs `80b4577`. No branch
+needed `main` merged: none of the three moved since `540cbbb2`,
+`150f32c1` and `1b31117`.
+
+Run, with this branch's tools (`just install-local .local-tools
+advocate`): `just test` 31 passed; `just lint` (with `SOUNDFONT`) green;
+`cargo test` of `ditto` 41, `rm2k-project` 47, `rm2k-snes-convert` 94 and
+`rm2k-snes-cartridge` 77, all passed; the test game's whole suite, 1543
+passed and 50 skipped; the ports' `just boot`, 221 passed; ABL's
+`just tests`, 666 passed and 2 skipped. The last commits after the
+install only reformatted and renamed a test helper's path: the binary the
+suites ran is not rebuilt from them.
+
+To install at merge: `just install advocate` (the converter, the
+cartridges and Ditto's dump are compiled into it); the harness is Python.
+
+Not verified: the clean delivery on the console or with its MSU-1 tracks
+—only its first frames in the emulator—, and "Begin the Story" with the
+debug map by hand: `test_debug_map.py` covers the arrival, the party and
+every door.
