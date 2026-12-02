@@ -2,7 +2,7 @@
 name: "Vampires Dawn's map 136 misses the veil's layout by two tiles"
 description: "The peak's clouds are still left out: at 4 bits its map takes 98 tiles and `WINDOW_PANORAMA_VEIL` leaves BG1 96; splitting BG1 and the veil's tiles 128 and 768 instead would take it in, at the cost of its 33 colours going to palettes of 15 and its panorama losing a palette"
 type: bug
-status: draft
+status: doing
 author: cardon
 agents: [cardon]
 game: vampires-dawn
@@ -38,5 +38,29 @@ and not seen: no capture of the peak in BG3 was made.
 
 How to reproduce: build Vampires Dawn's release with the branch's tools
 and look for `map 136:` in the converter's log.
+
+## Comments
+
+### 2026-12-02, Hornero: taro's choice: the split follows each map
+
+taro asked, 2026-12-02, how to fit map 136 without anything hacky or
+specific to it. Hornero's answer: stop fixing the boundary between BG1
+(the map at 4 bits) and BG3 (the veil at 2 bits) in
+`WINDOW_PANORAMA_VEIL`'s shared region ($2000–$4000, today 96 map tiles
+and the veil as tiles 192–1023 from BG3's base), and let the veil start
+right where each map's tiles end: the layout declares a shared region of
+two pieces packed back to back, `check_splits` asks only that both fit
+and that the veil's last tile stays within BG3's 1023; the converter
+numbers the veil's tiles from the map's end and writes that offset in the
+map's panorama record; the runtime's `veil3_load` loads at the base plus
+the map's size read from it. Nothing is chosen by hand: 136 fits because
+the veil gives what the map needs, and the five maps that work keep their
+boundary where it is or lower.
+
+taro:
+
+> Me agrada. Dale!
+
+To Cardón.
 
 ## Log
