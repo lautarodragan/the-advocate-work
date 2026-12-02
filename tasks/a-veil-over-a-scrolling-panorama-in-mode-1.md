@@ -9,6 +9,7 @@ agents: [cardon]
 author: taro
 links:
   relates: [vampires-dawn-clouds-over-a-panorama-still-hide-the-map, the-lossy-optimisations-offered-as-decisions]
+  found: [vampires-dawn-map-136-misses-the-veil-layout-by-two-tiles]
 ---
 
 taro, on 2026-12-01, after the clouds were left out of Vampires Dawn's
@@ -349,3 +350,93 @@ All five fit, so step 2 goes on. The tightest is the veil: 8 tiles to
 spare, and grouping fits it to 832 anyway (`fitted`). The map's 96
 leave 29 to 83. The real counts, from the conversion, follow when it is
 built.
+
+### 2026-12-01, Cardón: step 1, the real counts
+
+From Vampires Dawn's release built with the branch's tools (below), the
+converter's log: all five in `WINDOW_PANORAMA_VEIL`, with room.
+
+| map | sprites (≤ 256) | map at 4 bits, 64-byte units (≤ 48) | panorama (≤ 576) | veil, 2-bit (≤ 832) |
+|---|---|---|---|---|
+| 11 | 52 | 34 (68 tiles) | 576 of 862 distinct | 743 |
+| 12 | 116 | 29 (58) | 576 of 862 | 743 |
+| 121 | 128, the battle animation's box among them | 7 (14) | 576 of 1197 | 743 |
+| 134 | 52 | 34 (68) | 576 of 1196 | 743 |
+| 135 | 83 | 29 (58) | 576 of 1196 | 743 |
+
+`cloudsky` comes to 743 tiles at 2 bits without grouping (927 distinct
+cells before the colours; the mock-ups' 824 grouped harder), 12 colours of
+31. The panorama keeps 35 colours of 58 (Night1), 65 of 256
+(mountainpan) and 63 of 255 (valley), against 36, 69 and 72 today in mode
+3: the palette the veil takes. Bank 1, the tightest, keeps its 144 B;
+bank 0 2,866 B left of 2,939, far RAM 1,075 of 1,078 (`just space`).
+
+128 and 136 do not take it: 128 spends 243 units at 4 bits (and puts
+27,047 pixels on the wrong side of the hero flattened); 136 spends 49,
+one over —two 4-bit tiles—. The same bytes split 128 and 768 would take
+136 in, and its 33 colours would go to palettes of fifteen: a draft,
+[`vampires-dawn-map-136-misses-the-veil-layout-by-two-tiles`](vampires-dawn-map-136-misses-the-veil-layout-by-two-tiles.md).
+
+### 2026-12-01, Cardón: step 2, built
+
+On the-advocate's `cardon-mode1-veil` (`97087fb5`, `f118b96c`, `3f5f63a7`),
+the ports' (`f96fef70`) and the docs' (`1fca7d7`), from the commits of the
+assignment.
+
+#### What and where
+
+* **The layout**: `LAYOUT_PANORAMA_VEIL` in `rm2k-snes/mapdata/src/vram.rs`,
+  `WINDOW_PANORAMA_VEIL`, mode 5, the last of `LAYOUTS`, with a
+  `VeilPieces` field every layout has (`None` in the others), checked by
+  `check_splits`. The screens' bank (`convert/src/screens.rs`) follows
+  BG1's tiles through the veil's and the panorama's.
+* **Wally**: `Way::Veiled` and `Mode::Veiled` in
+  `background/panorama.rs`; `background/veiled.rs`, the conversion (the map
+  at 4 bits as `mode1.rs` does it, the panorama with `panorama::mode3` in
+  what the map leaves, the veil with `panorama::veil`, 2 bits in BG3's
+  palettes 4 to 7, its words in the background's); `veiled` and
+  `draw_converted` in `layers.rs`: tried on a map with a veil whose own
+  panorama goes mode 3, flattened or mode 1, before leaving the veil out.
+  Not with a holed veil or one past 512x256 (BG3's tilemap holds it whole,
+  no ring), `ChangePBG` pictures, pictures drawn into the panorama, past
+  `ABOVE_LOST_MAX`, or past the layout; the reason goes among the ways
+  tried, `veiled: …`. A baked, painted or black panorama is not tried:
+  those keep their way and leave the veil out.
+* **The converter**: `OwnPanorama::UnderVeil` in `pictures.rs`; the log
+  line "is its veil, drawn in BG3 …"; `degradations.json`'s
+  `picture-as-veil` with "in BG3, in mode 1: at 50 % where RM2k shows it at
+  60 %; at 2 bits, 12 colours of 31 in 743 tiles of 927 distinct; over every
+  sprite; and the map flattened under it at 4 bits, N pixels on the wrong
+  side of the hero".
+* **The emission**: the panorama record is mode 3's with flag bit 5 and the
+  veil's BG3SC/BG34NBA; `veil3_table` with the veil's LZ2 tiles and its
+  64x32 tilemap (past the veil's edges, more of it as a scroll a pixel off
+  would show it); `veil_bg3_maps`, `VEIL3_VRAM_TILES`, `VEIL3_VRAM_MAP`,
+  only in a cartridge with such a map.
+* **The runtime**, all under `veil_bg3_maps`: `veil_find`/`veil3_find`,
+  `veil3_load` (from `load_above`, after `pano_load`), `pano_ppu` (mode
+  1, TM $13, BG3's registers), `pano_vblank` (the veil's place to BG3's
+  scroll), `veil_blend` and `veil_hdma_build` (BG3 alone on the main screen,
+  $04/$13, math $44; the window's lines plain), `oam.s` (the objects a
+  priority step up, as in mode 1), and `tint.s` (`veil3_raw`: the veil's
+  entries 16-31 untinted; the panorama's, in the above's place, tinted).
+  **No BG3 priority bit**: up, the veil is alone on the main screen; down,
+  BG3 is off it. The battle's mosaic stays on BG1 and BG2: a veil up over
+  a battle's fade is not mosaicked —not seen, no map with both was played—.
+
+#### What the maps show
+
+`/shared/captures/2026-12-02-mode-1-veil/`, `sheet.png`: RPG_RT | today |
+after for the five, snes9x, the mock-ups' moment. After reads as RPG_RT:
+the clouds over everything, the hero under them, the panorama and the map
+showing through; the clouds band at 2 bits, softer than the mock-ups' 4
+palettes suggested since the blend halves them. Its `test-game/`: the haze's
+goldens, both cores.
+
+#### Byte for byte
+
+Built with the branch's tools at the ports' `4b26fd06`, against main's
+builds in the ports' checkout (tools of `8cfa3f74`): Book of Three, Desert
+Nightmare, Dooms 2, El Dorado, Frozen World, Sunset, Zounds' and A Blurred
+Line's releases identical, sha256; Vampires Dawn's differs, as it must.
+The test game's changes too: it has the haze now.
