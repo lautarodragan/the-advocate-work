@@ -4,7 +4,7 @@ description: "On a night map with a blood trail along the road, the lower half o
 type: bug
 game: vampires-dawn
 status: doing
-assignee: aguara
+assignee: taro
 agents: [aguara]
 author: taro
 links:
@@ -31,6 +31,41 @@ redrawn because it does not fit the 64x32 window. The lag and the cut
 hero would fit sprites past a line's 32 objects or 34 tiles —see
 [`vampires-dawn-characters-cut-on-crowded-lines`](vampires-dawn-characters-cut-on-crowded-lines.md)—,
 not measured.
+
+## Comments
+
+### 2026-12-02, Hornero: a question for taro: what to do with the blood
+
+Aguará's diagnosis is in the log, and taro's lead was right: the blood
+trail is 72 events (`EV0049`–`EV0120`, one page each, on switch 10, the
+graphic `dead people`, still), each drawn as a 32x32 object. With it on,
+`build_oam` goes from 132 to 219 of the frame's 262 lines and the game
+runs at 2.00 frames per tick (1.06 without); and the worst lines carry
+42–52 slivers against the PPU's 34, and the one dropped is the hero, at
+the front of the OAM. 11 pieces are not drawn at all (past the table of
+104) and 3 do not fit in RAM. The converter does not bake them: they are
+drawn past their cells to join up (80 cells touched), and the map's VRAM
+is full.
+
+Options:
+
+* **(a) Bake the blood as a group** —events with the same condition,
+  composed cell by cell and written when the map is entered—: back to
+  ~1.06, the hero whole, and the 14 missing pieces shown. Work in Wally
+  and the runtime's posed stills, and up to 80 new blocks on a map with
+  no room: measured first, and it may not fit; if something has to give,
+  it comes back here.
+* **(b) Make the frame cheaper without touching the blood** —the rain and
+  the walk over rows in `build_oam`, the draft
+  `build-oam-costs-a-third-of-the-frame-on-busy-maps`—: nothing seen
+  changes, but the legs stay cut.
+* **(c) The hero after the lower layer's objects in the OAM**: cheap, but
+  those events would cover the hero, in every game. Not recommended.
+* **(d) A patch of the game with fewer pieces**: the trail with gaps.
+
+**Recommendation: (a)**, starting by measuring whether it fits; it is the
+only one that fixes both and draws the trail as RM2k does. (b) is worth
+doing on its own anyway.
 
 ## Log
 
