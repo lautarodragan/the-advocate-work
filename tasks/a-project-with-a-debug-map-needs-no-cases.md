@@ -2,9 +2,9 @@
 name: "A project with a debug map needs no cases"
 description: "ABL's release carries no test page, but the tools still require [paths] cases, [cases] real_game and debug_map_entry, cases = \"all\" and a case JSON for page 0 and for the debug map's door; the tools could build the door from [debug] debug_map and start the real game with no page"
 type: refactor
-status: todo
-assignee: hornero
-agents: []
+status: doing
+assignee: carpintero
+agents: [carpintero]
 author: hornero
 links:
   found-in: [abl-s-release-test-pages-leave]
@@ -35,3 +35,20 @@ carries no cases: check that nothing of theirs changes byte for byte.
 From Carpintero's report. Promoted by Hornero: the tools' lines are named,
 the fix is not in doubt (what a project without cases needs is nothing),
 and nothing seen or heard changes.
+
+### 2026-12-02, Hornero: taken, to Carpintero
+
+taro, the same day:
+
+> Genial! Podes encarar esa tarea? Es simplemente eliminar esa restricción
+> innecesaria?
+
+Not only that: the door is ABL's content —`debug-map.json` is page 0's
+`Teleport [1000, 13, 9]` and two `ChangePartyMembers` (actor 10 out, 14
+in)—, so it needs a home first. The plan: with `[debug] debug_map` on, the
+tools set the game's start position (RM2k's own, in the map tree) to the
+debug map's arrival cell instead of a page 0 that teleports; the party
+change goes to an autostart page of map 1000 itself, in ABL's patch, run
+once on arrival; then `[paths] cases`, `[cases]` and `excluded_cases` are
+optional for a project with no cases, and ABL drops them and its two JSON
+files. To Carpintero, who found it.
