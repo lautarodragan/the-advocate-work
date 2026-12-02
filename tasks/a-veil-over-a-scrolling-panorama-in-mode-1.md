@@ -282,3 +282,70 @@ a map in the converter and the runtime for five small maps of one game
 (the eight of Mulita's survey, at most). On 128 I would not: flattening
 puts 27047 pixels on the wrong side of the hero, and its panorama only
 gains if the map gives up palettes it needs.
+
+### 2026-12-01, Cardón: step 1, the VRAM layout
+
+From the-advocate `8cfa3f74`, the ports `4b26fd06`, the docs `283401c`.
+The layouts are `vram.rs` in `rm2k-snes/mapdata` (`LAYOUTS`, in the order
+they are tried); a map that shows its panorama gets the first of its mode
+that holds its background, sprite, upper and panorama tiles
+(`panorama_layout`), and Wally picks the way among those
+(`convert_ways` in its `layers.rs`). The five maps go **mode 3** today
+—they draw nothing above the hero, 121's above-the-hero tiles lowered—
+in `VENTANA_PANORAMA`: BG1 the map at 8 bits, BG2 the panorama at 4.
+
+The constraints, besides the 64 KB: the OBJ base in steps of 16 KB, a
+background's tile base in steps of 8 KB, a tilemap in steps of 2 KB (the
+map's in 4 KB, `push_strips` masks eleven bits, and not at 0); a 4-bit
+BG2 tile number is ten bits from its base, and so is a 2-bit BG3's; the
+window at BG2 index 256 (one of `WINDOW_BASES`), outside the bytes
+$4000-$97FF the screens over the map overwrite (slot, actor choice, shop,
+items: `checks.rs` in `rm2k-snes-screens`), which have to be the BG1 bank
+and what comes right after it and is uploaded again with it on every
+return —the panorama's tiles, and now the veil's, from `load_above`—.
+
+The new layout, `WINDOW_PANORAMA_VEIL`, in bytes (VRAM words × 2):
+
+| bytes | size | what | register |
+|---|---|---|---|
+| $0000-$1FFF | 8 KB | the sprites, 256 4-bit tiles | OBJ base 0 |
+| $2000-$2FFF | 4 KB | BG1's tilemap, 64x32 | BG1SC $11 |
+| $3000-$3FFF | 4 KB | BG3's tilemap, 64x32: the veil, whole | BG3SC $19 |
+| $4000-$4BFF | 3 KB | BG1's tiles, the map flattened at 4 bits: 96 | BG1 base $4000 |
+| $4C00-$7FFF | 13 KB | BG3's tiles, the veil at 2 bits: 832, numbers 192 to 1023 | BG3 base $4000 |
+| $8000-$9FFF | 8 KB | the panorama, 256 4-bit tiles, numbers 0-255 | BG2 base $8000 |
+| $A000-$BFFF | 8 KB | the message window, 256 tiles, numbers 256-511 | |
+| $C000-$E7FF | 10 KB | the panorama, 320 more, numbers 512-831 | |
+| $E800-$EFFF | 2 KB | the window's tilemap, 32x32 | |
+| $F000-$FFFF | 4 KB | BG2's tilemap: the panorama's 64x32 ring | BG2SC $79 |
+
+Not a byte free. The panorama keeps today's 576 tiles and its two
+stretches; the bank the screens overwrite is $4000-$9FFF (the map's
+tiles, the veil's and the panorama's first stretch), as `VENTANA_PANORAMA`'s
+is $4000-$9FFF; the window and the four tilemaps are outside it. What the
+sprites hold is all the rest a map puts in VRAM: the characters, the
+battle animation's box, the small pictures, the timer, the rain. The
+upper layer is one blank tile at BG2's base, the panorama's tile 0, as in
+mode 3. The veil's tilemap is static: a 512x232 veil is 64x29 cells and
+fits it whole, so it is not a ring and is uploaded with the tiles.
+
+The colours: palette 0 the window, 1 the veil (BG3's 2-bit palettes 4 to
+7 are entries 16 to 31), 2 onward the map, the panorama in the last ones,
+as the mock-ups had them.
+
+Per map, against what it leaves (sprites and today's panorama from
+the release's log at the ports `4b26fd06`; the map at 4 bits and the
+veil from the mock-ups' conversion, through the same functions):
+
+| map | sprites (≤ 256) | map, 4-bit tiles (≤ 96) | panorama (≤ 576) | veil, 2-bit (≤ 832) | fits |
+|---|---|---|---|---|---|
+| 11 | 52 | 67 | 576 | 824 | yes |
+| 12 | 116 | 58 | 576 | 824 | yes |
+| 121 | 128, the battle animation's 64 among them | 13 | 576 | 824 | yes |
+| 134 | 52 | 67 | 576 | 824 | yes |
+| 135 | 83 | 58 | 576 | 824 | yes |
+
+All five fit, so step 2 goes on. The tightest is the veil: 8 tiles to
+spare, and grouping fits it to 832 anyway (`fitted`). The map's 96
+leave 29 to 83. The real counts, from the conversion, follow when it is
+built.
