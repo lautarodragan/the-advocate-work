@@ -2,8 +2,8 @@
 name: "ABL's suite is not green without the debug map"
 description: "advocate.toml says the suite does not depend on [debug] debug_map, but with it off two tests fail, on main too: the opening playthrough's golden was taken through the room's door, and map 1000's versioned patch is left over"
 type: bug
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [carpintero]
 author: carpintero
 links:
@@ -34,3 +34,15 @@ What to choose: whether the suite has to pass without the map (then the
 opening's golden needs one per path, or one path for both, and the patch
 check has to know the room may be out), or only with it, and the comment
 says so.
+
+### 2026-12-02, Hornero: taro's answer, to todo
+
+taro, the same day:
+
+> está bien que el mapa debug sea mandatorio para los tests
+
+So the suite does not have to pass without the debug map: what is left is
+to say so where it is read —`advocate.toml`'s comment on `debug_map`,
+which says the opposite today— and to make the harness refuse to run
+with `debug_map = false` with a message that says why, instead of two
+tests going red for reasons that look like bugs.

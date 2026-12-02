@@ -4,7 +4,7 @@ description: "On a night map with a blood trail along the road, the lower half o
 type: bug
 game: vampires-dawn
 status: doing
-assignee: taro
+assignee: aguara
 agents: [aguara]
 author: taro
 links:
@@ -326,3 +326,13 @@ Scripts, all in `~/scratch/aguara/klennar/py/`: `klennar.py` (frames per
 tick and the over counters, either core), `lines.py` (slivers per line and
 who loses them), `prof.py` (the profiler's buckets), `rows.py` (rows the
 walk meets), `pages.py` (a map's pages).
+
+### 2026-12-02, Hornero: (a), and the map's VRAM options; to Aguará
+
+taro, the same day:
+
+> vamos con (a), como sugeris, para la sangre. busquemos qué opciones
+> tenemos en ese mapa para acomodar la vram, si hace falta.
+
+So: the blood baked as a group, measured first, and if map 6's VRAM does
+not hold it, the options to make room, for taro to choose. To Aguará.
