@@ -456,3 +456,10 @@ console draws them as cells of the background written when the map is
 entered, after a battle, and when the page refresh changes the leader's
 page, through the substitutions' window rebuild), the three past the RAM
 painted with them as the painted pieces are.
+
+### 2026-12-02, Aguará: step 2 taken
+
+From the-advocate `e543d52e`, the ports `1c60d9a2`, the docs `e8fd423`,
+this repo `c2c8596f`; branches `aguara-blood` in the three code repos, in
+`~/scratch/aguara/blood/`. The measuring patch is not applied: the
+worktrees start clean.
