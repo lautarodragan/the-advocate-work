@@ -2,7 +2,7 @@
 name: "Vampires Dawn: clouds over a panorama still hide the map"
 description: "Eight maps drift the same translucent clouds as Tradan over a panorama of their own; the veil cannot go there —the panorama takes its layer—, so the clouds stay a big picture and the map is not seen: only clouds, still"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: mulita
 agents: [mulita]
@@ -320,3 +320,10 @@ The book: "What a veil does not model" (which ways keep the veil and
 why, map 8 among the veils: 35 of them, seven left out), "What large
 pictures do not model" and Vampires Dawn's page (seven maps without
 clouds) say it.
+
+### 2026-12-02, Hornero: done, by taro on the FX Pak
+
+taro, on the console:
+
+> creo que podemos cerrar estas dos. lo acabo de probar en el fxpak y se
+> veían bien.

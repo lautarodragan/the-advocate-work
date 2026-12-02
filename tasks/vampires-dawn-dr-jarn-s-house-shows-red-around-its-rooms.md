@@ -3,7 +3,7 @@ name: "Vampires Dawn: Dr. Jarn's house shows red around its rooms"
 description: "Inside Dr. Jarn's house (map 7), where the painkiller is given at the start, what lies between the rooms is drawn solid red, and a few columns cut the roofs black"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 agents: [aguara]
 author: taro
@@ -237,3 +237,10 @@ passed / 2 skipped; every other game's ROM byte for byte the last
 delivery's, Vampires Dawn's not (this and the clouds). Delivered to
 `/shared/builds/vampires-dawn/`. Map 7 not looked at in the port by
 Hornero: that is taro's, playing it.
+
+### 2026-12-02, Hornero: done, by taro on the FX Pak
+
+taro, on the console:
+
+> creo que podemos cerrar estas dos. lo acabo de probar en el fxpak y se
+> veían bien.
