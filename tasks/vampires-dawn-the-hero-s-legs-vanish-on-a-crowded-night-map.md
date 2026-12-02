@@ -4,7 +4,7 @@ description: "On a night map with a blood trail along the road, the lower half o
 type: bug
 game: vampires-dawn
 status: doing
-assignee: aguara
+assignee: taro
 agents: [aguara]
 author: taro
 links:
@@ -66,6 +66,23 @@ Options:
 **Recommendation: (a)**, starting by measuring whether it fits; it is the
 only one that fixes both and draws the trail as RM2k does. (b) is worth
 doing on its own anyway.
+
+### 2026-12-02, Hornero: a question for taro: 121 pixels of ground
+
+Aguará measured (a) in the log: baking the trail fits map 6's tiles (268
+to 348 of 384, the same layout), the drawn events go from 115 to 46, and
+the only thing that does not fit is colour: the trail brings 8 reds the
+map does not have, and the background's CGRAM is full (96 of 96). Making
+room by merging 8 rare colours of the ground moves **121 pixels of the
+map's 614,400 by one or two steps of 31** —on the map's palette, so with
+the switch off too—. Captures, today | baked | the pixels that moved,
+zoomed: `/shared/captures/2026-12-02-klennar-blood/`.
+
+Options: **(1)** accept those 121 pixels (recommended: they are the
+least seen of all, and it gives the speed, the hero whole and the 14
+missing pieces); (2) merge the trail's reds instead (the trail goes
+brown); (3) leave the trail as objects, as today (the lag and the legs
+stay).
 
 ## Log
 
