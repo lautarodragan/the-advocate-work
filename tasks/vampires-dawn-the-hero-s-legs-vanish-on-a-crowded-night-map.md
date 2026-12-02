@@ -463,3 +463,24 @@ From the-advocate `e543d52e`, the ports `1c60d9a2`, the docs `e8fd423`,
 this repo `c2c8596f`; branches `aguara-blood` in the three code repos, in
 `~/scratch/aguara/blood/`. The measuring patch is not applied: the
 worktrees start clean.
+
+### 2026-12-02, Aguará: step 2, the trail as a group (cut short)
+
+Branches `aguara-blood`: the-advocate `e0c6edc9`, `9d30fdd1`, `d537c91a`;
+the ports `3992aa43`; the docs `453b7a0`. `group` in Wally, `group_table`
+in mapdata, `group_find/enter/refresh/sync` in `posed.s`; VD takes
+`baked_events = [6]`. Klennar: 72 events one group, 80 cells, leader
+`EV0049`, the 3 past the RAM drawn with it; the same 8 ground merges as
+step 1 (the log tallies 363 pixels, step 1's diff 121: not reconciled).
+Walk of 304 ticks: 1.02 frames a tick with and without switch 10, 0
+frames over 34 slivers (main: 2.00 and over). Tests red on main's tools,
+green on these: VD's `test_vampires_dawn_klennar_blood.py` (7), the test
+game's `test_vigil.py` (10, map 69, both cores). Captures in
+`/shared/captures/2026-12-02-klennar-blood/` (no RPG_RT).
+
+Byte for byte against main, first round: every game the same but ABL,
+whose map 118 had a group of one; groups now need two members
+(`d537c91a`). **The second round —ABL, every game and the test game
+rebuilt with that— was running when this was cut, unchecked**; so were
+`just test`, `just lint`, the whole test game, ABL's `just tests`, `just
+boot` and `just space`: none run. Still `doing`.
