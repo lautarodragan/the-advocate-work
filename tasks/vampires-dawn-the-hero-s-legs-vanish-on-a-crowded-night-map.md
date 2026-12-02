@@ -68,3 +68,40 @@ taro, the same day:
 So with switch 10 on (the blood trail's night) Klennar runs at half
 speed. To Aguará: measure it with and without the switch, find what the
 frame spends, and whether it is what cuts the hero's legs too.
+
+### 2026-12-02, Aguará: taken; taro's lead
+
+Taken from the-advocate `540cbbb2`, the ports `150f32c1`, this repo
+`deb92c8c`; branches `aguara-klennar` (measuring only, nothing to merge
+in the code repos).
+
+taro's lead, as Hornero relayed it while this was starting (their words
+reached me only through Hornero's English): taro suspects **the blood
+itself** —a lot of events, each drawn as an object—, and turning switch 10
+on and off from the debug screen is enough to see the difference. Asked
+with it: count the trail's events, how many fall on screen and on one line
+at once, what drawing them costs per frame, and whether those cells could
+be drawn into the background instead —they stand still—, and why the
+converter does not do it on map 6 today.
+
+### 2026-12-02, Aguará: half speed reproduced
+
+`release` of the ports' `vampires-dawn/` built from main with the global
+tools (the-advocate `540cbbb2`); snes9x through the ports' `games.py`
+`Session`: the title, `until_control` from the game's start, then switch
+10 written in the bitmap with `refresh` = 1 —as `choose_the_case` writes
+a variable— and `go_to_map(6, 19, 38)`, next to the trail's bend. 60
+ticks to settle, then 304 ticks of a fixed walk (left 48, right 48, left
+48, right 48, down 24, up 24, right 32, left 32) holding one direction per
+tick, frames counted one by one until `ticks` moves. Both walks visit the
+same cells tick for tick (same trace), with no message open.
+
+    switch 10   ticks   frames   frames/tick   histogram           lost_frames   time over   range over
+    off          304     323      1.06         1: 288, 2: 15, 5: 1      19             0          0
+    on           304     609      2.00         2: 293, 1: 5, 3: 6      255 (sat.)     609          0
+
+"time over" and "range over" are the debug screen's counters
+(`dbg_time_over`, `dbg_range_over`: frames whose `STAT77` had the flag).
+With the blood **every** frame goes past the 34 slivers of a line, and
+no frame past the 32 objects. So taro's Mesen count holds: one lag frame
+per played frame.
