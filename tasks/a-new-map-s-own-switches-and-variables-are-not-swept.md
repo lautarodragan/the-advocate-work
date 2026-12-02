@@ -2,8 +2,8 @@
 name: "A new map's own switches and variables are not swept"
 description: "The event compiler gives slots to the variables and sizes the switch table from every map of the dump, not from the project's new maps: a switch or a variable only a new map names —a debug map's— is past the table or has no slot, and the event that names it in a condition is left out"
 type: bug
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [carpintero]
 author: carpintero
 links:
@@ -40,3 +40,10 @@ What to do: sweep the new maps too —the project's `map_files` the
 converter already hands the compiler—. It can move a cartridge whose new
 map names something the game does not: Zounds' ROM has to be compared
 byte for byte before and after.
+
+### 2026-12-02, Hornero: promoted to todo
+
+Promoted by Hornero: verified (the degradation's line, the file and the
+function named), the fix is not in doubt —sweep the project's new maps
+with the dump's—, and nothing seen or heard changes in any cartridge
+today.
