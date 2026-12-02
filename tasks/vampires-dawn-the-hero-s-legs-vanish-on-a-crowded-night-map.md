@@ -3,9 +3,9 @@ name: "Vampires Dawn: the hero's legs vanish on Klennar at night"
 description: "On a night map with a blood trail along the road, the lower half of the hero's sprite is not drawn —a floating head— on some cells, coming and going as they walk, with a lot of lag"
 type: bug
 game: vampires-dawn
-status: draft
-assignee: hornero
-agents: []
+status: doing
+assignee: aguara
+agents: [aguara]
 author: taro
 links:
   relates: [vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes]
@@ -55,3 +55,16 @@ the 64x32 window. Both drafts are best looked at together.
 
 taro corrected it: the opaque fog is on map 8, Schauerwald
 ([`vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes`](vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes.md)), not on Klennar. This one is Klennar's alone.
+
+### 2026-12-02, Hornero: the lag measured by taro; to Aguará
+
+taro, the same day:
+
+> Podés probar el mapa de Vampires Dawn, Klennar, con y sin la sangre
+> (switch 10)? Con la sangre, tengo 1 frame de lag por cada frame jugable,
+> medido por Mesen. (Es decir, frames totales = frames lag * 2, en ese
+> mapa).
+
+So with switch 10 on (the blood trail's night) Klennar runs at half
+speed. To Aguará: measure it with and without the switch, find what the
+frame spends, and whether it is what cuts the hero's legs too.
