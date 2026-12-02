@@ -105,3 +105,71 @@ same cells tick for tick (same trace), with no message open.
 With the blood **every** frame goes past the 34 slivers of a line, and
 no frame past the 32 objects. So taro's Mesen count holds: one lag frame
 per played frame.
+
+### 2026-12-02, Aguará: the trail, and why the hero is not drawn
+
+#### What switch 10 turns on
+
+Read in the ports' `vampires-dawn/data/maps/Map0006.json`: **72 events,
+`EV0049` to `EV0120`, one page each, conditioned on switch 10 alone**,
+CharSet `dead people` index 0, "fixed graphic" (animation type 4), on the
+layer below the hero, no move route, no parallel or autostart page. Five
+(`EV0049`-`EV0053`) are touch pages of 3-9 commands; the other 67 have
+none. Seven poses of the CharSet are used, the pieces of the trail
+(horizontal, vertical, corners). Besides them switch 10 only gives
+`EV0001`, `EV0022` and `EV0023` another touch page. So the trail is
+nothing but 72 still drawings.
+
+Of the 72, `EV0107`-`EV0117` are past the console's table of 104 drawn
+events and are not drawn, and `EV0118`-`EV0120` are past the RAM's 120
+and are not there at all (the converter's two warnings).
+
+#### Objects per line
+
+With `tests/objects_per_line.py`'s rules (`ppu_objects.py`, bsnes's
+`fetch`: the first 32 objects in range of a line, fetched **from the last
+one back**, 34 slivers), reading the OAM after every tick of a walk on row
+38 near the bend (script in `~/scratch/aguara/klennar/py/lines.py`):
+
+    switch 10   32x32 objects on screen   worst line, slivers / objects   lines past 34
+    off              3-7                         8-20 / 2-8                    none
+    on              15-22                       42-52 / 11-17                  every tick
+
+The 8x8 objects are the rain's drops, 30-56 of them in both; without them
+the worst line with the blood is still 42-48 slivers. Every event is a
+32x32 object —4 slivers on each of its 32 lines— though a trail piece
+draws 6 to 22 of those lines, and a row of the trail puts 9 to 16 of them
+side by side.
+
+**Who loses the slivers is the hero**: `build_oam` sorts by layer and Y,
+so the hero, on the layer above, goes before every blood piece (OAM index
+0-4 in the walk) and the drops go last; the PPU fetches from the last back
+and stops at 34, so the first ones —the hero— are the ones left out. In
+the walk the hero loses slivers on all 32 of its lines on most ticks, and
+the whole sprite on many: in snes9x the hero is not drawn at all at (19,
+38). Where only the row below the hero has trail, only the hero's lower
+half goes past —taro's capture: the head floats—; that it comes and goes
+while walking is the camera bringing rows of the trail in and out. The
+debug screen's counters agree: time over on every frame, range over on
+none. **So the legs are the blood, through the 34 slivers, not the lag**
+—the OAM is built whole every tick; what cuts it is the PPU—.
+
+#### Why the converter does not draw the trail into the background
+
+VD's `advocate.toml` has no `baked_events`. With `baked_events = [6]` in a
+scratch copy (not committed) the converter says, for every one of the 58
+trail events it drew:
+
+    58 event(s) stay objects, it is drawn past its cell and can go away: 49 … 106
+
+Each piece of the trail draws past its 16x16 cell —the vertical piece is
+the whole 32 lines of its frame, 16 above the cell; the horizontal one
+24 pixels wide, 4 into each side— so that the pieces join, and the nudge
+(2 px) cannot pull them in. Wally's `posed::spill` draws a still event's
+overflow into the cells around it **once**, so it refuses an event that
+can go away (`always_there`): the overflow would stay on the cells after
+it left. The trail goes away with switch 10 off.
+
+What the overflow touches, measured on the CharSet: the 72 pieces draw on
+**80 cells**, their own 72 and **8 more**; every other cell a piece spills
+onto is another piece's.
