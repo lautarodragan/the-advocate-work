@@ -173,3 +173,56 @@ it left. The trail goes away with switch 10 off.
 What the overflow touches, measured on the CharSet: the 72 pieces draw on
 **80 cells**, their own 72 and **8 more**; every other cell a piece spills
 onto is another piece's.
+
+### 2026-12-02, Aguará: what the frame spends
+
+A line profiler, measurement only and not committed (the one of
+[`abl-lazer-teeth-s-rock-lags`](abl-lazer-teeth-s-rock-lags.md)): a
+`jsl` at each boundary of the main loop reads `OPVCT` and adds the
+scanlines since the previous mark to its bucket; its marks are put in a
+scratch worktree of the-advocate by
+`~/scratch/aguara/klennar/prof/addprof.py`, installed with `just
+install-local .local-tools advocate` there, and `release` rebuilt with
+that PATH. The same walk as above, lines per tick (a frame is 262; each
+mark costs about a line, ~17 per tick):
+
+    bucket                                   switch 10 off    on
+    wait_vblank (idle)                            48         179
+    read_pad, flush_video, fade_tick              14          14
+    map_events (refresh, parallels)               23          21
+    animate_still, move_events                     6           6
+    move_hero .. events_tick .. flash_tick        16          16
+    rain_tick                                     21          21
+    animate_hero, camera, stream_map, pano         9           9
+    message_tick                                   2           2
+    build_oam                                    132         219
+    the loop's end (ticks, anim_tick)              5           5
+    count_lost (package_idle_l)                   13          36
+    in all, per tick                             287         526
+    frames per tick                              1.10        2.01
+
+**The whole difference is `build_oam`: +87 lines.** Everything else
+is the same to the line, also the event interpreter: the trail has no
+parallel or autostart page and no route. Without the idle and
+`package_idle_l` —which takes what is left of the frame for the sound
+effects waiting to upload—, the work is ~226 lines with the switch off and
+~311 with it on: past the 262 of a frame, so every tick takes two.
+
+Inside `build_oam`, with the switch off (marks inside it; the per-row
+marks inflate the walk, so only the fixed parts are given): `clear_oam` 6,
+`cache_age` 3.5, timer/pictures/animation 2.3, the hero 1.5,
+**`rain_oam` 48**, `flush_high` 2.4; the rest, ~68 off and ~155 on, is
+the walk over the rows and `place_npc`. The rows the walk meets per tick,
+read off `npc_buf` (`objects_per_line.drawn_rows`):
+
+    switch 10    rows drawn    past the X test (reach place_npc)    on screen
+    off             43                 17.5                            3.6
+    on             101                 63.8                           16.4
+
+So the trail's 58 drawn rows cost ~87 lines a tick, ~1.9 per row that
+passes the X test: most of the trail stands in the 16 columns the screen
+shows, so the X test lets three of four through to `place_npc`, which
+then throws most of them out by Y. The cache's uploads are not it:
+`flush_video`, where they land, is 10 lines either way, and `cache_age`
+3.5. The rain is the other big piece, in both: `rain_tick` 21 and
+`rain_oam` 48, ~70 lines for its ~50 drops (two objects each).
