@@ -1,0 +1,36 @@
+---
+name: "ABL's suite is not green without the debug map"
+description: "advocate.toml says the suite does not depend on [debug] debug_map, but with it off two tests fail, on main too: the opening playthrough's golden was taken through the room's door, and map 1000's versioned patch is left over"
+type: bug
+status: draft
+assignee: taro
+agents: [carpintero]
+author: carpintero
+links:
+  found-in: [a-project-with-a-debug-map-needs-no-cases]
+---
+
+Seen by Carpintero on 2026-12-02, building A Blurred Line with
+`debug_map = false` (the clean delivery) to check
+`a-project-with-a-debug-map-needs-no-cases`. Measured on the ports at
+`150f32c1` with main's tools (the-advocate `540cbbb2`), and the same on
+that task's branch:
+
+* `tests/abl/test_playthrough_golden.py::test_the_opening_ends_with_kersh_in_the_linkage_block`:
+  milestone `kersh-takes-control` differs from its golden in 87% of the
+  pixels (cap 15%). The golden was taken with the debug map, where the
+  opening crosses the room's first door; without it the test boots onto
+  map 4, and the screen at that milestone is a shade lighter.
+* `tests/tooling/test_patches.py::test_the_versioned_patches_are_what_the_converter_decides`:
+  "map 1000 has a versioned patch and none of the built cartridges
+  converts it" —the room leaves the cartridge, its auto patch stays—.
+
+To reproduce: a ports worktree, `debug_map = false` in
+`abl/advocate.toml`, `just cartridges` and those two tests.
+
+`advocate.toml`'s comment on `debug_map` says the suite does not depend on
+the value; no test builds the clean delivery, so nothing ever ran this.
+What to choose: whether the suite has to pass without the map (then the
+opening's golden needs one per path, or one path for both, and the patch
+check has to know the room may be out), or only with it, and the comment
+says so.
