@@ -9,6 +9,7 @@ agents: [aguara]
 author: taro
 links:
   relates: [vampires-dawn-schauerwald-s-fog-covers-everything-until-the-box-closes]
+  found: [ground-lost-max-counts-each-animation-frame]
 ---
 
 taro, on 2026-12-01, with `vampires-dawn_002.png` and `_003.png` in
