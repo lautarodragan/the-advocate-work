@@ -3,8 +3,8 @@ name: "A veil over a scrolling panorama, in mode 1"
 description: "A converter way for a map with a panorama of its own and a veil picture: mode 1 with the map flattened in BG1 at 4 bits, the panorama in BG2 at 4, and the veil in BG3 at 2 with BG3's priority and colour math at half; first mock-ups and the measure of what each map loses"
 type: research
 game: vampires-dawn
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 agents: [cardon]
 author: taro
 links:
@@ -440,3 +440,51 @@ builds in the ports' checkout (tools of `8cfa3f74`): Book of Three, Desert
 Nightmare, Dooms 2, El Dorado, Frozen World, Sunset, Zounds' and A Blurred
 Line's releases identical, sha256; Vampires Dawn's differs, as it must.
 The test game's changes too: it has the haze now.
+
+#### The crossings, and a bug on the way
+
+Hornero handed me
+[`vampires-dawn-gebirge-shows-only-its-panorama`](vampires-dawn-gebirge-shows-only-its-panorama.md)
+midway: a veil up left its main screen in TM on the next map. Fixed in
+`veil_clear`, its own commit (`17b49b1e`), and logged there. The
+mode-1 veil's crossings go through it or through `pano_ppu`: veil in BG2
+→ veil in BG3 (Schauerwald → Gebirge, now), veil in BG3 → mode 3
+(`PANO_WAS1`), any veil → no veil. With the fix Zounds' ROM changes too
+(it has a veil, map 30); the other six games' and A Blurred Line's are
+still main's, measured again after it.
+
+#### What was run, last, on the branches as they are
+
+* the-advocate: `just test` 31 passed; `just lint` (`SOUNDFONT` FluidR3)
+  green, rustfmt, clippy and Goombario over the test game's ten
+  cartridges; `just crate-test` wally 117, mapdata 107, convert 93 passed;
+  the whole test game 1543 passed, 50 skipped, 1 xfailed.
+* the ports: `just boot` 221 passed; A Blurred Line's `just tests` 666
+  passed, 2 skipped, its `abl.sfc` byte for byte main's;
+  `test_vampires_dawn_clouds_over_a_panorama.py` 10 passed (snes9x only,
+  as the file is).
+
+Red once each, before the change: the haze's test (3 failed, main's
+tools); Vampires Dawn's (6 failed on main's build); Wally's `whole_map`
+case only exists with mode 5's layouts, which main's request refuses.
+
+#### Not verified
+
+* A battle on such a map: the mosaic of the fade stays on BG1 and BG2, so
+  the veil, on the main screen, would not be mosaicked. No map with both
+  was played.
+* A map whose sprites pass the layout's 256: the way is chosen on the
+  background alone, and such a map would reach the fusion with a layout
+  it cannot fit. None of the five is near (128 at most).
+* A save and a load on such a map, a big picture over it, the pause
+  menu's screens over it (the slot screen's and the menu's returns go
+  through `load_above`, read from the code, not played); bsnes for
+  Vampires Dawn (its test is snes9x's); the FX Pak.
+* The patches (`rm2k-snes-patches`) carry the panorama's decision but not
+  the veil's colours in BG3: nothing of the veil goes there.
+
+#### To install at merge
+
+`just install advocate convert wally` —the runtime changed too, which goes
+with the checkout `advocate` is installed from—. The goldens of the haze
+are new (test-game `3f5f63a7`); none moved.
