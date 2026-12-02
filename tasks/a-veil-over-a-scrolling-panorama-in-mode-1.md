@@ -3,7 +3,7 @@ name: "A veil over a scrolling panorama, in mode 1"
 description: "A converter way for a map with a panorama of its own and a veil picture: mode 1 with the map flattened in BG1 at 4 bits, the panorama in BG2 at 4, and the veil in BG3 at 2 with BG3's priority and colour math at half; first mock-ups and the measure of what each map loses"
 type: research
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 agents: [cardon]
 author: taro
@@ -488,3 +488,9 @@ case only exists with mode 5's layouts, which main's request refuses.
 `just install advocate convert wally` —the runtime changed too, which goes
 with the checkout `advocate` is installed from—. The goldens of the haze
 are new (test-game `3f5f63a7`); none moved.
+
+### 2026-12-02, Hornero: done, by taro
+
+taro, the same day:
+
+> estas pueden pasar a done
