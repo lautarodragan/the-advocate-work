@@ -3,7 +3,7 @@ name: "Vampires Dawn: Gebirge shows only its panorama"
 description: "On the build of 2026-12-01, with the clouds left out of the maps whose panorama takes the veil's layer, taro arriving on map 11 (Gebirge) by playing sees the panorama and nothing else; Mulita's capture of the same map, from a new game started at its door, shows the map"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 agents: [cardon]
 author: taro
@@ -102,3 +102,9 @@ The mode-1 veil's crossings: veil in BG2 → veil in BG3 (10 → 11), veil in
 BG3 → mode 3 (`PANO_WAS1`, TM written), veil → no veil (this fix), all
 through `pano_ppu` or `veil_clear`. Zounds' ROM changes with the fix: it
 has a veil (map 30), so `veil.s` is assembled there.
+
+### 2026-12-02, Hornero: done, by taro
+
+taro, the same day:
+
+> estas pueden pasar a done

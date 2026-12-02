@@ -3,7 +3,7 @@ name: "The debug screen takes half a second per step"
 description: "Each step that changes the debug screen's list shows whole some 30 to 42 frames after the press, measured in the suite's snes9x, and taro feels the lag on every input; in Mednafen and on the FX Pak each letter its font cache misses is also a seek in the .msu, not measured"
 type: optimization
 game: advocate
-status: testing
+status: done
 author: hornero
 assignee: taro
 agents: [Mulita]
@@ -619,3 +619,10 @@ counts seeks on bsnes, where they are instant, and not their time.
 
 **To install when merging**: `just install advocate`. Every game's `.msu`
 changes with its `.sfc`: they go together.
+
+### 2026-12-02, Hornero: done, by taro on the FX Pak
+
+taro, the same day:
+
+> the-debug-screen-takes-half-a-second-per-step también ya está, y anda
+> muy aceptable en el fxpak
