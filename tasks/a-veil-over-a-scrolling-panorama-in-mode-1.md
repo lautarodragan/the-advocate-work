@@ -4,7 +4,7 @@ description: "A converter way for a map with a panorama of its own and a veil pi
 type: research
 game: vampires-dawn
 status: doing
-assignee: taro
+assignee: cardon
 agents: [cardon]
 author: taro
 links:
@@ -65,6 +65,23 @@ Options:
 margin not yet laid out, for five maps of one game whose clouds are
 already a stated degradation; it fits better as one of the decisions the
 build offers than as one more fixed rule.
+
+### 2026-12-01, Hornero: (a), in two steps, to Cardón
+
+taro answered in the chat, 2026-12-01, after looking at the mock-ups:
+
+> vi los mocks! se ven muy bien. es cierto que hay bandas en los grises,
+> pero en una tv real o en el emu con filtros seguro casi no se note,
+> sumado al movimiento del velo, el panorama y la cámara.
+>
+> y esos números son muy alentadores!
+
+and, to Hornero's (a) in two steps —first the real VRAM layout of the five
+maps, and only if it fits, build it with a test game map—:
+
+> dale 😁
+
+To Cardón, who made the mock-ups.
 
 ## Log
 
