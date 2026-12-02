@@ -65,3 +65,11 @@ red (`a_second_client_is_kept_out`, `boot_checks_the_file_first`,
 `put_and_get_round_trip_under_advocate` went red in the whole workspace's
 `cargo test` while the test game's suite ran beside it; `cargo test -p
 fxpak` alone, right after, passed all of `pty.rs`.
+
+### 2026-12-02, Hornero: five more, under the mode 1 veil's verify
+
+`a_second_client_is_kept_out`, `a_transfer_cut_halfway_is_reported_and_drained`,
+`an_empty_file_comes_back_empty_and_the_port_is_freed`,
+`nothing_is_written_outside_advocate` and `poke_writes_only_the_roms_copy`
+red in the workspace's `cargo test` beside the test game's suite; `cargo
+test -p fxpak` alone right after: all green.
