@@ -226,3 +226,68 @@ then throws most of them out by Y. The cache's uploads are not it:
 `flush_video`, where they land, is 10 lines either way, and `cache_age`
 3.5. The rain is the other big piece, in both: `rain_tick` 21 and
 `rain_oam` 48, ~70 lines for its ~50 drops (two objects each).
+
+### 2026-12-02, Aguará: whether the trail could go into the background, and the fixes
+
+#### Measured
+
+* **bsnes gives the same as snes9x**: 1.06 and 2.00 frames per tick, time
+  over on every frame with the blood, same walk.
+* **Switch 10 never changes on map 6.** It is turned on by map 4's
+  `EV0018`, off by map 7's `EV0017` and `EV0018`, and by map 69's reset
+  of switches 1-1641; no command of map 6 and no common event writes it.
+  So on Klennar the trail is there or not for the whole visit: it "can go
+  away" only between visits.
+* **Even always there it would not go into the background today.** In a
+  scratch copy of `data/` with the 72 pages' switch condition taken off
+  and `baked_events = [6]` (neither committed), the converter still left
+  all 58 drawn ones as objects: 36 because "someone can stand behind what
+  it draws past its cell" —an `AnyEvent` stander, an event on the layer
+  below or the hero's, could be on the cell a piece spills onto— and 22
+  because "drawn into the background they move its colours or its tiles
+  past the layouts": map 6's VRAM is already full (its sprite bank takes
+  384 of 384 tiles, and its six pictures fit no layout).
+
+#### The fixes seen
+
+1. **Draw the trail into the background**, as a group: 72 events with the
+   same one-page condition and no commands that move them, whose drawings
+   are composed cell by cell —80 cells, 8 beyond their own— and written
+   when the map is entered with the switch on. It removes the 87 lines
+   (Klennar back to ~1.06 frames per tick, as with the switch off), the
+   blood's slivers (the hero is drawn whole), and the 11 pieces that are
+   not drawn today for lack of rows (`EV0107`-`EV0117`); the 3 with no row
+   at all (`EV0118`-`EV0120`) would need the converter to bake them without
+   one. Cost: Wally (a rule for events whose page cannot change on the
+   map, the composition of a group, and lifting `always_there` for it),
+   `posed.s` writing the spill cells too, and up to 80 new 16x16 blocks
+   in a map whose background measured 22 pieces past its layouts: **it
+   may not fit**, and what has to give is taro's to say. Nothing seen
+   changes if it fits, except the pieces that appear.
+2. **A cheaper frame without touching the trail**: the work with the blood
+   is ~311 lines and has to come under 262 with room, so ~60 lines. The
+   trail's own ~87 are the walk over 58 more rows (~1.9 lines each that
+   passes the X test); the rain is ~70 (`rain_tick` 21, `rain_oam` 48) on
+   both. Halving the rain's and some of the walk's would get there, in
+   general code —the draft
+   [`build-oam-costs-a-third-of-the-frame-on-busy-maps`](build-oam-costs-a-third-of-the-frame-on-busy-maps.md)
+   is the walk's—; nothing seen changes, but **it does not give the hero
+   his legs back**: the 34 slivers are the PPU's.
+3. **The legs alone**: the hero after the layer-below objects in the OAM,
+   so the PPU fetches him before them and they lose the slivers. Cheap in
+   `build_oam`, but it changes what is seen in every game: a layer-below
+   event's pixels would cover the hero where their 32x32 objects overlap
+   —every floor switch or carpet piece next to him—, which RM2k draws under
+   him. Not recommended.
+4. **A patch of the game** with fewer pieces (one of every two along the
+   straight runs): cheap and in the port alone, but the trail is the
+   game's and it shows gaps; taro's.
+
+Recommendation: 1, measured first —a scratch Wally that bakes the group,
+to see whether map 6 has the tiles—; failing that, 2 for the lag, and the
+legs left as a known issue.
+
+Scripts, all in `~/scratch/aguara/klennar/py/`: `klennar.py` (frames per
+tick and the over counters, either core), `lines.py` (slivers per line and
+who loses them), `prof.py` (the profiler's buckets), `rows.py` (rows the
+walk meets), `pages.py` (a map's pages).
