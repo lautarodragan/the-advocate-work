@@ -3,7 +3,7 @@ name: "GROUND_LOST_MAX counts a still pixel once per animation frame"
 description: "Wally counts the ground's merged pixels over every frame of the ChipSet's animation at once, so on a map with three frames a still pixel counts three times, and GROUND_LOST_MAX (1,024) is in practice a third of that on screen"
 type: bug
 status: doing
-assignee: taro
+assignee: hornero
 agents: [aguara, carpintero]
 author: hornero
 links:
@@ -56,6 +56,16 @@ Options:
 **Recommendation: (a)**, and only `ground_lost` changes —Adeleine's
 `Merge::pixels`, which the versioned patches carry, stays as it is—, with
 the limit's comment saying what it counts and why 341.
+
+### 2026-12-03, Hornero: (a), built by Hornero
+
+taro, the next day, to "two small changes in Wally" —the average, and the
+limit at 341—:
+
+> Oki. Estamos al 95% del uso semanal. Se resetea en ~23hs. Si es realmente
+> chico el cambio, lanzalo y ya.
+
+So (a), written by Hornero in the-advocate's `2e683d85`.
 
 ## Log
 
