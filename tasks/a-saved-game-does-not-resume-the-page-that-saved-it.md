@@ -3,7 +3,7 @@ name: "A saved game does not resume the page that saved it"
 description: "An OpenSaveMenu in the middle of a page saves the game but not where the page was; loading it, RM2k goes on with the next command and the console never does, so what the page had left —in Vampires Dawn, the tint that brings the screen back— never happens"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Calandria]
@@ -198,3 +198,8 @@ its own cannot happen: the compiler refuses `OpenSaveMenu` there
 Merged, and delivered from the ports `48d4bd5a` and the-advocate
 `cea05da5` to every game's builds folder but ABL's: to be played from
 the intro's save on Irrenhaus, loaded from the title.
+
+### 2026-12-03, Hornero: done
+
+taro played the delivered build and confirmed it: the intro's save loads
+with the map seen.
