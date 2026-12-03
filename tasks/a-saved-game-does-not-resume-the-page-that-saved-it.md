@@ -192,3 +192,9 @@ was not free: each would be its `code_ptr`, cursor and wait, per event,
 in RAM that is not there. A save from a page a custom menu runs before
 its own cannot happen: the compiler refuses `OpenSaveMenu` there
 (`before_commands`).
+
+### 2026-12-03, Hornero: delivered
+
+Merged, and delivered from the ports `48d4bd5a` and the-advocate
+`cea05da5` to every game's builds folder but ABL's: to be played from
+the intro's save on Irrenhaus, loaded from the title.
