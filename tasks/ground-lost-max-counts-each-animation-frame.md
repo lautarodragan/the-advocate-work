@@ -48,3 +48,153 @@ is the pixels wrong in some frame. taro:
 So, before changing the limit: measure, over every game's maps, which
 ones change their decision (a merge rejected today that would pass, or
 the other way) with the average count, and by how much. To Carpintero.
+
+### 2026-12-02, Carpintero: where the count is used, and the sweep over every game
+
+Started from the-advocate `08e716c2`, the ports `db5d5798`. Nothing of it
+is committed outside this log: the instrumented Wally lives uncommitted
+in a scratch worktree of the-advocate, branch `carpintero-recount`.
+
+#### Where the count is compared
+
+`git blame -C --diff-algorithm=histogram` on `rm2k-snes/wally/src/map.rs`:
+
+* **`GROUND_LOST_MAX`** (`4 * 16 * 16`) and **`ground_lost`** were born in
+  `89cae297` (2026-10-06, Calandria), with the decorative events. Its
+  calibration, from that commit: Vampires Dawn's map 95 (Weg), the river
+  opaque costs its ground 204 pixels, blended 1557, "so it does not go
+  blended". Both numbers are today's count, over every drawing.
+* **`same_split(…, decor)`**, the decorations' ladder —all of them, the
+  translucent ones dithered, then by CharSet—: a decoration goes into the
+  background only if the reference merges nothing and the ground loses at
+  most `GROUND_LOST_MAX` pixels to the decoration's colours. From
+  `89cae297` too. Reached only by games with `decorative_events = true`:
+  **Desert Nightmare alone**.
+* **`group_events`**, the still events drawn into the background as a
+  group: kept only if they fit, keep the rest of the split and lose at
+  most `GROUND_LOST_MAX` of the ground. From `e0c6edc9` (2026-12-02,
+  Aguará, Klennar). Reached by the maps with `baked_events` (ABL and
+  Zounds all of them, Vampires Dawn 6, The Frozen World 128, the test
+  game's six); it acts only where a group exists.
+* The log line `ground-merged-for-a-group` prints the same sum; nothing
+  else compares against it. `ABOVE_LOST_MAX`, the other "four cells", is
+  fed by `raise_above` over the layer above, which is drawn at step 0
+  only: it has no frames, and is not this count.
+* `Merge::pixels` itself is Adeleine's weight (`counts` over every
+  drawing) and travels to the answer and to `patches/auto/` as each
+  merge's pixels (`convert/src/maps.rs`, `patches/src/lib.rs`). **A fix
+  that rewrote `pixels` would make every animated map's merges in
+  `patches/auto/` stale**, in every game; a fix in `ground_lost` alone
+  touches none.
+
+`layers.rs`' `all = base + variants`: `variants` holds, per family, its
+drawings but 0, the other family at 0 (`rm2k-render`'s `render_on`), so
+a map with water and animated tiles draws 6 pictures, and a still pixel
+counts 6 times; with water alone 3, animated alone 4.
+
+#### How it was counted
+
+`background/recount.rs` (new, measurement only) gives each merge, from
+the grids before merging, four numbers: today's (every drawing once,
+equal to `pixels` on every map but one: Vampires Dawn's 400 with
+decorations, 2548 against 2552, a merge whose pixels Adeleine counts
+with another's, not followed), **the average** (taro's: per place, the
+drawings of the family that animates it, each 1/n —still places count 1,
+water 1/3 each, animated 1/4 each—), the average **as the console shows
+it** (water goes 0, 1, 2, 1, `runtime/chipset_animation.s`, so 1/4, 1/2,
+1/4) and **the union** (a pixel counted once if any drawing has the lost
+colour). The same for mode 1 and veiled maps, by place. Both comparison
+sites log the four and the verdict of each; `WALLY_RECOUNT` picks which
+decides. Logged only where the count decides —past `fits` and
+`same_but_the_background`, and for decorations with a reference that
+merges nothing—; the rejections before it are logged apart.
+
+Each game's `release`, `--without-tracks --force`, every port and the
+test game, a fresh cache per mode. Today's mode gives `abl.sfc`
+`925008ed…` and Vampires Dawn `5bae5f7a…`, the same as the ports'
+checkout at `db5d5798`.
+
+#### What reaches the count, today
+
+| game | map | site | today | average | seen | union | limit |
+|---|---|---|---|---|---|---|---|
+| Vampires Dawn | 6 (Klennar) | group, 72 members | 363 | 121 | 121 | 121 | 1,024 |
+| Desert Nightmare | 112 | decor, 1 | 0 | 0 | 0 | 0 | 1,024 |
+| Desert Nightmare | 168 | decor, 3 | 0 | 0 | 0 | 0 | 1,024 |
+| Desert Nightmare | 182 | decor, 2 | 0 | 0 | 0 | 0 | 1,024 |
+| test game | 69 | group, 6 | 0 | 0 | 0 | 0 | 1,024 |
+
+That is every comparison of every map of the nine ports and the test
+game. **No decision changes with any count**, and none is within 25 % of
+the limit (768) with any. Desert Nightmare's other ten maps with
+decorations (47, 48, 102, 103, 105, 106, 178, 179, 180, 181) never reach
+the count: 48 moves the rest of the split, and the other nine have a
+reference that already merges 2 to 80 colours, which the ladder refuses
+whatever the count. Their log line says "moved the background's CGRAM
+split" for both reasons.
+
+**No ROM moves**: with the average deciding, the release ROMs of the
+nine ports and the test game come out byte for byte those of today's
+mode. Every count is at or below today's, and today nothing is rejected
+by the count, so the union and the console's average cannot move one
+either (not built: implied).
+
+All four alternatives agree on every map measured: the lost pixels are
+all still ones, so each is today's divided by the drawings (3 with
+water, 4 with animated tiles). They would part only where a lost colour
+sits in an animated cell, and no map measured has one.
+
+### 2026-12-02, Carpintero: the same, with decorations on in Vampires Dawn
+
+Since the ports only reach the count on five maps, Vampires Dawn was
+built once more with `decorative_events = true` —which its
+`advocate.toml` does not set—, the case `GROUND_LOST_MAX` was calibrated
+on, once with each count deciding (fresh caches). 35 maps reach the
+count; these change their decision:
+
+| map | what | today | average | seen | union | limit | today decides | average decides |
+|---|---|---|---|---|---|---|---|---|
+| 95 (Weg) | 57 translucent decorations, the river | 1,578 blended; 195 dithered | 526; 65 | 526; 65 | 526; 65 | 1,024 | dithered | blended |
+| 283 | 2 decorations, a house's interior (Town01) | 1,480 | 370 | 370 | 370 | 1,024 | objects | in the background |
+| 400 | 3 decorations, a house's interior (Town01) | 2,548 | 637 | 637 | 637 | 1,024 | objects | in the background |
+
+Within 25 % of the limit (768–1,280): today only map 249 (792); with the
+average, none (the highest is 400's 637). The release ROMs differ, as
+they must (`499f4105…` average, `c408fc3d…` today).
+
+**The average flips the very case the limit was set on**: map 95's
+blended river cost 1557 on 2026-10-06 and was rejected for it; on
+average it is 526, half the limit. So the limit was calibrated in today's
+units: changing the count without dividing the limit (by ~3 for water)
+loosens it for every animated map. With the ports as they are nothing
+moves either way; with decorations on in Vampires Dawn, the average lets
+a blended river and two houses' furniture into the background.
+
+Captures, today | average | difference of the background as Adeleine
+leaves it: `/shared/captures/2026-12-02-ground-lost-recount/`. Map 95:
+the river blended over its ground where today it is dithered. Map 400
+(and 283): two paintings and a shelf's colours go into the background,
+and the ground's walls, books and chairs shift a shade where their
+colours merged. Not seen in an emulator nor played: Adeleine's picture
+only.
+
+#### Not measured
+
+* Mode 1 and veiled maps get the recount by place, but no map that
+  reaches the count is one, so that path ran on no case.
+* "Seen" weights a water drawing as the console cycles it (0, 1, 2, 1);
+  it does not know that on map 95 29 of 71 water tiles stand still on
+  drawing 0 for lack of WRAM, where today's count and the average both
+  count frames the console never shows.
+* Desert Nightmare's log says "moved the background's CGRAM split" also
+  for nine maps refused because their reference already merges colours:
+  a wording, not filed.
+
+#### Recommendation
+
+Change `ground_lost` alone to the average (taro's count), **not**
+`Merge::pixels` —that would make `patches/auto/` stale for every
+animated map—, and say in `GROUND_LOST_MAX`'s comment what it counts.
+It moves no ROM of any port today. Whether to keep 1,024 or rescale it
+(~341 keeps Weg's blended river out) is taro's: with the average, the
+2026-10-06 calibration no longer holds.
