@@ -3,7 +3,7 @@ name: "GROUND_LOST_MAX counts a still pixel once per animation frame"
 description: "Wally counts the ground's merged pixels over every frame of the ChipSet's animation at once, so on a map with three frames a still pixel counts three times, and GROUND_LOST_MAX (1,024) is in practice a third of that on screen"
 type: bug
 status: doing
-assignee: carpintero
+assignee: taro
 agents: [aguara, carpintero]
 author: hornero
 links:
@@ -24,6 +24,38 @@ Not measured: the animation frames of Klennar were not counted (it is the
 arithmetic and the code), and which other maps sit near the limit because
 of it. What to decide: whether the limit counts what is seen (one frame,
 or the frames' union) or stays as it is and its comment says so.
+
+## Comments
+
+### 2026-12-02, Hornero: a question for taro: the limit's number
+
+Carpintero's measure is in the log. With the average, **no decision
+changes in any port and no ROM moves**: only five comparisons reach the
+count today (Klennar, three maps of Desert Nightmare, the test game's
+vigil), all far under the limit, and every pixel lost is a still one.
+Built with `decorative_events = true` (which Vampires Dawn does not set),
+three maps would change: map 95, Weg, whose translucent river goes from
+dithered to blended (1578 today, 526 averaged), and two house interiors
+(283, 400) whose decorations go into the background. Captures:
+`/shared/captures/2026-12-02-ground-lost-recount/`.
+
+The catch: `GROUND_LOST_MAX` (1,024) was calibrated in today's units,
+on that very river (Calandria, 2026-10-06: opaque costs the ground 204,
+blended 1557, so it goes opaque). With the average and 1,024 kept, the
+river Calandria meant to reject would pass.
+
+Options:
+
+* **(a) The average, and the limit rescaled to 341** (1,024 / 3, the
+  river's three frames): the limit keeps rejecting what it was set to
+  reject, now in pixels seen on screen. Nothing moves today.
+* **(b) The average, and 1,024 kept**: a looser limit; nothing moves
+  today, but Weg's river would blend if the game ever turns decorations
+  on.
+
+**Recommendation: (a)**, and only `ground_lost` changes —Adeleine's
+`Merge::pixels`, which the versioned patches carry, stays as it is—, with
+the limit's comment saying what it counts and why 341.
 
 ## Log
 
