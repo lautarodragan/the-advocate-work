@@ -3,7 +3,7 @@ name: "An fxpak state command"
 description: "Read a running build's state from the console over USB —map, cell, timer, party, items, gold, switches, variables— by its .dbg symbols and its game's dump, for debugging on hardware"
 type: feature
 game: advocate
-status: wishlist
+status: todo
 author: taro
 ---
 
@@ -32,3 +32,10 @@ or calling it.
 ## Log
 
 ### 2026-11-23, Hornero: opened from taro's comment
+
+### 2026-12-03, Hornero: to todo, by taro
+
+Hornero offered to move it from `wishlist` to `todo`, now that taro plays
+Vampires Dawn on the console; taro: "dale". Not started: the week's usage
+is nearly spent. The open question above, where the names come from, is
+the first thing to settle.
