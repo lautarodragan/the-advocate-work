@@ -2,7 +2,7 @@
 name: "GROUND_LOST_MAX counts a still pixel once per animation frame"
 description: "Wally counts the ground's merged pixels over every frame of the ChipSet's animation at once, so on a map with three frames a still pixel counts three times, and GROUND_LOST_MAX (1,024) is in practice a third of that on screen"
 type: bug
-status: doing
+status: done
 assignee: hornero
 agents: [aguara, carpintero]
 author: hornero
@@ -240,3 +240,18 @@ animated map—, and say in `GROUND_LOST_MAX`'s comment what it counts.
 It moves no ROM of any port today. Whether to keep 1,024 or rescale it
 (~341 keeps Weg's blended river out) is taro's: with the average, the
 2026-10-06 calibration no longer holds.
+
+### 2026-12-03, Hornero: built, done
+
+the-advocate `2e683d85`: `ground_lost` divides by the map's drawings
+(`Background::drawings`, new), `GROUND_LOST_MAX` is a third of what it was,
+and the groups' warning gives the same count. A unit test pins a still
+pixel at 1 and Weg's river on the limit's two sides. `Merge::pixels` stays.
+
+Verified with `advocate` and `wally` reinstalled: the nine ports'
+`release` byte for byte the last delivery's; `just test` 31, `just lint`
+green, the test game 1555 passed / 50 skipped / 1 xfailed, the ports'
+`just boot` 228, ABL's `just tests` 666 passed / 2 skipped, the
+workspace's Rust 1307 on a second run (the first stopped at three flaky
+fxpak pty tests). Not covered: no map that reaches this count is mode 1 or
+veiled, so their `drawings` is only compiled. Nothing to deliver.
