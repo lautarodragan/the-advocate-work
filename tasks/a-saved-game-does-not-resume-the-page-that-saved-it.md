@@ -3,9 +3,10 @@ name: "A saved game does not resume the page that saved it"
 description: "An OpenSaveMenu in the middle of a page saves the game but not where the page was; loading it, RM2k goes on with the next command and the console never does, so what the page had left —in Vampires Dawn, the tint that brings the screen back— never happens"
 type: bug
 game: vampires-dawn
-status: todo
+status: doing
+assignee: Calandria
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Calandria]
 ---
 
 Seen by taro on 2026-12-03, playing Vampires Dawn's intro; reproduced
