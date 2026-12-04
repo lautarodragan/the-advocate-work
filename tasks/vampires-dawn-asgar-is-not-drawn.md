@@ -8,7 +8,7 @@ assignee: taro
 author: hornero
 agents: [Hornero, Aguará]
 links:
-  found: [a-fresh-port-worktree-s-just-tests-says-xdist-is-missing, a-cached-build-s-converter-log-leaves-warnings-out]
+  found: [a-fresh-port-worktree-s-just-tests-says-xdist-is-missing, a-cached-build-s-converter-log-leaves-warnings-out, a-possible-leader-takes-a-palette-from-the-scenery]
 ---
 
 Seen by taro on 2026-12-03, playing the build delivered that day (ports
@@ -74,6 +74,19 @@ Options:
 My recommendation is **1**: an invisible hero blocks playing the game
 from the intro on, and two shades are a smaller loss that can be won
 back afterwards.
+
+### 2026-12-03, taro: merge it
+
+> mergealo! los colores en las capturas cambian muy poco, y no podemos no
+> mostrar el héroe
+
+(In the chat, copied here by Hornero.)
+
+### 2026-12-03, Hornero: merged
+
+Merged with option 1: the-advocate `6131c125`, the ports `7be3a03f`, the
+book `3f40161`. The colours go back in
+[`a-possible-leader-takes-a-palette-from-the-scenery`](a-possible-leader-takes-a-palette-from-the-scenery.md).
 
 ## Log
 
