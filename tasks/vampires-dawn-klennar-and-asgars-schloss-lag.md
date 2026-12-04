@@ -137,6 +137,29 @@ against ours.
 taro played it without the `.pcm` tracks, and it booted. The build's
 README said it would not.
 
+### 2026-12-04, Hornero: the no-Regen build, played further
+
+taro, going on with `/shared/builds/vampires-dawn-no-regen/`:
+
+> el castillo anda prácticamente sin lag con el build sin regen. el pueblo tiene bastante lag, pero me parece que considerablemente menos que con regen. parece que hace una diferencia importante ese evento paralelo.
+>
+> y ahora sí no vi lluvia en ningún momento, lo cual tiene más sentido
+
+So, against the normal build:
+
+* **Asgars Schloss**: practically no lag without Regen. Its lag while
+  raining is Regen's, not the rain's.
+* **Klennar**: still quite a lot of lag, but considerably less. Regen is
+  a large part of it, and there is a second cost that belongs to the map,
+  which is what builds A and B
+  (`/shared/builds/vampires-dawn-before-*`) can separate: the decorations,
+  or the still events baked as a group.
+* No rain at all, as expected: what taro saw earlier was the normal build.
+
+What to measure first is why Regen costs so much: what the refresh it
+forces every frame does in our runtime, against RM2k's
+`Game_Map::Refresh`.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
