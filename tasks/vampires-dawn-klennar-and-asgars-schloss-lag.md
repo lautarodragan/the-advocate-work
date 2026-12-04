@@ -214,6 +214,29 @@ may be different after the intro), the map itself (Klennar is maps 6 and
 measurement: which map and which Regen state each case is in, and where
 the frame goes there.
 
+### 2026-12-04, Hornero: correction: Asgar's town is Shannar
+
+taro:
+
+> No es el mismo pueblo! Asgar y Valnar están en pueblos distintos. Valnar en Klennar, Asgar en Shannar.
+
+So the town that lags is **Shannar**, map 15 (and maybe 150, "Shannar
+danach", a later state of it), not Klennar. Klennar, maps 6 and 9, where
+Valnar's intro goes, has almost no lag even raining. The table above
+reads:
+
+| where | no rain | rain | without Regen |
+|---|---|---|---|
+| Klennar (Valnar, intro) | — (it always rains) | almost none | — |
+| Shannar (Asgar) | half speed | half speed | less, still quite a lot |
+| Asgars Schloss, garden | none | half speed | practically none |
+
+The task keeps its file name, as every task does. "Klennar" in this
+task's earlier comments, and in the no-Regen build's README, means
+Shannar where it speaks of the lag after the intro. Shannar's lag has a
+part that is Regen's and a part that is its own. The first measurement
+is which map it is (15 or 150) and where its frame goes.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
