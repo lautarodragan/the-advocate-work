@@ -2,7 +2,9 @@
 name: "The xdist check hides why pytest failed"
 description: "machine.just's `_xdist` runs `pytest -p xdist --help` and, if it fails for any reason, says pytest-xdist is not installed; on 2026-11-25 ABL's `just tests` stopped there once, with xdist installed, and passed when run again"
 type: bug
-status: queued
+status: doing
+assignee: calandria
+agents: [Calandria]
 author: hornero
 links:
   found-in: [one-advocate-command]
@@ -71,3 +73,8 @@ in doubt —check for the plugin without loading the suite's conftest
 
 At taro's request; it waits for an agent free, and for no merge in
 particular.
+
+### 2026-12-04, Hornero: taken for Calandria
+
+It touches nothing the running agents do; the three go to one agent, one
+after another, so the machine carries no fourth suite.
