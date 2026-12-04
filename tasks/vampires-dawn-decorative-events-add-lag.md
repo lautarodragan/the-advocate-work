@@ -3,8 +3,7 @@ name: "Vampires Dawn: the decorative events add lag"
 description: "With decorative_events on, Asgars Schloss (28) and Klennar lag much more than before: over a frame of lag per frame on 28, on average, by taro's eye in Mesen2"
 type: bug
 game: vampires-dawn
-status: todo
-assignee: taro
+status: cancelled
 author: hornero
 agents: [Hornero, Cardón]
 links:
@@ -173,3 +172,14 @@ At taro's request, to tell which change added Klennar's lag of its own:
 `/shared/builds/vampires-dawn-before-baked-groups/` (the-advocate
 `e543d52e`, ports `1c60d9a2`, sha `a8097f4d`), each built with its own
 checkout's tools. Regen runs in both.
+
+### 2026-12-04, Hornero: cancelled
+
+taro played the build from before the decorations
+(`/shared/builds/vampires-dawn-before-decorations/`) against the normal one
+and saw the same lag in Klennar and in Asgars Schloss:
+
+> entonces creo que no cambió nada. debe haber sido mi imaginación.
+
+The lag itself goes on in
+[`vampires-dawn-klennar-and-asgars-schloss-lag`](vampires-dawn-klennar-and-asgars-schloss-lag.md).

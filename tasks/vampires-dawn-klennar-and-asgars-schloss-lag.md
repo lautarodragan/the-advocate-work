@@ -183,6 +183,37 @@ Read against what came before:
 Still to play: `../vampires-dawn-before-decorations/`, for whether the
 painted decorations changed Klennar.
 
+### 2026-12-04, Hornero: before-decorations against normal: the same
+
+taro, on `/shared/builds/vampires-dawn-before-decorations/` (sha
+`9f2f2765`) and the normal build:
+
+> En before-decorations:
+> - en el pueblo inicial, con Valnar, prácticamente no hay lag, incluso con la lluvia (siempre hay lluvia acá, por eventos de historia)
+> - en el pueblo después de la intro, con Asgar, hay 100% de lag sin y con la lluvia. no sé por qué la lluvia no hace casi ninguna diferencia acá. aunque supongo que tampoco la hace en el pueblo de Valnar
+> - en el jardín del castillo no hay lag, sin lluvia. con lluvia, ~100%.
+>
+> En el normal: [the same three]
+>
+> entonces creo que no cambió nada. debe haber sido mi imaginación.
+
+So neither the decorations nor the baked groups changed the lag. Where
+it stands, all with Regen running unless said:
+
+| where | no rain | rain | without Regen |
+|---|---|---|---|
+| Klennar, intro (Valnar) | — (it always rains) | almost none | — |
+| Klennar, after the intro (Asgar) | half speed | half speed | less, still quite a lot |
+| Asgars Schloss, garden | none | half speed | practically none |
+
+The clue the table gives: in the same town, Valnar's intro has almost no
+lag and Asgar's has a lot, with rain or without. That points at what
+changes between the two: Regen's state (switch 34 and variable 5, which
+may be different after the intro), the map itself (Klennar is maps 6 and
+9; which one each part uses is still to check), or its events. The first
+measurement: which map and which Regen state each case is in, and where
+the frame goes there.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
