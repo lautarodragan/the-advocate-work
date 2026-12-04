@@ -2,9 +2,10 @@
 name: "Where a cold build spends its time"
 description: "A build with an empty cache —Vampires Dawn's takes long— has never been timed by stage nor profiled: which stages cost what, and what in the two or three dearest is intrinsic and what can be made cheaper"
 type: research
-status: todo
+status: doing
+assignee: carpintero
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Carpintero]
 links:
   relates: [a-stage-s-cache-key-once-it-is-a-library]
 ---
@@ -51,3 +52,8 @@ itself, say so: it is cheap to print and it would have answered this.
 
 At taro's request. To be launched after Cardón's baking above the hero
 is merged and Vampires Dawn delivered, so as not to fight for the CPU.
+
+### 2026-12-04, Hornero: taken for Carpintero
+
+Cardón's baking is merged (the-advocate 0b9a27d1, the ports 300d21d1)
+and Vampires Dawn delivered; nothing else is running.
