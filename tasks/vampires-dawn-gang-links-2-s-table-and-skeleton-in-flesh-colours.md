@@ -24,6 +24,21 @@ thing: [`vampires-dawn-lights-and-shadows-over-the-hero`](vampires-dawn-lights-a
 
 Not reproduced by Hornero: from taro's captures.
 
+## Comments
+
+### 2026-12-04, Hornero: the palettes run out
+
+The converter's log for map 43 (ports `69fc00aa`): `8 graphic(s)
+without a palette of their own, drawn with someone else's:
+@tile:sd3_castle_inside:108, 114, 120, 132, 96, 97, Formal:6,
+Monster1:4`, and `the raindrops have no palette with room and are lent
+2`. 96 and 97 are the paper (EV0009, EV0008); 114 and 120 are the
+barrels, top and bottom (EV0012 to EV0019, at x 4 and 18); 108 and 132
+are EV0027 and EV0034 at (11,9) and (11,7); Monster1:4 is the skeleton.
+So the sprite palettes run out on this map, and these take the nearest
+one's. `decorative_events` does not take them: tile-graphic events are
+not baked.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft

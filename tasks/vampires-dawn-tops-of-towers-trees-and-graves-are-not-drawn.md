@@ -29,6 +29,29 @@ panorama. Possibly the same lead as
 
 Not reproduced by Hornero: from taro's captures.
 
+## Comments
+
+### 2026-12-04, Hornero: decorative_events does not reach them
+
+taro built with `[graphics] decorative_events = true` (ports `69fc00aa`
+plus that line, not committed) and nothing changed on map 28. The
+converter's log of that build says why:
+
+* `map 28: WARNING, 299 events and the console's RAM holds 120: 179 are
+  left out: 179 lose only their looks` —the missing tops are among
+  them—, and `120 drawn events and the console's table holds 104`: 16
+  more not drawn.
+* 175 of map 28's 328 events are one page, a CharSet, translucent, on
+  the layer **above** the hero; EV0212 and EV0217 are two pages and a
+  ChipSet tile, above the hero. The book's "Baked decorative events"
+  takes only one page with a CharSet, on the lower layer or the hero's:
+  none of these qualify, so the setting leaves them as objects and the
+  RAM leaves most of them out.
+
+So the way is to bake what is above the hero too —into a layer above
+it— and tile-graphic events, or whatever the measurement says; not the
+setting alone.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
