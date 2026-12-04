@@ -2,7 +2,7 @@
 name: "Split test_commands_golden"
 description: "A test file that gathers many different RM2k commands"
 type: test
-status: wishlist
+status: cancelled
 author: hornero
 game: abl
 ---
@@ -14,6 +14,18 @@ decided not to split it: one file per command is a big change for what it
 yields, and the index in `tests/README.md` already says what it covers. It
 becomes worth it again if the file keeps growing or if two branches start
 colliding there.
+
+## Comments
+
+### 2026-12-04, taro: a question for Hornero
+
+> Is this one still relevant?
+
+### 2026-12-04, Hornero: no longer: the file is gone
+
+No longer relevant. `tests/rpgmaker/test_commands_golden.py` no longer
+exists in ABL: its cases moved to the test game, one by one, and the last
+one, the counter's, left in the ports' `222a9500`. Closed as `cancelled`.
 
 ## Log
 
@@ -28,3 +40,7 @@ has not grown since the renames, and no merge collided in it. So it
 applies as written, and what it waits for —the file growing, or two
 branches colliding in it— has not happened. Stays in wishlist; `game:
 abl` added.
+
+### 2026-12-04, Hornero: cancelled
+
+The file is gone: its cases moved to the test game (ports `222a9500`).

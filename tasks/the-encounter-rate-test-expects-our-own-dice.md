@@ -3,8 +3,9 @@ name: "The encounter rate test expects our own dice"
 description: "test_encounter_rates.py holds the ROM, step by step, to events.Encounters —a Python copy of the console's encounter count, with its generator—, down to the random state and whether an encounter came up: the same nature as simulate, for the random encounters"
 type: refactor
 game: advocate
-status: todo
-agents: [cardon]
+status: doing
+assignee: mulita
+agents: [cardon, Mulita]
 author: cardon
 links:
   found-in: [battle-tests-without-simulate]
@@ -66,3 +67,7 @@ day —2 (a) of
 rates only as "it can happen", with a bounded seed loop on the ROM every
 run— and the reason, tests that do not depend on our dice, holds the
 same here. So (a); taro can still ask for (b).
+
+### 2026-12-04, Hornero: taken for Mulita
+
+At taro's request, option (a), as promoted.

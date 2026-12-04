@@ -3,8 +3,8 @@ name: "A heal from the menu rolls on uninitialised RAM"
 description: "`sk_heal_use` seeds the battle's randomness with BATTLE_SEED only if BA_SEED is 0, but nothing clears BA_SEED at power-on: snes9x leaves it $5555 and bsnes garbage, so a healing skill used from the menu before any battle rolls differently on each core and console"
 type: bug
 game: test-game
-status: todo
-assignee: hornero
+status: doing
+assignee: calandria
 agents: [calandria]
 author: calandria
 links:
@@ -47,3 +47,13 @@ time—; not done here because it is the runtime's and changes those goldens.
 ### 2026-11-30, Hornero: promoted
 
 Promoted by Hornero: measured on both cores; the ROM reading uninitialised RAM is a bug with nothing to choose, and clearing the seed changes nothing beyond which roll comes out.
+
+### 2026-12-04, Hornero: queued
+
+At taro's request; it waits for an agent free, and for no merge in
+particular.
+
+### 2026-12-04, Hornero: taken for Calandria
+
+It touches nothing the running agents do; the three go to one agent, one
+after another, so the machine carries no fourth suite.

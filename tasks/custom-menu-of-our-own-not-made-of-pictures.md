@@ -4,6 +4,8 @@ description: "An addition RM2k doesn't have: describe a custom menu as data (tex
 type: feature
 status: done
 author: taro
+links:
+  relates: [a-window-system-for-rm]
 ---
 
 From taro, on 2026-10-01, talking about ABL's portable console

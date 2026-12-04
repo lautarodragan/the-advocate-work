@@ -36,6 +36,8 @@ This is what stays after
 about 1,500 s of Vampires Dawn's Wally CPU, with map 1's 200 s as the
 longest pole.
 
+## Log
+
 ### 2026-12-04, Hornero: kept as a draft
 
 Kept by Hornero when merging: its gain or its way is not known yet, and

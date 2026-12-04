@@ -77,8 +77,10 @@ has installed and CI does not, so no local copy of CI is kept (taro's).
 `~/.config/advocate/github-token`, read-only for Actions and Pages, reads
 the runs' logs.
 
-**Taking a task is moving it to `doing` with its `assignee`, before
-anything else.** With sub-agents the one launching them does it, on `main`
+**A task Hornero will take as soon as it can is `queued`** —waiting for an
+agent, or for a merge that touches the same files—, with what it waits
+for in its log (taro's, 2026-12-04). **Taking a task is moving it to
+`doing` with its `assignee`, before anything else.** With sub-agents the one launching them does it, on `main`
 and before launching them, so the worktree already starts with the task
 taken and two agents do not grab the same one. The `assignee` is the
 agent's name, which the one launching them tells it in the assignment. A
