@@ -3,9 +3,10 @@ name: "Vampires Dawn: the tops of towers, trees and graves are not drawn"
 description: "On several maps the upper part of towers, trees and graves —likely decorative events— is not drawn at all, neither as an object nor in the background"
 type: bug
 game: vampires-dawn
-status: todo
+status: doing
+assignee: Cardón
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Cardón]
 ---
 
 taro, on 2026-12-03, in `/shared/bug-reports-etc/vampires-dawn/wrong-layer-or-priority/`:

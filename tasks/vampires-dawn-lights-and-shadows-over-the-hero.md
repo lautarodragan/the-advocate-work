@@ -3,9 +3,10 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: todo
+status: doing
+assignee: Cardón
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Cardón]
 ---
 
 taro, on 2026-12-03, with a folder of captures,
