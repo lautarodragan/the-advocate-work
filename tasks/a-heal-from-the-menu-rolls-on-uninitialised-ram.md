@@ -9,6 +9,7 @@ agents: [calandria]
 author: calandria
 links:
   found-in: [the-move-menu-shop-title-and-saving]
+  found: [just-test-game-with-a-file-runs-the-whole-suite]
 ---
 
 Seen by Calandria on 2026-11-30, on the-advocate's `calandria-move2`
