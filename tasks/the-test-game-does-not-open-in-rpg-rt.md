@@ -51,3 +51,7 @@ that map either. Whoever takes this task counts it too.
 
 At taro's request; it waits for an agent free, and for no merge in
 particular.
+
+### 2026-12-04, Hornero: what it waits for
+
+Mulita's `the-test-game-s-first-actors-have-no-stats`: both change the test game's database.

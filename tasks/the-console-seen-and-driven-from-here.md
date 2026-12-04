@@ -2,6 +2,7 @@
 name: "The console, seen and driven from here"
 description: "A USB capture card for the console's picture and sound, next to the FX Pak's USB, so tests on the real console can be loaded, watched and read from the container without taro; buttons would need a controller emulator on the controller port"
 type: feature
+assignee: taro
 status: wishlist
 author: taro
 ---
@@ -27,3 +28,26 @@ over the FX Pak's USB (see "Where this runs" in `AGENTS.md`).
   pixel.
 * Buttons: usb2snes cannot press them. A microcontroller on the controller
   port emulating a pad would; until then, test ROMs run on their own.
+
+## Comments
+
+### 2026-12-04, taro: a comment
+
+> Could move to done, now, I think.
+
+### 2026-12-04, Hornero: half of it: a question for taro
+
+Half of it is done. The "driven" half exists: `fxpak` loads ROMs and
+reads the console's memory over USB. The "seen" half does not: there is
+no capture card in the container (no `/dev/video*`). That card was the
+point of the task, and without it the picture and sound of the real
+console still go through you.
+
+Options:
+
+* (a) leave it in the wishlist until the card turns up;
+* (b) close it as done, and open a new wishlist task for the capture card
+  alone.
+
+**Recommendation**: (b). The title promises something half done, and a
+task named after the card says what is missing.

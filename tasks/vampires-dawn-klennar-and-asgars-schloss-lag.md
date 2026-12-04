@@ -31,6 +31,112 @@ setting off, so that it does not mix with
 The result is a research page of Vampires Dawn's port in the book, and a
 task for each cost that can be cut, with its measured gain.
 
+## Comments
+
+### 2026-12-04, Hornero: what taro saw without Regen
+
+taro played `/shared/builds/vampires-dawn-no-regen/` (sha `99eacb22`, not
+overwritten), with common event 14, Regen, turned into a call event:
+
+> Klennar sigue laggeando mucho, incluso mientras no llueve
+> Asgars Schloss ahora solo laggea mucho _mientras_ llueve, pero no si no está lloviendo.
+
+Where the rain comes from in that build, read in the dump: Regen is what
+starts and stops it on its own (`SetWeather`, code 11070, many times), and
+it does not run there. Map 28 sets no weather. But the weather is part of
+the saved game: a save made raining in a normal build keeps raining, with
+nothing left to stop it. Klennar's map 6 also has a parallel event,
+`EV0003`, that sets rain (`[1, 1]`), and `EV0001`/`EV0024` set it off.
+
+What it adds:
+
+* **Asgars Schloss**: without Regen the lag follows the rain itself, so
+  the rain's draw or update on that map costs the frames. The refresh
+  Regen forces each frame is not the cause there, or not the only one.
+* **Klennar**: it lags without rain and without Regen, so the cost is in
+  the map itself: its own events (map 6's parallel `EV0003` is the first
+  suspect), its size, or what it draws.
+
+Neither was measured yet; this is where the research starts.
+
+### 2026-12-04, Hornero: where that build's rain comes from
+
+taro started from a new game, with a ROM reload in Mesen:
+
+> Alguna otra cosa debe estar triggereando lluvia. También hubo lluvia en el world map, mientras Asgar volaba como murciélago.
+
+Right; my guess of a save carrying it over was wrong. Read in the dump,
+besides Regen, rain is set by:
+
+* map 7, Dr. Jarns Haus: `EV0008`, the intro's autostart, with
+  `SetWeather [1, 2]` (heavy rain) at the start of the game;
+* map 6, Klennar: `EV0003`, a parallel page with no conditions, with
+  `SetWeather [1, 1]`;
+* houses 18, 20 and 154 on action, and map 239's parallel and 457's
+  autostart.
+
+It is stopped by common events 19 (`Regenbeenden`, parallel on switch
+297) and 29 (`Regenstopp`, autostart on switch 139), as well as by Regen.
+The weather is global and lasts until something changes it. So without
+Regen, the intro's rain goes on into every map, the world map included,
+until 19 or 29 stop it. The experiment does not separate "Regen running"
+from "it is raining". What it does separate is the cost of Regen's
+per-frame refresh, which is gone in that build.
+
+So the readings stand:
+
+* **Asgars Schloss**: with Regen gone, the lag comes and goes with the
+  rain, so it is the rain's cost on that map. The raindrops have no
+  palette with room there and are lent palette 1 (`converter.log`).
+  Whether the drops' sprites or the lent palette cost the frames is the
+  first thing to measure.
+* **Klennar**: it lags with no rain, so the cost is the map's own.
+
+A repeated `SetWeather` with the same values costs nothing:
+`weather_set` returns when nothing changes. So Klennar's parallel
+`EV0003` is cheap per frame, except for the cost of a parallel page
+running at all.
+
+### 2026-12-04, Hornero: correction: taro played the normal build
+
+taro, afterwards:
+
+> Acabo de ver que el no-regen tiene un build separado, así que lo que yo probé fue el build sin-eso!
+
+So the two observations above are from the normal build,
+`/shared/builds/vampires-dawn/` (`c84b0160`, Regen running), not from the
+no-Regen experiment. My two comments read them as the experiment; they
+stand corrected:
+
+* **Asgars Schloss lags a lot only while it rains, with Regen running.**
+  Two causes are still together here: the rain itself on that map, and
+  Regen's per-frame refresh in the weather states that force it.
+* **Klennar lags a lot even without rain**, with Regen running.
+* The rain on the world map is Regen's, as in the original.
+
+The rain sources listed above still hold, and so does the point that the
+no-Regen build does not separate "Regen running" from "it is raining".
+The experiment itself has not been played yet. Two more builds are on
+their way, for whether the decorations or the baked groups added Klennar's
+lag.
+
+### 2026-12-04, Hornero: the no-Regen build, played: Klennar does not lag
+
+taro, now on `/shared/builds/vampires-dawn-no-regen/` (sha `99eacb22`):
+
+> en Klennar no parece haber lag sin regen, incluso mientras llueve.
+
+So Klennar's lag is Regen's, not the map's or the rain's: with Regen
+running it lags even without rain, and without Regen it does not lag even
+raining. That matches what was read in the dump before. Regen is
+parallel, and in the weather states where variable 5 is outside 1–4 it
+makes the map refresh every frame. The next step is to measure where that
+refresh spends its frames on Klennar, and what RM2k's refresh costs
+against ours.
+
+taro played it without the `.pcm` tracks, and it booted. The build's
+README said it would not.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`

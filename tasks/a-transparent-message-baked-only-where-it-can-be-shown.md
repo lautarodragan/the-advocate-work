@@ -37,6 +37,31 @@ ending or teleporting does not leak; one that leaks makes the maps it
 can lead to positive too —or, simplest, the whole game—. How common each
 pattern is in the ports is the first thing to count.
 
+## Comments
+
+### 2026-12-04, taro: a question for Hornero
+
+> We now know the message options do reset after a page finishes running, right?
+
+### 2026-12-04, Hornero: no: they persist
+
+No: they persist, as this task's rule already says. `MessageOptions` is
+saved in the system state, `SaveSystem`, which goes into the saved game.
+Neither the end of a page nor leaving a map resets it. Only another
+`MessageOptions` changes it, and the end of a battle, which sets the
+window opaque. In easyrpg-player, `CommandMessageOptions` only calls
+`Game_System`'s setters, and nothing else calls `SetMessageTransparent`
+except the two battle scenes.
+
+You confirmed it playing the original, in
+[`message-window-stays-at-the-top`](message-window-stays-at-the-top.md):
+ABL's window stays at the top in Lashe City because the Neon Vipers' scene
+left it there, on a map without any `MessageOptions`. The ROM does the
+same, with `FAR_MSG_OPTIONS` in the save.
+
+So the analysis has to follow the leaks: a list that sets it transparent
+and ends or jumps without setting it back passes it on.
+
 ## Log
 
 ### 2026-11-17, Hornero: reviewed
