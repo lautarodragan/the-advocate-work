@@ -9,6 +9,9 @@ The tasks all live in `tasks/`, one file per task, and their state is the
 - `draft`: findings and things that are not a task yet: something was
   seen, but what to do about it is still undefined
 - `todo`: tasks not started
+- `queued`: tasks Hornero takes as soon as what they wait for is done
+  —an agent free, a merge that touches the same files—; their log says
+  what they wait for. Taking one is still moving it to `doing`
 - `doing`: tasks in progress: whoever takes one moves it here before
   anything else
 - `testing`: done and waiting for taro to test them by playing
@@ -165,7 +168,7 @@ conversation moved here, and the others were left as they were.
     description: "One line: what it is, for the list"
     type: bug | feature | refactor | test | docs
     game: abl | [zounds, vampires-dawn] | …
-    status: draft | todo | doing | testing | done | wishlist | cancelled
+    status: draft | todo | queued | doing | testing | done | wishlist | cancelled
     assignee: taro
     author: taro | hornero | chaja | …
     links:

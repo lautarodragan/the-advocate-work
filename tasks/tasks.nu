@@ -141,7 +141,7 @@ def print_task [] {
 }
 
 # The tasks all live in this folder, and their state is the `status` in
-# the frontmatter: draft, todo, doing, testing, done, wishlist or
+# the frontmatter: draft, todo, queued, doing, testing, done, wishlist or
 # cancelled. With
 # `--status "*"`, all of them, grouped by state.
 #
@@ -617,7 +617,7 @@ def "main html" [
   --out (-o): string = "_site"
 ] {
   let root = $env.FILE_PWD | path dirname
-  let order = [doing testing todo draft wishlist done cancelled]
+  let order = [doing testing queued todo draft wishlist done cancelled]
 
   let changed = last_changes $root
   let tasks = all_tasks | each { |t|
