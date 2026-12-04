@@ -31,6 +31,34 @@ setting off, so that it does not mix with
 The result is a research page of Vampires Dawn's port in the book, and a
 task for each cost that can be cut, with its measured gain.
 
+## Comments
+
+### 2026-12-04, Hornero: what taro saw without Regen
+
+taro played `/shared/builds/vampires-dawn-no-regen/` (sha `99eacb22`, not
+overwritten), with common event 14, Regen, turned into a call event:
+
+> Klennar sigue laggeando mucho, incluso mientras no llueve
+> Asgars Schloss ahora solo laggea mucho _mientras_ llueve, pero no si no está lloviendo.
+
+Where the rain comes from in that build, read in the dump: Regen is what
+starts and stops it on its own (`SetWeather`, code 11070, many times), and
+it does not run there. Map 28 sets no weather. But the weather is part of
+the saved game: a save made raining in a normal build keeps raining, with
+nothing left to stop it. Klennar's map 6 also has a parallel event,
+`EV0003`, that sets rain (`[1, 1]`), and `EV0001`/`EV0024` set it off.
+
+What it adds:
+
+* **Asgars Schloss**: without Regen the lag follows the rain itself, so
+  the rain's draw or update on that map costs the frames. The refresh
+  Regen forces each frame is not the cause there, or not the only one.
+* **Klennar**: it lags without rain and without Regen, so the cost is in
+  the map itself: its own events (map 6's parallel `EV0003` is the first
+  suspect), its size, or what it draws.
+
+Neither was measured yet; this is where the research starts.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
