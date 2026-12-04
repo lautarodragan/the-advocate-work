@@ -3,8 +3,7 @@ name: "Vampires Dawn: the tops of towers, trees and graves are not drawn"
 description: "On several maps the upper part of towers, trees and graves —likely decorative events— is not drawn at all, neither as an object nor in the background"
 type: bug
 game: vampires-dawn
-status: testing
-assignee: taro
+status: done
 author: hornero
 agents: [Hornero, Cardón]
 links:
@@ -194,3 +193,14 @@ test`, the test game, ABL's suite (byte for byte the same ROM) and the
 ports' `just boot`, all with the branch's `advocate`. Not covered by any
 test: map 28 itself —no case goes there—; what it looks like is in the
 captures. To play: Asgars Schloss, and the towns' house shadows.
+
+### 2026-12-04, taro: they are drawn
+
+On the build of the-advocate 0b9a27d1 and the ports 300d21d1, in Mesen2:
+
+> Las copas de los árboles, puntas de las torres y de las lápidas están
+> bien, ahora! Es una gran mejoría.
+
+Done. The shadows go on in `vampires-dawn-lights-and-shadows-over-the-hero`,
+and the lag the setting added, in
+`vampires-dawn-decorative-events-add-lag`.

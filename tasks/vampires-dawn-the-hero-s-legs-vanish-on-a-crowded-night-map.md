@@ -3,7 +3,7 @@ name: "Vampires Dawn: the hero's legs vanish on Klennar at night"
 description: "On a night map with a blood trail along the road, the lower half of the hero's sprite is not drawn —a floating head— on some cells, coming and going as they walk, with a lot of lag"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 agents: [aguara]
 author: taro
