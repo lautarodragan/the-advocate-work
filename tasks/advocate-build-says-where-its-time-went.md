@@ -2,8 +2,10 @@
 name: "advocate build says where its time went"
 description: "`advocate build` prints no times; a line per phase of the converter and the dearest Wally maps, in `converter.log` and at the end, would have answered on its own why a cold build of Vampires Dawn takes 35 minutes"
 type: tooling
-status: todo
+status: doing
+assignee: carpintero
 author: carpintero
+agents: [Carpintero]
 links:
   found-in: [where-a-cold-build-spends-its-time]
 ---
@@ -30,3 +32,8 @@ for measuring, and are not the shape this should have.
 
 Promoted by Hornero when merging: taro's measuring task asked whether
 this was worth keeping, and it is; it changes only what the build prints.
+
+### 2026-12-04, Hornero: taken for Carpintero
+
+At taro's request, alongside Cardón's lag work: the conflicts, if any,
+should be small and mechanical.
