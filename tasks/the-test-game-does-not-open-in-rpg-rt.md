@@ -4,7 +4,7 @@ description: "RPG_RT 2015 stops on the test game's New Game with 'Invalid Common
 type: bug
 assignee: mulita
 status: doing
-agents: [mulita, Mulita]
+agents: [Mulita]
 author: mulita
 links:
   found-in: [the-move-walking-and-pictures]
