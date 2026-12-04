@@ -3,8 +3,8 @@ name: "Vampires Dawn: Alaine's picture breaks the screen"
 description: "On Asgarvorstellung (map 17), after the flash and the first message, the screen turns into a field of garbage that looks like broken VRAM; the messages after it are seen right. Likely the `ShowPicture 1, alaine, (0,80)` that comes next"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
 links:
@@ -118,3 +118,34 @@ Captures: `/shared/captures/2026-12-04-vd-alaine/`.
 The old draft
 [`big-picture-over-a-mode-3-panorama-may-show-its-tilemap-in-bg2`](big-picture-over-a-mode-3-panorama-may-show-its-tilemap-in-bg2.md),
 the same bug suspected by reading, cancelled as its duplicate.
+
+### 2026-12-04, Cardón: verified, to testing
+
+With the tools of the-advocate `975eb3e1` (`install-local advocate`), on
+the branches before merging `main`:
+
+* `just test`: 31 passed.
+* `just test-game`: 1563 passed, 52 skipped, 1 xfailed.
+* `just lint`: rustfmt and clippy clean; Goombario clean on every
+  cartridge. The test game's `lint` cartridge is the tightest, bank 1 with
+  38 B left.
+* ABL's `just tests`: 666 passed, 2 skipped. `abl.sfc` sha1
+  `327833630c601f5137b1bcdc578cea6eb7b9f4d6`.
+* The ports' `just build` and `just boot`: every game built, 232 passed.
+  No ROM is byte-equal to `main`'s: every cartridge assembles
+  `big_picture.s` into bank 1, which is 40 bytes longer, and what follows
+  it moves. Only the maps in "panorama" or the veil's layout behave
+  differently, and only while a big picture is up.
+
+Then `main` merged into each branch (the-advocate `211c8f42`: Carpintero's
+`.incbin`, Calandria's timer, Mulita's tests; no conflicts, the hub up to
+date): the suites were not run again on the merge.
+
+**To merge**: the-advocate `cardon-alaine`, then `just install advocate`
+(the runtime is assembled from the checkout it was installed from); the
+docs `cardon-alaine`; the ports `cardon-alaine` carries only `main`.
+
+**For taro**: map 17's introduction no longer breaks, but it plays on
+black without Alaine —the draft
+[`vampires-dawn-portraits-do-not-slide-in`](vampires-dawn-portraits-do-not-slide-in.md),
+with three options to choose from—.
