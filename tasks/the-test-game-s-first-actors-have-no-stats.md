@@ -5,7 +5,6 @@ type: test
 game: test-game
 status: doing
 assignee: mulita
-assignee: hornero
 agents: [calandria, Mulita]
 author: calandria
 links:
