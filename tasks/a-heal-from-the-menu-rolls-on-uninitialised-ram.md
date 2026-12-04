@@ -57,3 +57,27 @@ particular.
 
 It touches nothing the running agents do; the three go to one agent, one
 after another, so the machine carries no fourth suite.
+
+### 2026-12-04, Calandria: fixed (the-advocate `calandria-timer-heal-xdist`, `b0f106d3` and `b88ef959`)
+
+`git blame` first: the `bne seeded` and its comment are `5507f77b`
+("Healing skills from the menu…"), which took the WRAM to start at zero
+—"nothing drew from it since the power-on"—; nothing ever cleared
+`BA_SEED`. So the intent stands and the reading of zero stays: boot
+(`runtime/boot.s`, beside `encounter_boot`) now writes zero to
+`BAT_LENGTH + BA_SEED`. Eleven bytes, run once. A battle seeds itself
+in `battle_run`, so nothing a battle does changes.
+
+The test: the test game's `test_skills_menu.py` compared the two
+`-healed` goldens on snes9x alone, with a comment pointing here; now on
+both cores. Red before the fix, on bsnes only (18 and 148 pixels off
+snes9x's goldens, and another count on another run: garbage). After it,
+snes9x and bsnes give the same image, identical at 15 bits, and it is
+not the old golden: the heal rolls from `BATTLE_SEED` and not from
+snes9x's $5555. The two goldens move in their own commit, only the
+healed numbers, inside RM2k's range: side by side in
+`/shared/captures/2026-12-04-heal-seed/`. The file passed three times
+in a row on both cores (36 passed each).
+
+ABL's `test_cores.py` was not needed: the test game's `core` fixture
+runs every case on both.
