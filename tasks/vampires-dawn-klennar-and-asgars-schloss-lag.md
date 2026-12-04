@@ -97,6 +97,29 @@ A repeated `SetWeather` with the same values costs nothing:
 `EV0003` is cheap per frame, except for the cost of a parallel page
 running at all.
 
+### 2026-12-04, Hornero: correction: taro played the normal build
+
+taro, afterwards:
+
+> Acabo de ver que el no-regen tiene un build separado, así que lo que yo probé fue el build sin-eso!
+
+So the two observations above are from the normal build,
+`/shared/builds/vampires-dawn/` (`c84b0160`, Regen running), not from the
+no-Regen experiment. My two comments read them as the experiment; they
+stand corrected:
+
+* **Asgars Schloss lags a lot only while it rains, with Regen running.**
+  Two causes are still together here: the rain itself on that map, and
+  Regen's per-frame refresh in the weather states that force it.
+* **Klennar lags a lot even without rain**, with Regen running.
+* The rain on the world map is Regen's, as in the original.
+
+The rain sources listed above still hold, and so does the point that the
+no-Regen build does not separate "Regen running" from "it is raining".
+The experiment itself has not been played yet. Two more builds are on
+their way, for whether the decorations or the baked groups added Klennar's
+lag.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
