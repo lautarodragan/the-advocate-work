@@ -23,3 +23,12 @@ events end up opaque"), over the hero. Gang links 2's torches, in
 To see it: map 18 in the port, next to any torch.
 
 ![Map 18 from (10, 10): the torches' glow, opaque circles on the walls.](images/vampires-dawn-torches-glow-opaque-over-the-hero/map-18.png)
+
+## Log
+
+### 2026-12-04, Hornero: kept as a draft
+
+Kept as a draft by Hornero when merging Cardón's branch: where a translucent
+shade above the hero goes is taro's question in
+`vampires-dawn-lights-and-shadows-over-the-hero`, and how this one is
+fixed follows from that answer.

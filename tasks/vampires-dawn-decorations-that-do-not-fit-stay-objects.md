@@ -32,3 +32,12 @@ animation leaves 33 of its 75 water tiles still on their first drawing
 drawings than WRAM holds—.
 
 ![Map 57 from (31, 9): no shadow by the house, where map 15, the same town, has it.](images/vampires-dawn-decorations-that-do-not-fit-stay-objects/map-57.png)
+
+## Log
+
+### 2026-12-04, Hornero: kept as a draft
+
+Kept as a draft by Hornero when merging Cardón's branch: where a translucent
+shade above the hero goes is taro's question in
+`vampires-dawn-lights-and-shadows-over-the-hero`, and how this one is
+fixed follows from that answer.

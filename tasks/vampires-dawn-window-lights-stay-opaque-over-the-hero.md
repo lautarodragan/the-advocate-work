@@ -25,3 +25,12 @@ book's "Translucent events end up opaque"), over the hero.
 To see it: map 31 in the port, from the cell (15, 7), by day.
 
 ![Map 31 by day, from (15, 7): the beams, opaque, over the floor and whoever walks under them.](images/vampires-dawn-window-lights-stay-opaque-over-the-hero/map-31-by-day.png)
+
+## Log
+
+### 2026-12-04, Hornero: kept as a draft
+
+Kept as a draft by Hornero when merging Cardón's branch: where a translucent
+shade above the hero goes is taro's question in
+`vampires-dawn-lights-and-shadows-over-the-hero`, and how this one is
+fixed follows from that answer.
