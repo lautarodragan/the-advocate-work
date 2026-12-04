@@ -3,9 +3,10 @@ name: "The test game's first actors have no stats, and the menu shows them dead"
 description: "Actors 1 to 3 of the test game's database —the Hero, Alda and Bram— carry no parameter curves, so their maximum HP is 1 and their HP 0: the pause menu writes them as Death, HP 0 / 1, and the slot screen and every golden of the menu show it"
 type: test
 game: test-game
-status: draft
+status: doing
+assignee: mulita
 assignee: hornero
-agents: [calandria]
+agents: [calandria, Mulita]
 author: calandria
 links:
   found-in: [the-move-menu-shop-title-and-saving]
@@ -45,3 +46,9 @@ Measured by Tijereta on 2026-11-30, on the-advocate `tijereta-move2` (from `a79d
 * a `ChangeHP [1, 1, 1, 0, 999, 0]` —999 off, not lethal— leaves him at 0, where RM2k's `Game_Battler::ChangeHp` leaves `max(1, hp - 999)`, 1: a 0 that is not the Death condition is not dead. So `hp_initial_set` (`runtime/level.s`) copies a 0 from `actor_hpmax` for an actor with no curve, where `FullHeal` takes 1.
 
 The test game's `test_change_hp.py` leaves the Hero out for this reason. With curves on actors 1 to 3 none of this is reachable; whether the ROM should take 1 for a missing curve, as RM2k does, only matters for a hand-written database.
+
+### 2026-12-04, Hornero: promoted and taken for Mulita
+
+Promoted by Hornero at taro's request: verified (Calandria's capture, Tijereta's
+measure), the fix is the curves the editor always writes, and what it
+changes is the test game's goldens, no port's look.
