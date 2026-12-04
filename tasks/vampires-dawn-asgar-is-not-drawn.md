@@ -32,6 +32,49 @@ save, or both: taro had just tried that save.
 
 Reproduced on 2026-12-03 by Aguará: see the log.
 
+## Comments
+
+### 2026-12-03, Hornero: a question for taro: the palettes the fix costs
+
+Aguará's fix works —Asgar is drawn on 16 and 15, on a new game and
+after loading; ABL's ROM comes out byte for byte the same— but it has a
+cost in what is seen, and that is yours to decide. The branches
+(`aguara-asgar-not-drawn` in the-advocate, the ports and the book) are
+not merged yet.
+
+The cause: the converter decides which actors can lead by playing each
+map's pages from the cartridge's party, and the intro's hand-over to
+Asgar is built across maps (3 → 14 → 27), so Asgar was in no actor
+table and the hero had no poses. The fix plays each page also from the
+party it presumes. That adds leaders: in Vampires Dawn Asgar, Vincent
+and the thief (14); in The Frozen World Borto and the Dark Wizard. A
+new leader that also stands on a map as an event gets a palette of its
+own there, and on two places that palette is taken from something else:
+
+* **Vampires Dawn, map 163 (Herlis)**: the roofs' shadow strips come
+  out brown instead of dark green (`zoom-163.png`).
+* **The Frozen World, the battle**: the Fight plate comes out a duller
+  red, with a brown hilt instead of yellow; its golden
+  `frozen-world-battle-fight-plate` goes red (`fw-fight-plate-side-by-side.png`).
+
+Captures in `/shared/captures/2026-12-03-asgar-not-drawn/`.
+
+Options:
+
+1. **Merge as it is**: bless The Frozen World's golden, accept both
+   colour losses, and open a task to win them back (a leader standing
+   as an event with the same graphic could share the event's palette
+   instead of taking another).
+2. **Hold the merge** until that task is done, and keep Asgar invisible
+   meanwhile.
+3. **Merge only for Vampires Dawn's sake, without the new leaders that
+   cost colours**: no, there is no clean way to choose them by hand that
+   is not a list in each game's project file.
+
+My recommendation is **1**: an invisible hero blocks playing the game
+from the intro on, and two shades are a smaller loss that can be won
+back afterwards.
+
 ## Log
 
 ### 2026-12-03, Hornero: opened and taken for Aguará
