@@ -3,10 +3,12 @@ name: "Vampires Dawn: Asgar is not drawn"
 description: "From the intro's switch to Asgar on, the hero has no graphic on Irrenhaus (16) nor on Shannar (15): he walks, talks, takes the stairs and the menu shows him as the only member, but nothing is drawn where he stands"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: Aguará
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Aguará]
+links:
+  found: [a-fresh-port-worktree-s-just-tests-says-xdist-is-missing, a-cached-build-s-converter-log-leaves-warnings-out]
 ---
 
 Seen by taro on 2026-12-03, playing the build delivered that day (ports
@@ -157,3 +159,9 @@ party, which is why Asgar looked drawn there.
 
 Drafts opened: `a-fresh-port-worktree-s-just-tests-says-xdist-is-missing`,
 `a-cached-build-s-converter-log-leaves-warnings-out`.
+
+### 2026-12-03, Aguará: to `testing`
+
+To install when merging: `advocate` (the converter is compiled into it;
+`convert` is a library). Branches `aguara-asgar-not-drawn` in
+the-advocate, the ports and the book.
