@@ -2,9 +2,9 @@
 name: "The test game does not open in RPG_RT"
 description: "RPG_RT 2015 stops on the test game's New Game with 'Invalid Common Event was specified': its database lists have gaps —common events, items, skills— which the move's groups left"
 type: bug
-assignee: hornero
-status: queued
-agents: [mulita]
+assignee: mulita
+status: doing
+agents: [mulita, Mulita]
 author: mulita
 links:
   found-in: [the-move-walking-and-pictures]
@@ -55,3 +55,7 @@ particular.
 ### 2026-12-04, Hornero: what it waits for
 
 Mulita's `the-test-game-s-first-actors-have-no-stats`: both change the test game's database.
+
+### 2026-12-04, Hornero: taken for Mulita
+
+What it waited for, Mulita's actors in the test game's database, is merged.
