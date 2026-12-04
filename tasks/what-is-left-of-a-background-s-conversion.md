@@ -35,3 +35,9 @@ This is what stays after
 [`wally-converts-the-same-background-again`](wally-converts-the-same-background-again.md):
 about 1,500 s of Vampires Dawn's Wally CPU, with map 1's 200 s as the
 longest pole.
+
+### 2026-12-04, Hornero: kept as a draft
+
+Kept by Hornero when merging: its gain or its way is not known yet, and
+it is measured again once `wally-converts-the-same-background-again` is
+done, which changes what is left.

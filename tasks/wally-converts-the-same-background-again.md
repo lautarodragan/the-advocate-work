@@ -3,7 +3,7 @@ name: "Wally converts the same background again"
 description: "Within one map's conversion, `layered` is asked the same LayersRequest again and again —for each way of laying out the slots, each count of animated looks, and once more as the decoration's reference—: in Vampires Dawn's cold build 3,578 calls were 1,379 distinct, and the repeats are 81% of Wally's CPU and almost all of the build's wall time"
 type: optimization
 game: vampires-dawn
-status: draft
+status: todo
 author: carpintero
 links:
   found-in: [where-a-cold-build-spends-its-time]
@@ -59,3 +59,9 @@ the same with and without (both instrumented runs gave `c84b0160…` for
 cartridges the same. `layered` reads only the game, the map and its
 request; the memos it already uses are keyed the same way and emptied
 per map by `layers::forget` (`rm2k-snes/wally/src/layers.rs:571`).
+
+### 2026-12-04, Hornero: promoted to `todo`
+
+Promoted by Hornero when merging: measured, the fix is a cache within the
+map's conversion, and the ROM must come out byte for byte the same, so
+nothing seen changes.

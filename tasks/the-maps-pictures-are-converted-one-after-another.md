@@ -3,7 +3,7 @@ name: "The maps' pictures are converted one after another"
 description: "Before Wally starts, the converter prepares every map on one thread, and in Vampires Dawn that is a minute of `rm2k-snes-images background` calls —the big pictures a map shows— with fifteen cores idle"
 type: optimization
 game: vampires-dawn
-status: draft
+status: todo
 author: carpintero
 links:
   found-in: [where-a-cold-build-spends-its-time]
@@ -29,3 +29,8 @@ them. In a warm build they come from the cache.
 
 The loop is serial because `maps::prepare` takes the `Animations` cache
 by `&mut`; the pictures do not need it.
+
+### 2026-12-04, Hornero: promoted to `todo`
+
+Promoted by Hornero when merging: measured, independent calls run in
+parallel, and the ROM must come out byte for byte the same.

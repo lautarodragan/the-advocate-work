@@ -39,3 +39,9 @@ for more than the blocks' bits (what goes below the hero, the reach),
 so the variant's cells may be numbered differently, and `variants::join`
 reconciles them today. Checking it is comparing, for these five, the
 blocks a conversion gives against the map's own re-flagged.
+
+### 2026-12-04, Hornero: kept as a draft
+
+Kept by Hornero when merging: its gain or its way is not known yet, and
+it is measured again once `wally-converts-the-same-background-again` is
+done, which changes what is left.
