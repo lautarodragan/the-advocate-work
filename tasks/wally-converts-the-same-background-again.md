@@ -86,6 +86,17 @@ The machine has 62 GiB, so two cold builds at once still fit.
    the last mode; it would cost some of the time back, and has not been
    measured.
 
+### 2026-12-04, taro: take it as it is
+
+Said in the chat, copied here by Hornero:
+
+> Siiii! Increíble esa mejora en tiempo de CPU! El costo de RAM en
+> insignificante en comparación. Merge!
+
+### 2026-12-04, Hornero: taken: merging
+
+Option 1: merged as it is, together with Carpintero's phase timings.
+
 ## Log
 
 ### 2026-12-04, Hornero: promoted to `todo`
