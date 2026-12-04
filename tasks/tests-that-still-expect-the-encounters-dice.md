@@ -3,7 +3,7 @@ name: "Tests that still expect the encounters' dice"
 description: "The test game's field battle is frozen on the step our generator gives, and ABL's random battles reach their troop with a seed written in the harness: a change of the encounters' generator turns them red with nothing wrong, as the encounter rate test did"
 type: refactor
 game: [test-game, abl]
-status: draft
+status: todo
 author: mulita
 agents: [Mulita]
 links:
@@ -34,3 +34,9 @@ still expect it, read in the code, not run with another generator:
 
 To see it: change `enc_random` in `runtime/encounters.s` —another
 xorshift triple— and run both.
+
+## Log
+
+### 2026-12-04, Hornero: promoted to `todo`
+
+Promoted by Hornero: verified in Mulita's report (the field battle on step 8, ABL's `SEED_OF_*`); the fix is taro's decision for the battle tests, 2 (a) of `battle-tests-without-simulate`, applied to what is left; tests only.
