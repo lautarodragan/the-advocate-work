@@ -9,7 +9,8 @@
 # * origin/main gaining a commit that carries no agent's Co-authored-by
 #   trailer: taro's, from the tasks page or by hand, anywhere in the repo
 #   —one to the page's code too, so Hornero pulls before its own push is
-#   refused—.
+#   refused—. Merges are skipped: the page never makes one, and an
+#   agent's "Merge main into …" carries no trailer.
 # * A GitHub Actions run on main that finished in failure, in this repo or
 #   in a sibling checkout with workflows (taro's, 2026-12-04: the test
 #   game's CI had been red for five days and nobody saw it). The runs it
@@ -56,7 +57,7 @@ while :; do
   git fetch -q origin main 2>/dev/null
   now=$(git rev-parse origin/main 2>/dev/null)
   if [ -n "$seen" ] && [ "$now" != "$seen" ]; then
-    git log --format='%h %an: %s%n%(trailers:key=Co-authored-by,valueonly)%x00' "$seen..$now" \
+    git log --no-merges --format='%h %an: %s%n%(trailers:key=Co-authored-by,valueonly)%x00' "$seen..$now" \
       | tr '\0' '\n' | awk 'BEGIN{RS=""} !/agents\.taro\.codes/ {print "taro on main: " $0; n++} END {exit n ? 0 : 1}' \
       && exit 0
   fi
