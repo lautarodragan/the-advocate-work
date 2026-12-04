@@ -3,10 +3,12 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
+links:
+  found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero]
 ---
 
 taro, on 2026-12-03, with a folder of captures,
@@ -32,6 +34,43 @@ on is the game's choice, and changes what is seen: taro's.
 
 Not reproduced by Hornero: from taro's captures.
 
+## Comments
+
+### 2026-12-04, Cardón: a question for taro: where a translucent shade above the hero goes
+
+The shadows and beams that Vampires Dawn draws translucent above the hero
+—`chara_01`'s black wedges and bars, 493 one-page events over 17 maps,
+175 of them on Asgars Schloss— are painted into the map now, when they
+fit. RM2k draws them over everything, the hero included: a character
+walking through a house's shadow is darkened. The layer above cannot do
+that: it is one more layer, opaque where it draws, and the console's
+colour math is not used in these maps. What there is to choose is where
+the shade goes:
+
+1. **Into what each layer draws on its cell, under the characters**
+   (what the branch does): the ground and the tiles above come out shaded
+   exactly as in RM2k, and a character walking through it is not
+   darkened. Costs nothing at run time.
+2. **Into a copy of the ground in the layer above**: the shade covers the
+   hero as in RM2k, but so does the ground it is drawn over —he
+   disappears under the shadow, which is today's complaint, only with the
+   right colours—.
+3. **Dithered into the layer above, over the hero too**: a checker of
+   black over everything, characters included; the ground under it also
+   checkered. Closest to RM2k in what covers what, the furthest in looks.
+
+Recommendation: 1. The complaint was the hero hidden under the shadows;
+with 1 what is lost is only that a character is not darkened while he
+crosses one. In a 4-bit map —one with a panorama, like Asgars Schloss—
+the shade is dithered in either case: a blend's shades do not fit five
+palettes of fifteen.
+
+The same question would come back for the torches (`Torch`, 84
+events), which animate and so cannot go into the layer above at all:
+into the background, under the characters, they could animate with the
+ChipSet's water. Not done: see the draft
+`vampires-dawn-torches-glow-opaque-over-the-hero`.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
@@ -44,3 +83,27 @@ thing to find.
 At taro's request. First, taro tries `decorative_events = true` in the
 game's `advocate.toml` by hand; map 28, Asgars Schloss, is one of the
 maps with opaque shadows over the hero.
+
+### 2026-12-04, Cardón: which are which, and what is fixed
+
+Sorted by event, over the whole game (the captures' maps could not be
+told from their pixels, tinted, but for map 28):
+
+* `chara_01`'s shadows, one page, translucent, above the hero: 493 on 17
+  maps. With `decorative_events` on and the-advocate's branch
+  `cardon-bake-above-the-hero`, they are painted into the map, under the
+  characters, wherever they fit; the hero is no longer hidden under them.
+  Where they go is a question for taro, in the comments. Where they do
+  not fit —43 maps keep some decorations as objects, map 57's shadows
+  among them— they are still opaque over the hero: draft
+  `vampires-dawn-decorations-that-do-not-fit-stay-objects`.
+* `VDlicht`'s beams through the windows (`light-*`): 126, with two more
+  pages for night and indoor rain, so not decorations: draft
+  `vampires-dawn-window-lights-stay-opaque-over-the-hero`.
+* `Torch`'s glow: 84, animated, which the layer above cannot be: draft
+  `vampires-dawn-torches-glow-opaque-over-the-hero`.
+* `door-a-*`, `barrels_*`, `flying-bat-doors-*`: not looked at one by
+  one.
+
+Captures in `/shared/captures/2026-12-04-vd-bake-above-the-hero/`; what
+the build changes, in the tops task's log.
