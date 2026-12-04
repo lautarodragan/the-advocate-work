@@ -3,7 +3,9 @@ name: "Vampires Dawn: Introhaus's boy in bed is drawn wrong"
 description: "On map 27, Introhaus, an 8x8 tile covers the lower left quarter of the boy's face and the piece of bed that should cover his left arm is not drawn; right before Vampires Dawn painted its decorative events, wrong after"
 type: bug
 game: vampires-dawn
-status: todo
+status: doing
+assignee: cardon
+agents: [Cardón]
 author: taro
 links:
   relates: [vampires-dawn-tops-of-towers-trees-and-graves-are-not-drawn]
@@ -109,3 +111,7 @@ otherwise it stays an object, as taro asks.
 At taro's report. A regression against the build from before the
 decorations, with taro's captures of both and the direction of the fix
 in their words.
+
+### 2026-12-04, Hornero: taken for Cardón
+
+At taro's request: he made the decorative events.
