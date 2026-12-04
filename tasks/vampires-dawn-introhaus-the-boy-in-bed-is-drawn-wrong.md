@@ -77,6 +77,31 @@ rule. Whoever takes this compares the two: what the painted layer above
 holds on (4, 9) and why one 8x8 tile comes out opaque over the face and
 another is missing.
 
+### 2026-12-04, Hornero: the castle's tree tops are in their own layer; Introhaus's may not be
+
+taro:
+
+> Pero las copas de los árboles se hornean en bg2, no? al menos en el jardín del castillo, la única parte del arbol que parece estar horneada en bg1 es la base, 2×1 tiles (w×h).
+
+![Castle garden, all layers](images/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong/castle-garden-tree-tops-all-layers.png)
+![Castle garden, BG1 only](images/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong/castle-garden-tree-tops-bg1-only.png)
+
+Right: on Asgars Schloss the tree tops are painted into the layer above
+(`decor.rs`: "above the hero, opaque: into the layer above"), and there
+the layer above is a background of its own. A piece in it keeps its
+transparent pixels over the hero.
+
+The hypothesis that follows, not yet checked: on Introhaus the layer above
+is not a background of its own. The converter says map 27's panorama
+"goes flattened", and in such a layout the tiles above the hero may share
+BG1 with the ground and be told apart only by each tile's priority bit.
+Then a painted piece is a whole 8x8 tile either above or below every
+object. The tile with the bed's edge over the face comes out over the boy,
+and the one that should cover his arm comes out under him, which is
+taro's two artefacts. If so, the rule is: a decoration above the hero is
+painted only on a map whose layer above is a background of its own, and
+otherwise it stays an object, as taro asks.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
