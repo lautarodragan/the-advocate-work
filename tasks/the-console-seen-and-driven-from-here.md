@@ -51,3 +51,7 @@ Options:
 
 **Recommendation**: (b). The title promises something half done, and a
 task named after the card says what is missing.
+
+### 2026-12-04, taro: an answer: (b)
+
+> (b)
