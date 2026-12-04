@@ -78,6 +78,27 @@ change pixels on other maps of every port, towards nearer colours. That
 is the measurement the task asks for first, with the maps that move,
 before and after, for taro to look at.
 
+### 2026-12-04, Hornero: a third step: join two palettes, which Wally already can
+
+taro:
+
+> Nuestro sistema actualmente no permite que dos objetos se acerquen el uno al otro en colores, no? Es decir, si tenemos 2 paletas pero espacio para 1, buscar una paleta "promedio" que le encaje lo mejor posible a ambos objetos?
+
+It can, but not here. `join_two` (`wally/src/sprites/split.rs`) does
+exactly that: of every pair of the map's palettes, it joins the one that
+loses least, into the fifteen colours Adeleine's merge keeps of both,
+weighed by the pixels the map shows. Each of their characters is drawn
+with the nearest of them. Today it is only called (`map.rs`) to free a
+whole palette for something that needs one, an inn's gold window. A
+character that does not fit is lent a palette as it is, and nothing is
+joined for it.
+
+So a third step, the most natural of the three because the code exists:
+before lending, compare joining the pair that loses least, and giving
+the freed palette to whoever did not fit, against today's loan, and keep
+whichever draws the map nearer by `lend`'s cost. Steps 1 and 2 stay as
+cheaper alternatives to measure next to it.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
