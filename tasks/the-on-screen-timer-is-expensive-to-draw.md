@@ -2,8 +2,8 @@
 name: "The on-screen timer is expensive to draw"
 description: "While a timer is shown, `timer_oam` takes ~18 of the frame's 262 lines on every frame for its five 8x8 glyphs, and on a busy map that is what tips a tick over the frame"
 type: refactor
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 author: aguara
 agents: [cardon, Calandria]
 links:
@@ -127,3 +127,24 @@ the OAM shadow identical in every frame, 60 of them with the colon
 (`~/scratch/calandria/thd/timer/same_oam.py`). The test game's
 `test_timer.py`, `test_counter.py`, `test_debug_screen.py`,
 `test_game_over.py` and `test_grove.py`: 37 passed, no golden moved.
+
+### 2026-12-04, Calandria: verified, to testing
+
+On the branches before merging `main` (the-advocate `7231d86e`, the
+ports `4720945d`, with `advocate` installed locally from that tree):
+`just test` 31 passed; `just test-game` 1559 passed, 52 skipped, 1
+xfailed, with `FluidR3_GM.sf2`; `just lint` green on every cartridge;
+ABL's `just tests` 666 passed, 2 skipped; the ports' `just build` and
+`just boot`, 232 passed. Then `main` merged (the-advocate `0d34127f`, the
+ports `c755f14c`: Mulita's actors and encounters) and, with the merged
+tree's `advocate`, the test game's `test_skills_menu.py`,
+`test_timer.py`, `test_counter.py`, `test_pause_menu.py` and
+`test_debug_screen.py` again, 77 passed, and ABL's `just tests` again.
+
+For taro: the three stones with the debug menu's Mesen count, with the
+timer on, should now give what they give with it off. Nothing on screen
+changes.
+
+What the suite does not cover: no test measures the timer's cost —the
+numbers above come from the scratch script—, and none puts the timer and
+the counter on screen together (the same-OAM check above did, once).

@@ -3,8 +3,8 @@ name: "A heal from the menu rolls on uninitialised RAM"
 description: "`sk_heal_use` seeds the battle's randomness with BATTLE_SEED only if BA_SEED is 0, but nothing clears BA_SEED at power-on: snes9x leaves it $5555 and bsnes garbage, so a healing skill used from the menu before any battle rolls differently on each core and console"
 type: bug
 game: test-game
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [calandria]
 author: calandria
 links:
@@ -81,3 +81,16 @@ in a row on both cores (36 passed each).
 
 ABL's `test_cores.py` was not needed: the test game's `core` fixture
 runs every case on both.
+
+### 2026-12-04, Calandria: verified, to testing
+
+The same runs as the timer's
+([`the-on-screen-timer-is-expensive-to-draw`](the-on-screen-timer-is-expensive-to-draw.md)),
+on the same branch: the whole test game, `just test`, `just lint`, ABL's
+suite and the ports' build and boot, green; and after merging `main`
+(Mulita's actors, which moved menu goldens), `test_skills_menu.py` again
+on both cores, green: the two `-healed` goldens did not move with it.
+
+For taro: a heal from the menu right after turning the console on now
+rolls the same on every emulator and on the console; the numbers are
+other than before, inside RM2k's range.
