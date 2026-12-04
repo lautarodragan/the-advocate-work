@@ -3,8 +3,10 @@ name: "ca65 reads the cartridge's data as text"
 description: "The converter writes the ROM's data into `mapdata.inc` as `.byte $xx,…` lines —33 MB of text for 7.3 MB of bytes in Vampires Dawn—, and `ca65`, which runs alone at the end of the build, spends about 33 of its 43 s parsing them; the same bytes through `.incbin` take a tenth of a second"
 type: optimization
 game: vampires-dawn
-status: todo
+status: doing
+assignee: carpintero
 author: carpintero
+agents: [Carpintero]
 links:
   found-in: [where-a-cold-build-spends-its-time]
 ---
@@ -39,3 +41,7 @@ from it, so they would have to read the binary too.
 Promoted by Hornero when merging: measured (the ratio, if not the clean
 seconds), the bytes are the same, and the ROM must come out byte for
 byte the same.
+
+### 2026-12-04, Hornero: taken for Carpintero
+
+At taro's request, to shorten the build further.

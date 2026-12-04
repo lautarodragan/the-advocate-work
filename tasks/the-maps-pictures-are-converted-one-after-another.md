@@ -3,8 +3,10 @@ name: "The maps' pictures are converted one after another"
 description: "Before Wally starts, the converter prepares every map on one thread, and in Vampires Dawn that is a minute of `rm2k-snes-images background` calls —the big pictures a map shows— with fifteen cores idle"
 type: optimization
 game: vampires-dawn
-status: todo
+status: doing
+assignee: aguara
 author: carpintero
+agents: [Aguará]
 links:
   found-in: [where-a-cold-build-spends-its-time]
 ---
@@ -34,3 +36,7 @@ by `&mut`; the pictures do not need it.
 
 Promoted by Hornero when merging: measured, independent calls run in
 parallel, and the ROM must come out byte for byte the same.
+
+### 2026-12-04, Hornero: taken for Aguará
+
+At taro's request, to shorten the build further.
