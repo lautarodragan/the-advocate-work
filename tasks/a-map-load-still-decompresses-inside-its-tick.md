@@ -54,6 +54,10 @@ doors). Both ways out have a cost to choose:
 **Recommendation**: (a): it costs little ROM, helps every game, and is
 what the measuring task already proposed.
 
+### 2026-12-04, taro: a question for Hornero
+
+> I’m not sure I fully understand this one. What would change with (a)? The decompress is needlessly adding black frames because the transition doesn’t account for its run time? Or would a resumable decompressor take advantage for non-black frames while the screen fades out?
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
