@@ -72,8 +72,9 @@ book, translated; on 2026-10-12 their file names were translated too, so
 tasks, commits, comments and the book. Since 2026-10-11; what was written
 before is not edited for it.
 
-**ABL's tests are, until the test game exists, the engine's only ROM
-tests**: see "The rule that holds everything up".
+**The engine's ROM tests are the test game's**, in the-advocate's
+`test-game/`, and the rest still in ABL's suite: see "The rule that holds
+everything up".
 
 When starting, look at the tasks in `doing` and `testing` —`nu
 tasks/tasks.nu ls -s doing`—, which is where we left off. The task is
@@ -243,8 +244,7 @@ leaves its table so that an old citation can be found —`RENAMES.md` here
 for the tasks, the redirects in the book's `book.toml` for its pages,
 `RENAMES.md` at the root of the ports for their directories, files,
 recipes, Python names, cases and goldens—.
-Quoting something old verbatim, in Spanish, is fine. Until each rename
-lands, some names below are still the Spanish ones.
+Quoting something old verbatim, in Spanish, is fine.
 
 What follows is about those separate projects, which
 went in English first and for a reason of their own. Since 2026-09-19
@@ -482,21 +482,18 @@ pixel, at 15 bits**, which is the console's real depth. What changed on
 
 Until that day it was compared against a **Python reference** that did the
 same as the ROM. Today it is compared against **frozen captures** —the
-goldens of ABL's suite, in `tests/golden/suite/` of its repo, which are
-what the ROM drew the day the suite was green—. Three obligations come out
-of that, and one of them is new.
+goldens, which are what the ROM drew the day the suite was green—. Three
+obligations come out of that, and one of them is new.
 
-**The engine's ROM tests live in ABL, for now**: almost all of
-`tests/rpgmaker/` in the ports is what RM2k does, using ABL as a stage.
-They left with the game on 2026-10-02, because they need one, and they
-come back to `the-advocate` little by little when the test game exists
-—phase 2 of `research/2026-10-02-the-test-game.md` in the book—.
-Until then **a change in the tools is verified by running ABL's suite with
-the tools of the change**, as "Where this runs" says; `just test` and each
-crate's tests run no ROM. It is the risk the study pointed out, and it is
-the argument for not delaying phase 2. And a golden that moves because of a
-change in the tools is looked at and committed in the ports, in its own
-commit.
+**The engine's ROM tests live in the test game**, `test-game/` in
+the-advocate: a game made for them, which `just test-game` builds and
+plays in snes9x and in bsnes, and CI runs on every push. What RM2k does
+that is not there yet is still in `tests/rpgmaker/` of ABL's suite, in the
+ports, and moves to the test game case by case. So **a change in the tools
+is verified by `just test-game` and ABL's suite, with the tools of the
+change**, as "Where this runs" says; `just test` and each crate's tests
+run no ROM. A golden that moves because of a change in the tools is looked
+at and committed in its own commit, in the repo it lives in.
 
 **Changing a golden is a deliberate act.** It goes to git, it is looked at,
 and the commit explains why the render changed. If regenerating them were
@@ -512,9 +509,9 @@ that taro plays.
 
 **And there is a class of bug that no golden can see, because the emulator
 that took it does not see it either.** That is what
-`tests/rpgmaker/test_cores.py`, in the ports, is for: it runs the same
-cartridge in **snes9x and in bsnes** and compares the two captures with
-each other. bsnes starts WRAM with garbage and snes9x with zeros, so a
+the test game's two cores are for —each case runs in **snes9x and in
+bsnes** against the same golden—, and `tests/rpgmaker/test_cores.py` in
+ABL's suite, which compares the two captures with each other. bsnes starts WRAM with garbage and snes9x with zeros, so a
 difference means the ROM depends on uninitialised memory. It goes red
 **four out of five runs** with the bug in place —measured—, because the
 garbage has to land on a value that breaks.
@@ -1091,16 +1088,12 @@ What always has to be done:
   `bin/` in the destination with the Rust projects named to it —there are
   no Python scripts left, since 2026-10-02—; `justfile` puts it first in
   the PATH of its recipes, and ABL uses it if it is put first in its own
-  (see "Where this runs"). **A Rust project is passed to it only if the
-  agent is going to modify it** —`… install-local .local-tools wally`—, or
-  the binaries that link it if it is a library: compiling costs, and
-  without names it compiles nothing. **A stage is one of those
-  libraries**: what reaches the ROM is `advocate`, which the converter
-  and the stages are compiled into, so a change to Wally is `…
-  install-local .local-tools advocate wally` —`advocate` for the
-  cartridges, `wally` for the binary the tests call—, and `convert` too
-  when the change reaches the questions ABL's tests ask the converter's
-  binary. And **everything
+  (see "Where this runs"). **Only the binaries the change reaches are
+  passed to it**, and there are three: `advocate` —the converter, every
+  stage and the cartridges are libraries compiled into it, so any change
+  to the pipeline is `… install-local .local-tools advocate`—, `goombario`
+  and `fxpak`. Compiling costs, and without names it compiles nothing. And
+  **everything
   is run through `just`**: a loose command does not see that `bin/` and
   uses the global one. It is taro's, from 2026-09-29, and it replaced an
   implicit re-exec the scripts did on their own.
@@ -1158,17 +1151,14 @@ probably resolved another one wrong.
 
 So when merging a sub-agent's branch:
 
-* **Run `just test` and ABL's suite on the merged tree**, with the merge's
+* **Run `just test`, the test game and ABL's suite on the merged tree** —and
+  the ports' `just build` and `just boot` when it reaches them—, with the merge's
   tools installed, not on the branches. That each one came green says
   nothing about the merge.
-* **Reinstall into the global one only the Rust the branch touched**:
-  `just install wally`, from `~/the-advocate`; for a library, the binaries
-  that link it —for a stage, `advocate` too: `just install advocate
-  wally`—. A branch that touches
-  `rm2k-project` —`project`— changes all the binaries that compile it in,
-  and everything is reinstalled. Until 2026-10-02 there were also Python
-  scripts, installed as symlinks, and an `install-scripts` recipe to
-  rebuild them: they left with the last script.
+* **Reinstall into the global one only the binaries the branch reaches**,
+  from `~/the-advocate`: `just install advocate` for anything in the
+  pipeline, `goombario` or `fxpak` for theirs; a branch that touches
+  `project` reaches all three.
 * **An inherited red is bisected, not inherited.** If a test is red and
   nobody broke it, it appeared somewhere: `git log -S` to know when it was
   born and run it on the parents of the suspicious merge. It costs twenty
@@ -1213,7 +1203,7 @@ And in any case, when resuming it is worth looking, in this order, at:
    `~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl`.
    They are megabytes: it is read **from the end backwards, one entry at a
    time**, looking at which tool it used last. Never whole.
-4. **What it left running**: `pgrep -af "pytest|cartridges"`, and `git
+4. **What it left running**: `pgrep -af "pytest|advocate build"`, and `git
    worktree list` in each repo.
 
 And for the new agent that replaces it: pass it what the previous one left
