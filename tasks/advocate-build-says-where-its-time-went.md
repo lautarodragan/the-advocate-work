@@ -2,8 +2,8 @@
 name: "advocate build says where its time went"
 description: "`advocate build` prints no times; a line per phase of the converter and the dearest Wally maps, in `converter.log` and at the end, would have answered on its own why a cold build of Vampires Dawn takes 35 minutes"
 type: tooling
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 author: carpintero
 agents: [Carpintero]
 links:
@@ -60,7 +60,7 @@ says how long they took.
 
 ### 2026-12-04, Carpintero: ABL, cold and warm
 
-the-advocate `4aebbac9` on `carpintero-build-timings`, installed only in
+the-advocate `82a8a09e` on `carpintero-build-timings`, installed only in
 my worktree's `.local-tools` (`advocate`); the ports at 300d21d1.
 
 **The ROM does not change**: ABL's `release` built with the global
@@ -112,3 +112,55 @@ says how many answers the cache gave: on a warm build the dearest
 phases are not the ones that came from it, and Wally's dearest maps are
 listed only among those the cache did not answer —on a warm build,
 none—.
+
+### 2026-12-04, Carpintero: Vampires Dawn, and to testing
+
+Vampires Dawn's `release` with my tools, cold for everything that keys
+on `advocate` (`just build release`, without tracks): the same
+`vampires-dawn.sfc` (`c84b0160…`) and `.msu` (`02455671…`) as the ports'
+main checkout and as the four cold builds of
+[`where-a-cold-build-spends-its-time`](where-a-cold-build-spends-its-time.md),
+byte for byte. It took 55 minutes and not 35 because Cardón's tests
+and builds ran alongside (a load of 12 to 19 on 16 cores for most of it).
+
+```text
+release: built in 55 min 13 s: Wally's maps 53 min 33 s, preparing the maps 1 min 8 s, the screens 8.6 s; 807 of 1521 answers from the cache
+```
+
+```text
+Where the time went: 3312.9 s
+  reading and scanning the game      3.2 s  none of 3 answers from the cache
+  preparing the maps                67.5 s  806 of 1028 answers from the cache
+  Wally's maps                    3213.4 s  none of 443 answers from the cache
+  the maps' pictures and battles     0.6 s  none of 34 answers from the cache
+  compiling the events               4.4 s  none of 2 answers from the cache
+  the screens                        8.6 s  none of 4 answers from the cache
+  the pictures and the battle        1.4 s  none of 6 answers from the cache
+  the emission                       2.3 s
+  the music and the .msu             8.2 s
+  the bank packing                   1.7 s
+  ca65                               0.1 s  from the cache
+  ld65                               1.5 s
+Wally's dearest maps:
+  map 1               3106.1 s
+  map 1, ChipSet 90   3050.5 s
+  map 28, ChipSet 71  1604.9 s
+  map 179              256.3 s
+  map 181              253.4 s
+```
+
+What the measuring took a patch and an afternoon for, the build now
+says on its own: map 1 and its ChipSet variant are the half hour.
+
+Checked besides: the-advocate's `just test` (31 passed), `just
+crate-test` of `convert` (98), `cartridge` and `advocate`, all green,
+and `just lint-rust`. The line and the section have unit tests in
+`timings.rs`; the counting of what the cache gave is checked only by
+the builds above —cold and warm—, not by a test. The book's
+`internals/pipeline.md` has a new section, "Where a build's time went",
+on branch `carpintero-build-timings` of the-advocate-docs; its one new
+relative link, to the cold-build research, checked.
+
+**To install when merging**: `just install advocate`, from
+`~/the-advocate`. Every stage answer keyed on `advocate` goes cold once,
+as with any new `advocate`.
