@@ -8,6 +8,7 @@ author: hornero
 agents: [Hornero, Cardón]
 links:
   found: [vampires-dawn-decorations-that-do-not-fit-stay-objects]
+  relates: [vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong]
 ---
 
 taro, on 2026-12-03, in `/shared/bug-reports-etc/vampires-dawn/wrong-layer-or-priority/`:

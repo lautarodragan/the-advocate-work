@@ -2,13 +2,12 @@
 name: "An actor with no parameter curves boots at 0 HP"
 description: "The test game's Hero, whose database entry has no parameter curves, starts the game at 0 HP where his maximum is 1: `FullHeal` gives him 1, and the battle rules say 1, but the reset leaves 0, and a ChangeHP that is not lethal leaves him at 0 instead of RM2k's 1"
 type: bug
-status: cancelled
-assignee: taro
-agents: [tijereta]
+status: todo
+agents: [tijereta, Mulita]
 author: tijereta
 links:
   found-in: [the-move-events-and-commands]
-  duplicates: [the-test-game-s-first-actors-have-no-stats]
+  relates: [the-test-game-s-first-actors-have-no-stats]
 ---
 
 Seen by Tijereta on 2026-11-30, with the-advocate `tijereta-move2` (from
@@ -43,3 +42,22 @@ the Hero out for this reason, and says so.
 It is [`the-test-game-s-first-actors-have-no-stats`](the-test-game-s-first-actors-have-no-stats.md),
 Calandria's, from the day before: the same missing curves, seen in the
 menu. What I measured went to its comments.
+
+### 2026-12-04, Mulita: back to a draft, for the runtime
+
+[`the-test-game-s-first-actors-have-no-stats`](the-test-game-s-first-actors-have-no-stats.md)
+gave actors 1 to 3 their curves, which is the database's half; this
+half, the ROM's, it left on purpose, so it is a draft again, no longer a
+duplicate. Still there at the-advocate `28a430d7` with that change, in
+the test game's `release`, snes9x: right after booting, **Fen**, actor
+13, who still has no curves, has `FAR_HP` **0** where
+`rules.maxima(13)` says **1** (a throwaway test reading `battle.hp(sess,
+13)` after `play.boot`); Nobody, 14, the same. Where the 0 comes from:
+`actor_hpmax`, which `rm2k-snes/mapdata/src/emit.rs` writes from the
+missing curve as 0, and `hp_initial_set` copies. No case puts Fen or
+Nobody through a `ChangeHP` today.
+
+
+### 2026-12-04, Hornero: promoted to `todo`
+
+Promoted by Hornero: reproduced by Mulita on the test game's Fen (actor 13, no curves: 0 HP of 1 at boot); a bug against RM2k, whose maximum and reset agree at 1, with nothing to choose and nothing seen in any port, whose actors all carry curves.
