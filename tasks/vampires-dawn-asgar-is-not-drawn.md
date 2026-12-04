@@ -150,8 +150,8 @@ in the `/shared` folder above (`fw-fight-plate-*`).
 Runs, with `.local-tools` (`advocate`) of the branch: `just test` 31
 passed; `crate-test convert` 95 passed; `cargo fmt --check` and clippy
 of the converter clean; ports' `just boot` 231 passed, 1 failed (the FW
-golden above); ABL's `just tests` 666 passed, 2 skipped (on the first
-version; the final ROM is identical to `cea05da5`'s).
+golden above); ABL's `just tests` 666 passed, 2 skipped, with the final tools too; the test game's `just
+test-game` (FluidR3_GM) 1559 passed, 52 skipped, 1 xfailed.
 
 Not mine and not explained by this: map 17's broken screen (Alaine's
 picture). Hornero's `repro.py` jumped to map 27 with Valnar (1) in the
