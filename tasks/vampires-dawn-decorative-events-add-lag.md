@@ -3,9 +3,10 @@ name: "Vampires Dawn: the decorative events add lag"
 description: "With decorative_events on, Asgars Schloss (28) and Klennar lag much more than before: over a frame of lag per frame on 28, on average, by taro's eye in Mesen2"
 type: bug
 game: vampires-dawn
-status: todo
+status: doing
+assignee: cardon
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Cardón]
 links:
   relates: [vampires-dawn-klennar-and-asgars-schloss-lag, vampires-dawn-lights-and-shadows-over-the-hero]
 ---
@@ -47,3 +48,8 @@ this one is only what the setting added.
 
 From taro's report. A regression of a setting turned on this same day,
 seen on the ROM: no question to ask.
+
+### 2026-12-04, Hornero: taken for Cardón
+
+After Carpintero's cold build, as taro asked. Cardón wrote the baking
+this lag came with.
