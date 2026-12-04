@@ -160,6 +160,29 @@ What to measure first is why Regen costs so much: what the refresh it
 forces every frame does in our runtime, against RM2k's
 `Game_Map::Refresh`.
 
+### 2026-12-04, Hornero: before-baked-groups, played
+
+taro, on `/shared/builds/vampires-dawn-before-baked-groups/` (sha
+`a8097f4d`, Regen running):
+
+> vampires-dawn-before-baked-groups tiene 100% de lag (2 frames de juego = 1 de lag). Y es la versión en la cual Asgar ni renderiza. Y esto es sin lluvia. La lluvia no parece hacer casi nada de diferencia, though.
+>
+> En el castillo, no parece haber nada de lag sin lluvia, y, con lluvia, 100% de lag.
+
+Read against what came before:
+
+* **Klennar** at half speed with or without rain: as bad as the normal
+  build or worse, so the baked groups did not add Klennar's lag. They were
+  made to relieve it, and the normal build seems no worse. Asgar is not
+  drawn here because his fix (`6131c125`) came after this point.
+* **Asgars Schloss** is the same as in the normal build: no lag without
+  rain, half speed with it. In the no-Regen build it had none. So on map
+  28 the lag is Regen's in its raining states, and has been since before
+  the decorations.
+
+Still to play: `../vampires-dawn-before-decorations/`, for whether the
+painted decorations changed Klennar.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
