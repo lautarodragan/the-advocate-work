@@ -91,6 +91,10 @@ decompressor's body, which checks the scanline between commands, plus its
 state in far RAM. The load buffer's users also have to go in a fixed
 order across ticks.
 
+### 2026-12-04, taro: a comment
+
+> Nice! Let’s do (a) then, and move the task to `todo`.
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
