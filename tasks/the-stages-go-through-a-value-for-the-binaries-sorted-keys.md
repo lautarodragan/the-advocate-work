@@ -3,7 +3,7 @@ name: "The stages go through a Value for their binaries' sorted keys"
 description: "Several stages write their JSON answer through `serde_json::to_value` so that their binary wrote the keys sorted; the binaries went on 2026-11-27, and inside advocate, with preserve_order, the detour looks like a no-op"
 type: refactor
 game: advocate
-status: todo
+status: queued
 agents: [chaja]
 author: chaja
 links:
@@ -42,3 +42,7 @@ ROM.
 ### 2026-11-28, Hornero: promoted to todo
 
 Promoted by Hornero: code debt; the detour served a binary that is gone. The first step is the measurement the draft did not make: drop the detour and check every ROM and every cached stage answer byte for byte; if anything moves, write what and close it instead.
+
+### 2026-12-04, Hornero: queued
+
+For Aguará, after `the-maps-pictures-are-converted-one-after-another` is merged: the same converter and stages. At taro's request.

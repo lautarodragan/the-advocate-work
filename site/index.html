@@ -668,7 +668,7 @@
   // when a task opens.
   const REPO = 'lautarodragan/the-advocate-work';
   const API = `https://api.github.com/repos/${REPO}`;
-  const STATES = ['doing', 'testing', 'todo', 'draft', 'wishlist', 'done', 'cancelled'];
+  const STATES = ['doing', 'testing', 'queued', 'todo', 'draft', 'wishlist', 'done', 'cancelled'];
   const keep = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} },

@@ -2,7 +2,7 @@
 name: "The .inc's constants are format strings with their values far below"
 description: "mapdata's emission writes ~480 `NAME = value` constants as format strings: 105 header arguments that only repeat a constant's name, ~250 positional `{}` whose value is twenty lines below, 77 geometry numbers passed through under their own name"
 type: refactor
-status: todo
+status: queued
 author: calandria
 agents: [cardon]
 links:
@@ -81,3 +81,7 @@ header's format string" as it was on purpose. Code debt with the fix written,
 verified by ROMs byte for byte; it goes after phase B of
 [`the-stages-speak-json-nobody-types`](the-stages-speak-json-nobody-types.md),
 which rewrites most of `emit.rs`.
+
+### 2026-12-04, Hornero: queued
+
+For Carpintero, after `ca65-reads-the-cartridge-s-data-as-text` is merged: the same emission code. At taro's request.
