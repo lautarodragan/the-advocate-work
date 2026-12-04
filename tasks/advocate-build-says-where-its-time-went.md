@@ -28,6 +28,8 @@ build. It is cheap: a few `Instant`s, nothing per call. The patch's
 spans write a file only when `ADVOCATE_TIMINGS` names one; they were
 for measuring, and are not the shape this should have.
 
+## Log
+
 ### 2026-12-04, Hornero: promoted to `todo`
 
 Promoted by Hornero when merging: taro's measuring task asked whether
@@ -37,3 +39,76 @@ this was worth keeping, and it is; it changes only what the build prints.
 
 At taro's request, alongside Cardón's lag work: the conflicts, if any,
 should be small and mechanical.
+
+### 2026-12-04, Carpintero: the shape
+
+Worktrees under my scratch folder's `timings/`, branch
+`carpintero-build-timings` in the-advocate (from 0b9a27d1), the ports
+(300d21d1) and the book.
+
+Not the measuring patch's spans: a `Clock` in the converter
+(`rm2k-snes/convert/src/timings.rs`) with one `Instant` at each phase's
+boundary in `convert::run`, one around each of Wally's requests in
+`run_requests`, and two atomic counters per stage call in `stage::call`
+—how many answers each phase asked for and how many the cache gave—,
+carried to the conversion's threads with the cache and the log. The
+converter answers the `Timings`; the cartridge's builder adds the bank
+packing, `ca65` (whether its object came from the cache) and `ld65`,
+appends the section to `converter.log`, and says the total and the three
+dearest phases on the cartridge's `built` line. The MSU-1 tracks' line
+says how long they took.
+
+### 2026-12-04, Carpintero: ABL, cold and warm
+
+the-advocate `4aebbac9` on `carpintero-build-timings`, installed only in
+my worktree's `.local-tools` (`advocate`); the ports at 300d21d1.
+
+**The ROM does not change**: ABL's `release` built with the global
+`advocate` (main, 0b9a27d1) and with mine gives the same `abl.sfc`
+(`3c0b2e76…`) and `abl.msu` (`495602cc…`), byte for byte, on the cold
+build, the warm one (`--force`, every answer from the cache) and the
+suite's build; the same hashes as `abl/build/release/` of the ports'
+main checkout.
+
+ABL's `just tests` with my tools: 666 passed, 2 skipped. Its build, cold
+for every stage answer that keys on `advocate`, said:
+
+```text
+release: built in 4 min 33 s: Wally's maps 3 min 52 s, the music and the .msu 14.8 s, preparing the maps 12.5 s; 193 of 625 answers from the cache
+release: MSU-1 tracks, 0 made and 106 that were already there, in 0.9 s
+```
+
+and its `converter.log` ended with:
+
+```text
+Where the time went: 273.0 s
+  reading and scanning the game      1.3 s  none of 3 answers from the cache
+  preparing the maps                12.5 s  4 of 56 answers from the cache
+  Wally's maps                     232.2 s  none of 308 answers from the cache
+  the maps' pictures and battles     2.4 s  188 of 248 answers from the cache
+  compiling the events               2.3 s  none of 2 answers from the cache
+  the screens                        0.6 s  none of 3 answers from the cache
+  the pictures and the battle        1.1 s  none of 4 answers from the cache
+  the emission                       1.1 s
+  the music and the .msu            14.8 s
+  the bank packing                   0.8 s
+  ca65                               0.1 s  from the cache
+  ld65                               3.7 s
+Wally's dearest maps:
+  map 3    232.2 s
+  map 32    18.8 s
+  map 6     13.1 s
+  map 66    12.9 s
+  map 51     7.1 s
+```
+
+The answers some phases found in the cache are the images', whose key
+does not carry `advocate` (the pictures, some backgrounds). The warm
+build (`just build release --without-tracks --force`, an earlier version
+of the line that did not yet count the answers) took 16 s, and its line
+named the phases the cache does not keep: the music (11 s, the volume
+ceilings already cached), the emission and `ld65`. That is why the line
+says how many answers the cache gave: on a warm build the dearest
+phases are not the ones that came from it, and Wally's dearest maps are
+listed only among those the cache did not answer —on a warm build,
+none—.
