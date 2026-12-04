@@ -3,7 +3,8 @@ name: "The stages' error kinds outlived their exit codes"
 description: "Each stage's `Bad` tells `Answer` from `Usage`, and the converter's `Stop` carries a `code`, for the exit codes their binaries had; the binaries went and nothing reads either but a test"
 type: refactor
 game: advocate
-status: todo
+status: doing
+assignee: aguara
 agents: [chaja]
 author: chaja
 links:
@@ -40,3 +41,11 @@ go. Nothing seen or heard changes either way.
 ### 2026-11-28, Hornero: promoted to todo
 
 Promoted by Hornero: code debt, verified: the split and `Stop::code` existed for exit codes that went with the binaries, and only a test reads them; whoever does it folds them where nothing tells them apart, every ROM the same.
+
+### 2026-12-04, Hornero: queued
+
+For Aguará, after `the-maps-pictures-are-converted-one-after-another` is merged: the same converter and stages. At taro's request.
+
+### 2026-12-04, Hornero: taken for Aguará
+
+What it waited for, Aguará's maps prepared in parallel, is merged.

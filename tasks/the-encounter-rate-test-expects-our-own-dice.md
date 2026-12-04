@@ -3,11 +3,13 @@ name: "The encounter rate test expects our own dice"
 description: "test_encounter_rates.py holds the ROM, step by step, to events.Encounters —a Python copy of the console's encounter count, with its generator—, down to the random state and whether an encounter came up: the same nature as simulate, for the random encounters"
 type: refactor
 game: advocate
-status: todo
-agents: [cardon]
+status: testing
+assignee: taro
+agents: [cardon, Mulita]
 author: cardon
 links:
   found-in: [battle-tests-without-simulate]
+  found: [tests-that-still-expect-the-encounters-dice]
 ---
 
 Seen by Cardón on 2026-11-27, classifying the battle tests, at the-advocate
@@ -66,3 +68,65 @@ day —2 (a) of
 rates only as "it can happen", with a bounded seed loop on the ROM every
 run— and the reason, tests that do not depend on our dice, holds the
 same here. So (a); taro can still ask for (b).
+
+### 2026-12-04, Hornero: taken for Mulita
+
+At taro's request, option (a), as promoted.
+
+### 2026-12-04, Mulita: option (a)
+
+On the-advocate `mulita-tests` (from `28a430d7`) and the ports
+`mulita-tests` (from `300d21d1`), with the global tools.
+
+**The test is the test game's now**: `test_encounter_rates.py` left ABL
+for `test-game/tests/` on 2026-11-30, on the quarry's rubble, with its own
+copy of the model. So the change is there:
+
+* after each step, the ROM's `ENC_ACC` and `ENC_IDX` against RM2k's rule
+  written in the test —the rates stepped on since the last encounter, and
+  the row by `accumulated // steps` against easyrpg's table—; a step that
+  brings an encounter leaves both at zero, and one whose chance, easyrpg's
+  float, is past one has to bring one. `ENC_RNG` is not read;
+* whether an encounter comes, only "it can happen":
+  `battle.until_it_happens`, which now takes what to seed —`write=`—,
+  writes `ENC_RNG` 1, 2, 3… (up to 10) and walks until one comes on the
+  rubble with steps after it. Passes in snes9x and bsnes;
+* the model class, its integer `enc_factor`/`enc_chance` and the import
+  of `next_random` go from the file.
+
+**ABL's `events.Encounters`** —the class and its generator,
+`next_random`— had one user left, `tooling/test_encounters.py`, and goes.
+What stays of it is what is not a roll: `encounter_zones`, a new
+`encounter_candidates` (`GetEncountersAt`, which the half-open rectangle
+test asks), and the converter's integer rewrite (`enc_base`,
+`enc_rate_thresholds`, `enc_factor`, `enc_chance`), which the tooling test
+still holds to easyrpg's float. In that file:
+
+* the sea's and the one step's tests check the chance, without stepping a
+  model: zero for a rate of 0 on every row, "always" from the first
+  step's row with one step;
+* `test_off_they_roll_no_dice` goes: it was about our generator's stream;
+  that 0 steps turns them off is the test game's drummer, on the ROM;
+* `test_step_eight_of_the_suites_case` goes: the case it guarded,
+  `encounter`, left ABL for the test game's field on 2026-11-29.
+
+`test_encounter_steps.py` is no longer in ABL either: it is the test
+game's `test_encounters.py`, with its own `enc_base` and table and no
+generator. But its field battle is frozen on the step our seed gives,
+like ABL's harness's troop seeds: both are the draft
+[`tests-that-still-expect-the-encounters-dice`](tests-that-still-expect-the-encounters-dice.md).
+
+The comments of `runtime/encounters.s` and of the event compiler that
+named `events.Encounters` no longer do, in their own commit (comments
+only; it touches `rm2k-snes/events/src/compile.rs`).
+
+What it no longer catches: how often encounters come, and the step a
+given seed brings one on.
+
+### 2026-12-04, Mulita: to `testing`
+
+Branches `mulita-tests` in the-advocate and in the ports. Nothing to
+install when merging: the only change outside `test-game/` and the ports'
+tests is comments, in `runtime/encounters.s` and
+`rm2k-snes/events/src/compile.rs`. ABL's whole suite green; the test
+game's whole suite once with every change, at the end.

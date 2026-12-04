@@ -5,7 +5,7 @@ type: research
 status: wishlist
 author: taro
 links:
-  relates: [the-lossy-optimisations-offered-as-decisions]
+  relates: [the-lossy-optimisations-offered-as-decisions, palettes-over-the-whole-game]
 ---
 
 taro, on 2026-11-19, after

@@ -2,7 +2,7 @@
 name: "The .inc's constants are format strings with their values far below"
 description: "mapdata's emission writes ~480 `NAME = value` constants as format strings: 105 header arguments that only repeat a constant's name, ~250 positional `{}` whose value is twenty lines below, 77 geometry numbers passed through under their own name"
 type: refactor
-status: todo
+status: queued
 author: calandria
 agents: [cardon]
 links:
@@ -93,3 +93,7 @@ block's bytes have to keep coming out in that form: another spelling
 assembles the same and stays text, and `ca65` is slow on it again
 without a word. The constants and the lines with symbols are not
 touched by it.
+
+### 2026-12-04, Hornero: queued
+
+For Carpintero, after `ca65-reads-the-cartridge-s-data-as-text` is merged: the same emission code. At taro's request.

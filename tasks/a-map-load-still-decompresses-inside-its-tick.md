@@ -2,8 +2,7 @@
 name: "A map load still decompresses inside its tick"
 description: "Inside a teleport's fade, the grid, the background, the ChipSet animation, the upper layer and the sprites still decompress in the load's own tick: some four to nine frames a load, every game"
 type: refactor
-status: draft
-assignee: taro
+status: todo
 agents: [cardon]
 author: cardon
 links:
@@ -54,6 +53,51 @@ doors). Both ways out have a cost to choose:
 **Recommendation**: (a): it costs little ROM, helps every game, and is
 what the measuring task already proposed.
 
+### 2026-12-04, taro: a question for Hornero
+
+> I’m not sure I fully understand this one. What would change with (a)? The decompress is needlessly adding black frames because the transition doesn’t account for its run time? Or would a resumable decompressor take advantage for non-black frames while the screen fades out?
+
+### 2026-12-04, Hornero: what (a) changes
+
+The first: the black lasts longer than RM2k's because of the decompression.
+
+A teleport's fade is RM2k's 68 ticks: 23 going dark, 19 of black and 24
+coming up. Ours runs the load between the dark and the black, as a single
+tick, and that tick lasts as many frames as the load takes. The screen is
+already black then, so every frame of it is black added on top of RM2k's
+19, about 4 to 9 a door and 16 to 19 on Lashe's sector maps. Most of it
+is the LZ2: each stream is one `lz2_decompress` call that cannot stop
+halfway.
+
+The 19 black ticks are mostly idle already: Cardón moved the audio
+package's upload and the window's columns into them on 2026-10-18, in
+[`maps-load-faster-without-losing-anything`](maps-load-faster-without-losing-anything.md).
+(a) does the same for the decompression. A decompressor that can stop at
+the end of a tick and go on in the next would spread the grid, the
+background, the animation, the upper layer and the sprites over those 19
+ticks. The load tick shrinks, and a door between neighbouring maps goes
+back to RM2k's black, with nothing seen during the fade changing. A big
+map whose work does not fit in the 19 ticks still stretches the black,
+but by less.
+
+It does not use the fade going dark. The old map is still drawn then, and
+the decompression writes into the same load buffer the old map's users
+read, so starting before the black would need a second buffer that WRAM
+does not have. That would be a further step, and it is not costed.
+
+The cost: about 400 bytes in a far bank for the second copy of the
+decompressor's body, which checks the scanline between commands, plus its
+state in far RAM. The load buffer's users also have to go in a fixed
+order across ticks.
+
+### 2026-12-04, taro: a comment
+
+> Nice! Let’s do (a) then, and move the task to `todo`.
+
+### 2026-12-04, Hornero: to todo, option (a)
+
+Moved to `todo` with option (a), the resumable decompressor.
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
@@ -81,3 +125,8 @@ sprites raw are 28 to 30 KB more than their LZ2 per sector map, 206 KB
 for Lashe's nine maps; `just space` leaves 18 halves of 32 KB in
 `release`. All maps' backdrops raw would be ~1 MB more, which does not
 fit, so it would be a per-map choice for the biggest.
+
+### 2026-12-04, Hornero: promoted to `todo`
+
+taro chose (a): a decompressor that stops at the end of a tick and goes
+on in the next, inside the fade's 19 black ticks.
