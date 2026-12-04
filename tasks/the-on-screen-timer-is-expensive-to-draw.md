@@ -2,9 +2,10 @@
 name: "The on-screen timer is expensive to draw"
 description: "While a timer is shown, `timer_oam` takes ~18 of the frame's 262 lines on every frame for its five 8x8 glyphs, and on a busy map that is what tips a tick over the frame"
 type: refactor
-status: todo
+status: doing
+assignee: calandria
 author: aguara
-agents: [cardon]
+agents: [cardon, Calandria]
 links:
   found-in: [abl-lazer-teeth-s-rock-lags]
 ---
@@ -65,3 +66,13 @@ glyphs), and `timer_oam` in `runtime/timer.s` is unchanged since: at
 `230325f9`, the debug screen forcing it off, touched it). Lossless CPU
 time, nothing seen changes; the task says the two ways (rebuild when a
 digit or the colon changes, or straight to OAM as the raindrops).
+
+### 2026-12-04, Hornero: queued
+
+At taro's request; it waits for an agent free, and for no merge in
+particular.
+
+### 2026-12-04, Hornero: taken for Calandria
+
+It touches nothing the running agents do; the three go to one agent, one
+after another, so the machine carries no fourth suite.

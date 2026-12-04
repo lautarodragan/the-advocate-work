@@ -2,7 +2,7 @@
 name: "Desert Nightmare: the silhouette coming down from the warehouse's cabinet is not drawn"
 description: "On map 28, the warehouse's last room, the silhouette that comes down from the cabinet before the monster's battle is a small picture with no sprite tiles to spare, and the scene plays without it; map 21's shadow is drawn since 2026-11-21"
 type: bug
-status: todo
+status: queued
 author: aguara
 agents: [Aguará]
 game: desert-nightmare
@@ -147,3 +147,12 @@ draft.
 
 taro chose option 1: join two characters' palettes and the two Wally
 changes, the scene shown side by side with the original before merging.
+
+### 2026-12-04, Hornero: queued
+
+At taro's request; it waits for an agent free, and for no merge in
+particular.
+
+### 2026-12-04, Hornero: what it waits for
+
+Aguará's `the-maps-pictures-are-converted-one-after-another`: the converter's pictures.

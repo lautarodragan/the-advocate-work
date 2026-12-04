@@ -3,7 +3,7 @@ name: "Vampires Dawn: Alaine's picture breaks the screen"
 description: "On Asgarvorstellung (map 17), after the flash and the first message, the screen turns into a field of garbage that looks like broken VRAM; the messages after it are seen right. Likely the `ShowPicture 1, alaine, (0,80)` that comes next"
 type: bug
 game: vampires-dawn
-status: todo
+status: queued
 author: hornero
 agents: [Hornero]
 ---
@@ -36,3 +36,7 @@ Not reproduced yet.
 ### 2026-12-03, Hornero: opened in `todo`
 
 At taro's request.
+
+### 2026-12-04, Hornero: queued
+
+Taken as soon as Aguará's `the-maps-pictures-are-converted-one-after-another` is merged: both touch the images stage's calls from the converter (taro's: "apenas creas que puede ir sin conflictuar").
