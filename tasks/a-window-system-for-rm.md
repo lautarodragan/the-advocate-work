@@ -16,3 +16,9 @@ in their words, translated:
 
 It belongs with RPG Maker 2000 PLUS: new engine features for any game,
 backwards compatible. Not started; nothing blocks on it.
+
+## Comments
+
+### 2026-12-04, taro: a comment
+
+> There are several tasks about this. Can you find them and add them as related? There may be one or more to close as duplicates, too.

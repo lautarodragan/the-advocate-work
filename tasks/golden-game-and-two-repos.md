@@ -44,6 +44,12 @@ phase 1, ABL out, is done. What follows is its phase 2, the minimal game:
 Phases 3 to 5 —the rest of M1, M2 with its assets, M3 on both— each become
 a task when the previous one is done.
 
+## Comments
+
+### 2026-12-04, taro: a comment
+
+> This is done or duplicate, right?
+
 ## Log
 
 ### 2026-10-16, Carpintero: checked

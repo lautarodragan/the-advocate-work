@@ -15,6 +15,12 @@ yields, and the index in `tests/README.md` already says what it covers. It
 becomes worth it again if the file keeps growing or if two branches start
 colliding there.
 
+## Comments
+
+### 2026-12-04, taro: a question for Hornero
+
+> Is this one still relevant?
+
 ## Log
 
 ### 2026-11-22, Chajá: still applies, and its trigger has not come

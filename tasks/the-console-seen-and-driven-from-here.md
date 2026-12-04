@@ -27,3 +27,9 @@ over the FX Pak's USB (see "Where this runs" in `AGENTS.md`).
   pixel.
 * Buttons: usb2snes cannot press them. A microcontroller on the controller
   port emulating a pad would; until then, test ROMs run on their own.
+
+## Comments
+
+### 2026-12-04, taro: a comment
+
+> Could move to done, now, I think.

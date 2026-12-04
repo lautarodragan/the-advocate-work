@@ -29,6 +29,12 @@ place where it is decided which color is lost: see "`tools/snes/voodoo/` no deci
 in `AGENTS.md`. Doing it requires looking at the whole game at once and not at a cartridge,
 which is what makes it different from what Adeleine does today.
 
+## Comments
+
+### 2026-12-04, taro: a comment
+
+> Related to one-optimisation-for-all-the-converter-s-decisions
+
 ## Log
 
 ### 2026-10-16, Carpintero: checked

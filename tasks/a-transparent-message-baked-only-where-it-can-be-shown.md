@@ -37,6 +37,12 @@ ending or teleporting does not leak; one that leaks makes the maps it
 can lead to positive too —or, simplest, the whole game—. How common each
 pattern is in the ports is the first thing to count.
 
+## Comments
+
+### 2026-12-04, taro: a question for Hornero
+
+> We now know the message options do reset after a page finishes running, right?
+
 ## Log
 
 ### 2026-11-17, Hornero: reviewed

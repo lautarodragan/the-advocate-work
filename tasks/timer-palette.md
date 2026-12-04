@@ -33,6 +33,12 @@ It is work for the ROM, not the converter: reserve and free when starting and
 stopping the timer, with what that implies for what is already drawn with that
 palette.
 
+## Comments
+
+### 2026-12-04, taro: a question for Hornero
+
+> Still valid?
+
 ## Log
 
 ### 2026-10-16, Mulita: checked

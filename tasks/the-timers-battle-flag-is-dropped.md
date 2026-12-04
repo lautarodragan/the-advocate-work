@@ -32,4 +32,10 @@ flag pauses during a battle and one with it keeps counting, with a ROM
 test of each. **First step**: what the ROM's timer does in a battle
 today.
 
+## Comments
+
+### 2026-12-04, taro: a question for Hornero
+
+> Does this affect the initial 10m timer ABL uses for the get-to-work-on-time? There’s one event battle with the Lazer Teeth while the timer runs, but I don’t remember how it plays in the original game.
+
 ## Log
