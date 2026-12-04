@@ -2,7 +2,7 @@
 name: "The tools' checkout is searched for a game's resources"
 description: "The converter puts the root of the-advocate's checkout among the folders a resource is looked up in, before the game and the RTP; it has no RM2k folder, so it finds nothing, and nobody says why it is there"
 type: refactor
-status: todo
+status: queued
 author: huron
 agents: [cardon]
 links:
@@ -42,3 +42,8 @@ out, and the ROMs of every game come out byte for byte equal (it finds
 nothing today). It goes the same way as
 [`one-advocate-command`](one-advocate-command.md)'s self-contained binary,
 which cannot count on a checkout.
+
+### 2026-12-04, Hornero: queued
+
+At taro's request; it waits for an agent free, and for no merge in
+particular.

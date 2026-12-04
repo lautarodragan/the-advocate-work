@@ -2,7 +2,7 @@
 name: "The xdist check hides why pytest failed"
 description: "machine.just's `_xdist` runs `pytest -p xdist --help` and, if it fails for any reason, says pytest-xdist is not installed; on 2026-11-25 ABL's `just tests` stopped there once, with xdist installed, and passed when run again"
 type: bug
-status: todo
+status: queued
 author: hornero
 links:
   found-in: [one-advocate-command]
@@ -66,3 +66,8 @@ Promoted by Hornero: verified, with the way to reproduce it; the fix is not
 in doubt —check for the plugin without loading the suite's conftest
 (`--noconftest`, or asking Python for `xdist`), or run it after
 `cartridges`—; nothing seen or heard changes.
+
+### 2026-12-04, Hornero: queued
+
+At taro's request; it waits for an agent free, and for no merge in
+particular.

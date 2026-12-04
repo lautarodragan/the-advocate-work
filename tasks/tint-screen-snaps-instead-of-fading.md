@@ -2,7 +2,7 @@
 name: "TintScreen snaps instead of fading"
 description: "A TintScreen with a duration changes the screen at once and waits the time out; scenes that fade to night, to black or back to day jump instead"
 type: bug
-status: todo
+status: queued
 author: mulita
 links:
   relates: [tint-does-not-tint-whoever-shares-a-palette-with-the-timer]
@@ -43,3 +43,10 @@ step: measure what recomputing the tinted palettes costs per frame, in
 vblank, with the timer's and the pictures' palettes in;
 [`tint-does-not-tint-whoever-shares-a-palette-with-the-timer`](tint-does-not-tint-whoever-shares-a-palette-with-the-timer.md)
 touches the same code.
+
+## Log
+
+### 2026-12-04, Hornero: queued
+
+At taro's request; it waits for an agent free, and for no merge in
+particular.

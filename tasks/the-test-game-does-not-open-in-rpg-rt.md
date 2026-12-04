@@ -3,7 +3,7 @@ name: "The test game does not open in RPG_RT"
 description: "RPG_RT 2015 stops on the test game's New Game with 'Invalid Common Event was specified': its database lists have gaps —common events, items, skills— which the move's groups left"
 type: bug
 assignee: hornero
-status: todo
+status: queued
 agents: [mulita]
 author: mulita
 links:
@@ -46,3 +46,8 @@ gave the test game its first manual patch, ChipSet 9 (`patches/manual/ChipSet/00
 baked `from_image` from `Picture/Gondola`), for the depot, map 61: it lives
 only in the converter's database, so the test game's RM2k files cannot show
 that map either. Whoever takes this task counts it too.
+
+### 2026-12-04, Hornero: queued
+
+At taro's request; it waits for an agent free, and for no merge in
+particular.
