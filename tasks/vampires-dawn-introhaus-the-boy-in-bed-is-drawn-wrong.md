@@ -53,6 +53,30 @@ can share it, or stays an object.
 
 **To reproduce**: a new game; the intro reaches map 27.
 
+## Comments
+
+### 2026-12-04, Hornero: taro's reading, and what the dump says
+
+taro:
+
+> creo que, independientemente de la prioridad, siempre se vería mal. la única solución, creo, es dejar que ese pedazo de cama esté en la capa de objetos. es el EV0011 en ese mapa (Introhaus). deberíamos poder detectar que no tenemos que hornearlo. tal vez el problema es que el evento EV0011 del mapa Raum (14) tiene ese teleport, `Teleport: 0027:Introhaus (4,9)`, que te deja directamente en la cama. imagino que no se puede caminar por la cama, y nuestro análisis estático determina que nunca se podría caminar por ahí, ignorando que un teleport te deja ahí. usa el tileset Hausinnen4... hmmm... la cama justo tiene passability en ese tile, y no tiene passability en los otros 3 tiles. agregué introhaus-chipset-bed-passability.png, una captura del rpg maker 2000. pero esto es un contra-ejemplo para mi hipótesis...
+
+![Hausinnen4's bed in RPG Maker 2000's passability](images/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong/chipset-bed-passability.png)
+
+From the dump: map 27's `EV0011` stands at (4, 9), the exact cell Raum's
+teleport leaves the hero on. It has a single page on layer 2, above the
+hero, with no commands, so the setting takes it as a decoration and
+paints it. The bed's tile there is passable, as taro's capture shows, so
+the static analysis did not need the teleport to know the hero can stand
+there. That hypothesis does not explain it, as taro says.
+
+What taro asks for: such a piece stays an object. The rule to find is
+which decorations cannot be painted. A tree top over a cell the hero walks
+under paints fine, so "the hero can stand under it" alone is not the
+rule. Whoever takes this compares the two: what the painted layer above
+holds on (4, 9) and why one 8x8 tile comes out opaque over the face and
+another is missing.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
