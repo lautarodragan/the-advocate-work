@@ -164,3 +164,12 @@ setting adds at the console's clock to hold under a ceiling.
 How taro's "before" got less lag on 28 is not reproduced: in every state
 tried the two builds lose the same frames. A question for taro, in the
 comments.
+
+### 2026-12-04, Hornero: two builds from before, for taro
+
+At taro's request, to tell which change added Klennar's lag of its own:
+`/shared/builds/vampires-dawn-before-decorations/` (the-advocate
+`6131c125`, ports `7be3a03f`, sha `9f2f2765`) and
+`/shared/builds/vampires-dawn-before-baked-groups/` (the-advocate
+`e543d52e`, ports `1c60d9a2`, sha `a8097f4d`), each built with its own
+checkout's tools. Regen runs in both.

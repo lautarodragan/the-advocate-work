@@ -191,3 +191,12 @@ tick through `tests/games.py`, the same in snes9x and bsnes:
   night, 28 at 1.00–1.03, 6 at 1.01–1.02, 9 at 1.00–1.02. The game's
   strong rain (75 drops) on 28 gives 1.45–1.50 with the setting off and
   1.10–1.15 with it on.
+
+### 2026-12-04, Hornero: two builds from before, for taro
+
+At taro's request, to tell which change added Klennar's lag of its own:
+`/shared/builds/vampires-dawn-before-decorations/` (the-advocate
+`6131c125`, ports `7be3a03f`, sha `9f2f2765`) and
+`/shared/builds/vampires-dawn-before-baked-groups/` (the-advocate
+`e543d52e`, ports `1c60d9a2`, sha `a8097f4d`), each built with its own
+checkout's tools. Regen runs in both.
