@@ -120,6 +120,23 @@ The experiment itself has not been played yet. Two more builds are on
 their way, for whether the decorations or the baked groups added Klennar's
 lag.
 
+### 2026-12-04, Hornero: the no-Regen build, played: Klennar does not lag
+
+taro, now on `/shared/builds/vampires-dawn-no-regen/` (sha `99eacb22`):
+
+> en Klennar no parece haber lag sin regen, incluso mientras llueve.
+
+So Klennar's lag is Regen's, not the map's or the rain's: with Regen
+running it lags even without rain, and without Regen it does not lag even
+raining. That matches what was read in the dump before. Regen is
+parallel, and in the weather states where variable 5 is outside 1–4 it
+makes the map refresh every frame. The next step is to measure where that
+refresh spends its frames on Klennar, and what RM2k's refresh costs
+against ours.
+
+taro played it without the `.pcm` tracks, and it booted. The build's
+README said it would not.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
