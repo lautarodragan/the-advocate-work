@@ -3,7 +3,7 @@ name: "Vampires Dawn: Asgar is not drawn"
 description: "From the intro's switch to Asgar on, the hero has no graphic on Irrenhaus (16) nor on Shannar (15): he walks, talks, takes the stairs and the menu shows him as the only member, but nothing is drawn where he stands"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Aguará]
