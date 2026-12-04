@@ -45,3 +45,7 @@ this draft.
 
 At taro's request; it waits for an agent free, and for no merge in
 particular.
+
+### 2026-12-04, Hornero: what it waits for
+
+Carpintero's `ca65-reads-the-cartridge-s-data-as-text`: `posed_events` is in the emission he is changing.

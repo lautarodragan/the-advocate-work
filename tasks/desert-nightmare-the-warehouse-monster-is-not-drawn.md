@@ -152,3 +152,7 @@ changes, the scene shown side by side with the original before merging.
 
 At taro's request; it waits for an agent free, and for no merge in
 particular.
+
+### 2026-12-04, Hornero: what it waits for
+
+Aguará's `the-maps-pictures-are-converted-one-after-another`: the converter's pictures.
