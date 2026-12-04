@@ -3,7 +3,8 @@ name: "The event compiler's left-out warning never reaches the log"
 description: "rm2k-snes-events writes \"map N: WARNING, event E is left out\" on standard error; since A2 of the stages' task it reaches converter.log, but only when the compiler runs: an answer from the cache brings no warning, and each event is told three times, after everything else"
 type: bug
 game: advocate
-status: queued
+status: doing
+assignee: aguara
 author: calandria
 agents: [cardon]
 links:
@@ -69,3 +70,7 @@ prints it once beside the map's other warnings— and changes no ROM.
 ### 2026-12-04, Hornero: queued
 
 For Aguará, after `the-maps-pictures-are-converted-one-after-another` is merged: the same converter and stages. At taro's request.
+
+### 2026-12-04, Hornero: taken for Aguará
+
+What it waited for, Aguará's maps prepared in parallel, is merged.
