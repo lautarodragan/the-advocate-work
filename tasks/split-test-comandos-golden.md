@@ -2,7 +2,7 @@
 name: "Split test_commands_golden"
 description: "A test file that gathers many different RM2k commands"
 type: test
-status: wishlist
+status: cancelled
 author: hornero
 game: abl
 ---
@@ -21,6 +21,12 @@ colliding there.
 
 > Is this one still relevant?
 
+### 2026-12-04, Hornero: no longer: the file is gone
+
+No longer relevant. `tests/rpgmaker/test_commands_golden.py` no longer
+exists in ABL: its cases moved to the test game, one by one, and the last
+one, the counter's, left in the ports' `222a9500`. Closed as `cancelled`.
+
 ## Log
 
 ### 2026-11-22, Chajá: still applies, and its trigger has not come
@@ -34,3 +40,7 @@ has not grown since the renames, and no merge collided in it. So it
 applies as written, and what it waits for —the file growing, or two
 branches colliding in it— has not happened. Stays in wishlist; `game:
 abl` added.
+
+### 2026-12-04, Hornero: cancelled
+
+The file is gone: its cases moved to the test game (ports `222a9500`).

@@ -4,6 +4,8 @@ description: "Compute the palettes with all the images at once"
 type: feature
 status: wishlist
 author: hornero
+links:
+  relates: [one-optimisation-for-all-the-converter-s-decisions]
 ---
 
 # What
@@ -34,6 +36,10 @@ which is what makes it different from what Adeleine does today.
 ### 2026-12-04, taro: a comment
 
 > Related to one-optimisation-for-all-the-converter-s-decisions
+
+### 2026-12-04, Hornero: linked
+
+Linked, as `relates`, both ways.
 
 ## Log
 

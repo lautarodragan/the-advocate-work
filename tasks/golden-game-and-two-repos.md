@@ -3,7 +3,7 @@ name: "The test game"
 description: "The test game exists and runs in CI; what is left of the plan is phase 2's harness split —its generic part from ABL's tests/harness to the-advocate— and ABL's ten M1 tests moved onto it, then phases 3 to 5"
 type: test
 game: test-game
-status: wishlist
+status: done
 author: taro
 links:
   has-part: [abl-s-test-cartridges-become-test-game-cases, the-test-game-takes-the-harness-and-the-first-ten-tests]
@@ -49,6 +49,17 @@ a task when the previous one is done.
 ### 2026-12-04, taro: a comment
 
 > This is done or duplicate, right?
+
+### 2026-12-04, Hornero: done: its parts carry the rest
+
+Done. Its plan's phase 2 is built: the test game runs in CI on every push,
+with its harness in the-advocate. What was left went into its two parts,
+both in `testing`:
+[`the-test-game-takes-the-harness-and-the-first-ten-tests`](the-test-game-takes-the-harness-and-the-first-ten-tests.md)
+and
+[`abl-s-test-cartridges-become-test-game-cases`](abl-s-test-cartridges-become-test-game-cases.md).
+Moving ABL's other tests, case by case, is ongoing work with its own
+tasks, as AGENTS.md says. Moved to `done`.
 
 ## Log
 
@@ -103,3 +114,7 @@ a task of their own first. `game: test-game` added.
 At taro's word, phase 2's last two items went to
 [`the-test-game-takes-the-harness-and-the-first-ten-tests`](the-test-game-takes-the-harness-and-the-first-ten-tests.md),
 in `todo`; this one closes when that one does.
+
+### 2026-12-04, Hornero: done
+
+At taro's question: its two parts carry what is left, in `testing`.

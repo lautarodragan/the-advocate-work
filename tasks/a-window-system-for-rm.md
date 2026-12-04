@@ -4,6 +4,8 @@ description: "Extend what was built for ABL's console into a window system any R
 type: feature
 status: wishlist
 author: taro
+links:
+  relates: [show-window-a-window-command-of-our-own, custom-menu-of-our-own-not-made-of-pictures, zounds-pictures-and-the-picture-made-screens]
 ---
 
 taro, 2026-10-16, deciding how Zounds' picture-made menus go
@@ -22,3 +24,20 @@ backwards compatible. Not started; nothing blocks on it.
 ### 2026-12-04, taro: a comment
 
 > There are several tasks about this. Can you find them and add them as related? There may be one or more to close as duplicates, too.
+
+### 2026-12-04, Hornero: the related tasks
+
+Linked, as `relates`:
+
+* [`custom-menu-of-our-own-not-made-of-pictures`](custom-menu-of-our-own-not-made-of-pictures.md),
+  done: ABL's console, the menu described as data. This task generalises it.
+* [`show-window-a-window-command-of-our-own`](show-window-a-window-command-of-our-own.md),
+  done: an RPG Maker 2000 PLUS command that draws a window from the System
+  and composes its text at run time. It is the first piece of this system,
+  not a duplicate of it: it gives one window, not menus with lists,
+  cursors and pages.
+* [`zounds-pictures-and-the-picture-made-screens`](zounds-pictures-and-the-picture-made-screens.md),
+  testing: the case that asked for this, Zounds' screens made of pictures.
+
+None of them is a duplicate, so this stays in the wishlist as the system
+around them.

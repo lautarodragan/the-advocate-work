@@ -38,4 +38,23 @@ today.
 
 > Does this affect the initial 10m timer ABL uses for the get-to-work-on-time? There’s one event battle with the Lazer Teeth while the timer runs, but I don’t remember how it plays in the original game.
 
+### 2026-12-04, Hornero: the 10-minute timer: not affected
+
+No. The run-to-work timer is started on map 7, event 3:
+`TimerOperation [1, 0, 0, 1, 0]`. Its last parameter, "also in battle",
+is 0. In RM2k that timer pauses during a battle
+(`Game_Party::UpdateTimers`: it counts only if `timerN_battle` or no
+battle is running).
+
+Ours pauses every timer during a battle, flag or not. `timer_tick` is
+called only from the map's loop (`runtime/boot.s`), and a battle runs as
+its own screen. So the Lazer Teeth fight during the run freezes the clock
+both in the original and in the ROM. I read this in the source and did not
+play it.
+
+Only the quarry's timer on map 150 sets the flag
+(`[1, 0, 300, 1, 1]`). That is where the ROM differs today: the clock
+stops in a battle there, and in RM2k it keeps running. The task stays as
+it is, for that one.
+
 ## Log

@@ -2,7 +2,7 @@
 name: "The timer's palette"
 description: "Reserve it only while the timer is running"
 type: refactor
-status: wishlist
+status: cancelled
 author: hornero
 ---
 
@@ -39,6 +39,17 @@ palette.
 
 > Still valid?
 
+### 2026-12-04, Hornero: no longer as written
+
+Not as written. The converter no longer reserves the digits' palette on
+every map. It gives the digits only to the maps the timer can run in
+(`timer_maps` in `convert.rs`, with the game's `timer_never_runs_in`). And
+Wally (`sprites/split.rs`) puts its colours in a palette with room, or
+takes one colour from the character that loses the fewest pixels, only
+when nothing has room. What this task wanted, a palette that costs
+nothing where the timer cannot show, is done that way at build time,
+without the runtime reserving and freeing. Closed as `cancelled`.
+
 ## Log
 
 ### 2026-10-16, Mulita: checked
@@ -49,3 +60,8 @@ them to the maps the timer can reach by teleports from where it starts
 cut it), and since `7b6bc482` a map with no free sprite palette lends the
 timer the nearest one instead of stopping. Reserving and freeing at run
 time is still not done; what it would give back today was not measured.
+
+### 2026-12-04, Hornero: cancelled
+
+The converter and Wally already give the timer a palette only where it
+can run, and only when nothing has room: see the comment.
