@@ -3,8 +3,8 @@ name: "Wally converts the same background again"
 description: "Within one map's conversion, `layered` is asked the same LayersRequest again and again —for each way of laying out the slots, each count of animated looks, and once more as the decoration's reference—: in Vampires Dawn's cold build 3,578 calls were 1,379 distinct, and the repeats are 81% of Wally's CPU and almost all of the build's wall time"
 type: optimization
 game: vampires-dawn
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 author: carpintero
 agents: [Carpintero, Cardón]
 links:
@@ -62,6 +62,8 @@ cartridges the same. `layered` reads only the game, the map and its
 request; the memos it already uses are keyed the same way and emptied
 per map by `layers::forget` (`rm2k-snes/wally/src/layers.rs:571`).
 
+## Log
+
 ### 2026-12-04, Hornero: promoted to `todo`
 
 Promoted by Hornero when merging: measured, the fix is a cache within the
@@ -72,3 +74,81 @@ nothing seen changes.
 
 At taro's request, after Cardón's lag measurement. Carpintero is
 adding phase timings to the build in parallel (`advocate-build-says-where-its-time-went`).
+
+### 2026-12-04, Cardón: `layered` remembers, and lets go of the fusion's old counts
+
+On the-advocate branch `cardon-wally-memo` (from `0b9a27d1`), two
+commits, both in `rm2k-snes/wally/`:
+
+* `0501492b`: `layered` (`map.rs`) remembers its answers on the thread,
+  keyed by the whole `LayersRequest` —`PartialEq` derived on it, on
+  `Decoration` and on `Piece`; no hash, a linear search over the map's
+  few requests—, errors too, and `map::convert` empties it on entry next
+  to `layers::forget`. The layers are shared through `Rc`, so a repeat
+  copies no picture; the blocks at the end of `convert_with`, the one
+  place that changes them, take their own copy with `Rc::make_mut`
+  (`Clone` on `Converted`, and by hand on `Decided`, because Voodoo's
+  `Picture` is not `Clone`).
+* `2af63227`: remembering everything **doubled the peak memory**, so a
+  fused answer is let go when another fused count is asked. A trace of
+  every call (a probe, not committed) showed the fusion asks for each
+  count once per mode and then for fewer, never again for one it left:
+  map 1 held ten answers of about 530 MB each —its layers' pictures 351
+  MB, the veil's upper layer 87 MB, Adeleine's pictures 88 MB—. The
+  unfused ones stay, since a conversion without the battle animation or
+  the dresses starts from them; the requests stay with no answer, so one
+  asked again after all is converted again and counted. Replayed over
+  the trace, it converts 1,395 times like keeping everything, and holds
+  at most 14 answers in one conversion instead of 21 (map 1: 4, not 10).
+
+The test, `the_same_background_is_converted_once` in
+`tests/fused_tiles.rs`, converts the toy map that fits no layout and
+checks through a hidden `map::layered_counts` that it asked again and
+converted each distinct request once; with the lookup disabled it is
+red, "3 asked, 1 different, 3 converted".
+
+#### Measured: a cold Vampires Dawn build
+
+Each with an empty cache of its own under my scratch folder; the wall
+time, CPU and peak RSS of `advocate` by `getrusage`:
+
+| | wall | user CPU | peak RSS |
+|---|---:|---:|---:|
+| without the memo (global tools, `0b9a27d1`) | 3,291 s ¹ | 9,891 s | 9.3 GiB |
+| remembering everything (`0501492b`) | 641 s ² | 3,201 s | 18.1 GiB |
+| letting go of the old counts (`2af63227`) | **517 s** | 3,012 s | **12.5 GiB** |
+
+¹ Overlapped the whole time with Carpintero's build, my test runs and
+two probe builds: Carpintero's 2,132 s on a quiet machine is the
+baseline. ² Overlapped with Carpintero's build. The third had the
+machine nearly to itself. The ROM, `vampires-dawn.sfc`, is
+`c84b0160…` in all three. The peak still costs 3 GiB more than
+before: map 1 and its variant hold four answers each where they held
+two or three at a time.
+
+#### Verified
+
+With the tools of `2af63227` (merged with main, `f5f50fc9`, which only
+brought CI), each build with an empty cache of my own:
+
+* The ROMs byte for byte against the same commits built with the global
+  tools: `abl.sfc` (`3c0b2e76…`), the `release` of the eight other
+  ports —Vampires Dawn, Book of Three, Desert Nightmare, Dooms2, El
+  Dorado, Frozen World, Sunset Over Imdahl, Zounds— and the test game's
+  ten cartridges (`just -f test-game/justfile build`, FluidR3).
+* `just crate-test wally` (128) and `convert` (96), `just test`,
+  `just lint-rust`; ABL's `just tests` (666 passed, 2 skipped) and the
+  ports' `just boot` (232 passed); no golden moved.
+* The test game's whole suite ran with the tools of `0501492b`: green
+  but six cases of `test_music_package.py`, which were the SoundFont
+  —I ran it with the Microsoft one—; with CI's, FluidR3, those six
+  pass. With `2af63227` only its cartridges were compared.
+
+What no test covers: a request evicted and asked again —a fused count
+revisited by a conversion without the battle animation or the dresses—
+is only converted again: Vampires Dawn's trace never does it, the other
+games were not traced, and the cost would be time, not a different
+ROM.
+
+**To install when merging**: `just install advocate`, which Wally is
+compiled into (no `wally` or `convert` binary any more).
