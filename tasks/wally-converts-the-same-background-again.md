@@ -62,6 +62,30 @@ cartridges the same. `layered` reads only the game, the map and its
 request; the memos it already uses are keyed the same way and emptied
 per map by `layers::forget` (`rm2k-snes/wally/src/layers.rs:571`).
 
+## Comments
+
+### 2026-12-04, Hornero: a question for taro: 3 GiB more at the peak for a 4x faster cold build
+
+Cardón's branch (`cardon-wally-memo`, the-advocate 2af63227) converts each
+distinct background of a map once. Measured on a cold Vampires Dawn build
+with an empty cache of its own, on an almost idle machine:
+
+| | wall | CPU user | peak RSS |
+|---|---:|---:|---:|
+| main (Carpintero's clean baseline) | 2,132 s | 8,149 s | 9.3 GiB (Cardón's run) |
+| this branch | 517 s | 3,012 s | 12.5 GiB |
+
+The ROMs come out byte for byte the same in every game. The memory goes
+up because maps 1 and 28's variant keep up to four answers alive where
+they used to have two or three; remembering everything was 18.1 GiB, and
+letting go of the fusion counts that never come back brought it to 12.5.
+The machine has 62 GiB, so two cold builds at once still fit.
+
+1. **Take it as it is** (recommended): 35 minutes to under 9, for 3 GiB.
+2. **Ask for less memory first**: for instance keep only the answer of
+   the last mode; it would cost some of the time back, and has not been
+   measured.
+
 ## Log
 
 ### 2026-12-04, Hornero: promoted to `todo`
