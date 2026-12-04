@@ -3,12 +3,12 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: testing
-assignee: taro
+status: todo
 author: hornero
 agents: [Hornero, Cardón]
 links:
   found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero]
+  relates: [vampires-dawn-decorative-events-add-lag]
 ---
 
 taro, on 2026-12-03, with a folder of captures,
@@ -71,6 +71,17 @@ into the background, under the characters, they could animate with the
 ChipSet's water. Not done: see the draft
 `vampires-dawn-torches-glow-opaque-over-the-hero`.
 
+### 2026-12-04, taro: under the hero, without dithering
+
+Said in the chat, after playing the build of the-advocate 0b9a27d1 and the
+ports 300d21d1 in Mesen2; copied here by Hornero:
+
+> Coincido en que deberían estar horneadas por debajo del héroe, sin
+> oscurecer al héroe. Deberíamos evitar el dithering, también.
+
+So option 1, and the dithered shades of the 4-bit maps (Asgars Schloss
+among them) are to be avoided too.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
@@ -107,3 +118,24 @@ told from their pixels, tinted, but for map 28):
 
 Captures in `/shared/captures/2026-12-04-vd-bake-above-the-hero/`; what
 the build changes, in the tops task's log.
+
+### 2026-12-04, Hornero: back to `todo`: shadows still over the hero
+
+taro, on the delivered build:
+
+> Las sombras que vi seguían tapando al héroe. Me parece que algunas
+> tenían dithering, y esas quedaban debajo del héroe.
+
+They looked at map 28 and some of the start town. Two of their captures,
+on map 28: solid black bars over the hero, next to the castle's walls.
+
+![Map 28: a black shadow bar covers the hero by the wall.](images/vampires-dawn-lights-and-shadows-over-the-hero/castle-shadow-over-hero-1.png)
+![Map 28: another black bar, over the hero, between two walls.](images/vampires-dawn-lights-and-shadows-over-the-hero/castle-shadow-over-hero-2.png)
+
+The dithered ones are the painted ones, under the hero. Which events
+the solid ones are is not checked. A guess to verify first: the
+converter's log says map 28's RAM leaves 179 events out, all of them
+decorations, so if the map has more decorative shades than that, the
+rest stay objects, drawn opaque.
+
+What is left here: every shade under the hero, and without dithering.

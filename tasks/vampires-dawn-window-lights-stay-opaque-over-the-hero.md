@@ -34,3 +34,9 @@ Kept as a draft by Hornero when merging Cardón's branch: where a translucent
 shade above the hero goes is taro's question in
 `vampires-dawn-lights-and-shadows-over-the-hero`, and how this one is
 fixed follows from that answer.
+
+### 2026-12-04, Hornero: taro answered
+
+Under the hero, without darkening it, and without dithering: see
+`vampires-dawn-lights-and-shadows-over-the-hero`. Still a draft, for the
+next backlog pass, with that task back in `todo`.
