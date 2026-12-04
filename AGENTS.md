@@ -845,7 +845,7 @@ there was not. Since `abl` is also the suite's cartridge it carries all of
 them, but `test-special` has its own flags. Which one is the tightest
 changes, and twice it was written here and went stale: **it is not
 written, it is measured**, and all of them have to be measured: `abl` and
-the ones `cartridges` builds.
+the ones `build` builds.
 
 **It is measured with `just space`, in `abl/` of the ports**, which
 prints what `advocate build` measured when it built each cartridge —kept
@@ -896,10 +896,10 @@ Until 2026-09-16 there was `just hitos-foto`, which took a snapshot of the
 tree with `git stash create` because the suite ran recipes that overwrote
 `rom/src/mapdata.inc` —the runtime lived there—, which was then global
 state. Since 9f the tests build nothing: they run against the cartridges
-that `just cartridges` builds beforehand —`release` and those in
+that `just build` builds beforehand —`release` and those in
 `build/tests/`—, and the harness refuses to run against a stale one. Two
 runs at once only step on each other if both find a stale cartridge and
-rebuild it together: with `just cartridges` run once before, the only thing
+rebuild it together: with `just build` run once before, the only thing
 they fight over is the CPU.
 
 **The background tasks we launch, we can kill.**
@@ -1032,7 +1032,7 @@ What always has to be done:
   `.sfc` with its `.msu`: the folder is whole, and a card plays it with
   MSU-1 as it is copied. It is taro's, from 2026-10-16, knowing that it
   repeats gigabytes —ABL's tracks are 2.5 GB— because the NAS has room and
-  builds are not made every twenty minutes. The other games' `cartridges`
+  builds are not made every twenty minutes. The other games' `build`
   build without tracks unless `TRACKS=1`, which the root's `deliver` asks
   for: the tests do not need them. From 2026-09-25 until that day ABL's
   tracks went to a single `/shared/msu/`, copied only with `--update-msu`
