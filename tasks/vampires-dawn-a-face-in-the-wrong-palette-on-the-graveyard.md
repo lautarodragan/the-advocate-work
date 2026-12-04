@@ -1,9 +1,9 @@
 ---
 name: "Vampires Dawn: a message's face in the wrong palette on the graveyard"
-description: "On Friedhof (map 171) Asgar's face in a message comes out in red and white, in someone else's palette; on other maps the same face is right"
+description: "On the graveyard of Asgars Schloss (map 28) Asgar's face in a message comes out in red and white, in someone else's palette; on other maps the same face is right"
 type: bug
 game: vampires-dawn
-status: draft
+status: todo
 author: hornero
 agents: [Hornero]
 ---
@@ -15,8 +15,7 @@ taro, on 2026-12-03, with `/shared/bug-reports-etc/vampires-dawn/graveyard-showm
 
 The capture: Asgar's face, "Oh Garnak ! I wish, you would have escaped
 that damn priest.", drawn in reds and whites over the graveyard. The
-graveyard by name is map 171, Friedhof; which map the capture is from,
-and the other place taro saw it, are to be found.
+other place taro saw it is to be found.
 
 Not reproduced by Hornero: from taro's capture.
 
@@ -25,3 +24,20 @@ Not reproduced by Hornero: from taro's capture.
 ### 2026-12-04, Hornero: opened as a draft
 
 From taro's capture.
+
+### 2026-12-04, taro: the map is Asgars Schloss
+
+> este es el cementerio que aparece en el castillo, en Asgars Schloss. no
+> es un mapa dedicado al cementerio. es el mismo mapa donde no se
+> renderizan los eventos decorativos que van sobre otras cosas con
+> transparencia, y que tiene algunas sombras opacas y sobre el héroe en
+> lugar de translúcidas. es un mapa relativamente grande (100×120), con
+> gran cantidad de eventos decorativos, y panorama.
+
+Map 28: 100x120, panorama `valley`, 328 events. The same map as
+[`vampires-dawn-tops-of-towers-trees-and-graves-are-not-drawn`](vampires-dawn-tops-of-towers-trees-and-graves-are-not-drawn.md)'s
+EV0212 and EV0217.
+
+### 2026-12-04, Hornero: to `todo`
+
+At taro's request.

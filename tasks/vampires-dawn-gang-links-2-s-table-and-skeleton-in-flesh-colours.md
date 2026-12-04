@@ -1,9 +1,9 @@
 ---
-name: "Vampires Dawn: Gang links 2's table and skeleton come out flesh-coloured"
-description: "On Gang links 2 (map 43) the paper on the table —EV0008 and EV0009, two tile events— and the skeleton behind it are drawn in pinks and flesh tones; in RPG_RT the paper is grey and the skeleton white"
+name: "Vampires Dawn: a barrel, the table and the skeleton of Gang links 2 come out flesh-coloured"
+description: "On Gang links 2 (map 43) the top of one of the barrels is drawn almost in a single pink and cannot be told for what it is; the paper on the table —EV0008 and EV0009— and the skeleton come out pinkish too"
 type: bug
 game: vampires-dawn
-status: draft
+status: todo
 author: hornero
 agents: [Hornero]
 ---
@@ -29,3 +29,19 @@ Not reproduced by Hornero: from taro's captures.
 ### 2026-12-04, Hornero: opened as a draft
 
 From taro's captures; the cause is not known yet.
+
+### 2026-12-04, taro: what looks broken is a barrel
+
+> lo que se ve mal no es el papel sino la parte superior de uno de los
+> barriles. es cierto que el papel y el esqueleto salen con color rosado,
+> pero el barril es mucho peor, porque tiene casi completamente 1 solo
+> color (ese mismo rosado), así que ni se entiende qué se supone que
+> tiene que ser. luce roto a simple vista. el esqueleto y el papel se
+> entienden, al menos. si son parte del mismo problema (colores/paletas
+> disponibles), entonces está bien que vayan juntos, pero lo más
+> prioritario a resolver es el barril.
+
+### 2026-12-04, Hornero: to `todo`
+
+At taro's request. The barrel first; the paper and the skeleton with it
+if the cause is the same palette.

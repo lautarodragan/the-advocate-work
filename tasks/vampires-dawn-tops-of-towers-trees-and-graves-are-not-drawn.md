@@ -3,7 +3,7 @@ name: "Vampires Dawn: the tops of towers, trees and graves are not drawn"
 description: "On several maps the upper part of towers, trees and graves —likely decorative events— is not drawn at all, neither as an object nor in the background"
 type: bug
 game: vampires-dawn
-status: draft
+status: todo
 author: hornero
 agents: [Hornero]
 ---
@@ -34,3 +34,19 @@ Not reproduced by Hornero: from taro's captures.
 ### 2026-12-04, Hornero: opened as a draft
 
 From taro's captures; maps and events not identified yet.
+
+### 2026-12-04, taro: they are events
+
+> con el chipset correcto, ahora puedo confirmar que las copas de los
+> árboles que no aparecen son eventos (EV0217 y EV0212, por ejemplo).
+> sospecho que eso aplica a todos los casos que vi de cosas que irían
+> sobre el héroe y no se ven en absoluto.
+
+EV0212 and EV0217 are on map 28, Asgars Schloss —100x120, panorama
+`valley`, 328 events—, at (47,91) and (46,91): two pages each, a ChipSet
+tile as graphic, on the layer above the hero, no commands.
+
+### 2026-12-04, Hornero: to `todo`
+
+At taro's request. First, taro tries `decorative_events = true` in the
+game's `advocate.toml` by hand.

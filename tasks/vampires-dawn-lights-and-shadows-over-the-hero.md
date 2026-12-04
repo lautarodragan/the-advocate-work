@@ -3,7 +3,7 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: draft
+status: todo
 author: hornero
 agents: [Hornero]
 ---
@@ -37,3 +37,9 @@ Not reproduced by Hornero: from taro's captures.
 
 From taro's captures; which events, and on which maps, is the first
 thing to find.
+
+### 2026-12-04, Hornero: to `todo`
+
+At taro's request. First, taro tries `decorative_events = true` in the
+game's `advocate.toml` by hand; map 28, Asgars Schloss, is one of the
+maps with opaque shadows over the hero.
