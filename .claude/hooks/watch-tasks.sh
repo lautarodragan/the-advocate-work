@@ -12,11 +12,13 @@
 #   refused—.
 # * A GitHub Actions run on main that finished in failure, in this repo or
 #   in a sibling checkout with workflows (taro's, 2026-12-04: the test
-#   game's CI had been red for five days and nobody saw it). The runs
-#   that had already finished when the watch started are the baseline and
-#   do not wake it: Hornero relaunches it after each wake, and an old red
-#   would wake it again at once. GitHub's API is asked without a token
-#   —60 requests an hour per address—: one request per repo per round.
+#   game's CI had been red for five days and nobody saw it). The runs it
+#   has seen are kept in a file —$XDG_STATE_HOME/advocate/watch-tasks/
+#   seen-runs—, not in the process, so a red that finishes between a wake
+#   and the relaunch still wakes it, and an old one does not wake it again.
+#   Without the file, the runs already finished are taken as seen. GitHub's
+#   API is asked without a token —60 requests an hour per address—: one
+#   request per repo per round.
 #
 # Not Claude Code's Monitor: that one lasts 30 minutes at most and wakes
 # Hornero each time it expires, with nothing to say. Hornero relaunches it
@@ -38,13 +40,14 @@ finished_runs() {
     | jq -r '.workflow_runs[] | "\(.id) \(.conclusion) \(.name) \(.head_sha[0:8]) \(.html_url)"' 2>/dev/null
 }
 
-# WATCH_BASELINE=none takes no baseline, so every red in the last runs
-# wakes it on the first round; WATCH_INTERVAL shortens the rounds. Both are
-# for trying the script, not for the watch itself.
-seen_runs=""
-[ "${WATCH_BASELINE:-}" = none ] || for repo in $repos; do
-  seen_runs="$seen_runs $(finished_runs "$repo" | cut -d' ' -f1 | tr '\n' ' ')"
-done
+# WATCH_STATE names another file and WATCH_INTERVAL shortens the rounds:
+# both for trying the script, not for the watch itself.
+state=${WATCH_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/advocate/watch-tasks/seen-runs}
+mkdir -p "$(dirname "$state")"
+if [ ! -s "$state" ]; then
+  for repo in $repos; do finished_runs "$repo" | cut -d' ' -f1; done > "$state"
+fi
+seen_runs=" $(tr '\n' ' ' < "$state") "
 
 seen=$(git rev-parse origin/main 2>/dev/null)
 while :; do
@@ -68,7 +71,10 @@ while :; do
       echo "$id $conclusion $rest"
     done)
     [ -n "$new" ] || continue
-    seen_runs="$seen_runs $(printf '%s\n' "$new" | cut -d' ' -f1 | tr '\n' ' ')"
+    ids=$(printf '%s\n' "$new" | cut -d' ' -f1)
+    seen_runs="$seen_runs $(printf '%s\n' "$ids" | tr '\n' ' ') "
+    # The file keeps the last thousand: each round asks for twenty per repo.
+    { cat "$state"; printf '%s\n' "$ids"; } | tail -n 1000 > "$state.new" && mv "$state.new" "$state"
     found=$(printf '%s\n' "$new" | awk -v repo="$repo" \
       '$2 == "failure" || $2 == "timed_out" {print "CI red: " repo ": " $0}')
     [ -n "$found" ] && red="$red$found
