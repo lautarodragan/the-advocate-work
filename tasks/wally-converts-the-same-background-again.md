@@ -3,8 +3,10 @@ name: "Wally converts the same background again"
 description: "Within one map's conversion, `layered` is asked the same LayersRequest again and again —for each way of laying out the slots, each count of animated looks, and once more as the decoration's reference—: in Vampires Dawn's cold build 3,578 calls were 1,379 distinct, and the repeats are 81% of Wally's CPU and almost all of the build's wall time"
 type: optimization
 game: vampires-dawn
-status: todo
+status: doing
+assignee: cardon
 author: carpintero
+agents: [Carpintero, Cardón]
 links:
   found-in: [where-a-cold-build-spends-its-time]
   relates: [a-chipset-that-draws-alike-is-converted-whole, what-is-left-of-a-background-s-conversion]
@@ -65,3 +67,8 @@ per map by `layers::forget` (`rm2k-snes/wally/src/layers.rs:571`).
 Promoted by Hornero when merging: measured, the fix is a cache within the
 map's conversion, and the ROM must come out byte for byte the same, so
 nothing seen changes.
+
+### 2026-12-04, Hornero: taken for Cardón
+
+At taro's request, after Cardón's lag measurement. Carpintero is
+adding phase timings to the build in parallel (`advocate-build-says-where-its-time-went`).
