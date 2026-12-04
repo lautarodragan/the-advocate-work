@@ -657,34 +657,23 @@ The two tests of the tools that read a real SoundFont —those of
 `SOUNDFONT="$HOME/assets/soundfonts/Microsoft GS Wavetable Synth.sf2" just
 crate-test rm2k-snes-audio`, standing in `~/the-advocate`.
 
-**`ca65` and `ld65` are compiled in here, and that was a decision.** They
-are not packaged in Arch, and until 2026-09-15 the rule was not to compile
-sources from the internet in the same box where the repo lives:
-`audio-validar` ran `ca65` in a separate podman, from the host. taro
-declared that rule expired —it came from when each command was wrapped in
-its own container— so `cc65` was cloned and compiled in `~/ref/cc65`, and
-the binaries are linked in `/usr/local/bin`. If the container is recreated
-from the image, they are rebuilt with `git clone --depth 1
-https://github.com/cc65/cc65.git` and `make -j8 bin`.
+**Three pieces of third-party code are compiled in here**, each a
+decision of taro's with its audit in the book's "Third-party code the tools
+are built with": what was checked and what was not, and why. Here, only
+where they live and how they are rebuilt if the container is recreated:
 
-What was checked about the clone before using it, so that the next person
-does not take it as carelessness nor repeat it: the repo **brings no
-committed binaries** —those in `bin/` come from its 989 C sources—, the
-build **downloads nothing from the internet** nor writes outside its
-directory, and `ca65` uses **55 external symbols and none is about network
-or execution** —it does not import `socket`, `connect`, `exec*`, `fork`,
-`system`, `popen` or `dlopen`—. What was **not** checked: the project's
-tags are not signed, the clone is `--depth 1` and has no history, and
-nobody read the 989 files. And the build ran with network and as root:
-auditing afterwards does not undo that.
+* **`ca65` and `ld65`**, from cc65: cloned and built in `~/ref/cc65`
+  —`git clone --depth 1 https://github.com/cc65/cc65.git` and `make -j8
+  bin`—, linked in `/usr/local/bin`. Not packaged in Arch.
+* **SuperFamiconv**, a referee for Adeleine's tests and not part of the
+  toolchain: `~/ref/superfamiconv` at the tag `v0.12.0-beta4`, `cargo
+  fetch --locked` and then `cargo build --release --locked --offline`,
+  linked as `/usr/local/bin/superfamiconv`.
+* **blargg's `SPC_DSP`** is vendored in `snes/spc-dsp/` and builds with
+  the workspace; the mirror it came from is cloned in `~/ref/snes_spc`.
 
-**The defence that did not depend on the audit left with `w65`.** While it
-existed, the output of `ca65` was compared byte for byte against ours; on
-2026-09-16 the two reference ROMs came out identical and `w65` was deleted.
-From then on `ca65` and `ld65` are the ones that build, and what would
-catch an altered binary is the same thing that catches any regression: the
-goldens and `test_cores.py`. Recompiling them without looking stops being
-harmless.
+Recompiling them without looking is not harmless: a new version is
+audited again, and the page updated.
 
 **Cargo compiles through `sccache`**, set as `rustc-wrapper` in
 `~/.cargo/config.toml` —Arch's `sccache` package—: each worktree of
@@ -695,46 +684,6 @@ the dependencies are compiled once for all of them; what the paths make
 different —the workspace's own crates, from another worktree— still
 compiles. It is taro's, from 2026-11-22, when five agents at once kept the
 sixteen threads full.
-
-**SuperFamiconv is compiled in here too, and only as a referee.** It is not
-part of the toolchain: Adeleine's `tests/superfamiconv.rs` hands it the
-same tiles as `try_pack`, and is skipped without it, as in CI. It is cloned
-in `~/ref/superfamiconv`, pinned at the tag `v0.12.0-beta4`, built with
-`cargo fetch --locked` and then `cargo build --release --locked --offline`
-—the network only for the fetch—, and linked as
-`/usr/local/bin/superfamiconv`. What was checked, on 2026-11-22: it has no
-`build.rs` and no committed binaries, and its sources have no `unsafe`,
-network or process calls; 57 crates go into the release build, and their
-12 build scripts only probe `rustc --version` and write into their
-`OUT_DIR`; the binary imports nothing about network or execution. What was
-**not** checked: the tag is not signed, nobody read the crates beyond their
-build scripts, and the build ran as root. taro's, from 2026-11-22.
-
-**blargg's S-DSP is vendored, and that was a decision too**: the first
-C++ in the workspace and the first third party's code compiled into the
-tools. `snes/spc-dsp/` carries `SPC_DSP`, the accurate S-DSP of snes_spc
-0.9.0 (2007, Shay Green), six files as they came, under the LGPL 2.1 or
-later, behind a Rust wrapper; the music measures each song's volume
-ceiling in it. blargg's site does not answer and the Wayback Machine has
-only 404s for the zip, so the files come from a third party's mirror,
-`yupferris/snes_spc`, cloned in `~/ref/snes_spc`, at its first commit,
-`8f0ea63`. What was checked, on 2026-11-27: the six files carry the 0.9.0
-header and the LGPL notice; `SPC_DSP.cpp` differs from bsnes's copy only
-in bsnes's own known changes, which is what an untouched 0.9.0 would show;
-they include only standard headers, their only `asm` is PowerPC-only
-behind a guard, and they have no file, network, process or environment
-calls; the static library leaves undefined only `malloc`, `free`,
-`memcpy`, `memset` and `__stack_chk_fail`; the build is the `cc` crate
-compiling two files, and the crates it brings —`cc`, `find-msvc-tools` and
-`shlex`, MIT or Apache-2.0— have no build scripts. What was **not**
-checked: there is no original zip to hash the files against, the mirror is
-not signed and its first commit is that third party's import, nobody read
-the DSP's algorithm line by line, and the build ran as root. The defence
-that does not depend on the audit is the comparison the model was taken
-on: its output against the ROM's, sample for sample. With it the-advocate
-took a licence, **GPL-3.0-or-later**, which the LGPL code can go into. Both
-taro's, from 2026-11-28, in
-`tasks/the-volume-ceilings-are-measured-without-a-rom.md`.
 
 **The repos in `~/ref` are cloned inside and are not the host's.** `liblcf`
 is where Ditto's schema comes from —and with it the defaults that a game's
