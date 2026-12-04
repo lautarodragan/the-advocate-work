@@ -59,6 +59,44 @@ What it adds:
 
 Neither was measured yet; this is where the research starts.
 
+### 2026-12-04, Hornero: where that build's rain comes from
+
+taro started from a new game, with a ROM reload in Mesen:
+
+> Alguna otra cosa debe estar triggereando lluvia. También hubo lluvia en el world map, mientras Asgar volaba como murciélago.
+
+Right; my guess of a save carrying it over was wrong. Read in the dump,
+besides Regen, rain is set by:
+
+* map 7, Dr. Jarns Haus: `EV0008`, the intro's autostart, with
+  `SetWeather [1, 2]` (heavy rain) at the start of the game;
+* map 6, Klennar: `EV0003`, a parallel page with no conditions, with
+  `SetWeather [1, 1]`;
+* houses 18, 20 and 154 on action, and map 239's parallel and 457's
+  autostart.
+
+It is stopped by common events 19 (`Regenbeenden`, parallel on switch
+297) and 29 (`Regenstopp`, autostart on switch 139), as well as by Regen.
+The weather is global and lasts until something changes it. So without
+Regen, the intro's rain goes on into every map, the world map included,
+until 19 or 29 stop it. The experiment does not separate "Regen running"
+from "it is raining". What it does separate is the cost of Regen's
+per-frame refresh, which is gone in that build.
+
+So the readings stand:
+
+* **Asgars Schloss**: with Regen gone, the lag comes and goes with the
+  rain, so it is the rain's cost on that map. The raindrops have no
+  palette with room there and are lent palette 1 (`converter.log`).
+  Whether the drops' sprites or the lent palette cost the frames is the
+  first thing to measure.
+* **Klennar**: it lags with no rain, so the cost is the map's own.
+
+A repeated `SetWeather` with the same values costs nothing:
+`weather_set` returns when nothing changes. So Klennar's parallel
+`EV0003` is cheap per frame, except for the cost of a parallel page
+running at all.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened in `todo`
