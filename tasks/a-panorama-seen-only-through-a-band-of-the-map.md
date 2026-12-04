@@ -2,9 +2,10 @@
 name: "A panorama seen only through a band of the map"
 description: "A map with a panorama goes in mode 1, with 4-bit ground, even when the panorama only shows through a band of transparent cells, like Asgars Schloss' top ten rows. Which maps are like that, and whether an HDMA split —mode 1 for the band, mode 3 for the rest— fits in VRAM and CGRAM"
 type: research
-status: todo
+status: doing
+assignee: chaja
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Chajá]
 links:
   relates: [vampires-dawn-lights-and-shadows-over-the-hero]
 ---
@@ -64,3 +65,8 @@ build it.
 
 At taro's request, behind Carpintero's cold build and the two Vampires
 Dawn lag tasks.
+
+### 2026-12-04, Hornero: taken for Chajá
+
+At taro's request, in parallel with the build-time work: it is a
+research.
