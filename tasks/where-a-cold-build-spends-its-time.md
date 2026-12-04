@@ -2,8 +2,8 @@
 name: "Where a cold build spends its time"
 description: "A build with an empty cache —Vampires Dawn's takes long— has never been timed by stage nor profiled: which stages cost what, and what in the two or three dearest is intrinsic and what can be made cheaper"
 type: research
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]
 links:
@@ -150,3 +150,31 @@ The research page is the book's
 
 ABL and Vampires Dawn are built again from 11:05, after taro's window,
 with the clock sampled, to give clean numbers beside these.
+
+### 2026-12-04, Carpintero: the repeats after the window, and to testing
+
+From 11:40, with the machine idle again (load 0.16) and the CPU clock
+sampled every second:
+
+* ABL's release without tracks: **372 s** wall, 1,891 s user (382 s in
+  the window). Wally 221 s, all of it map 3; 83 s without its repeats.
+* Vampires Dawn's release: **2,162 s** wall, 8,265 s user, the same ROM
+  (`c84b0160…`) as the two instrumented runs before. Wally 1,947 s;
+  without the repeats of `layered` its summed CPU goes 6,916 → 1,522 s,
+  as in `vd-i2`.
+* The clock: with sixteen threads busy 3.4–3.9 GHz (3.5 on average);
+  with one to three, the fastest core 4.0–4.6 GHz (4.4).
+
+So the four cold Vampires Dawn builds were 2,132, 2,169, 2,130 and
+2,162 s. The page in the book has the clean numbers.
+
+**Per-stage timing in `advocate build`**: worth having, but not as the
+spans I measured with; it is the draft
+[`advocate-build-says-where-its-time-went`](advocate-build-says-where-its-time-went.md).
+The spans stay out of every commit; the patch is kept in my scratch
+folder for whoever implements the drafts and wants to measure again.
+
+Nothing to install when merging: the-advocate has no commits of mine,
+and the ports neither. The book's branch `carpintero-cold-build`
+(the-advocate-docs) has the page, from `c4edce8`; its relative links
+are only `SUMMARY.md`'s and the research README's, checked.
