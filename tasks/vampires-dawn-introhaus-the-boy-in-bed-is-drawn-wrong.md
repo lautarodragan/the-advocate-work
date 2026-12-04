@@ -27,6 +27,11 @@ that brought it is Cardón's decorative events above the hero (the-advocate
 ![Right](images/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong/right.png)
 ![Wrong](images/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong/wrong.png)
 
+The right one with only the objects layer on, from taro: the boy, the
+piece of bed over him and the visitor are all objects there.
+
+![Right, objects only](images/vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong/right-objects-only.png)
+
 > El wrong tiene dos cosas que me llaman la atención:
 > - un tile de 8x8 tapa el cuadrante inferior-izquierdo de la cara del niño
 > - un tile de 8x8 de la cama, que debería tapar el brazo izquierdo del niño, no se renderiza
@@ -34,7 +39,8 @@ that brought it is Cardón's decorative events above the hero (the-advocate
 > en el que está bien, el pedazo de cama que tapa al niño parece estar en la capa de objetos, mientras que, en el que está mal, parece estar en bg1. cuando está renderizado en bg1, supongo que pierde la posibilidad de tener transparencia, y aparece sobre o detrás del niño completamente. apagando las capas y dejando solo bg1, la cama está entera y bien, así que no es que le falte un pedazo. debe haber ser que uno de los tiles tiene prioridad por sobre objetos y el otro no, pero, técnicamente, ambos están mal. deberían estar en bg2 (misma capa del texto, si se puede) o capa de objetos.
 
 taro's captures are also in `/shared/bug-reports-etc/vampires-dawn/`
-(`introhaus-sprite-right.png`, `introhaus-sprite-wrong.png`).
+(`introhaus-sprite-right.png`, `introhaus-sprite-wrong.png`,
+`introhaus-sprite-right-obj-only.png`).
 
 **What it points at, not verified yet**: the piece of bed over the boy is
 a decorative event above the hero, which the setting now paints into a
