@@ -79,3 +79,81 @@ Nightmare, Sunset or El Dorado.
 
 The red test: `tests/test_vampires_dawn_asgar_leads.py` in the ports,
 red on both cores.
+
+### 2026-12-03, Aguará: the fix, and what it moves
+
+the-advocate, branch `aguara-asgar-not-drawn`:
+
+* **The converter**: `possible_leaders` plays each page also from the
+  party it presumes, and only an actor the page adds counts; with a unit
+  test in `scan.rs` made of Vampires Dawn's three pages and ABL's map
+  148 (the presumed actors do not lead for being presumed).
+* **The flash check** (`convert.rs`): a page that flashes the hero on its
+  own map, with a possible leader's graphic also standing there as an
+  NPC, stopped the build. With the new leaders The Frozen World's map 140
+  stopped it —its `EV0009` flashes the hero where Borto (12) and the
+  Wizard (13) stand, and both now lead: map 3's `EV0026` and `EV0032`
+  put each in and take Lutine out—. With more than one possible leader
+  which one leads at the flash is not known, so it is a warning, as the
+  flash after a teleport already was; a route-given graphic, or a single
+  leader, still stops it.
+* **The test game**: the tester's `party-full` and `party-handed-over`
+  (group "Camp") and `tests/test_party_handed_over.py`, red with the
+  tools before the change on both cores and green after. The hand-over
+  goes before the filling on the shelf, so the file order does not find
+  Fen on its own; and since the empty start is on in the test game, only
+  a full party tells the presumed play apart: Alda, who does not fit, is
+  the one an empty party would put first.
+
+Ports, branch `aguara-asgar-not-drawn`: `tests/test_vampires_dawn_asgar_leads.py`,
+red before on both cores and green after.
+
+Measured, Vampires Dawn (`just space`, release): bank 1 133 B left before
+and after; the data banks were already full, and the gaps in them go from
+1,450 B to 705 B —the new rows of the actor tables—.
+
+What it costs to see, Vampires Dawn, converter logs of fresh builds
+(`CACHE=` empty) before and after: map 163 (Herlis) goes from 13 to 27
+graphics drawn with someone else's palette and its raindrops are lent one
+—the thief (14) stands there as an event, and as a leader he takes a
+palette of his own—; the roofs' shadow strips, baked events, come out
+brown instead of dark green. Map 87 goes from 4 to 5 (a crate), maps 6
+and 239 one fewer each; a new warning, map 6, a hero flash shared with
+an NPC drawn as the thief. The Book of Three: no change in the logs. The
+captures, before, after and difference, of Irrenhaus, Shannar and maps
+163, 87 and 6, are in `/shared/captures/2026-12-03-asgar-not-drawn/`.
+
+### 2026-12-03, Aguará: narrowed to hand-overs, and what stays red
+
+The first version changed ABL's cartridge: its debug room's companion
+doors (map 1000, a patch) take Arden, Saldra and AG7-17 out, whichever is
+there, and put one in, and played from that presumed party each one went
+in first. ABL's suite stayed green (666), but the rain of maps 37, 38 and
+288 lost colours. Narrowed (the-advocate `ea8ec565`): an actor counts only
+if the page put him in **behind** someone and its removals then left him
+in front —Asgar behind the Boy—. With it ABL's `release` is byte for byte
+the one of `cea05da5` (`3c0b2e76…`), The Book of Three's too; Vampires
+Dawn keeps 2, 4 and 14 new, The Frozen World 12 and 13.
+
+**The Frozen World's golden `frozen-world-battle-fight-plate` goes red,
+and is not blessed**: its battle map (1) flashes the hero, and Borto and
+the Wizard, now leaders, stand there as events, so they are drawn apart
+with palettes of their own (`separate_from_hero`), and the Fight plate
+falls on someone else's: duller red, the hilt brown instead of yellow.
+Both lead in the game (map 3's `EV0026`/`EV0032`: +12 or +13, -11
+Lutine). Whether that cost, and map 163's shadows in Vampires Dawn, are
+worth Asgar, Vincent and the thief drawn is taro's call; the capture is
+in the `/shared` folder above (`fw-fight-plate-*`).
+
+Runs, with `.local-tools` (`advocate`) of the branch: `just test` 31
+passed; `crate-test convert` 95 passed; `cargo fmt --check` and clippy
+of the converter clean; ports' `just boot` 231 passed, 1 failed (the FW
+golden above); ABL's `just tests` 666 passed, 2 skipped (on the first
+version; the final ROM is identical to `cea05da5`'s).
+
+Not mine and not explained by this: map 17's broken screen (Alaine's
+picture). Hornero's `repro.py` jumped to map 27 with Valnar (1) in the
+party, which is why Asgar looked drawn there.
+
+Drafts opened: `a-fresh-port-worktree-s-just-tests-says-xdist-is-missing`,
+`a-cached-build-s-converter-log-leaves-warnings-out`.
