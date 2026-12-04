@@ -2,8 +2,7 @@
 name: "A map load still decompresses inside its tick"
 description: "Inside a teleport's fade, the grid, the background, the ChipSet animation, the upper layer and the sprites still decompress in the load's own tick: some four to nine frames a load, every game"
 type: refactor
-status: draft
-assignee: taro
+status: todo
 agents: [cardon]
 author: cardon
 links:
@@ -95,6 +94,10 @@ order across ticks.
 
 > Nice! Let’s do (a) then, and move the task to `todo`.
 
+### 2026-12-04, Hornero: to todo, option (a)
+
+Moved to `todo` with option (a), the resumable decompressor.
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
@@ -122,3 +125,8 @@ sprites raw are 28 to 30 KB more than their LZ2 per sector map, 206 KB
 for Lashe's nine maps; `just space` leaves 18 halves of 32 KB in
 `release`. All maps' backdrops raw would be ~1 MB more, which does not
 fit, so it would be a per-map choice for the biggest.
+
+### 2026-12-04, Hornero: promoted to `todo`
+
+taro chose (a): a decompressor that stops at the end of a tick and goes
+on in the next, inside the fade's 19 black ticks.
