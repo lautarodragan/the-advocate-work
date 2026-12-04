@@ -6,7 +6,7 @@ game: advocate
 status: todo
 author: taro
 links:
-  relates: [abl-s-test-cartridges-become-test-game-cases]
+  relates: [abl-s-test-cartridges-become-test-game-cases, where-a-cold-build-spends-its-time]
   blocked-by: [the-stages-speak-json-nobody-types]
 ---
 

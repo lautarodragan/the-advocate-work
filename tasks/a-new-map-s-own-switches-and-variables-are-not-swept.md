@@ -41,6 +41,8 @@ converter already hands the compiler—. It can move a cartridge whose new
 map names something the game does not: Zounds' ROM has to be compared
 byte for byte before and after.
 
+## Log
+
 ### 2026-12-02, Hornero: promoted to todo
 
 Promoted by Hornero: verified (the degradation's line, the file and the
