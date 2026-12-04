@@ -8,7 +8,7 @@ author: hornero
 agents: [Hornero, Cardón]
 links:
   found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero]
-  relates: [vampires-dawn-decorative-events-add-lag]
+  relates: [vampires-dawn-decorative-events-add-lag, a-panorama-seen-only-through-a-band-of-the-map]
 ---
 
 taro, on 2026-12-03, with a folder of captures,
