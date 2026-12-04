@@ -82,6 +82,10 @@ ports 300d21d1 in Mesen2; copied here by Hornero:
 So option 1, and the dithered shades of the 4-bit maps (Asgars Schloss
 among them) are to be avoided too.
 
+### 2026-12-04, Hornero: taken: under the hero, no dithering
+
+Taken: whoever takes this task again paints every shade under the hero, without darkening him and without dithering. What the dithering costs on 4-bit maps like Asgars Schloss is to be measured here; a mode-3 way out for that castle is researched in `a-panorama-seen-only-through-a-band-of-the-map`.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
