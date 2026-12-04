@@ -58,6 +58,39 @@ what the measuring task already proposed.
 
 > I’m not sure I fully understand this one. What would change with (a)? The decompress is needlessly adding black frames because the transition doesn’t account for its run time? Or would a resumable decompressor take advantage for non-black frames while the screen fades out?
 
+### 2026-12-04, Hornero: what (a) changes
+
+The first: the black lasts longer than RM2k's because of the decompression.
+
+A teleport's fade is RM2k's 68 ticks: 23 going dark, 19 of black and 24
+coming up. Ours runs the load between the dark and the black, as a single
+tick, and that tick lasts as many frames as the load takes. The screen is
+already black then, so every frame of it is black added on top of RM2k's
+19, about 4 to 9 a door and 16 to 19 on Lashe's sector maps. Most of it
+is the LZ2: each stream is one `lz2_decompress` call that cannot stop
+halfway.
+
+The 19 black ticks are mostly idle already: Cardón moved the audio
+package's upload and the window's columns into them on 2026-10-18, in
+[`maps-load-faster-without-losing-anything`](maps-load-faster-without-losing-anything.md).
+(a) does the same for the decompression. A decompressor that can stop at
+the end of a tick and go on in the next would spread the grid, the
+background, the animation, the upper layer and the sprites over those 19
+ticks. The load tick shrinks, and a door between neighbouring maps goes
+back to RM2k's black, with nothing seen during the fade changing. A big
+map whose work does not fit in the 19 ticks still stretches the black,
+but by less.
+
+It does not use the fade going dark. The old map is still drawn then, and
+the decompression writes into the same load buffer the old map's users
+read, so starting before the black would need a second buffer that WRAM
+does not have. That would be a further step, and it is not costed.
+
+The cost: about 400 bytes in a far bank for the second copy of the
+decompressor's body, which checks the scanline between commands, plus its
+state in far RAM. The load buffer's users also have to go in a fixed
+order across ticks.
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
