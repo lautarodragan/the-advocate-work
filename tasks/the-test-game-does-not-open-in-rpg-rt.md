@@ -2,8 +2,8 @@
 name: "The test game does not open in RPG_RT"
 description: "RPG_RT 2015 stops on the test game's New Game with 'Invalid Common Event was specified': its database lists have gaps —common events, items, skills— which the move's groups left"
 type: bug
-assignee: mulita
-status: doing
+assignee: taro
+status: testing
 agents: [Mulita]
 author: mulita
 links:
@@ -102,19 +102,22 @@ reads into liblcf's types and back unchanged.
 
 #### The cartridges
 
-All twelve of the test game's cartridges, built with the tools before and
-after (`just -f test-game/justfile build`, FluidR3_GM), against the same
-`src/`: every `.msu` is the same; every `.sfc` differs in **four bytes**
-and its checksum. They are the converter's state tables —`state_priority`,
-`state_hit`, `state_end`, `state_turn_loss`— for **state 6**, the hole in
-`states.json`: before, a missing state got zeros; now it is a blank state,
-which carries liblcf's defaults (priority 50, hit 100, released at the
+The test game's ten cartridges, built twice from the same tree, the first
+time with the `.ldb` the old export writes and the second with the new
+one —at `211c8f42` with the tools before and after, and again on the tree
+merged with `main` (`f3247938`), swapping only `build/game/RPG_RT.ldb` and
+running `advocate import` and `advocate build`—: every `.msu` is the same,
+and every `.sfc` differs in **four bytes** and in its checksum, at
+`$00FFDC` and its mirror. The four are the converter's state tables
+—`state_priority`, `state_hit`, `state_end`, `state_turn_loss`— for
+**state 6**, the hole in `states.json`: a missing state got zeros, and a
+blank one carries liblcf's defaults (priority 50, hit 100, released at the
 end of battle, 3 turns). Nothing in the test game inflicts state 6: the
 `ChangeCondition`s name 1, 2 and 7, and no skill or item sets it. Every
 other hole —19 common events, 20 items, 6 skills, 3 chipsets, and the
-switches' and variables' names— leaves the cartridge as it was (the
-converter compiles the 36 common events now and not 17, and the empty
-ones give no byte).
+switches' and variables' names— leaves the cartridges as they were: the
+converter compiles 36 common events and not 17, and the empty ones give no
+byte. The RM2k files `export` writes differ only in `RPG_RT.ldb`.
 
 #### RPG_RT
 
@@ -130,3 +133,18 @@ And five of the tester's cases —two battles, the shop's letters, a
 battle's letters, a picture in battle— open. What any of them draws was
 not compared with the ROM. The captures are in
 `/shared/captures/2026-12-04-test-game-rpg-rt/`.
+
+### 2026-12-04, Mulita: verified, to testing
+
+Branches `mulita-rpgrt` in the-advocate (`0809154f` the change, `b7307edf`
+the READMEs, merged with `main` at `f3247938`) and in the book (the test
+game's progress page). Run on the merged tree, with the branch's
+`advocate` from `.local-tools`: `just crate-test advocate` (7, the six new
+ones among them), `just test`, `just lint-rust`, `just test-game` with
+FluidR3_GM (1563 passed, 52 skipped, 1 xfailed), and from the ports at
+`8ea6b97f` `just boot` (232 passed, every game built) and ABL's `just
+tests` (664 passed, 2 skipped; `abl.sfc` `ca32c5e367136df9`, the same as
+`main`'s). No test of the suites runs RPG_RT: that the game opens there was
+seen by hand, above, and nothing keeps it.
+
+**To install when merging**: `just install advocate`.
