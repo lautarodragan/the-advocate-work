@@ -8,7 +8,7 @@ assignee: cardon
 agents: [Cardón]
 author: taro
 links:
-  relates: [vampires-dawn-tops-of-towers-trees-and-graves-are-not-drawn, what-a-map-does-when-its-planes-do-not-fit]
+  relates: [vampires-dawn-tops-of-towers-trees-and-graves-are-not-drawn, what-a-map-does-when-its-planes-do-not-fit, decorations-above-the-hero-as-masks-behind-bg1]
 ---
 
 Seen by taro on 2026-12-04, comparing builds while chasing
