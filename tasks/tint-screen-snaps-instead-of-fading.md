@@ -57,6 +57,8 @@ The fade is done and exact on the test game, but on a third of ABL's maps with a
 2. **A step every two frames, split like the screen flash**: the tables and the background on one frame, the sprites and the upload on the next, so no frame is lost. The tint stays on RM2k's line, but is seen at 30 steps a second instead of 60. More code in the tint, and a half-built shadow to keep the flash and the timer from uploading.
 3. **Snap, as before**, and drop the branch's runtime half.
 
+It shows on the ports too: Vampires Dawn's Klennar (map 6) has a lightning that fades back to night every three seconds, and its walk takes 1.21 frames a tick with the fade, past the 1.15 its test allows (`test_vampires_dawn_klennar_blood.py`, red on the branch for that reason alone).
+
 Recommendation: 2. A tint step moves the colours less than one of the console's 32 levels most of the time, so 30 steps a second shouldn't show, and the time stays RM2k's. 1 is what's on the branch if you want to see it first.
 
 ## Log
@@ -104,8 +106,8 @@ What changed, as easyrpg's `Game_Screen` does it (`TintScreen` and
   shows the old tint and the next one the first step. In the battle,
   `ba_tone_tick` runs it, after the troop's pages: one frame early there,
   written in the book's troop divergence.
-* The fade's state goes in the save (`save_table`, 28 bytes), so a game
-  saved during one goes on with it.
+* The fade's state goes in the save (`save_table`, 20 bytes of `BSS`),
+  so a game saved during one goes on with it.
 
 The test game's `tint-fade` case and `test_tint_fade.py` (the-advocate
 `f8ba5818`): the four values checked against the line on each of the sixty
@@ -148,3 +150,48 @@ with a fade reached with `go_to_map`, and a sixty-frame fade to (0, 0,
 
 That is where the exact fade breaks: not the colours, the time. The
 question goes to taro in the comments.
+
+### 2026-12-05, Calandria: the ports, the RAM, the goldens
+
+* **Desert Nightmare did not link**: its far RAM had four bytes left and
+  the fade took 28 there. The state moved to `BSS`, shrunk to 20 bytes
+  (the-advocate `dcfe1544`); every port had about sixty of `BSS` on
+  main, Vampires Dawn 60.
+* **The harnesses' jumps stop a fade** as they clear the tint
+  (the-advocate `eb37478a`, the ports `a65f9f0e`): Vampires Dawn's veil
+  test left map 10 halfway through its lightning's fade and arrived on 11
+  tinted.
+* **Goldens that moved, all captured inside a fade that used to jump**:
+  ABL's council, dance (two) and next morning, and Dr. Vago's fade to
+  black on map 81 at two ticks (the ports `10073731`); Zounds' dream fog
+  (`b1097468`). Side by side in `/shared/captures/2026-12-04-tint-fade/`.
+  They are option 1's: option 2 would move them again.
+* Zounds' stairs test waited sixty ticks for the tint back, which now fades
+  after the arrival's fade-in: a hundred.
+* **Still red, on purpose**: Vampires Dawn's Klennar walk, 1.21 frames a
+  tick against 1.15, because its lightning fades back to night every three
+  seconds. It is the limit the question is about.
+
+### 2026-12-05, Calandria: verified, waiting for taro's answer
+
+On the merged branches (the-advocate `119cd3dc` with `main` at
+`31b82fff`, the ports `b1097468`, the book `calandria-tint`), with
+`advocate` installed locally from that tree: `just test` 31 passed;
+`just lint` green on every cartridge; `just test-game` 1564 passed, 52
+skipped, 1 xfailed, and its three reds after it: the captain's black scene
+(`test_battle_flash.py`, the page's abort lands on the fade's last frame,
+fixed in `119cd3dc`, 2 passed) and `test_msu_tracks.py`'s volume on
+bsnes, which passed alone; ABL's `just tests` 664 passed, 2 skipped
+(`abl.sfc` `6a52d6ded5f3f3ec`); the ports' `just build` and `just boot`,
+228 passed and the four Klennar walks red, the limit above.
+
+Earlier in the day the whole test game crashed once with a segfault in
+`test_msu_effects.py` under load; it passed alone.
+
+What no test covers: a game saved halfway through a fade and loaded (the
+save carries the fade, `save_table`, but no case saves during one); the
+debug screen's Tint switch forced off halfway through a fade; a troop
+page's fade longer than the captain's tenth.
+
+It stays in `doing` with taro: the question above decides whether the
+runtime half stays as it is, steps every two frames, or goes.
