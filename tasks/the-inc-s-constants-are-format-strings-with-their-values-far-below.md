@@ -2,8 +2,8 @@
 name: "The .inc's constants are format strings with their values far below"
 description: "mapdata's emission writes ~480 `NAME = value` constants as format strings: 105 header arguments that only repeat a constant's name, ~250 positional `{}` whose value is twenty lines below, 77 geometry numbers passed through under their own name"
 type: refactor
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 author: calandria
 agents: [cardon, Carpintero]
 links:
@@ -102,3 +102,40 @@ For Carpintero, after `ca65-reads-the-cartridge-s-data-as-text` is merged: the s
 ### 2026-12-04, Hornero: taken for Carpintero
 
 What it waited for is merged and pushed (the-advocate `f3247938`).
+
+### 2026-12-04, Carpintero: each constant next to its value
+
+Branch `carpintero-emission` in the-advocate, commit `e4de8a4e`, on top
+of the other emission refactor.
+
+* The header is `header()` in `emit/header.rs`: one plain literal where
+  `{NAME}` captures the crate's constant, and a `let` above it for each
+  value worked out from the request. The 105 pass-through arguments are
+  gone, and `route_gfx_max` and `slot_text_max` live there now, the only
+  thing they were for.
+* Elsewhere, `Inc::constant(name, value)` writes one per line, `hex(digits,
+  value)` the ones in hexadecimal, and `Geometry::consts(out, &[names])`
+  the runs of screen geometry under the name they already have —the
+  sketch's `geometry`—. The scene's head, the battle animations' section
+  (the last `Vec<String>` the emission joined), the LZ2 caps and the
+  single-constant `format!`s of record, panorama and posed went the same way.
+* Left as format strings: what takes its name from data
+  (`{prefix}_INK_{k}`, `SCREEN_{name}`, `FONT_LETTER_{:04X}`) and what is not
+  a constant (`.define`, `.assert`).
+
+The `=` alignment goes; ca65 does not read it. `tests/made_up.rs` read
+`TROOPS_N` with its padding and was changed.
+
+#### Checked
+
+The same three builds as the other refactor's, with this commit's tools:
+the 18 ports' `.sfc` and `.msu` and the test game's 20 are the same sha256
+as main's, every `mapdata.bin` the same byte for byte, and each cartridge's
+symbols in its `.dbg` —name and value, 19 cartridges— the same set as with
+the previous commit's tools. `just crate-test mapdata`, `just lint-rust`
+green.
+
+### 2026-12-05, Carpintero: a stale exception
+
+`just test`, which I had not run on `e4de8a4e`, found `tests/test_no_game_names.py` still allowing the header's Lashe City comment as a quoted string: the line is now bare inside the one literal. Fixed in `e34407b7`; the full verification is in
+[`a-call-counts-as-erasing-a-still-event`](a-call-counts-as-erasing-a-still-event.md), on the same branch.

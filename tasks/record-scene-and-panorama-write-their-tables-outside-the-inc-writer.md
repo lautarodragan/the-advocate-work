@@ -3,8 +3,8 @@ name: "record, scene and panorama write their tables outside the Inc writer"
 description: "mapdata's emission writes its tables through `Inc` since 2026-11-23, but record.rs, scene.rs, panorama.rs and posed.rs still build their pieces as Vec<String> lines with `format!(\".block {}\")` and `.join`, each table with its own empty case"
 type: refactor
 game: advocate
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 author: calandria
 agents: [Calandria, cardon, Carpintero]
 links:
@@ -73,3 +73,38 @@ For Carpintero, after `ca65-reads-the-cartridge-s-data-as-text` is merged: the s
 ### 2026-12-04, Hornero: taken for Carpintero
 
 What it waited for is merged and pushed (the-advocate `f3247938`).
+
+### 2026-12-04, Carpintero: through `Inc`, and a test for the `.incbin` form
+
+Branch `carpintero-emission` in the-advocate, from `f3247938`. Two
+commits:
+
+* `2df5e75e`, a guard first: `tests/incbin_writers.rs` in
+  rm2k-snes-cartridge runs every block writer of mapdata's `asm` —`block`,
+  `msu_block`, `msu_only_block`, `aligned`, `unplaced` and `Inc`'s— through
+  `incbin::binary`, and asks that no `.byte` line is left and the bytes are
+  the block's. Shown red spelling the separator `, `: "block: a line of
+  its bytes stays text". mapdata is a dev-dependency of the cartridge
+  crate for it.
+* `997e2246`, the refactor. Each table writer of `record.rs`, `scene.rs`,
+  `panorama.rs` and `posed.rs` takes the `Inc` it writes into, as emit.rs'
+  sections do, and `maps_with` puts its tables through one. `Inc` gains
+  `dwords` (the scene's pointer tables), `declare` (the `.block` and label
+  of a table written line by line, which emit.rs also spelled by hand in
+  seven places, now through it too) and `ended` (the six tables closed by
+  `$FFFF`); `or_zero` moves to `asm.rs`.
+
+Left as they were, on purpose: the bodies `Materials` shares by their text
+(`npc_poses`, `actor_table`, whose colour lines are literal bytes the
+`.incbin` takes), and `poses()`' text, already blocks.
+
+#### Checked
+
+Main's tools (`f3247938`) against this branch's, each with its own
+install, the same ports worktree at `8ea6b97f`: the ports' `just build`,
+ABL's `just build --without-tracks` and the test game's `build` with
+FluidR3. The 18 ports' `.sfc` and `.msu` and the test game's 20 have the
+same sha256, and every cartridge's `mapdata.bin` is the same byte for
+byte —no literal run moved—. The `.inc` differs only in whitespace
+(`diff -w -B`): word and pointer tables on one line instead of several.
+`just crate-test mapdata` and `cartridge`, and `just lint-rust`, green.
