@@ -7,6 +7,8 @@ status: doing
 assignee: chaja
 author: hornero
 agents: [Hornero, Chajá]
+links:
+  found: [a-parallel-system-change-under-a-face-may-repaint-it]
 ---
 
 taro, on 2026-12-03, with `/shared/bug-reports-etc/vampires-dawn/graveyard-showmessage-palette.png`:
