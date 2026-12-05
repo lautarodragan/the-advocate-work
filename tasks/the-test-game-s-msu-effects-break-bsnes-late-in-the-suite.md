@@ -3,8 +3,8 @@ name: "The test game's MSU-1 effects break bsnes late in the suite"
 description: "Run whole, the test game's suite crashes bsnes with a segfault, or fails an envelope, in test_msu_effects.py; the file alone, or the test_m* files together, pass"
 type: bug
 game: test-game
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 agents: [chaja, tijereta]
 author: chaja
 links:
@@ -221,3 +221,38 @@ A draft:
 [`a-bsnes-console-s-first-audio-is-the-previous-one-s`](a-bsnes-console-s-first-audio-is-the-previous-one-s.md).
 And another, found on the way:
 [`the-harness-s-callbacks-run-on-bsnes-s-32-kb-stacks`](the-harness-s-callbacks-run-on-bsnes-s-32-kb-stacks.md).
+
+### 2026-12-05, Tijereta: verified, and to testing
+
+With the branch's harness (the test game takes its own checkout's through
+`pytest.ini`; the ports took it through a `.local-tools/` in the
+worktree whose `bin/advocate` links the global binary and whose
+`lib/advocate/harness` links the worktree's, so nothing was compiled),
+on the-advocate `tijereta-msu` before merging main (`784c265b`) and the
+ports' `tijereta-msu`:
+
+* the-advocate's `just test`: 31 passed;
+* `just test-game` twice whole, `SOUNDFONT` FluidR3: 1568 passed, 52
+  skipped, 1 xfailed, both runs (51 and 50 minutes on this loaded machine);
+* the ports' `just boot`: 232 passed;
+* ABL's `just tests`: 661 passed and 3 failed, all
+  `tests/abl/test_video.py::test_the_video_starts_where_the_playthrough_does`:
+  the test asked the conftest's console after booting the video's, which
+  now raises. It had been reading the video's console's WRAM through the
+  older one, so it compared the video's console with itself. Fixed in the
+  test, on the ports' branch: the conftest's console is read first.
+  `test_video.py` again: 4 passed.
+
+After merging main (the-advocate `f8ee4416`; the ports' main had not
+moved), `test_retro_load.py` and `test_retro.py` again: 7 passed. Main
+touched no file of the harness.
+
+What the suites do not cover: a PAL game on bsnes. The fix lowers bsnes's
+audio length at the first NTSC load of a process; a process that loaded a
+PAL game first on bsnes and then an NTSC one would still ask with whatever
+the PAL console left in the buffer. No game here is PAL.
+
+To merge: the-advocate `tijereta-msu` (two commits and the merge of
+main), the ports' `tijereta-msu` (two commits, `test_cores.py`'s
+docstring and `test_video.py`). Nothing to reinstall: the harness is a
+link to `~/the-advocate`'s tree, so it changes when the merge lands.
