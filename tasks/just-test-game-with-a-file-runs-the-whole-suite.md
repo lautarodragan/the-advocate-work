@@ -3,7 +3,7 @@ name: "`just test-game` with a file runs the whole suite"
 description: "The test game's `test` recipe is `pytest tests {{args}}`: a file passed to it is collected on top of all of `tests/`, so `just test-game tests/test_x.py` runs every case, and a `-k` with spaces is split into paths"
 type: bug
 game: test-game
-status: draft
+status: todo
 author: calandria
 links:
   found-in: [a-heal-from-the-menu-rolls-on-uninitialised-ram]
@@ -43,3 +43,8 @@ watch the count pytest collects.
 
 Found while showing the heal's new test red; not fixed, it is not part of
 the three tasks.
+
+### 2026-12-04, Hornero: promoted to `todo`
+
+Promoted by Hornero: seen by Hornero too today (`just test-game -rfEs
+tests/x.py` ran the whole suite); a recipe bug, the fix not in doubt.
