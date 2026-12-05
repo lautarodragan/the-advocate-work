@@ -121,6 +121,10 @@ parallax).
 My recommendation: 1 now, in place of `cardon-introhaus`'s rule, which
 can then be closed without merging; 2 as a prototype for you to look at.
 
+### 2026-12-05, Hornero: 1 and 2, then 3
+
+Taken: 1 for Cardón now, 2 queued after it (the same files in Wally); 3 waits until both are seen.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened for Cardón

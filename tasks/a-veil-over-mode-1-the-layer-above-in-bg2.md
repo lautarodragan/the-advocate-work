@@ -3,7 +3,8 @@ name: "A veil over mode 1: the layer above in BG2"
 description: "36 Vampires Dawn maps have a veil (fog, clouds) in BG2 and go flattened whatever it costs: 30 put more than ABOVE_LOST_MAX on the wrong side of the hero, up to 55,585 pixels, Schauerwald among them. A way with the ground in BG1 at 4 bits, the layer above in BG2 and the veil in BG3 —the veiled way's layout— would draw what goes above the hero to the pixel, at the cost of the ground's colours under the fog"
 type: feature
 game: vampires-dawn
-status: draft
+status: queued
+assignee: cardon
 author: cardon
 agents: [Cardón]
 links:
@@ -42,3 +43,8 @@ of it; the veil's at 2 bits, as on the six `veiled` maps today. That is
 taro's to judge by eye, so a prototype on 8, 10 and 179 first. Whether
 each map fits next to its veil is the converter's to say: their
 flattened grounds have 144 to 485 distinct 8x8 cells.
+
+### 2026-12-05, Hornero: promoted, queued for Cardón
+
+taro chose it, as a prototype for them to judge by eye on maps 8, 10 and
+179. It waits for the masks, which touch the same files in Wally.

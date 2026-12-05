@@ -3,7 +3,8 @@ name: "Decorations above the hero as masks behind BG1"
 description: "On a flattened or veiled map, paint each opaque decorative event above the hero into BG1 below him and keep it as an object at priority 0, before the hero in OAM: it hides him to the pixel where the piece is opaque, and the piece keeps the background's colours. Instead of cardon-introhaus's rule, which leaves them objects in sprite colours"
 type: feature
 game: vampires-dawn
-status: draft
+status: doing
+assignee: cardon
 author: cardon
 agents: [Cardón]
 links:
@@ -60,3 +61,8 @@ test that the decoration is painted below and kept as a masked row;
 mapdata's priority 0 for it; the Introhaus bed test of the ports against a
 golden that keeps the bed's colours; Tradan's goldens move. The
 prototype's commit is the-advocate `b7d3a964`.
+
+### 2026-12-05, Hornero: promoted and taken for Cardón
+
+taro chose 1 and 2 of the planes research, and 3 to weigh after.
+It replaces `cardon-introhaus`'s rule, whose branches are closed without merging.
