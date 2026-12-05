@@ -7,7 +7,7 @@ assignee: taro
 author: hornero
 agents: [Hornero, Chajá]
 links:
-  relates: [vampires-dawn-lights-and-shadows-over-the-hero]
+  relates: [vampires-dawn-lights-and-shadows-over-the-hero, what-a-map-does-when-its-planes-do-not-fit]
   found: [an-hdma-split-for-a-panorama-seen-through-a-band]
 ---
 

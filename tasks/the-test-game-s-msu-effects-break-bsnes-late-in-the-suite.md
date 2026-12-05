@@ -3,9 +3,9 @@ name: "The test game's MSU-1 effects break bsnes late in the suite"
 description: "Run whole, the test game's suite crashes bsnes with a segfault, or fails an envelope, in test_msu_effects.py; the file alone, or the test_m* files together, pass"
 type: bug
 game: test-game
-status: todo
-assignee: hornero
-agents: [chaja]
+status: doing
+assignee: tijereta
+agents: [chaja, Tijereta]
 author: chaja
 links:
   found-in: [the-b-twins-terrain-numbers-and-the-inn]
@@ -110,3 +110,9 @@ same process without `retro_unload_game`/`retro_deinit` (`retro.py`,
 console's MSU-1 stream, so whether it crashes depends on where that
 stream was —which moves with what the ROM does before, and the guide's
 length moved it for this branch—.
+
+### 2026-12-05, Hornero: red on main, taken for Tijereta
+
+The same crash, three runs in a row on the-advocate `31b82fff` (Chajá's
+System change): Chajá's run, Hornero's, and CI run 47473378887, the
+first red on main from it. The file alone passes.
