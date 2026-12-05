@@ -62,6 +62,8 @@ mapdata's priority 0 for it; the Introhaus bed test of the ports against a
 golden that keeps the bed's colours; Tradan's goldens move. The
 prototype's commit is the-advocate `b7d3a964`.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted and taken for Cardón
 
 taro chose 1 and 2 of the planes research, and 3 to weigh after.

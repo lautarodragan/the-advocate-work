@@ -6,6 +6,7 @@ status: done
 author: taro
 links:
   has-part: [a-capture-card-to-see-the-console-from-here]
+  relates: [the-fx-pak-reaches-the-container-without-recreating-it]
 ---
 
 > With a capture card, could you control the FX Pak and see what comes out

@@ -44,6 +44,8 @@ taro's to judge by eye, so a prototype on 8, 10 and 179 first. Whether
 each map fits next to its veil is the converter's to say: their
 flattened grounds have 144 to 485 distinct 8x8 cells.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted, queued for Cardón
 
 taro chose it, as a prototype for them to judge by eye on maps 8, 10 and
