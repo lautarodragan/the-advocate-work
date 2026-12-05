@@ -3,11 +3,12 @@ name: "TintScreen snaps instead of fading"
 description: "A TintScreen with a duration changes the screen at once and waits the time out; scenes that fade to night, to black or back to day jump instead"
 type: bug
 status: doing
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 author: mulita
 links:
   relates: [tint-does-not-tint-whoever-shares-a-palette-with-the-timer]
+  found: [apply-tint-takes-three-to-five-frames-on-some-abl-maps]
 ---
 
 Seen by Mulita on 2026-10-15, comparing The Book of Three with the original
@@ -46,6 +47,18 @@ vblank, with the timer's and the pictures' palettes in;
 [`tint-does-not-tint-whoever-shares-a-palette-with-the-timer`](tint-does-not-tint-whoever-shares-a-palette-with-the-timer.md)
 touches the same code.
 
+## Comments
+
+### 2026-12-04, Calandria: a question for taro
+
+The fade is done and exact on the test game, but on a third of ABL's maps with a fade one step of it doesn't fit in a frame: each step re-tints every colour of the map (`apply_tint`, 180 to 300 lines on those maps), so the fade —and whoever walks under it— runs at half speed while it lasts. Measured in the task's log. Which do you want?
+
+1. **Exact, every frame**, as it is on the branch: the right tint on every frame, at the cost of slowdown during the fade on heavy maps (34 of ABL's 175 lose a frame per step, 22 some).
+2. **A step every two frames, split like the screen flash**: the tables and the background on one frame, the sprites and the upload on the next, so no frame is lost. The tint stays on RM2k's line, but is seen at 30 steps a second instead of 60. More code in the tint, and a half-built shadow to keep the flash and the timer from uploading.
+3. **Snap, as before**, and drop the branch's runtime half.
+
+Recommendation: 2. A tint step moves the colours less than one of the console's 32 levels most of the time, so 30 steps a second shouldn't show, and the time stays RM2k's. 1 is what's on the branch if you want to see it first.
+
 ## Log
 
 ### 2026-12-04, Hornero: queued
@@ -60,3 +73,78 @@ Aguará's `the-maps-pictures-are-converted-one-after-another` and his stage refa
 ### 2026-12-04, Hornero: taken for Calandria
 
 What it waited for is merged and pushed (the-advocate `f3247938`).
+
+### 2026-12-04, Calandria: why it snapped, and the fade
+
+Started from the-advocate `f3247938` and the ports `8ea6b97f`, on
+branches `calandria-tint` of both and of the book.
+
+`git blame` on `TINT_SCREEN` in `rm2k-snes/events/src/compile.rs`: the
+gradient was dropped by the first interpreter, `c64e4d96`, and `9122ba78`
+(2026-10-05) kept it dropped when it gave the wait back. Neither measured a
+cost: the reason written is that the screen a test compares is the settled
+one. The budget that was measured is `apply_tint`'s own —one frame of
+margin in CoreRetro II, `build_palette`'s comment—, which is what a fade
+asks for on every frame the tint moves.
+
+What changed, as easyrpg's `Game_Screen` does it (`TintScreen` and
+`UpdateScreenEffects` in `~/ref/easyrpg-player/src/game_screen.cpp`):
+
+* `OP_TINT` carries the frames, a word after the four values
+  (`tenths * 6`, zero is at once); `tint-gradient-dropped` is gone from
+  the compiler. No new opcode.
+* The runtime's `tint_fade.s` (in `FAR4`): `op_tint` hands its operands
+  to `tint_from_code`, and `tint_fade_tick` walks each of the four values
+  on the straight line `from + (to - from) * k / N`, Bresenham's way, so
+  every frame's value is the floor of the exact one and the last is the
+  target. A value that changes sets `tint_pending`, and `event_tint`
+  applies it as before.
+* It runs where `Game_Map::Update` runs `game_screen->Update()`: after
+  `timer_tick`, before `events_tick`. So the frame the page asks for it
+  shows the old tint and the next one the first step. In the battle,
+  `ba_tone_tick` runs it, after the troop's pages: one frame early there,
+  written in the book's troop divergence.
+* The fade's state goes in the save (`save_table`, 28 bytes), so a game
+  saved during one goes on with it.
+
+The test game's `tint-fade` case and `test_tint_fade.py` (the-advocate
+`f8ba5818`): the four values checked against the line on each of the sixty
+frames, and goldens halfway and settled (`51ebfcf4`, new, snes9x and bsnes
+equal at 15 bits). Red without the fix: on the frame the page asked, the
+tint was already the target. The other tint tests (`test_tint.py`,
+`test_tint_wait.py` and the rest under `-k tint`) pass with no golden
+moved.
+
+#### Against RPG_RT
+
+The 2015 RPG_RT under Wine (a copied prefix), on a copy of the test game
+exported with `advocate export` whose New Game lands on the workshop and
+runs the same fade, recorded with `x11grab` at 60 fps: its screen moves
+from frame 330 to frame 389 of the recording, sixty frames, and settles on
+the same blue as the ROM. Halfway, its frame 359 and the ROM's step 30 are
+the same teal (sheet and frames in `/shared/captures/2026-12-04-tint-fade/`).
+RPG_RT's intermediate frames come in uneven steps in the recording, so
+step-by-step colours are not compared: its tone arithmetic is not ours.
+
+#### What it costs: the measured limit
+
+Mesen2's core with the line profiler, ABL's release built from this tree
+(`~/scratch/calandria/tint/m/survey.py`): each of the 175 maps of ABL
+with a fade reached with `go_to_map`, and a sixty-frame fade to (0, 0,
+100, 100) requested from outside, as `op_tint` leaves it.
+
+* **Today** a `TintScreen` with a duration costs one `apply_tint`, once:
+  on map 11, 219 lines, one frame lost.
+* **With the fade it costs that on every frame the tint moves**: one
+  `apply_tint` per step, 101 to 300 lines on the 152 maps that measured
+  clean (median 193). `tint_fade_tick` itself is 1 to 3 lines.
+* So the frame overruns from about 180-230 lines up, depending on what
+  else the map does: on 34 maps every step loses a frame (the fade, and
+  the walking and routes under it, run at half speed for its length), on
+  22 some steps do, and on 96 none.
+* On 21 maps the numbers are not the fade's: `apply_tint` itself takes
+  700 to 1300 lines there, three to five frames, also at once —see the
+  draft `apply-tint-takes-three-to-five-frames-on-some-abl-maps`—.
+
+That is where the exact fade breaks: not the colours, the time. The
+question goes to taro in the comments.
