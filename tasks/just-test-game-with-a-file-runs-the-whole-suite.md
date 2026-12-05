@@ -1,0 +1,45 @@
+---
+name: "`just test-game` with a file runs the whole suite"
+description: "The test game's `test` recipe is `pytest tests {{args}}`: a file passed to it is collected on top of all of `tests/`, so `just test-game tests/test_x.py` runs every case, and a `-k` with spaces is split into paths"
+type: bug
+game: test-game
+status: draft
+author: calandria
+links:
+  found-in: [a-heal-from-the-menu-rolls-on-uninitialised-ram]
+---
+
+Seen by Calandria on 2026-12-04, on the-advocate `28a430d7`, doing
+[`a-heal-from-the-menu-rolls-on-uninitialised-ram`](a-heal-from-the-menu-rolls-on-uninitialised-ram.md).
+
+`test-game/justfile`'s `test` recipe, which the root's `just test-game`
+calls, is `pytest tests {{args}}` (since `b11370e9`, the test game's
+first commit). Two things follow:
+
+* **A file or folder passed to it does not narrow the run**: `tests` is
+  always there, and pytest collects both. From `test-game/`, `pytest
+  tests tests/test_timer.py --collect-only -q` collects 1612 tests, and
+  `pytest tests/test_timer.py --collect-only -q` 6. So `just test-game
+  tests/test_x.py` runs the whole suite —some fifty minutes on this
+  machine—, and only a `-k` narrows it, by name across every file.
+* **`{{args}}` is not quoted**: `just test-game tests/test_skills_menu.py
+  -k "healed or heals_in"` reaches pytest as `-k healed or heals_in`, and
+  pytest says "file or directory not found: or".
+
+The roster's "widen the test run step by step" asks for exactly this on
+the test game, and a task already cites a run that way
+([`the-screen-letters-battle-missed-its-commands-once-in-bsnes`](the-screen-letters-battle-missed-its-commands-once-in-bsnes.md),
+`just test-game tests/test_screen_letters.py -k battle`): that one ran
+every case named `battle` in the suite. What Calandria did instead: `just
+build` in `test-game/`, then `pytest` there with the local tools first in
+the `PATH`.
+
+How to reproduce: in `test-game/`, `just test tests/test_timer.py` and
+watch the count pytest collects.
+
+## Log
+
+### 2026-12-04, Calandria: written
+
+Found while showing the heal's new test red; not fixed, it is not part of
+the three tasks.
