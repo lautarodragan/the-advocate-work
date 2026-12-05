@@ -2,8 +2,8 @@
 name: "TintScreen snaps instead of fading"
 description: "A TintScreen with a duration changes the screen at once and waits the time out; scenes that fade to night, to black or back to day jump instead"
 type: bug
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [Calandria]
 author: mulita
 links:
@@ -199,3 +199,102 @@ page's fade longer than the captain's tenth.
 
 It stays in `doing` with taro: the question above decides whether the
 runtime half stays as it is, steps every two frames, or goes.
+
+### 2026-12-05, Calandria: option 2, a step every two frames
+
+taro chose (2). On `calandria-tint` in the-advocate:
+
+* `tint_fade_tick` moves only on the fade's odd frames, two steps at once,
+  to the next even step of the same line; the target still lands on the
+  last frame, since a fade's frames are six per tenth, always even.
+* `apply_tint` split in two: `apply_tint_a` (the tables, the background,
+  the backdrop) on the odd frame, without asking for the upload, and
+  `apply_tint_b` (the upper layer, the sprites, the leader, the sand, the
+  window's text) on the even one, which asks for it. `event_tint` drives
+  them through `tint_half`; a tint at once still does both together.
+  Between the two, `restore_tables` puts back the tables in case a picture
+  borrowed them.
+* Under a screen flash the step goes whole: the first half builds in
+  `pal_buf`, where the flash keeps its own. The battle builds its small
+  palette whole on the odd frames.
+* The test game's case checks the stepped line, and that the screen never
+  changes on an even frame's capture: nothing half-built goes up.
+
+### 2026-12-05, Calandria: Klennar, and a cheaper tint
+
+Split in two halves alone, Vampires Dawn's Klennar still walked at 1.20
+frames a tick: the town takes some 180 of the frame's 262 lines on its own
+and each half took 125 (Mesen2's line profiler on the test's walk). So the
+tint got cheaper, with the same result, in `runtime/tint.s`:
+
+* `channel_table` walks each entry from the one before with a remainder
+  instead of the multiplier and the divider: 37 lines to 19 for the three
+  tables, with the copy to the working ones.
+* With neutral saturation `tint_palette` writes straight into
+  `cgram_shadow` (`neutral_colors`, a leaner copy of `build_palette`'s
+  loop), without `pal_buf` and the copy after: Klennar's background 83
+  lines to 57, its sprites 96 to 76.
+* The upper layer went to the first half: one half overflowing beats both
+  (353 frames against 364 on the walk, measured both ways).
+
+Klennar: 349 frames for 304 ticks, 1.148 against the 1.15 allowed. It
+passes, **by half a frame**: anything that costs Klennar a few more lines
+turns it red again. The first half (tables, background, upper layer, about
+90 lines) still loses its frame there; the second (76) fits.
+
+ABL's race went red on its own count: the lap of map 49, 79 extra frames
+in 919 ticks against 73 with option 1 and a limit of 73. Logged tick by
+tick on both builds: no tint moves during the lap, the frames are lost in
+the same stretches, and the lap starts one tick later; the test's comment
+already measured that kind of shift moving the count by several frames.
+Raised to nine per hundred, in its own commit in the ports.
+
+### 2026-12-05, Calandria: the 175 maps again
+
+The same survey as for option 1 (Mesen2's core, `go_to_map`, a sixty-frame
+fade to (0, 0, 100, 100) requested from outside, the frames lost over
+seventy ticks), on ABL's release with the final code:
+
+| | lose none | some | nearly all | frames lost, all maps |
+|---|---|---|---|---|
+| a step every frame | 80 | 47 | 48 | 4977 |
+| every two frames, cheaper tint | 148 | 17 | 10 | 1166 |
+
+Of the 27 that still lose frames, 14 are maps where one half alone takes
+400 to 750 lines —41, 54, 87 to 91, 175, 209, 229, 230, 265 to 267—: the
+same maps as the draft
+[apply_tint takes three to five frames on some ABL maps](apply-tint-takes-three-to-five-frames-on-some-abl-maps.md),
+where even a tint at once loses frames. The rest lose 1 to 25 of the
+sixty, on maps whose frame was already nearly full without the tint;
+map 4 loses the same 44 with no step at all.
+
+### 2026-12-05, Calandria: verified, to testing
+
+On the merged branches —the-advocate `calandria-tint` `0e27e7e0` (with
+`main` at `1d57d396`), the ports `calandria-tint` `4d764f75` (with `main`
+at `c8da60bc`), the book `calandria-tint` `aaa7f21`—, with `advocate`
+installed locally from that tree:
+
+* `just test` 31 passed; `just lint` green on every cartridge.
+* `just test-game` 1567 passed, 52 skipped, 1 xfailed.
+* ABL's `just tests` 664 passed, 2 skipped (`abl.sfc` `0cb7856f5e6a09ab`).
+* The ports' `just build` and `just boot`, 233 passed: Klennar's four walks
+  green.
+
+Goldens moved, each in its own commit and looked at side by side: the test
+game's `tint-fade-midway` (step 28 where it was 29), ABL's
+`playthrough/farm/05-dance`, `suite/paradise-127-dance` and
+`playthrough/farm/10-next-morning`. ABL's other three that moved for
+option 1 and Zounds' dream fog came out the same. Captures, sheets and
+both surveys in `/shared/captures/2026-12-04-tint-fade/` (its README, the
+part of 2026-12-05).
+
+What no test covers: a game saved halfway through a fade and loaded; the
+debug screen's Tint switch forced off halfway; a fade under a screen flash
+(it goes whole, on its odd frame); the timer showing up between the two
+halves (one frame with the background a step ahead). Klennar passes by
+half a frame: 349 frames for 304 ticks against 349.6 allowed.
+
+For taro to look at: a scene that fades on a heavy map —Klennar's
+lightning, ABL's night on the farm— should fade without the slowdown of
+option 1.

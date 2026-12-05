@@ -2,14 +2,15 @@
 name: "Desert Nightmare: the silhouette coming down from the warehouse's cabinet is not drawn"
 description: "On map 28, the warehouse's last room, the silhouette that comes down from the cabinet before the monster's battle is a small picture with no sprite tiles to spare, and the scene plays without it; map 21's shadow is drawn since 2026-11-21"
 type: bug
-status: doing
-assignee: aguara
+status: testing
+assignee: taro
 author: aguara
 agents: [Aguará]
 game: desert-nightmare
 links:
   found-in: [desert-nightmare-the-screen-goes-black-before-the-first-monster]
   relates: [a-map-s-small-pictures-go-in-all-or-none, desert-nightmare-interiors-painted-now-that-the-box-is-a-window]
+  found: [desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight]
 ---
 
 Seen by Aguará on 2026-11-21, closing
@@ -78,6 +79,44 @@ by side with the original before merging.
 Option 1, then: join two characters' palettes, with the two lossless
 Wally changes. Back to `todo` until an agent is launched for it; whoever
 takes it shows the scene side by side with the original before merging.
+
+### 2026-12-05, Aguará: a question for taro
+
+Map 28's silhouette is drawn with option 1 (captures in
+`/shared/captures/2026-12-04-dn-warehouse/`), and the palette join is
+limited to pairs that move 1 % of their pixels or less, so that only map
+28 changes. Without that limit, the same rule —join two characters'
+palettes when a map's own pictures have none left— reached other games:
+
+* Sunset Over Imdahl, maps 28, 34, 39 and 63: 3.5 to 12.5 % of the
+  pair's pixels in another colour.
+* El Dorado, map 5: three joins, 2.6 to 6.5 %.
+* Zounds, map 2 (0.5 %, the record player's picture) and map 109 (5.6 and
+  17 %).
+
+Some of those still did not draw their pictures (Sunset's 28 and 34,
+Zounds' 109: their log still says the pictures need a palette more, the
+reason not measured), and the rule now refuses those. The options:
+
+1. **Keep the 1 % limit**: only what you chose for map 28.
+2. **Raise it** for some of those maps, after seeing each one side by side
+   with the original: I would measure which actually draw their pictures
+   and capture them.
+
+My recommendation is 1 for now, and 2 only for a map where a missing
+picture is noticed while playing. And a separate one: the silhouette lands
+beside the skylight; that is its own draft,
+`desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight`.
+
+### 2026-12-05, taro: keep 1 %
+
+> me parece bien
+
+Answered in the chat, to keep the limit at 1 %.
+
+### 2026-12-05, Hornero: 1 % stays
+
+The join keeps its 1 % limit, as merged (the-advocate `1d57d396`); nothing changes.
 
 ## Log
 
@@ -161,3 +200,93 @@ Aguará's `the-maps-pictures-are-converted-one-after-another`: the converter's p
 ### 2026-12-04, Hornero: taken for Aguará
 
 What it waited for is merged and pushed (the-advocate `f3247938`).
+
+### 2026-12-05, Aguará: drawn, with option 1
+
+At the-advocate `f3247938` and the ports `8ea6b97f`, on branches
+`aguara-resources` of both (and of the book).
+
+#### What changed, in two commits of the-advocate
+
+1. **Lossless, `7441553b`**: Wally tries slots that lose nothing —shared
+   slots, or a cache nobody waits for— before dropping a map's pictures
+   (`slots_with_pictures`), only if the pictures do go in and the sprite
+   bank comes out no longer than without them (`no_bigger`: past the bank
+   go the common events' small pictures and the message arrow; without
+   that check Zounds' map 60 drew its sign and lost the record player's
+   pictures). And pictures of 8x8 objects alone, sixteen tiles or fewer,
+   go four to a row beside the last row of blocks (`narrow`, which the
+   converter applies to their objects' tiles when the answer says so).
+2. **Looks, `29dcacf1`**: when a map comes out without its own pictures,
+   Wally converts it once more joining two characters' palettes for them
+   (`join_for_pictures`), and takes it only if they go in, each pair moves
+   no more than 1 % of its pixels (`JOIN_FOR_PICTURES_PERCENT`), nothing
+   else is lost and the bank is no longer. Never for the common events'
+   copies.
+
+Map 28 now: a cache of 10 slots for never more than 10 events in view,
+the pictures' 9 tiles from 140 beside the blocks, `Charakter2:0` with
+`Charakter2:4` and `Charakter3:5` in one palette (24 of their 2896 pixels
+in another colour), the box at palette 6.
+
+#### What else it changes, measured
+
+Every port and ABL built before and after each commit, ROMs and
+`converter.log` compared:
+
+* Commit 1 changes only Desert Nightmare and ABL. Desert Nightmare: map
+  27's green marks and the map cursor on maps 27, 36, 51, 78, 92 and 125
+  are drawn, and the cursor goes narrow on 114 maps. On map 51 the
+  cursor's palette is the one the message arrow took, so the arrow stays
+  in the window's cells (its log line; map 47 gets its arrow's objects
+  back). ABL: map 285 draws its "Ready" picture, its cache from 26 slots
+  to 22 with never more than 13 events in view.
+* Commit 2 changes only Desert Nightmare's map 28.
+
+#### Seen
+
+Side by side with RPG_RT (2015 runtime in Wine, start moved to map 28 in
+a copy of the game), before and after, in
+`/shared/captures/2026-12-04-dn-warehouse/`. The silhouette comes down at
+50 %, as in RPG_RT, **but some twenty pixels left of and above the
+skylight** RPG_RT shows it on: it is a screen picture, which the console
+scales four fifths across, on a room of RM2k's one screen. A draft:
+[`desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight`](desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight.md),
+and the book's known issue says that instead of this task's.
+
+#### The test
+
+`test_the_silhouette_comes_down_from_the_cabinet` in the ports'
+`tests/test_desert_nightmare_first_monster.py` (`8c4b1d05`): a picture
+shown in the roof scene and the screen changed where it comes down. Red
+with commit 1's cartridge, green with commit 2's.
+
+### 2026-12-05, Aguará: to testing
+
+With this branch's `advocate`: `just test`, `just lint` and `just
+test-game` in the-advocate (SoundFont FluidR3), ABL's `just tests`, and
+the ports' `just build` and `just boot` (the new test among them), all
+green; the crate tests of `wally` and `rm2k-snes-convert` too. No golden
+moved, ABL's included, with its map 285 drawing its "Ready" picture now.
+Then main merged (Chajá's System change, `runtime/vblank.s` and the test
+game) and `just test-game` run again on the merge: green but for
+`test_msu_effects.py`, main's known bsnes crash; the rest passed
+without it. ABL's and the ports' suites were not run again on the merge. What the suite
+does not cover: the narrow pictures on any map but 28 —the map cursor on
+Desert Nightmare's 114 maps, the green marks on map 27— and ABL's map
+285's picture are checked by the converter's log only, not played. To
+install when merging: `advocate`.
+
+What taro has to look at: the side by side in
+`/shared/captures/2026-12-04-dn-warehouse/`, and the question above on the
+join's limit.
+
+### 2026-12-05, Aguará: main merged again
+
+Carpintero's emission and Mulita's export merged into the-advocate's
+`aguara-resources` (`6d5ef3e4`; Carpintero's touches `wally/src/map.rs`
+next to this change, without conflict): `wally` and `rm2k-snes-convert`
+crate tests green, map 28 still joins and draws its pictures, the three
+cases of `tests/test_desert_nightmare_first_monster.py` pass, and ABL's
+`abl.sfc` is byte for byte the one before the merge. The full suites were
+not run again on this merge.

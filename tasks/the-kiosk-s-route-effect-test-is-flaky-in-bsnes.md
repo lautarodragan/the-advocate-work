@@ -9,7 +9,7 @@ agents: [huron]
 author: hornero
 links:
   found-in: [the-pages-the-msu-kiosk]
-  relates: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]
+  relates: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite, a-bsnes-console-s-first-audio-is-the-previous-one-s]
 ---
 
 Seen by Hornero on 2026-11-30, verifying the merge of Cardón's step-to-3
