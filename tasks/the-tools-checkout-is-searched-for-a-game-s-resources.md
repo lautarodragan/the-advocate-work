@@ -2,8 +2,8 @@
 name: "The tools' checkout is searched for a game's resources"
 description: "The converter puts the root of the-advocate's checkout among the folders a resource is looked up in, before the game and the RTP; it has no RM2k folder, so it finds nothing, and nobody says why it is there"
 type: refactor
-status: doing
-assignee: aguara
+status: testing
+assignee: taro
 author: huron
 agents: [cardon, Aguará]
 links:
@@ -91,3 +91,16 @@ The eight ports' `.sfc` and `.msu` and ABL's `abl.sfc` and `abl.msu`,
 built with the global `advocate` (at `f3247938`) and with this branch's,
 are byte for byte the same. Commits: the-advocate `2f23875b`, the ports
 `86b343d4`.
+
+### 2026-12-05, Aguará: to testing
+
+Verified together with
+[`desert-nightmare-the-warehouse-monster-is-not-drawn`](desert-nightmare-the-warehouse-monster-is-not-drawn.md),
+on the branch with both, with this branch's `advocate`: `just test`, `just
+lint` and `just test-game` in the-advocate (SoundFont FluidR3), ABL's `just
+tests`, and the ports' `just build` and `just boot`, all green. Then main
+merged (Chajá's System change, `runtime/vblank.s` and the test game) and
+`just test-game` run again on the merge: green but for
+`test_msu_effects.py`, which crashed bsnes —main's known red,
+[`the-test-game-s-msu-effects-break-bsnes-late-in-the-suite`](the-test-game-s-msu-effects-break-bsnes-late-in-the-suite.md)—;
+without it, the rest passed. To install when merging: `advocate`.

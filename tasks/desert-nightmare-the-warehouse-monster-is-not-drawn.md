@@ -2,8 +2,8 @@
 name: "Desert Nightmare: the silhouette coming down from the warehouse's cabinet is not drawn"
 description: "On map 28, the warehouse's last room, the silhouette that comes down from the cabinet before the monster's battle is a small picture with no sprite tiles to spare, and the scene plays without it; map 21's shadow is drawn since 2026-11-21"
 type: bug
-status: doing
-assignee: aguara
+status: testing
+assignee: taro
 author: aguara
 agents: [Aguará]
 game: desert-nightmare
@@ -250,3 +250,23 @@ and the book's known issue says that instead of this task's.
 `tests/test_desert_nightmare_first_monster.py` (`8c4b1d05`): a picture
 shown in the roof scene and the screen changed where it comes down. Red
 with commit 1's cartridge, green with commit 2's.
+
+### 2026-12-05, Aguará: to testing
+
+With this branch's `advocate`: `just test`, `just lint` and `just
+test-game` in the-advocate (SoundFont FluidR3), ABL's `just tests`, and
+the ports' `just build` and `just boot` (the new test among them), all
+green; the crate tests of `wally` and `rm2k-snes-convert` too. No golden
+moved, ABL's included, with its map 285 drawing its "Ready" picture now.
+Then main merged (Chajá's System change, `runtime/vblank.s` and the test
+game) and `just test-game` run again on the merge: green but for
+`test_msu_effects.py`, main's known bsnes crash; the rest passed
+without it. ABL's and the ports' suites were not run again on the merge. What the suite
+does not cover: the narrow pictures on any map but 28 —the map cursor on
+Desert Nightmare's 114 maps, the green marks on map 27— and ABL's map
+285's picture are checked by the converter's log only, not played. To
+install when merging: `advocate`.
+
+What taro has to look at: the side by side in
+`/shared/captures/2026-12-04-dn-warehouse/`, and the question above on the
+join's limit.
