@@ -199,3 +199,32 @@ Reinstall `advocate`.
   checked on hardware**, the FX Pak is disconnected.
 * Captures, before and after, in
   `/shared/captures/2026-12-05-decoration-masks/`.
+
+### 2026-12-05, Cardón: merged with Aguará's resources
+
+Main at the-advocate `0712a6f0` merged into `cardon-masks` (`28cbc13c`).
+The two conflicts were one convention: a flag the conversion sets on
+itself to try the map again, `no_masks` beside Aguará's
+`join_for_pictures`. In the pictures' branch, Aguará's slots that lose
+nothing seen go first, then the masks yield, then fewer still events
+animating, then the pictures; the palettes' join stays in
+`convert_fitting`, which the conversion without masks still goes
+through.
+
+By hand, the join against the masks: a mask that borrowed a palette was
+one more member of it for `join_two`, so its pixels —never seen— counted
+in the join's cost and in the 1 % limit. `4c1d0819` leaves masks out of
+the members; the renumbering still carries them with their palette. Its
+test was red without it.
+
+Measured again on Vampires Dawn: 298 and 318 still give their masks up
+for Valnar's pictures, 347 still for the table, the same 29 maps have
+masks, and Wally's output for every map is the same as before the merge.
+No Vampires Dawn map joins palettes. Desert Nightmare's 28 joins its pair
+at 0.83 %, as on main; Desert Nightmare has no masks.
+
+Run on the merged tree with its tools: `just crate-test` wally, convert
+and mapdata, `just test`, `just lint`, `just test-game` (1570 passed, 52
+skipped, 1 xfailed), ABL's `just tests` (664 passed, 2 skipped; `abl.sfc`
+`0cb7856f5e6a`, which main's runtime moved —the masks touch no ABL map—),
+the ports' `just build` and `just boot` (234 passed). No golden moved.
