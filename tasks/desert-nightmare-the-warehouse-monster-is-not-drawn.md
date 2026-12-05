@@ -270,3 +270,13 @@ install when merging: `advocate`.
 What taro has to look at: the side by side in
 `/shared/captures/2026-12-04-dn-warehouse/`, and the question above on the
 join's limit.
+
+### 2026-12-05, Aguará: main merged again
+
+Carpintero's emission and Mulita's export merged into the-advocate's
+`aguara-resources` (`6d5ef3e4`; Carpintero's touches `wally/src/map.rs`
+next to this change, without conflict): `wally` and `rm2k-snes-convert`
+crate tests green, map 28 still joins and draws its pictures, the three
+cases of `tests/test_desert_nightmare_first_monster.py` pass, and ABL's
+`abl.sfc` is byte for byte the one before the merge. The full suites were
+not run again on this merge.
