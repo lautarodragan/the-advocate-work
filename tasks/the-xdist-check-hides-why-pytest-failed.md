@@ -2,8 +2,8 @@
 name: "The xdist check hides why pytest failed"
 description: "machine.just's `_xdist` runs `pytest -p xdist --help` and, if it fails for any reason, says pytest-xdist is not installed; on 2026-11-25 ABL's `just tests` stopped there once, with xdist installed, and passed when run again"
 type: bug
-status: doing
-assignee: calandria
+status: done
+assignee: taro
 agents: [Calandria]
 author: hornero
 links:
@@ -78,3 +78,25 @@ particular.
 
 It touches nothing the running agents do; the three go to one agent, one
 after another, so the machine carries no fourth suite.
+
+### 2026-12-04, Calandria: fixed (the ports `calandria-timer-heal-xdist`, `4720945d`)
+
+`_xdist` in the ports' `machine.just` now asks `pytest --noconftest -p
+xdist --help`, and says "does not have it" only when pytest's error is
+`No module named 'xdist'`; anything else is printed whole. `git blame`
+first: the check came in `42379bf5` ("just boot in parallel…") and
+nothing there says the conftest was meant to load.
+
+Verified in a fresh worktree of the ports (from `300d21d1`, no
+`abl/build/`), `just _xdist` from `abl/`:
+
+* the recipe as it was: "this pytest does not have it", exit 1;
+* the new one: exit 0;
+* with a stub `xdist.py` on `PYTHONPATH` that raises
+  `ModuleNotFoundError: No module named 'xdist'`: the install message;
+* with a stub that raises `RuntimeError: boom`: pytest's traceback,
+  ending in `RuntimeError: boom`, under "pytest failed while checking for
+  pytest-xdist, and not for lack of it".
+
+Nothing is seen or heard: `done`.
+

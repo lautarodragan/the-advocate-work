@@ -2,10 +2,11 @@
 name: "A call counts as erasing a still event"
 description: "posed_events keeps as an object every still event drawn past its cell whose pages call a common event, as if the call could erase it; in Desert Nightmare the pages call the message box and no common event erases: 194 events on 25 maps"
 type: feature
-status: queued
+status: doing
+assignee: carpintero
 author: cardon
 game: desert-nightmare
-agents: [Cardón]
+agents: [Cardón, Carpintero]
 links:
   found-in: [desert-nightmare-can-the-towns-be-baked]
   relates: [still-pieces-painted-into-a-painted-map]
@@ -49,3 +50,7 @@ particular.
 ### 2026-12-04, Hornero: what it waits for
 
 Carpintero's `ca65-reads-the-cartridge-s-data-as-text`: `posed_events` is in the emission he is changing.
+
+### 2026-12-04, Hornero: taken for Carpintero
+
+What it waited for is merged and pushed (the-advocate `f3247938`).

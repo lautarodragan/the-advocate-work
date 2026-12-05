@@ -3,9 +3,12 @@ name: "Vampires Dawn: a message's face in the wrong palette on the graveyard"
 description: "On the graveyard of Asgars Schloss (map 28) Asgar's face in a message comes out in red and white, in someone else's palette; on other maps the same face is right"
 type: bug
 game: vampires-dawn
-status: todo
+status: doing
+assignee: chaja
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Chajá]
+links:
+  found: [a-parallel-system-change-under-a-face-may-repaint-it]
 ---
 
 taro, on 2026-12-03, with `/shared/bug-reports-etc/vampires-dawn/graveyard-showmessage-palette.png`:
@@ -41,3 +44,11 @@ EV0212 and EV0217.
 ### 2026-12-04, Hornero: to `todo`
 
 At taro's request.
+
+### 2026-12-04, Hornero: taken for Chajá
+
+At taro's request, analysis first. If the fix is clear it is done here. If
+it is a real limit of the layout, taro's plan: a `research` task, closed
+and linked, with its page in the book, and this bug back to `todo` with
+what there is to decide. Chajá studied map 28's CGRAM today for
+[`a-panorama-seen-only-through-a-band-of-the-map`](a-panorama-seen-only-through-a-band-of-the-map.md).

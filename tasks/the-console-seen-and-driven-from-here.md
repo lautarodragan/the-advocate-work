@@ -2,9 +2,10 @@
 name: "The console, seen and driven from here"
 description: "A USB capture card for the console's picture and sound, next to the FX Pak's USB, so tests on the real console can be loaded, watched and read from the container without taro; buttons would need a controller emulator on the controller port"
 type: feature
-assignee: taro
-status: wishlist
+status: done
 author: taro
+links:
+  has-part: [a-capture-card-to-see-the-console-from-here]
 ---
 
 > With a capture card, could you control the FX Pak and see what comes out
@@ -51,3 +52,18 @@ Options:
 
 **Recommendation**: (b). The title promises something half done, and a
 task named after the card says what is missing.
+
+### 2026-12-04, taro: an answer: (b)
+
+> (b)
+
+### 2026-12-04, Hornero: closed as (b)
+
+Done as (b): closed, and the capture card goes on in [`a-capture-card-to-see-the-console-from-here`](a-capture-card-to-see-the-console-from-here.md), in the wishlist.
+
+## Log
+
+### 2026-12-04, Hornero: done
+
+taro chose (b): the "driven" half is `fxpak`; the capture card goes on in
+[`a-capture-card-to-see-the-console-from-here`](a-capture-card-to-see-the-console-from-here.md).

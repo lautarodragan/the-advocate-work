@@ -2,7 +2,9 @@
 name: "TintScreen snaps instead of fading"
 description: "A TintScreen with a duration changes the screen at once and waits the time out; scenes that fade to night, to black or back to day jump instead"
 type: bug
-status: queued
+status: doing
+assignee: calandria
+agents: [Calandria]
 author: mulita
 links:
   relates: [tint-does-not-tint-whoever-shares-a-palette-with-the-timer]
@@ -54,3 +56,7 @@ particular.
 ### 2026-12-04, Hornero: what it waits for
 
 Aguará's `the-maps-pictures-are-converted-one-after-another` and his stage refactors after it: the event compiler.
+
+### 2026-12-04, Hornero: taken for Calandria
+
+What it waited for is merged and pushed (the-advocate `f3247938`).

@@ -3,12 +3,13 @@ name: "A heal from the menu rolls on uninitialised RAM"
 description: "`sk_heal_use` seeds the battle's randomness with BATTLE_SEED only if BA_SEED is 0, but nothing clears BA_SEED at power-on: snes9x leaves it $5555 and bsnes garbage, so a healing skill used from the menu before any battle rolls differently on each core and console"
 type: bug
 game: test-game
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 agents: [calandria]
 author: calandria
 links:
   found-in: [the-move-menu-shop-title-and-saving]
+  found: [just-test-game-with-a-file-runs-the-whole-suite]
 ---
 
 Seen by Calandria on 2026-11-30, on the-advocate's `calandria-move2`
@@ -57,3 +58,40 @@ particular.
 
 It touches nothing the running agents do; the three go to one agent, one
 after another, so the machine carries no fourth suite.
+
+### 2026-12-04, Calandria: fixed (the-advocate `calandria-timer-heal-xdist`, `b0f106d3` and `b88ef959`)
+
+`git blame` first: the `bne seeded` and its comment are `5507f77b`
+("Healing skills from the menu…"), which took the WRAM to start at zero
+—"nothing drew from it since the power-on"—; nothing ever cleared
+`BA_SEED`. So the intent stands and the reading of zero stays: boot
+(`runtime/boot.s`, beside `encounter_boot`) now writes zero to
+`BAT_LENGTH + BA_SEED`. Eleven bytes, run once. A battle seeds itself
+in `battle_run`, so nothing a battle does changes.
+
+The test: the test game's `test_skills_menu.py` compared the two
+`-healed` goldens on snes9x alone, with a comment pointing here; now on
+both cores. Red before the fix, on bsnes only (18 and 148 pixels off
+snes9x's goldens, and another count on another run: garbage). After it,
+snes9x and bsnes give the same image, identical at 15 bits, and it is
+not the old golden: the heal rolls from `BATTLE_SEED` and not from
+snes9x's $5555. The two goldens move in their own commit, only the
+healed numbers, inside RM2k's range: side by side in
+`/shared/captures/2026-12-04-heal-seed/`. The file passed three times
+in a row on both cores (36 passed each).
+
+ABL's `test_cores.py` was not needed: the test game's `core` fixture
+runs every case on both.
+
+### 2026-12-04, Calandria: verified, to testing
+
+The same runs as the timer's
+([`the-on-screen-timer-is-expensive-to-draw`](the-on-screen-timer-is-expensive-to-draw.md)),
+on the same branch: the whole test game, `just test`, `just lint`, ABL's
+suite and the ports' build and boot, green; and after merging `main`
+(Mulita's actors, which moved menu goldens), `test_skills_menu.py` again
+on both cores, green: the two `-healed` goldens did not move with it.
+
+For taro: a heal from the menu right after turning the console on now
+rolls the same on every emulator and on the console; the numbers are
+other than before, inside RM2k's range.

@@ -2,9 +2,10 @@
 name: "The .inc's constants are format strings with their values far below"
 description: "mapdata's emission writes ~480 `NAME = value` constants as format strings: 105 header arguments that only repeat a constant's name, ~250 positional `{}` whose value is twenty lines below, 77 geometry numbers passed through under their own name"
 type: refactor
-status: queued
+status: doing
+assignee: carpintero
 author: calandria
-agents: [cardon]
+agents: [cardon, Carpintero]
 links:
   found-in: [where-mapdata-and-convert-could-be-shorter]
   relates: [the-emission-reads-the-screens-answer-and-the-battle-model-by-name]
@@ -82,6 +83,22 @@ verified by ROMs byte for byte; it goes after phase B of
 [`the-stages-speak-json-nobody-types`](the-stages-speak-json-nobody-types.md),
 which rewrites most of `emit.rs`.
 
+### 2026-12-04, Carpintero: one form of the data lines the build reads back
+
+Since [`ca65-reads-the-cartridge-s-data-as-text`](ca65-reads-the-cartridge-s-data-as-text.md)
+the assembling reads every generated `.inc` back before packing, and
+takes the runs of lines of exactly `    .byte $XX,$XX,…` —four spaces,
+uppercase hex, nothing else— into a `.bin` beside it (`incbin.rs` in
+rm2k-snes-cartridge). Whatever this task does to the writer, a data
+block's bytes have to keep coming out in that form: another spelling
+assembles the same and stays text, and `ca65` is slow on it again
+without a word. The constants and the lines with symbols are not
+touched by it.
+
 ### 2026-12-04, Hornero: queued
 
 For Carpintero, after `ca65-reads-the-cartridge-s-data-as-text` is merged: the same emission code. At taro's request.
+
+### 2026-12-04, Hornero: taken for Carpintero
+
+What it waited for is merged and pushed (the-advocate `f3247938`).

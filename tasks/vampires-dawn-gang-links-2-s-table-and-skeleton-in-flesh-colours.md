@@ -3,7 +3,7 @@ name: "Vampires Dawn: a barrel, the table and the skeleton of Gang links 2 come 
 description: "On Gang links 2 (map 43) the top of one of the barrels is drawn almost in a single pink and cannot be told for what it is; the paper on the table —EV0008 and EV0009— and the skeleton come out pinkish too"
 type: bug
 game: vampires-dawn
-status: todo
+status: queued
 author: hornero
 agents: [Hornero]
 ---
@@ -39,6 +39,66 @@ So the sprite palettes run out on this map, and these take the nearest
 one's. `decorative_events` does not take them: tile-graphic events are
 not baked.
 
+### 2026-12-04, Hornero: what can be done without a hack
+
+taro:
+
+> Si en vampires-dawn-gang-links-2-s-table-and-skeleton-in-flesh-colours se puede hacer algo que no sea tan complicado ni hacky, la agregaría a la cola. Lo más naive que se me ocurre es imponer cierto límite a cuántos colores puede perder algo, para forzar otra distribución, pero no sé si funcionaría.
+
+How it works today (`rm2k-snes/wally/src/sprites/split.rs`): characters
+take the map's eight object palettes in order (leaders, CharSet events,
+then the tiles, each while it fits whole). Whoever does not fit whole is
+lent, at the end, the existing palette that draws it nearest
+(`Split::lend`), and is drawn with that palette's nearest colours as they
+are. Lending never changes a palette, and never asks whether someone else
+should be the one to lend. The barrel top, a ChipSet tile, comes last, so
+its colours collapse into one pink.
+
+taro's idea of a limit points at the right place, and there are two
+non-hacky steps there, cheapest first:
+
+1. **A partial fit before lending.** If a palette has free entries,
+   the lent character's colours that move the most pixels go into them,
+   and only the rest fall to the nearest. Today a character either fits
+   whole or gets nothing. This is the same cost `lend` already counts,
+   with room it does not yet use.
+2. **Who lends, decided by what the screen shows.** When the best loan
+   is still bad, swap: the bad one takes a palette, and the character
+   that held it is lent instead, if that lowers the total cost `lend`
+   measures (pixels times distance) over the map. The comparison is the
+   limit, without a number to tune: no threshold, only "the swap draws
+   the map nearer, or it does not".
+
+Neither is a whole repacking of the palettes. That belongs with
+[`one-optimisation-for-all-the-converter-s-decisions`](one-optimisation-for-all-the-converter-s-decisions.md).
+
+What is not known yet: whether map 43's palettes have free entries (1),
+and how much the swap gains here and on the other maps that lend (2). Both
+change pixels on other maps of every port, towards nearer colours. That
+is the measurement the task asks for first, with the maps that move,
+before and after, for taro to look at.
+
+### 2026-12-04, Hornero: a third step: join two palettes, which Wally already can
+
+taro:
+
+> Nuestro sistema actualmente no permite que dos objetos se acerquen el uno al otro en colores, no? Es decir, si tenemos 2 paletas pero espacio para 1, buscar una paleta "promedio" que le encaje lo mejor posible a ambos objetos?
+
+It can, but not here. `join_two` (`wally/src/sprites/split.rs`) does
+exactly that: of every pair of the map's palettes, it joins the one that
+loses least, into the fifteen colours Adeleine's merge keeps of both,
+weighed by the pixels the map shows. Each of their characters is drawn
+with the nearest of them. Today it is only called (`map.rs`) to free a
+whole palette for something that needs one, an inn's gold window. A
+character that does not fit is lent a palette as it is, and nothing is
+joined for it.
+
+So a third step, the most natural of the three because the code exists:
+before lending, compare joining the pair that loses least, and giving
+the freed palette to whoever did not fit, against today's loan, and keep
+whichever draws the map nearer by `lend`'s cost. Steps 1 and 2 stay as
+cheaper alternatives to measure next to it.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
@@ -60,3 +120,9 @@ From taro's captures; the cause is not known yet.
 
 At taro's request. The barrel first; the paper and the skeleton with it
 if the cause is the same palette.
+
+### 2026-12-04, Hornero: queued
+
+At taro's request, with the two steps of the comment above. It waits for
+Cardón's `vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong`, which is
+also in Wally's sprites and decorations.
