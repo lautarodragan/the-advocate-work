@@ -400,12 +400,14 @@ again, and the page updated.
 workspace from nothing. Dependencies compile once for all; the workspace's
 own crates, from another worktree, still compile.
 
-**The FX Pak can be reached over USB.** A udev rule of the host's
-(`70-fxpak.rules`, vendor `1209`, product `5a22`) gives it to taro's
-session alone with `uaccess`, without adding them to any group, and the
-container gets it with `--device`; inside, the node is `/dev/ttyACM0`. It
-exists only with the console on, and speaks usb2snes. What may be done
-with it (taro's):
+**The FX Pak is not reachable from the container today** (since
+2026-12-05): passed with `--device`, the container would not start with
+the console off, so taro took it out. How to bring it back without that
+is [`the-fx-pak-reaches-the-container-without-recreating-it`](tasks/the-fx-pak-reaches-the-container-without-recreating-it.md).
+On the host, a udev rule (`70-fxpak.rules`, vendor `1209`, product
+`5a22`) gives it to taro's session alone with `uaccess`, without adding
+them to any group; it exists only with the console on, and speaks
+usb2snes. What may be done with it, when it is back (taro's):
 
 * **Write only inside `/advocate/` on the SD card**: never delete or
   overwrite anything outside it, least of all `/sd2snes/` —the firmware,

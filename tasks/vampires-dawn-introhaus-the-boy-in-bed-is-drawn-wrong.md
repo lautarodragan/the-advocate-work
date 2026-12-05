@@ -8,7 +8,7 @@ assignee: cardon
 agents: [Cardón]
 author: taro
 links:
-  relates: [vampires-dawn-tops-of-towers-trees-and-graves-are-not-drawn]
+  relates: [vampires-dawn-tops-of-towers-trees-and-graves-are-not-drawn, what-a-map-does-when-its-planes-do-not-fit, decorations-above-the-hero-as-masks-behind-bg1]
 ---
 
 Seen by taro on 2026-12-04, comparing builds while chasing
@@ -115,3 +115,11 @@ in their words.
 ### 2026-12-04, Hornero: taken for Cardón
 
 At taro's request: he made the decorative events.
+
+### 2026-12-05, Hornero: the bed goes through the masks
+
+taro found every "after" of `cardon-introhaus` worse except the bed; the
+research [`what-a-map-does-when-its-planes-do-not-fit`](what-a-map-does-when-its-planes-do-not-fit.md)
+found the object mask, which taro chose. The bed is fixed by
+[`decorations-above-the-hero-as-masks-behind-bg1`](decorations-above-the-hero-as-masks-behind-bg1.md);
+`cardon-introhaus` is not merged. This one stays with Cardón until then.

@@ -6,6 +6,7 @@ status: done
 author: taro
 links:
   has-part: [a-capture-card-to-see-the-console-from-here]
+  relates: [the-fx-pak-reaches-the-container-without-recreating-it]
 ---
 
 > With a capture card, could you control the FX Pak and see what comes out
@@ -56,6 +57,10 @@ task named after the card says what is missing.
 ### 2026-12-04, taro: an answer: (b)
 
 > (b)
+
+### 2026-12-04, Hornero: closed as (b)
+
+Done as (b): closed, and the capture card goes on in [`a-capture-card-to-see-the-console-from-here`](a-capture-card-to-see-the-console-from-here.md), in the wishlist.
 
 ## Log
 
