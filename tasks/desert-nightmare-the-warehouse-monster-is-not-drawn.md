@@ -108,6 +108,16 @@ picture is noticed while playing. And a separate one: the silhouette lands
 beside the skylight; that is its own draft,
 `desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight`.
 
+### 2026-12-05, taro: keep 1 %
+
+> me parece bien
+
+Answered in the chat, to keep the limit at 1 %.
+
+### 2026-12-05, Hornero: 1 % stays
+
+The join keeps its 1 % limit, as merged (the-advocate `1d57d396`); nothing changes.
+
 ## Log
 
 ### 2026-11-22, Hornero: map 21 draws its shadow, map 28 still not
