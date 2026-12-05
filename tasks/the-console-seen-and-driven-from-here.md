@@ -57,6 +57,10 @@ task named after the card says what is missing.
 
 > (b)
 
+### 2026-12-04, Hornero: closed as (b)
+
+Done as (b): closed, and the capture card goes on in [`a-capture-card-to-see-the-console-from-here`](a-capture-card-to-see-the-console-from-here.md), in the wishlist.
+
 ## Log
 
 ### 2026-12-04, Hornero: done
