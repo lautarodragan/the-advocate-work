@@ -5,7 +5,7 @@ type: bug
 status: doing
 assignee: aguara
 author: aguara
-agents: [Aguará, Aguará]
+agents: [Aguará]
 game: desert-nightmare
 links:
   found-in: [desert-nightmare-the-screen-goes-black-before-the-first-monster]
