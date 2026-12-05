@@ -2,9 +2,10 @@
 name: "The tools' checkout is searched for a game's resources"
 description: "The converter puts the root of the-advocate's checkout among the folders a resource is looked up in, before the game and the RTP; it has no RM2k folder, so it finds nothing, and nobody says why it is there"
 type: refactor
-status: queued
+status: doing
+assignee: aguara
 author: huron
-agents: [cardon]
+agents: [cardon, Aguará]
 links:
   found-in: [a-conversion-cache-shared-by-the-worktrees]
 ---
@@ -51,3 +52,7 @@ particular.
 ### 2026-12-04, Hornero: what it waits for
 
 Aguará's `the-maps-pictures-are-converted-one-after-another`: the converter's resource folders, beside its map preparation.
+
+### 2026-12-04, Hornero: taken for Aguará
+
+What it waited for is merged and pushed (the-advocate `f3247938`).

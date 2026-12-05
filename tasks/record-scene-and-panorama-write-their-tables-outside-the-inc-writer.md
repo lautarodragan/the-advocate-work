@@ -3,9 +3,10 @@ name: "record, scene and panorama write their tables outside the Inc writer"
 description: "mapdata's emission writes its tables through `Inc` since 2026-11-23, but record.rs, scene.rs, panorama.rs and posed.rs still build their pieces as Vec<String> lines with `format!(\".block {}\")` and `.join`, each table with its own empty case"
 type: refactor
 game: advocate
-status: queued
+status: doing
+assignee: carpintero
 author: calandria
-agents: [Calandria, cardon]
+agents: [Calandria, cardon, Carpintero]
 links:
   found-in: [emit-rs-writes-each-table-through-a-call-rustfmt-spreads-over-seven-lines]
 ---
@@ -68,3 +69,7 @@ assembles the same and stays text, slow again without a word.
 ### 2026-12-04, Hornero: queued
 
 For Carpintero, after `ca65-reads-the-cartridge-s-data-as-text` is merged: the same emission code. At taro's request.
+
+### 2026-12-04, Hornero: taken for Carpintero
+
+What it waited for is merged and pushed (the-advocate `f3247938`).
