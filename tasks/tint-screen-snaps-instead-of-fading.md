@@ -3,7 +3,7 @@ name: "TintScreen snaps instead of fading"
 description: "A TintScreen with a duration changes the screen at once and waits the time out; scenes that fade to night, to black or back to day jump instead"
 type: bug
 status: doing
-assignee: taro
+assignee: calandria
 agents: [Calandria]
 author: mulita
 links:
@@ -60,6 +60,10 @@ The fade is done and exact on the test game, but on a third of ABL's maps with a
 It shows on the ports too: Vampires Dawn's Klennar (map 6) has a lightning that fades back to night every three seconds, and its walk takes 1.21 frames a tick with the fade, past the 1.15 its test allows (`test_vampires_dawn_klennar_blood.py`, red on the branch for that reason alone).
 
 Recommendation: 2. A tint step moves the colours less than one of the console's 32 levels most of the time, so 30 steps a second shouldn't show, and the time stays RM2k's. 1 is what's on the branch if you want to see it first.
+
+### 2026-12-05, Hornero: taro chose (2)
+
+taro chose (2) in the chat: a step every two frames, the work split like the screen flash's. Calandria does it on `calandria-tint`, and the goldens of (1) move again.
 
 ## Log
 
