@@ -82,6 +82,18 @@ verified by ROMs byte for byte; it goes after phase B of
 [`the-stages-speak-json-nobody-types`](the-stages-speak-json-nobody-types.md),
 which rewrites most of `emit.rs`.
 
+### 2026-12-04, Carpintero: one form of the data lines the build reads back
+
+Since [`ca65-reads-the-cartridge-s-data-as-text`](ca65-reads-the-cartridge-s-data-as-text.md)
+the assembling reads every generated `.inc` back before packing, and
+takes the runs of lines of exactly `    .byte $XX,$XX,…` —four spaces,
+uppercase hex, nothing else— into a `.bin` beside it (`incbin.rs` in
+rm2k-snes-cartridge). Whatever this task does to the writer, a data
+block's bytes have to keep coming out in that form: another spelling
+assembles the same and stays text, and `ca65` is slow on it again
+without a word. The constants and the lines with symbols are not
+touched by it.
+
 ### 2026-12-04, Hornero: queued
 
 For Carpintero, after `ca65-reads-the-cartridge-s-data-as-text` is merged: the same emission code. At taro's request.

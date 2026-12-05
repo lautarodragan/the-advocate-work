@@ -47,6 +47,24 @@ still 85 `push(format!`/`.block` lines in
 [`the-stages-speak-json-nobody-types`](the-stages-speak-json-nobody-types.md),
 which goes through the same files.
 
+### 2026-12-04, Carpintero: what the `.incbin`s change for it
+
+Nothing, in the end. [`ca65-reads-the-cartridge-s-data-as-text`](ca65-reads-the-cartridge-s-data-as-text.md)
+first took the bytes out in the emission, `stage::emit`, but the
+music's `.inc` needed it too, so it moved to the assembling: `incbin.rs`
+in rm2k-snes-cartridge reads each generated file whole, before packing,
+and takes its literal `.byte $xx,…` runs into a `.bin` beside it. The
+emission still writes text, and its output is what it was, so this
+task's check —"the `.inc` equal or different only in whitespace"—
+holds as it is, on the stage's answer. Only on the cartridge's
+directory after a build is the `.inc` the one with `.incbin`s; compare
+the stage's answer, or the ROM.
+
+What it does ask: keep writing a block's bytes as the literal lines
+`    .byte $XX,$XX,…` —four spaces, uppercase hex, nothing else on the
+line—, which is the only form `incbin::binary` takes. Another spelling
+assembles the same and stays text, slow again without a word.
+
 ### 2026-12-04, Hornero: queued
 
 For Carpintero, after `ca65-reads-the-cartridge-s-data-as-text` is merged: the same emission code. At taro's request.
