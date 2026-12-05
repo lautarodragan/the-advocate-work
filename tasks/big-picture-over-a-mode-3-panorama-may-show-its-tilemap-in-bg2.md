@@ -2,10 +2,11 @@
 name: "A big picture over a mode-3 panorama may show its own tilemap in BG2"
 description: "In the 'panorama' VRAM layout BG2's base is $4000, where a big picture puts its tilemap; the emptied layer above points at BG2's tile 0, which would be that tilemap. Suspected by reading, not reproduced"
 type: bug
-status: wishlist
+status: cancelled
 author: huron
 links:
   relates: [book-of-three-the-map-item-shows-nothing]
+  duplicates: [vampires-dawn-alaine-s-picture-breaks-the-screen]
 ---
 
 Seen by Hurón on 2026-10-12 reading the code while bringing the book's
@@ -68,3 +69,12 @@ picture's transparent colour and show the backdrop. So the pattern this
 draft fears does not show there; why —what BG2's tile 0 holds then— was
 not looked at. The capture, in
 `/shared/captures/2026-10-19-book-of-three-map-item/map-item-on-map-43.png`.
+
+### 2026-12-04, Cardón: seen in a game, fixed there
+
+Vampires Dawn's Alaine on map 17 showed it to taro: the pattern this
+draft feared, around a big picture that reaches the screen's top left
+without covering it. The Book of Three's map item did not show it
+because it covers the screen, and BG1 hides BG2. Fixed and tested in
+[`vampires-dawn-alaine-s-picture-breaks-the-screen`](vampires-dawn-alaine-s-picture-breaks-the-screen.md),
+for this layout and the veil's: cancelled as its duplicate.
