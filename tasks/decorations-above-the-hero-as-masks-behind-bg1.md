@@ -3,13 +3,14 @@ name: "Decorations above the hero as masks behind BG1"
 description: "On a flattened or veiled map, paint each opaque decorative event above the hero into BG1 below him and keep it as an object at priority 0, before the hero in OAM: it hides him to the pixel where the piece is opaque, and the piece keeps the background's colours. Instead of cardon-introhaus's rule, which leaves them objects in sprite colours"
 type: feature
 game: vampires-dawn
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 author: cardon
 agents: [Cardón]
 links:
   found-in: [what-a-map-does-when-its-planes-do-not-fit]
   relates: [vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong, masks-for-the-chipsets-tiles-above-the-hero]
+  found: [masks-could-leave-the-oam-while-nobody-is-under-them]
 ---
 
 Found by Cardón on 2026-12-04, prototyped for
@@ -62,7 +63,139 @@ mapdata's priority 0 for it; the Introhaus bed test of the ports against a
 golden that keeps the bed's colours; Tradan's goldens move. The
 prototype's commit is the-advocate `b7d3a964`.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted and taken for Cardón
 
 taro chose 1 and 2 of the planes research, and 3 to weigh after.
 It replaces `cardon-introhaus`'s rule, whose branches are closed without merging.
+
+### 2026-12-05, Cardón: the mask, for real
+
+From the-advocate `31b82fff` and the ports `8ea6b97f`, on branches
+`cardon-masks`. The prototype's `b7d3a964` and `cardon-introhaus`'s rule
+squashed into one change and cleaned: the measuring note goes, and the
+mask keeps its event's layer, so it is painted last into the lower layer
+—after every decoration below the hero and with him, as RM2k stacks
+them— and `decor_fits` weighs it as one below the hero, as the prototype
+did. A note per map names the masks. Wally's new test,
+`above_the_hero_is_a_mask_where_the_layer_above_shares_bg1` in
+`decorative_above.rs`, was red with the code of `31b82fff`: the roof was
+painted and gone as an event.
+
+### 2026-12-05, Cardón: the first build, and what the mask should not pay
+
+Every port built with `b55096cc` against `31b82fff` (the global tools,
+same runtime), from the ports `8ea6b97f`: **every game byte for byte the
+same, `.sfc` and `.msu`, but Vampires Dawn**, and ABL too. In Vampires
+Dawn 32 maps get masks: 10, 20, 27, 91, 133, 154, 162, 166, 170, 181,
+237, 268, 270, 274, 275, 281, 282, 286, 296, 298, 299, 302, 303, 306,
+311, 312, 316, 318, 319, 320, 347, 395.
+
+What the converter's log said beside the sprite tiles, and was not the
+mask's to pay:
+
+* **palettes**: a mask's colours are never seen, but it took a palette
+  of its own while there was room. Map 318 stopped drawing Valnar's
+  pictures for it, the rain on 166 and 181 was lent another's colours,
+  and the battle animation's box moved on seven maps;
+* **rows**: on 347, 110 drawn events for 104 rows, the four masks were
+  the rows the table trimmed, which leaves their pieces painted below the
+  hero with nothing over him.
+
+Fixed in `cardon-masks`' second commit: a character only masks draw goes
+last and borrows any palette (`Ask::masks`), and a decoration with no row
+left for its mask is painted above as before (`mask-no-row`). Each with a
+test shown red first.
+
+### 2026-12-05, Cardón: masks yield to pictures, and what it costs
+
+The second build showed the palettes and the rows paid: no map's palette
+count moves, 347 keeps its pieces painted above (`mask-no-row`). But the
+sprite tiles still pushed Valnar's five pictures out of 298 and 318, both
+of which show them ("with their 192 tiles the map fits no VRAM layout").
+Third commit: a map that fits no layout with its pictures is converted
+again without masks first, and keeps that if the pictures fit
+(`masks-for-pictures`). No Wally test reaches that path —a made-up map
+whose pictures fit only without its masks was not built—; Vampires Dawn's
+298 and 318 are what show it, in the converter's log.
+
+#### Which maps change
+
+Built every port with `c4fde28e` against `31b82fff`, the ports at
+`8ea6b97f`: **Book of Three, Desert Nightmare, Dooms 2, El Dorado, The
+Frozen World, Sunset over Imdahl, Zounds and ABL byte for byte the same**,
+`.sfc` and `.msu`. Vampires Dawn: masks on **29 maps** —10, 20, 27, 91,
+133, 154, 162, 166, 170, 181, 237, 268, 270, 274, 275, 281, 282, 286,
+296, 299, 302, 303, 306, 311, 312, 316, 319, 320, 395—, 154 decorations;
+298 and 318 give theirs up for the pictures, 347 for the table. The same
+89 maps leave pictures out as before, no map takes a palette more, and the
+tightest bank is the same.
+
+#### What it costs
+
+Per map, from the converter's log (sprite tiles in VRAM, slots, rows of
+the table), before → after:
+
+| map | sprite tiles | slots | rows | masks | most on a line |
+|---|---|---|---|---|---|
+| 10 | 147 → 312 | 8 → 18 | 16 → 27 | 11 | 3 |
+| 91 | 124 → 188 | 7 → 11 | 6 → 30 | 24 | 4 |
+| 133 | 60 → 244 | 3 → 13 | 6 → 17 | 11 | 3 |
+| 166 | 248 → 252 | 14 → 15 | 24 → 52 | 28 | 7 |
+| 170 | 180 → 252 | 9 → 15 | 8 → 23 | 15 | 10 |
+| 181 | 120 → 248 | 6 → 14 | 5 → 13 | 8 | 4 |
+| 268 | 256 → 320 | 9 → 12 | 15 → 24 | 9 | 7 |
+| the other 22 | up to +64 | +1 to +4 | +1 to +5 | 1 to 5 | 1 to 4 |
+
+* **Object tiles**: what the event cost as an object before it was
+  painted; the bank's sprite tiles grow on 14 maps, at most 184 (133). In
+  the ROM, `sprite_tiles` 520.3 → 521.8 KB in LZ2 and `map_pages` 142.7 →
+  143.6 KB.
+* **Objects per line**: one 32-wide object a mask, four slivers on its 32
+  lines, every frame it is on screen (`per_line.py`, from each mask's
+  cell, the most within one 256-pixel screen). Tradan's row 5 puts ten on
+  one line, 40 slivers, past the PPU's 34 by themselves; 166 and 268 put
+  seven, 28. Walking the hero along Tradan's row nothing was seen wrong.
+  Draft:
+  [`masks-could-leave-the-oam-while-nobody-is-under-them`](masks-could-leave-the-oam-while-nobody-is-under-them.md).
+* **What the table leaves out**: nothing more. 347 was the only map where
+  masks would have cost rows (110 drawn events for 104), and there they
+  are not made.
+* **Palettes**: none; a mask borrows.
+
+#### What is left as it was
+
+Translucent decorations (a mask would hide the hero whole); the ones the
+RAM left out, which have no row; the rain's drops and the sandstorm's
+grains go after the hero in OAM and vanish under a piece, on 166 and 181,
+which have rain —not looked at—.
+
+### 2026-12-05, Cardón: verified, to testing
+
+Branches `cardon-masks` in the-advocate (`b55096cc`, `44dae1b7`,
+`c4fde28e`), the ports (`f88fd139` the test, `65c3eb0f` its golden,
+`e99168e8` Tradan's golden) and the book (`04df92f`: the divergence, the
+converter's stages, and Introhaus out of Vampires Dawn's known issues).
+Reinstall `advocate`.
+
+* **Tests that fail without it**: Wally's
+  `above_the_hero_is_a_mask_where_the_layer_above_shares_bg1`,
+  `a_mask_with_no_row_left_in_the_table_is_painted_above` and split's
+  `a_mask_borrows_a_palette_instead_of_taking_one`, red on `31b82fff`;
+  the ports' `test_vampires_dawn_introhaus_bed.py`, 49 pixels off on the
+  base ROM in both cores.
+* **A golden moved**: `vampires-dawn-tradan-under-the-tree`, 19 pixels
+  of the hero's hair that the crown's transparent edge shows now, as RM2k
+  does; looked at in
+  `/shared/captures/2026-12-05-decoration-masks/golden-tradan-under-the-tree-moved.png`,
+  in its own commit.
+* **Run**: `just crate-test wally`, `just test`, `just lint`, `just
+  test-game` (1565 passed, 52 skipped, 1 xfailed), ABL's `just tests`
+  (664 passed, 2 skipped, `abl.sfc` `ca32c5e36713`, the same as main), the
+  ports' `just build` and `just boot` (green with the moved golden).
+* **Not covered**: the `masks-for-pictures` path has no test of its own
+  (Vampires Dawn's 298 and 318 show it in the log); the mask was **not
+  checked on hardware**, the FX Pak is disconnected.
+* Captures, before and after, in
+  `/shared/captures/2026-12-05-decoration-masks/`.

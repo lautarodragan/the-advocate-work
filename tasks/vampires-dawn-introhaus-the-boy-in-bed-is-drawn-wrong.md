@@ -3,8 +3,8 @@ name: "Vampires Dawn: Introhaus's boy in bed is drawn wrong"
 description: "On map 27, Introhaus, an 8x8 tile covers the lower left quarter of the boy's face and the piece of bed that should cover his left arm is not drawn; right before Vampires Dawn painted its decorative events, wrong after"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 agents: [Cardón]
 author: taro
 links:
@@ -123,3 +123,11 @@ research [`what-a-map-does-when-its-planes-do-not-fit`](what-a-map-does-when-its
 found the object mask, which taro chose. The bed is fixed by
 [`decorations-above-the-hero-as-masks-behind-bg1`](decorations-above-the-hero-as-masks-behind-bg1.md);
 `cardon-introhaus` is not merged. This one stays with Cardón until then.
+
+### 2026-12-05, Cardón: fixed by the masks, to testing
+
+The bed's pieces above the boy are masks behind BG1 now
+([`decorations-above-the-hero-as-masks-behind-bg1`](decorations-above-the-hero-as-masks-behind-bg1.md),
+branch `cardon-masks`): the face and the arm are drawn as RM2k does. The
+ports' `test_vampires_dawn_introhaus_bed.py` and its golden guard it, red
+on the base ROM. Captures in `/shared/captures/2026-12-05-decoration-masks/`.
