@@ -6,6 +6,7 @@ status: todo
 author: calandria
 links:
   found-in: [zounds-entering-map-88-loops-on-a-teleport]
+  relates: [a-common-event-s-variable-write-refreshes-pages-no-one-looks-at]
 ---
 
 Seen by Calandria on 2026-10-19, at the-advocate `54ec3daf`, reading the

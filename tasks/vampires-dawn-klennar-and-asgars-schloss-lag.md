@@ -3,12 +3,13 @@ name: "Vampires Dawn: Klennar and Asgars Schloss lag"
 description: "Before the decorative events, Klennar already lagged a lot while it rained, and noticeably without rain; Asgars Schloss adds a panorama to the same mix. Where their frames go"
 type: research
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
 links:
   relates: [vampires-dawn-decorative-events-add-lag]
+  found: [a-common-event-s-variable-write-refreshes-pages-no-one-looks-at, a-refresh-hides-again-rows-that-are-already-hidden, a-walker-s-step-searches-the-rows-twice, the-mesen2-profiler-could-sample-every-routine, the-rain-costs-a-line-and-a-half-per-drop, the-wrap-fold-runs-on-maps-that-do-not-loop, walkers-without-a-slot-ask-for-one-on-every-refresh]
 ---
 
 taro, on 2026-12-04, in Mesen2:
@@ -283,3 +284,130 @@ checkout's tools. Regen runs in both.
 
 At taro's request. Cardón measured Regen's state for the setting's task;
 this continues from there.
+
+### 2026-12-06, Cardón: how this is measured
+
+From the-advocate `ecc54b43` and the ports `bbfb62b3`, branches
+`cardon-vd-lag` in both, Vampires Dawn's `release` built with
+`decorative_events = false` and the global tools. The measurement is a
+sampling profiler on Mesen2's core, `~/scratch/cardon/vd-lag/prof.py`:
+every byte of the five code segments is watched with the shim's
+`mesen2_watch`, so the core notes every instruction with its frame and
+scanline; each scanline that passes between two instructions is charged
+to the first one's routine (a sample at about 15.7 kHz), and a shadow
+call stack —calls pushed by their operand, returns popped only when they
+land after a call, the IRQ and the NMI pushed and popped by `rti`— gives
+each routine its inclusive time. It runs 120 ticks after 120 of settling,
+teleported like a door, from a new game with the switches and variables
+the spec writes.
+
+One trap of the reading: `count_lost` ends every tick with
+`package_idle_l`, which streams the package's waiting effects from the
+`.msu` until `PUMP_LINE`. It fills the tick's idle end and never runs past
+it, so it is not counted as work.
+
+### 2026-12-06, Cardón: where the frames go, first round
+
+300 ticks each, on Mesen2. "Work" is a tick's lines outside
+`wait_vblank` and outside the pump at its end, in frames; a tick whose
+work passes one frame costs two, so the lag is a step and not a slope.
+
+| where | frames/tick | work, mean | work, p90 |
+|---|---|---|---|
+| 28, calm (s34 off) | 1.00 | 0.63 | 0.67 |
+| 28, weak rain (Regen's 15 drops) | 1.00 | 0.72 | 0.76 |
+| 28, rain with Regen waiting (v5=1) | 1.02 | 0.73 | 0.76 |
+| 28, strong rain (75 drops) | 1.95 | 1.08 | 1.15 |
+| 28, Regen's heavy state (v5=0) | 2.91 | 2.17 | 2.27 |
+| 28, a refresh asked every tick | 2.99 | 2.04 | 2.08 |
+| 15 at (17,10), calm | 2.01 | 1.32 | 1.58 |
+| 15 at (41,31), calm | 1.38 | 1.01 | 1.28 |
+| 15 at (17,10), rain, Regen waiting | 2.02 | 1.22 | 1.40 |
+| 15 at (17,10), Regen's heavy state | 2.99 | 2.55 | 2.79 |
+| 15 at (17,10), a refresh every tick | 3.05 | 2.60 | 2.87 |
+| 150 at (17,10), calm | 2.01 | 1.29 | 1.55 |
+
+* **A refresh costs 1.34–1.39 frames on 28 and 1.28 on 15.** On 28:
+  `pick_pages` 0.64–0.66 (its walk over the 385 pages 0.33,
+  `read_page_head` 85–88 calls 0.23–0.26, `conditions_ok` 0.14) and
+  `apply_pages` about 0.72 (its walk over the 328 events 0.19, `hide_npc`
+  of rows that are already hidden, about 10 a refresh, 0.34–0.37 —each
+  one a linear `event_npc` search, 9.5 lines—, `read_page` of pages that
+  did not change 0.11–0.12). On 15 the same, with `walk_may_take` (21
+  calls, 0.15) and `event_slot` (29 calls, 0.14) instead of the hidden
+  rows: 47 villagers walk at random there, 8 get a slot, and the ones
+  without one ask for it again on every refresh.
+* **Regen's heavy state is that refresh**: it writes variable 7 every
+  frame, which no page condition of the game looks at. Our common events
+  are compiled without a map (`refresh` in `events/src/compile.rs`), so
+  every variable write there asks for the refresh; easyrpg's
+  `SetNeedRefreshForVarChange` asks the loaded map's cache and does not
+  refresh at all for it.
+* **Shannar calm** spends 0.78 in `build_oam` (`place_npc` 55 calls 0.43
+  —of it `cache_want` 0.14 and `emit_object` 0.13—, its walk over the
+  rows 0.21, `wrap_fold_x`/`_y` 0.15 on a map that does not loop) and
+  0.38 in `move_events` (8 walkers; a step decision, `cell_allowed`, is
+  43 lines: two `pass_with_event` and a `cell_blocked`, linear over the
+  rows and the events).
+* **Strong rain on 28** adds `rain_oam` 0.32 and `rain_tick` 0.12: about
+  a line and a half per drop.
+
+### 2026-12-06, Cardón: variable 7 not refreshing, measured
+
+A throwaway build, never to be merged: the-advocate `ecc54b43` with
+`refresh` in the event compiler answering no for variable 7 when there
+is no map, installed in its own worktree and built into its own ports
+worktree, otherwise the same.
+
+| Regen's heavy state | before | variable 7 not refreshing |
+|---|---|---|
+| 28 | 2.91 frames/tick, work 2.17 | **1.00**, work 0.81 |
+| 15 at (17,10) | 2.99, work 2.55 | 2.01, work 1.30 (Shannar's own) |
+| 6 | 1.96 | 1.20 |
+| 9 | 1.53 | 1.19 |
+
+The calm cases give the same numbers on both builds. Over the game's 440
+maps, page conditions look at 293 distinct variables; 5, 6 and 7 are not
+among them.
+
+Walking back and forth (phasing) changes little: 15 and 150 at
+1.87–1.92 frames per tick, 28 at 1.00; scrolling costs 0.01–0.03.
+
+### 2026-12-06, Cardón: done: the research page and the drafts
+
+The research is in the book, branch `cardon-vd-lag` of the-advocate-docs
+(`10fbaaa`): `src/ports/vampires-dawn/research/2026-12-06-where-shannar-and-asgars-schloss-spend-their-frames.md`,
+in `SUMMARY.md`, and a line in the port's Known issues. One draft per
+cost that can be cut, each with its gain and where it breaks:
+
+* [`a-common-event-s-variable-write-refreshes-pages-no-one-looks-at`](a-common-event-s-variable-write-refreshes-pages-no-one-looks-at.md):
+  28 in Regen's state from 2.91 to 1.00, measured. The one that matters.
+* [`a-refresh-hides-again-rows-that-are-already-hidden`](a-refresh-hides-again-rows-that-are-already-hidden.md):
+  up to 0.34–0.37 a refresh on 28.
+* [`walkers-without-a-slot-ask-for-one-on-every-refresh`](walkers-without-a-slot-ask-for-one-on-every-refresh.md):
+  up to 0.29 a refresh on 15.
+* [`the-wrap-fold-runs-on-maps-that-do-not-loop`](the-wrap-fold-runs-on-maps-that-do-not-loop.md):
+  about 0.12 a tick on 15, every tick.
+* [`a-walker-s-step-searches-the-rows-twice`](a-walker-s-step-searches-the-rows-twice.md):
+  about 0.1 a tick on 15.
+* [`the-rain-costs-a-line-and-a-half-per-drop`](the-rain-costs-a-line-and-a-half-per-drop.md):
+  strong rain's 0.44.
+* The walk over every page is the todo
+  [`a-refresh-costs-frames-on-maps-of-many-pages`](a-refresh-costs-frames-on-maps-of-many-pages.md),
+  with these numbers in its log.
+* And a tooling one, [`the-mesen2-profiler-could-sample-every-routine`](the-mesen2-profiler-could-sample-every-routine.md):
+  the script that measured all this, `~/scratch/cardon/vd-lag/prof.py`.
+
+No fix is implemented: none is both trivial and free. The first needs a
+game-wide or per-map answer in the event compiler and changes every
+game's bytecode; the wrap fold's costs bank 0 bytes at the call sites and
+has callers reading N and Z from it. Nothing to install when merging: no
+code changed in the-advocate or the ports. No suite was run, for that
+reason. Shannar has no single cut that gets it to full speed: it needs
+about 0.35 frames off 1.32, and only the wrap fold, the step and part of
+the drawing together get there.
+
+What it does not cover: Shannar was measured from a new game's switches,
+not at the story's point taro played; the cores' frames per tick differ
+near the edge of a frame (Mesen2 1.95 for the strong rain, snes9x and
+bsnes 1.45–1.50).

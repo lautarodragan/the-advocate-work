@@ -1,0 +1,34 @@
+---
+name: "The Mesen2 profiler could sample every routine"
+description: "harness/mesen2.py's --watch only times the routines it is told, from one to the next; watching every byte of the code segments and charging each scanline to the instruction that crossed it gives every routine's own and inclusive time, with no list to keep"
+type: tooling
+status: draft
+author: cardon
+links:
+  found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
+---
+
+Seen by Cardón on 2026-12-06, doing
+[`vampires-dawn-klennar-and-asgars-schloss-lag`](vampires-dawn-klennar-and-asgars-schloss-lag.md)
+with the-advocate `ecc54b43`.
+
+**What was seen**: ABL's `tests/harness/mesen2.py` `--watch` takes a list
+of routines —by default the main loop's calls, as of 2026-11-17— and
+says how many lines went from each to the next watched one. It does not
+see inside a call, or a routine nobody listed. For that task a throwaway
+script, `~/scratch/cardon/vd-lag/prof.py`, watched every byte of the five
+code segments through the same `mesen2_watch`, so the core noted every
+instruction; each scanline that passes between two instructions charged
+to the first one's routine is a sample at about 15.7 kHz, and a shadow
+call stack —pushed by a call's operand, popped by a return that lands
+after a call, the IRQ and the NMI pushed until their `rti`— gives the
+inclusive times. It costs some 20 s of wall time per 100 ticks of Vampires
+Dawn, and it answered the task's questions routine by routine with no
+list.
+
+It is not a tool today: it lives in one agent's scratchpad, reads
+`games.py`'s sessions of the ports, and its naming of a routine is the
+innermost `.proc` of the `.dbg`.
+
+**To reproduce**: the script's header says how it is run; the research
+page of that task, "How it was measured", what it does.

@@ -1,0 +1,43 @@
+---
+name: "Walkers without a slot ask for one on every refresh"
+description: "In a town of villagers walking by a type, the ones left without a move route slot ask for one again on every page refresh, counting the free slots over the whole table and then looking for their own: 0.29 frames of Shannar's 1.28-frame refresh"
+type: optimization
+game: vampires-dawn
+status: draft
+author: cardon
+links:
+  found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
+  relates: [a-refresh-costs-frames-on-maps-of-many-pages]
+---
+
+Seen by Cardón on 2026-12-06, measuring
+[`vampires-dawn-klennar-and-asgars-schloss-lag`](vampires-dawn-klennar-and-asgars-schloss-lag.md),
+with the-advocate `ecc54b43` and the ports `bbfb62b3`, Vampires Dawn's
+`release` with `decorative_events = false`, on Mesen2's core with a
+sampling profiler.
+
+**What was seen**: Shannar, map 15, has 47 villagers walking at random at
+frequency 8. `walk_may_take` (`runtime/walk_by_type.s`) gives a slot to
+one only while `WALK_RESERVE` others stay free, so 8 walk and the rest
+stand. On every refresh `apply_pages` goes over the ones without a slot
+again: `event_slot` looks for the event's slot over the table, and
+`walk_may_take` counts the free ones over the whole table, to answer no
+again.
+
+| on a refresh of map 15 | calls | frames |
+|---|---|---|
+| `walk_may_take` | 21 | 0.15 |
+| `event_slot` | 29 | 0.14 |
+| the whole refresh | 1 | 1.28 |
+
+**Estimated gain**: up to 0.29 frames a refresh on Shannar and on
+Shannar danach (150), which has the same villagers. It matters where
+refreshes are frequent —Regen's heavy state, until
+[`a-common-event-s-variable-write-refreshes-pages-no-one-looks-at`](a-common-event-s-variable-write-refreshes-pages-no-one-looks-at.md)—;
+on a calm Shannar a refresh is rare.
+
+**Where it breaks**: a walker whose page changed has to ask again, and
+one has to get a slot the frame another frees it, as today.
+
+**To reproduce**: `refresh` set to 1 on every tick from the harness on
+map 15.

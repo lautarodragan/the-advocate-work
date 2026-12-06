@@ -1,0 +1,43 @@
+---
+name: "The wrap fold runs on maps that do not loop"
+description: "In a cartridge with looping maps, every drawn row calls wrap_fold_x and wrap_fold_y on every frame, which look at WRAP_ON inside: on Vampires Dawn's Shannar, a map that does not loop, 159 calls a frame and 0.15 frames of its 1.32"
+type: optimization
+game: vampires-dawn
+status: draft
+author: cardon
+links:
+  found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
+  relates: [maps-that-wrap-around]
+---
+
+Seen by Cardón on 2026-12-06, measuring
+[`vampires-dawn-klennar-and-asgars-schloss-lag`](vampires-dawn-klennar-and-asgars-schloss-lag.md),
+with the-advocate `ecc54b43` and the ports `bbfb62b3`, Vampires Dawn's
+`release` with `decorative_events = false`, on Mesen2's core with a
+sampling profiler.
+
+**What was seen**: with `wrap_maps` defined —Vampires Dawn has maps that
+loop—, `build_oam` calls `jsl f:wrap_fold_x` for every row with a
+graphic and `place_npc` calls `wrap_fold_y` for every row on screen, on
+every map (`runtime/oam.s`). `wrap_fold_axis` (`runtime/wrap.s`) saves X
+and A, reads `WRAP_ON` with long addressing and, on a map that does not
+loop, gives A back as it came: about 45 cycles a call for nothing.
+
+| map, per tick | calls | frames | work per tick |
+|---|---|---|---|
+| 15, Shannar | 103 + 56 | 0.15 | 1.32 |
+| 150, Shannar danach | about the same | about 0.15 | 1.29 |
+| 28, Asgars Schloss | 95 + 19 | 0.10 | 0.63 |
+
+**Estimated gain**: some 0.12 frames a tick on Shannar, every tick; not
+enough alone to bring it under a frame (it needs about 0.35, see the
+research page of the task), but one of the few costs with nothing behind
+it.
+
+**Where it breaks**: callers read N and Z from the fold's answer
+(`ora #0` at its end), and on a looping map the fold has to stay as it
+is. Bank 0, where `build_oam` lives, pays for any byte added at the call
+sites.
+
+**To reproduce**: any map that does not loop, in a cartridge with one
+that does.
