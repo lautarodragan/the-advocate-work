@@ -3,7 +3,7 @@ name: "The Python's last traces in the tools"
 description: "Code that still imitates how the deleted Python wrote, rounded or formatted —the save signature's JSON, pyfmt, the audio's number helpers and others— goes, even where that changes every ROM"
 type: refactor
 game: advocate
-status: testing
+status: done
 author: taro
 assignee: taro
 agents: [carpintero]
@@ -161,3 +161,5 @@ event crate is the job its docstring describes, not this one.
 
 **To install on merge**: `just install convert mapdata battle wally
 screens patches events rm2k-snes-audio cartridge`. The ROMs change.
+
+**2026-12-05, taro**: declared done: nothing sounded wrong in the builds they play since 2026-11-23, mostly with MSU-1, and on 2026-12-04 without the tracks.
