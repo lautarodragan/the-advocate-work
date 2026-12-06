@@ -38,3 +38,12 @@ and 35; at most 20 cells in part under a 24x32 character. What decides:
 Worth doing only after the other two, if what is left —flattened maps
 without a veil, at most 1,024 pixels each by the converter's own line— is
 seen.
+
+## Comments
+
+### 2026-12-05, Hornero: a case to measure it on
+
+taro, looking at `/shared/captures/2026-12-05-decoration-masks/map166-bsnes.gif`
+on 2026-12-05: the pine the hero walks behind on map 166 looks the same
+before and after the masks, cut at 8x8, and they take it for the chipset's
+upper layer. If this is evaluated, map 166's pine is a case to measure it on.
