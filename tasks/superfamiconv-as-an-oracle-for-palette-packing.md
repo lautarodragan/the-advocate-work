@@ -9,7 +9,7 @@ agents: [Hurón]
 author: hornero
 links:
   found: [try-pack-picks-the-smallest-group]
-  relates: [overload-and-remove-for-try-pack]
+  relates: [overload-and-remove-for-try-pack, a-missing-external-dependency-fails-its-test]
 ---
 
 # What

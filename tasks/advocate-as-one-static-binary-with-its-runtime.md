@@ -6,7 +6,7 @@ status: wishlist
 author: aguara
 links:
   found-in: [one-advocate-command]
-  relates: [advocate-as-a-static-musl-binary]
+  relates: [advocate-as-a-static-musl-binary, advocate-guides-its-user-through-what-it-needs]
 ---
 
 Seen by Aguará on 2026-12-05, reviewing
