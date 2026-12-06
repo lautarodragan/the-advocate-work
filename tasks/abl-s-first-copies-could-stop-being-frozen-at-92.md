@@ -3,8 +3,8 @@ name: "ABL's first copies could stop being frozen at 92"
 description: "ABL's [music] effect_slots_of_first_copies = 92 freezes the first round of sample copies as taro heard it on 2026-09-26; every other game has 0, which uses the entries the effects really take. Two ROMs without .msu, 92 against 0, for taro to hear what the SPC700's music gains or loses"
 type: research
 game: abl
-status: doing
-assignee: Hornero
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero]
 ---
@@ -40,7 +40,25 @@ ROMs without `.msu` in `/shared/audio/`, with which songs and keys change
 rate between them, for taro to hear. What taro decides is theirs: keep
 92, or 0 like the other games.
 
+## Comments
+
+### 2026-12-06, Hornero: a question for taro
+
+Two ROMs to hear in `/shared/audio/2026-12-06-abl-first-copies-92-vs-36/`, without .msu: 92 (today) and 36 (the lowest that fits; 0 runs out of far RAM by 19 bytes). On paper 92 is better: the mean rate drops from 15.6 to 14.6 kHz with 36, many 22 kHz notes fall to 10-11, while the gains are mostly 8-10 kHz notes going to 10-16. Options: (1) keep 92, and rewrite its comment in advocate.toml so it says what it does; (2) a lower value, if what you hear says otherwise. Recommendation: (1), unless your ears disagree with the numbers.
+
 ## Log
 
 - 2026-12-06, Hornero: opened at taro's request; queued behind the
   veil's merge, whose suites are running on the ports.
+- 2026-12-06, Hornero: built `release` in two worktrees of the ports at
+  `9c7c1bca`, with the-advocate `4f121c77`. **0 does not link**: it makes
+  28 more copies (SAMPLES_N 227 against 199), `FAR_ARAM_OF` and
+  `FAR_WANTS` in `runtime/audio_package.s` take 3 bytes of far RAM each,
+  and `SWITCHES` overflows `FARRAM` by 19 bytes. A bisection over the
+  value found 36 the lowest that links (35 overflows by 1). Compared
+  92 and 36 from each build's `audio.json`, the rate of every (song,
+  key): of 970, 362 go up, 295 down, 313 stay; the mean goes from 15.6
+  to 14.6 kHz. The first round, worst first, lifts 8-10 kHz notes; but
+  the entries it takes are the ones the second round used to lift many
+  keys to 22 kHz, which fall to 10-11. Both ROMs, without `.msu`, and
+  the list in `/shared/audio/2026-12-06-abl-first-copies-92-vs-36/`.
