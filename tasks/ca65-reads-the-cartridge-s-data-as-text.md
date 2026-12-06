@@ -71,6 +71,10 @@ as its own task):
 > Oki. Vamos con tus 3 propuestas. Creo sí prefiero dejar esto en
 > wishlist, solo para no olvidarlo, por si algún día lo queremos.
 
+### 2026-12-06, Hornero: the three, done
+
+Done as taro asked, on 2026-12-06 (`85432f1f`): this task closed, the book decision rewritten as where a map by field would be born (`src/decisions/the-binary-emitter-ships-with-a-sourcemap.md`, now "A map of the data by field is born where the tables are written"), and the map itself kept as wishlist in [`a-field-level-map-of-the-rom-s-data`](a-field-level-map-of-the-rom-s-data.md).
+
 ## Log
 
 ### 2026-12-04, Hornero: promoted to `todo`

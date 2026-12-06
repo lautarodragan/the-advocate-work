@@ -3,6 +3,7 @@ name: "Doors with each package's own samples take longer, and the boot too"
 description: "With samples_per_package_in_msu on ABL, a door takes 0 to 67 frames more in snes9x until the next map's first tick (7 to 9: 109 today, 159), and the boot some 60 more, which is past the harness's BOOT_FRAMES: a title pressed by Session(title=START) arrives before the title. On the FX Pak each seek adds what the emulator does not charge, unmeasured"
 type: improvement
 status: draft
+assignee: taro
 author: chaja
 agents: [Chajá]
 links:
@@ -35,3 +36,23 @@ package whose versions are spread could add seconds. The build in
 package's versions after the title instead of before, and the gaps of a
 run —versions already in ARAM, skipped— read through up to a larger
 `MSV_SKIP_MAX` if a seek turns out to cost more than reading.
+
+## Comments
+
+### 2026-12-06, Hornero: a question for taro
+
+The key is on for ABL since 2026-12-06. What there is to decide, after
+playing ABL from the FX Pak with its `.msu` and no tracks: whether the
+doors and the boot take too long.
+
+1. **They are fine**: this closes.
+2. **They take too long**: the two moves above —the boot's versions after
+   the title; reading through gaps instead of seeking— go to `todo`, and
+   are measured on the card.
+
+Recommendation: decide it on the card; the emulator says nothing about
+seeks.
+
+## Log
+
+- 2026-12-06, Hornero: to taro by Hornero when merging: what the doors cost on the card is judged by taro on the FX Pak, by eye and ear.

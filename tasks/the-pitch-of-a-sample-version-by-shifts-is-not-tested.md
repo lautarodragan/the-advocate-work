@@ -2,7 +2,7 @@
 name: "The pitch of a sample version, by shifts while a big picture zooms, is not tested"
 description: "msv_pitch_l multiplies a note's pitch by the version's factor with the PPU's multiplier, except while a big picture zooms in mode 7, when the multiplier is the screen's matrix and it multiplies by shifts: that path runs in no test, and the test game has no map with a zoomed picture and versions"
 type: test
-status: draft
+status: todo
 author: chaja
 agents: [Chajá]
 links:
@@ -27,3 +27,7 @@ down past $3FFF—, and that is what a case would ask: a map of
 `test-msu-versions` that zooms a big picture while a song with a version
 plays, and the shadow's pitches the bank's times the factor, as on the
 bandstand.
+
+## Log
+
+- 2026-12-06, Hornero: promoted by Hornero when merging: `by_hand` runs in ABL's builds since the key is on for ABL, and nothing executes it; the case is said in the task and changes nothing heard.

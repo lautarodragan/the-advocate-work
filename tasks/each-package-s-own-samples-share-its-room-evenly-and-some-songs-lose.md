@@ -3,6 +3,7 @@ name: "Each package's own samples share its room evenly, and some songs lose aga
 description: "With samples_per_package_in_msu, a package's music is allocated alone by progressive filling, which shares the room evenly among its samples; today's bank gives its spare room in two rounds of copies to the samples that lose the most, so 127 of ABL's 899 (song, entry) go down in their worst package —brcklayr in package 217, 23.3 to 13.3 kHz on one sample—"
 type: improvement
 status: draft
+assignee: taro
 author: chaja
 agents: [Chajá]
 links:
@@ -35,3 +36,34 @@ for ABL); a package alone has no such round.
 most heard—; or never below the bank's rate where the bank's version
 fits in the package. Either changes what is heard, which is why it is a
 draft: taro listens to the build first.
+
+## Comments
+
+### 2026-12-06, Hornero: a question for taro
+
+What the worst case is, in Chajá's `audio.json` of the key on: in
+package 217 `brcklayr` has 14 samples. The bank gives four of them
+22.3–23.3 kHz —samples `brcklayr` uses alone or with one other song, so
+the bank gives them what few packages allow— and the other ten
+7.9–9.6 kHz —samples shared with eight to thirty-seven songs, among them
+tighter packages, where the bank's single rate is set—. The package alone spreads its room evenly: all fourteen at
+13.3–14.3 kHz. The song's mean goes up, 12.7 → 13.9, but its four
+"good" instruments go down by 9 kHz. The other 126 that go down are
+that same trade.
+
+Options:
+
+1. **Leave it as it is**, even filling.
+2. **Never below the bank**: where the bank's version fits in the
+   package, a version is at least the bank's rate; the rest share what is
+   left. `brcklayr` keeps its four, and the ten gain less.
+3. **A second round per package**, as the bank's copies: after the even
+   filling, what is left to the samples that lose the most heard.
+
+Recommendation: 2 —a version is then never worse than what is heard
+without the key, so the option can only add—; but it is decided by ear
+on the songs that go down, `brcklayr` first.
+
+## Log
+
+- 2026-12-06, Hornero: to taro by Hornero when merging: it changes what is heard. Hornero looked at the worst case, package 217 (below, in the comments).

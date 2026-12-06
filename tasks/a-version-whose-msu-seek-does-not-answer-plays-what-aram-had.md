@@ -31,3 +31,7 @@ the ROM. But the bank's version may not fit where the package placed the
 version —it is placed by the version's length—, so it is not a one-line
 fix: it may need the whole package placed again with the bank, or the
 entry silenced (its directory entry at the silence, as the effects do).
+
+## Log
+
+- 2026-12-06, Hornero: left as a draft by Hornero when merging: the fix is not one line and has two shapes (place the package again with the bank, or silence the entry), and whether a seek can time out at all is what taro hears on the FX Pak; if it never does there, this is cancelled.
