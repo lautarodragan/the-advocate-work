@@ -3,7 +3,7 @@ name: "Decorations above the hero as masks behind BG1"
 description: "On a flattened or veiled map, paint each opaque decorative event above the hero into BG1 below him and keep it as an object at priority 0, before the hero in OAM: it hides him to the pixel where the piece is opaque, and the piece keeps the background's colours. Instead of cardon-introhaus's rule, which leaves them objects in sprite colours"
 type: feature
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [Cardón]
@@ -228,3 +228,5 @@ and mapdata, `just test`, `just lint`, `just test-game` (1570 passed, 52
 skipped, 1 xfailed), ABL's `just tests` (664 passed, 2 skipped; `abl.sfc`
 `0cb7856f5e6a`, which main's runtime moved —the masks touch no ABL map—),
 the ports' `just build` and `just boot` (234 passed). No golden moved.
+
+**2026-12-05, taro**: declared done, having played the build from the-advocate 206750ce and ports eba8e70a. Schauerwald's trees still cut at 8x8 with odd priorities: they are the ChipSet's upper layer, outside these masks (masks-for-the-chipsets-tiles-above-the-hero, a-veil-over-mode-1-the-layer-above-in-bg2).
