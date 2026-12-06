@@ -4,7 +4,7 @@ description: "36 Vampires Dawn maps have a veil (fog, clouds) in BG2 and go flat
 type: feature
 game: vampires-dawn
 status: doing
-assignee: Cardón
+assignee: taro
 author: cardon
 agents: [Cardón]
 links:
@@ -101,6 +101,42 @@ veil shows at full strength. A ground pixel at colour 0 of its 4-bit
 palette would be that. If so, it is a bug of the prototype, not a cost of
 the idea, and the fair comparison is with it fixed.
 
+### 2026-12-05, Cardón: a question for taro
+
+What there is to decide, again: whether the veil over mode 1 is worth taking
+further, now with the opaque grey fixed. New captures, overwriting the first
+ones, in `/shared/captures/2026-12-05-veil-over-mode-1/` (its README says
+what changed): "before" is today's main, with the masks and TintScreen's fade.
+
+The grey was a bug of the prototype, not a cost of the idea: the veil's most
+drawn colour went to the screen's backdrop, which showed raw through the
+veil's holes and took the tint. Now it blends at half like the rest and the
+fix costs no colour, no VRAM, no cycle in the vblank (see the log).
+
+What is left, measured:
+
+* **The fog at 2 bits**: four colours a cell. In the open it looks close to
+  today's; where it is thick (the dark ticks of 10) it shows in soft bands,
+  without the outlines of the first round.
+* **The ground's colours**: about half the 15-bit colours on screen (map 8
+  535 → 294 in the open, 197 → 136 dark; map 10 646 → 357, 223 → 171).
+* **Which maps**: 22 Vampires Dawn maps; 5 stay flattened, 179 among them.
+* **What it gains**: the chipset's own upper layer to the pixel over the
+  hero; the masks already do that for the opaque decorations.
+
+Options:
+
+1. **Drop it.** The masks cover most of what was wrong under the trees.
+2. **Take it, with the veil at 2 bits as it is**, on the 22 maps.
+3. **Take it only where the fog is thin**, keeping flattened where the veil
+   is what is seen most.
+
+Recommendation: now **2 or 1, by eye**, and I lean to **2** if the GIFs of 8
+and 10 read as the same fog to taro: without the grey the open frames are
+hard to tell from today's but for the trees, and the banding is only in the
+thickest fog. If the bands of the dark ticks bother, 1: option 3 would split
+the same map type two ways for little.
+
 ## Log
 
 ### 2026-12-05, Hornero: promoted, queued for Cardón
@@ -146,3 +182,82 @@ Captures in motion and the colour counts in
 comments. The ports' branch has no commit: nothing in a port changes.
 
 **2026-12-05, Hornero**: back to Cardón, to confirm and fix the opaque grey in the prototype and capture again; taro: banding alone is not enough to drop it.
+
+### 2026-12-05, Cardón: the opaque grey is the panorama's backdrop
+
+Not the hypothesis. The subscreen's transparency does work as it says
+—fullsnes on `2131h` bit 6, and bsnes's `Screen::below` turns
+`colorHalve` off when the subscreen is transparent and adds the fixed
+colour—, but the ground has no transparent pixel to show it: Wally's
+`mode1.rs` gives its colours entries `at + k + 1`, never 0, and the
+ground comes over black, opaque everywhere. In
+`build/release/adeleine/` of the prototype, `0008-fondo.png` and
+`0010-fondo.png` have 0 pixels at colour 0 of their palette. And the grey
+is one value whatever the ground: under its 3722 pixels on map 10 the
+"before" frame shows greens and browns.
+
+What it is: the prototype converts the veil as any mode-1 panorama,
+`panorama::mode1`, which gives the colour it draws most to the screen's
+backdrop —CGRAM 0, a fourth colour in every cell— and leaves those pixels
+transparent in BG3. That trick assumes BG3 is behind the map; with the
+veil alone on the main screen, its holes show the backdrop, and
+`BG3_MATH = $44` leaves the math off for the backdrop (`2131h` bit 5),
+so it comes out raw. The panoramas of 8 and 10 have 7606 and 7694 pixels
+of 118,784 at colour 0, and their CGRAM 0 is (120,120,120) —15 at 5
+bits, `#7b7b7b` on bsnes—. On the dark ticks the grey goes near black
+because `pano_backdrop` has the tint take the backdrop as the
+panorama's, while the rest of the veil stays out of it (`veil3_raw`).
+
+The fix, two lines of the runtime: `BG3_MATH = $64`, the math on the
+backdrop too, so a hole of the veil blends at half with the map as the
+rest of it; and `apply_tint` copies the backdrop raw when the panorama is
+that veil, as `veil3_raw` does with its other colours. The veil keeps its
+four colours a cell.
+
+### 2026-12-05, Cardón: fixed in the prototype, captured again
+
+the-advocate `b8543dc2` on `cardon-veil-mode1`, with main (`206750ce`)
+merged in at `3149faf3`; the ports' branch at main, `eba8e70a`, with no
+commit. Captures overwritten in
+`/shared/captures/2026-12-05-veil-over-mode-1/`, its README updated.
+"before" is now `206750ce` and not `31b82fff`: main gained TintScreen's
+fade since, and map 10 darkens from tick 144 —against the old build the
+dark ticks differed by the fade, not by the veil—.
+
+#### What it shows
+
+The grey is gone: pixels at `#7b7b7b` on map 10 tick 0, 3722 → 0; the few
+left on later frames (5 to 41) are where "before" shows the same grey, the
+hero and the map. On the dark ticks the near-black outlines are gone too.
+Brightness matches "before" once the fade ends (mean luma, map 10 tick
+204+: 78.4 before, 78.6 after; in the open 108.7 / 108.9). Fifteen-bit
+colours a frame, bsnes: map 8 535 → 294 in the open, 197 → 136 dark; map
+10 646 → 357, 223 → 171. What is left of the first round's "hard bands"
+is the 2-bit veil itself: four colours a cell, seen as banding where the
+fog is thick.
+
+#### What the fix costs
+
+* Colours: none. The veil keeps its four a cell —the backdrop is the
+  fourth—, the ground its 4-bit palettes.
+* VRAM, units, layouts: none; the 22 maps and the 5 that stay flattened
+  are the converter's, which the fix does not touch (not re-counted after
+  the merge).
+* Cycles: the math is a constant, so none in the vblank. `apply_tint`, on
+  a map whose panorama is mode 1's, reads `VEIL_BG3` once (some 8 cycles
+  more); on the veil's map it copies one colour instead of tinting it,
+  fewer. Only on a cartridge with a veil in BG3.
+* ROM: some twenty bytes of `tint.s`; bank 1 still 89 B free.
+
+#### Where it breaks
+
+* The math is on the backdrop while the veil is up, also on the window's
+  lines, where the subscreen is empty and the fixed colour —black,
+  `COLDATA` from `bank1.s`— is added without halving: nothing changes
+  while it stays black. Something that leaves `COLDATA` not black with a
+  veil up (only `battle_fade.s` writes it) would tint those lines.
+* The veiled way's veil gets the same bit; it has no holes, so its
+  backdrop never reaches the main screen. Not captured.
+* `flash_backdrop` still flashes the backdrop with the rest; the veil's
+  other colours are flashed too, so they stay together. Not captured.
+* No test reaches any of it, as before.
