@@ -1,0 +1,33 @@
+---
+name: "mapdata's Bank::All is only read from its own fixtures"
+description: "`request::Bank` keeps an `All` variant, a bank without its fourth field, that the converter never builds: only mapdata's test fixture has three-element banks"
+type: refactor
+status: todo
+author: aguara
+links:
+  found-in: [mapinfo-carries-wally-s-answer-as-json-between-two-types]
+---
+
+Seen by Aguará on 2026-12-05, reviewing
+[`mapinfo-carries-wally-s-answer-as-json-between-two-types`](mapinfo-carries-wally-s-answer-as-json-between-two-types.md),
+in the-advocate at `206750ce`.
+
+**Where**: `rm2k-snes/mapdata/src/request.rs:807-817`, `Bank` as an
+untagged enum with `Shows(String, i64, bytes, Option<Vec<i64>>)` and
+`All(String, i64, bytes)`, "without the fourth, or null, all twelve". The
+converter builds only `Bank::Shows` (`rm2k-snes/convert/src/maps.rs:1655`).
+Since the stages lost their subcommands, no request file is read outside
+tests: `request::read` is called under `#[cfg(test)]` and from
+`rm2k-snes/mapdata/tests/*.rs`, and every bank in
+`rm2k-snes/mapdata/tests/maps.json` has three elements. So the variant
+and its match arms live only for that fixture.
+
+**To reproduce**: `rg 'Bank::(All|Shows)' rm2k-snes`, and count the
+length of each `banks` element in `mapdata/tests/maps.json`.
+
+Nothing seen changes; every ROM byte for byte and `just crate-test
+rm2k-snes-mapdata` would check it.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Code debt: a variant only its fixtures use; the fixtures move to what the converter sends.

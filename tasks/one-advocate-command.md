@@ -10,7 +10,7 @@ author: taro
 links:
   relates: [artistic-decision-patches, battle-tests-without-simulate, the-volume-ceilings-are-measured-without-a-rom, tests-without-the-stages-subcommands, the-cartridges-fingerprint-hashes-the-path-s-builder, ditto-becomes-advocate-import]
   has-part: [cartridges-runs-itself-to-assemble, the-stage-subcommands-only-the-converter-called-have-no-caller, just-culprits-reads-the-dump-without-the-project-s-common-events]
-  found: [just-culprits-reads-the-dump-without-the-project-s-common-events, the-xdist-check-hides-why-pytest-failed]
+  found: [just-culprits-reads-the-dump-without-the-project-s-common-events, the-xdist-check-hides-why-pytest-failed, advocate-as-one-static-binary-with-its-runtime, the-one-command-decision-says-the-tests-still-run-our-binaries]
   blocked-by: [the-stages-speak-json-nobody-types]
   blocks: [advocate-init-dump-and-config]
 ---
