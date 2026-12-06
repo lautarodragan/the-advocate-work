@@ -8,7 +8,7 @@ assignee: taro
 author: taro
 agents: [Carpintero, Hurón]
 links:
-  found: [the-trim-guesses-which-maps-go-painted]
+  found: [the-trim-guesses-which-maps-go-painted, the-converter-s-stages-page-gives-the-old-ladder-for-pictures]
 ---
 
 taro, on 2026-11-19, translated:

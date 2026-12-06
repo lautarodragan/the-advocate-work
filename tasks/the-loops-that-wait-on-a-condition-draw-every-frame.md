@@ -1,0 +1,28 @@
+---
+name: "The loops that wait on a condition draw every frame"
+description: "The harness skips drawing only in loops that know their last frame; `until`, ABL's `wait` and `_one_tick` draw every frame they run, though few of them are looked at"
+type: test
+status: draft
+author: huron
+links:
+  found-in: [how-much-of-a-test-is-the-emulator-drawing]
+---
+
+Left by Chajá on 2026-11-22 in
+[`how-much-of-a-test-is-the-emulator-drawing`](how-much-of-a-test-is-the-emulator-drawing.md)
+("What is left, with its numbers") with no task of its own; found
+without one by Hurón on 2026-12-05, reviewing that task at the-advocate
+`206750ce` and the ports `31bc8e74`.
+
+**What is seen**: `Console.run(frames, draw=True)` in
+`rm2k-snes/harness/rm2k_snes_harness/retro.py` (the-advocate, line 607)
+draws only when asked, and the tick loops pass `draw=False` for the
+ticks that cannot be the last. The loops that end on a condition still
+draw every frame, because they cannot know which one is the last:
+`until` in the generic `session.py` (`:216`), ABL's `wait` in
+`abl/tests/harness/playthrough.py` (`:640`) and `video.py` (`:82`), and
+ABL's `_one_tick` in `abl/tests/harness/console.py` (`:579`). In
+Chajá's numbers drawing is 25–30% of a snes9x frame, and after that
+change 38% of ABL's frames went undrawn. A caller that knows it will not
+look —"run until X, I will not look"— could say so; how much of the rest
+that is, not measured.
