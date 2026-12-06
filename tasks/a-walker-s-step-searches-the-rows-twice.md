@@ -53,3 +53,20 @@ a tile event may change page or be erased.
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: the rule stays `IsPassableTile`'s, and the task says where it breaks.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: ask first whether a tile event stands there
+
+the-advocate `a7efc3f9`, branch `cardon-vd-cuts`. Not one pass instead of
+two: `pass_with_event` first asks `pass_near` whether any event whose row
+may impose its passability stands on the cell —`pass_ev`, the events whose
+row had a +15 other than $FF since the map loaded, noted by `pass_look` and
+by `page_graphic`; never taken out, and past 16 always yes—, and walks the
+rows only then, as before, so the last row that imposes still wins. It is
+the hero's steps too. `pass_look` moved to FAR3 with it.
+
+Measured with `just profile vampires-dawn`: 15 calm at (17,10) 1.34 → 1.13
+frames per tick, work 0.98 → 0.91, `cell_allowed` 0.14 → 0.07 frames a
+tick; a refresh each tick on 15, 2.34 → 2.13. 34 bytes back in bank 1.
+`cell_blocked`, the pass over the events for who stands on the target, is
+left: 0.055 frames a tick there, about twelve lines per step, already a
+tight loop.

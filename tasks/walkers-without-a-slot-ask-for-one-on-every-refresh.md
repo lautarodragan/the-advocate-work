@@ -49,3 +49,19 @@ map 15.
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: nothing seen changes, and the task says where it breaks.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: the free slots are known without counting
+
+the-advocate `5dcc4d8d`, branch `cardon-vd-cuts`. Slots are handed out
+lowest first by `free_slot`, which raises `route_ev_cap`, and none goes
+back to free until the next map —`reclaim_slot` gives one to another event,
+it does not free it—, so the free ones are `ROUTE_EV_MAX - route_ev_cap`
+and `walk_may_take` compares the cap instead of walking the table. Who gets
+a slot and when is the same; "one has to get a slot the frame another frees
+it" never happened within a map, since nothing frees one. `event_slot` is
+still asked for each of them: it walks only up to the cap.
+
+Measured with `just profile vampires-dawn`, a refresh asked on every tick
+on 15 at (17,10): work 2.22 → 2.08 frames per tick, frames per tick 2.97 →
+2.69 (`walk_may_take` was 0.15 frames a refresh, 21 calls). 27 bytes back
+in bank 1, Vampires Dawn's tightest (89 → 116).

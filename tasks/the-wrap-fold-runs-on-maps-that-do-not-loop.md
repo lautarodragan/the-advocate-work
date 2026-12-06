@@ -49,3 +49,24 @@ that does.
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: nothing seen changes; the bytes it adds to bank 0 are measured when done.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: the fold behind an `ldy`
+
+the-advocate `d0c3167e`, branch `cardon-vd-cuts`. `wrap_axes`, a copy of
+`WRAP_ON` in bank 0's BSS written with it in `wrap_find`, is looked at with
+an `ldy` before each of the two calls in `oam.s`; Y is free at both and the
+`sbc` after each sets the flags again, so the N and Z the fold leaves were
+not read there. Its other callers are untouched. Ten bytes of bank 0 (two
+`ldy`/`beq`), two of BSS, four of FAR3.
+
+Measured with `just profile vampires-dawn`, frames per tick (work):
+
+| state | before | after |
+|---|---|---|
+| 28, calm | 1.00 (0.69) | 1.00 (0.58) |
+| 28, strong rain | 2.00 (1.14) | 1.66 (1.02) |
+| 28, a refresh each tick | 2.99 (2.11) | 2.32 (2.00) |
+| 15, calm | 1.70 (1.08) | 1.34 (0.98) |
+| 15, Regen's heavy state | 1.99 (1.10) | 1.21 (0.99) |
+| 6, Regen's heavy state | 1.20 (0.80) | 1.10 (0.75) |
+| 9, Regen's heavy state | 1.19 (0.77) | 1.02 (0.71) |

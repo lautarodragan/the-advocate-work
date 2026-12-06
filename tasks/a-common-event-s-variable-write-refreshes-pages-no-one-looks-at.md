@@ -55,3 +55,31 @@ then any map: `refresh` goes up every frame.
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured (map 28 in Regen's heavy state from 2.91 to 1.00 frames a tick), nothing seen changes, and it goes towards RM2k, which does not refresh for it. The first cut is the set of variables any map's page looks at, for the whole game: it over-refreshes on maps that do not look, never under; per map can come after, if measured to matter.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: the game's answer, when the map is not known
+
+On branch `cardon-vd-cuts` of the-advocate, from `ecc54b43`. `Indices`
+gains `watched`, the variables some page condition of **any** of the
+game's maps looks at (`indices::watched`, over `every_map`), and `refresh`
+in the compiler asks it when the write does not know its map —a common
+event, or a page after a `Teleport`—: a variable some map looks at still
+asks for the refresh, one no map looks at does not. The map's own answer
+still comes first while the map is known. It over-refreshes on maps that do
+not look, never under, as Hornero set. Two tests in `compile.rs`: the
+game's answer after a jump, and the set itself. The tests' `Indices` keeps
+`None`, "not known", which refreshes as before.
+
+Measured with `just profile vampires-dawn` (ports `cardon-vd-cuts`), 300
+ticks each, Vampires Dawn's `release` as it ships —`decorative_events` on,
+unlike the research, which had it off—:
+
+| state | before | after |
+|---|---|---|
+| 28, Regen's heavy state | 2.91 frames/tick, work 2.49 | **1.00**, work 0.87 |
+| 15 at (17,10), Regen's heavy state | 2.97, work 2.28 | 1.99, work 1.10 (Shannar's own) |
+| 6, Regen's heavy state | 1.96, work 1.38 | 1.20, work 0.80 |
+| 9, Regen's heavy state | 1.23, work 0.97 | 1.19, work 0.77 |
+
+The calm states, the strong rain and a refresh asked every tick give the
+same numbers before and after, as they should: nothing there writes a
+variable without its map.

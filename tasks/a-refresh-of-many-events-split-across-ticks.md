@@ -54,3 +54,27 @@ If done, it is a divergence of its own in the book.
   per-switch table.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: what a refresh costs after the cuts
+
+With the cuts of branch `cardon-vd-cuts` of the-advocate (`4ab8f203`),
+measured with `just profile vampires-dawn`, Vampires Dawn as it ships, a
+refresh asked on every tick against the same state without:
+
+| map | refresh, frames | work per tick, calm | with a refresh every tick |
+|---|---|---|---|
+| 28, Asgars Schloss | 1.40 | 0.58 | 2.00, 2.32 frames per tick |
+| 15, Shannar at (17,10) | 0.99 | 0.91 | 1.90, 2.13 frames per tick |
+
+So a refresh still does not fit in a tick on either: the tick it happens
+on costs a second frame. But no state measured refreshes on every tick any
+more: Regen's heavy state, which did, asks for none since its variable
+write stopped asking (`a-common-event-s-variable-write-refreshes-pages-no-one-looks-at`).
+A refresh is now a switch or a variable a page looks at, once: a frame
+lost once, not a map at half speed. Batches were not done, and this goes
+back to `todo` as the task itself says: after
+[`a-refresh-costs-frames-on-maps-of-many-pages`](a-refresh-costs-frames-on-maps-of-many-pages.md),
+whose per-switch table takes most of a refresh's walk away exactly, and
+measured again after it. Where a refresh's 1.40 frames go on 28 now:
+`pick_pages` about 0.87 (`read_page_head` 0.40 for 145 pages,
+`conditions_ok` 0.20), `read_page` 0.22.

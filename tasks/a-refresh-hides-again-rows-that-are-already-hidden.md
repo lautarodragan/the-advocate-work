@@ -48,3 +48,25 @@ map 28, or switch 34 on and variable 5 at 0.
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: nothing seen changes, and the task says where it breaks.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: hidden once, until something shows it
+
+the-advocate `dcaaea67`, on branch `cardon-vd-cuts`, after the variable
+write's cut. `applied_page` notes `APPLIED_HIDDEN` for an event the refresh
+hid —erased, or with no page and a graphic that follows it—, and the next
+refresh does not look for its row again (`page_hidden`, which replaces
+`page_unapplied`). What shows the row in between says so: a new page goes
+through `page_graphic`, a route's `change_graphic` calls `page_shown`, and
+after `npc_poses_forget` (`pages_again`) the hidden rows are hidden again as
+before. The erased event's slot is still taken from it on every refresh.
+
+Measured with `just profile vampires-dawn`, a refresh asked on every tick,
+Vampires Dawn as it ships (`decorative_events` on):
+
+| | work per tick before | after | frames per tick |
+|---|---|---|---|
+| 28 | 2.39 | 2.11 | 2.99, both |
+| 15 at (17,10) | 2.29 | 2.22 | 2.99 → 2.97 |
+
+`hide_npc` on 28 was 0.29 frames a refresh, ten calls. No other state
+measured refreshes after the variable write's cut.

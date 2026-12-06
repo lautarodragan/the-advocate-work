@@ -69,3 +69,25 @@ Done: to `todo`, as a recipe in the ports.
   script is `~/scratch/cardon/vd-lag/prof.py`.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: `just profile`, in the ports
+
+On branch `cardon-vd-cuts` of the ports (`ead1047d`, from `bbfb62b3`):
+`tests/profiler.py`, run by the root's `just profile <game> <spec>...`, a
+spec being `map:x:y[:flag...]` —switches and variables written before the
+jump, `w=` the weather's bytes after it, `refr` a refresh asked on every
+tick, `walkh<n>`/`walkv<n>` the hero walking back and forth—. Each spec is a
+new game through `games.py`'s `Session`, on Mesen2's core, in its own
+process, `PROCESSES` at a time. What it prints and how it samples, at the
+top of the file; what it changed from the scratch script: the analyser and
+the `.dbg` reading are classes that take their inputs, so
+`tests/test_profiler.py` drives them on a made-up cartridge —calls, returns,
+a dispatch by `rts`, an interrupt between a `jsl` and its callee, a tick
+past a frame— with no core; and the rows are counted in rows, not bytes.
+
+No test of the suite runs the profiler itself, as ABL's `mesen2-core` says
+of Mesen2's core. What ran: `pytest tests/test_profiler.py` (7 pass), and
+`just profile vampires-dawn` over eleven states of maps 28, 15, 6 and 9 with
+the tools of the-advocate `ecc54b43`: map 28 in Regen's state 2.91 frames
+per tick and a refresh every tick 2.99, as the research measured. Every
+measurement of the cuts that follow is this recipe.
