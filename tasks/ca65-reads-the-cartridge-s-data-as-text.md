@@ -3,12 +3,13 @@ name: "ca65 reads the cartridge's data as text"
 description: "The converter writes the ROM's data into `mapdata.inc` as `.byte $xx,…` lines —33 MB of text for 7.3 MB of bytes in Vampires Dawn—, and `ca65`, which runs alone at the end of the build, spends about 33 of its 43 s parsing them; the same bytes through `.incbin` take a tenth of a second"
 type: optimization
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: carpintero
 agents: [Carpintero]
 links:
   found-in: [where-a-cold-build-spends-its-time]
+  relates: [a-field-level-map-of-the-rom-s-data]
 ---
 
 Measured by Carpintero on 2026-12-04, doing
@@ -60,6 +61,15 @@ Options:
 
 Recommendation: 1. The reasons of the decision still hold, the writers
 were made one place for every table, and the speed-up stays.
+
+### 2026-12-06, taro: the three proposals
+
+In the chat, on 2026-12-06, to Hornero's proposals (close this, rewrite
+the decision as where a map by field would be born, the map to wishlist
+as its own task):
+
+> Oki. Vamos con tus 3 propuestas. Creo sí prefiero dejar esto en
+> wishlist, solo para no olvidarlo, por si algún día lo queremos.
 
 ## Log
 
@@ -236,3 +246,5 @@ covered only by the unit test and by Vampires Dawn's build compared by
 hand (its `.msu` equal); the tests read no `.dbg` in Mesen2 —the
 `.dbg`'s runtime lines were compared by script, not loaded in the
 emulator—.
+
+**2026-12-06, taro**: declared done. The `.incbin` lost nothing the decision protected; the decision is rewritten in the book and the map by field is `a-field-level-map-of-the-rom-s-data`, wishlist.
