@@ -8,6 +8,7 @@ author: huron
 agents: [cardon, carpintero]
 links:
   found-in: [a-conversion-cache-shared-by-the-worktrees]
+  found: [the-eviction-test-is-named-for-two-weeks]
 ---
 
 Seen by Hurón on 2026-11-23, in
