@@ -224,3 +224,11 @@ Drafts: [`each-package-s-own-samples-share-its-room-evenly-and-some-songs-lose`]
 `msu_data_seek` now forgets where the effects left the port, but only under
 the key: [`msu-data-seek-does-not-forget-where-the-effects-left-the-port`](msu-data-seek-does-not-forget-where-the-effects-left-the-port.md)
 is still open for every other cartridge.
+
+- 2026-12-06, Hornero: merged with the key off (the-advocate `ecc54b43`,
+  ports `ac4328c6`, book `b1813a4`), after taro listened in Mesen2 and
+  liked it. With the key on for ABL —`7a731dee`, branch
+  `hornero-abl-msu-versions-on` in the ports, not on `main`— the chain on
+  the merged tree was green but for ABL's suite: four cases of
+  `test_msu_data.py` hang after `go_to_map` with the `.msu` beside the ROM,
+  on both cores, and the index test counts no versions. Back to Chajá.
