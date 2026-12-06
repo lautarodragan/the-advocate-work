@@ -2,8 +2,8 @@
 name: "Names still in Spanish in the code"
 description: "Since 2026-10-12 everything goes in English, but the VRAM layouts are still VENTANA_FONDO, VENTANA_ENCIMA, VENTANA_AMBOS…, their regions `ventana` and `encima`, the `.nuevo` temporary files, and some comments cite tests, routines and tasks by their old Spanish names"
 type: refactor
-status: doing
-assignee: Aguará
+status: testing
+assignee: taro
 author: taro
 agents: [Hornero, Aguará]
 links:
@@ -188,3 +188,7 @@ pages of the book, snapshots. `PASO_POR_VELOCIDAD`, `RUTA_DIAGONALES` and
 ABL's stones' map left on 2026-11-30, which the comments now say:
 [`two-a-press-guards-lost-their-tests-with-abl-s-stones`](two-a-press-guards-lost-their-tests-with-abl-s-stones.md),
 a draft.
+- 2026-12-06, Hornero: merged into the four repos; each merged tree is
+  identical to Aguará's verified branch (main had not moved). With
+  `advocate` installed globally from the merge: `just crate-test
+  project`, `just test` and the ports' `just build`, green. To testing.
