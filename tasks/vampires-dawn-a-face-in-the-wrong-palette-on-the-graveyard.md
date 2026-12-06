@@ -3,7 +3,7 @@ name: "Vampires Dawn: a message's face in the wrong palette on the graveyard"
 description: "On the graveyard of Asgars Schloss (map 28) Asgar's face in a message comes out in red and white, in someone else's palette; on other maps the same face is right"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Chajá]
@@ -152,3 +152,5 @@ When merging: reinstall `advocate` (the runtime). Nothing else.
 
 taro: the graveyard's graves with a face —Garnak's, Valnar's parents',
 `EV0248`— and map 61's "That's not Aysha's grave !" are where to look.
+
+**2026-12-05, taro**: declared done, having played the castle on the build from the-advocate 206750ce and ports eba8e70a.

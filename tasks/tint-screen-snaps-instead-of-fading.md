@@ -2,7 +2,7 @@
 name: "TintScreen snaps instead of fading"
 description: "A TintScreen with a duration changes the screen at once and waits the time out; scenes that fade to night, to black or back to day jump instead"
 type: bug
-status: testing
+status: done
 assignee: taro
 agents: [Calandria]
 author: mulita
@@ -298,3 +298,5 @@ half a frame: 349 frames for 304 ticks against 349.6 allowed.
 For taro to look at: a scene that fades on a heavy map —Klennar's
 lightning, ABL's night on the farm— should fade without the slowdown of
 option 1.
+
+**2026-12-05, taro**: declared done, having played the castle on the build from the-advocate 206750ce and ports eba8e70a.

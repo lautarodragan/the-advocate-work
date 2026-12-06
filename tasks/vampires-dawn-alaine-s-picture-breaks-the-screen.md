@@ -3,7 +3,7 @@ name: "Vampires Dawn: Alaine's picture breaks the screen"
 description: "On Asgarvorstellung (map 17), after the flash and the first message, the screen turns into a field of garbage that looks like broken VRAM; the messages after it are seen right. Likely the `ShowPicture 1, alaine, (0,80)` that comes next"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
@@ -149,3 +149,5 @@ docs `cardon-alaine`; the ports `cardon-alaine` carries only `main`.
 black without Alaine —the draft
 [`vampires-dawn-portraits-do-not-slide-in`](vampires-dawn-portraits-do-not-slide-in.md),
 with three options to choose from—.
+
+**2026-12-05, taro**: declared done, having played the castle on the build from the-advocate 206750ce and ports eba8e70a.
