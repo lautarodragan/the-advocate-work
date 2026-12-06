@@ -3,7 +3,7 @@ name: "ABL's first copies could stop being frozen at 92"
 description: "ABL's [music] effect_slots_of_first_copies = 92 freezes the first round of sample copies as taro heard it on 2026-09-26; every other game has 0, which uses the entries the effects really take. Two ROMs without .msu, 92 against 0, for taro to hear what the SPC700's music gains or loses"
 type: research
 game: abl
-status: queued
+status: doing
 assignee: Hornero
 author: hornero
 agents: [Hornero]
