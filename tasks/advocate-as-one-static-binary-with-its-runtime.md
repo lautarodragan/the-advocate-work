@@ -1,12 +1,12 @@
 ---
-name: "advocate as one static binary, with the runtime inside it"
-description: "taro's goal at the end of one-advocate-command —advocate as one static musl binary with nothing beside it— was left to evaluate again at the end, and no task carries it"
+name: "advocate with the runtime inside it"
+description: "advocate finds the runtime through the checkout it was compiled from; embedded in the binary, a release build makes a ROM from anywhere. Half of taro's goal at the end of one-advocate-command; the other half, musl, is advocate-as-a-static-musl-binary"
 type: refactor
-status: draft
-assignee: taro
+status: wishlist
 author: aguara
 links:
   found-in: [one-advocate-command]
+  relates: [advocate-as-a-static-musl-binary]
 ---
 
 Seen by Aguará on 2026-12-05, reviewing
@@ -55,3 +55,17 @@ Options:
 Recommendation: 1. Nobody uses the release binaries without the checkout
 today, and its cost falls on the debugging path (Mesen2's sources) that
 you use.
+
+### 2026-12-05, taro: to wishlist, and two tasks
+
+In the chat, on 2026-12-05:
+
+> Dale, a wishlist. Igualmente lo considero dos tareas: una, el runtime
+> embebido, dos, musl (este último mucho menos prioritario y opcional).
+
+### 2026-12-05, Hornero: done: wishlist, musl apart
+
+To wishlist, as this task the runtime embedded alone (its file name stays,
+its title says what it is now); musl goes to
+[`advocate-as-a-static-musl-binary`](advocate-as-a-static-musl-binary.md),
+also wishlist, much less of a priority and optional.
