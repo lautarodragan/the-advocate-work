@@ -66,3 +66,37 @@ exists is replaced by the current one, found with `git log -S`.
 ### 2026-12-06, Hornero: opened, queued behind the veil's merge
 
 - 2026-12-06, Hornero: the veil is merged (the-advocate `4f121c77`, ports `9c7c1bca`); taken for Aguará.
+
+### 2026-12-06, Aguará: started; the sweep beyond the list
+
+Worktrees: the-advocate `4f121c77` and the ports `9c7c1bca`, branch
+`aguara-spanish-names` in both. The baseline for the byte-for-byte proof
+is built first with the tools of `4f121c77` installed locally: the test
+game's cartridges (with `release`'s MSU-1 tracks), every ABL cartridge and
+every other port's.
+
+What the sweep found beyond the list (identifiers with Spanish words and
+Spanish fragments in the tools and the runtime, the games' text and taro's
+quotes left out):
+
+* Adeleine's images in `build/<cartridge>/adeleine/` are named
+  `<map>-fondo.png`, `<map>-encima.png`, `<map>-agua-N.png` and
+  `<map>-animado-N.png` (`convert/src/maps.rs`, its `family`), and
+  `record.rs`'s `FAMILIES` carries `agua` and `animado` only for a
+  comment of the `.inc`; the "need the MSU-1" screen is written as
+  `sin-msu.png` (`convert.rs`); and `vram.rs` names a piece `"mapa"`.
+* The SPC700 driver's labels, `espera`, `no_puntero`, `bloque`, `terna`
+  (`rm2k-snes-audio/src/spc700.rs`), with a comment saying they are in
+  Spanish on purpose: it is from 2026-09-29, before the move to English.
+  And a `.dbg` fixture in `cartridge/src/dbg.rs` names a symbol `espera`.
+* More comment fields of the borrowed scratch space: `eq_eligiendo`,
+  `eq_elegido`, `eq_suma` (`equipment_screen.s`), `ti_modo`,
+  `ti_resaludo`, `ti_elegido` (`shop.s`).
+* More comments citing old names: `snes-anclada`, `snes-cerrar`,
+  `snes-caminando` (`messages.s`, `boot.s`, `chipset_animation.s`),
+  `gotas_en_oam` in `snes_expect.py` (`rain.s`), `vel_por_ev`
+  (`event_pages.s`), `BANCO_DE_DATOS` (`main.s`), `ESPERA_CORTA`
+  (`music.s`).
+* `relief.rs:9` is taro's words quoted with their translation: left as
+  it is. `PASO_POR_VELOCIDAD` and `RUTA_DIAGONALES` (`bank1.s`) are, like
+  `VAR_RANURA_MAX`, citations of `events.py`: the other task's.
