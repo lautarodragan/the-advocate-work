@@ -53,6 +53,18 @@ doors and the boot take too long.
 Recommendation: decide it on the card; the emulator says nothing about
 seeks.
 
+### 2026-12-06, taro: go ahead; the card decides later
+
+In the chat, to Hornero's question:
+
+> Es cierto! Olvidé que eso también es importante medirlo en el fxpak.
+> Igualmente, avancemos. Si luego encuentro que es significante, lo
+> veremos sobre esto.
+
+### 2026-12-06, Hornero: kept for the card
+
+Noted: the key stays on for ABL and nothing waits on this. The task stays a draft with taro until they play ABL from the FX Pak with its `.msu` and no tracks; if the doors or the boot are noticeably slow there, option 2 goes to `todo`, and if not, this closes.
+
 ## Log
 
 - 2026-12-06, Hornero: to taro by Hornero when merging: what the doors cost on the card is judged by taro on the FX Pak, by eye and ear.
