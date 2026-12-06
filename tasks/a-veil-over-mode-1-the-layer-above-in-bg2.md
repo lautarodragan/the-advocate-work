@@ -3,10 +3,10 @@ name: "A veil over mode 1: the layer above in BG2"
 description: "36 Vampires Dawn maps have a veil (fog, clouds) in BG2 and go flattened whatever it costs: 30 put more than ABOVE_LOST_MAX on the wrong side of the hero, up to 55,585 pixels, Schauerwald among them. A way with the ground in BG1 at 4 bits, the layer above in BG2 and the veil in BG3 —the veiled way's layout— would draw what goes above the hero to the pixel, at the cost of the ground's colours under the fog"
 type: feature
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: cardon
-agents: [Cardón]
+agents: [Cardón, Hornero]
 links:
   found-in: [what-a-map-does-when-its-planes-do-not-fit]
   relates: [masks-for-the-chipsets-tiles-above-the-hero]
@@ -379,3 +379,13 @@ What no test covers: the tint on a veil over mode 1 —the raw backdrop in
 Schauerwald's map 10 does (seen in the prototype's captures, not in a
 test). `flash_backdrop` on such a map, and a message window over it,
 neither.
+- 2026-12-06, Hornero: merged into the four repos (the-advocate
+  `4f121c77`, ports `9c7c1bca`, docs `8d3047f`). Verified on the merged
+  tree with `advocate` installed from it: crates wally, convert and
+  mapdata; `just test`; `just lint` and `just test-game` with the
+  SoundFont (1575 passed, 52 skipped, 1 xfailed); ports `just build` and
+  `just boot` (234 passed); ABL `just tests` (664 passed, 2 skipped).
+  Delivered with `just deliver` to `/shared/builds/`: only Vampires Dawn
+  was copied, every other game's ROM already there byte for byte. Not
+  covered by any test, for taro to look at playing: the tint on map 10,
+  a screen flash and a message window over those maps. To testing.
