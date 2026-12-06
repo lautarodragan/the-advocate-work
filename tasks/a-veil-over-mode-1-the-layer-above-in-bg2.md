@@ -283,3 +283,99 @@ fog is thick.
 * `flash_backdrop` still flashes the backdrop with the rest; the veil's
   other colours are flashed too, so they stay together. Not captured.
 * No test reaches any of it, as before.
+
+### 2026-12-05, Cardón: opt-in per map, on its way to merge
+
+From the-advocate `206750ce` (merged into `cardon-veil-mode1`, with the
+grey's fix `b8543dc2` kept) and the ports `31bc8e74`. The plan, as built:
+
+* **The choice lives in Wally's request**: `UnderTheVeil` in
+  `request.rs`, `Flattened` by default or `Mode1`, a field of the
+  panorama's budget —left out of the JSON when flattened, so an unasked
+  request is the one it always was—. The ChipSet's masks join it as one
+  more variant. No algorithm: the automatic choice by `ABOVE_LOST_MAX` of
+  the prototype is gone.
+* **The project asks**: `[graphics] veil_over_mode1 = [maps]` in
+  `advocate.toml`, a list only, none when missing.
+* **A listed map that cannot go so stops the build**: no veil, a veil with
+  holes, or a ground or layer above past what the layout leaves.
+* **Its layout is its alone**: `WINDOW_PANORAMA_M1_VEIL` is sent to Wally
+  and chosen by mapdata only for such a map, and such a map gets no other
+  mode-1 layout; otherwise a map that today goes another way could fit in
+  it, and change.
+* **The runtime assembles its part only on a cartridge that has one**:
+  `veil_over_mode1_maps`, emitted by mapdata, gates bit 6, the math on the
+  backdrop and the raw backdrop under the tint, so every other ROM is the
+  one it was.
+* The test game's case: **map 70, the fogwood** (the next free map), the
+  canopy's mist over grass and six trees, the hero arriving under one.
+  New test file `tests/test_veil_over_mode1.py`; no tuple index taken.
+
+Main's ROMs for the byte-for-byte comparison built with the global tools
+in `~/scratch/cardon/veil-ref/` (the ports at `31bc8e74`, every game and
+ABL; the test game at `206750ce`).
+
+### 2026-12-06, Cardón: with nothing listed, every ROM is main's
+
+the-advocate `43074448` (the opt-in, nothing listed anywhere) against main
+`206750ce` with the global tools, the ports at `31bc8e74` both sides: every
+`.sfc` and `.msu` byte for byte equal, 38 of 38 —the nine games of the
+ports' `just build` including Vampires Dawn, ABL's `release`, and the test
+game's `release` and its nine test cartridges—. The comparison in
+`~/scratch/cardon/veil-ref/compare-43074448.txt`.
+
+After it, `0b32cf1d` changes only the converter's log and the
+`picture-as-veil` text for a listed map; `126c213a` adds the test game's
+fogwood, map 70. The guide first left the hero under the middle tree,
+which hid him whole; now right below it, his head under its trunk.
+
+### 2026-12-06, Cardón: the fogwood's goldens, and Schauerwald's own panorama
+
+`a98da655`: the fogwood's four goldens, looked at —the hero right below
+the middle tree, its trunk over the top of his head and not over his
+body—; between the cores only snes9x's sixth bit of green. Seen red with
+main's tools (the test game at `a98da655`, global `advocate`): no
+`VEIL_SELF_FLAG` in the cartridge, and the build listing map 70's veil as
+"in BG2 … the map flattened under it, 930 pixels on the wrong side of the
+hero".
+
+Vampires Dawn's first build with the list stopped: "wally: map 8: asked
+for its veil over mode 1, and it has no veil". Schauerwald has a panorama
+of its own that it covers everywhere, and Wally converts it first with
+that panorama and only then, hidden, under the veil; the check sat where
+the first pass reached it. `9aeae3a2` moves it to the end of
+`draw_converted`, with a Wally case for it seen red first.
+
+### 2026-12-06, Cardón: verified, ready to merge
+
+The-advocate `cardon-veil-mode1` at `4c4ecdb7`, the ports' at `97557153`,
+the book's `cardon-veil-mode1` at `653a719` (main merged); main had not
+moved in the-advocate (`206750ce`) nor in the ports (`31bc8e74`). Run
+with the branch's `.local-tools` (`advocate`):
+
+* ports `just build`: every game built; against main's, every `.sfc` and
+  `.msu` byte for byte equal but Vampires Dawn's, which lists 8 and 10
+  —its log: both "its panorama goes mode1", `cloudsky` in
+  `WINDOW_PANORAMA_M1_VEIL`, 825 tiles of 927 distinct, 13 colours of
+  31; bank 1 still 89 B free—. ABL's `release` equal too.
+* ports `just boot`: red once, `test_vampires_dawn_clouds_over_a_panorama`
+  on map 8, which pinned the clouds as a veil in BG2; now BG3
+  (`97557153`), and its file passes, 10 of 10. The rest, 233 passed.
+  `test_leaving_a_veil_up_leaves_the_map_seen` leaves map 10 with its veil
+  up, so it crosses from a veil over mode 1 now, and passes.
+* ABL `just tests`: 664 passed, 2 skipped.
+* `just test`: 31 passed. `just test-game`: 1575 passed, 52 skipped, 1
+  xfailed, the fogwood's five included.
+* `just lint`: rustfmt asked for four reflows, `c3dd2e39`; then clippy
+  over the tests found Wally's request round trip without the new field,
+  `4c4ecdb7` —a test-only line, which `crate-test wally --test whole_map`
+  had not compiled—. Then green, Goombario included, over the test game's
+  cartridges, `release` assembling the new runtime part. Wally's and the
+  converter's whole crate tests pass. Both commits change no binary's
+  behaviour, so the suites above, run at `9aeae3a2`'s `advocate`, hold.
+
+What no test covers: the tint on a veil over mode 1 —the raw backdrop in
+`apply_tint`— runs only where a map tints, which the fogwood does not;
+Schauerwald's map 10 does (seen in the prototype's captures, not in a
+test). `flash_backdrop` on such a map, and a message window over it,
+neither.
