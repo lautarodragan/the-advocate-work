@@ -9,6 +9,7 @@ agents: [cardon, calandria]
 author: calandria
 links:
   found-in: [where-mapdata-and-convert-could-be-shorter]
+  found: [screens-keeps-its-own-cgram-word]
 ---
 
 Seen by Calandria on 2026-11-23, reading `rm2k-snes/mapdata` at the-advocate

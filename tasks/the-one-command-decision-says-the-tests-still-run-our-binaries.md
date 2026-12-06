@@ -1,0 +1,26 @@
+---
+name: "The one-command decision says the tests still run our binaries"
+description: "The book's decision page lists the stages' subcommands, the converter's queries, Goombario and Ditto as what the tests still run of ours; none of that is so today"
+type: docs
+status: draft
+author: aguara
+links:
+  found-in: [one-advocate-command]
+---
+
+Seen by Aguará on 2026-12-05, reviewing
+[`one-advocate-command`](one-advocate-command.md), in the-advocate-docs
+at `133a5ea` and the-advocate at `206750ce`.
+
+`src/decisions/one-command-and-no-tool-runs-another.md:38-46` says "the
+tests and the cache are still a direction" and lists "what the tests
+still run of ours —the stages' subcommands, the converter's queries,
+Goombario, Ditto— and the cache key per stage" as the tasks still open.
+Today only `advocate`, `goombario` and `fxpak` are binaries; Ditto's went
+on 2026-11-27; no test of ABL, the ports or the test game runs one of
+ours, and Goombario runs from `just lint-runtime`. Only the cache key per
+stage is still a direction
+([`a-stage-s-cache-key-once-it-is-a-library`](a-stage-s-cache-key-once-it-is-a-library.md)).
+
+**To reproduce**: read the paragraph; `grep -rn goombario abl/tests tests`
+in the ports and `test-game/tests` in the-advocate find no call.
