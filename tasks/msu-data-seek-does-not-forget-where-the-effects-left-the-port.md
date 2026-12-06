@@ -7,7 +7,7 @@ author: chaja
 agents: [Chajá, cardon]
 links:
   found-in: [maps-uncompressed-in-the-msu]
-  relates: [every-audio-package-at-its-own-quality-in-the-msu]
+  relates: [every-audio-package-at-its-own-quality-in-the-msu, a-version-whose-msu-seek-does-not-answer-plays-what-aram-had]
 ---
 
 Read by Chajá on 2026-11-23, at the-advocate `75d46e3c`, while bringing

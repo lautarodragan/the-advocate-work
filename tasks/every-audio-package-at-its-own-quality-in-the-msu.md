@@ -9,6 +9,7 @@ author: taro
 agents: [Hornero, Chajá]
 links:
   relates: [abl-s-first-copies-could-stop-being-frozen-at-92, msu-sound-effects-each-at-its-own-rate-and-only-those-that-coexist, vampires-dawn-loads-spend-seconds-on-effects-from-the-msu, maps-uncompressed-in-the-msu, msu-data-seek-does-not-forget-where-the-effects-left-the-port]
+  found: [a-version-whose-msu-seek-does-not-answer-plays-what-aram-had, doors-with-each-package-s-own-samples-take-longer, each-package-s-own-samples-share-its-room-evenly-and-some-songs-lose, the-pitch-of-a-sample-version-by-shifts-is-not-tested]
 ---
 
 taro, on 2026-12-06, in the chat, after the measurement of
@@ -99,3 +100,127 @@ At the-advocate `1e15d00f` and the ports `e36e439c`.
 ## Log
 
 - 2026-12-06, Hornero: opened from taro's words; taken for Chajá.
+
+### 2026-12-06, Chajá: the design —the directory numbers stay, the version and the pitch move—
+
+Branches `chaja-msu-samples` in the-advocate (from `1e15d00f`) and the
+ports (from `e36e439c`).
+
+**How a stream reaches a sample.** The stream writes no SRCN of its own:
+each note is an index into the song's rows of `music_sounds`, six bytes
+—pitch low and high, SRCN, ADSR1, ADSR2, release GAIN—, and the pitch is
+`pitch_for(note, root, rate)` of the bank's version. A bend
+(`ev_set_pitch`) writes a raw pitch from the stream, made with the same
+rate. So "dynamic indices" are two things: which bytes are behind an
+SRCN, and what pitch plays them.
+
+**What was chosen: the SRCN stays the bank's, and what each entry holds
+is a version.** Renumbering the directory per package would mean a sound
+table and a stream per package —the streams are most of the ROM's
+music—. Instead:
+
+* the converter (`versions.rs` in rm2k-snes-audio) allocates each ROM
+  package's music alone, with `bank::allocate` over its constraints —its
+  songs with its sound effects, each exit song alone, each separate song
+  with the sound effects—, and the budgets go by 24 steps per octave so
+  that two packages near each other land on the same bytes and a door
+  between them keeps the entry. A version equal to the bank's is the
+  bank's (vid 0, from the ROM); the rest are numbered per entry.
+* each package's versions go to the `.msu` together, in directory order,
+  one entry of the `.msu` per package (so the signature covers them):
+  one seek per package, and the gaps of what a door keeps are read
+  through rather than sought over, up to 8 KB.
+* the ROM keeps, per music entry, which version is in ARAM (`FAR_VID`, a
+  byte, in the unused gap of `FAR_MUSIC`: far RAM had 65 bytes) and per
+  version its rate over the bank's in 4.12 fixed point (`msv_factor`).
+  `sample_row` gives the version's row of `sample_table`, so every length
+  and loop the package code reads is the version's; and `note_sound` and
+  `ev_set_pitch` multiply the pitch by the factor of the version in ARAM,
+  inside the IRQ, with the PPU's multiplier —by shifts while a big
+  picture zooms, as `mpym`—. A song that goes on through a door keeps
+  its samples, its versions and so its pitch.
+* `msv_prepare`, at the first package, turns it on only with this
+  cartridge's `.msu` and track `MSV_PROBE` missing from the card; then
+  `msu_start` and `song_per_msu` say no track, and the sound effects come
+  from the ROM (`MSU_SE` 2): the `.msu`'s were made for an ARAM without
+  music.
+* behind `[music] samples_per_package_in_msu` (and `--msu-versions` per
+  cartridge); everything under `.ifdef MSU_VERSIONS`.
+
+First build of ABL `release` with the key on: 342 versions (837 KB
+distinct); the `.msu` goes from 9,541,888 to 12,404,480 bytes; it links,
+with one free data bank fewer. Pitch checked on map 26 against the same
+ROM without the `.msu`: every pitch the shadow holds is the bank's times
+the factor, and the chroma of 900 frames of `KSSMKEND` lines up at 0
+semitones.
+
+### 2026-12-06, Chajá: with the key off, every ROM and `.msu` is today's
+
+Built before and after with the key off, the after with this branch's
+tools (`just install-local .local-tools advocate`), the before with the
+global ones (`1e15d00f`):
+
+* ABL `release`: `abl.sfc` `db71a4f2…` and `abl.msu` `c627fe6c…`, both
+  equal.
+* the test game, all ten cartridges that were there (twenty files, `.sfc`
+  and `.msu`): equal; the eleventh, `test-msu-versions`, is new.
+* the ports' `just build`, the eight other games' `release` (sixteen
+  files): equal.
+
+Everything in the runtime is under `.ifdef MSU_VERSIONS`, which only
+`musicdata.inc` defines and only with the key; the new file,
+`runtime/msu_versions.s`, assembles to nothing without it.
+
+A red found by its own test: `stepped` was not idempotent —the bytes of a
+step are rounded down, so the logarithm of a step's bytes landed a hair
+past it and stepping a stepped budget went one step lower—. Fixed by
+walking back while the previous step fits (`step_of` in `versions.rs`).
+
+### 2026-12-06, Chajá: measured on ABL, the test game's case, and the build to listen to
+
+The branches, `chaja-msu-samples` in each repo, from the-advocate
+`1e15d00f`, the ports `e36e439c` and the book `84d1145`:
+
+* the-advocate: `e0c30083` the converter, `36da0dce` the runtime,
+  `5e6839bf` the test game's `test-msu-versions` and its
+  `tests/test_msu_versions.py`.
+* the ports: `e09c0013` turns `samples_per_package_in_msu` on for ABL,
+  `0e543524` turns it off again: the branch merges with ABL as it was.
+* the book: `c3975c8`, `internals/audio.md`, `internals/the-msu-file.md`
+  and the research
+  [Each package at its own quality, in the `.msu`](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-06-each-package-at-its-own-quality-in-the-msu.html),
+  with every number.
+
+**What it gave on ABL's `release`** (e09c0013): the `.msu` 9,541,888 →
+12,404,992 B (341 versions, 831,276 B distinct); the last free data bank,
+bank 0 −59 B, bank 1 −24 B, `FAR2` −875 B, far RAM nothing. Per (song,
+entry), mean 15.9 kHz today against 19.7 in the worst package of each,
+20.9 over every (package, song, entry); the floor 5.9 → 6.3. 432 go up,
+340 stay, 127 go down. Doors 0 to 67 frames longer in snes9x, the boot
+some 60. The 1056 (package, version) of the `.msu` read back as the
+versions; the shadow's pitches are the bank's times the factors.
+
+**The test game's case** goes red without the pitch scaling —the pitch
+test, and the notes resemble the bank's by −0.01—; green with it, on
+snes9x and bsnes. It compares notes, not the envelope: with the versions
+the bandstand's envelopes resembled each other by 0.65 and their notes by
+0.998, since every sample is at another rate. Two traps on the way: snes9x
+mixes at 44100 with MSU-1 and at 32040 without, and the song may start a
+second later with the versions.
+
+**The build**: `/shared/builds/abl-msu-samples/`, `abl.sfc`, `abl.msu`,
+`abl.sfc.dbg` and `runtime/`, **no tracks**; its README says which maps and
+songs to listen to against `/shared/builds/abl/` without `.msu`.
+
+**Mergeable**: yes, off by default; with it off every ROM and `.msu` is
+today's (above). Whether ABL or another game turns it on is taro's: it
+costs ABL its last data bank, gives nothing with tracks, and the FX Pak's
+seeks are not measured.
+
+Drafts: [`each-package-s-own-samples-share-its-room-evenly-and-some-songs-lose`](each-package-s-own-samples-share-its-room-evenly-and-some-songs-lose.md),
+[`doors-with-each-package-s-own-samples-take-longer`](doors-with-each-package-s-own-samples-take-longer.md),
+[`a-version-whose-msu-seek-does-not-answer-plays-what-aram-had`](a-version-whose-msu-seek-does-not-answer-plays-what-aram-had.md),
+[`the-pitch-of-a-sample-version-by-shifts-is-not-tested`](the-pitch-of-a-sample-version-by-shifts-is-not-tested.md).
+`msu_data_seek` now forgets where the effects left the port, but only under
+the key: [`msu-data-seek-does-not-forget-where-the-effects-left-the-port`](msu-data-seek-does-not-forget-where-the-effects-left-the-port.md)
+is still open for every other cartridge.

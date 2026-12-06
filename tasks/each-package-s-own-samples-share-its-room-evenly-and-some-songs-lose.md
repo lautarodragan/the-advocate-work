@@ -1,0 +1,37 @@
+---
+name: "Each package's own samples share its room evenly, and some songs lose against the bank"
+description: "With samples_per_package_in_msu, a package's music is allocated alone by progressive filling, which shares the room evenly among its samples; today's bank gives its spare room in two rounds of copies to the samples that lose the most, so 127 of ABL's 899 (song, entry) go down in their worst package —brcklayr in package 217, 23.3 to 13.3 kHz on one sample—"
+type: improvement
+status: draft
+author: chaja
+agents: [Chajá]
+links:
+  found-in: [every-audio-package-at-its-own-quality-in-the-msu]
+---
+
+Found by Chajá on 2026-12-06, doing
+[`every-audio-package-at-its-own-quality-in-the-msu`](every-audio-package-at-its-own-quality-in-the-msu.md),
+at the-advocate `5e6839bf` and the ports `e09c0013` (branch
+`chaja-msu-samples` in both), on ABL's `release` with the key on. The
+measurements are in the book's
+[Each package at its own quality, in the `.msu`](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-06-each-package-at-its-own-quality-in-the-msu.html).
+
+**What it measured**: of the 899 (song, directory entry) of ABL, in the
+package where each sounds worst, 432 go up against today's bank, 340 stay
+and 127 go down. The worst: `brcklayr` in package 217, one sample 23.3 →
+13.3 kHz, three more of its samples 22.x → 14.x; `hzstream` 24.1 → 16.1 on
+one sample in Talan's Pad (7), 16.1 → 15.6 on average there, while in the
+Trash Dump (12) and the Delcentric Factory (17) it goes to 22.2.
+
+**Why**: `versions::plan` in rm2k-snes-audio allocates each package with
+`bank::allocate`, the progressive filling over each sample's fraction of
+its native size, which spreads a tight package's room evenly. The bank
+does that and then gives its spare room in the two rounds of first copies
+to the samples that lose the most heard (`effect_slots_of_first_copies`
+for ABL); a package alone has no such round.
+
+**What could be done**: a second round per package, as the bank's copies
+—what is left after the progressive filling, to the samples that lose the
+most heard—; or never below the bank's rate where the bank's version
+fits in the package. Either changes what is heard, which is why it is a
+draft: taro listens to the build first.
