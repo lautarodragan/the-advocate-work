@@ -3,9 +3,10 @@ name: "Vampires Dawn: Klennar and Asgars Schloss lag"
 description: "Before the decorative events, Klennar already lagged a lot while it rained, and noticeably without rain; Asgars Schloss adds a panorama to the same mix. Where their frames go"
 type: research
 game: vampires-dawn
-status: todo
+status: doing
+assignee: Cardón
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Cardón]
 links:
   relates: [vampires-dawn-decorative-events-add-lag]
 ---
@@ -277,3 +278,8 @@ At taro's request, to tell which change added Klennar's lag of its own:
 `/shared/builds/vampires-dawn-before-baked-groups/` (the-advocate
 `e543d52e`, ports `1c60d9a2`, sha `a8097f4d`), each built with its own
 checkout's tools. Regen runs in both.
+
+### 2026-12-06, Hornero: taken for Cardón
+
+At taro's request. Cardón measured Regen's state for the setting's task;
+this continues from there.
