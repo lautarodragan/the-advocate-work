@@ -41,6 +41,42 @@ it):
 If done, it is a divergence of its own in the book, saying which events
 it covers.
 
+## Comments
+
+### 2026-12-06, taro: once per step, or a buffer of randoms
+
+In the chat, on 2026-12-06:
+
+> es más, ahora que lo pienso, deberíamos poder evaluar a los eventos que
+> solo caminan y hablan menos de una vez por segundo. podríamos
+> evaluarlos una vez por paso/tile para la caminata, o menos si
+> precalculamos un buffer de randoms
+
+### 2026-12-06, Hornero: what Cardón's numbers say about it
+
+From the research's table for Shannar (`move_events` 0.38 frames a tick):
+
+* **The step is already decided once per step**: `cell_allowed` runs
+  1.1 times a tick among the 8 walkers that have a slot —each decides
+  every ~7 ticks—, 0.18 frames. What it costs is not the random number
+  but the passability: `pass_with_event`, twice over the rows, and
+  `cell_blocked`. That depends on where the hero and the others are when
+  the step starts, so a buffer of randoms would not save it; the two
+  passes over the rows are
+  [`a-walker-s-step-searches-the-rows-twice`](a-walker-s-step-searches-the-rows-twice.md).
+* **What runs every tick between steps** is `refresh_npc`, 0.12, and the
+  rest of `ev_route_frame`, ~0.05: that is where "once per step" would
+  apply —a walker mid-step only advances its pixel, and one standing
+  still is not visited until its wait ends—.
+* **Off screen gives little on Shannar**: 34 of its 47 villagers are on
+  screen.
+* **The big cost is drawing them**: `build_oam`, 0.78, rebuilt every tick
+  for every row. The same idea applies there: a villager that did not
+  move or change pose keeps its sprites from the last tick.
+
+So this task's first step is the profiler on `refresh_npc` and
+`build_oam`, to see what of each is per tick and could be per step.
+
 ## Log
 
 - 2026-12-06, Hornero: opened in `todo` at taro's word.
