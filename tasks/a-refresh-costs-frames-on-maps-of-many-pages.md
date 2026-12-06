@@ -7,7 +7,7 @@ agents: [cardon]
 author: aguara
 links:
   found-in: [frozen-world-the-battle-maps-lag]
-  relates: [abl-lazer-teeth-s-rock-lags]
+  relates: [abl-lazer-teeth-s-rock-lags, a-common-event-s-variable-write-refreshes-pages-no-one-looks-at, a-refresh-hides-again-rows-that-are-already-hidden, walkers-without-a-slot-ask-for-one-on-every-refresh]
 ---
 
 Seen by Aguará on 2026-10-17, measuring
@@ -67,3 +67,20 @@ Seen again by Aguará on 2026-11-17, in
 map 11 (84 events) a refresh is ~155 lines, and with the frame already
 ~200 lines full there it loses one frame each time —a lamp's switch, the
 PC's, and variable 4 at each round of the stones' engine—.
+
+### 2026-12-06, Cardón: seen again, on Vampires Dawn
+
+Measured in
+[`vampires-dawn-klennar-and-asgars-schloss-lag`](vampires-dawn-klennar-and-asgars-schloss-lag.md),
+the-advocate `ecc54b43`, on Mesen2 with a sampling profiler: a refresh
+costs 1.34–1.40 frames on map 28 (328 events, 385 pages) and 1.28 on map
+15 (104 events, 128 pages). `pick_pages` is 0.67 and 0.48 of it: its own
+walk over every page 0.33 and 0.26, `read_page_head` 0.26 (89 calls) and
+0.22 (78), `conditions_ok` 0.14 and 0.09. `apply_pages`' own walk over
+every event is another 0.19–0.20. The rest of `apply_pages` went to two
+drafts of their own,
+[`a-refresh-hides-again-rows-that-are-already-hidden`](a-refresh-hides-again-rows-that-are-already-hidden.md)
+and
+[`walkers-without-a-slot-ask-for-one-on-every-refresh`](walkers-without-a-slot-ask-for-one-on-every-refresh.md),
+and what asks for the refresh every frame there to
+[`a-common-event-s-variable-write-refreshes-pages-no-one-looks-at`](a-common-event-s-variable-write-refreshes-pages-no-one-looks-at.md).

@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: huron
 agents: [Hurón]
+links:
+  relates: [the-wrap-fold-runs-on-maps-that-do-not-loop]
 ---
 
 Opened by Hurón on 2026-10-19, from the research
