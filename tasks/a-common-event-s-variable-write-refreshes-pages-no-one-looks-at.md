@@ -3,8 +3,10 @@ name: "A common event's variable write refreshes pages no one looks at"
 description: "Common events are compiled without a map, so every variable they write asks for the page refresh: Vampires Dawn's Regen writes variable 7, which no page of the game looks at, every frame, and Asgars Schloss runs at 2.91 frames per tick instead of 1.00"
 type: optimization
 game: vampires-dawn
-status: todo
+status: doing
+assignee: Cardón
 author: cardon
+agents: [Cardón]
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
   relates: [a-refresh-costs-frames-on-maps-of-many-pages, a-parallel-common-events-write-refreshes-pages-a-frame-late, a-refresh-of-many-events-split-across-ticks]
@@ -51,3 +53,5 @@ then any map: `refresh` goes up every frame.
 ## Log
 
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured (map 28 in Regen's heavy state from 2.91 to 1.00 frames a tick), nothing seen changes, and it goes towards RM2k, which does not refresh for it. The first cut is the set of variables any map's page looks at, for the whole game: it over-refreshes on maps that do not look, never under; per map can come after, if measured to matter.
+
+- 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).

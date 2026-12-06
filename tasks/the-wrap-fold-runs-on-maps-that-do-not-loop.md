@@ -3,8 +3,10 @@ name: "The wrap fold runs on maps that do not loop"
 description: "In a cartridge with looping maps, every drawn row calls wrap_fold_x and wrap_fold_y on every frame, which look at WRAP_ON inside: on Vampires Dawn's Shannar, a map that does not loop, 159 calls a frame and 0.15 frames of its 1.32"
 type: optimization
 game: vampires-dawn
-status: todo
+status: doing
+assignee: Cardón
 author: cardon
+agents: [Cardón]
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
   relates: [maps-that-wrap-around]
@@ -45,3 +47,5 @@ that does.
 ## Log
 
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: nothing seen changes; the bytes it adds to bank 0 are measured when done.
+
+- 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).

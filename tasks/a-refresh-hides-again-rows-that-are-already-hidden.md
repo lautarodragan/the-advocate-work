@@ -3,8 +3,10 @@ name: "A refresh hides again rows that are already hidden"
 description: "Every page refresh hides, one linear row search each, the events that have no page or were erased, even when nothing changed for them: about ten a refresh on Vampires Dawn's map 28, 0.34–0.37 frames of a refresh's 1.4"
 type: optimization
 game: vampires-dawn
-status: todo
+status: doing
+assignee: Cardón
 author: cardon
+agents: [Cardón]
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
   relates: [a-refresh-costs-frames-on-maps-of-many-pages]
@@ -44,3 +46,5 @@ map 28, or switch 34 on and variable 5 at 0.
 ## Log
 
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: nothing seen changes, and the task says where it breaks.
+
+- 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).

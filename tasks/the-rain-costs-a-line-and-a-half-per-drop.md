@@ -3,8 +3,10 @@ name: "The rain costs a line and a half per drop"
 description: "Strong rain, 75 drops, costs 0.44 frames a tick between rain_oam and rain_tick: on Vampires Dawn's Asgars Schloss it takes the tick from 0.63 frames of work to 1.08, and the map to 1.95 frames per tick"
 type: optimization
 game: vampires-dawn
-status: todo
+status: doing
+assignee: Cardón
 author: cardon
+agents: [Cardón]
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
 ---
@@ -47,3 +49,5 @@ the seed.
 ## Log
 
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: the drops and their order stay RM2k's.
+
+- 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).

@@ -2,9 +2,10 @@
 name: "A refresh of many events split across ticks"
 description: "taro's idea: on a map where a refresh still has too many events to look at after the per-switch table, look at them in batches, one batch per tick. Up to a tick late for some events, against RM2k's one refresh a frame: a divergence, small, to measure after the table"
 type: improvement
-status: todo
+status: doing
+assignee: Cardón
 author: taro
-agents: [Hornero]
+agents: [Hornero, Cardón]
 links:
   relates: [a-refresh-costs-frames-on-maps-of-many-pages, a-common-event-s-variable-write-refreshes-pages-no-one-looks-at, vampires-dawn-klennar-and-asgars-schloss-lag]
 ---
@@ -51,3 +52,5 @@ If done, it is a divergence of its own in the book.
 
 - 2026-12-06, Hornero: opened in `todo` at taro's word, after the
   per-switch table.
+
+- 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).

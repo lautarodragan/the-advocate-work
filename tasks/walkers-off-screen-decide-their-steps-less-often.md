@@ -2,9 +2,10 @@
 name: "Walkers off screen decide their steps less often"
 description: "taro's idea: an event that only walks the map —random or a repeated route— decides its steps less often while it is off screen plus a small margin. RM2k moves every event every frame: a divergence nobody sees, as long as what waits on a move or touches the hero is left out"
 type: improvement
-status: todo
+status: doing
+assignee: Cardón
 author: taro
-agents: [Hornero]
+agents: [Hornero, Cardón]
 links:
   relates: [a-walker-s-step-searches-the-rows-twice, vampires-dawn-klennar-and-asgars-schloss-lag]
 ---
@@ -80,3 +81,5 @@ So this task's first step is the profiler on `refresh_npc` and
 ## Log
 
 - 2026-12-06, Hornero: opened in `todo` at taro's word.
+
+- 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).

@@ -2,8 +2,10 @@
 name: "The Mesen2 profiler could sample every routine"
 description: "harness/mesen2.py's --watch only times the routines it is told, from one to the next; watching every byte of the code segments and charging each scanline to the instruction that crossed it gives every routine's own and inclusive time, with no list to keep"
 type: tooling
-status: todo
+status: doing
+assignee: Cardón
 author: cardon
+agents: [Cardón]
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
 ---
@@ -65,3 +67,5 @@ Done: to `todo`, as a recipe in the ports.
 - 2026-12-06, Hornero: promoted to `todo` at taro's word: option 1, a
   recipe in the ports over `games.py`'s sessions, with its tests; the
   script is `~/scratch/cardon/vd-lag/prof.py`.
+
+- 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).

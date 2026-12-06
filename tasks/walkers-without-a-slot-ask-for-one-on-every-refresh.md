@@ -3,8 +3,10 @@ name: "Walkers without a slot ask for one on every refresh"
 description: "In a town of villagers walking by a type, the ones left without a move route slot ask for one again on every page refresh, counting the free slots over the whole table and then looking for their own: 0.29 frames of Shannar's 1.28-frame refresh"
 type: optimization
 game: vampires-dawn
-status: todo
+status: doing
+assignee: Cardón
 author: cardon
+agents: [Cardón]
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
   relates: [a-refresh-costs-frames-on-maps-of-many-pages]
@@ -45,3 +47,5 @@ map 15.
 ## Log
 
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: nothing seen changes, and the task says where it breaks.
+
+- 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
