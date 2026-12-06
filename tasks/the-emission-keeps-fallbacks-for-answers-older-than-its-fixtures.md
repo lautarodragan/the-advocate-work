@@ -11,6 +11,7 @@ links:
   found-in: [where-mapdata-and-convert-could-be-shorter]
   blocks: [the-emission-reads-the-screens-answer-and-the-battle-model-by-name]
   part-of: [the-stages-speak-json-nobody-types]
+  found: [the-requests-still-document-and-accept-requests-older-than-the-binary]
 ---
 
 Seen by Calandria on 2026-11-23, reading `rm2k-snes/mapdata` at the-advocate

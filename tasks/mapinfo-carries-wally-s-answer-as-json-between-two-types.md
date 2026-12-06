@@ -10,7 +10,7 @@ agents: [calandria]
 links:
   found-in: [the-stages-speak-json-nobody-types]
   part-of: [the-stages-speak-json-nobody-types]
-  found: [the-emission-s-request-still-takes-seven-pieces-through-json]
+  found: [the-emission-s-request-still-takes-seven-pieces-through-json, mapdata-s-bank-all-is-only-read-from-its-own-fixtures]
 ---
 
 Seen by Calandria on 2026-11-24, merging main —Aguará's B4— into her

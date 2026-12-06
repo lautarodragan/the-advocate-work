@@ -9,6 +9,7 @@ agents: [calandria]
 author: taro
 links:
   relates: [ditto-becomes-advocate-import, advocate-reset-autotiles]
+  found: [ditto-s-grid-is-public-for-a-caller-that-went]
 ---
 
 **Why**: the format was meant to make maps easy to write by hand or by

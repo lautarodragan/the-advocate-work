@@ -1,0 +1,28 @@
+---
+name: "screens keeps its own cgram_word"
+description: "`message_window.rs` in rm2k-snes-screens still writes a colour-memory word by hand, though screens already depends on Voodoo, whose `cgram_word` mapdata now uses"
+type: refactor
+status: draft
+author: aguara
+links:
+  found-in: [mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code]
+---
+
+Seen by Aguará on 2026-12-05, reviewing
+[`mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code`](mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code.md),
+in the-advocate at `206750ce`.
+
+That task left mapdata on Voodoo's `pack_tile` and `cgram_word`, and said of
+the third copy: "The `cgram_word` of screens' `message_window.rs` stays,
+outside the two crates (screens already depends on Voodoo: it is a two-line
+follow-up if wanted)". Nothing carries that follow-up.
+
+**Where**: `rm2k-snes/screens/src/message_window.rs:968-971`, `pub fn
+cgram_word(c: Color) -> u16`, the same `0BBB BBGG GGGR RRRR` as
+`snes/voodoo/src/color.rs:34`; `rm2k-snes/screens/Cargo.toml:21` already
+names `voodoo`.
+
+**To reproduce**: `rg 'fn cgram_word' rm2k-snes snes`: three definitions,
+one of them mapdata's two-line wrapper of Voodoo's.
+
+Nothing seen changes; every ROM byte for byte is the check.
