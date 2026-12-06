@@ -232,3 +232,45 @@ is still open for every other cartridge.
   the merged tree was green but for ABL's suite: four cases of
   `test_msu_data.py` hang after `go_to_map` with the `.msu` beside the ROM,
   on both cores, and the index test counts no versions. Back to Chajá.
+
+### 2026-12-06, Chajá: ABL's "hang" with the key on is the harness, twice; fixed there
+
+Branch `chaja-msu-versions-hang` in the ports, from `ac4328c6` with
+`hornero-abl-msu-versions-on` merged (`7a731dee`, the key on): `71f7d744`
+the harness, `91e667f1` the index test. Nothing in the-advocate: the ROM
+does not hang.
+
+**The title.** On Mesen2's trace of ABL's `release` with its `.msu` and no
+tracks, `title_screen` starts at frame 110 and `title_loop` at 201; with
+the bank, 93 and 104. In between, the title's song uploads its versions
+from the `.msu`: the boot's package has its own versions and the title's
+song others, so they go up again. The harness pressed at `BOOT_FRAMES` +
+30 = 120, inside that upload, and the press was lost: the game stayed on
+the title, and `go_to_map` never saw a tick. Now the harness holds Y
+through the headroom and presses once `pad` shows it (only `read_pad`
+writes it, and the title does nothing with Y); with the bank the loop is
+there within the headroom and the press lands on the same frame as before.
+
+**The world's battle.** Then two more cases opened the world's battle on
+(50, 37) instead of (71, 29): `go_to_map` wrote the cell while the new
+game's `enter_map` of the first map was still uploading its versions,
+before it reads where to put the hero; that load consumed the cell, and
+the door used the record's. Now, when the ROM took the versions —`MSV_ON`
+at 1—, the door waits for the loop to turn once. Waiting always moved
+every door after a title by four frames, and nine goldens (five panorama
+arrivals, three scenes) drew another frame of their animation: hence
+only then.
+
+**The index test** counts the packages' runs from the ROM's `msv_pkg`
+(nonzero starts) and checks they are the index's last entries.
+
+ABL's `just tests`: 664 passed with the key on; and with it off (built
+locally, not committed) 664 passed, `abl.sfc` `db71a4f2…` and `abl.msu`
+`c627fe6c…`, today's.
+
+**Why not in a real game**: nobody writes the hero's cell from outside,
+and a player presses after seeing the title. But what the first case
+showed is real: with the versions, the title is on screen, silent and deaf
+to the pad for some 90 frames (1.5 s) while its song goes up. A press
+then is lost; the player presses again. That belongs with
+[`doors-with-each-package-s-own-samples-take-longer`](doors-with-each-package-s-own-samples-take-longer.md).

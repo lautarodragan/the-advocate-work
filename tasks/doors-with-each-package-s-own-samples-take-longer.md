@@ -65,6 +65,18 @@ In the chat, to Hornero's question:
 
 Noted: the key stays on for ABL and nothing waits on this. The task stays a draft with taro until they play ABL from the FX Pak with its `.msu` and no tracks; if the doors or the boot are noticeably slow there, option 2 goes to `todo`, and if not, this closes.
 
+### 2026-12-06, Chajá: the title, deaf for 1.5 s
+
+With ABL's key on, its `.msu` and no tracks, the title screen is drawn at
+frame 110 from the reset and its loop starts reading the pad at 201: the
+title's song uploads its versions from the `.msu` in between, because the
+boot's package has other versions of the same samples. For those 90 frames
+the title is on screen and silent, and a press is lost. With the bank,
+93 and 104. Measured on Mesen2's trace of `release` at the-advocate
+`ecc54b43` and the ports `7a731dee`. Preloading the title song's versions
+with the boot's package, or reading the pad while uploading, would close
+it.
+
 ## Log
 
 - 2026-12-06, Hornero: to taro by Hornero when merging: what the doors cost on the card is judged by taro on the FX Pak, by eye and ear.
