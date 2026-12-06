@@ -3,8 +3,8 @@ name: "Every audio package at its own quality in the .msu"
 description: "A ROM with its .msu and without the .pcm tracks: the SPC700 plays the music, and each package —map, battle, scene— uploads from the .msu its own version of its music's samples, at the best rate its ARAM allows, instead of the cartridge's single bank with its copies and their two rounds. A research with an experiment, potentially mergeable"
 type: research
 game: abl
-status: doing
-assignee: Chajá
+status: testing
+assignee: taro
 author: taro
 agents: [Hornero, Chajá]
 links:
@@ -274,3 +274,13 @@ showed is real: with the versions, the title is on screen, silent and deaf
 to the pad for some 90 frames (1.5 s) while its song goes up. A press
 then is lost; the player presses again. That belongs with
 [`doors-with-each-package-s-own-samples-take-longer`](doors-with-each-package-s-own-samples-take-longer.md).
+
+- 2026-12-06, Hornero: merged Chajá's harness waits (ports `bbfb62b3`,
+  with the key on for ABL). Verified on merged `main`: ABL's `just tests`
+  with the key on, 664 passed, 2 skipped; the rest of the chain —crates,
+  `just test`, lint, test game 1581, ports build and boot 234— ran on the
+  same tools before, and this merge touched only ABL's harness, a test
+  and its `advocate.toml`. To testing: taro listens on the FX Pak. Not
+  covered by any test: the FX Pak's seeks, the pitch by shifts (todo),
+  an unanswered seek (draft); the title's ~90 frames without music or pad
+  with the versions are in the doors draft.
