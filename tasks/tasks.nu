@@ -491,6 +491,47 @@ def check_prose_links [tasks: list, status: string, docs?: string] {
 }
 
 # Pick a task with a fuzzy filter and open it in $EDITOR.
+# What taro has to look at or listen to, in `/shared` (AGENTS.md, "Sub-agents"):
+# each folder of `captures/` and `audio/` has a `README.md` whose
+# frontmatter names its `tasks`, the commits it was made from and the
+# date. This lists the folders whose tasks are all closed —`done` or
+# `cancelled`—, which can be deleted once taro has looked at them; those
+# without that frontmatter; and those that name a task that does not
+# exist. The builds' `README.md`, which `just deliver` writes, are checked
+# for the last two only: a build is overwritten, never deleted.
+def "main shared" [
+  --dir: string = "/shared"  # where the captures, the audio and the builds are
+] {
+  let statuses = all_tasks | reduce -f {} { |t, acc| $acc | insert $t.id $t.status }
+  let folders = ["captures" "audio" "builds"] | each { |kind|
+    let base = $dir | path join $kind
+    if ($base | path exists) {
+      ls $base | where type == dir | get name | each { |d| {kind: $kind, dir: $d} }
+    } else { [] }
+  } | flatten
+  let read = $folders | each { |f|
+    let readme = $f.dir | path join README.md
+    let yml = if ($readme | path exists) {
+      open --raw $readme | parse --regex '(?s)\A---\n(?<y>.*?)\n---\n' | get -o 0.y
+    } else { null }
+    let meta = if ($yml | is-not-empty) { try { $yml | from yml } catch { null } } else { null }
+    let tasks = $meta | get -o tasks | default [] | append [] | each { into string }
+    let missing = $tasks | where { |t| not ($t in $statuses) }
+    let closed = ($tasks | is-not-empty) and ($missing | is-empty) and ($tasks | all { |t| ($statuses | get $t) in [done cancelled] })
+    $f | insert tasks $tasks | insert missing $missing | insert no_meta ($meta == null or ($tasks | is-empty)) | insert closed $closed
+  }
+  let deletable = $read | where { $in.closed and $in.kind != "builds" }
+  let no_meta = $read | where no_meta
+  let broken = $read | where { $in.missing | is-not-empty }
+  print $"(ansi green)Their tasks all closed: they can go once taro has looked at them(ansi reset)"
+  $deletable | each { |f| print $"  ($f.dir)  ($f.tasks | str join ' ')" }
+  print $"(ansi green)Without a README.md naming its tasks(ansi reset)"
+  $no_meta | each { |f| print $"  ($f.dir)" }
+  print $"(ansi green)Naming a task that does not exist(ansi reset)"
+  $broken | each { |f| print $"  ($f.dir)  ($f.missing | str join ' ')" }
+  ();
+}
+
 def "main open" [
   --status (-s): string = "*"
 ] {

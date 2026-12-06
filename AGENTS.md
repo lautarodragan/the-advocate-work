@@ -541,10 +541,13 @@ fixed when merging, before pushing.
 What always has to be done:
 
 * **Bring the builds to `/shared`, with `just deliver "<what to look
-  at>"`, from the ports**: ABL's from `abl/`, to `/shared/builds/abl/`; the
-  other games from the root of the ports, all at once, each to
-  `/shared/builds/<game>/`. The text goes to the `README.txt`, with the two
-  commits: what changed, what to look at, which limitations were hit.
+  at>"`, from the ports**: ABL's from `abl/`, to `/shared/builds/abl/`,
+  with `--task <name>` for each task it is for; the other games from the
+  root of the ports, all at once, each to `/shared/builds/<game>/`, with
+  the tasks as a second argument, `"<name> <name>"`. The text goes to the
+  `README.md`: what changed, what to look at, which limitations were hit;
+  its frontmatter, the recipe's, names the game, the date, the two commits
+  and the tasks.
   **One build per game, straight in its folder**: a delivery overwrites the
   previous one, and an older build is rebuilt from its commit; the recipe
   does not touch what taro leaves inside, like their emulator's save.
@@ -565,11 +568,25 @@ What always has to be done:
   so it changes with the converter.
 * **The rest of what taro has to look at or listen to** goes to
   `/shared/captures/<date>-<topic>/` and `/shared/audio/<date>-<topic>/`,
-  never to the root of `/shared`. **Every such folder has a `README.txt`
-  whose first line names the task it is for**, as `Task: tasks/<name>.md`
-  —more than one if it serves several—, and the task's log names the
-  folder back. What is in git or rebuilt from a commit can be deleted once
-  taro has declared it looked at.
+  never to the root of `/shared`. **Every such folder has a `README.md`
+  whose frontmatter names what it is for and what it was made from**, and
+  the task's log names the folder back:
+
+      ---
+      tasks: [<name>, <name>]
+      date: 2026-12-05
+      the-advocate: <commit>
+      ports: <commit>
+      by: <agent>
+      ---
+
+  `tasks` by file name, a list even with one; a comparison gives `before:`
+  and `after:` instead, each `{the-advocate: …, ports: …}`, with `branch:`
+  when it is not `main`. **`nu tasks/tasks.nu shared` lists the folders
+  whose tasks are all closed**, which can be deleted once taro has looked
+  at them, and those without the frontmatter or naming a task that does
+  not exist (taro's, 2026-12-05; until then a `README.txt` whose first
+  line was `Task: tasks/<name>.md`).
 * **The ROM given to test comes from merged `main`, not from the agent's
   branch**, which has its fix and none of the others'.
 * **Tell it which commit it starts from, and to merge `main` before
