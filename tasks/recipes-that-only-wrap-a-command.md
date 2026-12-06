@@ -3,7 +3,7 @@ name: "Recipes that only wrap a command"
 description: "Recipes that add nothing to the command they run go; the eight identical games' justfiles become one shared file; and the dump's round trip stops being a recipe repeated nine times and becomes a test, on the test game and on the nine games"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [huron]
 author: taro
@@ -152,3 +152,5 @@ boot`, 218 passed; ABL's `just tests`, 1694 passed and 2 skipped.
 frozen-world's, rebuilt for its `advocate.toml` comment, the same bytes.
 
 To merge: the three `huron-recipes` branches. Nothing to install.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

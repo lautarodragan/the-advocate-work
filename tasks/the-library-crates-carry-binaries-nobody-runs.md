@@ -3,7 +3,7 @@ name: "The library crates carry binaries nobody runs"
 description: "Voodoo, Gunter, LZ2, Adeleine and rm2k-render each install a command line the pipeline never calls: they were born when the converter was Python and could only reach Rust through a process. Drop the binaries, keep the libraries"
 type: refactor
 game: advocate
-status: testing
+status: done
 author: taro
 assignee: taro
 agents: [tijereta]
@@ -145,3 +145,5 @@ from the-advocate: `just install battle convert events mapdata wally
 images rm2k-snes-audio screens`. The old `voodoo`, `gunter`, `lz2`,
 `adeleine` and `rm2k-render` in `/usr/local/bin` are stale leftovers that
 nothing runs; they can be deleted by hand.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

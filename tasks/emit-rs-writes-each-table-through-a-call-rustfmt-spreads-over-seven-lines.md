@@ -3,7 +3,7 @@ name: "emit.rs writes each table through a call rustfmt spreads over seven lines
 description: "mapdata's emission writes some 240 tables with bytes_asm/words_asm(out, label, &decimal(…), true) and line(out, &block(…)), and 21 more by hand with format!: a writer with short methods would take some 300 lines off emit.rs"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [Calandria]
 author: calandria
@@ -195,3 +195,5 @@ before this one); `asm.rs` 174 to 309 with the writer and its test;
   mapdata passes fmt and clippy `-D warnings` on its own.
 
 **To install when merging**: only `mapdata` (`just install mapdata`).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

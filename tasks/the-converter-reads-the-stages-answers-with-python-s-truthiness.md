@@ -3,7 +3,7 @@ name: "The converter reads the stages' answers with Python's truthiness"
 description: "convert reads Wally's map answer, the compiler's scan and the picture keys as serde_json::Value with silent defaults —int(v) = as_i64().unwrap_or(0) in five files, a truthy() that copies Python's—: typed answers would take most of the reading off maps.rs and pictures.rs"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [cardon, aguara, mulita]
@@ -123,3 +123,5 @@ The nine games' builds byte for byte with the readers gone, `converter.log`
 included: no default was carrying a real absence. `degradations.rs` keeps
 a local `int` closure that answers an `Option`, over the converter's own
 loss records, which this task did not count.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

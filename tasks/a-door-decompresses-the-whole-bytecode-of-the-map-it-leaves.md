@@ -2,7 +2,7 @@
 name: "A door decompresses the whole bytecode of the map it leaves"
 description: "When a page goes on after a Teleport —every door—, code_carry_after decompresses all of the left map's bytecode: Desert Nightmare's maps carry ~14 KB each, some two to five frames per door"
 type: refactor
-status: testing
+status: done
 assignee: taro
 agents: [cardon]
 author: cardon
@@ -187,3 +187,5 @@ caller ends right after —it is carried as before, on purpose—, and a
 chain of more than four `OP_GOTO`s, which carries as before too.
 
 To install when merging: `advocate` (the runtime only; no crate changed).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

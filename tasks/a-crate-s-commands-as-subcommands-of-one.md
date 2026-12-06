@@ -3,7 +3,7 @@ name: "A crate's commands as subcommands of one"
 description: "rm2k-snes-cartridge installs three commands and rm2k-snes-audio three more; each pair of extras becomes a subcommand of the crate's main command, so the PATH has four commands fewer and no boundary moves"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [aguara]
 author: taro
@@ -150,3 +150,5 @@ ceilings` without `--measure`, which writes the table, and the ports'
 
 Found and not fixed:
 [`the-workspace-fails-its-own-lint`](the-workspace-fails-its-own-lint.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

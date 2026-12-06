@@ -3,12 +3,13 @@ name: "rm2k-sketch goes"
 description: "rm2k-sketch goes whole, binary and library: it never chose an autotile's pattern either, so the grid buys little over Ditto's aligned .tiles; the test game's maps keep their .tiles in src/ instead of a sketch"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [calandria]
 author: taro
 links:
   relates: [ditto-becomes-advocate-import, advocate-reset-autotiles]
+  found: [ditto-s-grid-is-public-for-a-caller-that-went]
 ---
 
 **Why**: the format was meant to make maps easy to write by hand or by
@@ -184,3 +185,5 @@ When merging: `cargo uninstall rm2k-sketch` from the global root. Left
 for Hornero, since only the list of projects was mine to edit:
 AGENTS.md's paragraph on the projects' tests still names `rm2k/sketch/`
 among those that need nothing.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

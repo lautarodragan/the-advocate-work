@@ -3,7 +3,7 @@ name: "mesen-s against snes9x, with the core unloaded between consoles"
 description: "ABL's test_cores.py leaves mesen-s out because it dragged state from one console to the next; that was measured while the harness never unloaded a core, which it does since 2026-12-05"
 type: test
 game: abl
-status: draft
+status: todo
 author: tijereta
 links:
   found-in: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]
@@ -25,3 +25,7 @@ unloads the game and deinitialises the core before every new load
 
 Not measured: whether the four cases, one after the other, still differ
 on mesen-s with the harness unloading.
+
+### 2026-12-05, Hornero: promoted to todo
+
+A measurement whose premise changed today. Measure; whether mesen-s then joins test_cores.py, at what suite time, goes to taro.

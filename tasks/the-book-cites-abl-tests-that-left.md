@@ -1,0 +1,54 @@
+---
+name: "The book cites, in the present, A Blurred Line tests that left"
+description: "Seven book pages say a test of ABL's suite covers something, and that test file no longer exists: it moved to the test game or was deleted with its test page"
+type: docs
+status: todo
+author: calandria
+---
+
+Seen by Calandria on 2026-12-05, reviewing the test-page tasks on the book
+`133a5ea`, the ports `31bc8e74`, the-advocate `206750ce`. Each of these
+lines says, in the present, that a file of A Blurred Line's suite tests
+something, and no `test_*.py` of that name exists in the ports or in
+the-advocate:
+
+* `src/internals/the-msu-file.md:400`: "the debug screen's tests run with
+  the `.msu` next to the ROM —`test_debug_screen_golden.py` in the ABL
+  port and …". It left ABL on 2026-11-30 for the test game's
+  `test-game/tests/test_debug_screen.py`
+  ([`the-pages-the-camp`](the-pages-the-camp.md)).
+* `src/divergences/what-special-items-from-the-menu-do-not-model.md:46`:
+  "the caster told by the mean of five heals in
+  `tests/rpgmaker/test_menu_special_items.py` of A Blurred Line". It left
+  the same day; the caster is told apart by
+  `test_medicines.py::test_the_caster_is_the_highest_level_who_may_use_it`
+  in the test game, by a heal with no variance, not by a mean.
+* `src/divergences/what-the-inn-s-gold-window-does-not-model.md:60`:
+  "A Blurred Line's `tests/rpgmaker/test_inn.py` and `test_inn_golden.py`
+  cover it, the goldens compared with the 2015 RPG_RT under Wine". Neither
+  is in ABL any more ([`the-b-twins-terrain-numbers-and-the-inn`](the-b-twins-terrain-numbers-and-the-inn.md));
+  the test game's `test_inn.py` has the greeting's goldens.
+* `src/divergences/the-eight-frames-of-a-message-closing.md:13`: "the
+  tests in `tests/abl/test_stones.py` in the ABL port … enforce it".
+  `test_stones.py` went with map 11's pages
+  ([`abl-s-release-test-pages-leave`](abl-s-release-test-pages-leave.md),
+  the ports' `8594bfe1`); whether another test enforces that the A which
+  closes a message is consumed was not looked for.
+* `src/internals/events.md:165` names `tests/rpgmaker/test_jumps.py` of
+  the ABL port: it is the test game's `test_jumps.py` since
+  [`the-test-game-takes-the-harness-and-the-first-ten-tests`](the-test-game-takes-the-harness-and-the-first-ten-tests.md).
+  An `internals/` page, which has to be current.
+* `src/ports/abl/decisions/the-camera-offset-after-the-gate-is-the-games.md:33`
+  names `tests/rpgmaker/test_camera.py`: it is the test game's
+  `test_camera.py` now.
+* `src/divergences/what-walking-by-a-movement-type-does-not-model.md:50`
+  names `tests/abl/test_walkers.py`, deleted in the ports' `8594bfe1`; the
+  test game has `test_walkers.py`.
+
+How it was found: every `test_*.py` the book names, against the files of
+that name in both repos; the ones only named in the past —"until
+2026-11-30"— are fine and left out.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Seven pages speak in the present of tests that moved; they point to the test game's cases. It holds up closing the-pages-the-camp and abl-s-release-test-pages-leave.

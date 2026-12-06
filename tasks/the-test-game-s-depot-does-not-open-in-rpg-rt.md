@@ -3,7 +3,7 @@ name: "The test game's depot does not open in RPG_RT"
 description: "RPG_RT 2015 stops on the test game's depot, map 61, with 'Invalid Tileset was specified': its ChipSet 9 is a manual patch, in the converter's database alone, and the RM2k files have no chipset 9 and no ChipSet/Depot picture"
 type: bug
 game: test-game
-status: draft
+status: todo
 agents: [Mulita]
 author: mulita
 links:
@@ -33,3 +33,7 @@ reach it, since 9 is past the list's end.
 To reproduce: `just game` in `test-game/`, copy `RPG_RT_2015.exe` into
 `build/game/`, run it with Wine, New Game, walk three cells left to the
 signpost, and pick "Depot" ("More" seventeen times, then the first option).
+
+### 2026-12-05, Hornero: promoted to todo
+
+Reproduced with RPG_RT's own message; the test game opening in RPG_RT is already the direction (the-test-game-does-not-open-in-rpg-rt): the depot's ChipSet goes into the RM2k files.

@@ -3,7 +3,7 @@ name: "The screens' reference drawing has no caller"
 description: "With rm2k-snes-screens' binary gone, render.rs's screens drawn as the console has to show them —the menu, the items, the actor choice, the slots, the equipment, the shop, the skills, End Game, the title's menu— are dead code of the crate"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: carpintero
 agents: [Carpintero]
@@ -124,3 +124,5 @@ run: equal ROMs leave it nothing to say, and Cardón was measuring.
 
 `just install advocate`, from `~/the-advocate`: the only binary that
 links `rm2k-snes-screens`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

@@ -3,7 +3,7 @@ name: "picture_tables and common_entries write the same entry twice"
 description: "mapdata's two writers of picture_data —a map's pictures and the common events' small ones— each carry the same 50 lines: the objects, the palette stored once, the half size and the two offsets of an entry"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [Calandria]
 author: calandria
@@ -92,3 +92,5 @@ the-advocate `fdc508a5`.
   them carry maps' pictures— and by `tests/pictures.rs` and
   `a_common_picture_s_entry_says_its_set`. Every port's ROM byte for byte,
   `.inc` equal.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

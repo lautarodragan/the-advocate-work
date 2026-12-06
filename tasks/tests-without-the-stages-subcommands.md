@@ -3,14 +3,14 @@ name: "Tests without the stages' subcommands"
 description: "Besides simulate, the ports' tests ask the stages themselves —screens' window, render, equip, layout and refit, images' backdrops, animations and battlers, Wally, mapdata's vram, engine, pages and compress, battle's experience, field-skill, lines and model, the scans— for what they expect or need; the tests should not depend on the converter's internals, and those subcommands should not be needed"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [cardon, chaja, Aguará, Mulita, Carpintero]
 author: taro
 links:
   blocks: [abl-s-test-cartridges-become-test-game-cases]
   relates: [battle-tests-without-simulate, one-advocate-command, the-stages-speak-json-nobody-types, the-volume-ceilings-are-measured-without-a-rom, the-slot-screens-reference-draws-a-lent-face-with-its-own-palette, the-stage-subcommands-only-the-converter-called-have-no-caller, advocate-init-dump-and-config, the-tools-table-names-the-stages-gone-binaries, the-advocate-still-speaks-of-the-stages-binaries]
-  found: [the-test-game-lacks-content-abl-s-runtime-branches-need, abl-s-just-tests-splits-a-quoted-k-expression, the-screens-reference-drawing-has-no-caller, what-the-three-gone-binaries-asked-only-their-tests-ask]
+  found: [the-test-game-lacks-content-abl-s-runtime-branches-need, abl-s-just-tests-splits-a-quoted-k-expression, the-screens-reference-drawing-has-no-caller, what-the-three-gone-binaries-asked-only-their-tests-ask, comments-still-name-the-stages-gone-subcommands, the-book-still-points-at-the-tasks-old-folders]
 ---
 
 **Why**: the same as
@@ -1220,3 +1220,5 @@ log: the-advocate's lint, tests, Rust tests and test game green, ABL's
 suite and the root's boot green, every release ROM the same bytes. With
 step 7 the eight steps are done, and nothing of the task is left: to
 `testing`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

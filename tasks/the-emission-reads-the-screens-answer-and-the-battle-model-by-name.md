@@ -3,7 +3,7 @@ name: "The emission reads the screens' answer and the battle model by name"
 description: "rm2k-snes-screens and rm2k-snes-battle build their answers with json! and mapdata reads them back as serde_json::Value, key by key, with some 290 accessor calls and the shape checks that come with them: one set of serde types both ends share would take the reading off emit.rs"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [cardon, calandria]
@@ -106,3 +106,5 @@ the troops' pages are `rm2k_snes_events::answer::TroopPages` too, and
 guessed for the reading alone: the types' declarations (`answer.rs` is
 418 lines) are most of it. The details in the log of
 [`the-stages-speak-json-nobody-types`](the-stages-speak-json-nobody-types.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

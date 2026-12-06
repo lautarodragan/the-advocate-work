@@ -3,7 +3,7 @@ name: "\"The tools\" names steps by the stages' gone binaries"
 description: "The book's \"What goes in, what comes out\" table still calls each step by a subcommand of a binary that went on 2026-11-27 —rm2k-snes-events scan, wally map, rm2k-snes-screens window…—, when the stages are libraries advocate build calls"
 type: docs
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [chaja]
 author: calandria
@@ -89,3 +89,5 @@ LAYOUT.md's `msu` subcommand and the `stage.rs` comments about the
 binary.
 
 Nothing to install: docs only.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

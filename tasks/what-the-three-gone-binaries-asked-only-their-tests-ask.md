@@ -3,7 +3,7 @@ name: "What the three gone binaries asked, only their tests ask"
 description: "With rm2k-snes-battle's, wally's and rm2k-snes-events' binaries gone, the functions they were a main over —the battle's JSON questions, Wally's layers, bakeable and split, the culprits table— are reached only by their own crates' tests"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [cardon, calandria]
 author: cardon
@@ -97,3 +97,5 @@ it is a draft of its own:
 
 Verification, with the round's, in
 [`mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code`](mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

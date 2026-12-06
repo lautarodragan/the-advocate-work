@@ -3,7 +3,7 @@ name: "The pages: an MSU-1 kiosk"
 description: "ABL's seven MSU-1 cases (effect-after-fade, effect-of-quality, song-hzstream, song-requested-two-times, song-that-low, three-effects, sound-in-route) become a test game place whose songs and effects have PCM tracks in its .msu"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [huron]
 author: hornero
@@ -125,3 +125,5 @@ Line's `test_releases_tracks_do_not_reach_the_core` has no twin in the
 test game, whose `release` now carries tracks too: if `retro.Console`
 stopped hiding them, the test game's SPC700 tests would listen to tracks
 without failing.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Calandria, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

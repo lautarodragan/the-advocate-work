@@ -3,13 +3,13 @@ name: "SuperFamiconv as an oracle for palette packing"
 description: "A differential test for Adeleine: hand the same tiles to SuperFamiconv without quantizing and flag every picture it packs in fewer palettes than try_pack, or fits where try_pack says no"
 type: test
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [Hurón]
 author: hornero
 links:
   found: [try-pack-picks-the-smallest-group]
-  relates: [overload-and-remove-for-try-pack]
+  relates: [overload-and-remove-for-try-pack, a-missing-external-dependency-fails-its-test]
 ---
 
 # What
@@ -222,3 +222,5 @@ it off the PATH (`PATH=/usr/bin:/bin`) the same test says it is skipped.
 What it found and changed on screen is
 [`try-pack-picks-the-smallest-group`](try-pack-picks-the-smallest-group.md),
 which carries the capture.
+
+**2026-12-06, taro**: declared done. That it passes without comparing when SuperFamiconv is missing —CI's case— goes to a-missing-external-dependency-fails-its-test.

@@ -2,7 +2,7 @@
 name: "A project with a debug map needs no cases"
 description: "ABL's release carries no test page, but the tools still require [paths] cases, [cases] real_game and debug_map_entry, cases = \"all\" and a case JSON for page 0 and for the debug map's door; the tools could build the door from [debug] debug_map and start the real game with no page"
 type: refactor
-status: testing
+status: done
 assignee: taro
 agents: [carpintero]
 author: hornero
@@ -186,3 +186,5 @@ Not verified: the clean delivery on the console or with its MSU-1 tracks
 —only its first frames in the emulator—, and "Begin the Story" with the
 debug map by hand: `test_debug_map.py` covers the arrival, the party and
 every door.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

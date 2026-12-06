@@ -2,7 +2,7 @@
 name: "The tools' checkout is searched for a game's resources"
 description: "The converter puts the root of the-advocate's checkout among the folders a resource is looked up in, before the game and the RTP; it has no RM2k folder, so it finds nothing, and nobody says why it is there"
 type: refactor
-status: testing
+status: done
 assignee: taro
 author: huron
 agents: [cardon, Aguará]
@@ -104,3 +104,5 @@ merged (Chajá's System change, `runtime/vblank.s` and the test game) and
 `test_msu_effects.py`, which crashed bsnes —main's known red,
 [`the-test-game-s-msu-effects-break-bsnes-late-in-the-suite`](the-test-game-s-msu-effects-break-bsnes-late-in-the-suite.md)—;
 without it, the rest passed. To install when merging: `advocate`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

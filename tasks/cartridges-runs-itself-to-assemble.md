@@ -3,7 +3,7 @@ name: "cartridges runs itself to assemble"
 description: "rm2k-snes-cartridges builds each cartridge by spawning `rm2k-snes-cartridges assemble`, its own subcommand, as a process: a leftover of when the assembler was a binary of its own; it becomes a function call"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [mulita]
 author: taro
@@ -130,3 +130,5 @@ still fails rustfmt, one of the three of
 left for that task.
 
 To install when merging: `just install cartridge`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

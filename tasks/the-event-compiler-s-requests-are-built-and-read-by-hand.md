@@ -3,7 +3,7 @@ name: "The event compiler's requests are built and read by hand"
 description: "The converter builds the event compiler's scan and compile requests as a serde_json Map key by key (`compiler.rs`), and the events crate reads them back field by field (`lib.rs`); so `MapInfo` still carries the pictures' table and the big pictures' table as `Value`, the last two between two stages"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [calandria]
 author: calandria
@@ -125,3 +125,5 @@ global ones. `window` and `refit` are untouched code.
 (some 500 lines), the types with their docs and two tests come in.
 
 **Install when merging**: `convert`, `events` and `screens`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

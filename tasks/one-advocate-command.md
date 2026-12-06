@@ -3,14 +3,14 @@ name: "One advocate command"
 description: "Once the stages are libraries, the converter becomes one too, and rm2k-snes-cartridges becomes `advocate`, with subcommands: build, assemble, space, and whatever else is building the game"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [calandria]
 author: taro
 links:
   relates: [artistic-decision-patches, battle-tests-without-simulate, the-volume-ceilings-are-measured-without-a-rom, tests-without-the-stages-subcommands, the-cartridges-fingerprint-hashes-the-path-s-builder, ditto-becomes-advocate-import]
   has-part: [cartridges-runs-itself-to-assemble, the-stage-subcommands-only-the-converter-called-have-no-caller, just-culprits-reads-the-dump-without-the-project-s-common-events]
-  found: [just-culprits-reads-the-dump-without-the-project-s-common-events, the-xdist-check-hides-why-pytest-failed]
+  found: [just-culprits-reads-the-dump-without-the-project-s-common-events, the-xdist-check-hides-why-pytest-failed, advocate-as-one-static-binary-with-its-runtime, the-one-command-decision-says-the-tests-still-run-our-binaries]
   blocked-by: [the-stages-speak-json-nobody-types]
   blocks: [advocate-init-dump-and-config]
 ---
@@ -1211,3 +1211,5 @@ and the project file's format with it), and then
 since `just install` skips what became a library and leaves the old
 binaries answering from an old build. The same in the `.local-tools` of
 any open worktree that has them.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

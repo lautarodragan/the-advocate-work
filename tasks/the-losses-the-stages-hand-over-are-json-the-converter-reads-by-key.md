@@ -3,7 +3,7 @@ name: "The losses the stages hand over are JSON the converter reads by key"
 description: "`degradations.json`'s entries reach the converter as `serde_json::Value` —the event compiler's `Degradations::losses: Vec<Value>`, the emission's `Vec<Value>`— and the converter keeps them so in `degradations.rs` and filters them by key (`l[\"kind\"] == \"event-left-out\"`, `l[\"map\"].as_i64()`) in four `forget`s of `convert.rs`: one loss type both ends see would make a renamed key fail to compile"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [mulita, calandria]
 author: mulita
@@ -115,3 +115,5 @@ the round trip test, and the degradations' tests, which built JSON by
 hand, built with the type.
 
 **Install when merging**: `convert` and `events`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.
