@@ -8,7 +8,7 @@ author: taro
 assignee: taro
 agents: [Hornero, Chajá]
 links:
-  found: [a-snes9x-savestate-round-trip-is-not-exact, bsnes-draws-every-frame-of-the-suites]
+  found: [a-snes9x-savestate-round-trip-is-not-exact, bsnes-draws-every-frame-of-the-suites, processes-does-not-follow-the-suites-running, the-test-game-runs-its-cases-in-series, the-loops-that-wait-on-a-condition-draw-every-frame, fifteen-bits-builds-a-list-of-tuples-per-screen]
 ---
 
 > I would measure the emulator itself.

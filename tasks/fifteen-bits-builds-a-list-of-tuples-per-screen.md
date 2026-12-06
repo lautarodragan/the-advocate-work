@@ -1,0 +1,23 @@
+---
+name: "fifteen_bits builds a list of tuples per screen"
+description: "Every comparison at 15 bits turns the screen into a Python list of tuples, one per pixel; with PIL and the comparisons it was about 50 s of ABL's suite's CPU and 40 s of the boot's"
+type: test
+status: draft
+author: huron
+links:
+  found-in: [how-much-of-a-test-is-the-emulator-drawing]
+---
+
+Left by Chajá on 2026-11-22 in
+[`how-much-of-a-test-is-the-emulator-drawing`](how-much-of-a-test-is-the-emulator-drawing.md)
+("What is left, with its numbers") with no task of its own; found
+without one by Hurón on 2026-12-05, reviewing that task at the-advocate
+`206750ce`.
+
+**What is seen**: `fifteen_bits` in
+`rm2k-snes/harness/rm2k_snes_harness/retro.py` (line 121) is still a
+list comprehension of `(r >> 3, g >> 3, b >> 3)` over
+`image.convert("RGB").get_flattened_data()`. In Chajá's profile, PIL,
+`fifteen_bits` and the pixel comparisons were 49 s of ABL's `just
+tests`' 1,068 s of CPU and 40 s of the boot's 1,114 s. Not measured
+again.
