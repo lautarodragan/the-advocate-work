@@ -3,7 +3,7 @@ name: "Wally converts the same background again"
 description: "Within one map's conversion, `layered` is asked the same LayersRequest again and again —for each way of laying out the slots, each count of animated looks, and once more as the decoration's reference—: in Vampires Dawn's cold build 3,578 calls were 1,379 distinct, and the repeats are 81% of Wally's CPU and almost all of the build's wall time"
 type: optimization
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: carpintero
 agents: [Carpintero, Cardón]
@@ -187,3 +187,5 @@ ROM.
 
 **To install when merging**: `just install advocate`, which Wally is
 compiled into (no `wally` or `convert` binary any more).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Hurón, who measured it on the-advocate 206750ce and the ports 31bc8e74 (VD release cold 572 and 596 s, warm 12.6 s, same ROM).

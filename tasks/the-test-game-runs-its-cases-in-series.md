@@ -2,7 +2,7 @@
 name: "The test game runs its cases in series"
 description: "`just test-game` runs pytest in one process, so its wall time is its CPU time; ABL's suite and the ports' boot run on xdist workers"
 type: test
-status: draft
+status: todo
 author: huron
 links:
   found-in: [how-much-of-a-test-is-the-emulator-drawing]
@@ -21,3 +21,7 @@ it was 226 cases, 108 s of wall for 108 s of CPU; on 2026-12-05 it is
 as ABL's `just tests` and the ports' `just boot` do (`PROCESSES` in the
 ports' `machine.just`), its wall time would go towards its slowest
 case's; its CPU would not drop. Not measured at today's size.
+
+### 2026-12-06, Hornero: promoted to todo
+
+The longest suite, half an hour, on one core. First git blame: if serial is on purpose (bsnes's cothreads, the shared build), it says why there and this closes; if not, xdist as ABL's.

@@ -36,6 +36,31 @@ packing (`banks::resolve`) and the ROM-data parsers
 (`asm::numeric_bytes`) read the text today and count a piece's bytes
 from it, so they would have to read the binary too.
 
+## Comments
+
+### 2026-12-06, Hornero: a question for taro
+
+Hurón measured it on 2026-12-05: ca65 takes 4.4 s on Vampires Dawn's
+build, against 47–50 s with the data as text, and the ROMs are the same.
+What holds it back: the book's decision "The binary emitter ships with a
+sourcemap" (yours, September) says that the day the data goes as
+`.incbin` it ships with a map from each offset of the `.bin` to the field
+it is —"born with the emitter or not at all"—, and this went without it.
+Carpintero left that reading for Hornero to judge and nobody answered.
+
+What the map gives: a red test or a pointer read from RAM says which piece
+of data it is, instead of the `.inc`'s comments, which `.incbin` lost.
+
+Options:
+1. **Add the sourcemap now**, as a task of its own: the `Inc` writers
+   already know at which offset they write each field, so it is still
+   "with the emitter", only late; this one closes.
+2. **Change the decision**: binary without the map, the comments lost.
+3. **Undo the binary**: back to 50 s of ca65 per cold build.
+
+Recommendation: 1. The reasons of the decision still hold, the writers
+were made one place for every table, and the speed-up stays.
+
 ## Log
 
 ### 2026-12-04, Hornero: promoted to `todo`

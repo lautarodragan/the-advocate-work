@@ -2,7 +2,7 @@
 name: "advocate build says where its time went"
 description: "`advocate build` prints no times; a line per phase of the converter and the dearest Wally maps, in `converter.log` and at the end, would have answered on its own why a cold build of Vampires Dawn takes 35 minutes"
 type: tooling
-status: testing
+status: done
 assignee: taro
 author: carpintero
 agents: [Carpintero]
@@ -164,3 +164,5 @@ relative link, to the cold-build research, checked.
 **To install when merging**: `just install advocate`, from
 `~/the-advocate`. Every stage answer keyed on `advocate` goes cold once,
 as with any new `advocate`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Hurón, who measured it on the-advocate 206750ce and the ports 31bc8e74 (VD release cold 572 and 596 s, warm 12.6 s, same ROM).

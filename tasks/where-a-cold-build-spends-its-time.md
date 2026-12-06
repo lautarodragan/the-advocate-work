@@ -2,7 +2,7 @@
 name: "Where a cold build spends its time"
 description: "A build with an empty cache —Vampires Dawn's takes long— has never been timed by stage nor profiled: which stages cost what, and what in the two or three dearest is intrinsic and what can be made cheaper"
 type: research
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]
@@ -178,3 +178,5 @@ Nothing to install when merging: the-advocate has no commits of mine,
 and the ports neither. The book's branch `carpintero-cold-build`
 (the-advocate-docs) has the page, from `c4edce8`; its relative links
 are only `SUMMARY.md`'s and the research README's, checked.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Hurón, who measured it on the-advocate 206750ce and the ports 31bc8e74 (VD release cold 572 and 596 s, warm 12.6 s, same ROM).

@@ -3,7 +3,7 @@ name: "How much of a test is the emulator drawing"
 description: "Many ROM tests advance hundreds of frames nobody looks at; measure how much of a suite's CPU goes to the core rendering frames, and whether skipping the render of frames no test captures would save it, without changing what the tests see"
 type: research
 game: advocate
-status: testing
+status: done
 author: taro
 assignee: taro
 agents: [Hornero, Chajá]
@@ -265,3 +265,5 @@ When merging: both branches together —the ports' tests pass `draw`,
 which the-advocate's harness at `96cec117` takes—. Nothing to install:
 the harness is read from the checkout of `~/the-advocate`, so it is
 enough that that checkout is at the merged `main`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Hurón, who measured it on the-advocate 206750ce and the ports 31bc8e74 (VD release cold 572 and 596 s, warm 12.6 s, same ROM).

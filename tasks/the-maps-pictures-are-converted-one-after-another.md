@@ -3,7 +3,7 @@ name: "The maps' pictures are converted one after another"
 description: "Before Wally starts, the converter prepares every map on one thread, and in Vampires Dawn that is a minute of `rm2k-snes-images background` calls —the big pictures a map shows— with fifteen cores idle"
 type: optimization
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: carpintero
 agents: [Aguará]
@@ -120,3 +120,5 @@ the others prepared in parallel —the log replay of a failing map and the
 resumed panic are read, not exercised—.
 
 To install when merging: `just install advocate`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Hurón, who measured it on the-advocate 206750ce and the ports 31bc8e74 (VD release cold 572 and 596 s, warm 12.6 s, same ROM).

@@ -2,7 +2,7 @@
 name: "fifteen_bits builds a list of tuples per screen"
 description: "Every comparison at 15 bits turns the screen into a Python list of tuples, one per pixel; with PIL and the comparisons it was about 50 s of ABL's suite's CPU and 40 s of the boot's"
 type: test
-status: draft
+status: todo
 author: huron
 links:
   found-in: [how-much-of-a-test-is-the-emulator-drawing]
@@ -21,3 +21,7 @@ list comprehension of `(r >> 3, g >> 3, b >> 3)` over
 `fifteen_bits` and the pixel comparisons were 49 s of ABL's `just
 tests`' 1,068 s of CPU and 40 s of the boot's 1,114 s. Not measured
 again.
+
+### 2026-12-06, Hornero: promoted to todo
+
+Measured in the profile; the comparison is the same at 15 bits, done on arrays.

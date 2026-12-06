@@ -2,7 +2,7 @@
 name: "The converter's stages page gives the old ladder for a map's pictures"
 description: "The book's `internals/the-converters-stages.md` says a map with pictures drops its still animations and then its pictures before trying turns or a slot cache; since the-advocate `7441553b` Wally tries the slots that lose nothing, and then the masks, first"
 type: docs
-status: draft
+status: todo
 author: huron
 links:
   found-in: [the-converter-s-stages-and-what-each-spends]
@@ -32,3 +32,7 @@ yield to pictures). The page's section 5.5 already names
 `masks-for-pictures`; the ladder below it was not updated.
 
 The page is in `internals/`, which has to be current.
+
+### 2026-12-06, Hornero: promoted to todo
+
+An internals page out of date with the code since 7441553b; it holds back closing the-converter-s-stages-and-what-each-spends.
