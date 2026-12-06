@@ -62,3 +62,11 @@ Two ROMs to hear in `/shared/audio/2026-12-06-abl-first-copies-92-vs-36/`, witho
   the entries it takes are the ones the second round used to lift many
   keys to 22 kHz, which fall to 10-11. Both ROMs, without `.msu`, and
   the list in `/shared/audio/2026-12-06-abl-first-copies-92-vs-36/`.
+- 2026-12-06, Hornero: taro, on the measurement: "imagino que no querré
+  eliminar este feature. Pero no me resulta particularmente intuitivo."
+  Whatever value stays, the key's name and its comment tell its history
+  —"the effects' slots"— rather than what it does today: where the first
+  round of copies stops, which is how many entries are left to the
+  second. Proposed: rename it (e.g. `first_copies_stop_at`) and rewrite
+  the comment in `advocate.toml` and in `game.rs`/`bank.rs` with what a
+  package, a copy and the two rounds are.

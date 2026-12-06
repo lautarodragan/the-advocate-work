@@ -2,8 +2,7 @@
 name: "Two A-press guards lost their tests with ABL's stones"
 description: "The runtime's guard that keeps the A closing a message from talking to the event in front, and the one that keeps the A a parallel reads from also talking to it, were each covered by an ABL test on map 11 that left on 2026-11-30; nothing covers them now"
 type: test
-status: draft
-assignee: taro
+status: todo
 agents: [Aguará]
 author: aguara
 links:
@@ -43,3 +42,10 @@ the hero whose page shows a message, closed with A, that must not start
 the NPC's page again; and a parallel page with `KeyInputProc` reading A
 while the hero faces an NPC, that must not start the NPC's—, each shown
 red first by removing the guard.
+
+## Log
+
+- 2026-12-06, Hornero: promoted to todo: verified by Aguará against
+  the comments and ports `8594bfe1`; the fix is two test-game cases for
+  what RM2k does and the runtime already does, nothing seen or heard
+  changes.
