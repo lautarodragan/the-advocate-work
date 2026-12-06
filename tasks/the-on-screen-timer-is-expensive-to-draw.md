@@ -8,6 +8,7 @@ author: aguara
 agents: [cardon, Calandria]
 links:
   found-in: [abl-lazer-teeth-s-rock-lags]
+  found: [no-test-draws-the-timer-beside-the-counter-or-at-the-bottom]
 ---
 
 Seen by Aguará on 2026-11-17, measuring
