@@ -8,6 +8,7 @@ author: chaja
 agents: [Chajá]
 links:
   found-in: [every-audio-package-at-its-own-quality-in-the-msu]
+  relates: [the-bank-s-copies-become-versions-from-the-rom]
 ---
 
 Found by Chajá on 2026-12-06, doing

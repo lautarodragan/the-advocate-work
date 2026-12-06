@@ -8,7 +8,7 @@ assignee: taro
 author: taro
 agents: [Hornero, Chajá]
 links:
-  relates: [abl-s-first-copies-could-stop-being-frozen-at-92, msu-sound-effects-each-at-its-own-rate-and-only-those-that-coexist, vampires-dawn-loads-spend-seconds-on-effects-from-the-msu, maps-uncompressed-in-the-msu, msu-data-seek-does-not-forget-where-the-effects-left-the-port]
+  relates: [abl-s-first-copies-could-stop-being-frozen-at-92, msu-sound-effects-each-at-its-own-rate-and-only-those-that-coexist, vampires-dawn-loads-spend-seconds-on-effects-from-the-msu, maps-uncompressed-in-the-msu, msu-data-seek-does-not-forget-where-the-effects-left-the-port, the-bank-s-copies-become-versions-from-the-rom]
   found: [a-version-whose-msu-seek-does-not-answer-plays-what-aram-had, doors-with-each-package-s-own-samples-take-longer, each-package-s-own-samples-share-its-room-evenly-and-some-songs-lose, the-pitch-of-a-sample-version-by-shifts-is-not-tested]
 ---
 

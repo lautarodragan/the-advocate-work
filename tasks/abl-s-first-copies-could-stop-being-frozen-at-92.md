@@ -8,7 +8,7 @@ assignee: taro
 author: hornero
 agents: [Hornero]
 links:
-  relates: [every-audio-package-at-its-own-quality-in-the-msu]
+  relates: [every-audio-package-at-its-own-quality-in-the-msu, the-bank-s-copies-become-versions-from-the-rom]
 ---
 
 Opened by Hornero on 2026-12-06 at taro's request, at the-advocate
@@ -72,3 +72,8 @@ Two ROMs to hear in `/shared/audio/2026-12-06-abl-first-copies-92-vs-36/`, witho
   second. Proposed: rename it (e.g. `first_copies_stop_at`) and rewrite
   the comment in `advocate.toml` and in `game.rs`/`bank.rs` with what a
   package, a copy and the two rounds are.
+
+- 2026-12-06, Hornero: the rename to `first_copies_stop_at` is dropped:
+  at taro's word the N itself is to go, in
+  [`the-bank-s-copies-become-versions-from-the-rom`](the-bank-s-copies-become-versions-from-the-rom.md).
+  92 against 36 by ear is still worth hearing, as what today's bank does.
