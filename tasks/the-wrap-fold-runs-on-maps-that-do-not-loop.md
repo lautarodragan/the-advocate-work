@@ -3,8 +3,8 @@ name: "The wrap fold runs on maps that do not loop"
 description: "In a cartridge with looping maps, every drawn row calls wrap_fold_x and wrap_fold_y on every frame, which look at WRAP_ON inside: on Vampires Dawn's Shannar, a map that does not loop, 159 calls a frame and 0.15 frames of its 1.32"
 type: optimization
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: cardon
 agents: [Cardón]
 links:
@@ -52,7 +52,7 @@ that does.
 
 ### 2026-12-06, Cardón: the fold behind an `ldy`
 
-the-advocate `d0c3167e`, branch `cardon-vd-cuts`. `wrap_axes`, a copy of
+the-advocate `662b5385`, branch `cardon-vd-cuts`. `wrap_axes`, a copy of
 `WRAP_ON` in bank 0's BSS written with it in `wrap_find`, is looked at with
 an `ldy` before each of the two calls in `oam.s`; Y is free at both and the
 `sbc` after each sets the flags again, so the N and Z the fold leaves were
@@ -70,3 +70,16 @@ Measured with `just profile vampires-dawn`, frames per tick (work):
 | 15, Regen's heavy state | 1.99 (1.10) | 1.21 (0.99) |
 | 6, Regen's heavy state | 1.20 (0.80) | 1.10 (0.75) |
 | 9, Regen's heavy state | 1.19 (0.77) | 1.02 (0.71) |
+
+### 2026-12-06, Cardón: to testing
+
+What ran, on the stack of the six cuts (the-advocate `17fe9bb1`, ports
+`ead1047d`, with `.local-tools/bin` of that worktree on the PATH): `just
+test`; `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`, 1581 passed; `just
+lint` with the same SoundFont, Goombario clean; ABL's `just tests`, 664
+passed; the ports' `just build` —every game links— and `just boot`, 241
+passed. No golden moved. For taro to play:
+`/shared/builds/vampires-dawn-cuts/` (sha1 `ba11cb82`), from the branch.
+To install when merging: `advocate` (the event compiler and the runtime).
+
+The test game's `test_wrap.py` and Zounds' `test_zounds_wrap.py` run the looping side.

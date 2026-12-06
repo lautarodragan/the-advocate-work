@@ -2,8 +2,7 @@
 name: "A refresh of many events split across ticks"
 description: "taro's idea: on a map where a refresh still has too many events to look at after the per-switch table, look at them in batches, one batch per tick. Up to a tick late for some events, against RM2k's one refresh a frame: a divergence, small, to measure after the table"
 type: improvement
-status: doing
-assignee: Cardón
+status: todo
 author: taro
 agents: [Hornero, Cardón]
 links:
@@ -57,7 +56,7 @@ If done, it is a divergence of its own in the book.
 
 ### 2026-12-06, Cardón: what a refresh costs after the cuts
 
-With the cuts of branch `cardon-vd-cuts` of the-advocate (`4ab8f203`),
+With the cuts of branch `cardon-vd-cuts` of the-advocate (`17fe9bb1`),
 measured with `just profile vampires-dawn`, Vampires Dawn as it ships, a
 refresh asked on every tick against the same state without:
 
@@ -78,3 +77,7 @@ whose per-switch table takes most of a refresh's walk away exactly, and
 measured again after it. Where a refresh's 1.40 frames go on 28 now:
 `pick_pages` about 0.87 (`read_page_head` 0.40 for 145 pages,
 `conditions_ok` 0.20), `read_page` 0.22.
+
+### 2026-12-06, Cardón: back to todo
+
+Back to `todo`, as said above: after the per-switch table. Nothing of it is in the branch.

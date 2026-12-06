@@ -3,8 +3,8 @@ name: "Walkers without a slot ask for one on every refresh"
 description: "In a town of villagers walking by a type, the ones left without a move route slot ask for one again on every page refresh, counting the free slots over the whole table and then looking for their own: 0.29 frames of Shannar's 1.28-frame refresh"
 type: optimization
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: cardon
 agents: [Cardón]
 links:
@@ -52,7 +52,7 @@ map 15.
 
 ### 2026-12-06, Cardón: the free slots are known without counting
 
-the-advocate `5dcc4d8d`, branch `cardon-vd-cuts`. Slots are handed out
+the-advocate `310882ef`, branch `cardon-vd-cuts`. Slots are handed out
 lowest first by `free_slot`, which raises `route_ev_cap`, and none goes
 back to free until the next map —`reclaim_slot` gives one to another event,
 it does not free it—, so the free ones are `ROUTE_EV_MAX - route_ev_cap`
@@ -65,3 +65,16 @@ Measured with `just profile vampires-dawn`, a refresh asked on every tick
 on 15 at (17,10): work 2.22 → 2.08 frames per tick, frames per tick 2.97 →
 2.69 (`walk_may_take` was 0.15 frames a refresh, 21 calls). 27 bytes back
 in bank 1, Vampires Dawn's tightest (89 → 116).
+
+### 2026-12-06, Cardón: to testing
+
+What ran, on the stack of the six cuts (the-advocate `17fe9bb1`, ports
+`ead1047d`, with `.local-tools/bin` of that worktree on the PATH): `just
+test`; `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`, 1581 passed; `just
+lint` with the same SoundFont, Goombario clean; ABL's `just tests`, 664
+passed; the ports' `just build` —every game links— and `just boot`, 241
+passed. No golden moved. For taro to play:
+`/shared/builds/vampires-dawn-cuts/` (sha1 `ba11cb82`), from the branch.
+To install when merging: `advocate` (the event compiler and the runtime).
+
+The test game's and the ports' walkers (`test_walkers.py`) ran; no test fills the slots to the reserve.

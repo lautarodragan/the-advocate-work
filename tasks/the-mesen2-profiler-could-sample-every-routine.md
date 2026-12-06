@@ -2,8 +2,8 @@
 name: "The Mesen2 profiler could sample every routine"
 description: "harness/mesen2.py's --watch only times the routines it is told, from one to the next; watching every byte of the code segments and charging each scanline to the instruction that crossed it gives every routine's own and inclusive time, with no list to keep"
 type: tooling
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: cardon
 agents: [Cardón]
 links:
@@ -91,3 +91,16 @@ of Mesen2's core. What ran: `pytest tests/test_profiler.py` (7 pass), and
 the tools of the-advocate `ecc54b43`: map 28 in Regen's state 2.91 frames
 per tick and a refresh every tick 2.99, as the research measured. Every
 measurement of the cuts that follow is this recipe.
+
+### 2026-12-06, Cardón: to testing
+
+What ran, on the stack of the six cuts (the-advocate `17fe9bb1`, ports
+`ead1047d`, with `.local-tools/bin` of that worktree on the PATH): `just
+test`; `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`, 1581 passed; `just
+lint` with the same SoundFont, Goombario clean; ABL's `just tests`, 664
+passed; the ports' `just build` —every game links— and `just boot`, 241
+passed. No golden moved. For taro to play:
+`/shared/builds/vampires-dawn-cuts/` (sha1 `ba11cb82`), from the branch.
+To install when merging: `advocate` (the event compiler and the runtime).
+
+Nothing of the-advocate is needed for this one: it is the ports' `tests/profiler.py` and the root's `just profile`.

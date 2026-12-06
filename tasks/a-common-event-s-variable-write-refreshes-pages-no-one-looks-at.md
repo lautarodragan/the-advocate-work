@@ -3,8 +3,8 @@ name: "A common event's variable write refreshes pages no one looks at"
 description: "Common events are compiled without a map, so every variable they write asks for the page refresh: Vampires Dawn's Regen writes variable 7, which no page of the game looks at, every frame, and Asgars Schloss runs at 2.91 frames per tick instead of 1.00"
 type: optimization
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: cardon
 agents: [Cardón]
 links:
@@ -83,3 +83,16 @@ unlike the research, which had it off—:
 The calm states, the strong rain and a refresh asked every tick give the
 same numbers before and after, as they should: nothing there writes a
 variable without its map.
+
+### 2026-12-06, Cardón: to testing
+
+What ran, on the stack of the six cuts (the-advocate `17fe9bb1`, ports
+`ead1047d`, with `.local-tools/bin` of that worktree on the PATH): `just
+test`; `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`, 1581 passed; `just
+lint` with the same SoundFont, Goombario clean; ABL's `just tests`, 664
+passed; the ports' `just build` —every game links— and `just boot`, 241
+passed. No golden moved. For taro to play:
+`/shared/builds/vampires-dawn-cuts/` (sha1 `ba11cb82`), from the branch.
+To install when merging: `advocate` (the event compiler and the runtime).
+
+No test of the suites covers Regen's state itself: the two new tests in `compile.rs` look at the bit, and the profiler at the frames. Every game's bytecode changes where a common event writes a variable no map looks at.

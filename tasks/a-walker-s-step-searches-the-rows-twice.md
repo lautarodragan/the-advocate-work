@@ -3,8 +3,8 @@ name: "A walker's step searches the rows twice"
 description: "Deciding an event's step costs 43 lines: two linear passes over the NPC rows for what a tile event imposes on each cell, and one over the events for who stands there; on Vampires Dawn's Shannar, with 8 walkers, 0.18 frames a tick"
 type: optimization
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: cardon
 agents: [Cardón]
 links:
@@ -54,19 +54,38 @@ a tile event may change page or be erased.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
 
-### 2026-12-06, Cardón: ask first whether a tile event stands there
+### 2026-12-06, Cardón: ask first whether the tile event stands there
 
-the-advocate `a7efc3f9`, branch `cardon-vd-cuts`. Not one pass instead of
-two: `pass_with_event` first asks `pass_near` whether any event whose row
-may impose its passability stands on the cell —`pass_ev`, the events whose
-row had a +15 other than $FF since the map loaded, noted by `pass_look` and
-by `page_graphic`; never taken out, and past 16 always yes—, and walks the
-rows only then, as before, so the last row that imposes still wins. It is
-the hero's steps too. `pass_look` moved to FAR3 with it.
+the-advocate `b7f8bfaa`, branch `cardon-vd-cuts`. Not one pass instead of
+two: `pass_has`, which said whether some row may impose, now says which
+when it is one event —0 none, the event plus one, `PASS_SEVERAL` past
+one—, set by `pass_look` when the table loads and by `page_graphic`
+(`pass_note`), never taken back until the next map. With one,
+`pass_with_event` asks `pass_near` whether that event stands on the cell,
+and walks the rows only then, as before, so the last row that imposes still
+wins; with several it walks as before. The hero's steps too. Shannar and
+Shannar danach have one tile event (event 8); Asgars Schloss has ten, and
+walks as before; Klennar none. `pass_look` moved from bank 1 to FAR4.
+
+A first version kept a list of up to sixteen events in far RAM: Desert
+Nightmare has four bytes of far RAM left, and it did not link. One event
+is what Shannar needs, with no RAM.
 
 Measured with `just profile vampires-dawn`: 15 calm at (17,10) 1.34 → 1.13
 frames per tick, work 0.98 → 0.91, `cell_allowed` 0.14 → 0.07 frames a
-tick; a refresh each tick on 15, 2.34 → 2.13. 34 bytes back in bank 1.
-`cell_blocked`, the pass over the events for who stands on the target, is
-left: 0.055 frames a tick there, about twelve lines per step, already a
-tight loop.
+tick; a refresh each tick on 15, 2.34 → 2.13. `cell_blocked`, the pass
+over the events for who stands on the target, is left: 0.055 frames a tick
+there, about twelve lines per step, already a tight loop.
+
+### 2026-12-06, Cardón: to testing
+
+What ran, on the stack of the six cuts (the-advocate `17fe9bb1`, ports
+`ead1047d`, with `.local-tools/bin` of that worktree on the PATH): `just
+test`; `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`, 1581 passed; `just
+lint` with the same SoundFont, Goombario clean; ABL's `just tests`, 664
+passed; the ports' `just build` —every game links— and `just boot`, 241
+passed. No golden moved. For taro to play:
+`/shared/builds/vampires-dawn-cuts/` (sha1 `ba11cb82`), from the branch.
+To install when merging: `advocate` (the event compiler and the runtime).
+
+No test has a map with exactly one tile event and walkers stepping beside and onto it: Shannar is that, measured, not tested.

@@ -2,8 +2,7 @@
 name: "Walkers off screen decide their steps less often"
 description: "taro's idea: an event that only walks the map —random or a repeated route— decides its steps less often while it is off screen plus a small margin. RM2k moves every event every frame: a divergence nobody sees, as long as what waits on a move or touches the hero is left out"
 type: improvement
-status: doing
-assignee: Cardón
+status: todo
 author: taro
 agents: [Hornero, Cardón]
 links:
@@ -114,7 +113,7 @@ hundred). Shannar at (17,10), standing:
 
 ### 2026-12-06, Cardón: off screen, tried and not kept
 
-After the five pure cycle cuts (the-advocate `a7efc3f9`), Shannar at
+After the five pure cycle cuts (the-advocate `b7f8bfaa`), Shannar at
 (17,10) runs at 1.13 frames per tick, work 0.91, p90 1.05: one tick in
 eight still passes a frame. The one idea with something measurable was
 tried: a walker whose cell and row are both more than four cells off
@@ -141,3 +140,7 @@ off-screen walker reads its row), for a gain that does not change what is
 seen. Back to `todo` with this: what would make Shannar fit is in the
 drawing —`build_oam` 0.50 frames, `cache_want` and `emit_object` per row
 on screen— or in a cheaper test, not in the walkers' steps.
+
+### 2026-12-06, Cardón: back to todo
+
+Back to `todo`, with the numbers above: the idea measured, the one part with a gain tried and not kept. Nothing of it is in the branch.
