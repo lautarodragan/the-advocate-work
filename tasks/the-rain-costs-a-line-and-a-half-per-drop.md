@@ -3,8 +3,8 @@ name: "The rain costs a line and a half per drop"
 description: "Strong rain, 75 drops, costs 0.44 frames a tick between rain_oam and rain_tick: on Vampires Dawn's Asgars Schloss it takes the tick from 0.63 frames of work to 1.08, and the map to 1.95 frames per tick"
 type: optimization
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: cardon
 agents: [Cardón]
 links:
@@ -51,3 +51,35 @@ the seed.
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: the drops and their order stay RM2k's.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: two stores per object
+
+the-advocate `17fe9bb1`, branch `cardon-vd-cuts`. In `rain_oam` a drop's
+tile and attributes are one word —the palette's bits leave the tile's ninth
+clear—, its X and Y another, and each half is two sixteen-bit stores; Y
+keeps the OAM's place for the whole loop, and the two zero bits of the high
+table are two `lsr high_acc`. The objects, their order and where the OAM
+fills are the same. `rain_tick` is as it was (0.12 frames a tick).
+
+Measured with `just profile vampires-dawn`, 28 with the strong rain (75
+drops): 1.70 → **1.01** frames per tick, work 1.03 → 0.92, `rain_oam`
+0.32 → 0.22. Map 6, whose parallel `EV0003` keeps a medium rain, 1.05 →
+1.01 calm. A first try that only joined the tile and attributes gave 0.04;
+keeping the OAM's place in Y and the two stores gave the rest.
+
+This was done before taro's walker ideas, the sixth in Hornero's order: the
+strong rain is measured on 28, where no event walks (no move route slot is
+taken), so the two gains do not depend on each other.
+
+### 2026-12-06, Cardón: to testing
+
+What ran, on the stack of the six cuts (the-advocate `17fe9bb1`, ports
+`ead1047d`, with `.local-tools/bin` of that worktree on the PATH): `just
+test`; `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`, 1581 passed; `just
+lint` with the same SoundFont, Goombario clean; ABL's `just tests`, 664
+passed; the ports' `just build` —every game links— and `just boot`, 241
+passed. No golden moved. For taro to play:
+`/shared/builds/vampires-dawn-cuts/` (sha1 `ba11cb82`), from the branch.
+To install when merging: `advocate` (the event compiler and the runtime).
+
+The test game's rain cases (`pan-rain`, `shake-rain`) and their goldens cover the drawing; the OAM filling up with drops is not a case.

@@ -3,8 +3,8 @@ name: "A common event's variable write refreshes pages no one looks at"
 description: "Common events are compiled without a map, so every variable they write asks for the page refresh: Vampires Dawn's Regen writes variable 7, which no page of the game looks at, every frame, and Asgars Schloss runs at 2.91 frames per tick instead of 1.00"
 type: optimization
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: cardon
 agents: [Cardón]
 links:
@@ -55,3 +55,44 @@ then any map: `refresh` goes up every frame.
 - 2026-12-06, Hornero: promoted to `todo` when merging: measured (map 28 in Regen's heavy state from 2.91 to 1.00 frames a tick), nothing seen changes, and it goes towards RM2k, which does not refresh for it. The first cut is the set of variables any map's page looks at, for the whole game: it over-refreshes on maps that do not look, never under; per map can come after, if measured to matter.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: the game's answer, when the map is not known
+
+On branch `cardon-vd-cuts` of the-advocate, from `ecc54b43`. `Indices`
+gains `watched`, the variables some page condition of **any** of the
+game's maps looks at (`indices::watched`, over `every_map`), and `refresh`
+in the compiler asks it when the write does not know its map —a common
+event, or a page after a `Teleport`—: a variable some map looks at still
+asks for the refresh, one no map looks at does not. The map's own answer
+still comes first while the map is known. It over-refreshes on maps that do
+not look, never under, as Hornero set. Two tests in `compile.rs`: the
+game's answer after a jump, and the set itself. The tests' `Indices` keeps
+`None`, "not known", which refreshes as before.
+
+Measured with `just profile vampires-dawn` (ports `cardon-vd-cuts`), 300
+ticks each, Vampires Dawn's `release` as it ships —`decorative_events` on,
+unlike the research, which had it off—:
+
+| state | before | after |
+|---|---|---|
+| 28, Regen's heavy state | 2.91 frames/tick, work 2.49 | **1.00**, work 0.87 |
+| 15 at (17,10), Regen's heavy state | 2.97, work 2.28 | 1.99, work 1.10 (Shannar's own) |
+| 6, Regen's heavy state | 1.96, work 1.38 | 1.20, work 0.80 |
+| 9, Regen's heavy state | 1.23, work 0.97 | 1.19, work 0.77 |
+
+The calm states, the strong rain and a refresh asked every tick give the
+same numbers before and after, as they should: nothing there writes a
+variable without its map.
+
+### 2026-12-06, Cardón: to testing
+
+What ran, on the stack of the six cuts (the-advocate `17fe9bb1`, ports
+`ead1047d`, with `.local-tools/bin` of that worktree on the PATH): `just
+test`; `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`, 1581 passed; `just
+lint` with the same SoundFont, Goombario clean; ABL's `just tests`, 664
+passed; the ports' `just build` —every game links— and `just boot`, 241
+passed. No golden moved. For taro to play:
+`/shared/builds/vampires-dawn-cuts/` (sha1 `ba11cb82`), from the branch.
+To install when merging: `advocate` (the event compiler and the runtime).
+
+No test of the suites covers Regen's state itself: the two new tests in `compile.rs` look at the bit, and the profiler at the frames. Every game's bytecode changes where a common event writes a variable no map looks at.

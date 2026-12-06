@@ -2,8 +2,7 @@
 name: "Walkers off screen decide their steps less often"
 description: "taro's idea: an event that only walks the map —random or a repeated route— decides its steps less often while it is off screen plus a small margin. RM2k moves every event every frame: a divergence nobody sees, as long as what waits on a move or touches the hero is left out"
 type: improvement
-status: doing
-assignee: Cardón
+status: todo
 author: taro
 agents: [Hornero, Cardón]
 links:
@@ -83,3 +82,65 @@ So this task's first step is the profiler on `refresh_npc` and
 - 2026-12-06, Hornero: opened in `todo` at taro's word.
 
 - 2026-12-06, Hornero: taken for Cardón, one of a chain of Vampires Dawn's lag cuts done one after the other, at taro's word (see `vampires-dawn-klennar-and-asgars-schloss-lag`).
+
+### 2026-12-06, Cardón: taro's ideas, measured
+
+All with `just profile vampires-dawn` (ports `cardon-vd-cuts`) and a
+throwaway reader of the rows and slots per tick
+(`~/scratch/cardon/vd-cuts/rows.py`), Vampires Dawn as it ships
+(`decorative_events` on: Shannar has 69 rows there, not the research's
+hundred). Shannar at (17,10), standing:
+
+* **Walkers**: 8 have a move route slot; 6.6 of them are mid-step on any
+  tick. Off screen: 6.1 of the 8 with no margin, 5.4 with a cell, 5.1 with
+  two, 4.8 with three. So off screen is most of them here, not little, as
+  Hornero read from the villagers on screen: those are the 47 rows, most of
+  them standing.
+* **Per step against per tick**: the step is already decided once per step
+  (`cell_allowed`, 1.1 a tick). What runs every tick per walker is
+  `refresh_npc` (0.107 frames a tick for the 8, writing position, pose and
+  sort key into the row) and the route's frame. A walker mid-step changes
+  its pixel every tick, so per step would save only the 1.4 standing ones:
+  about 0.02.
+* **Sprites kept from the last tick** (`build_oam` 0.59, `place_npc` 0.34
+  for 40 rows a tick): 61 of the 69 rows are the same as on the tick
+  before, and 24 of the 27 on screen are the same with the camera still.
+  With the camera still a kept row could save most of `place_npc` for
+  those, some 0.14 frames; walking, the camera moves every tick and every
+  row on screen moves with it: nothing. The OAM is rebuilt in the rows'
+  order, which is the drawing priority, so keeping an object means keeping
+  its place too: not a small change.
+
+### 2026-12-06, Cardón: off screen, tried and not kept
+
+After the five pure cycle cuts (the-advocate `b7f8bfaa`), Shannar at
+(17,10) runs at 1.13 frames per tick, work 0.91, p90 1.05: one tick in
+eight still passes a frame. The one idea with something measurable was
+tried: a walker whose cell and row are both more than four cells off
+screen gets its row written by `refresh_npc` one tick in four, by its
+slot's turn; its route runs every tick as before, so where it is, what it
+touches and what waits for it do not change, only the drawn row lags, by
+less than the margin. Not on maps that loop. The patch is
+`~/scratch/cardon/vd-cuts/rows-far-off-screen.patch`.
+
+| frames per tick (work) | without | with |
+|---|---|---|
+| 15 at (17,10), standing | 1.130 (0.908) | 1.113 (0.893) |
+| 15, walking across | 1.183 (0.901) | 1.147 (0.878) |
+| 15 at (30,25), walking down and up | 1.013 (0.663) | 1.013 (0.623) |
+| 150 at (17,10), standing | 1.127 (0.891) | 1.100 (0.862) |
+| 150, walking across | 1.163 (0.884) | 1.127 (0.843) |
+| 15, Regen's heavy state | 1.163 (0.959) | 1.117 (0.934) |
+
+`refresh_npc` went from 8 calls a tick to 4.5 (0.106 → 0.064 frames), but
+the test itself, on every slot's tick, cost 0.023: 0.02–0.04 frames a
+tick in all, and the ticks past a frame from 36 to 35 standing. Not kept:
+a divergence, with its edges (a battle animation or a message placed on an
+off-screen walker reads its row), for a gain that does not change what is
+seen. Back to `todo` with this: what would make Shannar fit is in the
+drawing —`build_oam` 0.50 frames, `cache_want` and `emit_object` per row
+on screen— or in a cheaper test, not in the walkers' steps.
+
+### 2026-12-06, Cardón: back to todo
+
+Back to `todo`, with the numbers above: the idea measured, the one part with a gain tried and not kept. Nothing of it is in the branch.
