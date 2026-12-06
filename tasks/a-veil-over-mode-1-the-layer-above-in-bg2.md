@@ -84,6 +84,23 @@ hero stands at the edge of a tree; and the masks already cover most of
 what was wrong there. If taro still sees the trees cut on 8 or 10 after
 the masks, option 3 is the one I would try next.
 
+### 2026-12-05, Hornero: an opaque grey in the prototype's fog
+
+taro, on 2026-12-05, looking at the captures: on 179 they see no difference
+(expected: it stays flattened). On 8 and 10 the fog gets worse, and what is
+worst is one tone of it that is not translucent: an opaque grey
+(`#7b7b7b` in `after-map10-bsnes-000.png`, 3722 pixels of that frame,
+along the bands' edges), almost black in the darker ticks (176, 220). The
+rest of the fog looks right at a glance; the banding shows more when dark.
+
+Not measured yet, a hypothesis from the prototype's code: BG3 alone is on
+the main screen and the map on the subscreen, with CGADSUB add-and-halve
+(`BG3_MATH = $44` in `runtime/veil.s`). Where the subscreen pixel is
+transparent the console does not halve: it adds the fixed colour, and the
+veil shows at full strength. A ground pixel at colour 0 of its 4-bit
+palette would be that. If so, it is a bug of the prototype, not a cost of
+the idea, and the fair comparison is with it fixed.
+
 ## Log
 
 ### 2026-12-05, Hornero: promoted, queued for Cardón
