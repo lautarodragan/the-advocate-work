@@ -3,7 +3,7 @@ name: "A refresh hides again rows that are already hidden"
 description: "Every page refresh hides, one linear row search each, the events that have no page or were erased, even when nothing changed for them: about ten a refresh on Vampires Dawn's map 28, 0.34–0.37 frames of a refresh's 1.4"
 type: optimization
 game: vampires-dawn
-status: draft
+status: todo
 author: cardon
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
@@ -40,3 +40,7 @@ and a row that is not hidden again has to be one that nothing showed.
 
 **To reproduce**: `refresh` set to 1 on every tick from the harness on
 map 28, or switch 34 on and variable 5 at 0.
+
+## Log
+
+- 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: nothing seen changes, and the task says where it breaks.

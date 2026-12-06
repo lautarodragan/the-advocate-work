@@ -3,7 +3,7 @@ name: "A walker's step searches the rows twice"
 description: "Deciding an event's step costs 43 lines: two linear passes over the NPC rows for what a tile event imposes on each cell, and one over the events for who stands there; on Vampires Dawn's Shannar, with 8 walkers, 0.18 frames a tick"
 type: optimization
 game: vampires-dawn
-status: draft
+status: todo
 author: cardon
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
@@ -44,3 +44,7 @@ row that imposes wins, and an event walking through walls is not there;
 a tile event may change page or be erased.
 
 **To reproduce**: map 15 at (17,10), standing, from a new game.
+
+## Log
+
+- 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: the rule stays `IsPassableTile`'s, and the task says where it breaks.

@@ -3,7 +3,7 @@ name: "Walkers without a slot ask for one on every refresh"
 description: "In a town of villagers walking by a type, the ones left without a move route slot ask for one again on every page refresh, counting the free slots over the whole table and then looking for their own: 0.29 frames of Shannar's 1.28-frame refresh"
 type: optimization
 game: vampires-dawn
-status: draft
+status: todo
 author: cardon
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
@@ -41,3 +41,7 @@ one has to get a slot the frame another frees it, as today.
 
 **To reproduce**: `refresh` set to 1 on every tick from the harness on
 map 15.
+
+## Log
+
+- 2026-12-06, Hornero: promoted to `todo` when merging: measured, only cycles: nothing seen changes, and the task says where it breaks.

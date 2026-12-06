@@ -3,6 +3,7 @@ name: "The Mesen2 profiler could sample every routine"
 description: "harness/mesen2.py's --watch only times the routines it is told, from one to the next; watching every byte of the code segments and charging each scanline to the instruction that crossed it gives every routine's own and inclusive time, with no list to keep"
 type: tooling
 status: draft
+assignee: taro
 author: cardon
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
@@ -32,3 +33,20 @@ innermost `.proc` of the `.dbg`.
 
 **To reproduce**: the script's header says how it is run; the research
 page of that task, "How it was measured", what it does.
+
+## Comments
+
+### 2026-12-06, Hornero: a question for taro
+
+A new tool is yours to decide. Cardón's sampling profiler over Mesen2's
+core answered the lag research routine by routine; today it is a script
+in one agent's scratch.
+
+1. **Make it a tool**: a recipe in the ports —`just profile <map>
+   <ticks>`— over `games.py`'s sessions, with its tests, so the next
+   performance task starts with it.
+2. **Leave it as is**: whoever needs it again starts from the script and
+   the research page's "How it was measured".
+
+Recommendation: 1. Six of the drafts it gave are performance work, and
+each one's gain is measured with it.
