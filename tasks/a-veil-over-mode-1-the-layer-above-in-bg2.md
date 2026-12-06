@@ -4,7 +4,7 @@ description: "36 Vampires Dawn maps have a veil (fog, clouds) in BG2 and go flat
 type: feature
 game: vampires-dawn
 status: doing
-assignee: taro
+assignee: Cardón
 author: cardon
 agents: [Cardón]
 links:
@@ -144,3 +144,5 @@ flattened** for lack of room (170, 179, 181, 372, 395). 179 is among them:
 Captures in motion and the colour counts in
 `/shared/captures/2026-12-05-veil-over-mode-1/`; the question is in the
 comments. The ports' branch has no commit: nothing in a port changes.
+
+**2026-12-05, Hornero**: back to Cardón, to confirm and fix the opaque grey in the prototype and capture again; taro: banding alone is not enough to drop it.
