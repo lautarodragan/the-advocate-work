@@ -3,7 +3,7 @@ name: "The pages: an animation over the map under the pause menu"
 description: "ABL's animation-drawing becomes a test game situation: a battle animation over the map with the pause menu opened on top"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [tijereta]
 author: hornero
@@ -81,3 +81,5 @@ What the suite does not cover: the menu over an animation drawn on an
 event rather than on the hero, and coming back to the map from the shop,
 the slots or a battle with an animation on —`back_to_map` is the same
 path, but no test opens those over a half-drawn animation—.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Calandria, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

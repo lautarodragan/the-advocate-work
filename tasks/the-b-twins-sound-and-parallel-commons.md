@@ -3,7 +3,7 @@ name: "The B twins: sound effects and parallel commons"
 description: "Test game twins for the engine paths ABL found on maps no leg reaches: a long effect replayed by a parallel page, a parallel common's PlaySound, parallel commons that allow and forbid saving, one resumed at its cursor, and a map with ten or more parallels"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [huron]
 author: hornero
@@ -123,3 +123,5 @@ runtime changed: to install when merging, nothing of mine.
 What the suites do not cover: the bell's and the drizzle's tests read the
 voices' state in RAM, not the audio; the tests were not shown red with
 the old code (see above).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Calandria, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

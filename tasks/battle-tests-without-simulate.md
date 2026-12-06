@@ -3,7 +3,7 @@ name: "Battle tests without simulate"
 description: "Twenty battle tests ask rm2k-snes-battle simulate, our own model of the battle, for the exact HP the ROM must leave: they test our implementation against itself. They should expect what RM2k's rules say —exact where RM2k is deterministic, a range or an average where it rolls—, computed from RM2k's formulas, and simulate goes"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [cardon]
 author: taro
@@ -622,3 +622,5 @@ the-advocate's `cardon-battle` (`334dda23`) and its harness (no
 
 The code repos' mains did not move while this was done, so there was
 nothing to merge.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

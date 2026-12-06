@@ -3,7 +3,7 @@ name: "rm2k-snes-mapdata maps has no caller"
 description: "The mapdata binary's `maps` subcommand writes offsets.inc, maps.inc and tables.inc for a list of maps, and nothing runs it: the converter calls `emit`, the ports' tests `vram`, `compress`, `pages` and `engine`"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [Calandria]
 author: calandria
@@ -80,3 +80,5 @@ the-advocate `f7601987`, on `calandria-emit` from `eb22c280`.
   baseline (see the log of
   [`emit-rs-writes-each-table-through-a-call-rustfmt-spreads-over-seven-lines`](emit-rs-writes-each-table-through-a-call-rustfmt-spreads-over-seven-lines.md)
   for how), which covers `emit` parsing its flags as before.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

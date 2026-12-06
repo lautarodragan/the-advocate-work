@@ -3,7 +3,7 @@ name: "The encounter rate test expects our own dice"
 description: "test_encounter_rates.py holds the ROM, step by step, to events.Encounters —a Python copy of the console's encounter count, with its generator—, down to the random state and whether an encounter came up: the same nature as simulate, for the random encounters"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [cardon, Mulita]
 author: cardon
@@ -130,3 +130,5 @@ install when merging: the only change outside `test-game/` and the ports'
 tests is comments, in `runtime/encounters.s` and
 `rm2k-snes/events/src/compile.rs`. ABL's whole suite green; the test
 game's whole suite once with every change, at the end.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

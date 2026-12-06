@@ -3,7 +3,7 @@ name: "The emission keeps fallbacks for answers older than its fixtures"
 description: "emit.rs has a branch for each screens field an old answer lacked —slot_names, the screens' advances and reach, screen_letters, renamed, menu_tiles, inks—; the stages are always the same build, so only made_up.rs's two hand-kept requests still reach them"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [cardon, calandria]
@@ -78,3 +78,5 @@ no assert of `made_up.rs` moved. The gold window, which this draft did
 not list, went in B3 the same way. The nine games' builds with B0-B3, and
 the suites, in the log of
 [`the-stages-speak-json-nobody-types`](the-stages-speak-json-nobody-types.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

@@ -3,7 +3,7 @@ name: "The screens' requests are built and read by hand"
 description: "rm2k-snes-convert's `screens.rs` builds the screens' four requests —`convert`, `boxes`, `window`, `faces`— as `json!` with keys inserted by name after, the custom menus going as their project table and their bodies as `json!`, and rm2k-snes-screens reads them back key by key through its `Json` reader: the screens' answers are types since B3 and the seven pieces, their requests are not"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [carpintero]
 author: calandria
@@ -123,3 +123,5 @@ with serde, and the converter's path by the nine games above.
 
 **Install when merging**: `convert` and `screens` (`just install convert
 screens`).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

@@ -3,7 +3,7 @@ name: "The picture key is declared twice"
 description: "A ShowPicture's key is rm2k-snes-events' PictureKey, written by hand with to_json and read back by hand with picture_key; since B6 the converter reads the same object as its own pictures::Key. One serde type in the events crate, with the converter's four fields beside it, would leave one declaration"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [cardon]
 author: chaja
@@ -51,3 +51,5 @@ the-advocate `cardon-b5`, `b5d4b7a2`, after merging main (B4, B6):
 its four fields after it. The nine games byte for byte against
 `cef2cdda`'s tools, and the suites: see
 [the stages task's log](the-stages-speak-json-nobody-types.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

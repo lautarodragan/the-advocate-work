@@ -3,7 +3,7 @@ name: "The stage subcommands only the converter called have no caller"
 description: "Since the converter calls every stage as a function, eleven subcommands of the stage binaries are run by nothing: no test, no recipe, no converter; their main over the stage function is a path nothing executes"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [calandria, tijereta]
@@ -157,3 +157,5 @@ of a wrong call with `--check`.
 
 **To install when merging**: `just install convert wally events screens
 images battle mapdata rm2k-snes-audio patches`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

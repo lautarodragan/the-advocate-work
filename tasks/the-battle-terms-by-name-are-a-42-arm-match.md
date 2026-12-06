@@ -3,7 +3,7 @@ name: "The battle terms by name are a 42-arm match"
 description: "emit.rs's term() maps each liblcf term name to its field of ditto's Terms with one match arm each; Terms already serializes with liblcf's names, so the lookup can be by name"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [Calandria]
 author: calandria
@@ -92,3 +92,5 @@ the-advocate `5e810d43`.
   rather than once: threading the JSON down to `battle_term` costs more
   reading than it saves.
 * Every port's ROM byte for byte, `.inc` equal.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

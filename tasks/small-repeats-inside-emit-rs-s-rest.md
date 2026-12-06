@@ -3,7 +3,7 @@ name: "Small repeats inside emit.rs's Rest"
 description: "A handful of local repeats in mapdata's emission: five loops that add a text per skill, two identical 16-bit checks for a troop's experience and gold, two lookups of an item's skill, a palette of sixteen built five ways, and segment switches that switch back on the next line"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [Calandria]
 author: calandria
@@ -106,3 +106,5 @@ the-advocate `40353005`.
   into its `BANKxx` segment, so there it differs from the baseline by the
   three `.segment "TABLES"` lines and a blank one, in each of the 20
   `mapdata.inc`, and nothing else.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

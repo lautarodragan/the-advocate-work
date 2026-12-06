@@ -3,7 +3,7 @@ name: "MapInfo carries Wally's answer as JSON between two types"
 description: "Since B4 and B1, the converter reads Wally's typed answer, turns its sprite, NPCs, posed table, runs and panorama back into `Value` with json! for `MapInfo`, and `emit::map_record` deserializes them into mapdata's request types: a round trip through JSON between two sets of types the compiler could join"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [calandria]
@@ -184,3 +184,5 @@ is refused for drawing its events otherwise, was not printed by any game
 convert mapdata wally`), besides B7's. The shared cache stores every
 stage's answers once more (the converter's binary changed); no value
 changes.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

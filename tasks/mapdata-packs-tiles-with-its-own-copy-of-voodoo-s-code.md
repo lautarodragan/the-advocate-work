@@ -3,7 +3,7 @@ name: "mapdata packs tiles with its own copy of Voodoo's code"
 description: "mapdata's snes.rs repeats Voodoo's pack_tile and cgram_word, and emit.rs has a third tile packer, pack4, for a flat cell: one tile packer for the workspace would do"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [cardon, calandria]
 author: calandria
@@ -102,3 +102,5 @@ did.
 **To install when merging**, for the five: `just install advocate
 convert` —the stages these touch are libraries compiled into both—; no
 ROM changes, so no golden moves.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

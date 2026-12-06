@@ -2,7 +2,7 @@
 name: "The on-screen timer is expensive to draw"
 description: "While a timer is shown, `timer_oam` takes ~18 of the frame's 262 lines on every frame for its five 8x8 glyphs, and on a busy map that is what tips a tick over the frame"
 type: refactor
-status: testing
+status: done
 assignee: taro
 author: aguara
 agents: [cardon, Calandria]
@@ -149,3 +149,5 @@ changes.
 What the suite does not cover: no test measures the timer's cost —the
 numbers above come from the scratch script—, and none puts the timer and
 the counter on screen together (the same-OAM check above did, once).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

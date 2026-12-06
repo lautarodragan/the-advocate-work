@@ -3,7 +3,7 @@ name: "The stages speak JSON nobody types"
 description: "Each stage builds its answer with json! and whoever reads it walks a serde_json::Value key by key; one set of serde types both ends share makes the contract between stages something the compiler checks"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [calandria, aguara, cardon, carpintero, chaja, mulita, tijereta]
 author: taro
@@ -2126,3 +2126,5 @@ delivered. Nothing to see or hear: every step was byte for byte.
 Next in the queue, from the design's section 7:
 [`one-advocate-command`](one-advocate-command.md), then
 [`a-stage-s-cache-key-once-it-is-a-library`](a-stage-s-cache-key-once-it-is-a-library.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

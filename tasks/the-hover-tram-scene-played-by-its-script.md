@@ -3,7 +3,7 @@ name: "The Hover-Tram scene, played by its script"
 description: "A golden of the warehouse's scene in ABL as the game plays it —the agents and trams arriving outside Sector 27's warehouse, then the terrace under the Hover-Tram— reached from the debug map: from the back alleys' door through the Rat Tracks if it is cheap, or from a new door after the Rat Tracks"
 type: test
 game: abl
-status: testing
+status: done
 assignee: taro
 agents: [mulita]
 author: taro
@@ -159,3 +159,5 @@ taro, on the four scene goldens beside RPG_RT's and the nine debug map
 goldens that moved, in `/shared/captures/2026-12-01-hover-tram-scene/`:
 
 > Todas esas goldens lucen bien
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Calandria, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

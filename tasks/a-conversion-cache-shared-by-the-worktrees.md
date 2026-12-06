@@ -3,7 +3,7 @@ name: "A conversion cache shared by the worktrees"
 description: "Every worktree of the ports rebuilds every game's cartridges from nothing, with the same inputs; a cache outside the checkouts —~/.cache/advocate?— keyed by the inputs and the binaries' hashes, extended to Wally, rm2k-snes-audio and whatever else is worth it, would build only what a branch changes"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [Hornero, Hurón]
 author: taro
@@ -302,3 +302,5 @@ since the branch touches `rm2k-project`; this commit adds
 `/root/.cache/advocate/ca65/` are no longer read —another key— and stay as
 dead weight; deleting that folder costs one cold `ca65` per cartridge. The
 AGENTS.md paragraph reverted in `4889c88` can come back with the merge.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

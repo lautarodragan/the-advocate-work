@@ -3,7 +3,7 @@ name: "record, scene and panorama write their tables outside the Inc writer"
 description: "mapdata's emission writes its tables through `Inc` since 2026-11-23, but record.rs, scene.rs, panorama.rs and posed.rs still build their pieces as Vec<String> lines with `format!(\".block {}\")` and `.join`, each table with its own empty case"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [Calandria, cardon, Carpintero]
@@ -108,3 +108,5 @@ same sha256, and every cartridge's `mapdata.bin` is the same byte for
 byte —no literal run moved—. The `.inc` differs only in whitespace
 (`diff -w -B`): word and pointer tables on one line instead of several.
 `just crate-test mapdata` and `cartridge`, and `just lint-rust`, green.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

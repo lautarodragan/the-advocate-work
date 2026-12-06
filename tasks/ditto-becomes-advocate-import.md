@@ -3,7 +3,7 @@ name: "ditto becomes advocate import"
 description: "Ditto's binary goes: what a port's just dump asks it —RM2k's .ldb, .lmt and .lmu to the JSON dump in data/— becomes advocate import, and what the test game's recipe asks it —packing its text back to RM2k's format and the round trip— finds a home in advocate too; ditto stays a library"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [calandria]
 author: taro
@@ -206,3 +206,5 @@ the like.
 `just install advocate`, which Ditto goes into as a library, and `cargo uninstall
 ditto rm2k-sketch` from the global root. The ports' `build/ditto-exacto/`
 can be deleted in each game; `just dump` now writes `build/exact/`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

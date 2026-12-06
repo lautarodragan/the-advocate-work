@@ -2,7 +2,7 @@
 name: "The test game takes the harness and the first ten tests"
 description: "Phase 2's last two items: split ABL's harness so its generic part serves the test game in the-advocate, and move the ten M1 tests of what RM2k does from ABL's suite to the test game"
 type: test
-status: testing
+status: done
 assignee: taro
 agents: [Tijereta, Hurón]
 author: taro
@@ -231,3 +231,5 @@ start) for the cases.
 
 Back to the meadow from anywhere with the Way Home (item 3, from the
 pause menu).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Calandria, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

@@ -3,7 +3,7 @@ name: "The converter leaves an events request nothing reads"
 description: "Every cartridge's build leaves `events-request.json`, for `rm2k-snes-events culprits`, which went on 2026-11-27; `culprits.json` is made in the process from the same request"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [chaja, calandria]
 author: chaja
@@ -49,3 +49,5 @@ and `keep` goes. The order of `Asked`'s fields stays: it is part of the
 conversion cache's key now and nothing else, which `request.rs` says.
 Verification, with the round's, in
 [`mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code`](mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

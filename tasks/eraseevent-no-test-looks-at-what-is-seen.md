@@ -2,7 +2,7 @@
 name: "EraseEvent: no test looks at what is seen"
 description: "That an erased event stops being drawn, stops blocking, and that a parallel one that erases itself is cut, is enforced by no test: it was looked at playing Desert Nightmare"
 type: test
-status: testing
+status: done
 assignee: taro
 agents: [Tijereta, Hurón]
 game: test-game
@@ -188,3 +188,5 @@ hero lands below the statue, facing it.
   second page. A same-map jump (the touch tile at the left edge, (1, 3),
   teleports to (14, 9)) keeps an erased statue erased; leaving the map and
   coming back runs that other page, and the statue is drawn and blocks.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Calandria, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

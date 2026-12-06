@@ -3,7 +3,7 @@ name: "The compiler's songs and the music's losses cross the converter as JSON"
 description: "After B7 the music stage's request is typed, but its songs arrive as the event compiler's `Compiled::songs: Value` and are read into `rm2k_snes_audio::cartridge::Songs` with one `from_value`; and the losses the music decides come back in `audio.json`, which the converter reads by key with `unwrap_or` defaults"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [mulita]
 author: mulita
@@ -137,3 +137,5 @@ the screens' `boxes.json` and the menus' `debug` (`screens.rs`); the
 dump in `fork.rs`; and every stage's losses, kept as `Value`s in
 `degradations.rs` and filtered by key in four `forget`s of `convert.rs`:
 a [draft](the-losses-the-stages-hand-over-are-json-the-converter-reads-by-key.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

@@ -3,7 +3,7 @@ name: "mapdata's Layout::pieces has no caller"
 description: "`vram::Layout::pieces` named each piece of a VRAM layout for the JSON `rm2k-snes-mapdata vram` printed; the binary went on 2026-11-27 and nothing calls it"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [chaja, calandria]
 author: chaja
@@ -38,3 +38,5 @@ the crate's tests included; `Piece` stays, the layouts' fields are of
 it. The verification of the five tasks of this round is in the last one's
 log,
 [`mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code`](mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Aguará, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

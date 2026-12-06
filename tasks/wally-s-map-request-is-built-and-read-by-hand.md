@@ -3,7 +3,7 @@ name: "Wally's map request is built and read by hand"
 description: "The converter builds each map's Wally request as a `json!` of some thirty keys, with more inserted by name after it (`maps.rs`, `variants::request`, `OnMap::to_json`, `ForMap::asked`, `Arrivals::json_of`), and Wally reads it back key by key (`MapRequest::from_json`, `LayersRequest::from_json`, `map_pictures::from_json`): the biggest request still JSON between two stages"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [aguara]
 author: calandria
@@ -126,3 +126,5 @@ it is that every build file came out equal.
 
 **Install when merging**: `convert` and `wally` (`just install convert
 wally`).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

@@ -3,7 +3,7 @@ name: "The screens keep a few dead pub items from before the binary went"
 description: "rm2k-snes-screens has pub functions, methods and fields that nothing in the workspace reads —convert::hex, message_window's convert, font_bytes and font_reach, a few of custom_menu's and cells'—, invisible to rustc because their modules are pub"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [Carpintero, calandria]
 author: carpintero
@@ -87,3 +87,5 @@ roots were only the converter's calls through `stage` and a few names:
 
 Verification, with the round's, in
 [`mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code`](mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code.md).
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

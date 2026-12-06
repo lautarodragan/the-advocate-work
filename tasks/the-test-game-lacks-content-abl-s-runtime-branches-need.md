@@ -3,7 +3,7 @@ name: "The test game lacks the content some of the runtime's branches need"
 description: "`just lint` runs Goombario over the test game's cartridges only, and the runtime assembles about 2,000 lines on what a game has —a parallel common event, a box without its window over the layer above, still events drawn into the background, a game-over picture, a ChangeSystem, a custom menu…— that ABL's cartridges assemble and the test game's do not; with ABL's `test_linter.py` gone, nothing lints them"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 author: chaja
 agents: [Chajá]
@@ -203,3 +203,5 @@ The four branches only other ports assemble stay unlinted: a draft,
 [`four-runtime-branches-only-other-ports-assemble-are-linted-by-nobody`](four-runtime-branches-only-other-ports-assemble-are-linted-by-nobody.md).
 With it, every row of this task's table is linted by the root's
 `just lint`.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Calandria, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

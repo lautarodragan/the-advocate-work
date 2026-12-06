@@ -2,7 +2,7 @@
 name: "The .inc's constants are format strings with their values far below"
 description: "mapdata's emission writes ~480 `NAME = value` constants as format strings: 105 header arguments that only repeat a constant's name, ~250 positional `{}` whose value is twenty lines below, 77 geometry numbers passed through under their own name"
 type: refactor
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [cardon, Carpintero]
@@ -139,3 +139,5 @@ green.
 
 `just test`, which I had not run on `e4de8a4e`, found `tests/test_no_game_names.py` still allowing the header's Lashe City comment as a quoted string: the line is now bare inside the one literal. Fixed in `e34407b7`; the full verification is in
 [`a-call-counts-as-erasing-a-still-event`](a-call-counts-as-erasing-a-still-event.md), on the same branch.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

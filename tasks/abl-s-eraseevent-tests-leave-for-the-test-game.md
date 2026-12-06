@@ -2,7 +2,7 @@
 name: "ABL's EraseEvent tests leave for the test game"
 description: "The test game's test_erase_event.py now asks everything ABL's test_erase_event_for_real.py asked, of an event with a graphic; ABL's test and its two cases in test-special are left over"
 type: test
-status: testing
+status: done
 assignee: taro
 agents: [cardon, carpintero]
 author: tijereta
@@ -97,3 +97,5 @@ As the task above says: the ROM side of an `EraseEvent` in a common event,
 which does nothing. And ABL's `test_erase_event.py` (map 311) stays until
 the test game has a touched event that jumps to another map and then
 erases.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Calandria, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.

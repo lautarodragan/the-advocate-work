@@ -3,7 +3,7 @@ name: "The Python parity left behind"
 description: "Twelve test files pin the tools' output to hashes taken from the Python they replaced, and two copies of pyjson write JSON the way Python did; the Python is gone, so both go, keeping only the tests that guard a path nothing else runs"
 type: refactor
 game: advocate
-status: testing
+status: done
 author: taro
 assignee: taro
 agents: [carpintero]
@@ -145,3 +145,5 @@ pixels of an RGBA ChipSet's blend are now checked by nothing.
 mapdata patches` (`convert` and `rm2k-snes-audio` write their JSON
 differently; the other three changed only comments). The ROMs do not
 change.
+
+**2026-12-06, taro**: declared done on the review of 2026-12-05 by Carpintero, against the-advocate 206750ce and the ports 31bc8e74: what the log says holds on main, and its tests ran.
