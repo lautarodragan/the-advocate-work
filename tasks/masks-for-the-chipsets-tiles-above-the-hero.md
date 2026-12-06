@@ -2,7 +2,7 @@
 name: "Masks for the ChipSet's tiles above the hero"
 description: "On a flattened map the ChipSet's own tiles above the hero go in front of him or behind him a whole 8x8 cell at a time. Objects built as masks for the cells covered in part, put in OAM before a character standing under them at priority 0, would hide him to the pixel: four more slivers a line per character, 33 to 153 shapes a map. New runtime"
 type: feature
-status: draft
+status: todo
 author: cardon
 agents: [Cardón]
 links:
@@ -47,3 +47,7 @@ taro, looking at `/shared/captures/2026-12-05-decoration-masks/map166-bsnes.gif`
 on 2026-12-05: the pine the hero walks behind on map 166 looks the same
 before and after the masks, cut at 8x8, and they take it for the chipset's
 upper layer. If this is evaluated, map 166's pine is a case to measure it on.
+
+### 2026-12-05, Hornero: promoted to todo
+
+taro chose both ways per map (see `a-veil-over-mode-1-the-layer-above-in-bg2`): these masks are the default for flattened maps, the veil over mode 1 an opt-in list in `advocate.toml`. It waits for that merge, which touches the same files.

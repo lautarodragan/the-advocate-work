@@ -4,7 +4,7 @@ description: "36 Vampires Dawn maps have a veil (fog, clouds) in BG2 and go flat
 type: feature
 game: vampires-dawn
 status: doing
-assignee: taro
+assignee: Cardón
 author: cardon
 agents: [Cardón]
 links:
@@ -136,6 +136,28 @@ and 10 read as the same fog to taro: without the grey the open frames are
 hard to tell from today's but for the trees, and the banding is only in the
 thickest fog. If the bands of the dark ticks bother, 1: option 3 would split
 the same map type two ways for little.
+
+### 2026-12-05, Hornero: taro's answer: both ways, chosen per map
+
+taro, on 2026-12-05, in the chat: the banding is clearly worse but not
+terrible, and with an emulator's filter or a real TV likely acceptable.
+Masks for the ChipSet's tiles would solve the same with better graphics,
+limited by the objects' budget, so they want both: chosen per map in
+`advocate.toml`, not by an algorithm —consistency matters: three maps of
+one path should look alike—, with one of them the default so that not
+every map is listed.
+
+What follows, agreed with taro:
+
+* The default is the masks (`masks-for-the-chipsets-tiles-above-the-hero`,
+  to `todo`, built after this); the veil over mode 1 is opt-in, a list of
+  maps in `[graphics]`, empty by default.
+* With the list empty, every ROM byte for byte as today's `main`.
+* A listed map that does not fit in mode 1 fails the build, saying so: no
+  silent fallback to flattened.
+* A test-game case with its golden, so the path is under the suite.
+* Vampires Dawn lists Schauerwald, maps 8 and 10, for taro to play it.
+* Merged first, as it works, so the masks build on it without conflicts.
 
 ## Log
 
