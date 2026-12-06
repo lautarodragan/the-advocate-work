@@ -2,7 +2,7 @@
 name: "A bsnes console's first audio is the previous one's"
 description: "The first chunk of audio a bsnes console hands the harness carries up to 799 frames of the previous console's last samples: bsnes-libretro's static audio buffer is not emptied by a load"
 type: bug
-status: draft
+status: todo
 author: tijereta
 links:
   found-in: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]
@@ -32,3 +32,7 @@ start, or measures where something sounds by byte counts taken from the
 console's start, sees a shift of up to 1/60 s that depends on what ran
 before in the process. `test_msu_effects.py` measures from the first
 sample that sounds since 2026-11-30, so it does not see it.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Measured (up to 799 frames); a harness bug with a clear fix: the first chunk after a load is dropped or the buffer emptied.

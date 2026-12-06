@@ -2,7 +2,7 @@
 name: "Desert Nightmare: the warehouse's silhouette comes down beside the skylight"
 description: "On map 28 the silhouette before the monster's battle is drawn since 2026-12-05, but some twenty pixels left of and above the skylight RPG_RT puts it on: the console scales a screen picture four fifths across, and on a map of one screen RM2k's screen is the map"
 type: bug
-status: draft
+status: todo
 assignee: taro
 agents: [Aguará]
 author: aguara
@@ -50,3 +50,7 @@ one-screen maps (Zounds' skill screen, map 190) are made for the screen,
 and scaled they stay whole on the console's. Measuring which pictures over
 the eight games would change, and seeing them, is the first step; the rule
 may have to tell the two kinds apart, which is a choice of looks.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Towards RPG_RT with nothing to choose: on a map of one screen the picture lands where RM2k puts it. It is the port's known issue; whoever fixes it removes the line from the book.

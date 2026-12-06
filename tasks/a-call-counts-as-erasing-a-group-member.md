@@ -2,7 +2,7 @@
 name: "A call counts as erasing a group's member"
 description: "`group.rs` in Wally refuses as a group member every still event whose page has a CallEvent, as if any call could erase it; a-call-counts-as-erasing-a-still-event fixed the same rule for the events drawn one by one"
 type: feature
-status: draft
+status: todo
 assignee: taro
 author: carpintero
 agents: [Carpintero]
@@ -29,3 +29,7 @@ id, as `posed::Wants` carries them since that task— and compare the
 converter logs' "groups" lines of each port before and after.
 
 Not measured: how many members it frees in each port.
+
+### 2026-12-05, Hornero: promoted to todo
+
+The same rule a-call-counts-as-erasing-a-still-event already fixed for single events, in group.rs: nothing to choose.

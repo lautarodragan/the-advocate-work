@@ -2,7 +2,7 @@
 name: "apply_tint takes three to five frames on some of ABL's maps"
 description: "On 21 of ABL's maps one application of the screen tint costs 700 to 1300 lines of the line profiler, against 100 to 300 on the rest; a tint set at once loses three to five frames there, and a fade loses them on every step"
 type: bug
-status: draft
+status: todo
 assignee: taro
 agents: [Calandria]
 author: calandria
@@ -36,3 +36,7 @@ of the ports with machine.just's variables —`measure.py OUT 41 87`—, or
 the debug screen's lag count standing on map 41.
 
 ## Log
+
+### 2026-12-05, Hornero: promoted to todo
+
+Measured with the line profiler; making apply_tint cheaper changes nothing seen, and the fades of the TintScreen task pay it on every step.
