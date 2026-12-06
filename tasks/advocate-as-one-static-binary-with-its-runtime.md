@@ -3,6 +3,7 @@ name: "advocate as one static binary, with the runtime inside it"
 description: "taro's goal at the end of one-advocate-command —advocate as one static musl binary with nothing beside it— was left to evaluate again at the end, and no task carries it"
 type: refactor
 status: draft
+assignee: taro
 author: aguara
 links:
   found-in: [one-advocate-command]
@@ -29,3 +30,28 @@ and what `just deliver` names as the tools' commit.
 **To reproduce**: `grep -il musl tasks/*.md`: no task whose subject it is.
 
 Whether and when is taro's.
+
+## Comments
+
+### 2026-12-05, Hornero: a question for taro
+
+What there is to decide: whether, and when, `advocate` becomes one static
+binary with the runtime inside, the goal you left for later in
+`one-advocate-command` ("we evaluate it again at the end"). It has no task
+until this one.
+
+What it gains: a release binary that builds a ROM from anywhere, without a
+checkout of the-advocate next to it (today the runtime is found through
+the checkout it was compiled from).
+What it costs: the cache's unpacking for `ca65`, the `.dbg`'s source
+paths for Mesen2 and what `just deliver` names as the tools' commit all
+change; the `dlopen` that blocked musl is gone since 2026-11-28.
+
+Options:
+1. Leave it as a wishlist task, to take up when someone outside needs the
+   release binaries.
+2. Take it now.
+
+Recommendation: 1. Nobody uses the release binaries without the checkout
+today, and its cost falls on the debugging path (Mesen2's sources) that
+you use.

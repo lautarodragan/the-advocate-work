@@ -3,7 +3,7 @@ name: "ABL's three title-song package cases wait on a title song the test game d
 description: "test_music_package.py in ABL keeps three cases 'until the test game's release has a title'; it has had one since 2026-11-29, but no title_music, and no task moves them"
 type: test
 game: abl
-status: draft
+status: todo
 author: calandria
 ---
 
@@ -30,3 +30,7 @@ took only the step from 2 to 3.
 
 The docstring's condition is now true and the cases have not moved, so
 either the docstring or the test game is out of step.
+
+### 2026-12-05, Hornero: promoted to todo
+
+The move's own plan: the test game's release gets a title_music and the three cases move to it, ABL's leave. Its golden or audio goes to taro like the move's.

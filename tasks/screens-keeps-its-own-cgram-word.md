@@ -2,7 +2,7 @@
 name: "screens keeps its own cgram_word"
 description: "`message_window.rs` in rm2k-snes-screens still writes a colour-memory word by hand, though screens already depends on Voodoo, whose `cgram_word` mapdata now uses"
 type: refactor
-status: draft
+status: todo
 author: aguara
 links:
   found-in: [mapdata-packs-tiles-with-its-own-copy-of-voodoo-s-code]
@@ -26,3 +26,7 @@ names `voodoo`.
 one of them mapdata's two-line wrapper of Voodoo's.
 
 Nothing seen changes; every ROM byte for byte is the check.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Code debt with its line, verified in the review; the fix is to use Voodoo's like the other two copies did.

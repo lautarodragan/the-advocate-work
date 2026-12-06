@@ -2,7 +2,7 @@
 name: "The requests still document and accept requests older than the binary"
 description: "mapdata's and Wally's requests keep serde defaults and an alias for a request from before a date, though the converter builds them from the same binary's types and no older request can arrive"
 type: refactor
-status: draft
+status: todo
 author: aguara
 links:
   found-in: [the-emission-keeps-fallbacks-for-answers-older-than-its-fixtures]
@@ -31,3 +31,7 @@ and the cache key carries the binary, so no older request reaches them.
 **To reproduce**: `grep -rn 'from before 20' rm2k-snes --include=*.rs`.
 
 Nothing seen changes; every port's ROM byte for byte is the check.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Code debt: the emission's answer already dropped these fallbacks; the requests follow the same rule.

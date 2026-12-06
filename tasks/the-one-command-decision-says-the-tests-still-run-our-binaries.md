@@ -2,7 +2,7 @@
 name: "The one-command decision says the tests still run our binaries"
 description: "The book's decision page lists the stages' subcommands, the converter's queries, Goombario and Ditto as what the tests still run of ours; none of that is so today"
 type: docs
-status: draft
+status: todo
 author: aguara
 links:
   found-in: [one-advocate-command]
@@ -24,3 +24,7 @@ stage is still a direction
 
 **To reproduce**: read the paragraph; `grep -rn goombario abl/tests tests`
 in the ports and `test-game/tests` in the-advocate find no call.
+
+### 2026-12-05, Hornero: promoted to todo
+
+The decision's status paragraph is stale, not the decision: it is brought up to date, with the cache key per stage as the only direction left.

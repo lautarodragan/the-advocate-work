@@ -2,7 +2,7 @@
 name: "Comments, and a string every build writes, still name the stages' gone subcommands"
 description: "A handful of comments in mapdata and the converter, and the degradations JSON's about text, point at rm2k-snes-… subcommands in the present tense, though they went between 2026-11-25 and 2026-11-27"
 type: docs
-status: draft
+status: todo
 author: aguara
 links:
   found-in: [tests-without-the-stages-subcommands]
@@ -32,3 +32,7 @@ answered:
 
 Nothing seen or heard changes; only the JSON's text, which no test reads
 (to be confirmed when fixing).
+
+### 2026-12-05, Hornero: promoted to todo
+
+Stale comments and a stale string every build writes; nothing to choose.

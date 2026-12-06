@@ -2,7 +2,7 @@
 name: "The book still points at the tasks' old folders"
 description: "Two current pages of the book send the reader to tasks/todo/ and tasks/wishlist/, folders that no longer exist: the state lives in each task's status"
 type: docs
-status: draft
+status: todo
 author: aguara
 links:
   found-in: [tests-without-the-stages-subcommands]
@@ -22,3 +22,7 @@ repo's README). Research pages and the dated progress page also name the
 old folders, but they are snapshots and stay.
 
 **To reproduce**: `grep -rn 'tasks/todo\|tasks/wishlist' src` in the book.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Broken pointers in the book; nothing to choose.

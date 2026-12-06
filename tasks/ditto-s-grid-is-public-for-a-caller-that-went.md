@@ -2,7 +2,7 @@
 name: "Ditto's dump::grid is public for a caller that went"
 description: "dump::grid was made public for rm2k-sketch to write .tiles; sketch went, and its only caller is the dump itself"
 type: refactor
-status: draft
+status: todo
 author: aguara
 links:
   found-in: [rm2k-sketch-becomes-a-library]
@@ -21,3 +21,7 @@ it goes back to private, or its comment names the next caller —perhaps
 `.tiles`—.
 
 **To reproduce**: `grep -rn '[^.]grid(' --include=*.rs rm2k rm2k-snes snes`.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Code debt: a pub left for a caller that is gone.

@@ -3,7 +3,7 @@ name: "ABL's suite goldens that no test reads"
 description: "Six PNGs in ABL's tests/golden/suite/ are compared by no test: menu.png and menu-cursor-0.png, left by the 2026-11-30 menu moves, and four bsnes-*.png from 2026-09; and golden/suite has no guard like the playthrough's"
 type: test
 game: abl
-status: draft
+status: todo
 author: calandria
 ---
 
@@ -35,3 +35,7 @@ parametrized families (`%d-%s` of `test_walk_golden.py`,
 `panorama-%d-arrival`, `delcentric-pump-%d-%s`,
 `scene-world-troop-%d-without-1`) are accounted for, and `git log -S` on
 each name says when its last reader left.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Goldens no test reads are deleted, and golden/suite/ gets the guard golden/playthrough/ has, so it does not happen again.

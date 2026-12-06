@@ -2,7 +2,7 @@
 name: "ABL: two comments cite tests that moved to the test game"
 description: "test_scenes_golden.py's docstring says the talk family is in tests/rpgmaker/test_talk_golden.py, and test_debug_map.py sends to test_map_permissions.py: both files left ABL on 2026-11-30 for the test game"
 type: docs
-status: draft
+status: todo
 author: calandria
 ---
 
@@ -20,3 +20,7 @@ Seen reading the ports at `31bc8e74` while reviewing the B twins
   `tests/test_map_permissions.py`, in the-advocate.
 
 `grep -rn "test_talk_golden\|test_map_permissions" abl/tests` finds both.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Stale comments; nothing to choose.

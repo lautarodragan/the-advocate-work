@@ -2,7 +2,7 @@
 name: "mapdata's Bank::All is only read from its own fixtures"
 description: "`request::Bank` keeps an `All` variant, a bank without its fourth field, that the converter never builds: only mapdata's test fixture has three-element banks"
 type: refactor
-status: draft
+status: todo
 author: aguara
 links:
   found-in: [mapinfo-carries-wally-s-answer-as-json-between-two-types]
@@ -27,3 +27,7 @@ length of each `banks` element in `mapdata/tests/maps.json`.
 
 Nothing seen changes; every ROM byte for byte and `just crate-test
 rm2k-snes-mapdata` would check it.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Code debt: a variant only its fixtures use; the fixtures move to what the converter sends.

@@ -2,7 +2,7 @@
 name: "The book cites, in the present, A Blurred Line tests that left"
 description: "Seven book pages say a test of ABL's suite covers something, and that test file no longer exists: it moved to the test game or was deleted with its test page"
 type: docs
-status: draft
+status: todo
 author: calandria
 ---
 
@@ -48,3 +48,7 @@ the-advocate:
 How it was found: every `test_*.py` the book names, against the files of
 that name in both repos; the ones only named in the past —"until
 2026-11-30"— are fine and left out.
+
+### 2026-12-05, Hornero: promoted to todo
+
+Seven pages speak in the present of tests that moved; they point to the test game's cases. It holds up closing the-pages-the-camp and abl-s-release-test-pages-leave.
