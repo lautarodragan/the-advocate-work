@@ -2,9 +2,10 @@
 name: "Names still in Spanish in the code"
 description: "Since 2026-10-12 everything goes in English, but the VRAM layouts are still VENTANA_FONDO, VENTANA_ENCIMA, VENTANA_AMBOS…, their regions `ventana` and `encima`, the `.nuevo` temporary files, and some comments cite tests, routines and tasks by their old Spanish names"
 type: refactor
-status: queued
+status: doing
+assignee: Aguará
 author: taro
-agents: [Hornero]
+agents: [Hornero, Aguará]
 links:
   relates: [the-runtime-cites-events-py-a-file-of-abl-s-harness]
 ---
@@ -63,3 +64,5 @@ exists is replaced by the current one, found with `git log -S`.
 ## Log
 
 ### 2026-12-06, Hornero: opened, queued behind the veil's merge
+
+- 2026-12-06, Hornero: the veil is merged (the-advocate `4f121c77`, ports `9c7c1bca`); taken for Aguará.
