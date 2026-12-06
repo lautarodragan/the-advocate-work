@@ -7,6 +7,8 @@ status: testing
 assignee: taro
 author: hornero
 agents: [Hornero]
+links:
+  relates: [every-audio-package-at-its-own-quality-in-the-msu]
 ---
 
 Opened by Hornero on 2026-12-06 at taro's request, at the-advocate

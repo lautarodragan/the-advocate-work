@@ -8,6 +8,7 @@ author: cardon
 agents: [cardon]
 links:
   found-in: [maps-load-faster-without-losing-anything]
+  relates: [every-audio-package-at-its-own-quality-in-the-msu]
 ---
 
 Seen by Cardón on 2026-10-18, measuring

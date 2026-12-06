@@ -5,6 +5,8 @@ type: feature
 status: done
 assignee: taro
 author: taro
+links:
+  relates: [every-audio-package-at-its-own-quality-in-the-msu]
 ---
 
 From taro, on 2026-09-28, when putting the take-off's `Thunder9` into the battle: with

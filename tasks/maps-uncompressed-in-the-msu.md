@@ -10,7 +10,7 @@ game: vampires-dawn
 links:
   blocked-by: [a-big-dma-from-the-msu-1-data-port-is-unverified-on-the-fx-pak]
   found: [msu-data-seek-does-not-forget-where-the-effects-left-the-port]
-  relates: [a-save-on-the-fx-pak-waits-for-a-silent-seek, lashe-city-transitions-lag, the-sram-as-slow-wram]
+  relates: [a-save-on-the-fx-pak-waits-for-a-silent-seek, lashe-city-transitions-lag, the-sram-as-slow-wram, every-audio-package-at-its-own-quality-in-the-msu]
 ---
 
 > Technically ROM doesn't "spare". Or rather, it's debatable. The msu is
