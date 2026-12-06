@@ -4,6 +4,8 @@ description: "Parallel common event 36 does not compile: its Teleport goes to ma
 type: bug
 status: done
 author: aguara
+links:
+  relates: [the-timer-s-reach-does-not-look-at-switches]
 ---
 
 Seen by Aguará on 2026-10-12, with the-advocate `6ed7c4a0` and the ports
