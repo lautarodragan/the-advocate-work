@@ -7,6 +7,7 @@ status: todo
 author: carpintero
 links:
   found-in: [the-python-s-last-traces-in-the-tools]
+  relates: [names-still-in-spanish-in-the-code]
 ---
 
 Seen by Carpintero on 2026-12-05, reviewing

@@ -1,0 +1,65 @@
+---
+name: "Names still in Spanish in the code"
+description: "Since 2026-10-12 everything goes in English, but the VRAM layouts are still VENTANA_FONDO, VENTANA_ENCIMA, VENTANA_AMBOS…, their regions `ventana` and `encima`, the `.nuevo` temporary files, and some comments cite tests, routines and tasks by their old Spanish names"
+type: refactor
+status: queued
+author: taro
+agents: [Hornero]
+links:
+  relates: [the-runtime-cites-events-py-a-file-of-abl-s-harness]
+---
+
+taro, on 2026-12-06, in the chat: "me pareció ver que aún queda alguna
+que otra cosa en castellano en el código". Searched by Hornero that day
+on the-advocate 206750ce and the ports 31bc8e74 —function words and
+Spanish fragments inside identifiers, the games' data and taro's quoted
+words left out—.
+
+## What is left
+
+**In the-advocate:**
+
+* The VRAM layouts' names, `rm2k-snes/mapdata/src/vram.rs`:
+  `VENTANA`, `VENTANA_FONDO`, `VENTANA_SPRITE`, `VENTANA_AMBOS`,
+  `VENTANA_FONDO_TECHO`, `VENTANA_ENCIMA`, `VENTANA_PANORAMA`,
+  `VENTANA_PANORAMA_M1`, `VENTANA_PANORAMA_FONDO`,
+  `VENTANA_PANORAMA_FONDO_SPRITE`, `VENTANA_PANORAMA_FONDO_TECHO`,
+  `VENTANA_PINTADA`, which reach the runtime as `LAYOUT_VENTANA_*`
+  (`boot.s:885`, `far_ram.s:878`, `map_window.s:208`, `vblank.s:799`,
+  `load_graphics.s:647`); its regions `"ventana"`, `"ventana_map"` and
+  `"encima"` (`vram.rs:674-693`, `record.rs:2293`, `maps.rs:1853`), and
+  `"fondo"` in `convert/src/maps.rs:1233`.
+* The temporary files `<x>.nuevo` (`convert/src/convert.rs:2236`,
+  `rm2k-snes-audio/src/tracks.rs:619`).
+* Comments citing old names: `test_encima` and `snes-encima`
+  (`emit/header.rs:327-328`, `far_ram.s:801`), `snes-ventana`
+  (`messages.s:251`), `color_del_valor_nuevo` (`equipment_screen.s:638`),
+  `test_la_a_que_cierra_el_…` (`event_pages.s:730`),
+  `test_con_a_y_una_direccion_la_piedra_sale_…`
+  (`interpreter_keys_and_waits.s:41`), `dibujo_del_salto`
+  (`low_ram.s:630`), `ranura_ofs` (`save_game.s:292`), and the fields
+  `eq_arriba` and `ti_arriba` (`equipment_screen.s:34`, `shop.s:20`).
+  `VAR_RANURA_MAX in events.py` (`variables.s:47`) is
+  `the-runtime-cites-events-py-a-file-of-abl-s-harness`'s.
+* `rm2k-snes-audio/src/relief.rs:9`: a paragraph in Spanish.
+
+**In the ports:** two comments citing tasks by their old Spanish file
+names (`tests/test_painted.py:38`, `abl/tests/abl/test_debug_map.py:644`):
+`RENAMES.md` here gives the new ones.
+
+**Not to touch:** the games' own text (Zounds' "Piedra", "Arriba del
+Cuartito", RM2k's "Objeto"…), taro's words quoted in Spanish with their
+translation, and the `RENAMES.md` tables.
+
+## How
+
+A rename, mechanical: the ROMs byte for byte the same on every cartridge
+(the symbols' names change in the `.dbg`, not the bytes), and its old
+names added to the-advocate's rename tables. A cited name that no longer
+exists is replaced by the current one, found with `git log -S`.
+`vram.rs` and `veil.s` are being touched by
+`a-veil-over-mode-1-the-layer-above-in-bg2`: this waits for its merge.
+
+## Log
+
+### 2026-12-06, Hornero: opened, queued behind the veil's merge
