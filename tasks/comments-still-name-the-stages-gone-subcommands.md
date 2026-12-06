@@ -6,6 +6,7 @@ status: todo
 author: aguara
 links:
   found-in: [tests-without-the-stages-subcommands]
+  relates: [the-advocate-still-speaks-of-the-stages-binaries]
 ---
 
 Seen by Aguará on 2026-12-05, reviewing
@@ -36,3 +37,7 @@ Nothing seen or heard changes; only the JSON's text, which no test reads
 ### 2026-12-05, Hornero: promoted to todo
 
 Stale comments and a stale string every build writes; nothing to choose.
+
+### 2026-12-05, Hornero: what the review of the-advocate-still-speaks-of-the-stages-binaries found
+
+Carpintero, reviewing that task, found more of the same, all from October: `runtime/window_system.s:10` and `mapdata/src/emit.rs:1253` ("see `text_rows` in `rm2k-snes-screens window`"), `mapdata/src/cgram.rs:16`, `mapdata/src/request.rs:381,385`, `mapdata/src/vram.rs:8` ("`rm2k-snes-mapdata vram` publishes it"), and, to judge, `cartridge/src/cartridges.rs:1095,1138` ("as its binary takes them", "As the binary said it"). They go with these.

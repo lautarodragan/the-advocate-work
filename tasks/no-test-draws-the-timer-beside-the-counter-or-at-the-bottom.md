@@ -3,7 +3,7 @@ name: "No test draws the timer beside the counter, or at the bottom"
 description: "Since the timer writes OAM itself and leaves oam_slot, high_ptr and high_acc for whoever comes next, the counter's objects depend on that hand-over; no golden puts the two on screen together, nor the timer at the bottom under a top message window"
 type: test
 game: test-game
-status: draft
+status: todo
 author: carpintero
 links:
   found-in: [the-on-screen-timer-is-expensive-to-draw]
@@ -30,3 +30,7 @@ at the top so the timer goes to the bottom (`MSG_PLACE`, `LINES - 20`).
 How to see it: `grep -n timer test-game/tests/test_counter.py` gives
 nothing; `grep -ln MSG_PLACE test-game/tests` gives only
 `test_message_window.py`, which shows no timer.
+
+### 2026-12-05, Hornero: promoted to todo
+
+A path no test executes, on a change already merged: a test-game case for each position.

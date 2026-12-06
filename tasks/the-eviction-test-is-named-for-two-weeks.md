@@ -3,7 +3,7 @@ name: "The eviction test is named for two weeks"
 description: "`a_sweep_takes_what_nobody_used_in_two_weeks`, in rm2k-project's tests/eviction.rs, keeps the name from before taro set UNUSED_FOR to four days"
 type: refactor
 game: advocate
-status: draft
+status: todo
 author: carpintero
 links:
   found-in: [the-shared-conversion-cache-grows-without-bound]
@@ -21,3 +21,7 @@ against three. The name was the first version's, fourteen days, and the
 change to four rewrote the wording around it but not the name.
 
 How to see it: `rg -n "two_weeks|fourteen" rm2k-snes/project`.
+
+### 2026-12-05, Hornero: promoted to todo
+
+A test's name against its constant; nothing to choose.

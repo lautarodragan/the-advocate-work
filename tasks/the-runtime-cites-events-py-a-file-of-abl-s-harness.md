@@ -3,7 +3,7 @@ name: "The runtime cites events.py, a file of ABL's harness"
 description: "Some thirty comments in the-advocate's runtime/, the emission's header and the audio's emit.rs send the reader to `X in events.py` for a why: that file is `abl/tests/harness/events.py` in the private ports, and four of the names cited are not in it any more"
 type: docs
 game: advocate
-status: draft
+status: todo
 author: carpintero
 links:
   found-in: [the-python-s-last-traces-in-the-tools]
@@ -33,3 +33,7 @@ before the move to English.
 
 The file's own docstring says the notes stay there "until those citations
 point at the crate, … with its copy there".
+
+### 2026-12-05, Hornero: promoted to todo
+
+A public repo citing a private file, four of the names gone: the citations point to what holds the value in the-advocate. Nothing to choose.

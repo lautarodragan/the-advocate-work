@@ -9,7 +9,7 @@ agents: [chaja]
 author: chaja
 links:
   found-in: [the-tools-table-names-the-stages-gone-binaries]
-  relates: [tests-without-the-stages-subcommands]
+  relates: [tests-without-the-stages-subcommands, comments-still-name-the-stages-gone-subcommands]
   found: [mapdata-s-layout-pieces-has-no-caller, the-converter-leaves-an-events-request-nothing-reads, the-stages-error-kinds-outlived-their-exit-codes, the-stages-go-through-a-value-for-the-binaries-sorted-keys]
 ---
 
