@@ -7,6 +7,7 @@ status: todo
 author: cardon
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
+  relates: [walkers-off-screen-decide-their-steps-less-often]
 ---
 
 Seen by Cardón on 2026-12-06, measuring

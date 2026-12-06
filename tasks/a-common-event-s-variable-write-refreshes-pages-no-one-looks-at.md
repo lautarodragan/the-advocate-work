@@ -7,7 +7,7 @@ status: todo
 author: cardon
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
-  relates: [a-refresh-costs-frames-on-maps-of-many-pages, a-parallel-common-events-write-refreshes-pages-a-frame-late]
+  relates: [a-refresh-costs-frames-on-maps-of-many-pages, a-parallel-common-events-write-refreshes-pages-a-frame-late, a-refresh-of-many-events-split-across-ticks]
 ---
 
 Seen by Cardón on 2026-12-06, measuring

@@ -8,7 +8,7 @@ assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
 links:
-  relates: [vampires-dawn-decorative-events-add-lag]
+  relates: [vampires-dawn-decorative-events-add-lag, a-refresh-of-many-events-split-across-ticks, walkers-off-screen-decide-their-steps-less-often]
   found: [a-common-event-s-variable-write-refreshes-pages-no-one-looks-at, a-refresh-hides-again-rows-that-are-already-hidden, a-walker-s-step-searches-the-rows-twice, the-mesen2-profiler-could-sample-every-routine, the-rain-costs-a-line-and-a-half-per-drop, the-wrap-fold-runs-on-maps-that-do-not-loop, walkers-without-a-slot-ask-for-one-on-every-refresh]
 ---
 

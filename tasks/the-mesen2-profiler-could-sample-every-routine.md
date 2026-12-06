@@ -2,8 +2,7 @@
 name: "The Mesen2 profiler could sample every routine"
 description: "harness/mesen2.py's --watch only times the routines it is told, from one to the next; watching every byte of the code segments and charging each scanline to the instruction that crossed it gives every routine's own and inclusive time, with no list to keep"
 type: tooling
-status: draft
-assignee: taro
+status: todo
 author: cardon
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
@@ -50,3 +49,19 @@ in one agent's scratch.
 
 Recommendation: 1. Six of the drafts it gave are performance work, and
 each one's gain is measured with it.
+
+### 2026-12-06, taro: keep the script in the ports
+
+In the chat, to Hornero's question:
+
+> hmm genial. guardemos el script en el repo de ports, como sugerís.
+
+### 2026-12-06, Hornero: to todo
+
+Done: to `todo`, as a recipe in the ports.
+
+## Log
+
+- 2026-12-06, Hornero: promoted to `todo` at taro's word: option 1, a
+  recipe in the ports over `games.py`'s sessions, with its tests; the
+  script is `~/scratch/cardon/vd-lag/prof.py`.
