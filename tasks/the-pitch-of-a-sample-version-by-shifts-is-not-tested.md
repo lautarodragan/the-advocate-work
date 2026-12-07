@@ -7,6 +7,7 @@ author: chaja
 agents: [Chajá]
 links:
   found-in: [every-audio-package-at-its-own-quality-in-the-msu]
+  relates: [the-pitch-versions-test-sees-pitches-past-14-bits-on-bsnes]
 ---
 
 Found by Chajá on 2026-12-06, doing

@@ -1,0 +1,36 @@
+---
+name: "The pitch-versions test sees pitches past 14 bits on bsnes"
+description: "test_the_pitch_is_the_bank_s_times_the_version_s_factor[bsnes] fails about one run in five with a pitch no voice can hold (17896, 40594, 63539): flaky, on main, not on snes9x so far"
+type: bug
+status: todo
+author: hornero
+links:
+  relates: [the-pitch-of-a-sample-version-by-shifts-is-not-tested]
+---
+
+CI went red on the-advocate `bd3c98af` (run 47792585214), only on
+`test-game/tests/test_msu_versions.py::test_the_pitch_is_the_bank_s_times_the_version_s_factor[bsnes]`:
+
+    entry 5, version 1 (factor 4911/4096): pitches [17896] that are not
+    the bank's [1432, 1804, 1911, 2145] times it
+
+Run alone ten times on the same main, from `test-game/` with `pytest
+"tests/test_msu_versions.py::…[bsnes]"`: 2 failed —entry 4 with 63539,
+entry 5 with 40594—, 8 passed. Locally the whole suite had passed on the
+same tree a few hours before. The merge it went red on touched nothing of
+`runtime/`, `test-game/` or the audio crates (`git diff --stat c4f19082
+bd3c98af`), so it is older than that.
+
+Every bad value is past `0x3FFF`, which a voice's pitch register cannot
+hold: garbage, not a wrong factor. The test (`_pitches`) reads
+`MUS_SHADOW` once a frame, 16 bytes per voice, pitch at +2/+3 and SRCN at
++4. Two readings to tell apart: the shadow holds uninitialised WRAM for a
+voice (bsnes starts WRAM with garbage, snes9x with zeros —AGENTS.md, "The
+rule that holds everything up"—), or the frame ends between the two
+bytes' writes. `git blame` first: the test came with `5e6839bf`.
+
+## Log
+
+### 2026-12-07, Hornero: opened in todo
+
+A flaky test with a clear fix to find: nothing seen or heard changes.
