@@ -40,3 +40,30 @@ fixed follows from that answer.
 Under the hero, without darkening it, and without dithering: see
 `vampires-dawn-lights-and-shadows-over-the-hero`. Still a draft, for the
 next backlog pass, with that task back in `todo`.
+
+### 2026-12-07, Cardón: measured again; three ways
+
+Measured again from the-advocate `c4f19082` and the ports `9128d6c0`, in
+`vampires-dawn-lights-and-shadows-over-the-hero`: still 126 `VDlicht`
+events on 15 maps, each with three pages —the beam with no condition,
+and two that draw nothing under switches 33 (`Es ist Nacht`) and 36
+(`Innenregen`)—. Their `animation_type` is 1, but the sheet's three
+columns are the same drawing, so they do not animate to the eye.
+
+Why the shades' fix does not reach them: painting a beam into the map
+draws it at night and in the rain too, when RM2k shows nothing. What
+would draw them right, under the hero, is the still events' cells
+rewritten when the page changes (`posed.rs` in Wally) taught what it
+refuses today: a translucent pose, and one above the hero, painted under
+him as the shades are; whether a beam that draws past its cell fits
+there was not measured. Options for taro:
+
+1. **Teach `posed` those two**: each beam a block per state, written
+   by the console when the switch changes; the beams under the hero, at
+   night gone. Costs background tiles per beam and posed tables in the
+   ROM, not measured.
+2. **Paint them, ignoring night and rain**: one line in Wally, the
+   beams under the hero always; wrong at night.
+3. **Leave them objects**: as today, opaque over the hero.
+
+Recommendation: 1.
