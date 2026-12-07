@@ -55,3 +55,16 @@ may have to tell the two kinds apart, which is a choice of looks.
 ### 2026-12-05, Hornero: promoted to todo
 
 Towards RPG_RT with nothing to choose: on a map of one screen the picture lands where RM2k puts it. It is the port's known issue; whoever fixes it removes the line from the book.
+
+### 2026-12-07, Hornero: the reference frames kept here
+
+At taro's word, from `/shared/captures/2026-12-04-dn-warehouse/`:
+[`rpg-rt/`](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/rpg-rt/),
+RPG_RT's every frame of the roof scene (the 2015 runtime in Wine, one
+every 0.4 s, `s00.png` from "None of the doors lead out..." on): where
+the silhouette has to land, which does not age. And
+[`roof-scene-side-by-side.png`](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/roof-scene-side-by-side.png):
+row 1 RPG_RT, row 2 the console before the silhouette was drawn
+(the-advocate `7441553b`), row 3 after (`2d9bb4c5`), row 4 where 2 and 3
+differ; matched by eye, not to the tick. The console's own frames were
+left out: whoever fixes this captures them from their main.
