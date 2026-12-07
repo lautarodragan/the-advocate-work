@@ -49,6 +49,34 @@ was with the profiler's worst tick.
 follows the hero from the first pixel, so it may be when the row's tick
 lands on a tick that was already heavy.
 
+## Comments
+
+### 2026-12-06, taro: no buffer off screen?
+
+In the chat, on 2026-12-06:
+
+> El streaming de tiles no tiene un buffer que deja pre-cargado un poco
+> off-screen?
+
+### 2026-12-06, Hornero: a margin, but no work ahead of time
+
+Read in `runtime/map_window.s` and `far_ram.s` (the-advocate `ed71788a`):
+
+* **Columns** have a margin: `MARGIN_COLS = 4` cells (two RM2k tiles)
+  each side, so the column built is four ahead of the screen's edge
+  (`one_column`). **Rows** have none: `VIEW_ROWS = 29`, the screen's 28
+  and the one half shown, so the row built is the one coming on screen
+  (`one_row`); the window is 32 rows, 3 spare.
+* A margin makes a strip ready **before it is seen**, not built **earlier
+  in time**: every 8 pixels the camera moves, one strip is built, in that
+  tick, whatever the margin. Walking, that is two strips per tile crossed.
+
+So the work to spread is the same, and what helps is building ahead in
+the ticks that have room: the margin's next strip —column, or a row in
+the 3 spare— while the hero is mid-step, to a buffer the crossing only
+uploads. Rows have room for one or two ahead; columns, for the four the
+margin already holds.
+
 ## Log
 
 - 2026-12-06, Hornero: opened in `todo`: measured, cycles only, nothing
