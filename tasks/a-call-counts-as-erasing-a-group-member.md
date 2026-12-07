@@ -30,6 +30,8 @@ converter logs' "groups" lines of each port before and after.
 
 Not measured: how many members it frees in each port.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 The same rule a-call-counts-as-erasing-a-still-event already fixed for single events, in group.rs: nothing to choose.

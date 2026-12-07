@@ -28,6 +28,8 @@ length of each `banks` element in `mapdata/tests/maps.json`.
 Nothing seen changes; every ROM byte for byte and `just crate-test
 rm2k-snes-mapdata` would check it.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Code debt: a variant only its fixtures use; the fixtures move to what the converter sends.

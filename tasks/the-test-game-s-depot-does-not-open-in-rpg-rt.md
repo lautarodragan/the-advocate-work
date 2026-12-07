@@ -34,6 +34,8 @@ To reproduce: `just game` in `test-game/`, copy `RPG_RT_2015.exe` into
 `build/game/`, run it with Wine, New Game, walk three cells left to the
 signpost, and pick "Depot" ("More" seventeen times, then the first option).
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Reproduced with RPG_RT's own message; the test game opening in RPG_RT is already the direction (the-test-game-does-not-open-in-rpg-rt): the depot's ChipSet goes into the RM2k files.

@@ -22,6 +22,8 @@ it goes back to private, or its comment names the next caller —perhaps
 
 **To reproduce**: `grep -rn '[^.]grid(' --include=*.rs rm2k rm2k-snes snes`.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Code debt: a pub left for a caller that is gone.

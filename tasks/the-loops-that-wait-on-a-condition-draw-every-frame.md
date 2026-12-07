@@ -27,6 +27,8 @@ change 38% of ABL's frames went undrawn. A caller that knows it will not
 look —"run until X, I will not look"— could say so; how much of the rest
 that is, not measured.
 
+## Log
+
 ### 2026-12-06, Hornero: promoted to todo
 
 Measured: drawing is a fifth to a third of a frame; a wait draws only the frame it returns, which is the one looked at. Nothing seen changes.

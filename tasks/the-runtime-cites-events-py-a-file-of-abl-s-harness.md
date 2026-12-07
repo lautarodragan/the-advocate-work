@@ -35,6 +35,8 @@ before the move to English.
 The file's own docstring says the notes stay there "until those citations
 point at the crate, … with its copy there".
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 A public repo citing a private file, four of the names gone: the citations point to what holds the value in the-advocate. Nothing to choose.

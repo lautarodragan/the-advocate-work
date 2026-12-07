@@ -34,6 +34,8 @@ answered:
 Nothing seen or heard changes; only the JSON's text, which no test reads
 (to be confirmed when fixing).
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Stale comments and a stale string every build writes; nothing to choose.

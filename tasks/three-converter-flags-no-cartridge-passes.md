@@ -30,6 +30,8 @@ no test executes.
 **How to see it**: `grep -rn "text-padding\|test-encounters\|test-events-max\|text_padding\|test_encounters\|test_events_max"`
 over both repos.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 The move already decided --text-padding and --test-encounters go; --test-events-max goes too unless a tools test is written that passes it: a flag nothing passes is a path no test executes.

@@ -36,6 +36,8 @@ parametrized families (`%d-%s` of `test_walk_golden.py`,
 `scene-world-troop-%d-without-1`) are accounted for, and `git log -S` on
 each name says when its last reader left.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Goldens no test reads are deleted, and golden/suite/ gets the guard golden/playthrough/ has, so it does not happen again.
