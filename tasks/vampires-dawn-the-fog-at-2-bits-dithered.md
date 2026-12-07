@@ -190,3 +190,10 @@ captures and the build in `/shared/captures/2026-12-06-fog-dithered/`.
 Not done: the 26 Vampires Dawn maps whose `cloudsky` goes in BG2 at 4
 bits are not dithered —fifteen colours a cell, not asked—; the key
 reaches only veils in BG3.
+
+### 2026-12-07, Hornero: taro's verdict
+
+taro played the branch's build in Mesen2 and on the FX Pak, on a TV:
+"se ve espectacular". The diffused dither stays on for Vampires Dawn; the
+ports' commit goes in with the merge. The captures folder
+`/shared/captures/2026-12-06-fog-dithered/` was deleted at their word.
