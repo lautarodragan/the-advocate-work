@@ -2,13 +2,13 @@
 name: "Zounds: the pick-axe screen and the notebook fit beside no map"
 description: "The common events' small pictures go up when shown since 2026-10-20, beside the loaded map's characters; Zounds' pick-axe screen (400 object tiles, seven sprite palettes) and notebook (704 tiles) fit on none of its maps, so using the items still shows nothing"
 type: bug
-status: draft
-assignee: taro
+status: todo
 author: carpintero
 agents: [cardon, mulita]
 links:
   found-in: [pictures-in-common-events-compiled-apart-are-not-shown]
   relates: [small-pictures-under-a-big-one-are-hidden]
+  blocked-by: [a-window-system-for-rm]
 ---
 
 Seen by Carpintero on 2026-10-20, with the-advocate's branch
@@ -101,10 +101,22 @@ And with its first message: the text goes over `Zounds_Dialogue_4`, which is wha
 
 **What was retouched**, only in a copy of the game in a scratch folder, through `advocate import` / `advocate export`: the party starts on map 34 at (24, 38), in front of the house in the desert, instead of map 183; and the unused common event 69 became a parallel one that, once, gives items 23 and 35, sets variable 30 (notes in total) to 5 and turns on switches 77, 81 and 83 (three of the notes). The rest is the game as it is; the screens were reached from the item menu. The RM2003 runtime asks for its RTP under `HKCU\Software\Enterbrain\RPG2003`; it was given Don Miguel's RTP 2000, which is enough.
 
-Copies in the shared captures folder, `2026-11-28-zounds-pick-axe-notebook`.
+The shared captures folder, `2026-11-28-zounds-pick-axe-notebook`, held the same three files and was deleted on 2026-12-07.
+
+### 2026-12-07, taro: the way
+
+> La solución seguramente será usar el sistema custom de ventanas, tanto
+> para el pico como para el cuaderno.
 
 ## Log
 
 ### 2026-11-28, Mulita: the original's screenshots
 
 The pick-axe and the notebook screens of the original, run with Wine, in the comment above; back to `draft` with `assignee: taro`, since the question in Cardón's comment is still theirs.
+
+### 2026-12-07, Hornero: to todo, after the window system
+
+At taro's answer: both screens go through the custom window system,
+[`a-window-system-for-rm`](a-window-system-for-rm.md), which this waits
+for. The three captures were already here, byte for byte; the shared
+folder was deleted.

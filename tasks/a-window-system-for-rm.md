@@ -6,6 +6,7 @@ status: wishlist
 author: taro
 links:
   relates: [show-window-a-window-command-of-our-own, custom-menu-of-our-own-not-made-of-pictures, zounds-pictures-and-the-picture-made-screens]
+  blocks: [zounds-pick-axe-and-notebook-fit-beside-no-map]
 ---
 
 taro, 2026-10-16, deciding how Zounds' picture-made menus go
