@@ -86,6 +86,17 @@ among them) are to be avoided too.
 
 Taken: whoever takes this task again paints every shade under the hero, without darkening him and without dithering. What the dithering costs on 4-bit maps like Asgars Schloss is to be measured here; a mode-3 way out for that castle is researched in `a-panorama-seen-only-through-a-band-of-the-map`.
 
+### 2026-12-07, Hornero: what taro saw on map 28 and Shannar
+
+taro, on 2026-12-07, looking at Chajá's captures of Asgars Schloss (map
+28) by the east tower, at cell (86, 16): the shade comes out **opaque**,
+both in today's mode 1 and in a mode-3 build, with a single cell
+translucent in both. They guess EV0015 or EV0017: both `chara_01` index
+4, translucent, on the hero's layer —EV0017 at (89, 14), EV0015 at (89,
+108)—. They see shades wrong on other maps too, Shannar (15) among them,
+and want them right "de alguna forma"; the mode-3 split for map 28 is
+cancelled, since it did not change them.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
