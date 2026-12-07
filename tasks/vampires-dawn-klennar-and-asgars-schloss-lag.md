@@ -8,7 +8,7 @@ assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
 links:
-  relates: [vampires-dawn-decorative-events-add-lag, a-refresh-of-many-events-split-across-ticks, walkers-off-screen-decide-their-steps-less-often]
+  relates: [vampires-dawn-decorative-events-add-lag, a-refresh-of-many-events-split-across-ticks, walkers-off-screen-decide-their-steps-less-often, shannar-still-loses-a-frame-now-and-then-drawing-its-villagers]
   found: [a-common-event-s-variable-write-refreshes-pages-no-one-looks-at, a-refresh-hides-again-rows-that-are-already-hidden, a-walker-s-step-searches-the-rows-twice, the-mesen2-profiler-could-sample-every-routine, the-rain-costs-a-line-and-a-half-per-drop, the-wrap-fold-runs-on-maps-that-do-not-loop, walkers-without-a-slot-ask-for-one-on-every-refresh]
 ---
 
@@ -411,3 +411,13 @@ What it does not cover: Shannar was measured from a new game's switches,
 not at the story's point taro played; the cores' frames per tick differ
 near the edge of a frame (Mesen2 1.95 for the strong rain, snes9x and
 bsnes 1.45–1.50).
+
+### 2026-12-06, Hornero: Cardón's cuts merged
+
+the-advocate `17fe9bb1` merged on `ecc54b43`, the ports' profiler
+`ead1047d`. Verified on the merged tree with `advocate` installed:
+crates events and convert, `just test`, lint, the test game 1581 passed,
+the ports' build and boot 241, ABL's suite 664. No golden moved. What is
+left of Shannar is
+[`shannar-still-loses-a-frame-now-and-then-drawing-its-villagers`](shannar-still-loses-a-frame-now-and-then-drawing-its-villagers.md).
+

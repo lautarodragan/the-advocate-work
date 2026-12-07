@@ -2,11 +2,12 @@
 name: "Walkers off screen decide their steps less often"
 description: "taro's idea: an event that only walks the map —random or a repeated route— decides its steps less often while it is off screen plus a small margin. RM2k moves every event every frame: a divergence nobody sees, as long as what waits on a move or touches the hero is left out"
 type: improvement
-status: todo
+status: draft
+assignee: taro
 author: taro
 agents: [Hornero, Cardón]
 links:
-  relates: [a-walker-s-step-searches-the-rows-twice, vampires-dawn-klennar-and-asgars-schloss-lag]
+  relates: [a-walker-s-step-searches-the-rows-twice, vampires-dawn-klennar-and-asgars-schloss-lag, shannar-still-loses-a-frame-now-and-then-drawing-its-villagers]
 ---
 
 taro, on 2026-12-06, in the chat, after the research of
@@ -76,6 +77,25 @@ From the research's table for Shannar (`move_events` 0.38 frames a tick):
 
 So this task's first step is the profiler on `refresh_npc` and
 `build_oam`, to see what of each is per tick and could be per step.
+
+### 2026-12-06, Hornero: a question for taro
+
+Cardón measured both of taro's ideas (log above):
+
+* **Once per step**: steps already are. What runs every tick is
+  `refresh_npc`, 0.106 frames for the 8 walkers, 6.6 of them mid-step;
+  skipping the standing ones saves ~0.02.
+* **Off screen plus a margin**: tried —a row more than 4 cells off screen
+  updated one tick in four—; it gains 0.02–0.04 frames, and the check
+  itself costs 0.023. Patch kept in Cardón's scratch.
+
+Options:
+
+1. **Cancel**: a divergence from RM2k for almost nothing.
+2. **Keep it for later**, in case some map has many walkers off screen.
+
+Recommendation: 1. What Shannar still loses is in drawing, now
+[`shannar-still-loses-a-frame-now-and-then-drawing-its-villagers`](shannar-still-loses-a-frame-now-and-then-drawing-its-villagers.md).
 
 ## Log
 
