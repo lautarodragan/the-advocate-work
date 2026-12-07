@@ -171,3 +171,7 @@ road golden above, then green on both cores with the new golden—; ABL's
 To install after merging: nothing —no Rust changed, and the global
 `advocate` assembles the runtime of `~/the-advocate`, which the merge
 brings—.
+
+### 2026-12-07, Hornero: merged, verified and delivered
+
+Merged in the-advocate 9e3ccbec, the ports 03245a17 and the book 45f76eb. Verified on the merged tree: just test, just lint with FluidR3, just test-game, the ports' just build and just boot, and ABL's just tests, all green. Delivered to /shared/builds/vampires-dawn/.
