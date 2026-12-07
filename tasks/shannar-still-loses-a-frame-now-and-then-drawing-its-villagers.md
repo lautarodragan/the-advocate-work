@@ -6,7 +6,7 @@ status: draft
 author: hornero
 agents: [Hornero]
 links:
-  relates: [vampires-dawn-klennar-and-asgars-schloss-lag, walkers-off-screen-decide-their-steps-less-often, the-mesen2-profiler-could-sample-every-routine]
+  relates: [vampires-dawn-klennar-and-asgars-schloss-lag, walkers-off-screen-decide-their-steps-less-often, the-mesen2-profiler-could-sample-every-routine, a-row-of-the-map-window-costs-a-fifth-of-a-frame]
 ---
 
 Seen by Hornero on 2026-12-06, merging Cardón's cuts (the-advocate

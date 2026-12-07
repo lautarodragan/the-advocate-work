@@ -8,7 +8,7 @@ author: cardon
 agents: [Cardón]
 links:
   found-in: [vampires-dawn-klennar-and-asgars-schloss-lag]
-  relates: [shannar-still-loses-a-frame-now-and-then-drawing-its-villagers]
+  relates: [shannar-still-loses-a-frame-now-and-then-drawing-its-villagers, a-row-of-the-map-window-costs-a-fifth-of-a-frame]
 ---
 
 Seen by Cardón on 2026-12-06, doing
