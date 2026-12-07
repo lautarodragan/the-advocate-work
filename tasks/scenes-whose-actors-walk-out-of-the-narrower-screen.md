@@ -2,9 +2,8 @@
 name: "Scenes whose actors walk out of the narrower screen"
 description: "RM2k shows 20x15 tiles and the console 16x14, so a scene staged at the edge of RM2k's view plays partly off the console's screen: the agency's hover-trams in ABL, GangMember1 in Lashe City at (34, 35), the director talking to Kersh. Is there a rule that moves the camera for them, or does each need a hand-made patch?"
 type: research
-status: draft
+status: todo
 author: taro
-assignee: taro
 agents: [Hornero]
 links:
   relates: [desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight]
@@ -55,8 +54,21 @@ in RPG_RT's, in the eight games— and tries the rule on them, with
 captures before and after (the three ABL cases above first). The count
 says whether a rule pays or patches suffice.
 
+### 2026-12-07, taro: option 1, as a measurement
+
+> hmm dale. creo que algunas cosas sí se podrían resolver estáticamente, y
+> me interesa la medición. vale la pena dejarlo como tarea.
+
 ## Log
 
 ### 2026-12-06, Hornero: opened as a draft
 
 From taro's words in the chat; the question above is theirs to answer.
+
+### 2026-12-07, Hornero: to todo
+
+At taro's answer: option 1, first as the measurement. They add that some
+cases could be solved statically, at conversion; the measurement should
+say, for each case it finds, whether the converter alone could have
+placed the camera (positions and routes known from the event's commands)
+or only the runtime can.
