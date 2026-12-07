@@ -3,10 +3,10 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Cardón]
-assignee: cardon
+assignee: taro
 links:
   found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero, translucent-drawn-opaque-is-reported-for-painted-events, vampires-dawn-shades-stay-opaque-on-uruya-and-iranis]
   relates: [vampires-dawn-decorative-events-add-lag, a-panorama-seen-only-through-a-band-of-the-map, the-harness-jumps-to-a-map-with-a-box-up]
@@ -568,3 +568,31 @@ Test game: `shades-shadows`, `-box` and `-far`, each with its `-bsnes`.
 **Captures:** `/shared/captures/2026-12-07-vd-shades-math/`, main's
 painted shades against the branch: map 28 at (18,35), (86,16), (89,15),
 and 15, 57, 99, 165, 167, 225, 399.
+
+### 2026-12-07, Cardón: colour math: verified, to testing
+
+Branches `cardon-shades-math`, each with main merged:
+
+* the-advocate: `305c3e14`, with main `f66f9a03` merged;
+* the ports: `b92a38bb`, with main `7041aa27` merged;
+* the book: `3852402`.
+
+Run with the branch's tools, `.local-tools` with the merged `advocate`:
+
+* `just crate-test mapdata`, `convert` and `wally`: green.
+* `just test`: 31 passed.
+* `SOUNDFONT=…/FluidR3_GM.sf2 just lint`: red at first. Goombario found
+  a stale `.a16` after `shade_find`'s `plp`. Fixed in `305c3e14`: the
+  bytes were right, and the release ROM is byte for byte the same.
+  Then green.
+* `just test-game`: 1588 passed, 52 skipped, 1 xfailed.
+* The ports' `just build` (no `SOUNDFONT` exported): every game builds.
+* `just boot`: 242 passed.
+* ABL's `just tests`: 664 passed, 2 skipped.
+
+I did not see `test_msu_versions.py`'s pitch red.
+
+Not covered by a test: a battle and its return on a shade map;
+`TileSubstitution` there; translucent pictures and bush feet there,
+opaque by construction. To testing: taro plays it, and answers the three
+choices in the comments.
