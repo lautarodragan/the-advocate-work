@@ -5,6 +5,7 @@ type: bug
 game: vampires-dawn
 status: doing
 assignee: calandria
+agents: [Cardón, Calandria]
 author: cardon
 links:
   found-in: [vampires-dawn-alaine-s-picture-breaks-the-screen]
