@@ -3,8 +3,8 @@ name: "Vampires Dawn: Shannar's road is drawn over the hero"
 description: "On Shannar (map 15), from (14, 10) to (17, 10), the cobbled road in front of the house covers Asgar's body: only his hair shows. Nothing in the game asks for it above him"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: chaja
+status: testing
+assignee: taro
 agents: [Chajá]
 author: taro
 ---
@@ -154,3 +154,38 @@ today's 60 VD maps over (c4f19082), 30 of them were counted:
 
 The other 30 of the list were not counted. That class stays with
 [`vampires-dawn-characters-cut-on-crowded-lines`](vampires-dawn-characters-cut-on-crowded-lines.md).
+
+### 2026-12-07, Chajá: A Blurred Line too, the suites, and to testing
+
+**ABL is reached too**, which its build showed after the others: 26 of
+its 308 maps, 283 rows → 136 (maps 32, 122, 261, 281–283, 324–340,
+342–344); its suite still green, so none of those blank objects was
+cutting anything its goldens look at. `abl.sfc` of the branch:
+`1ac4c54df8db9693a291cee6efb95c3bfb661f97`. In all: **ABL 26 maps,
+Vampires Dawn 92, Dooms2 1**; the other five games, none.
+
+#### What was run, with the branch's tools (the-advocate `chaja-road`, `3fc35257`)
+
+* `just crate-test convert`: 102 passed (the new test red first, then
+  green).
+* `just test`: 31 passed.
+* `SOUNDFONT=…/FluidR3_GM.sf2 just lint`: green.
+* `just test-game`: 1588 passed, 52 skipped, 1 xfailed.
+* The ports (`chaja-road`, `95bfd205`): `just build` of every game,
+  `just boot` 243 passed; ABL's `just build` and `just tests` 664
+  passed, 2 skipped. The known flaky msu-versions test did not show.
+
+#### Not covered
+
+* No test looks at the other 92 + 26 + 1 maps' screens: the fix only
+  takes away objects that drew nothing, so a screen can change only where
+  a line was over the limit —there it gets back what was cut—. The
+  objects-per-line sweep, which would say where, skips half the maps
+  today (its draft, above).
+* Not rebuilt at an older commit: that it predates today's mode 1 rests
+  on the stage cache's answers (2026-12-03 on) and on the code's history.
+
+#### To merge
+
+`just install advocate` (the converter). main had not moved when this
+was handed back, so nothing was merged into the branches.
