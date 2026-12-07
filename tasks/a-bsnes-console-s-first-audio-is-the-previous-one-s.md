@@ -33,6 +33,8 @@ console's start, sees a shift of up to 1/60 s that depends on what ran
 before in the process. `test_msu_effects.py` measures from the first
 sample that sounds since 2026-11-30, so it does not see it.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Measured (up to 799 frames); a harness bug with a clear fix: the first chunk after a load is dropped or the buffer emptied.

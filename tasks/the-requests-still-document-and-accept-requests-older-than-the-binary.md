@@ -32,6 +32,8 @@ and the cache key carries the binary, so no older request reaches them.
 
 Nothing seen changes; every port's ROM byte for byte is the check.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Code debt: the emission's answer already dropped these fallbacks; the requests follow the same rule.

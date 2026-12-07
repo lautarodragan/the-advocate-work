@@ -1,6 +1,6 @@
 ---
 name: "Desert Nightmare: characters cut on crowded lines"
-description: "53 maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish"
+description: Crowded maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish; `just objects-per-line <game>` counts them
 type: bug
 status: todo
 author: mulita
@@ -61,3 +61,17 @@ out of `painted_events` because painted they would wait for sprite
 slots; 35 is the exit's crowd, which walks; 44 keeps eight events drawn
 with a ChipSet tile, which the pieces do not take; 47, 48 and 102 have
 nothing to paint. None with the hero on the line.
+
+### 2026-12-07, Hornero: counted again on main
+
+`tests/objects_per_line.py` again on main (the-advocate `c4f19082`, the
+ports `9128d6c0`), against Mulita's of 2026-11-17, now that decorations
+are baked into the background and masks: maps over the PPU's line
+53 → 6.
+
+* No longer over: 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20, 31, 36, 41, 43, 47, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 72, 74, 75, 79, 92, 93, 96, 97, 121, 131, 136, 137, 153, 171, 172.
+* Still over: 33, 35, 44, 48, 71, 102.
+* Newly over: none.
+* With the hero on the line: 32 → none.
+
+The report itself is the command's; its 2026-11-17 folder was deleted.

@@ -1,6 +1,6 @@
 ---
 name: "Sunset over Imdahl: characters cut on crowded lines"
-description: "1 map put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish"
+description: Crowded maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish; `just objects-per-line <game>` counts them
 type: bug
 status: draft
 author: mulita
@@ -42,3 +42,16 @@ measured again on 2026-11-22 before moving (ABL's, Book of Three's, Frozen
 World's). To verify: `just objects-per-line sunset-over-imdahl` at the ports'
 root with main's tools, once the CPU is free; if map 58 is still over, to
 `todo` like ABL's, saying whether `baked_events` (Frozen World's fix) takes it.
+
+### 2026-12-07, Hornero: counted again on main
+
+`tests/objects_per_line.py` again on main (the-advocate `c4f19082`, the
+ports `9128d6c0`), against Mulita's of 2026-11-17, now that decorations
+are baked into the background and masks: maps over the PPU's line
+1 → 1.
+
+* No longer over: none.
+* Still over: 58.
+* Newly over: none.
+
+The report itself is the command's; its 2026-11-17 folder was deleted.

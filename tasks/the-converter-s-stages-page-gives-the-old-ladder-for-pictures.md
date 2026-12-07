@@ -33,6 +33,8 @@ yield to pictures). The page's section 5.5 already names
 
 The page is in `internals/`, which has to be current.
 
+## Log
+
 ### 2026-12-06, Hornero: promoted to todo
 
 An internals page out of date with the code since 7441553b; it holds back closing the-converter-s-stages-and-what-each-spends.

@@ -31,6 +31,8 @@ took only the step from 2 to 3.
 The docstring's condition is now true and the cases have not moved, so
 either the docstring or the test game is out of step.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 The move's own plan: the test game's release gets a title_music and the three cases move to it, ABL's leave. Its golden or audio goes to taro like the move's.

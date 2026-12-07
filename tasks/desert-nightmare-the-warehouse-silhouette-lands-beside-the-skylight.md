@@ -57,6 +57,8 @@ and scaled they stay whole on the console's. Measuring which pictures over
 the eight games would change, and seeing them, is the first step; the rule
 may have to tell the two kinds apart, which is a choice of looks.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Towards RPG_RT with nothing to choose: on a map of one screen the picture lands where RM2k puts it. It is the port's known issue; whoever fixes it removes the line from the book.

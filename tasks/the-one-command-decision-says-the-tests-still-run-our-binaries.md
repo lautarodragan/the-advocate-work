@@ -25,6 +25,8 @@ stage is still a direction
 **To reproduce**: read the paragraph; `grep -rn goombario abl/tests tests`
 in the ports and `test-game/tests` in the-advocate find no call.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 The decision's status paragraph is stale, not the decision: it is brought up to date, with the cache key per stage as the only direction left.

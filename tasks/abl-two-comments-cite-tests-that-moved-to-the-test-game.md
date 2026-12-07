@@ -21,6 +21,8 @@ Seen reading the ports at `31bc8e74` while reviewing the B twins
 
 `grep -rn "test_talk_golden\|test_map_permissions" abl/tests` finds both.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Stale comments; nothing to choose.

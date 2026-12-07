@@ -589,8 +589,10 @@ def add_comment [entry: string] {
 }
 
 # Adds an entry to the end of a task's `## Log` (README, "A task's log"):
-# `### <today>, <who>: <title>`, then what comes on stdin. The section is
-# made at the end if the task has none.
+# `### <today>, <who>: <title>`, then what comes on stdin. A task without
+# the heading gets it: above its first dated entry, when it has entries
+# written without one (some drafts' history went straight under the body),
+# or else at the end.
 def "main log" [
   task: string   # the task's file name, with or without .md
   who: string    # who writes it: Hornero, Cardón…
@@ -598,11 +600,26 @@ def "main log" [
 ] {
   let text = ^cat | str trim
   let file = task_file $task
-  let raw = open --raw $file | str trim --right
+  let raw = open --raw $file | str trim --right | with_log_heading
   let head = $"### (date now | format date '%Y-%m-%d'), ($who): ($title)"
   let entry = if $text == "" { $head } else { $"($head)\n\n($text)" }
-  let raw = if ($raw | lines | any { $in == "## Log" }) { $raw } else { $"($raw)\n\n## Log" }
   $"($raw)\n\n($entry)\n" | save --raw --force $file
+}
+
+# A task's text with a `## Log` heading: as it is if it has one; else
+# right above the first `### <date>, <who>:` entry outside `## Comments`
+# —whose entries look the same and are not the log—; else at the end.
+def with_log_heading [] {
+  let raw = $in
+  let lines = $raw | lines
+  if ($lines | any { $in == "## Log" }) { return $raw }
+  # The frontmatter's own lines are skipped: none starts with `### `.
+  let comments = $lines | enumerate | where item == "## Comments" | get -o 0.index
+  let first = $lines | enumerate
+    | where { |l| $l.item =~ '^### \d{4}-\d{2}-\d{2}, [^:]+:' and ($comments == null or $l.index < $comments) }
+    | get -o 0.index
+  if $first == null { return $"($raw)\n\n## Log" }
+  [...($lines | first $first) "## Log" "" ...($lines | skip $first)] | str join "\n"
 }
 
 # The states a task's `status` may take, as `ls` documents them.

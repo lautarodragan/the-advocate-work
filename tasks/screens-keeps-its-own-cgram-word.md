@@ -27,6 +27,8 @@ one of them mapdata's two-line wrapper of Voodoo's.
 
 Nothing seen changes; every ROM byte for byte is the check.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Code debt with its line, verified in the review; the fix is to use Voodoo's like the other two copies did.

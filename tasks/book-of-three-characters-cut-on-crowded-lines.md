@@ -1,6 +1,6 @@
 ---
 name: "The Book of Three: characters cut on crowded lines"
-description: "1 map put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish"
+description: Crowded maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish; `just objects-per-line <game>` counts them
 type: bug
 status: todo
 author: mulita
@@ -90,3 +90,16 @@ every frame— was the third way, and taro ruled it out on 2026-11-22.
 taro: no flicker, and the converter knowing the scene leaves the hero
 no cell to stand on is the way to take; the patch only if that does not
 reach.
+
+### 2026-12-07, Hornero: counted again on main
+
+`tests/objects_per_line.py` again on main (the-advocate `c4f19082`, the
+ports `9128d6c0`), against Mulita's of 2026-11-17, now that decorations
+are baked into the background and masks: maps over the PPU's line
+1 → 1.
+
+* No longer over: none.
+* Still over: 79.
+* Newly over: none.
+
+The report itself is the command's; its 2026-11-17 folder was deleted.

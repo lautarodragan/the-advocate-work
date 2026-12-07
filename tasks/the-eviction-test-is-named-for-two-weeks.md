@@ -22,6 +22,8 @@ change to four rewrote the wording around it but not the name.
 
 How to see it: `rg -n "two_weeks|fourteen" rm2k-snes/project`.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 A test's name against its constant; nothing to choose.

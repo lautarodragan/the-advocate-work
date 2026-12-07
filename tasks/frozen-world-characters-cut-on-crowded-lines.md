@@ -1,8 +1,8 @@
 ---
 name: "The Frozen World: characters cut on crowded lines"
-description: "1 map put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish"
+description: Crowded maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish; `just objects-per-line <game>` counts them
 type: bug
-status: testing
+status: done
 agents: [Chajá, Carpintero]
 assignee: taro
 author: mulita
@@ -141,3 +141,20 @@ opens its message and gives control back as before.
 What differs from RM2k and is accepted: a character standing left of a
 stall draws the few pixels of its side over the stall, where RM2k draws
 the stall over it (up to 10 px of Lutine facing up).
+
+### 2026-12-07, Hornero: counted again on main
+
+`tests/objects_per_line.py` again on main (the-advocate `c4f19082`, the
+ports `9128d6c0`), against Mulita's of 2026-11-17, now that decorations
+are baked into the background and masks: maps over the PPU's line
+1 → 0.
+
+* No longer over: 128.
+* Still over: none.
+* Newly over: none.
+
+The report itself is the command's; its 2026-11-17 folder was deleted.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro: the count on main (the entry above) leaves Frozen World with no map over the line.

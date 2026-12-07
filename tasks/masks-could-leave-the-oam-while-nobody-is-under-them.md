@@ -49,6 +49,8 @@ box. It is new runtime: a test per mask row per frame.
 **To reproduce**: Vampires Dawn's release with the masks; jump to map 170,
 (28, 7), and walk up and then right with Select's phasing.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Tradan's ten masks on a line pass the 34 slivers, which cuts characters; a mask only does something with a character under it. It matters more now that the ChipSet's masks are the default (taro's, 2026-12-05).

@@ -22,6 +22,8 @@ as ABL's `just tests` and the ports' `just boot` do (`PROCESSES` in the
 ports' `machine.just`), its wall time would go towards its slowest
 case's; its CPU would not drop. Not measured at today's size.
 
+## Log
+
 ### 2026-12-06, Hornero: promoted to todo
 
 The longest suite, half an hour, on one core. First git blame: if serial is on purpose (bsnes's cothreads, the shared build), it says why there and this closes; if not, xdist as ABL's.

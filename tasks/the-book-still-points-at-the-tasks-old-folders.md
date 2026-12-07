@@ -23,6 +23,8 @@ old folders, but they are snapshots and stay.
 
 **To reproduce**: `grep -rn 'tasks/todo\|tasks/wishlist' src` in the book.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 Broken pointers in the book; nothing to choose.

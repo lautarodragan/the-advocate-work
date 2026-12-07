@@ -1,6 +1,6 @@
 ---
 name: "Zounds: characters cut on crowded lines"
-description: "3 maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish"
+description: Crowded maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish; `just objects-per-line <game>` counts them
 type: bug
 status: todo
 author: mulita
@@ -45,3 +45,17 @@ Nightmare's](desert-nightmare-characters-cut-on-crowded-lines.md), all
 `todo`—: measured by the sweep, and taro set the way on 2026-11-22 (no
 flicker; the converter's ways first; a game's patch is their call). Three
 maps; the first step is the sweep again at today's main.
+
+### 2026-12-07, Hornero: counted again on main
+
+`tests/objects_per_line.py` again on main (the-advocate `c4f19082`, the
+ports `9128d6c0`), against Mulita's of 2026-11-17, now that decorations
+are baked into the background and masks: maps over the PPU's line
+3 → 3.
+
+* No longer over: none.
+* Still over: 65, 75, 183.
+* Newly over: none.
+* With the hero on the line: 109, 165 → 109, 165.
+
+The report itself is the command's; its 2026-11-17 folder was deleted.

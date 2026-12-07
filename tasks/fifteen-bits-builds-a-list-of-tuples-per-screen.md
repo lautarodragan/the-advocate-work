@@ -22,6 +22,8 @@ list comprehension of `(r >> 3, g >> 3, b >> 3)` over
 tests`' 1,068 s of CPU and 40 s of the boot's 1,114 s. Not measured
 again.
 
+## Log
+
 ### 2026-12-06, Hornero: promoted to todo
 
 Measured in the profile; the comparison is the same at 15 bits, done on arrays.

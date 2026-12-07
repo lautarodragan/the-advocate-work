@@ -26,6 +26,8 @@ unloads the game and deinitialises the core before every new load
 Not measured: whether the four cases, one after the other, still differ
 on mesen-s with the harness unloading.
 
+## Log
+
 ### 2026-12-05, Hornero: promoted to todo
 
 A measurement whose premise changed today. Measure; whether mesen-s then joins test_cores.py, at what suite time, goes to taro.
