@@ -3,10 +3,10 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Cardón]
-assignee: cardon
+assignee: taro
 links:
   found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero, translucent-drawn-opaque-is-reported-for-painted-events, vampires-dawn-shades-stay-opaque-on-uruya-and-iranis]
   relates: [vampires-dawn-decorative-events-add-lag, a-panorama-seen-only-through-a-band-of-the-map]
@@ -268,3 +268,20 @@ draft `translucent-drawn-opaque-is-reported-for-painted-events`.
 Goldens: three new ones in the ports, `test_vampires_dawn_shades.py`
 (`9f04e718`, goldens `7b62dc66`). Captures before and after in
 `/shared/captures/2026-12-07-vd-shades/`.
+
+### 2026-12-07, Cardón: verified, to testing
+
+Branches: the-advocate `cardon-shades` (`9cf39f05`, `24653ddf`,
+`606bba19`, `2517c560`, `cbf797b2`), the ports `cardon-shades`
+(`9f04e718`, `7b62dc66`), the book `cardon-shades` (`d6b0f94`). Main had
+not moved in any of them.
+
+Run, with the branch's tools: `just crate-test wally` and `convert`,
+`just test`, `just lint` (FluidR3), `just test-game`; the ports' `just
+build` and `just boot` (with `test_vampires_dawn_shades.py`), ABL's
+`just tests`. All green. The doors of map 28 measured by hand, both
+cores.
+
+No test covers: the tile's-colours snap on maps other than 28 (Weg,
+Melsan, Wald12), the fused tiles it causes (the question above), and
+the shadow doors' teleport (`door.py` in the scratchpad, not a test).
