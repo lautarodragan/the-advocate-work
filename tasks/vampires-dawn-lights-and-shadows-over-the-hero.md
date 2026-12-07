@@ -143,3 +143,10 @@ decorations, so if the map has more decorative shades than that, the
 rest stay objects, drawn opaque.
 
 What is left here: every shade under the hero, and without dithering.
+
+### 2026-12-07, Hornero: the 2026-12-04 captures deleted
+
+At taro's word: `/shared/captures/2026-12-04-vd-bake-above-the-hero/`
+showed `cardon-bake-above-the-hero` before it merged, since overtaken by
+the masks behind BG1. Whoever picks this task up captures the shadows
+again from main.

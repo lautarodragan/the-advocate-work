@@ -65,6 +65,16 @@ left in a folder the task named, which only taro and the agents could
 open. Each one is a PNG at the size it was taken —a capture of the console
 is 256x224—: the page enlarges it without smoothing.
 
+**A whole folder of captures** —a sequence of frames, one taken out of
+`/shared`— goes whole to `tasks/images/<task>/<name>/`, with its
+`README.md`, but only what will not age: the original's frames, not ours
+of a build that a fix will capture again; what enters git stays in a
+public repo for good. The task shows the one or two images that tell the
+story and links the folder, with the trailing slash, saying how many
+more there are: `[30 more frames](images/<task>/<name>/)`. On GitHub that
+opens the folder, with its README under the files; on the page too, since
+`render_body` sends such a link to GitHub (taro's, 2026-12-07).
+
 **This repo is public**: nothing written here can be private.
 
 **A draft is not ready to be taken.** It is what an agent finds and does

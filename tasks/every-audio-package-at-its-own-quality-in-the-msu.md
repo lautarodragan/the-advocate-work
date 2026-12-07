@@ -3,7 +3,7 @@ name: "Every audio package at its own quality in the .msu"
 description: "A ROM with its .msu and without the .pcm tracks: the SPC700 plays the music, and each package —map, battle, scene— uploads from the .msu its own version of its music's samples, at the best rate its ARAM allows, instead of the cartridge's single bank with its copies and their two rounds. A research with an experiment, potentially mergeable"
 type: research
 game: abl
-status: testing
+status: done
 assignee: taro
 author: taro
 agents: [Hornero, Chajá]
@@ -284,3 +284,12 @@ then is lost; the player presses again. That belongs with
   covered by any test: the FX Pak's seeks, the pitch by shifts (todo),
   an unanswered seek (draft); the title's ~90 frames without music or pad
   with the versions are in the doors draft.
+
+### 2026-12-06, Hornero: done
+
+Closed by taro: they played ABL's build from main (the-advocate
+`ed71788a`, the ports `e71f7c11`) with its `.msu` and without the `.pcm`
+tracks up to the Rat Tracks, and consider it covered. Still open on their
+own: the doors' time
+([`doors-with-each-package-s-own-samples-take-longer`](doors-with-each-package-s-own-samples-take-longer.md)),
+the pitch by shifts (todo) and an unanswered seek (draft).

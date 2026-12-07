@@ -207,3 +207,10 @@ A Blurred Line's `abl.sfc` too, sha256 `167b51d0…`, main's.
 
 `just install advocate convert wally`: the runtime changed too, which
 goes with the checkout `advocate` is installed from.
+
+### 2026-12-07, Hornero: the 2026-12-02 captures deleted
+
+At taro's word: `/shared/captures/2026-12-02-mode-1-veil/` held the five
+mountains and 136 at the-advocate `8cfa3f74`, overtaken since by the veil
+over mode 1. taro has seen the veil right on several maps but not reached
+136 in the story; it stays in testing until they see it there.

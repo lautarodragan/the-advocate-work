@@ -774,10 +774,14 @@ def last_changes [root: string] {
 # cmark-gfm's default. A link to another task —`other.md`, as they are
 # written in the repo— goes to its anchor in the page. An image is shown
 # small and is a link to itself, which opens it whole (a tap, on a phone);
-# `loading="lazy"` so that a closed task does not fetch its images.
+# `loading="lazy"` so that a closed task does not fetch its images. A link
+# to a folder of images —`images/<task>/<name>/`, with the trailing slash—
+# goes to that folder on GitHub: Pages lists no folder, so on the page it
+# was a 404, and GitHub shows its files and its README.md under them.
 def render_body [] {
   $in | ^cmark-gfm --extension table --extension autolink --extension strikethrough
     | str replace --all --regex 'href="(?:\./)?([\w-]+)\.md(?:#[^"]*)?"' 'href="#$1"'
+    | str replace --all --regex 'href="(?:\./)?(images/[^"]*/)"' $'href="($WORK_GITHUB)tree/main/tasks/$1"'
     | str replace --all --regex '<img src="([^"]*)"' '<a class="shot" href="$1"><img loading="lazy" src="$1"'
     | str replace --all --regex '(<a class="shot"[^>]*><img [^>]*>)' '$1</a>'
 }

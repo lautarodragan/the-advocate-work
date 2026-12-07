@@ -2,7 +2,7 @@
 name: "Doors with each package's own samples take longer, and the boot too"
 description: "With samples_per_package_in_msu on ABL, a door takes 0 to 67 frames more in snes9x until the next map's first tick (7 to 9: 109 today, 159), and the boot some 60 more, which is past the harness's BOOT_FRAMES: a title pressed by Session(title=START) arrives before the title. On the FX Pak each seek adds what the emulator does not charge, unmeasured"
 type: improvement
-status: draft
+status: cancelled
 assignee: taro
 author: chaja
 agents: [Chajá]
@@ -80,3 +80,11 @@ it.
 ## Log
 
 - 2026-12-06, Hornero: to taro by Hornero when merging: what the doors cost on the card is judged by taro on the FX Pak, by eye and ear.
+
+### 2026-12-06, Hornero: cancelled
+
+taro played ABL's build from main with its `.msu` and without the `.pcm`
+up to the Rat Tracks: nothing in the doors or the title caught their
+attention or bothered them. With it goes the reason to pick up
+[`maps-uncompressed-in-the-msu`](maps-uncompressed-in-the-msu.md)'s
+branches again.

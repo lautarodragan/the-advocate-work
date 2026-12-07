@@ -9,6 +9,7 @@ author: aguara
 game: desert-nightmare
 links:
   found-in: [desert-nightmare-the-warehouse-monster-is-not-drawn]
+  relates: [scenes-whose-actors-walk-out-of-the-narrower-screen]
 ---
 
 Seen by Aguará on 2026-12-05, closing
@@ -25,8 +26,13 @@ Left, RPG_RT; right, the console:
 
 ![RPG_RT and the console, the same moment](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/rpg-rt-and-console.png)
 
-Every frame of both, side by side, in
-`/shared/captures/2026-12-04-dn-warehouse/`.
+The roof scene over time —row 1 RPG_RT, row 2 the console before the
+silhouette was drawn, row 3 after, row 4 where 2 and 3 differ—:
+
+![The roof scene, RPG_RT and the console](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/roof-scene-side-by-side.png)
+
+And [RPG_RT's 30 frames of the scene](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/rpg-rt/),
+with their README.
 
 **Why**: event 24 shows `LagerhausDach_Szene2` to `4` with the screen
 (`ShowPicture` parameter 4 at 0), at (160, 88) to (160, 128): files of
@@ -54,3 +60,16 @@ may have to tell the two kinds apart, which is a choice of looks.
 ### 2026-12-05, Hornero: promoted to todo
 
 Towards RPG_RT with nothing to choose: on a map of one screen the picture lands where RM2k puts it. It is the port's known issue; whoever fixes it removes the line from the book.
+
+### 2026-12-07, Hornero: the reference frames kept here
+
+At taro's word, from `/shared/captures/2026-12-04-dn-warehouse/`:
+[`rpg-rt/`](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/rpg-rt/),
+RPG_RT's every frame of the roof scene (the 2015 runtime in Wine, one
+every 0.4 s, `s00.png` from "None of the doors lead out..." on): where
+the silhouette has to land, which does not age. And
+[`roof-scene-side-by-side.png`](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/roof-scene-side-by-side.png):
+row 1 RPG_RT, row 2 the console before the silhouette was drawn
+(the-advocate `7441553b`), row 3 after (`2d9bb4c5`), row 4 where 2 and 3
+differ; matched by eye, not to the tick. The console's own frames were
+left out: whoever fixes this captures them from their main.
