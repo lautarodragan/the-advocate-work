@@ -199,6 +199,38 @@ nothing else uses them, so the complexity does not stay. Where colour
 math cannot reach a map, the shade is taken out, not painted in one or
 two colours nor drawn as a bar (taro's).
 
+### 2026-12-07, Cardón: a question for taro: who is darkened, how dark, and the ground at 4 bits
+
+The shades are blended in BG3 on 15 maps, and 28 and 166 draw none, by
+your rule. The captures are in `/shared/captures/2026-12-07-vd-shades-math/`.
+Three choices of looks went into this first version. Each has my
+recommendation, and each is already built as recommended:
+
+1. **Who is darkened.** RM2k darkens everything under a shade, the hero
+   and the NPCs too. You chose not to darken the hero (2026-12-04). The
+   console can take the colour math only on sprite palettes 4 to 7,
+   which hold the NPCs but not the hero, and the converter does not
+   choose which NPC lands in which.
+   * **a. Nobody is darkened** (built): the characters always look the
+     same under a shade.
+   * b. The NPCs in palettes 4-7 are darkened: some NPCs darken and some
+     do not, with no rule one can see. **Recommended: a.**
+2. **How dark.** RM2k draws them at 62 %; the console adds and halves, so
+   50 %. Over white snow (map 399) a black shade comes out mid grey,
+   where RM2k's is a little darker.
+   * **a. 50 %** (built).
+   * b. Darker, by subtracting instead of adding: that changes the beams
+     of light too, which would then darken. **Recommended: a.**
+3. **The ground at 4 bits.** BG3 exists only in mode 1, so these 15 maps
+   draw their ground with 16-colour tiles instead of 256. The ground
+   merges many more colours: Shannar keeps 52 entries of CGRAM, where it
+   had 96. I don't see it in the captures, but you play it.
+   * **a. Keep it** (built), and if a map looks worse, it goes in a draft
+     of its own.
+   * b. Remove the shades on maps where the ground loses too much, back
+     to mode 3. **Recommended: a**, and you say which map when you see
+     it.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
@@ -383,3 +415,156 @@ main to `/shared/builds/`.
 
 At taro's word: the shades subtracted in their own layer, as the veil
 is. From the-advocate `bd3c98af` and the ports `fd3d073b`.
+
+### 2026-12-07, Cardón: colour math: what reaches which map, from the code
+
+From the-advocate `bd3c98af` and the ports `fd3d073b`, branches
+`cardon-shades-math`. Read from the code and the converter's log of
+main's VD build, before building anything.
+
+**The blend.** RPG_RT draws a translucent event at opacity 159 of 255
+(easyrpg's `GetOpacity`, `(8 - 3) * 32 - 1`), 62 %. The console halves:
+with the map and the characters on the main screen and the shades alone
+on the subscreen in BG3, *add and halve* gives (map + shade) / 2 where a
+shade is drawn and the map whole where it is not —where the subscreen
+has nothing the hardware adds the black fixed colour without halving,
+which is what the world map's holed veil already leans on (`veil.s`)—.
+A black shade comes out at 50 % where RPG_RT draws 62 %; `chara_01`'s
+greys and its white beam blend the same way. Nothing is taken from the
+map's palettes: the shade brings its own colours, in BG3's palettes 4 to
+7, three a palette.
+
+**Who is darkened.** The math is enabled per layer; the objects are
+reached only in sprite palettes 4 to 7. Turned on for BG1, BG2 and the
+backdrop and off for the objects: no character is darkened, the hero
+(palettes 0-3, taro's 2026-12-04) nor the NPCs in 4-7 —one bright and
+one darkened under the same shade would look like a bug—. RM2k darkens
+them all. A choice, left to taro below when the captures are there.
+
+**Which maps have BG3 free.** BG3 exists only in mode 1, and 15 of the
+17 maps go in mode 3 (BG1 the ground at 8 bits, BG2 the layer above): to
+have BG3 they go in mode 1, the ground at **4 bits** in BG1 —fifteen
+colours a cell, five palettes—, the layer above in BG2 as now, and the
+shades in BG3. That is a cost the colour math brings with it, not in
+the question of 2026-12-07: these maps' grounds lose colours. The two
+others have no layer left:
+
+* **Asgars Schloss (28)** goes in mode 1 already, its panorama (the
+  valley) in BG3: no fourth layer. Its shades go.
+* **Asdion (166)** has a veil (`cloudsky`, flattened, BG2) that already
+  holds the colour math and BG2. Its shades go. It is the only map with
+  both a veil and shades.
+
+**What breaks, by construction** (measured when built):
+
+* **The map is bigger than BG3's tilemap** —64x32 cells, as the ground's
+  window— on all but 328 and 334: the shades stream into BG3 with the
+  ground, a third plane in each 16x16 block, built with the ground's
+  columns and rows and uploaded in the same vblank.
+* **VRAM**: in mode 1 the ground at 4 bits, the layer above, the window,
+  the sprites, three tilemaps and BG3's tiles share 64 KB; a map whose
+  ground or sprites pass the layout's room cannot (map 150's sprites take
+  380 tiles).
+* **The ground's colours**, at 4 bits: a map whose cells do not fit five
+  palettes of fifteen merges.
+* **WRAM**: the shades' words are 8 bytes more per block, in WRAM with
+  the grid (map 399 has 657 blocks).
+* **The colour math is one**: a translucent picture or the hero's feet in
+  a bush on such a map are drawn opaque, as under a veil.
+
+### 2026-12-07, Cardón: colour math: what was built
+
+On `cardon-shades-math` in the-advocate, not yet measured on Vampires
+Dawn:
+
+* `d296745c` takes out the snaps to the map's colours (`24653ddf`,
+  `606bba19`, `cbf797b2`); `2517c560`'s pages and `9cf39f05` stay.
+* `829b495d`, Wally: a translucent decoration above the hero is a
+  `shade`. It is never painted into the map: the map goes in mode 1 with
+  the shades alone at 2 bits in BG3 —the veil's conversion, its
+  transparent pixels holes—, and each block carries its four BG3 cells in
+  a table of its own. A map with a panorama or a veil, that loops, that
+  swaps ChipSets, or that fits no layout for them loses them, with a
+  `shades-left-out` note.
+* Mapdata: two layouts, `WINDOW_SHADE` (256 sprite tiles, 704 4-bit
+  ground tiles, 128 shade tiles) and `WINDOW_SHADE_SPRITE` (384 sprite
+  tiles, 576 ground tiles); the cells in WRAM behind the passability;
+  `shade_table`.
+* Runtime `shade.s`: the shades are a veil with holes, always up
+  —`VEIL_SHADE`—. `build_column` and `build_row` walk the grid again for
+  BG3 into strips of their own, and `push_strips` uploads them. The
+  objects are off the math.
+* Test game: the shadows, map 71, `tests/test_shades.py`.
+
+### 2026-12-07, Cardón: colour math: measured on Vampires Dawn
+
+Measured on Vampires Dawn's release, built with the tools of
+`cardon-shades-math` (the-advocate `5a029b61`, ports `fd3d073b`).
+
+**Which maps.** 15 of the 17 have their shades in BG3, blended: 15, 57,
+99, 150, 163, 165, 167, 168, 225, 323, 328, 334, 353, 386, 399. They use
+6 or 7 tiles and 1 or 2 colours each. Nine go in `WINDOW_SHADE`, and four
+in `WINDOW_SHADE_SPRITE`, the ones with more sprites (163, 165, 168,
+225). Two draw none: 28 (177 shades) swaps ChipSets and has its panorama
+in BG3, and 166 (20) has its veil there. 166 is the only map with both a
+veil and shades, and the veil keeps BG3. Map 28's note said "the
+cartridge has no layout for them", which reads like a lack of VRAM; it
+now says the map loops or swaps ChipSets (`bbe9c401`).
+
+**NPCs.** The colour math is off for the objects, so neither the hero
+(palettes 0-3) nor the NPCs (4-7) are darkened. Shannar's golden shows
+an NPC under no shade and the hero beside one; the test game's watcher
+stands under a blot, undarkened.
+
+**The ground at 4 bits.** It is the price of BG3. The entries of CGRAM
+the ground keeps, main's against the branch's:
+
+| map | before | after | merged before | merged after |
+| --- | --- | --- | --- | --- |
+| 15 | 96 | 52 | 43 | 278 |
+| 57 | 96 | 58 | 54 | 284 |
+| 99 | 76 | 49 | 0 | 51 |
+| 165 | 96 | 55 | 61 | 326 |
+| 225 | 96 | 53 | 67 | 367 |
+| 399 | 96 | 47 | 25 | 261 |
+
+The rest are in the same range (42 to 58 kept). I do not see the merged
+colours in the captures. Taro will judge it when they play.
+
+**Space** (`space.json`, main's build against the branch's): bank 1, the
+tightest, stays at 123 B free. Bank 0 goes from 2,527 to 2,221 free, the
+code that walks the grid for BG3. FAR4 goes from 23,917 to 23,304. Far
+RAM goes from 1,055 to 650. The data banks' gaps grow from 977 to 3,001.
+WRAM: 8 bytes more per block, behind the passability, so 399, with 657
+blocks, takes 5,256 more. The map is bigger than BG3's 64x32 tilemap on
+all but 328 and 334, and BG3 streams with the ground's columns and rows.
+
+**Found and fixed: the tint.** A shade map sets `VEIL_ON`, and the tint
+took it for a veil and left the layer above, BG2, untinted. A night tint
+would have left the roofs and trees in daylight. Fixed in `833dff1b`. The
+test game's watcher now tints the screen, and the far corner's golden is
+taken tinted. Against a capture without the fix, the tree went from green
+to night blue.
+
+**Covered by a test now.** The pause menu opened and closed on map 71
+gives back the same screen, on both cores (`34a9ddb2`). On VD the menu
+does not open at Shannar: the game turns it off.
+
+**Not covered by any test:**
+
+* a battle and its return on a shade map;
+* `TileSubstitution` on a shade map. It changes the ground's cell, and
+  the shade cells are a plane of their own, so it should not touch them,
+  but nothing runs it;
+* a translucent picture or the hero's feet in a bush on a shade map.
+  They are opaque there, as under a veil, by construction.
+
+**The goldens.** VD: three, one per place, the same for both cores.
+VD's shades are near black, so halving them leaves no odd bit for the two
+cores to round apart. I measured that by putting a wrong `-bsnes` golden
+in for Shannar and seeing bsnes go red against it (ports `fee9a0d4`).
+Test game: `shades-shadows`, `-box` and `-far`, each with its `-bsnes`.
+
+**Captures:** `/shared/captures/2026-12-07-vd-shades-math/`, main's
+painted shades against the branch: map 28 at (18,35), (86,16), (89,15),
+and 15, 57, 99, 165, 167, 225, 399.
