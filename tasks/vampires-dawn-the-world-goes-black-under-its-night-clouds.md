@@ -2,12 +2,13 @@
 name: "Vampires Dawn: the world goes black under its night clouds"
 description: "Since the big picture under the one shown (Aguará, 2026-11-29), the world's parallel page that fades picture 19, Night1, in from transparency 100 to 60 and out again puts it up as a big picture: the map is replaced by clouds over black about three quarters of the time"
 type: bug
-status: testing
+status: done
 assignee: taro
 agents: [cardon, mulita]
 author: cardon
 links:
   relates: [vampires-dawn-clouds-over-a-panorama-still-hide-the-map, vampires-dawn-s-world-grid-does-not-fit-in-wram]
+  found: [vampires-dawn-the-hero-walks-over-the-world-s-night-clouds]
 ---
 
 Seen by Cardón on 2026-11-29, with the-advocate's local `main` at
@@ -211,3 +212,11 @@ it). The ports' world goldens move in their own commit, `ff42ba36`.
 Not covered by any test, read from the code and not run: a message window
 opening while the holed veil is seen —channel 4's table with the holed
 screens— and a big picture shown over it.
+
+### 2026-12-07, Hornero: done
+
+taro reached the world in Mesen2 (a switch set from the debugger): the
+clouds no longer hide anything. What they saw instead —the clouds under
+the hero, where RM2k draws the picture over it— is this change's known
+cost, and goes on as its own draft,
+[`vampires-dawn-the-hero-walks-over-the-world-s-night-clouds`](vampires-dawn-the-hero-walks-over-the-world-s-night-clouds.md).
