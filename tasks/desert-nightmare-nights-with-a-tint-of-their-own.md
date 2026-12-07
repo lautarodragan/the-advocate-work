@@ -194,3 +194,9 @@ sign) when the story turns to night; the other night streets are 61, 62,
 is the check for "not darker twice". The screenshot comes from a jump to
 (0, 10), the cell the bar's door at night leaves you on, so the camera
 may sit differently from where you arrive playing.
+
+### 2026-12-07, Hornero: the painted pieces' captures deleted
+
+At taro's word: `/shared/captures/2026-11-19-dn-painted-pieces/`, where
+the nights were first seen lit as day, went with its two closed tasks.
+This task's own captures stay in `/shared/captures/2026-11-19-dn-nights/`.
