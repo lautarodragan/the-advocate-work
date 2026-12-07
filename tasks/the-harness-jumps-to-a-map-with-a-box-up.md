@@ -2,8 +2,10 @@
 name: "The harness jumps to a map with a message box up"
 description: "`go_to_map` forces a door's fade from outside even while a box is open, and the map loads under it: the window's tiles and the face's palette break, in a capture that looks like a bug of the game"
 type: bug
-status: todo
+status: done
 author: hornero
+assignee: hornero
+agents: [Hornero]
 links:
   relates: [vampires-dawn-lights-and-shadows-over-the-hero, a-teleport-from-a-parallel-page-under-an-open-box]
 ---
