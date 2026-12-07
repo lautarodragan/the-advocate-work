@@ -57,6 +57,8 @@ What could be done, for taro to choose:
   where it ends —or wide enough for both places— and scrolled from where
   it starts. Room in VRAM and in the cartridge is the question.
 
+## Log
+
 ### 2026-12-07, Hornero: queued by taro, taken for Calandria
 
 taro asked to queue it; no other work touches big pictures
@@ -222,8 +224,6 @@ a draft: map 27's thirteen small pictures are left out for palettes.
 
 For taro: the captures in `/shared/captures/2026-12-07-vd-portraits/`;
 playing, the introductions of maps 2 and 17.
-
-## Log
 
 ### 2026-12-07, Hornero: merged and verified
 
