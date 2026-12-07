@@ -189,3 +189,17 @@ Vampires Dawn 92, Dooms2 1**; the other five games, none.
 
 `just install advocate` (the converter). main had not moved when this
 was handed back, so nothing was merged into the branches.
+
+### 2026-12-07, Hornero: merged, verified, delivered
+
+Merged on main: the-advocate `b1db0d13`, the ports `9e3e9a93`, the book
+`73cadf0`. Looked at the contact sheet first: Asgar whole on the road,
+and the villager at the west end whole too. Run on the merged tree with
+its tools installed: `just crate-test convert`, `just test` (31), `just
+lint` with FluidR3, `just test-game` (1588), the ports' `just build` and
+`just boot` (243), ABL's `just tests` (664). Delivered from main: every
+game to `/shared/builds/`, ABL too.
+
+taro's `no-bg1.png` showed him whole, which Chajá could not reproduce in
+snes9x (with BG1 off he is still cut there): the emulator taro used may
+draw past the 34 tiles a line.
