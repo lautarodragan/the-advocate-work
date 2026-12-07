@@ -3,9 +3,9 @@ name: "Vampires Dawn: the fog at 2 bits, dithered"
 description: "The veil in BG3 at 2 bits has three colours a cell plus the backdrop, about thirteen for the whole fog, so Schauerwald's fog comes out in bands. Dithering the veil's texture between its own levels, when Adeleine reduces it, would trade the bands for a fine grain at no cost on the console"
 type: improvement
 game: vampires-dawn
-status: doing
+status: testing
 author: taro
-assignee: cardon
+assignee: taro
 agents: [Hornero, Cardón]
 links:
   relates: [a-veil-over-mode-1-the-layer-above-in-bg2]
@@ -150,3 +150,43 @@ against its source picture, and the build with diffused, in
 `/shared/captures/2026-12-06-fog-dithered/`. The original was not
 captured: reaching Schauerwald under Wine is playing the intro by hand,
 and the fog's reference is its picture, which is there.
+
+### 2026-12-07, Cardón: verified, to testing
+
+Branches `cardon-fog-dither`: the-advocate `c3522f02` (`28cdb2a1` the
+dither, `37b576ca` the diffused way kept to a pair, `c3522f02` rustfmt),
+the ports `a2a319b2` (Vampires Dawn asks for `"diffused"`, the judgement,
+alone), the book `17e446f`. Main had not moved in any of the three
+(the-advocate `ed71788a`, the ports `e71f7c11`, the book `845cd41`). To
+install when merging: `advocate`.
+
+Run with the branch's `.local-tools` (`advocate`, from `37b576ca`; the
+last commit is formatting only):
+
+* `just crate-test adeleine`, `wally`, `convert`: green. The new tests
+  —Adeleine's four of `dither`, Wally's three of `panorama` and the two
+  whole-map cases asking `veil_dither`— each seen red first: without the
+  dither, without the turn of the cell, and with the request's field not
+  reaching the conversion.
+* `just test`: 31 passed. `just lint` with the SoundFont: green, after a
+  rustfmt reflow (`c3522f02`), Goombario included.
+* `just test-game` with the SoundFont: 1581 passed, 52 skipped, 1
+  xfailed. No golden moved: the test game does not ask for the dither.
+* ports `just build`: every game built; book-of-three, desert-nightmare,
+  dooms2, el-dorado, frozen-world, sunset-over-imdahl and zounds byte for
+  byte the `.sfc` and `.msu` of the main checkout's builds, and ABL's
+  `abl.sfc` too (sha256 `3717098f…`); Vampires Dawn differs as asked, and
+  its build with the key missing (the global tools) is byte for byte
+  main's.
+* ports `just boot`: 241 passed. ABL `just tests`: 664 passed, 2 skipped.
+
+What no test covers: **the dither on a ROM**. No test-game case asks for
+it, so no golden shows a dithered veil; what guards it is Wally's and
+Adeleine's tests on the conversion, and Vampires Dawn's boot, which does
+not look at the fog. Nothing at run time changed —the runtime is not
+touched— so the risk is in what is seen, which is taro's to judge with the
+captures and the build in `/shared/captures/2026-12-06-fog-dithered/`.
+
+Not done: the 26 Vampires Dawn maps whose `cloudsky` goes in BG2 at 4
+bits are not dithered —fifteen colours a cell, not asked—; the key
+reaches only veils in BG3.
