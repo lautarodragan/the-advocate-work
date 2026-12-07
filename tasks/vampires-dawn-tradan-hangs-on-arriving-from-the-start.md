@@ -2,7 +2,7 @@
 name: "Vampires Dawn: Tradan hangs on arriving from the start"
 description: "Jumping to Tradan (170) right after the opening leaves a page active and the main loop without ticks, with main's tools too; maybe a page that waits for state the jump does not give, maybe a hang"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: huron
 agents: [Mulita, Carpintero]
@@ -155,3 +155,10 @@ only that Tradan does not freeze: the hero answers the pad, unseen.
 **Where**: Tradan is map 170. The jump arrives at (49, 27), the cell the
 world map's door leaves you on; the world map is not in the cartridge,
 and which other way reaches Tradan in play was not looked at.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro: Tradan plays and is seen since its clouds were fixed
+(`vampires-dawn-tradan-is-hidden-under-its-clouds`, done), and Sunset's
+three goldens moved only in the phase of what animates on its own.
+`/shared/captures/2026-10-20-tradan-hang/` deleted with it.
