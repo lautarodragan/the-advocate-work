@@ -3,9 +3,10 @@ name: "Vampires Dawn: a barrel, the table and the skeleton of Gang links 2 come 
 description: "On Gang links 2 (map 43) the top of one of the barrels is drawn almost in a single pink and cannot be told for what it is; the paper on the table —EV0008 and EV0009— and the skeleton come out pinkish too"
 type: bug
 game: vampires-dawn
-status: queued
+status: doing
+assignee: cardon
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Cardón]
 ---
 
 taro, on 2026-12-03, with `Gang links 2 - EV0008 EV0009 - rpg_rt.png`
@@ -126,3 +127,11 @@ if the cause is the same palette.
 At taro's request, with the two steps of the comment above. It waits for
 Cardón's `vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong`, which is
 also in Wally's sprites and decorations.
+
+### 2026-12-06, Hornero: to Cardón
+
+What it waited for, `vampires-dawn-introhaus-the-boy-in-bed-is-drawn-wrong`,
+is done; it stayed queued unnoticed until taro pointed at it. Cardón
+takes it from the-advocate `ed71788a` and the ports `e71f7c11`: measure
+the three steps of the comments on map 43 and on the other maps that
+lend, the barrel first.
