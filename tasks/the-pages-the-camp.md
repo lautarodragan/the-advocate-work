@@ -3,7 +3,7 @@ name: "The pages: the camp's caster, pills, a scrolling save, the shop's party a
 description: "ABL's potion-menu, potions-and-key, save-198, in-10 and the debug screen's party-11 become the camp's: who casts an item, a pill before a fight and before saving, a save point over a self-scrolling panorama, the shop's party window, and a test game cartridge with debug_screen"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [calandria]
 author: hornero
@@ -141,3 +141,8 @@ alone changed.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

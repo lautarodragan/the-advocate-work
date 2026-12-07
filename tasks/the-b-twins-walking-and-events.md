@@ -3,7 +3,7 @@ name: "The B twins: walking, events and baked maps"
 description: "Test game twins for the engine paths ABL found on maps no leg reaches: walking up and to a wall, a door on a tick plan, an autostart that tints and teleports, a leader with a blank CharSet, a jump through onto a closed cell, still twins, a head-on touch, two baked maps with a door, and a map with no characters"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [tijereta]
 author: hornero
@@ -128,3 +128,8 @@ global one is still older than `d67d2a85`.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

@@ -3,7 +3,7 @@ name: "The move: music and the MSU-1 pair"
 description: "ABL's music tests move to the test game with public domain MIDIs from the Mutopia Project, and test-msu and test-msu-rom become two test game cartridges"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [cardon]
 author: hornero
@@ -223,3 +223,8 @@ tasks in `doing`, and nobody moved it after. Noticed by taro.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

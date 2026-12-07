@@ -3,7 +3,7 @@ name: "The pages: the arena's weapon SP, backdrops and an inn"
 description: "ABL's battle-113, battle-113-in-7 and inn-after-battle become the arena's: a weapon with sp_cost and the enemy's SP turn by turn, the 'place' battle backdrop and its fallback, and an inn on a map with an event drawn into the background"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [chaja]
 author: hornero
@@ -122,3 +122,8 @@ When merging: nothing to install, no Rust touched.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

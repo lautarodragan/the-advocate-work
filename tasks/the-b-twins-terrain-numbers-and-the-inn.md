@@ -3,7 +3,7 @@ name: "The B twins: terrain damage, encounter rates, numbers and the inn's gold"
 description: "Test game twins for the engine paths ABL found on maps no leg reaches: a damaging terrain and the accessory that spares it, an encounter rate other than 100, InputNumber's pad and its edges, and the Inn's greeting with 15, 5 and 4 gold"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [chaja]
 author: hornero
@@ -102,3 +102,8 @@ who cite the deleted files: ABL's `tooling/test_encounters.py`,
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

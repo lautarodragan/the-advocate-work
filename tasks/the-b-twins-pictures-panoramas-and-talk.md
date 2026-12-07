@@ -3,7 +3,7 @@ name: "The B twins: pictures, panoramas and talk"
 description: "Test game twins for the engine paths ABL found on maps no leg reaches: a layer-above prop baked from a picture, mode-1 panoramas, a map that is all panorama, ChangePBG with loop and speeds, a translucent page, looping parallel cars, and a shake with a forced route"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [mulita]
 author: hornero
@@ -168,3 +168,8 @@ than a cell, which the bare cells may miss.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

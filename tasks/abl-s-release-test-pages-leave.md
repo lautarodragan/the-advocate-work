@@ -3,7 +3,7 @@ name: "ABL's release loses its test pages"
 description: "ABL's release still carries 107 cases of tests/cases/ as test pages; the engine's move to the test game as real situations, and ABL's own tests stop needing a page to reach their place"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [carpintero]
 author: hornero
@@ -641,3 +641,8 @@ case to run, page 0.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

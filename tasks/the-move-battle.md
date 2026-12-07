@@ -3,7 +3,7 @@ name: "The move: battle"
 description: "ABL's battle tests move to the test game's arena, with test-encounter-every-step and test-special's --test-encounters 8 as maps' own encounter steps; then test-special is empty and goes"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [chaja]
 author: hornero
@@ -448,3 +448,8 @@ runtime or Rust touched: nothing to install. Captures, old beside new, in
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

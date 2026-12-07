@@ -3,7 +3,7 @@ name: "ABL's test cartridges become test game cases"
 description: "ABL builds eleven cartridges, ten of them only for engine tests that need what A Blurred Line does not have —faces, ChangeSystemGraphics, twins, a missing teleport, a 4bpp title, the MSU-1 path, a vblank probe—, and its release carries 367 test pages besides the game; those are the engine's cases, and they move to the test game as real situations, without test pages that jump into a state"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [carpintero]
 author: taro
@@ -513,3 +513,8 @@ Noticed by taro.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

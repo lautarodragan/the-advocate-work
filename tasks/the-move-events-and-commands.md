@@ -3,7 +3,7 @@ name: "The move: events and commands"
 description: "ABL's events and commands tests —commands, talk, branches, transitions and the rest of the group— move to the test game in batches by command family, with test-special's --hero-above and release's test_graphics gone"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [tijereta]
 author: hornero
@@ -385,3 +385,14 @@ of the list stays Tijereta's.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.
+
+taro noticed that ABL's `text` golden at 90 ticks showed the box opaque
+over map 255's scrolling panorama with transparent tiles, which the test
+game's `test_chained_boxes.py` (the workshop, no panorama) does not. The
+ABL test was about the two chained boxes, which the new one keeps; a box
+over a scrolling panorama is `test_terrace.py`'s, with a transparent box.

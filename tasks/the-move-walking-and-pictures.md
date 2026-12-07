@@ -3,7 +3,7 @@ name: "The move: walking, routes, jumps and pictures"
 description: "ABL's walking, routes, jumps and pictures tests move to the test game, with the pictures' common sets (PICTURE_SETS)"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [mulita]
 author: hornero
@@ -312,3 +312,8 @@ To install when merging: nothing; no Rust or runtime was touched.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

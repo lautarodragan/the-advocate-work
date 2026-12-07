@@ -3,7 +3,7 @@ name: "The move: the menu, the shop, the title and saving"
 description: "ABL's pause menu, shop, title and saving tests move to the test game, with test-title-4bpp, test-special's --text-padding (a database past 255 items), the empty party, a custom menu and a game-over picture"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [calandria]
 author: hornero
@@ -529,3 +529,8 @@ is compiled into it): the ROMs do not change. Captures in
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.

@@ -3,7 +3,7 @@ name: "The move: the message window"
 description: "ABL's message window tests —window, layer above, arrow and bar, faces, ChangeSystemGraphics, the box across a bank, the rest of the group— move to the test game, with test-faces and test-change-system gone and the content branches of the window"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [huron]
 author: hornero
@@ -353,3 +353,8 @@ To install when merging: `advocate`. The group is done.
 At taro's word, every capture folder of the move of ABL's tests into the
 test game is now under `/shared/captures/test-migration/`, with the same
 folder names.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who looked at the move's goldens and captures: what
+matters is that the tests were moved. The capture folders went with it.
