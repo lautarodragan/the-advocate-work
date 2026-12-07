@@ -231,6 +231,16 @@ recommendation, and each is already built as recommended:
      to mode 3. **Recommended: a**, and you say which map when you see
      it.
 
+### 2026-12-07, Hornero: the fused tiles' question is moot
+
+Cardón's question of 2026-12-07 on shades that fuse tiles (Melsan,
+Asran, Shannar Hinrichtung) went with the painted shades: with colour
+math nothing is painted into the tiles, and the snaps were taken out
+(the-advocate `d296745c`). What is left to choose is the question below,
+on colour math. Looking at its captures, one thing for taro's third
+choice (the ground at 4 bits): on Shannar Hinrichtung (57) the house's
+blue banner comes out grey in the "after".
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
