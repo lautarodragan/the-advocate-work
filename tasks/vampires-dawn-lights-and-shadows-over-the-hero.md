@@ -3,9 +3,10 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: queued
+status: doing
 author: hornero
 agents: [Hornero, Cardón]
+assignee: cardon
 links:
   found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero]
   relates: [vampires-dawn-decorative-events-add-lag, a-panorama-seen-only-through-a-band-of-the-map]
@@ -168,3 +169,7 @@ At taro's word, for the next agent free: Calandria is on the portraits
 and Cardón's dithering waits for its merge. Whoever takes it starts by
 telling which shades on 28 and Shannar are objects (left out of RAM) and
 which are painted.
+
+### 2026-12-07, Hornero: taken for Cardón
+
+Cardón takes it from the-advocate `c4f19082` and the ports `9128d6c0`.
