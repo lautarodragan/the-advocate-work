@@ -3,7 +3,7 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: todo
+status: queued
 author: hornero
 agents: [Hornero, Cardón]
 links:
@@ -161,3 +161,10 @@ At taro's word: `/shared/captures/2026-12-04-vd-bake-above-the-hero/`
 showed `cardon-bake-above-the-hero` before it merged, since overtaken by
 the masks behind BG1. Whoever picks this task up captures the shadows
 again from main.
+
+### 2026-12-07, Hornero: queued
+
+At taro's word, for the next agent free: Calandria is on the portraits
+and Cardón's dithering waits for its merge. Whoever takes it starts by
+telling which shades on 28 and Shannar are objects (left out of RAM) and
+which are painted.
