@@ -8,6 +8,7 @@ author: taro
 agents: [Mulita]
 links:
   found: [abl-characters-cut-on-crowded-lines, book-of-three-characters-cut-on-crowded-lines, desert-nightmare-characters-cut-on-crowded-lines, el-dorado-characters-cut-on-crowded-lines, frozen-world-characters-cut-on-crowded-lines, sunset-over-imdahl-characters-cut-on-crowded-lines, vampires-dawn-characters-cut-on-crowded-lines, zounds-characters-cut-on-crowded-lines]
+  relates: [the-objects-per-line-sweep-skips-the-map-after-a-box]
 ---
 
 Opened by Hornero on 2026-11-17, at the-advocate `7dab7d82` and the ports

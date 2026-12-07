@@ -7,7 +7,7 @@ author: mulita
 agents: [cardon]
 links:
   found-in: [maps-with-more-objects-on-a-line-than-the-ppu-draws]
-  relates: [masks-could-leave-the-oam-while-nobody-is-under-them]
+  relates: [masks-could-leave-the-oam-while-nobody-is-under-them, the-objects-per-line-sweep-skips-the-map-after-a-box]
 ---
 
 Seen by Mulita on 2026-11-17 with the ports' `just objects-per-line`, at
