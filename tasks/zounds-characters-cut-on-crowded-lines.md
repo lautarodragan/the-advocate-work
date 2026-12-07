@@ -1,6 +1,6 @@
 ---
 name: "Zounds: characters cut on crowded lines"
-description: "3 maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish"
+description: Crowded maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish; `just objects-per-line <game>` counts them
 type: bug
 status: todo
 author: mulita
