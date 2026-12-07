@@ -3,8 +3,8 @@ name: "Vampires Dawn: a barrel, the table and the skeleton of Gang links 2 come 
 description: "On Gang links 2 (map 43) the top of one of the barrels is drawn almost in a single pink and cannot be told for what it is; the paper on the table —EV0008 and EV0009— and the skeleton come out pinkish too"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: cardon
+status: todo
+assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
 ---
@@ -100,6 +100,27 @@ the freed palette to whoever did not fit, against today's loan, and keep
 whichever draws the map nearer by `lend`'s cost. Steps 1 and 2 stay as
 cheaper alternatives to measure next to it.
 
+### 2026-12-06, Hornero: a question for taro
+
+taro no longer sees the barrel broken, and the converter agrees. Today's
+Vampires Dawn build (the-advocate `ed71788a`) says for map 43 only
+`2 graphic(s) without a palette of their own, drawn with someone else's:
+Formal:6, Monster1:4`. The six ChipSet tiles of 2026-12-04 —the paper's
+96 and 97, the barrel's 114 and 120, 108 and 132— are not there: since
+`c0ccddba` ("Decorative events above the hero and with tiles are painted
+too") they are baked into the background and need no sprite palette.
+
+What is still lent is the skeleton (Monster1:4) and a Formal character,
+plus the raindrops. Options:
+
+1. **Close it as done** for the barrel and the paper. The skeleton was
+   readable already (2026-12-04), and the three Wally steps above stay
+   written here for whenever a lent graphic does look broken.
+2. **Keep it for the skeleton**: Cardón measures the three steps on what
+   is still lent, map 43 and the rest.
+
+Recommended: 1, if the skeleton looks acceptable to you in the build.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
@@ -135,3 +156,8 @@ is done; it stayed queued unnoticed until taro pointed at it. Cardón
 takes it from the-advocate `ed71788a` and the ports `e71f7c11`: measure
 the three steps of the comments on map 43 and on the other maps that
 lend, the barrel first.
+
+### 2026-12-06, Hornero: Cardón stopped, back to todo
+
+Stopped before any change: taro saw the barrel fixed, and the build's log
+shows why (the comment above). Its empty worktrees were removed.
