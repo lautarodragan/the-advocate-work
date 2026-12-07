@@ -3,7 +3,7 @@ name: "The rain costs a line and a half per drop"
 description: "Strong rain, 75 drops, costs 0.44 frames a tick between rain_oam and rain_tick: on Vampires Dawn's Asgars Schloss it takes the tick from 0.63 frames of work to 1.08, and the map to 1.95 frames per tick"
 type: optimization
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [Cardón]
@@ -83,3 +83,11 @@ passed. No golden moved. For taro to play:
 To install when merging: `advocate` (the event compiler and the runtime).
 
 The test game's rain cases (`pan-rain`, `shake-rain`) and their goldens cover the drawing; the OAM filling up with drops is not a case.
+
+### 2026-12-06, Hornero: done
+
+Closed on taro's test: they played Vampires Dawn from main (the-advocate
+`ed71788a`) on the FX Pak up to Asgar's castle, with and without rain, and
+report it playable, with no lag that bothers and only the shadows as an
+ugly visual bug. In Mesen2 Schauerwald's lag counter stayed at zero; the
+thunder costs about one frame.

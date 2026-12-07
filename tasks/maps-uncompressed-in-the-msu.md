@@ -642,3 +642,26 @@ commits the build came from.
 ### 2026-11-24, Hornero: done
 
 Closed by taro, from `testing`.
+
+### 2026-12-06, Hornero: paused, the branches kept
+
+taro played `/shared/builds/abl-msu-raw/` next to ABL's build from main
+and does not tell the doors apart; they agreed to leave it paused. The
+branches `chaja-msu-raw-2` in the-advocate and the ports stay, local and
+not merged. What would bring it back: if the doors with each package's
+own samples
+([`doors-with-each-package-s-own-samples-take-longer`](doors-with-each-package-s-own-samples-take-longer.md))
+turn out slow on the FX Pak, raw maps would pay for that time.
+
+What resuming would have to take on: the build writing the pieces and the
+directory instead of `pack_raw.py` patching the ROM; the suite running
+the raw path, not only the fallback; the MSU-1 data port, now shared with
+the sample versions too; and main, which moved under the branch.
+
+Found by taro on that build, with the `.pcm` tracks: **coming back from
+the Lazer Teeth battle the map and the event that was running broke.**
+Not reproduced. It is the branch's raw path —"a battle and back" was
+listed above as not checked, and `back_from_battle` reads the grid after
+the sprites, another order than `enter_map`, which the one-seek-per-map
+layout assumes—, so no draft: main has no such path. The first thing to
+fix if the branch comes back.

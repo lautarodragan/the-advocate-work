@@ -3,7 +3,7 @@ name: "A common event's variable write refreshes pages no one looks at"
 description: "Common events are compiled without a map, so every variable they write asks for the page refresh: Vampires Dawn's Regen writes variable 7, which no page of the game looks at, every frame, and Asgars Schloss runs at 2.91 frames per tick instead of 1.00"
 type: optimization
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [Cardón]
@@ -96,3 +96,11 @@ passed. No golden moved. For taro to play:
 To install when merging: `advocate` (the event compiler and the runtime).
 
 No test of the suites covers Regen's state itself: the two new tests in `compile.rs` look at the bit, and the profiler at the frames. Every game's bytecode changes where a common event writes a variable no map looks at.
+
+### 2026-12-06, Hornero: done
+
+Closed on taro's test: they played Vampires Dawn from main (the-advocate
+`ed71788a`) on the FX Pak up to Asgar's castle, with and without rain, and
+report it playable, with no lag that bothers and only the shadows as an
+ugly visual bug. In Mesen2 Schauerwald's lag counter stayed at zero; the
+thunder costs about one frame.

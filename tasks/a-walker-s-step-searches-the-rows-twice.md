@@ -3,7 +3,7 @@ name: "A walker's step searches the rows twice"
 description: "Deciding an event's step costs 43 lines: two linear passes over the NPC rows for what a tile event imposes on each cell, and one over the events for who stands there; on Vampires Dawn's Shannar, with 8 walkers, 0.18 frames a tick"
 type: optimization
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [Cardón]
@@ -89,3 +89,11 @@ passed. No golden moved. For taro to play:
 To install when merging: `advocate` (the event compiler and the runtime).
 
 No test has a map with exactly one tile event and walkers stepping beside and onto it: Shannar is that, measured, not tested.
+
+### 2026-12-06, Hornero: done
+
+Closed on taro's test: they played Vampires Dawn from main (the-advocate
+`ed71788a`) on the FX Pak up to Asgar's castle, with and without rain, and
+report it playable, with no lag that bothers and only the shadows as an
+ugly visual bug. In Mesen2 Schauerwald's lag counter stayed at zero; the
+thunder costs about one frame.

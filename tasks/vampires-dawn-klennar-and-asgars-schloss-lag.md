@@ -3,7 +3,7 @@ name: "Vampires Dawn: Klennar and Asgars Schloss lag"
 description: "Before the decorative events, Klennar already lagged a lot while it rained, and noticeably without rain; Asgars Schloss adds a panorama to the same mix. Where their frames go"
 type: research
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
@@ -421,3 +421,11 @@ the ports' build and boot 241, ABL's suite 664. No golden moved. What is
 left of Shannar is
 [`shannar-still-loses-a-frame-now-and-then-drawing-its-villagers`](shannar-still-loses-a-frame-now-and-then-drawing-its-villagers.md).
 
+
+### 2026-12-06, Hornero: done
+
+Closed on taro's test: they played Vampires Dawn from main (the-advocate
+`ed71788a`) on the FX Pak up to Asgar's castle, with and without rain, and
+report it playable, with no lag that bothers and only the shadows as an
+ugly visual bug. In Mesen2 Schauerwald's lag counter stayed at zero; the
+thunder costs about one frame.

@@ -3,7 +3,7 @@ name: "A refresh hides again rows that are already hidden"
 description: "Every page refresh hides, one linear row search each, the events that have no page or were erased, even when nothing changed for them: about ten a refresh on Vampires Dawn's map 28, 0.34–0.37 frames of a refresh's 1.4"
 type: optimization
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [Cardón]
@@ -85,3 +85,11 @@ passed. No golden moved. For taro to play:
 To install when merging: `advocate` (the event compiler and the runtime).
 
 No test covers a route's `ChangeGraphic` showing an erased or page-less event's row and a refresh after it: that path is `page_shown`, read, not run.
+
+### 2026-12-06, Hornero: done
+
+Closed on taro's test: they played Vampires Dawn from main (the-advocate
+`ed71788a`) on the FX Pak up to Asgar's castle, with and without rain, and
+report it playable, with no lag that bothers and only the shadows as an
+ugly visual bug. In Mesen2 Schauerwald's lag counter stayed at zero; the
+thunder costs about one frame.

@@ -3,7 +3,7 @@ name: "The wrap fold runs on maps that do not loop"
 description: "In a cartridge with looping maps, every drawn row calls wrap_fold_x and wrap_fold_y on every frame, which look at WRAP_ON inside: on Vampires Dawn's Shannar, a map that does not loop, 159 calls a frame and 0.15 frames of its 1.32"
 type: optimization
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [Cardón]
@@ -83,3 +83,11 @@ passed. No golden moved. For taro to play:
 To install when merging: `advocate` (the event compiler and the runtime).
 
 The test game's `test_wrap.py` and Zounds' `test_zounds_wrap.py` run the looping side.
+
+### 2026-12-06, Hornero: done
+
+Closed on taro's test: they played Vampires Dawn from main (the-advocate
+`ed71788a`) on the FX Pak up to Asgar's castle, with and without rain, and
+report it playable, with no lag that bothers and only the shadows as an
+ugly visual bug. In Mesen2 Schauerwald's lag counter stayed at zero; the
+thunder costs about one frame.
