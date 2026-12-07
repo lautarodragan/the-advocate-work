@@ -285,3 +285,19 @@ cores.
 No test covers: the tile's-colours snap on maps other than 28 (Weg,
 Melsan, Wald12), the fused tiles it causes (the question above), and
 the shadow doors' teleport (`door.py` in the scratchpad, not a test).
+
+### 2026-12-07, Hornero: merged and verified
+
+Merged on main: the-advocate `bd3c98af`, the ports `fd3d073b`, the book
+`60b9870`. Looked at the three new goldens first: the hero is over the
+shade, and there are no black bars. Run on the merged tree with its tools
+installed:
+- `just crate-test wally` and `convert`
+- `just test`, `just lint` with FluidR3
+- `just test-game`: 1583 passed
+- the ports' `just build` and `just boot`: 242 passed
+- ABL's `just tests`: 664 passed
+
+The shades painted by tile outside map 28, the fused tiles, and the doors'
+teleport are not covered by any test, as Cardón said. Delivered from
+main to `/shared/builds/`.
