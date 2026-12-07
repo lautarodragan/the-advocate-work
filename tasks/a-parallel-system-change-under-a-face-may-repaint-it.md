@@ -6,6 +6,7 @@ status: draft
 author: chaja
 links:
   found-in: [vampires-dawn-a-face-in-the-wrong-palette-on-the-graveyard]
+  relates: [a-teleport-from-a-parallel-page-under-an-open-box]
 ---
 
 Left by Chajá on 2026-12-04, fixing

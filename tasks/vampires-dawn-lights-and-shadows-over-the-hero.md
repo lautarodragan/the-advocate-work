@@ -3,13 +3,13 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: testing
+status: draft
 author: hornero
 agents: [Hornero, Cardón]
 assignee: taro
 links:
   found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero, translucent-drawn-opaque-is-reported-for-painted-events, vampires-dawn-shades-stay-opaque-on-uruya-and-iranis]
-  relates: [vampires-dawn-decorative-events-add-lag, a-panorama-seen-only-through-a-band-of-the-map]
+  relates: [vampires-dawn-decorative-events-add-lag, a-panorama-seen-only-through-a-band-of-the-map, the-harness-jumps-to-a-map-with-a-box-up]
 ---
 
 taro, on 2026-12-03, with a folder of captures,
@@ -121,6 +121,56 @@ shade, flat grey, and a tile of Asran's wall
 
 Recommendation: 1. The shade over the hero is seen everywhere one walks;
 the fused tiles are a few spots.
+
+### 2026-12-07, taro: the painted shades look broken
+
+Said in the chat on 2026-12-07, looking at Cardón's captures in
+`/shared/captures/2026-12-07-vd-shades/`; copied here by Hornero:
+
+> map-15-11-6-before-after.png mejora, pero las demás quedan muy feas,
+> honestamente.
+>
+> las del castillo, más que sombras, parecen tiles rotos.
+>
+> las de los mapas 57 y 99 incluso parecen estar bien en el antes y mal en
+> el después. tal vez esas mejoraron en el sentido de que ahora aparecen
+> debajo del héroe y antes aparecían arriba, lo cual está bien, pero
+> empeoraron en que quedan mucho más feas.
+>
+> en el mapa 165 ni el antes (dithering) ni el después se ven bien.
+
+### 2026-12-07, Hornero: a question for taro: how a shade gets its colours
+
+Every way tried so far puts the shade's colours **into the map's tiles**:
+blended where the blend fits, the palette's nearest colour where it does
+not, and the 8x8 tile's own colours after that. The tiles of these maps
+are already short of colours, so the snap is what is seen: the castle's
+dark-red stripe with dots, Melsan's grey barrels, 57's black block over
+the sacks, 165's flat grey. Only Shannar (15) has the greens a shade
+needs. That is a limit of baking a translucent shade into tiles, not
+something more tuning fixes.
+
+What there is to choose:
+
+1. **The console's colour math, as the veil does**: the shades go to
+   their own layer —BG3, where the veil already lives on the fog maps—
+   and are *subtracted* from what is under them. The ground darkens with
+   no colour taken from any palette, and the hero, in sprite palettes
+   0-3, is not darkened —the same as the world map's holed veil, where
+   he walks over the clouds—. It is what RM2k does, minus darkening the
+   hero, which taro chose already. Costs: a research first —which maps
+   have BG3 free, what a map with fog *and* shades does, whether the
+   other sprites (in 4-7) are darkened too—, and runtime work.
+2. **Back to main for what came out worse**: keep the painting only
+   where it fits blended (Shannar), and on the rest go back to what main
+   did before the merge (opaque objects or dither over the hero). Cheap,
+   and the castle keeps its black bars, or a dither.
+3. **Leave the merge as it is** until 1 is done.
+
+Recommendation: 1, with 3 in the meantime only if the castle's black
+bars are worse to you than the broken-looking stripes; otherwise 2 while
+1 is researched. The build in `/shared/builds/vampires-dawn/` is the
+merged one (the-advocate `bd3c98af`).
 
 ## Log
 
