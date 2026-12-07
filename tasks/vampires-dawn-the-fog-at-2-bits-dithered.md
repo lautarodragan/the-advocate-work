@@ -41,3 +41,20 @@ Hornero listed three ways to soften the bands: dithering, weighing the
 gradients when grouping the veil's cells, and HDMA on its palettes.
 Dithering first, as the cheapest and the only one that attacks the bands
 themselves.
+
+### 2026-12-06, Cardón: started
+
+From the-advocate `ed71788a` and the ports `e71f7c11`, branches
+`cardon-fog-dither` in both. The plan:
+
+* **Adeleine** gets `dither`: a tile drawn with its palette's colours
+  alone, dithered between them where its colours fell between two —an
+  ordered (Bayer 8x8) and an error-diffusion (Floyd–Steinberg) way—, never
+  across the tile's edge, so that the same tile dithers the same.
+* **Wally** calls it for a veil in BG3 at 2 bits —`panorama::veil`, the
+  `veiled` way, and `panorama::mode1` for a veil over mode 1,
+  Schauerwald—, after the palettes are chosen and in place of sending
+  each colour to the nearest kept one. Each cell is dithered the way of
+  turning it that comes first, so mirrored cells stay one tile.
+* **The project asks**: `[graphics] veil_dither = "off" | "ordered" |
+  "diffused"`, off when missing, and the request carries it only when on.
