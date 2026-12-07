@@ -3,7 +3,7 @@ name: "Vampires Dawn: the fog at 2 bits, dithered"
 description: "The veil in BG3 at 2 bits has three colours a cell plus the backdrop, about thirteen for the whole fog, so Schauerwald's fog comes out in bands. Dithering the veil's texture between its own levels, when Adeleine reduces it, would trade the bands for a fine grain at no cost on the console"
 type: improvement
 game: vampires-dawn
-status: testing
+status: done
 author: taro
 assignee: taro
 agents: [Hornero, Cardón]
@@ -197,3 +197,12 @@ taro played the branch's build in Mesen2 and on the FX Pak, on a TV:
 "se ve espectacular". The diffused dither stays on for Vampires Dawn; the
 ports' commit goes in with the merge. The captures folder
 `/shared/captures/2026-12-06-fog-dithered/` was deleted at their word.
+
+### 2026-12-07, Hornero: merged and verified: done
+
+Merged: the-advocate `ffa74145` (in `c4f19082`), the ports `9128d6c0` with
+the dither on for Vampires Dawn, the book `8724cc5`. Verified on the
+merged tree with `advocate` installed: the crates adeleine, wally, events,
+convert and mapdata, `just test`, lint, the test game 1583 passed, the
+ports' build and boot 241 (again after the ports' commit), ABL's suite
+664. No golden moved. Done at taro's word: seen on the FX Pak.

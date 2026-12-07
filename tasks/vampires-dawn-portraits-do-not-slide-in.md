@@ -222,3 +222,13 @@ a draft: map 27's thirteen small pictures are left out for palettes.
 
 For taro: the captures in `/shared/captures/2026-12-07-vd-portraits/`;
 playing, the introductions of maps 2 and 17.
+
+## Log
+
+### 2026-12-07, Hornero: merged and verified
+
+Merged: the-advocate `c4f19082`, the book `8d7dd2f`. Verified on the same
+merged tree as the dithered fog: the crates adeleine, wally, events,
+convert and mapdata, `just test`, lint, the test game 1583 passed (the
+four new goldens of `big-picture-slide` among them), the ports' build and
+boot 241, ABL's suite 664. For taro: the build from main, delivered.
