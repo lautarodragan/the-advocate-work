@@ -3,7 +3,8 @@ name: "Vampires Dawn: the characters' portraits never appear"
 description: "The introductions show a big portrait at transparency 100 half off the screen's left edge and slide it to the middle as it appears; a big picture does not move sideways, the compiler leaves that MovePicture out whole, and the portrait stays invisible: the scene plays on black"
 type: bug
 game: vampires-dawn
-status: draft
+status: doing
+assignee: calandria
 author: cardon
 links:
   found-in: [vampires-dawn-alaine-s-picture-breaks-the-screen]
@@ -53,3 +54,13 @@ What could be done, for taro to choose:
   already does with the vertical one. The layer would have to be drawn
   where it ends —or wide enough for both places— and scrolled from where
   it starts. Room in VRAM and in the cartridge is the question.
+
+### 2026-12-07, Hornero: queued by taro, taken for Calandria
+
+taro asked to queue it; no other work touches big pictures
+(`runtime/big_picture.s`, `compile_big_picture`), so it is taken at once.
+The way chosen, towards RM2k with nothing to choose: **the layer moves
+sideways** (the third option), measuring room in VRAM and the cartridge;
+if it does not fit, the second (shown where it ends) for these, with the
+limit measured. Captures before and after for taro, on maps 2, 17, 27,
+69 and 70. The capture folder of 2026-12-04 was deleted at taro's word.
