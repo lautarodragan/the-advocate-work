@@ -58,3 +58,95 @@ From the-advocate `ed71788a` and the ports `e71f7c11`, branches
   turning it that comes first, so mirrored cells stay one tile.
 * **The project asks**: `[graphics] veil_dither = "off" | "ordered" |
   "diffused"`, off when missing, and the request carries it only when on.
+
+### 2026-12-07, Cardón: the two ways built, and measured
+
+the-advocate `28cdb2a1` (the dither, off unless the project asks) and
+`37b576ca` (the diffused way kept to a pair, below), on `cardon-fog-dither`.
+
+#### Which veils it reaches
+
+The veils in BG3 at 2 bits, and only those: in Vampires Dawn, Schauerwald
+(8 and 10, over mode 1) and the six `veiled` maps (11, 12, 121, 134, 135,
+136, over their own panorama). The 26 other maps' `cloudsky` goes in BG2
+at 4 bits, flattened, and is not touched; no other port has a veil in
+BG3.
+
+#### The numbers, Vampires Dawn
+
+Tiles of the veil, of 927 distinct cells before grouping, and colours
+kept, from `degradations.json` of each build (off is main, `ed71788a`,
+the global tools):
+
+| map | off | ordered | diffused |
+|---|---|---|---|
+| 8, 10 (over mode 1) | 825 | 892 | 887 |
+| 11 | 797 | 859 | 861 |
+| 12 | 811 | 878 | 880 |
+| 121 | 824 | 895 | 898 |
+| 134 | 797 | 859 | 861 |
+| 135 | 804 | 870 | 872 |
+| 136 | 740 | 802 | 802 |
+
+Colours: 13 of 31 over mode 1, 12 of 31 veiled, the same three ways —the
+palettes are chosen before the dither and not changed by it—. **No
+grouping changed**: on every map the dithered count is still under the
+budget (1024 over mode 1; what the map leaves of the shared region,
+veiled), so no cell of the fog was drawn with another one's tile because
+of the dither. What it costs is some 8 % more veil tiles, inside the
+region the layout already reserves —the same layouts, no VRAM moved—,
+uploaded once on entering the map; in ROM, the `.msu` grows 26 KB
+(ordered) or 34 KB (diffused), the `.sfc` keeps its banks (0 free data
+banks and bank 1's 150 B the three ways). No cycle at run time: the
+runtime is not touched.
+
+How near the source, on Schauerwald's veil reconstructed as Wally sees it
+(the same 825/892/888 tiles), blurred 3x3 in linear light —how the eye
+blends neighbours— and compared in Lab: mean error off 1.48 ΔE, ordered
+0.97, diffused 0.77 when free among the palette, 0.86 kept to a pair;
+pixels past 3 ΔE: 9.4 %, 4.8 %, 3.9 %, 4.5 %.
+
+#### Where each breaks
+
+* **Error diffusion across the cells' edges**, the textbook way: 1452
+  distinct cells of Schauerwald's 1856 places, against the 1024 BG3's
+  tilemap can name and the layout gives. It cannot fit; grouping them back
+  would have to stay inside each palette and would undo the grain where
+  the k-means merges. So both ways stay **inside each 8x8 cell**, which
+  keeps the count to the cells the grouping already chose (927 at most).
+* **Inside a cell**, the seams: each cell has its own palette, so where
+  two neighbouring cells got different palettes the grain changes at the
+  edge, a faint vertical or horizontal line here and there. It was there
+  as a band edge before; now it is the only edge left.
+* **Diffused, free among the palette**: the error a cell's last row could
+  not pass on picked a far colour, single dark specks in light fog. Kept
+  to the pair the colour falls between, as the ordered way, the specks go,
+  at 0.09 ΔE of mean error.
+* **Ordered**: Bayer's cross-hatch is regular, visible at 3x as a fine
+  screen; at 1x under the half blend it reads as grain.
+* **Where it would break in tiles**: a veil whose grouped cells pass the
+  budget once dithered —not Vampires Dawn's; the closest is map 121, 898
+  of what is left—. Then `fitted` groups tighter, as it does for any veil
+  that does not fit: detail of the fog lost to the grouping, not to the
+  dither.
+
+#### What I chose, and why
+
+**The tools: off by default.** `[graphics] veil_dither` missing is
+`"off"`, and every request and ROM is the one it was: dithering is not
+right for every veil —a drawn one with hard edges on purpose would turn
+to grain—, so a project asks for it.
+
+**Vampires Dawn: `"diffused"`**, in its own commit of the ports
+(`a2a319b2`), apart from the tools' so that reverting it is the fog as it
+was. Nearer the picture than ordered (0.86 against 0.97 ΔE) for the same
+tiles, and without Bayer's regular cross-hatch, which at 3x reads as a
+screen. Both take the bands away; the numbers alone do not make it
+obvious enough to choose for taro, so it is taro's by eye, with off,
+ordered and diffused side by side.
+
+Captures, both ways and today's, in motion and still, with the veil alone
+against its source picture, and the build with diffused, in
+`/shared/captures/2026-12-06-fog-dithered/`. The original was not
+captured: reaching Schauerwald under Wine is playing the intro by hand,
+and the fog's reference is its picture, which is there.
