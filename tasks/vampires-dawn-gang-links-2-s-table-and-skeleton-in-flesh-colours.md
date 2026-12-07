@@ -125,6 +125,12 @@ Recommended: 1, if the skeleton looks acceptable to you in the build.
 
 > Moving to `done`, as suggested.
 
+### 2026-12-06, Hornero: done, option 1
+
+Closed as taro chose, option 1: the barrel and the paper were fixed by
+`c0ccddba`; the skeleton stays lent, readable. The three Wally steps stay
+written above for a lent graphic that does look broken.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
