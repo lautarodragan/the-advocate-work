@@ -79,3 +79,9 @@ it, closed, then A, and opened with switch 285 on. EasyRPG's two are the
 first and last frames of Cardón's `easyrpg-map134.png` (the hero below
 the chest), at the 320x240 EasyRPG captures; the ports' dump of map 134
 has no commit since that day.
+
+### 2026-12-07, Hornero: the 2026-11-17 captures deleted
+
+At taro's word; this task carries its own four images. Still so on
+today's Zounds build (the-advocate `ed71788a`): `converter.log` lends
+`object1:6` a palette on map 134, among ten graphics without one.
