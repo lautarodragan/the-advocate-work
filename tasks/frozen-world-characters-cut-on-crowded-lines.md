@@ -2,7 +2,7 @@
 name: "The Frozen World: characters cut on crowded lines"
 description: "1 map put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish"
 type: bug
-status: testing
+status: done
 agents: [Chajá, Carpintero]
 assignee: taro
 author: mulita
@@ -154,3 +154,7 @@ are baked into the background and masks: maps over the PPU's line
 * Newly over: none.
 
 The report itself is the command's; its 2026-11-17 folder was deleted.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro: the count on main (the entry above) leaves Frozen World with no map over the line.
