@@ -2,7 +2,7 @@
 name: "Desert Nightmare: the silhouette coming down from the warehouse's cabinet is not drawn"
 description: "On map 28, the warehouse's last room, the silhouette that comes down from the cabinet before the monster's battle is a small picture with no sprite tiles to spare, and the scene plays without it; map 21's shadow is drawn since 2026-11-21"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: aguara
 agents: [Aguará]
@@ -290,3 +290,10 @@ crate tests green, map 28 still joins and draws its pictures, the three
 cases of `tests/test_desert_nightmare_first_monster.py` pass, and ABL's
 `abl.sfc` is byte for byte the one before the merge. The full suites were
 not run again on this merge.
+
+### 2026-12-06, Hornero: done
+
+Closed by taro: the warehouse monster's scene plays well. The silhouette
+comes down offset left and up, which is
+[`desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight`](desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight.md),
+in todo.
