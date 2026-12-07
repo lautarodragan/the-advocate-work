@@ -3,7 +3,7 @@ name: "Vampires Dawn: Shannar's road is drawn over the hero"
 description: "On Shannar (map 15), from (14, 10) to (17, 10), the cobbled road in front of the house covers Asgar's body: only his hair shows. Nothing in the game asks for it above him"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 agents: [Chajá]
 author: taro
@@ -203,3 +203,15 @@ game to `/shared/builds/`, ABL too.
 taro's `no-bg1.png` showed him whole, which Chajá could not reproduce in
 snes9x (with BG1 off he is still cut there): the emulator taro used may
 draw past the 34 tiles a line.
+
+### 2026-12-07, Hornero: done, by taro
+
+taro, on 2026-12-07, having played up to the execution in Shannar on the
+build of the-advocate `b1db0d13` and the ports `9e3e9a93`:
+
+> Anda perfecto ese nuevo build! [...] Sombras (fundidas u omitidas —
+> ambos casos están perfectos y funcionan), camino sobre Asgar (ahora se
+> ve bien, y creo que eso arregló otro caso similar que había observado).
+
+The three looks Cardón built as recommended (nobody darkened, 50 %, the
+ground at 4 bits) stay as they are.

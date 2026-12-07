@@ -3,7 +3,7 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Cardón]
 assignee: taro
@@ -621,3 +621,15 @@ tools installed:
 Not covered by any test, as Cardón said: a battle and its return on a map
 with shades, `TileSubstitution` there, translucent pictures and feet in
 bushes there. Delivered from main to `/shared/builds/`.
+
+### 2026-12-07, Hornero: done, by taro
+
+taro, on 2026-12-07, having played up to the execution in Shannar on the
+build of the-advocate `b1db0d13` and the ports `9e3e9a93`:
+
+> Anda perfecto ese nuevo build! [...] Sombras (fundidas u omitidas —
+> ambos casos están perfectos y funcionan), camino sobre Asgar (ahora se
+> ve bien, y creo que eso arregló otro caso similar que había observado).
+
+The three looks Cardón built as recommended (nobody darkened, 50 %, the
+ground at 4 bits) stay as they are.
