@@ -87,3 +87,70 @@ An actor with an empty `character_name` owns no graphic:
 `copy_leaders_graphics` skips pages with no CharSet name. Red first, then
 green: `a_leader_without_a_charset_owns_no_graphic` in
 `rm2k-snes/convert/src/maps.rs`. the-advocate `chaja-road`, `3fc35257`.
+
+### 2026-12-07, Chajá: the test, the golden, and how far the cause reached
+
+#### The test
+
+`tests/test_vampires_dawn_road.py` in the ports (`chaja-road`,
+`3901360b`): the jump to (15, 10), 30 ticks, in snes9x and bsnes; it
+counts the OAM's sprite tiles on the hero's lines against the PPU's 34
+—**red on main with 40**— and compares the screen with
+`vampires-dawn-hero-on-shannar-s-road.png`, in its own commit
+(`95bfd205`). Green with the branch's tools in both cores, and
+`test_vampires_dawn_shades.py` still green beside it. The golden differs
+from main's capture only on the road's lines (bbox x 16–137, y 104–119):
+the hero whole, and the character at the road's west end, which had lost
+two columns, whole too. Before, after and difference in
+`/shared/captures/2026-12-07-vd-road-over-hero/`.
+
+#### The reach
+
+Every game built with the branch's tools, and each map's "N NPCs with a
+CharSet" in `converter.log` compared with main's build
+(`~/the-advocate-ports`, b61ff40d):
+
+* **Vampires Dawn: 92 of 438 maps**, 3599 rows → 1936: 1663 blank
+  objects gone. Some maps were mostly that: 332 104 → 1, 341 104 → 3,
+  347 104 → 9, 56 39 → 4, 321 36 → 1, 372 52 → 3, 396 84 → 9.
+  Maps 2, 5, 15, 17, 27, 28, 52, 56, 58, 62, 63, 77, 88, 94, 98, 122,
+  123, 127, 128, 133, 135, 139, 140, 150, 165, 166, 171, 179, 180, 188,
+  190, 195, 198, 200, 202, 205, 206, 208, 209, 210, 211, 214, 217, 219,
+  220, 225, 227, 228, 229, 230, 231, 234, 235, 242, 246, 254, 320, 321,
+  322, 323, 325, 327, 331, 332, 333, 334, 337, 339, 340, 341, 345, 347,
+  349, 352, 356, 368, 372, 374, 377, 379, 381, 383, 389, 390, 393, 396,
+  399, 407, 409, 412, 429, 455.
+* **And real events that had lost their row to them**: at 104 rows the
+  console's table is full and `over_the_table` leaves events out; the
+  converter's "the console's table holds" warnings in VD go 9 → 3.
+* **Dooms2: map 12**, 7 → 4 (its leader `Player`, actor 8, has no
+  CharSet either).
+* The other five games and ABL's cartridges: no map changed (ABL checked
+  by its own build and suite, below).
+
+That is the same class as
+[`vampires-dawn-characters-cut-on-crowded-lines`](vampires-dawn-characters-cut-on-crowded-lines.md):
+many of its maps (332, 334, 341, 347, 372, 396, 429…) were crowded by
+these blanks. How many lines stop going over, by
+`tests/objects_per_line.py`, in the next entry.
+
+### 2026-12-07, Chajá: what objects_per_line says after the fix
+
+`tests/objects_per_line.py vampires-dawn dooms2` with the branch's tools
+and builds. **It counted only 276 of 531 maps**: since today's
+`go_to_map` refusal, the sweep's jump after a map that opens a box raises,
+and every other map is skipped —a draft,
+[`the-objects-per-line-sweep-skips-the-map-after-a-box`](the-objects-per-line-sweep-skips-the-map-after-a-box.md)—.
+So no before/after on the same footing; against Hornero's list of
+today's 60 VD maps over (c4f19082), 30 of them were counted:
+
+* **No longer over: 179, 211, 321, 341, 347, 377.** 209 and 231 are now
+  over only with the hero on the line.
+* Still over (by characters that are drawn): 15, 37, 39, 47, 59, 95,
+  115, 119, 123, 165, 167, 183, 187, 201, 205, 207, 219, 225, 331, 409,
+  427, 429. Map 15's worst line is now row 14 —the chickens and the
+  villagers by the pen, 36 slivers—, not the road.
+* None newly over.
+
+The other 30 of the list were not counted. That class stays with
+[`vampires-dawn-characters-cut-on-crowded-lines`](vampires-dawn-characters-cut-on-crowded-lines.md).
