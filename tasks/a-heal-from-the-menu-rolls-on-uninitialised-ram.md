@@ -3,7 +3,7 @@ name: "A heal from the menu rolls on uninitialised RAM"
 description: "`sk_heal_use` seeds the battle's randomness with BATTLE_SEED only if BA_SEED is 0, but nothing clears BA_SEED at power-on: snes9x leaves it $5555 and bsnes garbage, so a healing skill used from the menu before any battle rolls differently on each core and console"
 type: bug
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [calandria]
 author: calandria
@@ -95,3 +95,8 @@ on both cores, green: the two `-healed` goldens did not move with it.
 For taro: a heal from the menu right after turning the console on now
 rolls the same on every emulator and on the console; the numbers are
 other than before, inside RM2k's range.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, after the goldens' side by side;
+`/shared/captures/2026-12-04-heal-seed/` deleted with it.
