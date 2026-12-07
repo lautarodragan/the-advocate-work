@@ -606,3 +606,18 @@ Not covered by a test: a battle and its return on a shade map;
 `TileSubstitution` there; translucent pictures and bush feet there,
 opaque by construction. To testing: taro plays it, and answers the three
 choices in the comments.
+
+### 2026-12-07, Hornero: colour math: merged, verified, delivered
+
+Merged on main: the-advocate `b61ff40d`, the ports `36891f12`, the book
+`bcce9d0`. Looked at the captures first. Run on the merged tree with its
+tools installed:
+- `just crate-test` of wally, mapdata and convert
+- `just test`: 31 passed; `just lint` with FluidR3
+- `just test-game`: 1588 passed
+- the ports' `just build` and `just boot`: 242 passed
+- ABL's `just tests`: 664 passed
+
+Not covered by any test, as Cardón said: a battle and its return on a map
+with shades, `TileSubstitution` there, translucent pictures and feet in
+bushes there. Delivered from main to `/shared/builds/`.
