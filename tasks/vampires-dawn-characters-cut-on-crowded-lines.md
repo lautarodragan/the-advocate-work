@@ -75,3 +75,11 @@ are baked into the background and masks: maps over the PPU's line
 * With the hero on the line: 127, 173, 222, 224, 233, 413 → 57, 173, 227, 233, 413.
 
 The report itself is the command's; its 2026-11-17 folder was deleted.
+
+### 2026-12-07, Hornero: counted again after the blank objects went
+
+After `vampires-dawn-shannar-s-road-is-drawn-over-the-hero` (the-advocate
+`b1db0d13`: a leader without a CharSet no longer gave every graphic-less
+page a blank object), `just objects-per-line vampires-dawn`'s sweep at
+main: 438 maps counted, 41 over the PPU's line, 7 of them with the hero
+on it. This morning's count was 60 (of the maps it could count).
