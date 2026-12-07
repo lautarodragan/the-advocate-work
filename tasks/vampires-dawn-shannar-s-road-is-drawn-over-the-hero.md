@@ -125,8 +125,8 @@ CharSet" in `converter.log` compared with main's build
   converter's "the console's table holds" warnings in VD go 9 → 3.
 * **Dooms2: map 12**, 7 → 4 (its leader `Player`, actor 8, has no
   CharSet either).
-* The other five games and ABL's cartridges: no map changed (ABL checked
-  by its own build and suite, below).
+* The other five games: no map changed. ABL was built after this
+  entry, and it is reached too: see the last entry.
 
 That is the same class as
 [`vampires-dawn-characters-cut-on-crowded-lines`](vampires-dawn-characters-cut-on-crowded-lines.md):
