@@ -9,6 +9,7 @@ author: aguara
 game: desert-nightmare
 links:
   found-in: [desert-nightmare-the-warehouse-monster-is-not-drawn]
+  relates: [scenes-whose-actors-walk-out-of-the-narrower-screen]
 ---
 
 Seen by Aguará on 2026-12-05, closing
