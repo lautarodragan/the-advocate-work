@@ -7,6 +7,7 @@ author: calandria
 agents: [cardon]
 links:
   found-in: [rain-drops-cost-a-cache-its-slots]
+  relates: [vampires-dawn-shannar-hinrichtung-s-villagers-wait-for-a-sprite-slot]
 ---
 
 Seen by Calandria on 2026-10-17, with the-advocate `eb16d48b` (branch
