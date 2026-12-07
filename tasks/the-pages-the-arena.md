@@ -116,3 +116,9 @@ suite has no `.msu` for `release`. The `M_TERRAIN_PLANE` branch is run;
 the per-cell one, for a map of several terrains, is not, here or before.
 
 When merging: nothing to install, no Rust touched.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

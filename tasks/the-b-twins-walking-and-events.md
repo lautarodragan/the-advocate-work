@@ -122,3 +122,9 @@ locally from `40f514a5`:
 
 When merging: nothing of mine to install; `advocate` from main if the
 global one is still older than `d67d2a85`.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

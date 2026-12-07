@@ -2,7 +2,7 @@
 name: "An HDMA split for a panorama seen through a band"
 description: "Six maps in mode 1 show their panorama only through a few RM2k rows: mode 1 on those screen lines and mode 3 on the rest, by HDMA on BGMODE, would give their ground 80 colours instead of 54-60, and Asgars Schloss its shades blended instead of dithered, at the cost of a layout, a converter that splits blocks and colours, and sprites wrong along the band's edge"
 type: feature
-status: draft
+status: cancelled
 author: chaja
 agents: [Chajá]
 links:
@@ -52,3 +52,9 @@ What it costs, measured or read:
 The other way, the mode chosen by the camera, uploads 18 to 31 KB at each
 crossing of the band's edge: five frames blanked or ten torn. The page
 says why it is not the one.
+
+### 2026-12-07, Hornero: cancelled
+
+taro, on the captures: nothing seen at a glance between mode 1 and mode 3
+justifies the split's complexity. What they do want —the shades right—
+is [`vampires-dawn-lights-and-shadows-over-the-hero`](vampires-dawn-lights-and-shadows-over-the-hero.md)'s.

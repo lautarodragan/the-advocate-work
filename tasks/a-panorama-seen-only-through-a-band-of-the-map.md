@@ -2,7 +2,7 @@
 name: "A panorama seen only through a band of the map"
 description: "A map with a panorama goes in mode 1, with 4-bit ground, even when the panorama only shows through a band of transparent cells, like Asgars Schloss' top ten rows. Which maps are like that, and whether an HDMA split —mode 1 for the band, mode 3 for the rest— fits in VRAM and CGRAM"
 type: research
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Chajá]
@@ -160,3 +160,10 @@ is hacked. The shade by the east tower on 28 shows the difference.
   ports (the `band` cartridge): throwaway, **never to be merged**. Nothing
   has to be installed when merging: only this repo's branch and the
   book's carry anything to keep.
+
+### 2026-12-07, Hornero: done
+
+taro read the captures: no difference at a glance between mode 1 and the
+80-entry mode 3, and the shade by the east tower opaque in both, with one
+translucent cell in both. The split is cancelled; the shades go on in
+[`vampires-dawn-lights-and-shadows-over-the-hero`](vampires-dawn-lights-and-shadows-over-the-hero.md).

@@ -96,3 +96,9 @@ Not covered: `InputNumber` cancelled with B, and an equipment change by a
 variable, which the sweep cannot know. Left in prose for their owners,
 who cite the deleted files: ABL's `tooling/test_encounters.py`,
 `rpgmaker/test_touch_head_on.py`.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

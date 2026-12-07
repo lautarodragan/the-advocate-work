@@ -347,3 +347,9 @@ ABL's they replace, were added to
 `/shared/captures/2026-11-30-move2-message-window/`.
 
 To install when merging: `advocate`. The group is done.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

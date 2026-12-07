@@ -507,3 +507,9 @@ the slot screen's lint, was answered and built (Chajá's `--slot-text-last`,
 map's door; what the tools still ask of a project without cases is
 [`a-project-with-a-debug-map-needs-no-cases`](a-project-with-a-debug-map-needs-no-cases.md).
 Noticed by taro.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

@@ -635,3 +635,9 @@ outside `abl/` changed.
 any test; `test_debug_map.py` checks only the listing the build leaves,
 `["nothing"]` without the map. And `just display-sweep` now has a single
 case to run, page 0.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

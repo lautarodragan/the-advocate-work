@@ -523,3 +523,9 @@ locally): the test game's whole suite, 1349 passed, 47 skipped, 1 xfailed;
 `abl.sfc` `25144c9d…`. When merging, reinstall `advocate` (the converter
 is compiled into it): the ROMs do not change. Captures in
 `/shared/captures/2026-11-30-move3-menu-shop-title-saving/`.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.
