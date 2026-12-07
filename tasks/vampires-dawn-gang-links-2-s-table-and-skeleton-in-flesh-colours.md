@@ -3,7 +3,7 @@ name: "Vampires Dawn: a barrel, the table and the skeleton of Gang links 2 come 
 description: "On Gang links 2 (map 43) the top of one of the barrels is drawn almost in a single pink and cannot be told for what it is; the paper on the table —EV0008 and EV0009— and the skeleton come out pinkish too"
 type: bug
 game: vampires-dawn
-status: todo
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
@@ -120,6 +120,10 @@ plus the raindrops. Options:
    is still lent, map 43 and the rest.
 
 Recommended: 1, if the skeleton looks acceptable to you in the build.
+
+### 2026-12-06, taro: a comment
+
+> Moving to `done`, as suggested.
 
 ## Log
 
