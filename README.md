@@ -140,6 +140,18 @@ with a `##` section after it: a report to read, not a gate. It is taro's,
 from 2026-11-20; the tasks that were not `done` that day were moved to it
 by hand, and the `done` ones were left as they were.
 
+`nu tasks/tasks.nu log <task> <who> <title>`, with the text on stdin,
+adds an entry at the end; and `nu tasks/tasks.nu set <task> field=value…`
+changes the frontmatter —`status=done`, `assignee=` to take it out,
+`agents+=Cardón` to add a name— touching only those lines, and refuses a
+state that does not exist. Moving a task is the two:
+
+    nu tasks/tasks.nu set my-task status=testing assignee=taro
+    echo "What was run." | nu tasks/tasks.nu log my-task Cardón "to testing"
+
+They are taro's, from 2026-12-07, after hand edits with `sed` wiped a
+frontmatter twice; links still go through `link`, which writes both ends.
+
 ## A task's comments
 
 **The conversation with taro goes in `## Comments`, right above `##

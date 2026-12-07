@@ -588,6 +588,97 @@ def add_comment [entry: string] {
   }
 }
 
+# Adds an entry to the end of a task's `## Log` (README, "A task's log"):
+# `### <today>, <who>: <title>`, then what comes on stdin. The section is
+# made at the end if the task has none.
+def "main log" [
+  task: string   # the task's file name, with or without .md
+  who: string    # who writes it: Hornero, Cardón…
+  title: string  # what the entry says happened
+] {
+  let text = ^cat | str trim
+  let file = task_file $task
+  let raw = open --raw $file | str trim --right
+  let head = $"### (date now | format date '%Y-%m-%d'), ($who): ($title)"
+  let entry = if $text == "" { $head } else { $"($head)\n\n($text)" }
+  let raw = if ($raw | lines | any { $in == "## Log" }) { $raw } else { $"($raw)\n\n## Log" }
+  $"($raw)\n\n($entry)\n" | save --raw --force $file
+}
+
+# The states a task's `status` may take, as `ls` documents them.
+const STATES = [draft todo queued doing testing done wishlist cancelled]
+
+# Changes fields of a task's frontmatter, touching only their lines, in
+# place and in their order (taro's, 2026-12-07: hand edits with `sed` had
+# wiped a frontmatter twice). Each change is `field=value`, `field=` to
+# take the field out, or `field+=value` to add a name to a list field
+# —`agents`— if it is not there yet. A new field goes at the end of the
+# frontmatter, before `links`. `status` must be one of `STATES`.
+#
+#     nu tasks/tasks.nu set my-task status=done
+#     nu tasks/tasks.nu set my-task status=doing assignee=cardon agents+=Cardón
+def "main set" [
+  task: string        # the task's file name, with or without .md
+  ...changes: string  # field=value, field=, field+=value
+] {
+  if ($changes | is-empty) { error make --unspanned {msg: "Nothing to set: give field=value."} }
+  let file = task_file $task
+  let raw = open --raw $file
+  let m = $raw | parse --regex '(?s)\A---\n(?<fm>.*?)\n---\n(?<rest>.*)\z'
+  if ($m | is-empty) { error make --unspanned {msg: $"($file) has no frontmatter."} }
+  let fm = $changes | reduce --fold ($m.0.fm | lines) { |change, fm|
+    let c = $change | parse --regex '^(?<field>[\w-]+)(?<op>\+?=)(?<value>.*)$'
+    if ($c | is-empty) {
+      error make --unspanned {msg: $"`($change)` is not field=value, field= or field+=value."}
+    }
+    let field = $c.0.field
+    let value = $c.0.value | str trim
+    if $field == "links" { error make --unspanned {msg: "Links go through `link`, which writes both ends."} }
+    if $field == "status" and $value not-in $STATES {
+      error make --unspanned {msg: $"Unknown status `($value)`: one of ($STATES | str join ', ')."}
+    }
+    let at = $fm | enumerate | where item =~ $"^($field):" | get -o 0.index
+    if $c.0.op == "+=" {
+      if $value == "" { error make --unspanned {msg: $"`($change)` adds nothing."} }
+      if $at == null {
+        $fm | insert_field $"($field): [($value)]"
+      } else {
+        let flow = $fm | get $at | parse --regex '^[\w-]+:\s*\[(?<items>.*)\]\s*$'
+        if ($flow | is-empty) {
+          error make --unspanned {msg: $"`($field)` is not a list written as [a, b]."}
+        }
+        let items = $flow.0.items | split row ',' | str trim | where { $in != "" }
+        if $value in $items { $fm } else {
+          $fm | update $at $"($field): [($items | append $value | str join ', ')]"
+        }
+      }
+    } else if $value == "" {
+      if $at == null { $fm } else { $fm | drop nth $at }
+    } else {
+      # A value YAML would read as something else goes quoted.
+      let v = if $value =~ '[:#\[\]{}]|^[\s"'']' { $value | to json } else { $value }
+      if $at == null { $fm | insert_field $"($field): ($v)" } else { $fm | update $at $"($field): ($v)" }
+    }
+  }
+  $"---\n($fm | str join "\n")\n---\n($m.0.rest)" | save --force --raw $file
+}
+
+# The frontmatter's lines with `line` added before `links`, or at the end.
+def insert_field [line: string] {
+  let fm = $in
+  let at = $fm | enumerate | where item =~ '^links:' | get -o 0.index
+  if $at == null { $fm | append $line } else { $fm | insert $at $line }
+}
+
+# A task's file from its name, with or without `.md` or a path; it has to
+# exist.
+def task_file [task: string] {
+  let id = $task | path basename | str replace --regex '\.md$' ''
+  let file = $env.FILE_PWD | path join $"($id).md"
+  if not ($file | path exists) { error make --unspanned {msg: $"No task `($id)` in tasks/."} }
+  $file
+}
+
 def "main link" [
   a: string
   relation: string

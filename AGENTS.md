@@ -80,7 +80,9 @@ the runs' logs.
 **A task Hornero will take as soon as it can is `queued`** —waiting for an
 agent, or for a merge that touches the same files—, with what it waits
 for in its log (taro's, 2026-12-04). **Taking a task is moving it to
-`doing` with its `assignee`, before anything else.** With sub-agents the one launching them does it, on `main`
+`doing` with its `assignee`, before anything else**, with `nu tasks/tasks.nu set
+<task> status=doing assignee=<name> agents+=<Name>`; the log's entries go
+with `nu tasks/tasks.nu log`, not by hand —the README, "A task's log"—. With sub-agents the one launching them does it, on `main`
 and before launching them, so the worktree already starts with the task
 taken and two agents do not grab the same one. The `assignee` is the
 agent's name, which the one launching them tells it in the assignment. A
