@@ -9,7 +9,7 @@ author: cardon
 agents: [Cardón, Hornero]
 links:
   found-in: [what-a-map-does-when-its-planes-do-not-fit]
-  relates: [masks-for-the-chipsets-tiles-above-the-hero]
+  relates: [masks-for-the-chipsets-tiles-above-the-hero, vampires-dawn-the-fog-at-2-bits-dithered]
 ---
 
 Found by Cardón on 2026-12-04, weighing ideas for
