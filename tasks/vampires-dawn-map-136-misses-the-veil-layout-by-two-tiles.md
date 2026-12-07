@@ -2,7 +2,7 @@
 name: "Vampires Dawn's map 136 misses the veil's layout by two tiles"
 description: "The peak's clouds are still left out: at 4 bits its map takes 98 tiles and `WINDOW_PANORAMA_VEIL` leaves BG1 96; splitting BG1 and the veil's tiles 128 and 768 instead would take it in, at the cost of its 33 colours going to palettes of 15 and its panorama losing a palette"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [cardon]
@@ -214,3 +214,10 @@ At taro's word: `/shared/captures/2026-12-02-mode-1-veil/` held the five
 mountains and 136 at the-advocate `8cfa3f74`, overtaken since by the veil
 over mode 1. taro has seen the veil right on several maps but not reached
 136 in the story; it stays in testing until they see it there.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro, who booted `/shared/captures/2026-12-07-vd-direct-starts/136/`
+(main with `start_map = 136`) and saw the peak right. That folder was
+deleted with it. Its map-62 build was of no use: an autostart takes the
+hero to another map on arriving with a new game's switches.

@@ -2,7 +2,7 @@
 name: "Vampires Dawn: Tradan is hidden under its clouds"
 description: "Tradan's parallel page shows a cloud picture at transparency 40 over the whole map; on the console it is a big picture, so the town is never seen: only clouds, while the hero walks underneath"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: carpintero
 agents: [cardon, mulita]
@@ -386,3 +386,8 @@ maps, looked at in two captures (179 and 380), not against the original.
 
 `just install advocate wally convert`: `rm2k-snes-events`, `-convert`,
 `-mapdata`, `-bytecode` and Wally changed, all compiled into those.
+
+### 2026-12-07, Hornero: done
+
+Closed by taro: Tradan looks right. `/shared/captures/2026-11-28-tradan-clouds/`
+deleted with it.
