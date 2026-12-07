@@ -3,7 +3,7 @@ name: "A veil over mode 1: the layer above in BG2"
 description: "36 Vampires Dawn maps have a veil (fog, clouds) in BG2 and go flattened whatever it costs: 30 put more than ABOVE_LOST_MAX on the wrong side of the hero, up to 55,585 pixels, Schauerwald among them. A way with the ground in BG1 at 4 bits, the layer above in BG2 and the veil in BG3 —the veiled way's layout— would draw what goes above the hero to the pixel, at the cost of the ground's colours under the fog"
 type: feature
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [Cardón, Hornero]
@@ -389,3 +389,9 @@ neither.
   was copied, every other game's ROM already there byte for byte. Not
   covered by any test, for taro to look at playing: the tint on map 10,
   a screen flash and a message window over those maps. To testing.
+
+### 2026-12-06, Hornero: done
+
+Closed by taro, after playing Vampires Dawn from main on the FX Pak up to
+Asgar's castle, Schauerwald included. The banding of the fog at 2 bits is
+what is left, and it is known.
