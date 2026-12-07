@@ -3,10 +3,10 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: draft
+status: doing
 author: hornero
 agents: [Hornero, Cardón]
-assignee: taro
+assignee: cardon
 links:
   found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero, translucent-drawn-opaque-is-reported-for-painted-events, vampires-dawn-shades-stay-opaque-on-uruya-and-iranis]
   relates: [vampires-dawn-decorative-events-add-lag, a-panorama-seen-only-through-a-band-of-the-map, the-harness-jumps-to-a-map-with-a-box-up]
@@ -171,6 +171,33 @@ Recommendation: 1, with 3 in the meantime only if the castle's black
 bars are worse to you than the broken-looking stripes; otherwise 2 while
 1 is researched. The build in `/shared/builds/vampires-dawn/` is the
 merged one (the-advocate `bd3c98af`).
+
+### 2026-12-07, taro: colour math
+
+Said in the chat on 2026-12-07; copied here by Hornero:
+
+> oki. vamos con color math. respecto al merge: lo que vos consideres
+> mejor. tal vez lo dejaría como base — intuyo que es un paso en la
+> dirección correcta.
+>
+> pero si no es así, entonces revertirlo podría ser lo mejor, si reduce
+> complejidad.
+>
+> en cualquier caso, ni las barras negras ni las sombras con uno o dos
+> colores permiten jugar al juego. si no logramos solucionarlo, tendremos
+> que quitarlas, directamente.
+
+### 2026-12-07, Hornero: the merge stays as the base
+
+Kept: the events the RAM leaves out reaching Wally with their
+translucency (`9cf39f05`) and the shades with commands staying events
+(`2517c560`) are what colour math needs too —which events are
+translucent shades, and which must keep running—. The snaps to the
+palette's and the tile's colours (`24653ddf`, `606bba19`) are what colour
+math replaces: whoever lands it takes them out in the same change, if
+nothing else uses them, so the complexity does not stay. Where colour
+math cannot reach a map, the shade is taken out, not painted in one or
+two colours nor drawn as a bar (taro's).
 
 ## Log
 
@@ -351,3 +378,8 @@ installed:
 The shades painted by tile outside map 28, the fused tiles, and the doors'
 teleport are not covered by any test, as Cardón said. Delivered from
 main to `/shared/builds/`.
+
+### 2026-12-07, Hornero: taken for Cardón: colour math
+
+At taro's word: the shades subtracted in their own layer, as the veil
+is. From the-advocate `bd3c98af` and the ports `fd3d073b`.
