@@ -2,8 +2,10 @@
 name: "Vampires Dawn's summons don't compile"
 description: "Parallel common events 1, 2, 5, 6, 8 and 9 (the summons), 30, 48 and 49 stop at ControlVars and branches the compiler leaves out, and 52 is on a switch past 1023"
 type: bug
-status: todo
+status: doing
 author: aguara
+assignee: aguara
+agents: [Aguará]
 links:
   relates: [controlvars-from-an-item-count, vampires-dawn-transformations-dont-compile]
   blocked-by: [variables-are-capped-at-256-slots]
@@ -87,3 +89,8 @@ the likely reason is that their variable —402, 417, 461, 463, all past the
 [`variables-are-capped-at-256-slots`](variables-are-capped-at-256-slots.md).
 Not confirmed one by one. So what is left is that cap, "other: party size",
 `ChangeCondition` that sets a state, and `ChangeParameters`.
+
+### 2026-12-07, Hornero: taken
+
+At taro's word on 2026-12-07: the functional ones first, what it takes to
+go on in the game. From the-advocate `b1db0d13` and the ports `c84211b8`.

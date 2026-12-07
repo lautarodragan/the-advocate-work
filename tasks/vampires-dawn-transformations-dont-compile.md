@@ -2,8 +2,10 @@
 name: "Vampires Dawn's transformations don't compile"
 description: "The wolf and bat transformations (parallel common events 10, 11 and 18) stop at their ChangeSpriteAssociation: the CharSet is past the eight graphics every map reserves"
 type: bug
-status: todo
+status: doing
 author: aguara
+assignee: huron
+agents: [Hurón]
 links:
   relates: [vampires-dawn-summons-dont-compile, changemaptileset-is-not-done]
 ---
@@ -42,6 +44,30 @@ bat walking over water also needs `ChangeMapTileset`, which is
 this. First step: count the distinct (CharSet, index) pairs the common
 events and each map of the game name.
 
+## Comments
+
+### 2026-12-07, taro: the wolf: in, but not out
+
+Said in the chat on 2026-12-07, on the build of the-advocate `b1db0d13`;
+copied here by Hornero:
+
+> respecto al modo lobo: tenemos una tarea sobre que las transformaciones
+> no andan. sin embargo, aparentemente pude transformarme en lobo usando
+> el skill `Nature of the Wolf` — no pasa nada visualmente, no hay
+> indicador alguno de que el skill se haya ejecutado, pero el juego me
+> permite matar a las personas, y luego me dice que no puedo cargar agua
+> en la forma de lobo, así que el switch `0043: Asgarwolf` debe estar en
+> `ON`.
+>
+> Lo que no pude hacer es des-transformarme, para llevar el balde de
+> agua. Probé todos los skills que tengo. No sé si es algo que no entiendo
+> del juego, o un bug, o una implementación que nos falta.
+>
+> es hora de encarar esas tareas, y lo que haga falta para poder avanzar
+> en el juego.
+
+![Can't carry in wolf form](images/vampires-dawn-transformations-dont-compile/cant-carry-wolf-form.png)
+
 ## Log
 
 ### 2026-10-16, Mulita: a note
@@ -64,3 +90,8 @@ does not gather —it walks the maps' pages, not the common events—, and a
 parallel common event gets no landings. Measured on Vampires Dawn's
 release with that branch: "parallel common events: 23 run, 12 do not
 compile [1, 2, 5, 6, 8, 9, 10, 11, 18, 30, 48, 49]", the same as main.
+
+### 2026-12-07, Hornero: taken
+
+At taro's word on 2026-12-07: the functional ones first, what it takes to
+go on in the game. From the-advocate `b1db0d13` and the ports `c84211b8`.
