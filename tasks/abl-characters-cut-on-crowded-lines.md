@@ -65,3 +65,17 @@ Moved to `todo`; `description` no longer counts the maps.
 The two captures above are snes9x, entering the map as the sweep does (a
 door's teleport to its start cell, 30 ticks), with the camera where the
 entrance leaves it.
+
+### 2026-12-07, Hornero: counted again on main
+
+`tests/objects_per_line.py` again on main (the-advocate `c4f19082`, the
+ports `9128d6c0`), against Mulita's of 2026-11-17, now that decorations
+are baked into the background and masks: maps over the PPU's line
+8 → 7.
+
+* No longer over: 13.
+* Still over: 3, 20, 52, 54, 199, 267, 318.
+* Newly over: none.
+* With the hero on the line: 49 → 49.
+
+The report itself is the command's; its 2026-11-17 folder was deleted.

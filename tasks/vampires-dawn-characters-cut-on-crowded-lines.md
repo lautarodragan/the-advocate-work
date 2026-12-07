@@ -61,3 +61,17 @@ and taro set the way on 2026-11-22: no flicker, the converter's ways first
 (`baked_events`, `painted_events`, the reach), a game's patch only when
 those do not reach, and that patch is their call. The first step is
 re-running the sweep at today's main.
+
+### 2026-12-07, Hornero: counted again on main
+
+`tests/objects_per_line.py` again on main (the-advocate `c4f19082`, the
+ports `9128d6c0`), against Mulita's of 2026-11-17, now that decorations
+are baked into the background and masks: maps over the PPU's line
+58 → 60.
+
+* No longer over: 5, 75, 166, 227.
+* Still over: 37, 39, 47, 56, 59, 94, 95, 115, 119, 123, 124, 130, 167, 170, 176, 179, 182, 183, 187, 201, 205, 207, 209, 210, 211, 216, 218, 219, 220, 226, 228, 231, 236, 238, 240, 250, 321, 331, 332, 334, 340, 341, 347, 350, 372, 374, 377, 396, 409, 410, 412, 427, 429, 455.
+* Newly over: 15, 150, 164, 165, 225, 320.
+* With the hero on the line: 127, 173, 222, 224, 233, 413 → 57, 173, 227, 233, 413.
+
+The report itself is the command's; its 2026-11-17 folder was deleted.

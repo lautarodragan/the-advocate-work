@@ -46,3 +46,16 @@ already set the way on 2026-11-22 (Book of Three's log): no flicker, the
 converter's ways first, a game's patch only if those do not reach, and
 that patch is their call. Eight of map 4's eleven are `Rasen`, likely
 still tile events. The first step is re-running the sweep at today's main.
+
+### 2026-12-07, Hornero: counted again on main
+
+`tests/objects_per_line.py` again on main (the-advocate `c4f19082`, the
+ports `9128d6c0`), against Mulita's of 2026-11-17, now that decorations
+are baked into the background and masks: maps over the PPU's line
+1 → 1.
+
+* No longer over: none.
+* Still over: 4.
+* Newly over: none.
+
+The report itself is the command's; its 2026-11-17 folder was deleted.
