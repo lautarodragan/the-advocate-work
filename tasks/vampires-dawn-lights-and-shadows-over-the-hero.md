@@ -3,12 +3,12 @@ name: "Vampires Dawn: lights and shadows drawn opaque, over the hero"
 description: "Decorative events that RPG_RT draws translucent —the torches' glow, the houses' shadows, and more— come out opaque in the port, and over the hero where they should not"
 type: bug
 game: vampires-dawn
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Cardón]
-assignee: cardon
+assignee: taro
 links:
-  found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero]
+  found: [vampires-dawn-torches-glow-opaque-over-the-hero, vampires-dawn-window-lights-stay-opaque-over-the-hero, translucent-drawn-opaque-is-reported-for-painted-events, vampires-dawn-shades-stay-opaque-on-uruya-and-iranis]
   relates: [vampires-dawn-decorative-events-add-lag, a-panorama-seen-only-through-a-band-of-the-map]
 ---
 
@@ -98,6 +98,30 @@ translucent in both. They guess EV0015 or EV0017: both `chara_01` index
 and want them right "de alguna forma"; the mode-3 split for map 28 is
 cancelled, since it did not change them.
 
+### 2026-12-07, Cardón: a question for taro: shades that fuse tiles
+
+Cardón: a question for taro.
+
+Melsan (99), Asran (225) and Shannar Hinrichtung (57) did not fit their
+background tiles even without the shades, and Wally fuses the tiles
+that do not fit into the ones most like them. Painting the shades makes
+more tiles, so more of them fused: Melsan 96 to 113, Asran 265 to 353,
+Shannar Hinrichtung 265 to 350. It shows in Melsan's barrels under the
+shade, flat grey, and a tile of Asran's wall
+(`/shared/captures/2026-12-07-vd-shades/`, `map-99-1-21` and
+`map-225-8-22`). On main those shades were objects, opaque over the hero
+(on 57 they hide him whole).
+
+1. **Keep them painted** (the branch): the hero under every shade, some
+   tiles drawn wrong where they fuse.
+2. **Refuse painting a map's shades when it fuses more tiles than
+   without them**: Melsan, Asran and Shannar Hinrichtung go back to
+   opaque objects over the hero, their tiles as on main.
+3. **A limit on how many more**: in between, a number to pick.
+
+Recommendation: 1. The shade over the hero is seen everywhere one walks;
+the fused tiles are a few spots.
+
 ## Log
 
 ### 2026-12-04, Hornero: opened as a draft
@@ -173,3 +197,91 @@ which are painted.
 ### 2026-12-07, Hornero: taken for Cardón
 
 Cardón takes it from the-advocate `c4f19082` and the ports `9128d6c0`.
+
+### 2026-12-07, Cardón: map 28's black bars, and the shades without dither
+
+From the-advocate `c4f19082` and the ports `9128d6c0`, on branches
+`cardon-shades`.
+
+Map 28's solid black bars over the hero are **the shades the console's
+RAM left out**, painted opaque. Wally paints a decoration the RAM left
+out from the whole map and reads whether its page is translucent in its
+name, which the converter decorates (`~horneado:`) only for the events
+it keeps: the left-out ones reached Wally with their plain CharSet name,
+were taken for opaque decorations above the hero and painted solid black
+into the layer above. On map 28 that is ids 37 to 199 and a few more
+—every shade column but the eighteen in the table—; the in-table ones
+were dithered. Seen on main's build: the hero at (18, 35) is hidden under
+a black bar, and the layer above's converted picture has colour 113,
+black, over the whole cell, where the map's upper layer is tile 10000,
+empty. Fixed in the converter: `Game::dropped_names`, the decorated
+names of the left-out events' translucent pages, go into Wally's request
+with the others'.
+
+Second: no dither. A translucent decoration whose blend does not fit is
+now blended and each pixel brought to the nearest colour, in Lab, of the
+colours its layer already draws that pixel's tile with —the tile's
+palette at 4 bits, any of the layer's at 8— (`Decoration::snapped` in
+Wally): it brings the map no colour, so it fits wherever the blend did
+not for colours, and the dither is left only for when even that does
+not fit. Stages: blended, snapped, dithered at 8 bits; snapped, dithered
+at 4.
+
+### 2026-12-07, Cardón: map 28 by each tile's colours; the doors; the classification
+
+Asgars Schloss's shades did not fit snapped to their palettes: at 4 bits
+the palettes are packed again with each conversion, and the 207 shades
+snapped merged 152,177 pixels of the ground against 121,401 without
+them; dithered, 196,222. So a stage between the two: each pixel takes
+the nearest colour its own 8x8 tile already draws (`606bba19`). Map 28
+fits whole with it (115,500), and Weg (95), Melsan (99) and Wald12
+(399) too. The two shadows that are doors, EV0015 and EV0017, are
+painted and keep their page (`2517c560`): measured, both still teleport
+to map 38, on both cores (`door.py` in the scratchpad).
+
+Tried and dropped: preferring inside the tile colours the map had not
+merged (map 28 worse, 399 no longer fit), and painting on the ground
+only (no map gained).
+
+Classification, over the whole game (1089 translucent events on 82
+maps), at the end:
+
+* `chara_01` shades above the hero, 493 decorative on 17 maps: painted
+  blended on 323, 328, 334; with the palettes' colours on 15, 57, 150,
+  163, 166, 168, 225, 353, 386; with the tiles' colours on 28, 99, 399;
+  objects still 21 of 43 on Uruya (165) and 37 of 60 on Iranis (167):
+  draft `vampires-dawn-shades-stay-opaque-on-uruya-and-iranis`.
+* `chara_01` with commands, 2 (map 28's doors): painted, events kept.
+* `VDlicht`, 126 on 15 maps: three pages under switches, not painted;
+  options in `vampires-dawn-window-lights-stay-opaque-over-the-hero`.
+* `Torch`, 84 above the hero and 109 on its layer, all animated: not
+  painted; in `vampires-dawn-torches-glow-opaque-over-the-hero`.
+* `chara11`, 16 that spin or move (99, 118, 225), and 2 `water1` above
+  the hero: objects, the layer above does not animate.
+* On the hero's layer and below it, mostly `water1` (183 + 24, Weg),
+  painted as before, and a handful with pages, conditions or names,
+  objects.
+
+The `translucent-drawn-opaque` degradation lists the painted ones too:
+draft `translucent-drawn-opaque-is-reported-for-painted-events`.
+
+Goldens: three new ones in the ports, `test_vampires_dawn_shades.py`
+(`9f04e718`, goldens `7b62dc66`). Captures before and after in
+`/shared/captures/2026-12-07-vd-shades/`.
+
+### 2026-12-07, Cardón: verified, to testing
+
+Branches: the-advocate `cardon-shades` (`9cf39f05`, `24653ddf`,
+`606bba19`, `2517c560`, `cbf797b2`), the ports `cardon-shades`
+(`9f04e718`, `7b62dc66`), the book `cardon-shades` (`d6b0f94`). Main had
+not moved in any of them.
+
+Run, with the branch's tools: `just crate-test wally` and `convert`,
+`just test`, `just lint` (FluidR3), `just test-game`; the ports' `just
+build` and `just boot` (with `test_vampires_dawn_shades.py`), ABL's
+`just tests`. All green. The doors of map 28 measured by hand, both
+cores.
+
+No test covers: the tile's-colours snap on maps other than 28 (Weg,
+Melsan, Wald12), the fused tiles it causes (the question above), and
+the shadow doors' teleport (`door.py` in the scratchpad, not a test).
