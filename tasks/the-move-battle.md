@@ -442,3 +442,9 @@ xfailed; `just test` 31; ABL's `just tests` 1097 passed, 2 skipped. No
 runtime or Rust touched: nothing to install. Captures, old beside new, in
 `/shared/captures/2026-11-30-move2-battle/`.
 
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

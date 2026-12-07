@@ -306,3 +306,9 @@ With this, the group's list is done: what stays in ABL is its own maps
 walking on 73) and its story's pictures.
 
 To install when merging: nothing; no Rust or runtime was touched.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

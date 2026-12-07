@@ -135,3 +135,9 @@ and 54. Not used: common events 28-29.
 
 Not run: the ports' root `test_debug_screen_room.py`, whose docstrings
 alone changed.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

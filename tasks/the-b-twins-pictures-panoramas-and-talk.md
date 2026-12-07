@@ -162,3 +162,9 @@ Not covered: that the tram lands on the same pixel as in RPG_RT —`X0`,
 `Y0` and `SCALE` were fitted against a capture of the original when the
 recipe was made, and are not measured again here—, nor a shift of less
 than a cell, which the bare cells may miss.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

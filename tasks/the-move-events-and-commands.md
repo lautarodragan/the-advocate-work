@@ -379,3 +379,9 @@ case", for the second round: `counter` (common event 9 as a counter, the
 `test_substitution.py` and `test_shared_call.py`. They are written in
 [`the-move-the-message-window`](the-move-the-message-window.md); the rest
 of the list stays Tijereta's.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.

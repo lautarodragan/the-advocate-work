@@ -217,3 +217,9 @@ other groups' reds.
 
 Its last entry says "to testing", but the reds' round asked to leave the
 tasks in `doing`, and nobody moved it after. Noticed by taro.
+
+### 2026-12-07, Hornero: its captures moved
+
+At taro's word, every capture folder of the move of ABL's tests into the
+test game is now under `/shared/captures/test-migration/`, with the same
+folder names.
