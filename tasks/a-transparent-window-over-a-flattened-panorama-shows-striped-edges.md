@@ -43,6 +43,12 @@ on each box of the opening. Captures —each box up, and box 1 next to the
 same screen a tick after it closes— are in the shared folder,
 `captures/2026-11-16-wait-ceiling/`.
 
+Box 1 up, and the same screen a tick after it closes (accurate bsnes, 512
+wide), kept here on 2026-12-07: the red-and-white column at the left edge
+on the text lines.
+
+![Box 1 with the striped edge, and a tick after it closes](images/a-transparent-window-over-a-flattened-panorama-shows-striped-edges/box-1-and-a-tick-after.png)
+
 ## Log
 
 ### 2026-11-16, Aguará: not in the test game
