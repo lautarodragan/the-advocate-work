@@ -2,9 +2,9 @@
 name: "Vampires Dawn's 600 variables overflow far RAM by 110 bytes"
 description: "With a variable's slot a word, Vampires Dawn's 600 variables take 1,200 B of far RAM instead of 512, and the link fails: SWITCHES overflows FARRAM by 110 bytes. Something of FARBSS has to leave bank $7E's pool, and what is a choice"
 type: bug
-status: draft
+status: doing
 author: aguara
-assignee: hornero
+assignee: aguara
 agents: [Aguará]
 links:
   blocks: [vampires-dawn-summons-dont-compile]

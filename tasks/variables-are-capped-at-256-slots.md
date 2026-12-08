@@ -2,8 +2,9 @@
 name: "Variables are capped at 256 slots, and Vampires Dawn names 401"
 description: "The RM2k variable's slot is one byte in the bytecode and the converter stops at 256, so a game with more than 256 variables loses every event that names the rest: Vampires Dawn leaves 224 events out for 145 variables without a slot"
 type: feature
-status: todo
+status: doing
 author: huron
+assignee: aguara
 agents: [Aguará]
 links:
   found-in: [the-wram-and-sram-map-measured]
