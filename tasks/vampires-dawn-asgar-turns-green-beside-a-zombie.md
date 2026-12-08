@@ -3,9 +3,10 @@ name: "Vampires Dawn: Asgar turns green beside a zombie"
 description: "On Inneres Schloß (map 50) Asgar and the zombie EV0023 share sprite palette 6, so Asgar is drawn in the zombie's greens; the window lights take palettes 1-4"
 type: feature
 game: vampires-dawn
-status: todo
-assignee: taro
+status: doing
+assignee: Cardón
 author: taro
+agents: [Cardón]
 ---
 
 taro, on 2026-12-08
@@ -84,3 +85,7 @@ merged. Their lost colours are the ones that show least. (a), (c) and
 ### 2026-12-08, Hornero: to todo: (b)
 
 taro chose (b) on 2026-12-08: the baked translucent decorations share their palettes among themselves first. To todo; no agent until asked.
+
+### 2026-12-08, Hornero: taken for Cardón
+
+Taken for Cardón, who found the window lights' opaque beams with the decorations' baking. From the-advocate a26b0ebf (the band of BG2 merged, its verification still running: Hornero says if it turns red), the ports 70aa5ee7, the docs 1c2ca0e.
