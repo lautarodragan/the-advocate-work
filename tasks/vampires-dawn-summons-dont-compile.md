@@ -9,6 +9,7 @@ agents: [Aguará]
 links:
   relates: [controlvars-from-an-item-count, vampires-dawn-transformations-dont-compile, vampires-dawn-a-black-band-in-a-message-after-an-erased-face]
   blocked-by: [variables-are-capped-at-256-slots, vampires-dawn-s-600-variables-overflow-far-ram]
+  found: [vampires-dawn-the-mage-s-timer-is-drawn-only-in-the-tent]
 ---
 
 Seen by Aguará on 2026-10-12, with the-advocate `6ed7c4a0` and the ports
@@ -279,3 +280,7 @@ taro, on 2026-12-08, after playing the build in Mesen:
 taro, on 2026-12-08: it was closed by mistake; what they played were the transformations, not the summons.
 
 > Ah! Me confundí. No probé eso. Probé las transformaciones.
+
+### 2026-12-08, Hornero: the timer's question, split
+
+taro's, 2026-12-08: the mage's timer question goes to its own task, vampires-dawn-the-mage-s-timer-is-drawn-only-in-the-tent, so this one closes on the summons alone.
