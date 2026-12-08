@@ -3,9 +3,9 @@ name: "Vampires Dawn: a house's doors come and go"
 description: "On Shannar (map 15) the blue-roofed house's doors (EV0031 and its mirror) vanish and come back depending on where the hero stands, both at once at times"
 type: bug
 game: vampires-dawn
-status: doing
+status: testing
 author: taro
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 links:
   relates: [vampires-dawn-the-execution-s-crowd-vanishes-under-a-message]
@@ -122,3 +122,37 @@ ports, `calandria-objects`), which takes the objects-per-line sweep from
 ### 2026-12-08, Hornero: queued
 
 Promoted by Hornero: taro chose way 1. Queued with vampires-dawn-the-execution-s-crowd-vanishes-under-a-message, the same rule: one agent for both, after Aguará's summons and Calandria's black letters merge.
+
+### 2026-12-08, Calandria: started: one rule for who waits
+
+From the-advocate `d5f62523`, the ports `669d0495`, the book `0caebf5`, on branches `calandria-slots` in each. One rule for both tasks: who waits for a slot of the cache, the nearest to the hero first (taro's (a), way 1 for the doors).
+
+### 2026-12-08, Calandria: the furthest wait, and the door stays
+
+The rule is in the-advocate `calandria-slots`: when the cache of sprite slots is full, the furthest from the hero wait (Manhattan in cells, ties to the lower event, a slot several rows share goes last, a two-cell margin and one handover a frame so nothing flickers). The doors stay sprites, whole, with their animation; nothing is baked and no colour of the ground changes.
+
+Where the door went missing: not EV0030/31 as the task first guessed, but the blue-roofed house with the hens' pen, `EV0010`/`EV0011` at (17, 9) and (18, 9), and only with switch 34 on (the town's vampires out). Walking row 10 back and forth with the switch on, `EV0011` was missing on 68 frames, from 9 to 6 cells from the hero; with the rule, on none, and the one waiting is event 13, a villager further off. With the switch off it never went missing, before or after. Teleporting the hero to each cell of rows 10 to 12 from x 10 to 25 and waiting 300 ticks, no door was missing either way: what hid it was the order of the walk.
+
+The ports' `tests/test_vampires_dawn_shannar_doors.py` (`calandria-slots`, `07149abb`) walks row 10 east with the switch on, on both cores: red with the runtime before (the door missing from (9, 10)), green with the rule. The test game's map 73, "Throng", with `tests/test_throng.py` and its golden, checks the rule on its own.
+
+Captures: /shared/captures/2026-12-08-vd-sprite-slots/ (`shannar-doors-before.png`, `shannar-doors-after.png`, the hero at (10, 10)). Book: `divergences/a-full-sprite-cache-makes-the-furthest-wait.md`; this task's line leaves VD's known issues.
+
+### 2026-12-08, Calandria: verified, to testing
+
+To testing. Branches `calandria-slots`: the-advocate `380b771b` (on `d5f62523`), the ports `07149abb` (on `669d0495`), the book `8c3c7cb` (on `0caebf5`). `main` had not moved in any of the three when the chain ran, so there was nothing to merge. Merging needs `just install advocate`: the runtime and Wally's warning text.
+
+What was run on that tree, with its local tools:
+
+* the-advocate: `just test` passed, after map 73 joined the whole-file exceptions of `test_no_game_names.py` (its People3 is EasyRPG's RTP file, as maps 49 and 69).
+* the-advocate: `SOUNDFONT=…FluidR3_GM.sf2 just lint` passed.
+* the-advocate: `just test-game` passed in full, both cores. `test_throng.py` is red on both cores with the runtime of `d5f62523` and green with the branch's.
+* the-advocate: `just crate-test wally` passed.
+* The ports: `just build` built every game. `just boot` passed, and no Vampires Dawn golden changed.
+* ABL: `just tests` passed.
+* The ports' `tests/test_vampires_dawn_shannar_doors.py` is red on both cores before and green after.
+
+What no test covers:
+
+* The execution scene on map 57 itself; the throng and the Shannar walk cover the rule.
+* The measuring gate's every-eighth-tick path for crowds that walk while the hero stands. It was measured by profile and probe only.
+* The two paths where a swap is lost and asked for again: `cache_was_draw` and `cache_was_own`.

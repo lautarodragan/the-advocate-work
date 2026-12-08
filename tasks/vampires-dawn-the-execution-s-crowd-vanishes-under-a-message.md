@@ -3,9 +3,9 @@ name: "Vampires Dawn: characters go missing at the execution"
 description: "At the execution on Shannar Hinrichtung (map 57), with the Mayor's box up, characters are missing from the scene: up to 25 on screen against 9 sprite slots. The black letters went to their own task"
 type: bug
 game: vampires-dawn
-status: doing
+status: testing
 author: taro
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 links:
   relates: [vampires-dawn-the-execution-s-message-has-black-letters, vampires-dawn-a-house-s-doors-come-and-go]
@@ -101,3 +101,51 @@ Split off by Hornero on 2026-12-08: the black letters are now vampires-dawn-the-
 ### 2026-12-08, Hornero: queued
 
 Promoted by Hornero: taro chose (a). Queued: it waits for Aguará's summons and Calandria's black letters to merge, since both touch the runtime around events and the message. It goes with vampires-dawn-a-house-s-doors-come-and-go, same rule.
+
+### 2026-12-08, Calandria: started: one rule for who waits
+
+From the-advocate `d5f62523`, the ports `669d0495`, the book `0caebf5`, on branches `calandria-slots` in each. One rule for both tasks: who waits for a slot of the cache, the nearest to the hero first (taro's (a), way 1 for the doors).
+
+### 2026-12-08, Calandria: the furthest wait: measured on the scene
+
+The same rule as vampires-dawn-a-house-s-doors-come-and-go, in the-advocate `calandria-slots` (`f49ccfa5`, `c57f24fa`): when the cache is full the furthest from the hero wait, Manhattan distance in cells, ties to the lower event, a slot several rows share (the pit's fire, eight rows on one slot) taken last, a two-cell margin and one handover a pass so nothing flickers.
+
+The running message's page is not used: nothing at run time keeps the events a page names, and the one cheap to know, the speaker (`ev_running`), is no help here. The whole scene on map 57 runs from `EV0064`, an autorun page with no CharSet at (24, 33), with all eight of the Mayor's messages.
+
+Measured on the scene from map 56 with switch 42, sampled every third frame over 4500 ticks, A every 24 (1170 samples on 57):
+
+* Samples where someone waited two cells or more nearer the hero than someone drawn: 946 before, 11 after (the frames a slot is being handed over).
+* Characters drawn: 6.8 before, 7.5 after, on average. Waiting: 10.8 before, 10.1 after.
+* The nearest one waiting: 6.8 cells on average before, 9.5 after.
+
+On the "HE HAS FANGS" frame (taro's) the three next to Asgar are drawn now (events 97, 98, 100 at 4 cells).
+
+Taking the shared slot first, as nearest-first alone did, drew fewer: 9 rows instead of 11 on the frame looked at; with shared last, 12.
+
+What remains, and why this task's line stays, narrowed, in VD's known issues: about ten characters still wait on that scene, now the furthest. And while the townsfolk shout the camera is on the scaffold, not on the hero, so a villager at its foot (event 96, 11 cells) waits so that one by the houses (event 83, 8 cells) is drawn. The book's divergence page says so under "When it stops being enough".
+
+Cost, `just profile vampires-dawn` over 120 ticks, frames a tick before -> after: 15:17:10 1.000 -> 1.000; 57:22:29:s56=1 1.083 -> 1.100 (ticks over a frame 8 -> 12 of 119); 150:17:10 1.000 -> 1.000; 15:13:10:s34=1 1.033 -> 1.050. Measuring every pass cost 1.183 on 57. Now it measures only after a handover, when the hero changes cell, or every eighth tick.
+
+Room, VD's release cartridge, the tightest: bank 1 105 -> 81 B, bank 0 2108 -> 2090 B, far RAM 656 -> 608 B (48 B less in every game; Desert Nightmare, the next tightest, has 828 left); the rest is in FAR4. The test game's lint cartridge: bank 1 51 B left.
+
+Captures: /shared/captures/2026-12-08-vd-sprite-slots/ (`execution-fangs-*`, `execution-scaffold-*`).
+
+### 2026-12-08, Calandria: verified, to testing
+
+To testing. Branches `calandria-slots`: the-advocate `380b771b` (on `d5f62523`), the ports `07149abb` (on `669d0495`), the book `8c3c7cb` (on `0caebf5`). `main` had not moved in any of the three when the chain ran, so there was nothing to merge. Merging needs `just install advocate`: the runtime and Wally's warning text.
+
+What was run on that tree, with its local tools:
+
+* the-advocate: `just test` passed, after map 73 joined the whole-file exceptions of `test_no_game_names.py` (its People3 is EasyRPG's RTP file, as maps 49 and 69).
+* the-advocate: `SOUNDFONT=…FluidR3_GM.sf2 just lint` passed.
+* the-advocate: `just test-game` passed in full, both cores. `test_throng.py` is red on both cores with the runtime of `d5f62523` and green with the branch's.
+* the-advocate: `just crate-test wally` passed.
+* The ports: `just build` built every game. `just boot` passed, and no Vampires Dawn golden changed.
+* ABL: `just tests` passed.
+* The ports' `tests/test_vampires_dawn_shannar_doors.py` is red on both cores before and green after.
+
+What no test covers:
+
+* The execution scene on map 57 itself; the throng and the Shannar walk cover the rule.
+* The measuring gate's every-eighth-tick path for crowds that walk while the hero stands. It was measured by profile and probe only.
+* The two paths where a swap is lost and asked for again: `cache_was_draw` and `cache_was_own`.

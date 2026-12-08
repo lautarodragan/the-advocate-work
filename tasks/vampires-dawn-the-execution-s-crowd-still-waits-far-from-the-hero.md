@@ -1,0 +1,39 @@
+---
+name: "Vampires Dawn: the execution's crowd still waits, far from the hero"
+description: "On map 57 about ten villagers still wait for a sprite slot through the execution; with the camera on the scaffold and not on the hero, the ones by the scaffold can be those that wait"
+type: bug
+game: vampires-dawn
+status: draft
+author: Calandria
+assignee: hornero
+agents: [Calandria]
+---
+
+What vampires-dawn-the-execution-s-crowd-vanishes-under-a-message left.
+Since 2026-12-08, when the cache of sprite slots is full, the furthest from
+the hero wait (the book's divergence "A full sprite cache makes the
+furthest wait"). On map 57 there are more characters on screen than the
+map has slots, so on the scene from map 56 (switch 42), sampled every
+third frame, about ten wait on average.
+
+Two things are seen:
+
+* **The crowd is never whole.** The ones furthest from Asgar are missing on
+  every frame. A whole crowd needs more slots or fewer rows: the map
+  already has the most slots its VRAM layout gives.
+* **The camera is not always on the hero.** While the townsfolk shout
+  "KILL HIM!", the picture is the scaffold, and Asgar is off it. Distance
+  is still measured from his cell, so the villager at the foot of the
+  scaffold (event 96, 11 cells) waits, and one by the houses (event 83,
+  8 cells) is drawn instead. Measuring from the camera's centre instead
+  of the hero would follow the picture, at the cost of a different
+  rule when the camera is panned.
+
+Captures: /shared/captures/2026-12-08-vd-sprite-slots/
+(`execution-scaffold-before.png`, `execution-scaffold-after.png`).
+
+## Log
+
+### 2026-12-08, Calandria: opened
+
+Opened as a draft from vampires-dawn-the-execution-s-crowd-vanishes-under-a-message. That task's fix (the furthest wait) is in testing, and this is what it does not fix. Whether to measure from the camera, and whether anything more is worth doing for this crowd, is a question for taro: it changes what is seen.
