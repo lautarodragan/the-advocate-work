@@ -8,6 +8,7 @@ assignee: Calandria
 agents: [Calandria]
 links:
   blocks: [vampires-dawn-asgar-s-castle-title-picture-is-cut]
+  found: [a-common-event-s-move-of-a-band-s-picture-is-not-seen, a-title-the-vram-cannot-hold-is-not-drawn, the-camera-moving-under-a-band-has-no-case, the-characters-show-in-front-of-a-band]
 ---
 
 taro, on 2026-12-08, about the castle's title
@@ -51,6 +52,35 @@ And, choosing (d) and (g) of that task's comments:
 
 The fade is taro's to choose (additive glow from black, a 50% step,
 mosaic, a cut): the first version picks one and says which.
+
+## Comments
+
+### 2026-12-08, Calandria: a question for taro: how a band fades
+
+How a band fades. RM2k fades a picture smoothly; Vampires Dawn's titles
+fade in and out over two seconds each. The band is BG2, and the
+console's colour math, which the objects' fade uses, is
+`pic_blend`'s, so a smooth fade is not free. The options:
+
+- **(a) A cut** —what is built—: hidden until the fade passes the
+  objects' half step, 76, shown from there. The title appears a little
+  over a second into its fade-in and goes half a second into its
+  fade-out. Costs nothing.
+- **(b) A glow from black**: the band's palette written dimmer each frame
+  —its fifteen colours scaled to the transparency—, so it rises out of
+  black rather than out of the map. Some 30 bytes of CGRAM a frame, which
+  it already writes; a few hundred bytes of code. Over the dark castle
+  walls it looks close to RM2k; over a bright map, the letters go
+  through black.
+- **(c) A 50 % step**: shown half-transparent between, say, 25 and 75,
+  with colour math on BG2 on the band's lines (HDMA on CGADSUB). It
+  competes with what the objects' fade and the face use of colour math.
+- **(d) Mosaic**: the band's lines in mosaic while it fades. Changes what
+  is seen the most; RM2k has nothing like it.
+
+Recommendation: **(b)**, if the cut looks abrupt in play: it is the one
+that follows the fade's curve without touching colour math. Until taro
+says, the cut stays.
 
 ## Log
 
@@ -195,3 +225,79 @@ Every title fades the same way: `ShowPicture` at 100 % transparency,
 `MovePicture` to 0 % over 2 s (map 9's intro over 4, map 69's credits
 over 5), and back to 100 % over 2 s. As objects today that is three steps:
 hidden from 76 up, half from 25, opaque under 25.
+
+### 2026-12-08, Calandria: the band: where its tiles and colours go
+
+Three turns from what the measure planned, each for a reason the code
+showed:
+
+- **The band's tiles are the map's sprite tiles, not the layer above's.**
+  BG2 reaches the sprite bank past its base, which wraps at 32K words: with
+  BG2 at `$6000` (the window layouts) every sprite tile, from BG2's tile
+  512; at `$5000` the first 256. So the converter cuts a band's picture on
+  the screen's grid into 8x8 cells of the sprite bank, where its objects
+  went, and nothing in Wally or the layouts changes. What that costs: the
+  titles dropped today for VRAM (Tranak, Klennar, Shannar, the earth
+  shrine, the ice forest) stay dropped —their tiles did not fit as objects
+  and do not as cells—; with the layer above's tiles they might. A draft.
+- **The palette is chosen per map.** `CGRAM_BASE` is 16 only in Vampires
+  Dawn, Zounds, Desert Nightmare and Dooms 2; A Blurred Line's and The Book
+  of Three's are 13, El Dorado's 9, Frozen World's 8, Sunset's 15, so there
+  palette 0 is partly the map's. A band takes the first background palette
+  past the map's colours if the layer above's leave it, or else palette 0
+  only where the window leaves it all fifteen entries; a map with neither
+  stops the conversion, which no port does.
+- **A band takes no sprite palette**: it is routed before the pictures'
+  palettes are shared, and keeps its own colours.
+
+The fade, first version: **a cut at the objects' hidden step** —shown under
+76, hidden from 76 up, no half step—. It costs no colour math, which
+`pic_blend` owns for the objects, and with Vampires Dawn's two-second fades
+the title appears a little over a second in and goes half a second into
+the fade-out. The choice is taro's, asked in the comments.
+
+### 2026-12-08, Calandria: the band built, beside the box
+
+Built on the-advocate's `calandria-band`: `90da73c4` the band, `8d03f33c`
+its two goldens; the book's `calandria-band`, `4326f1e`.
+
+**"A message wins" undid the castle's title, so a box beside the band
+shares the screen.** On Vampires Dawn's map 56 the title is event 17, a
+parallel page —show, fade in, fade out, erase—, and it runs its whole
+life, some 240 ticks, under Asgar's box from the autostart: with the
+message winning, the band never showed, worse than the objects' cut
+title. Now a band in a palette of its own (2 up: 0 is the window's, 1 a
+face writes on the window's lines) whose lines are all above or below the
+window's stays up: `msg_hdma_build` cuts the map's stretch around it
+(`band_run`), with its own scroll, `hdma_ofs_band`, and its rows are made
+one at a time in a 64-byte far buffer, since `text_buf` holds the line
+being typed. A box over its lines, a band in palette 0, a choice and a big
+picture still win. The converter still keeps as objects a picture talked
+over in its own list: it cannot tell where that box goes.
+
+Verified:
+
+- test game, `tests/test_band.py`, snes9x and bsnes: a 256x40 banner
+  centred, faded in, beside the box of common event 4 and alone after it,
+  two goldens; red with the tools before the change (global `advocate`
+  from `main`), where the banner did not fit the meadow's sprite palettes
+  and every picture of the meadow was dropped.
+- Vampires Dawn's release, map 56 with switch 42, both cores: the title up
+  from tick 36 (transparency 69, past the cut at 76) to tick 211, the box
+  up throughout, the two cores equal at 15 bits. Captures in
+  `/shared/captures/2026-12-08-the-band-of-bg2/`.
+- `cargo test` of rm2k-snes-mapdata and rm2k-snes-convert, with three new
+  tests: the cut on the screen's grid, which pictures `Bands` allows, and
+  the palette `band_words` picks or refuses.
+
+What it costs on Vampires Dawn's release, against `main`: 24 B of bank 1
+(57 left), some 1.7 KB of FAR4, 89 B of far RAM (519 left) and 4 of BSS
+(26 left). The test game's lint cartridge has 27 B of bank 1 left.
+
+Seen and not fixed, as drafts: the characters show in front of the band
+(`the-characters-show-in-front-of-a-band`, also in Vampires Dawn's known
+issues); the titles no map has room for stay dropped
+(`a-title-the-vram-cannot-hold-is-not-drawn`, the same); no test moves the
+camera under a band, nor has a box that wins
+(`the-camera-moving-under-a-band-has-no-case`); a common event's moves are
+not looked at (`a-common-event-s-move-of-a-band-s-picture-is-not-seen`).
