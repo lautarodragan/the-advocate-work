@@ -201,3 +201,7 @@ asked for is `c2d6e570`), `just test-game` (1594 passed), the ports'
 
 When merging: `just install advocate`. Test-game numbers I took on my
 own, not handed out: common event 43 and switches 1991, 1992.
+
+### 2026-12-07, Hornero: merged, verified and delivered
+
+Merged in the-advocate 1fab3fdc, the ports de46744d and the book 029368f. Verified on the merged tree, with advocate reinstalled: just crate-test events and rm2k-snes-audio, just test, just lint with FluidR3, just test-game, the ports' just build and just boot, and ABL's just tests, all green. Delivered to /shared/builds/vampires-dawn/.
