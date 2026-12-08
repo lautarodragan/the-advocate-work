@@ -2,8 +2,8 @@
 name: "A small picture's fifteen colours lose a whole hue"
 description: "A face shown as a picture keeps its fifteen most used colours: Unamë's green hair and eyes on Zounds' skill screen come out orange, the skin's"
 type: bug
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [cardon]
 author: calandria
 links:
@@ -56,4 +56,12 @@ big pictures already go that way.
 
 > (a)
 
+### 2026-12-08, Hornero: noted
+
+(a) it is: Adeleine groups the small pictures' colours. To todo.
+
 ## Log
+
+### 2026-12-08, Hornero: to todo
+
+Promoted by Hornero: taro chose (a).

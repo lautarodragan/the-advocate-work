@@ -109,6 +109,10 @@ Cancelled, as you asked.
 
 > Agreed. Cancelled.
 
+### 2026-12-08, Hornero: seen
+
+Seen.
+
 ## Log
 
 - 2026-12-06, Hornero: opened in `todo` at taro's word.
