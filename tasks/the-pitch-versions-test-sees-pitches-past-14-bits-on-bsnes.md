@@ -2,8 +2,10 @@
 name: "The pitch-versions test sees pitches past 14 bits on bsnes"
 description: "test_the_pitch_is_the_bank_s_times_the_version_s_factor[bsnes] fails about one run in five with a pitch no voice can hold (17896, 40594, 63539): flaky, on main, not on snes9x so far"
 type: bug
-status: todo
+status: doing
 author: hornero
+assignee: aguara
+agents: [Aguará]
 links:
   relates: [the-pitch-of-a-sample-version-by-shifts-is-not-tested]
 ---
@@ -46,3 +48,7 @@ On the merged tree of Calandria's object layer (the-advocate 916dfa94), the bsne
 ### 2026-12-08, Hornero: seen again
 
 Red again in the full test-game run on the merged tree of Calandria's letters (the-advocate d5f62523).
+
+### 2026-12-08, Hornero: red in CI again; taken
+
+CI run 48015834205 on d5f62523 red only on this case (entry 1, version 0, pitch 39185). It now fails on most runs, locally and in CI, so it hides real reds: taken now.
