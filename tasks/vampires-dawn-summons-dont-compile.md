@@ -2,7 +2,7 @@
 name: "Vampires Dawn's summons don't compile"
 description: "Parallel common events 1, 2, 5, 6, 8 and 9 (the summons), 30, 48 and 49 stop at ControlVars and branches the compiler leaves out, and 52 is on a switch past 1023"
 type: bug
-status: done
+status: testing
 author: aguara
 assignee: taro
 agents: [Aguará]
@@ -273,3 +273,9 @@ Merged in the-advocate ba1578f6, the ports 40807a68 and the book ff7c406. Verifi
 taro, on 2026-12-08, after playing the build in Mesen:
 
 > podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor
+
+### 2026-12-08, Hornero: back to testing
+
+taro, on 2026-12-08: it was closed by mistake; what they played were the transformations, not the summons.
+
+> Ah! Me confundí. No probé eso. Probé las transformaciones.
