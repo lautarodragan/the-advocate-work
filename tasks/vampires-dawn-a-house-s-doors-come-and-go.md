@@ -156,3 +156,7 @@ What no test covers:
 * The execution scene on map 57 itself; the throng and the Shannar walk cover the rule.
 * The measuring gate's every-eighth-tick path for crowds that walk while the hero stands. It was measured by profile and probe only.
 * The two paths where a swap is lost and asked for again: `cache_was_draw` and `cache_was_own`.
+
+### 2026-12-08, Hornero: merged, verified and delivered
+
+Merged in the-advocate 8f8f64d1, the ports 70aa5ee7 and the book 1bf7f35. Verified on the merged tree, with advocate reinstalled: just crate-test wally, just test, just lint with FluidR3, just test-game (1614 passed, no red), the ports' just build and just boot, and ABL's just tests, all green. Delivered to /shared/builds/ for every game and ABL.
