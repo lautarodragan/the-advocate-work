@@ -34,3 +34,7 @@ bytes' writes. `git blame` first: the test came with `5e6839bf`.
 ### 2026-12-07, Hornero: opened in todo
 
 A flaky test with a clear fix to find: nothing seen or heard changes.
+
+### 2026-12-07, Hornero: seen again in CI
+
+CI run 47946458210 on the-advocate 9e3ccbec (Mulita's flight merge) went red only on `test_the_pitch_is_the_bank_s_times_the_version_s_factor[bsnes]`: entry 2, version 0, pitch 64532 (0xFC14, above 14 bits again). The same merged tree passed locally. Nothing else in the run was red.
