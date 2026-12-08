@@ -10,8 +10,10 @@ links:
 
 Found by Cardón on 2026-12-04, at the-advocate `cardon-bake-above-the-hero`
 (`3267f2b6`) and the ports' `a953b1b0`, with `decorative_events = true`.
-taro's `light-1..3` against `light-rpg-rt-1..2`, in
-`/shared/bug-reports-etc/vampires-dawn/wrong-layer-or-priority/`.
+taro's `light-1..3` against `light-rpg-rt-1..2`, then in
+`/shared/bug-reports-etc/vampires-dawn/wrong-layer-or-priority/`, copied
+here as `images/vampires-dawn-window-lights-stay-opaque-over-the-hero/taro-*.png`
+on 2026-12-08 before taro emptied that folder.
 
 The beams of light through the windows are `VDlicht` events (characters 1
 and 2), translucent and above the hero: 126 of them, on maps 29, 31, 32,

@@ -18,7 +18,10 @@ them): 84 events on maps 18, 19, 50, 53, 54, 55, 77, 86, 122, 125, 152,
 `decor::select` in wally leaves an animated one above the hero out of the
 decorations: they stay objects, drawn opaque (see the book's "Translucent
 events end up opaque"), over the hero. Gang links 2's torches, in
-`/shared/bug-reports-etc/vampires-dawn/`, may be the same; not checked.
+`/shared/bug-reports-etc/vampires-dawn/` (copied here as
+`images/vampires-dawn-torches-glow-opaque-over-the-hero/taro-gang-links-2-*.png`
+on 2026-12-08, before taro emptied that folder), may be the same; not
+checked.
 
 To see it: map 18 in the port, next to any torch.
 
