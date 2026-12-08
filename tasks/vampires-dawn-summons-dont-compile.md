@@ -2,13 +2,13 @@
 name: "Vampires Dawn's summons don't compile"
 description: "Parallel common events 1, 2, 5, 6, 8 and 9 (the summons), 30, 48 and 49 stop at ControlVars and branches the compiler leaves out, and 52 is on a switch past 1023"
 type: bug
-status: doing
+status: queued
 author: aguara
-assignee: aguara
+assignee: hornero
 agents: [Aguará]
 links:
   relates: [controlvars-from-an-item-count, vampires-dawn-transformations-dont-compile]
-  blocked-by: [variables-are-capped-at-256-slots]
+  blocked-by: [variables-are-capped-at-256-slots, vampires-dawn-s-600-variables-overflow-far-ram]
 ---
 
 Seen by Aguará on 2026-10-12, with the-advocate `6ed7c4a0` and the ports
@@ -94,3 +94,95 @@ Not confirmed one by one. So what is left is that cap, "other: party size",
 
 At taro's word on 2026-12-07: the functional ones first, what it takes to
 go on in the game. From the-advocate `b1db0d13` and the ports `c84211b8`.
+
+### 2026-12-07, Aguará: measured, and the variables' cap taken
+
+From the-advocate `b1db0d13` and the ports `c84211b8`, over today's
+`release` of Vampires Dawn (`culprits.json` and `slots.json` beside the
+ROM): "parallel common events: 24 run, 11 do not compile [1, 2, 5, 6, 8,
+9, 10, 11, 18, 48, 49]". 30 and 52 compile.
+
+What stops each of mine, read in the build's culprits and the compiler:
+
+* **1, 2, 5, 6**: `ControlVars [0, 461, 461, 0, 7, 2]` —"other: party
+  size", which only compiles gold and the timer— and the branch on 461.
+  Variable 461 has slot 460: **past the 256th**, so both stop for it
+  first.
+* **8, 9**: the same, and `ControlVars` from actor 11's level (operand 5,
+  11) into 402 and 463, and `ChangeLevel` by them: those compile, and stop
+  only for the slots (401, 462).
+* **48, 49**: a random 30–60 into 417 (slot 416), and `ChangeParameters`
+  by it on the whole party, which the compiler does not know.
+
+**The measured limit**: Vampires Dawn names **600** variables —all of 1 to
+600—, so 1,200 B of far RAM and save against 512 today. The others: ABL
+169, Desert Nightmare 207, Frozen World 207, Zounds 174, Sunset 30, Book of
+Three 28, El Dorado 12, Doom S2 7. So
+[`variables-are-capped-at-256-slots`](variables-are-capped-at-256-slots.md)
+is what every summon waits on, and I take it too (Hornero takes it on
+`main`).
+
+The way, of the two the blocker's Defined opens: **the slot is a word in
+every opcode that carries one**. The other, a wide form only where a
+slot past 255 appears, needs a second form for each of a dozen opcodes, the
+page record and the text; and a variable keeps its slot across ROMs only
+if every form exists. What a word costs, a byte per operand, is measured
+on the cartridges when it builds.
+
+### 2026-12-07, Aguará: the summons compile; Vampires Dawn's far RAM is short by 110 bytes
+
+Branch `aguara-summons` in the-advocate (`a9460d38`), the ports
+(`fd1bcc98`) and the book (`52e8646`), with `main` merged —Mulita's
+flight and Hurón's transformations—. Not pushed.
+
+What stopped each one, and what was done:
+
+* **1, 2, 5, 6, 8, 9** (the summons): the slots of 461, 402, 463 past the
+  256th —a slot is a word now, `4f8143fb`; see
+  [`variables-are-capped-at-256-slots`](variables-are-capped-at-256-slots.md)—,
+  and `ControlVars` from "other" 2, the party's size, which the ROM
+  answers from `party_n` since `33c78d18`.
+* **48, 49**: the slot of 417, and `ChangeParameters`: OP_PARAMETERS,
+  0x5F —0x5E stays `OP_RESERVED_5E`, held for Hurón, who took none—, its
+  body `param_change` in `runtime/medicine.s`, in FAR4: easyrpg's
+  `CommandChangeParameters`, adding to `FAR_GROWTH` clamped to ±999 and
+  capping the HP or SP at a new maximum.
+
+Vampires Dawn's converter now says "parallel common events: 35 run, 0 do
+not compile []". But compiling them moved three walls, one after the
+other:
+
+1. **The `.msu` index**, 8,834 entries against 8,190 before the backdrops:
+   format 3, the backdrops at `$20000` (`f8814a9a`).
+2. **`se_msu_rows`**, 69,952 B against Hurón's 64 KB bank: a row is six
+   bytes, without the loop that was always 0 (same commit).
+3. **A set of common pictures** —3, 26, 27, 28, 43, 44— of 2,289 tiles,
+   whose bytes did not fit `picture_sets`' word; it fit on no map anyway,
+   and now it is left out with its line (`a9460d38`).
+
+And the fourth is not done: **far RAM**, 110 bytes short —600 variables
+take 1,200 B—: draft
+[`vampires-dawn-s-600-variables-overflow-far-ram`](vampires-dawn-s-600-variables-overflow-far-ram.md),
+with what is in the pool and the options. Until then **Vampires Dawn does
+not build with this branch**; every other game does.
+
+Also measured, not decided: the boot map's audio package goes from 23,121
+B and 45 frames to 54,171 B and 89 (`BOOT_FRAMES` 90): the summons'
+sound effects go in every package, and the boot holds 0.75 s more.
+
+Ran, with the branch's tools (`.local-tools`): `just crate-test` of
+events, mapdata, convert, bytecode, text and rm2k-snes-audio; `just
+test`; `just lint`; `just test-game` (1596 passed, the new
+`test_variables_past_the_byte` among them, which was red on both cores
+before the party's size and ChangeParameters compiled); ABL's `just tests`
+(664 passed); the ports' `just build` (red: Vampires Dawn, far RAM) and
+their tests without Vampires Dawn (204 passed; the 4 red are Vampires
+Dawn's, with no cartridge).
+
+What no test covers: a summon itself in Vampires Dawn —it does not
+build—; `ChangeParameters` on a party of several, and with an actor
+without experience slot; a page condition on a variable past the 256th
+(the word record is exercised by every condition of the test game, but
+none past 255); a `\V[n]` past 255 in a box on screen; the `.msu` rows of
+six bytes are read by the test game's MSU cases, but no game there has
+more than 8,190 entries.
