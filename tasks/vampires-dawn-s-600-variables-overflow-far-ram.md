@@ -101,3 +101,11 @@ What is left, for Hornero and taro, none tried:
   `GRID_TOP`'s tenants do.
 * **A smaller save slot count** for a game that needs the SRAM: a visible
   change, taro's.
+
+### 2026-12-08, Aguará: after Calandria's object layer, 219 bytes short
+
+With `main` merged —Calandria's object layer, `baked_events` on every
+Vampires Dawn map— the link says `FARBSS` alone overflows `FARRAM` by
+13 B: with `SWITCHES`' 206 behind it, the pool is **219 B** short, not
+110. Bank 1, the tightest of its banks after that merge, does not
+overflow with the branch. The other seven games' margins are as above.
