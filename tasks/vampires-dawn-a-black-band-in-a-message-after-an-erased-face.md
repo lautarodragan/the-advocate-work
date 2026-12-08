@@ -2,7 +2,7 @@
 name: "Vampires Dawn: a black band in a message after an erased face"
 description: "The summon's \"Skeleton summoned\" box carries a black band under its text, at the left, where a face would go; it is wider in bsnes than in snes9x, so it reads memory nobody initialised"
 type: bug
-status: testing
+status: done
 author: aguara
 assignee: taro
 agents: [Aguará, Calandria]
@@ -78,3 +78,9 @@ the-advocate-docs).
 ### 2026-12-08, Hornero: merged, verified and delivered
 
 Merged in the-advocate d5f62523, the ports 669d0495 and the book 0caebf5. Verified on the merged tree, with advocate reinstalled: just test, just lint with FluidR3, the ports' just build and just boot, and ABL's just tests, all green. just test-game: 1609 passed, one red, the known pitch-versions flake on bsnes. Delivered to /shared/builds/ for every game and ABL.
+
+### 2026-12-08, Hornero: done, taro's
+
+taro, on 2026-12-08, after playing the build in Mesen:
+
+> podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor

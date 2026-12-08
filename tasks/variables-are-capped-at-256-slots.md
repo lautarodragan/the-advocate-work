@@ -2,7 +2,7 @@
 name: "Variables are capped at 256 slots, and Vampires Dawn names 401"
 description: "The RM2k variable's slot is one byte in the bytecode and the converter stops at 256, so a game with more than 256 variables loses every event that names the rest: Vampires Dawn leaves 224 events out for 145 variables without a slot"
 type: feature
-status: testing
+status: done
 author: huron
 assignee: taro
 agents: [Aguará]
@@ -112,3 +112,9 @@ reason. That choice was not played.
 ### 2026-12-08, Hornero: merged, verified and delivered
 
 Merged in the-advocate ba1578f6, the ports 40807a68 and the book ff7c406. Verified on the merged tree, with advocate reinstalled: just crate-test for events, mapdata, convert, bytecode, text, cartridge and rm2k-snes-audio; just test; just lint with FluidR3; just test-game; the ports' just build and just boot; and ABL's just tests. All green. Delivered to /shared/builds/ for every game, ABL included.
+
+### 2026-12-08, Hornero: done, taro's
+
+taro, on 2026-12-08, after playing the build in Mesen:
+
+> podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor

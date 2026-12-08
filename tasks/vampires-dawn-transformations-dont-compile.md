@@ -2,7 +2,7 @@
 name: "Vampires Dawn's transformations don't compile"
 description: "The wolf and bat transformations (parallel common events 10, 11 and 18) stop at their ChangeSpriteAssociation: the CharSet is past the eight graphics every map reserves"
 type: bug
-status: testing
+status: done
 author: aguara
 assignee: taro
 agents: [Hurón]
@@ -209,3 +209,9 @@ own, not handed out: common event 43 and switches 1991, 1992.
 ### 2026-12-07, Hornero: merged, verified and delivered
 
 Merged in the-advocate 1fab3fdc, the ports de46744d and the book 029368f. Verified on the merged tree, with advocate reinstalled: just crate-test events and rm2k-snes-audio, just test, just lint with FluidR3, just test-game, the ports' just build and just boot, and ABL's just tests, all green. Delivered to /shared/builds/vampires-dawn/.
+
+### 2026-12-08, Hornero: done, taro's
+
+taro, on 2026-12-08, after playing the build in Mesen:
+
+> podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor

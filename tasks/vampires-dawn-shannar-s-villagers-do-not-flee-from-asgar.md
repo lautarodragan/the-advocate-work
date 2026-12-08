@@ -3,7 +3,7 @@ name: "Vampires Dawn: Shannar's villagers do not flee from Asgar"
 description: "Once Asgar is found out, the villagers should run from him —pages like EV0063's second, 'Move away from hero' at frequency 8— and they stand still"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 author: taro
 assignee: taro
 agents: [Mulita]
@@ -175,3 +175,9 @@ brings—.
 ### 2026-12-07, Hornero: merged, verified and delivered
 
 Merged in the-advocate 9e3ccbec, the ports 03245a17 and the book 45f76eb. Verified on the merged tree: just test, just lint with FluidR3, just test-game, the ports' just build and just boot, and ABL's just tests, all green. Delivered to /shared/builds/vampires-dawn/.
+
+### 2026-12-08, Hornero: done, taro's
+
+taro, on 2026-12-08, after playing the build in Mesen:
+
+> podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor

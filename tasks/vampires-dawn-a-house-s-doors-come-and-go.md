@@ -3,7 +3,7 @@ name: "Vampires Dawn: a house's doors come and go"
 description: "On Shannar (map 15) the blue-roofed house's doors (EV0031 and its mirror) vanish and come back depending on where the hero stands, both at once at times"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 author: taro
 assignee: taro
 agents: [Calandria]
@@ -160,3 +160,9 @@ What no test covers:
 ### 2026-12-08, Hornero: merged, verified and delivered
 
 Merged in the-advocate 8f8f64d1, the ports 70aa5ee7 and the book 1bf7f35. Verified on the merged tree, with advocate reinstalled: just crate-test wally, just test, just lint with FluidR3, just test-game (1614 passed, no red), the ports' just build and just boot, and ABL's just tests, all green. Delivered to /shared/builds/ for every game and ABL.
+
+### 2026-12-08, Hornero: done, taro's
+
+taro, on 2026-12-08, after playing the build in Mesen:
+
+> podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor

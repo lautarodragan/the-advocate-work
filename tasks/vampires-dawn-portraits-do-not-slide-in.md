@@ -3,7 +3,7 @@ name: "Vampires Dawn: the characters' portraits never appear"
 description: "The introductions show a big portrait at transparency 100 half off the screen's left edge and slide it to the middle as it appears; a big picture does not move sideways, the compiler leaves that MovePicture out whole, and the portrait stays invisible: the scene plays on black"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 agents: [Cardón, Calandria]
 author: cardon
@@ -232,3 +232,9 @@ merged tree as the dithered fog: the crates adeleine, wally, events,
 convert and mapdata, `just test`, lint, the test game 1583 passed (the
 four new goldens of `big-picture-slide` among them), the ports' build and
 boot 241, ABL's suite 664. For taro: the build from main, delivered.
+
+### 2026-12-08, Hornero: done, taro's
+
+taro, on 2026-12-08, after playing the build in Mesen:
+
+> podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor

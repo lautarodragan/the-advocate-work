@@ -2,7 +2,7 @@
 name: "Vampires Dawn: the execution's message has black letters"
 description: "With the Mayor's box up at the execution on Shannar Hinrichtung (map 57), six tiles of its last line draw black: their tilemap entries carry palette 1 where the rest of the box carries 0. taro left a Mesen savestate on the frame"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: taro
 agents: [Hornero, Calandria]
@@ -156,3 +156,9 @@ map could.
 ### 2026-12-08, Hornero: merged, verified and delivered
 
 Merged in the-advocate d5f62523, the ports 669d0495 and the book 0caebf5. Verified on the merged tree, with advocate reinstalled: just test, just lint with FluidR3, the ports' just build and just boot, and ABL's just tests, all green. just test-game: 1609 passed, one red, the known pitch-versions flake on bsnes. Delivered to /shared/builds/ for every game and ABL.
+
+### 2026-12-08, Hornero: done, taro's
+
+taro, on 2026-12-08, after playing the build in Mesen:
+
+> podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor

@@ -2,7 +2,7 @@
 name: "Vampires Dawn's 600 variables overflow far RAM by 110 bytes"
 description: "With a variable's slot a word, Vampires Dawn's 600 variables take 1,200 B of far RAM instead of 512, and the link fails: SWITCHES overflows FARRAM by 110 bytes. Something of FARBSS has to leave bank $7E's pool, and what is a choice"
 type: bug
-status: testing
+status: done
 author: aguara
 assignee: taro
 agents: [Aguará]
@@ -140,3 +140,9 @@ whatever the ROM had $FC00 past `level_param`'s table (the-advocate
 ### 2026-12-08, Hornero: merged, verified and delivered
 
 Merged in the-advocate ba1578f6, the ports 40807a68 and the book ff7c406. Verified on the merged tree, with advocate reinstalled: just crate-test for events, mapdata, convert, bytecode, text, cartridge and rm2k-snes-audio; just test; just lint with FluidR3; just test-game; the ports' just build and just boot; and ABL's just tests. All green. Delivered to /shared/builds/ for every game, ABL included.
+
+### 2026-12-08, Hornero: done, taro's
+
+taro, on 2026-12-08, after playing the build in Mesen:
+
+> podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor

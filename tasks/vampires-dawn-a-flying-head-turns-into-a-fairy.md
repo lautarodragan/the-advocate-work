@@ -3,7 +3,7 @@ name: "Vampires Dawn: the flying head turns into a fairy"
 description: "On Irrenhaus leer (map 58), the head (event Kopf) that flies off when Asgar kills the guard alternates with a fairy's picture every ~12 frames from some point on"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 author: taro
 assignee: taro
 agents: [Calandria]
@@ -83,3 +83,9 @@ Captures in `/shared/captures/2026-12-07-vd-object-layer/`: the head flying, a f
 ### 2026-12-08, Hornero: merged, verified and delivered
 
 Merged in the-advocate 916dfa94, the ports 044760f2 and the book bbfb3f8. Verified on the merged tree: just test, just lint with FluidR3, the ports' just build and just boot, and ABL's just tests, green. just test-game went 1595 passed with one red: the known pitch-versions flake on bsnes. Delivered to /shared/builds/vampires-dawn/.
+
+### 2026-12-08, Hornero: done, taro's
+
+taro, on 2026-12-08, after playing the build in Mesen:
+
+> podemos cerrar todas estas :D acabo de probar el juego en Mesen. está andando mucho mejor
