@@ -3,9 +3,9 @@ name: "Vampires Dawn: characters and letters go missing at the execution"
 description: "At the execution on Shannar Hinrichtung (map 57), with the Mayor's box up, characters are missing from the scene and the box's last line has black gaps"
 type: bug
 game: vampires-dawn
-status: doing
+status: draft
 author: taro
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 ---
 
@@ -13,6 +13,28 @@ taro left two captures in `/shared/bug-reports-etc/vampires-dawn/2026-12-07-shan
 
 ![The box](images/vampires-dawn-the-execution-s-crowd-vanishes-under-a-message/text-missing-sprites.png)
 ![BG2 only](images/vampires-dawn-the-execution-s-crowd-vanishes-under-a-message/text-missing-sprites-bg2-only.png)
+
+## Comments
+
+### 2026-12-07, Calandria: a question for taro: who waits for a slot
+
+At the execution up to 25 characters are on screen and map 57's sprite
+memory holds 9 of them: someone always waits. `baked_events = true`, now
+on every Vampires Dawn map, does not change it here —nothing on this
+screen is a still event that can go into the background—. Ways out:
+
+- **(a)** Choose who waits: today it is whoever `build_oam` reaches last.
+  The ones nearest the hero, or the ones in the message's scene, first;
+  the fire and the far townsfolk would flicker or vanish instead. Runtime
+  work; it changes who vanishes, not how many.
+- **(b)** More room for sprites on this map, at the background's cost:
+  its background takes every tile the sprites could use.
+- **(c)** Leave it in the known issues, with the letters: those did not
+  reproduce, and need taro's `.srm` before the scene to look at again.
+
+Recommendation: (c) for now, and (a) if the doors of Shannar
+(`vampires-dawn-a-house-s-doors-come-and-go`) are also wanted fixed: the
+same rule would serve both.
 
 ## Log
 
@@ -26,3 +48,42 @@ From taro's reports of 2026-12-07, played on the build of the-advocate
 With the other graphical ones of the same day, after or beside the
 functional ones (taro's): cheap ways first —what could leave the object
 layer to make room—, before anything that changes how characters move.
+
+### 2026-12-07, Calandria: the crowd waits for the cache; the letters did not reproduce
+
+Taken from the-advocate `b1db0d13`, the ports `c84211b8`. The scene
+played from Eingang Schloss (map 56) with switch 42, as taro reaches it,
+tapping A, in snes9x; each third tick the OAM and the rows of `npc_buf`
+the ROM draws were compared (scripts in `~/scratch/calandria/objects/`,
+`scene.py` and `probe.py`).
+
+#### Which limit: the cache's nine slots, not the line
+
+* No line of the execution goes past the PPU's 34 slivers or 32 objects:
+  at most 26 slivers on a line, on every frame on map 57.
+* The converter says it: "65 events take a slot of a cache of 9 when they
+  come into view [...] up to 25 are on screen at once and the cache has
+  9 slots: the ones drawn last wait for one". The map's background leaves
+  its sprites 256 tiles —"its sprite bank takes 256 of the 256"—, nine
+  32x32 blocks after the hero, the rain and the battle animation.
+* On the frame of the Mayor's box (tick 4062 of that run) **11 rows that
+  draw something on screen have no object**: the fire of the pit beside
+  the guillotine (`EV0106`–`EV0111`, `Extras2` 3, which animate), the body
+  `EV0104`, `EV0105`, and three townsfolk, `EV0117`, `EV0118`, `EV0120`.
+  They are the ones `build_oam` reaches last, and they wait as long as the
+  others stay on screen. In 1,070 frames of the scene on map 57, 1,055
+  have rows waiting, 13 or more on most.
+
+So the characters missing are the cache's, and drawing the doors into the
+background —the cheap way taro proposed for the other tasks, done in
+`vampires-dawn-a-house-s-doors-come-and-go`— does not reach them: no door
+is on this screen.
+
+#### The letters
+
+The black blocks over the box's last line **did not reproduce**: the same
+scene in snes9x tapping A every 24, 7 and 4 ticks, and in bsnes every 24,
+showed "A VAMPIRE !!!!!" whole, with no black pixel in the box (checked on
+every frame of the box). In taro's capture they hide BG2's tiles, so they
+are the window's own cells, not objects. What differs from taro's play:
+the scene is entered by a jump with switch 42 on, not played up to.
