@@ -141,3 +141,7 @@ On the-advocate `dcc70de8` (main had not moved from d5f62523, so no merge):
 - `just test-game`: 1610 passed, 52 skipped, 1 xfailed.
 - No crate and no `runtime/` touched: no `crate-test`, no ports' build,
   boot or ABL suite. Nothing to install when merging.
+
+### 2026-12-08, Hornero: merged and verified
+
+Merged in the-advocate as the merge of aguara-pitch on d5f62523. Verified on the merged tree: just test, and just test-game 1610 passed with no red, the bsnes case included. Only a test changed: nothing to rebuild or deliver.
