@@ -5,7 +5,7 @@ type: bug
 game: vampires-dawn
 status: draft
 author: Calandria
-assignee: hornero
+assignee: taro
 agents: [Calandria]
 ---
 
