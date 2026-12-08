@@ -97,6 +97,10 @@ Options:
 Recommendation: 1. What Shannar still loses is in drawing, now
 [`shannar-still-loses-a-frame-now-and-then-drawing-its-villagers`](shannar-still-loses-a-frame-now-and-then-drawing-its-villagers.md).
 
+### 2026-12-07, taro: a comment
+
+> Let’s cancel it
+
 ## Log
 
 - 2026-12-06, Hornero: opened in `todo` at taro's word.
