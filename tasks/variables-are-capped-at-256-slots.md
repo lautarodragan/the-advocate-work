@@ -2,9 +2,9 @@
 name: "Variables are capped at 256 slots, and Vampires Dawn names 401"
 description: "The RM2k variable's slot is one byte in the bytecode and the converter stops at 256, so a game with more than 256 variables loses every event that names the rest: Vampires Dawn leaves 224 events out for 145 variables without a slot"
 type: feature
-status: doing
+status: testing
 author: huron
-assignee: aguara
+assignee: taro
 agents: [Aguará]
 links:
   found-in: [the-wram-and-sram-map-measured]
@@ -101,3 +101,10 @@ Book of Three 28, El Dorado 12, Doom S2 7. Every other game builds with
 it; Vampires Dawn's far RAM comes 110 bytes short:
 [`vampires-dawn-s-600-variables-overflow-far-ram`](vampires-dawn-s-600-variables-overflow-far-ram.md).
 The test game's `variables-past-the-byte` reads a variable past the 256th.
+
+### 2026-12-08, Aguará: Vampires Dawn builds, and none of its pages is left out for a variable
+
+With far RAM room for its 600 variables, Vampires Dawn's converter log
+has no page left out for a variable; the book's Known issue for it goes,
+and so does the biting choice's, whose pages were left out for the same
+reason. That choice was not played.

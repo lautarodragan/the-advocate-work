@@ -2,9 +2,9 @@
 name: "Vampires Dawn's 600 variables overflow far RAM by 110 bytes"
 description: "With a variable's slot a word, Vampires Dawn's 600 variables take 1,200 B of far RAM instead of 512, and the link fails: SWITCHES overflows FARRAM by 110 bytes. Something of FARBSS has to leave bank $7E's pool, and what is a choice"
 type: bug
-status: draft
+status: testing
 author: aguara
-assignee: hornero
+assignee: taro
 agents: [Aguará]
 links:
   blocks: [vampires-dawn-summons-dont-compile]
@@ -109,3 +109,30 @@ Vampires Dawn map— the link says `FARBSS` alone overflows `FARRAM` by
 13 B: with `SWITCHES`' 206 behind it, the pool is **219 B** short, not
 110. Bank 1, the tightest of its banks after that merge, does not
 overflow with the branch. The other seven games' margins are as above.
+
+### 2026-12-08, Aguará: the battle's own far RAM leaves the pool: 875 bytes for every game
+
+Hornero chose the first option: what lives only during a battle moves
+to `BATTLETOP`, a new area of the `.cfg` over the top 2 KB of the grid's
+half, which the battle borrows whole (the-advocate `39965db5`). The
+battlers' cap goes from $8000 to $7800 —the largest troop of every port
+is Book of Three's 82, 21,121 bytes— and `battle_scene.s` asserts they
+end below it; `battle_run` zeroes the area on entering, as the pool was
+at the boot. The tenants that moved and the proof for each, in the
+commit; the ones that stay —`far_battle`, `far_scene`, `ba_states`,
+`ba_attr_shifts`— are reached from the map, and say why there.
+
+Code is the same; only addresses change. The cost is the zeroing, some
+875 iterations per battle start.
+
+The pool's margin per cartridge after it, from each `.dbg` (FARRAM
+minus FARBSS and SWITCHES): ABL 937, Book of Three 2,927, Desert
+Nightmare 876, Dooms 2 2,721, El Dorado 3,595, Frozen World 2,164,
+Sunset 3,734, Vampires Dawn 656, Zounds 2,005 bytes. Vampires Dawn
+builds; its bank 1 has 105 bytes left, and it has no free bank.
+
+The move made two of ABL's tooling tests read the area as an intruder
+(ports `7d7b9c07`), and shifted the ROM enough to show a bug of mine in
+`ChangeParameters`: `tay` took B along, and the HP were capped at
+whatever the ROM had $FC00 past `level_param`'s table (the-advocate
+`c37358ac`).

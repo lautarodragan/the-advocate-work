@@ -2,12 +2,12 @@
 name: "Vampires Dawn's summons don't compile"
 description: "Parallel common events 1, 2, 5, 6, 8 and 9 (the summons), 30, 48 and 49 stop at ControlVars and branches the compiler leaves out, and 52 is on a switch past 1023"
 type: bug
-status: queued
+status: testing
 author: aguara
-assignee: hornero
+assignee: taro
 agents: [Aguará]
 links:
-  relates: [controlvars-from-an-item-count, vampires-dawn-transformations-dont-compile]
+  relates: [controlvars-from-an-item-count, vampires-dawn-transformations-dont-compile, vampires-dawn-a-black-band-in-a-message-after-an-erased-face]
   blocked-by: [variables-are-capped-at-256-slots, vampires-dawn-s-600-variables-overflow-far-ram]
 ---
 
@@ -204,3 +204,52 @@ the hold and its `page_ends` alias went.
 Still blocked by
 [`vampires-dawn-s-600-variables-overflow-far-ram`](vampires-dawn-s-600-variables-overflow-far-ram.md),
 which found no durable room outside the pool.
+
+### 2026-12-08, Aguará: the first summon, played: the Skeleton joins and leaves
+
+With the battle's own far RAM out of the pool
+(`vampires-dawn-s-600-variables-overflow-far-ram`), Vampires Dawn builds,
+and `parallel common events: 35 run, 0 do not compile`; 48 and 49 are
+not among the shared ones left out (25 and 51 are).
+
+`tests/test_vampires_dawn_summon.py` in the ports (`1388816c`) plays
+common event 1 on both cores: Valnar alone on Shannar, five Soulstones,
+variable 37 at 1 and 31 —the summon's length— at 2, switch 18 on by hand.
+The Skeleton, actor 7, joins, the stones are taken, variable 461 reads
+the party's size, and two seconds later the Skeleton is out and switch
+18 off. Green on both. Captures in
+`/shared/captures/2026-12-07-vd-summons/`.
+
+Two things it brought up. The ROM's move turned the test game's
+`variables-past-the-byte` red on both cores: `param_one` took B into Y
+with `tay`, and capped the HP at whatever the ROM had past
+`level_param`'s table; fixed in the-advocate `e65a4ac5`. And the
+"Skeleton summoned" box carries a black band that is not the same in the
+two cores, which is not the battle's far RAM —zeroing it changes
+nothing—: draft
+`vampires-dawn-a-black-band-in-a-message-after-an-erased-face`, and in
+the book's Known issues.
+
+Not covered by any test: summons 2, 5, 6, 8 and 9, and 48 and 49's
+`ChangeParameters` in the game itself (the test game's case covers the
+command).
+
+### 2026-12-08, Aguará: the mage's timer, and the whole chain green
+
+With the game's pages past the 256th variable compiling, the chain's
+`just boot` had three Vampires Dawn goldens red (the road on Shannar,
+Klennar's blood at the bend on both cores), green on main. The cause:
+the mage in the tent (425) starts a timer in a page that now compiles,
+and the timer's walk carried it out of Wacktheman (426) to 427 of 438
+maps; on Shannar its digits took three of the sprite cache's slots and a
+door showed its doorway. `timer_stays_in = [426]` in the game's project
+(ports `4a902c1f`): digits on 254 and 426, cache back to 13, 40 of 40
+Vampires Dawn tests green. Not played: the timer leaving 426 while it
+runs.
+
+Run on the branch (the-advocate `e65a4ac5`, ports `4a902c1f`, main
+merged, nothing new on it): the crate-tests of events, mapdata, convert,
+bytecode, text, rm2k-snes-audio and cartridge, `just test`, lint
+(FluidR3), `just test-game` 1598 passed, ABL's `just tests` 665 passed,
+the ports' `just build` all eight, `just boot` 246 passed with the three
+above red, then those fixed and `-k vampires` 40 passed.
