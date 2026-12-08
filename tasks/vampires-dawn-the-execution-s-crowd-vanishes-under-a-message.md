@@ -1,14 +1,14 @@
 ---
-name: "Vampires Dawn: characters and letters go missing at the execution"
-description: "At the execution on Shannar Hinrichtung (map 57), with the Mayor's box up, characters are missing from the scene and the box's last line has black gaps"
+name: "Vampires Dawn: characters go missing at the execution"
+description: "At the execution on Shannar Hinrichtung (map 57), with the Mayor's box up, characters are missing from the scene: up to 25 on screen against 9 sprite slots. The black letters went to their own task"
 type: bug
 game: vampires-dawn
-status: draft
+status: queued
 author: taro
-assignee: taro
+assignee: hornero
 agents: [Calandria]
 links:
-  relates: [vampires-dawn-the-execution-s-message-has-black-letters]
+  relates: [vampires-dawn-the-execution-s-message-has-black-letters, vampires-dawn-a-house-s-doors-come-and-go]
 ---
 
 taro left two captures in `/shared/bug-reports-etc/vampires-dawn/2026-12-07-shannar-new-bugs/Shannar Hinrichtung Execution/`, no text: the Mayor's "AAAA... HE HAS FANGS !!!! A VAMPIRE" box, with characters missing on the map and the third line cut by black blocks.
@@ -37,6 +37,10 @@ screen is a still event that can go into the background—. Ways out:
 Recommendation: (c) for now, and (a) if the doors of Shannar
 (`vampires-dawn-a-house-s-doors-come-and-go`) are also wanted fixed: the
 same rule would serve both.
+
+### 2026-12-08, Hornero: (a), queued
+
+(a) it is: choose who waits for a sprite slot (nearest the hero and those in the message's scene first), one rule that should also serve Shannar's doors.
 
 ## Log
 
@@ -89,3 +93,11 @@ showed "A VAMPIRE !!!!!" whole, with no black pixel in the box (checked on
 every frame of the box). In taro's capture they hide BG2's tiles, so they
 are the window's own cells, not objects. What differs from taro's play:
 the scene is entered by a jump with switch 42 on, not played up to.
+
+### 2026-12-08, Hornero: the letters split off
+
+Split off by Hornero on 2026-12-08: the black letters are now vampires-dawn-the-execution-s-message-has-black-letters, with taro's savestate. This one keeps the crowd, and its question to taro still stands.
+
+### 2026-12-08, Hornero: queued
+
+Promoted by Hornero: taro chose (a). Queued: it waits for Aguará's summons and Calandria's black letters to merge, since both touch the runtime around events and the message. It goes with vampires-dawn-a-house-s-doors-come-and-go, same rule.

@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: taro
 agents: [Cardón]
+links:
+  relates: [zounds-kuak-man-loses-its-coins]
 ---
 
 Follows [`zounds-map-96-has-too-many-switches-for-the-sprites`](zounds-map-96-has-too-many-switches-for-the-sprites.md),

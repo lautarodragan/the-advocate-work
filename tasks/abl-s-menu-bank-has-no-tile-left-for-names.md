@@ -2,8 +2,8 @@
 name: "ABL's menu bank has no tile left for names"
 description: "ABL release's slot and menu bank leaves the menu 120 tiles for what it composes, and since the party's conditions the names ask for exactly 120: one more long name or one more condition that outlives a battle and the converter starts leaving faces out"
 type: bug
-status: draft
-assignee: taro
+status: cancelled
+assignee: hornero
 agents: [cardon]
 author: tijereta
 links:
@@ -47,6 +47,14 @@ menu bank more room now.
 **Recommendation**: (a), or (b) if taro wants it loud: (c) spends room
 nothing needs yet.
 
+### 2026-12-07, taro: an answer: (a)
+
+> (a)
+
+### 2026-12-08, Hornero: cancelled
+
+(a) it is: cancelled. If a face is ever left out for room, the build's log says it, and then it is a real finding.
+
 ## Log
 
 ### 2026-11-22, Tijereta: still so
@@ -58,3 +66,7 @@ composed names ask for 120 of the 120 the menu leaves and 72 of the 156
 the slot screen does". No face is left out yet: the slot screen's line
 lists the same 17 actors with a face, and nothing in the log says one was
 dropped for room.
+
+### 2026-12-08, Hornero: cancelled
+
+Cancelled by Hornero: taro chose (a).

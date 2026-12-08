@@ -6,7 +6,7 @@
 <title>The Advocate — tasks</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <!--
-  The template of the tasks page. `nu tasks/tasks.nu html` replaces the
+  The template of the tasks page. `nu tasks.nu html` replaces the
   FILTERS marker with the filter buttons and the TASKS marker with one
   section per state, already filtered as with no filter in the URL, and
   writes `_site/index.html`; the workflow in `.github/workflows/pages.yml`
@@ -988,7 +988,7 @@
   }
   // taro's entry at the end of the task's `## Comments`, which is made
   // right above `## Log` —or at the end— when missing: the same as
-  // `nu tasks/tasks.nu comment`.
+  // `nu tasks.nu comment`.
   function addEntry(text, c) {
     const quote = c.text.split('\n').map(l => l.trim() ? `> ${l}` : '>').join('\n');
     const entry = `### ${c.date}, taro: ${c.title}\n\n${quote}\n`;

@@ -2,8 +2,8 @@
 name: "A map's small pictures go in all or none"
 description: "Wally takes a map's small pictures as one bank of tiles: when they do not fit, every one is lost. In Desert Nightmare the two message box pictures, 270 tiles, take with them the green marks on what can be used, on dozens of rooms"
 type: bug
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 author: aguara
 agents: [Aguará, cardon]
 game: desert-nightmare
@@ -67,4 +67,16 @@ fit; (c) leave it.
 **Recommendation**: (b) first, then (a) only for what still does not fit;
 link this draft as blocked by that inventory.
 
+### 2026-12-07, taro: an answer: (b)
+
+> (b)
+
+### 2026-12-08, Hornero: noted
+
+(b) it is: first what fits without dropping anything, then Aguará's rounds only for what still does not fit. To todo.
+
 ## Log
+
+### 2026-12-08, Hornero: to todo
+
+Promoted by Hornero: taro chose (b).

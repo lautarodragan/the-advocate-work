@@ -3,9 +3,9 @@ name: "Vampires Dawn: Asgar stands between the guillotine's parts"
 description: "On Shannar Hinrichtung (map 57) Asgar is drawn between EV0113 and EV0114, the two events the guillotine is made of; EV0114 is above the hero on its first page and the same as him on the rest"
 type: bug
 game: vampires-dawn
-status: draft
+status: cancelled
 author: taro
-assignee: taro
+assignee: hornero
 agents: [Calandria]
 ---
 
@@ -32,6 +32,14 @@ rule; nothing here differs.
 Options: **(a)** close it, the game's own (recommended); (b) a patch of
 the game giving `EV0114`'s later pages "above the hero" —it would cover
 Asgar's head with the blade's frame, which is what the first page did—.
+
+### 2026-12-08, taro: an answer: (a)
+
+> (a)
+
+### 2026-12-08, Hornero: closed
+
+(a) it is: closed as the original game's own order.
 
 ## Log
 
@@ -65,3 +73,7 @@ game's own drawing, and ours sorts the same way. Not checked in the
 original under Wine: reaching the scene there means playing up to it.
 
 Nothing to change. Left for taro to close, with the question below.
+
+### 2026-12-08, Hornero: cancelled
+
+Cancelled by Hornero: taro chose (a), the game's own.

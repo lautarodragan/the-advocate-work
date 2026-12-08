@@ -3,10 +3,12 @@ name: "Vampires Dawn: a house's doors come and go"
 description: "On Shannar (map 15) the blue-roofed house's doors (EV0031 and its mirror) vanish and come back depending on where the hero stands, both at once at times"
 type: bug
 game: vampires-dawn
-status: draft
+status: queued
 author: taro
-assignee: taro
+assignee: hornero
 agents: [Calandria]
+links:
+  relates: [vampires-dawn-the-execution-s-crowd-vanishes-under-a-message]
 ---
 
 taro, on 2026-12-07 (`/shared/bug-reports-etc/vampires-dawn/2026-12-07-shannar-new-bugs/missing door/bug.txt`, frames 115969 to 115980: gone in 115974, back in 115975):
@@ -48,6 +50,19 @@ sprite slots. Ways out, each with its cost:
 Recommendation: (c). The execution shows the cache is what bites, and a
 change in who gets a slot first (or more of them) would serve both; (a)
 costs colours and a half door for one house.
+
+### 2026-12-08, Hornero: a question for taro: no half door
+
+taro agrees with (a) in general, but not with half a door swinging. Two ways to keep the door whole:
+
+- **(1) The crowd's rule first, without baking.** The execution's (a), already queued, decides who waits for a sprite slot: those nearest the hero first. A door you are about to open is near you, so it would get a slot, and the ones that wait are the far ones. The doors stay sprites, whole, with their animation as in RM2k, and nothing of the ground's colours changes. What may remain: a far door flickering or missing while the screen is crowded.
+- **(2) Bake, and unbake to open.** The doors are background while closed. When one starts to open, the runtime puts back the cell's original tiles (the wall and ground under it, which the map already has) and draws the whole door as a sprite for the animation, then bakes it back when closed. It needs a slot only while opening, which the rule of (1) gives it because the hero is next to it. It costs everything (a) cost (the ground's colours, the parked branch) plus runtime work for the swap.
+
+Recommendation: (1) now, together with the crowd's task, and measure on map 15 whether a door still goes missing where it matters. Go to (2) only if (1) is not enough.
+
+### 2026-12-08, Hornero: way 1, queued
+
+Way 1 it is: the doors stay sprites, and the crowd's rule (those nearest the hero first) decides who waits. Measure on map 15 afterwards; way 2 only if a door still goes missing where it matters.
 
 ## Log
 
@@ -103,3 +118,7 @@ taking any map under the line, so it is not for merging today.
 What did go in: `baked_events = true` for every Vampires Dawn map (the
 ports, `calandria-objects`), which takes the objects-per-line sweep from
 41 maps over and 7 with the hero to 23 and 5. Shannar is among the 23.
+
+### 2026-12-08, Hornero: queued
+
+Promoted by Hornero: taro chose way 1. Queued with vampires-dawn-the-execution-s-crowd-vanishes-under-a-message, the same rule: one agent for both, after Aguará's summons and Calandria's black letters merge.
