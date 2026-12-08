@@ -2,9 +2,9 @@
 name: "A picture too wide for the objects shows as a band of BG2"
 description: "A picture over a map that fills the objects' line —a place's title, Vampires Dawn's ASGAR'S CASTLE— is drawn as a band of BG2 switched by HDMA, as the message window is, and the converter decides per picture which way each one goes"
 type: feature
-status: doing
+status: testing
 author: hornero
-assignee: Calandria
+assignee: taro
 agents: [Calandria]
 links:
   blocks: [vampires-dawn-asgar-s-castle-title-picture-is-cut]
@@ -301,3 +301,27 @@ issues); the titles no map has room for stay dropped
 camera under a band, nor has a box that wins
 (`the-camera-moving-under-a-band-has-no-case`); a common event's moves are
 not looked at (`a-common-event-s-move-of-a-band-s-picture-is-not-seen`).
+
+### 2026-12-08, Calandria: the suite, the other ports, and bands only where palette 0 is whole
+
+The whole test game on `90da73c4`: 1614 passed, 52 skipped, 2 failed —
+`test_pictures.py` in both cores, which pins the slots of the meadow's
+pictures, highest number first: the banner, number 20, took slot 0—.
+`40bb4d8d` moves its slots up one, and both pass.
+
+Building the other ports found what the band could not do: The Book of
+Three's credits (maps 67, 68, 71) routed to a band on maps with no free
+background palette, and the conversion stopped —main draws them as
+objects—, and A Blurred Line's three captions (maps 4, 81, 295) went to
+bands. Whether a map leaves a palette free is known only after its
+pictures are cut, so `40bb4d8d` gives bands only to games whose window
+leaves palette 0 whole, which a band falls back on: Vampires Dawn,
+Zounds, Desert Nightmare, Dooms 2 and the test game. With it A Blurred
+Line, The Book of Three and El Dorado build byte for byte main's ROMs
+(`abl.sfc` sha256 `a46c3a8b…a628b`), so ABL's suite was not run; the test
+game builds the same ROM its suite ran on; Vampires Dawn still routes 26
+pictures to bands. Zounds, Desert Nightmare and Dooms 2 were not built.
+
+Branches: the-advocate `calandria-band` (`b9888690`, `90da73c4`,
+`8d03f33c`, `40bb4d8d`), the book `calandria-band` (`4326f1e`,
+`cd3011a`); the ports untouched. `main` had not moved in either.
