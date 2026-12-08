@@ -176,7 +176,7 @@ def "main ls" [
 # All the tasks in the folder, parsed: this script's folder, so it can be
 # run from anywhere.
 def all_tasks [] {
-  ls ($env.FILE_PWD | path join '*.md' | into glob) | where type == file | get name | each { parse_file $in }
+  ls ($env.FILE_PWD | path join tasks '*.md' | into glob) | where type == file | get name | each { parse_file $in }
 }
 
 # What taro wrote from the tasks page —or by hand— that Hornero has not
@@ -253,7 +253,7 @@ def "main check" [
   --docs: string    # the-advocate-docs checkout, for the book's links; by default the one next to this repo
   --strict          # exit 1 when a task has no author, a link does not hold or a link is broken
 ] {
-  let agents = ls ($env.FILE_PWD | path dirname | path join .claude agents '*.md' | into glob)
+  let agents = ls ($env.FILE_PWD | path join .claude agents '*.md' | into glob)
     | get name | each { path parse | get stem } | append hornero
   let agent_re = $agents | str join '|'
   let word = '^(done|doing|checked|reviewed|verified|verification|work|what was done|what was run|what ran|status|left|where it was left|closed|measured|measured again|delivered|result|taken|seen again|changed under it|merged|merging|when merging|on merging|for merging|to merge|to install|what to install|after merging|red after merging|tested|how it was verified|handed back|resumed)\b'
@@ -408,7 +408,7 @@ def check_relations [tasks: list] {
       print $"  ($file).md"
       $ps | each { |p| print $"    ($p.why)" }
     }
-    print $"($problems | length) links. `nu tasks/tasks.nu link A <relation> B` writes both ends."
+    print $"($problems | length) links. `nu tasks.nu link A <relation> B` writes both ends."
   }
   $problems | length
 }
@@ -424,7 +424,7 @@ def check_relations [tasks: list] {
 # check, `done` and `cancelled` tasks only with `--status`: their history
 # is not rewritten.
 def check_prose_links [tasks: list, status: string, docs?: string] {
-  let root = $env.FILE_PWD | path dirname
+  let root = $env.FILE_PWD
   let docs = if $docs != null { $docs | path expand } else {
     # Next to this repo's main checkout: from a worktree, its parent is not.
     let common = try { git -C $root rev-parse --path-format=absolute --git-common-dir | str trim } catch { $root | path join .git }
@@ -443,7 +443,7 @@ def check_prose_links [tasks: list, status: string, docs?: string] {
         | str replace --all --regex '`[^`\n]*`' ''
       let relative = $body | parse --regex '\]\((?<t>[^)\s]+)' | get t
         | where { not ($in =~ '^([a-z]+:|#)') }
-        | where { |l| let p = $l | str replace --regex '[#?].*$' ''; ($p | is-not-empty) and not ($env.FILE_PWD | path join $p | path exists) }
+        | where { |l| let p = $l | str replace --regex '[#?].*$' ''; ($p | is-not-empty) and not ($env.FILE_PWD | path join tasks $p | path exists) }
       let urls = $body | parse --regex '(?<u>https?://[^\s)<>\]"`]+)' | get u
         | each { str replace --regex '[.,;:!?\x27*_]+$' '' } | uniq
       let work = $urls | where { str starts-with $WORK_GITHUB } | where { |u|
@@ -562,7 +562,7 @@ def "main comment" [
 ] {
   # The text comes on stdin, which a script's `main` does not get as `$in`.
   let text = ^cat | str trim
-  let file = $env.FILE_PWD | path join $"($task | str replace --regex '\.md$' '').md"
+  let file = $env.FILE_PWD | path join tasks $"($task | str replace --regex '\.md$' '').md"
   let raw = open --raw $file
   let entry = $"### (date now | format date '%Y-%m-%d'), ($who): ($title)\n\n($text)\n"
   $raw | add_comment $entry | save --raw --force $file
@@ -632,8 +632,8 @@ const STATES = [draft todo queued doing testing done wishlist cancelled]
 # —`agents`— if it is not there yet. A new field goes at the end of the
 # frontmatter, before `links`. `status` must be one of `STATES`.
 #
-#     nu tasks/tasks.nu set my-task status=done
-#     nu tasks/tasks.nu set my-task status=doing assignee=cardon agents+=Cardón
+#     nu tasks.nu set my-task status=done
+#     nu tasks.nu set my-task status=doing assignee=cardon agents+=Cardón
 def "main set" [
   task: string        # the task's file name, with or without .md
   ...changes: string  # field=value, field=, field+=value
@@ -691,7 +691,7 @@ def insert_field [line: string] {
 # exist.
 def task_file [task: string] {
   let id = $task | path basename | str replace --regex '\.md$' ''
-  let file = $env.FILE_PWD | path join $"($id).md"
+  let file = $env.FILE_PWD | path join tasks $"($id).md"
   if not ($file | path exists) { error make --unspanned {msg: $"No task `($id)` in tasks/."} }
   $file
 }
@@ -708,12 +708,12 @@ def "main link" [
   }
   if $a == $b { error make --unspanned {msg: "A task is not related to itself."} }
   for t in [$a $b] {
-    if not ($env.FILE_PWD | path join $"($t).md" | path exists) {
+    if not ($env.FILE_PWD | path join tasks $"($t).md" | path exists) {
       error make --unspanned {msg: $"No task `($t)` in tasks/."}
     }
   }
-  add_link ($env.FILE_PWD | path join $"($a).md") $relation $b
-  add_link ($env.FILE_PWD | path join $"($b).md") ($RELATIONS | get $relation) $a
+  add_link ($env.FILE_PWD | path join tasks $"($a).md") $relation $b
+  add_link ($env.FILE_PWD | path join tasks $"($b).md") ($RELATIONS | get $relation) $a
 }
 
 # Write `<relation>: [<task>]` into a file's `links`, touching only that:
@@ -765,7 +765,7 @@ def add_link [file: string, relation: string, task: string] {
 def "main html" [
   --out (-o): string = "_site"
 ] {
-  let root = $env.FILE_PWD | path dirname
+  let root = $env.FILE_PWD
   let order = [doing testing queued todo draft wishlist done cancelled]
 
   let changed = last_changes $root

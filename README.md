@@ -31,12 +31,12 @@ Spanish name to one made from its English title, and that is the only
 exception: a citation with an old Spanish name is found in
 [RENAMES.md](RENAMES.md). A new task's name comes from its title the same
 way —lowercase, hyphens, no leading article—.
-`nu tasks/tasks.nu ls -s <state>` lists them.
+`nu tasks.nu ls -s <state>` lists them.
 
 **They are also a web page**, at
 <https://lautarodragan.github.io/the-advocate-work/>: grouped by state,
 with a filter, and each one opens to its body; `#<name>` links a task. It
-is built by `nu tasks/tasks.nu html`, which fills the `<!-- TASKS -->` of
+is built by `nu tasks.nu html`, which fills the `<!-- TASKS -->` of
 `site/index.html` —the page's style and script live there— and writes
 `_site/index.html`; `.github/workflows/pages.yml` publishes it on each
 push. It is taro's, from 2026-10-11.
@@ -48,7 +48,7 @@ the answer to a "question for taro" whose options are listed —each as a
 log entry `### <date>, taro: …` with the text as a `> ` quote—. Each
 change shows at once and waits in a queue in the browser; "Save" makes
 the queue one commit on `main`, and a field someone else changed
-meanwhile is flagged instead of saved. `nu tasks/tasks.nu inbox` lists
+meanwhile is flagged instead of saved. `nu tasks.nu inbox` lists
 what taro wrote that Hornero has not answered, and
 `.github/workflows/check.yml` runs `check --strict` on every push, so a
 commit of the page that breaks a task shows. Since 2026-11-25.
@@ -134,20 +134,20 @@ open a `## Done` or `## Checked (date, agent)` section above it; inside an
 entry, its own subheadings are `####`. The page cuts the body at the
 exact line `## Log` and shows what follows folded, closed, in a box with
 its own scroll, labelled with how many `### ` entries it has; images work
-there as anywhere in the task. `nu tasks/tasks.nu check` lists the tasks
+there as anywhere in the task. `nu tasks.nu check` lists the tasks
 not `done` with a heading above their log that reads like an entry, or
 with a `##` section after it: a report to read, not a gate. It is taro's,
 from 2026-11-20; the tasks that were not `done` that day were moved to it
 by hand, and the `done` ones were left as they were.
 
-`nu tasks/tasks.nu log <task> <who> <title>`, with the text on stdin,
-adds an entry at the end; and `nu tasks/tasks.nu set <task> field=value…`
+`nu tasks.nu log <task> <who> <title>`, with the text on stdin,
+adds an entry at the end; and `nu tasks.nu set <task> field=value…`
 changes the frontmatter —`status=done`, `assignee=` to take it out,
 `agents+=Cardón` to add a name— touching only those lines, and refuses a
 state that does not exist. Moving a task is the two:
 
-    nu tasks/tasks.nu set my-task status=testing assignee=taro
-    echo "What was run." | nu tasks/tasks.nu log my-task Cardón "to testing"
+    nu tasks.nu set my-task status=testing assignee=taro
+    echo "What was run." | nu tasks.nu log my-task Cardón "to testing"
 
 They are taro's, from 2026-12-07, after hand edits with `sed` wiped a
 frontmatter twice; links still go through `link`, which writes both ends.
@@ -171,13 +171,13 @@ agent's. Same entries as the log's, oldest first:
 
     ## Log
 
-`nu tasks/tasks.nu comment <task> <who> <title>`, with the text on
+`nu tasks.nu comment <task> <who> <title>`, with the text on
 stdin, adds one, making the section if the task has none; the page does
 the same with taro's. The page shows the comments open, above the folded
 log, and a speech bubble after the task's pills: outlined when it has
 comments, filled in the accent when it is taro's turn —the last comment
 is someone else's, the task is assigned to taro and is not `testing` or
-closed—, which the "waiting for you" toggle filters by; `nu tasks/tasks.nu
+closed—, which the "waiting for you" toggle filters by; `nu tasks.nu
 inbox` reads only this section —the log in tasks that have none—. What
 was done stays in the log, even when it quotes taro. It is taro's, from
 2026-11-27; the tasks not `done` or `cancelled` that day had their
@@ -217,8 +217,8 @@ report or a request of theirs, even if Hornero wrote it; the agent that
 found it and opened it, for its own drafts and findings. Lowercase and
 ASCII, as in the trailers' addresses (`taro`, `hornero`, `chaja`,
 `huron`…). Every task carries one, `done` included; the page shows it and
-filters by it, `nu tasks/tasks.nu ls -u <author>` lists them, and `nu
-tasks/tasks.nu check` lists those without one. It is taro's, from
+filters by it, `nu tasks.nu ls -u <author>` lists them, and `nu
+tasks.nu check` lists those without one. It is taro's, from
 2026-11-20; that day every task got one, by a rule: a task that opens
 with taro's words is theirs, and otherwise its first commit's trailer
 says who opened it.
@@ -236,7 +236,7 @@ inverse on the other end:
 | `relates` | `relates` | related, no order |
 
 Few on purpose; one more is added when one is missing, in `RELATIONS` of
-`tasks/tasks.nu`. **Both ends are written**, and `nu tasks/tasks.nu link
+`tasks.nu`. **Both ends are written**, and `nu tasks.nu link
 A <relation> B` writes them —`blocks: [B]` in A, `blocked-by: [A]` in B—
 without touching the rest of either frontmatter. The page shows them as
 a list before the log, each task with its state, so whether what blocks
@@ -249,7 +249,7 @@ of those. `found-in` came the same day, also taro's: most of those links
 were a finding and the task it turned up in, which are not related as
 tasks, and the page is navigated better by where something was found.
 
-**`nu tasks/tasks.nu check` checks the links**, without the network: a
+**`nu tasks.nu check` checks the links**, without the network: a
 typed link with an unknown relation, to a task that does not exist or
 without its inverse on the other end, in any task; and, in the prose of
 those not `done` or `cancelled` —those, with `--status`—, a relative link

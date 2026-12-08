@@ -49,7 +49,7 @@ is not edited for it.
 ## Tasks
 
 When starting, look at the tasks in `doing` and `testing` —`nu
-tasks/tasks.nu ls -s doing`—, which is where we left off. The task is
+tasks.nu ls -s doing`—, which is where we left off. The task is
 written **while working, not at the end**, and when finishing its `status`
 is changed. The tasks all live in `tasks/`, and **their file name never
 changes**: it is what links them from the other repos and the book.
@@ -58,12 +58,12 @@ changes**: it is what links them from the other repos and the book.
 assignee, a comment, a question for Hornero, the answer to a question's
 options —each an entry `### <date>, taro: …` of the task's `## Comments`,
 right above its `## Log`—, as commits straight to `main` on GitHub. So
-Hornero, when starting, also reads `nu tasks/tasks.nu inbox` —taro's
+Hornero, when starting, also reads `nu tasks.nu inbox` —taro's
 entries that no later Hornero entry answers— and answers each in its
 task's comments; and **pulls before pushing**, `git pull
 --rebase=merges`, which only rebases its own commits not yet pushed and
 keeps its merges as merges. A page commit that breaks a task is shown red
-by CI's `nu tasks/tasks.nu check --strict`.
+by CI's `nu tasks.nu check --strict`.
 
 The `SessionStart` hook of `.claude/settings.json` pulls and hands Hornero
 the inbox; **then Hornero launches the inbox watch**, `timeout 24h
@@ -80,9 +80,9 @@ the runs' logs.
 **A task Hornero will take as soon as it can is `queued`** —waiting for an
 agent, or for a merge that touches the same files—, with what it waits
 for in its log (taro's, 2026-12-04). **Taking a task is moving it to
-`doing` with its `assignee`, before anything else**, with `nu tasks/tasks.nu set
+`doing` with its `assignee`, before anything else**, with `nu tasks.nu set
 <task> status=doing assignee=<name> agents+=<Name>`; the log's entries go
-with `nu tasks/tasks.nu log`, not by hand —the README, "A task's log"—. With sub-agents the one launching them does it, on `main`
+with `nu tasks.nu log`, not by hand —the README, "A task's log"—. With sub-agents the one launching them does it, on `main`
 and before launching them, so the worktree already starts with the task
 taken and two agents do not grab the same one. The `assignee` is the
 agent's name, which the one launching them tells it in the assignment. A
@@ -110,9 +110,9 @@ third-party dependency, a decision of the book—, when it is a game's own
 choice, or when it is not clear it is worth doing.
 
 **The question lives in the task, not in the chat**: an entry "Hornero: a
-question for taro" in its `## Comments` (`nu tasks/tasks.nu comment`) with
+question for taro" in its `## Comments` (`nu tasks.nu comment`) with
 what there is to decide, the options and the recommendation, and
-`assignee: taro`, which is what the page and `nu tasks/tasks.nu ls -s
+`assignee: taro`, which is what the page and `nu tasks.nu ls -s
 draft -a taro` filter by. The chat only says how many are waiting. A draft
 another change already fixed, or that a later plan makes moot, is closed
 —`cancelled`, or `duplicates` with its link— without asking. Each
@@ -523,7 +523,7 @@ a name from Argentine flora or fauna, and what applies to all of them in
 `.claude/roster.md`. They are launched by their name, so the same agent
 comes back and finds itself: each task carries in `agents` everyone who
 worked on it —the `assignee` becomes taro in `testing`—, which `nu
-tasks/tasks.nu ls -a <name>` filters. They still start from scratch every
+tasks.nu ls -a <name>` filters. They still start from scratch every
 time: continuity is what they leave written.
 
 **The author of every commit is taro**, the agents' and Hornero's too;
@@ -584,7 +584,7 @@ What always has to be done:
 
   `tasks` by file name, a list even with one; a comparison gives `before:`
   and `after:` instead, each `{the-advocate: …, ports: …}`, with `branch:`
-  when it is not `main`. **`nu tasks/tasks.nu shared` lists the folders
+  when it is not `main`. **`nu tasks.nu shared` lists the folders
   whose tasks are all closed**, which can be deleted once taro has looked
   at them, and those without the frontmatter or naming a task that does
   not exist (taro's, 2026-12-05; until then a `README.txt` whose first

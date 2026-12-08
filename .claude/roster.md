@@ -23,7 +23,7 @@ Your name goes in three places, and that is how you find yourself:
   `user.email`. **No `Co-Authored-By` line for Claude**, even if the tool
   suggests one: taro's.
 
-**Before starting, look at what is yours**: `nu tasks/tasks.nu ls -s "*" -a
+**Before starting, look at what is yours**: `nu tasks.nu ls -s "*" -a
 <your name>` in your worktree, and `git log --grep 'Co-authored-by: <Your
 name>'` in `~/the-advocate` and `~/the-advocate-ports` —and `git log
 --grep 'Agente: <Your name>'` for what you did before 2026-10-11, when
@@ -65,9 +65,9 @@ same thing before, start from there and do not measure it again.
   at its end, `### <date>, <your name>: <what>`, with its own subheadings
   at `####`. Above the log stays what defines the task; do not open a
   `## Done` or `## Checked` there. See "A task's log" in this repo's
-  README, and `nu tasks/tasks.nu check`.
+  README, and `nu tasks.nu check`.
 * **A question for taro, and the answer to one, go in `## Comments`**,
-  right above the log, not in it: `nu tasks/tasks.nu comment <task>
+  right above the log, not in it: `nu tasks.nu comment <task>
   <your name> "a question for taro"` with the text on stdin. See "A
   task's comments" in the README.
 * What is verifiable and what is a matter of judgement, in separate

@@ -1,4 +1,4 @@
-# The tasks page: `nu tasks/tasks.nu html` builds it from `tasks/` and
+# The tasks page: `nu tasks.nu html` builds it from `tasks/` and
 # `site/index.html`, and it is published on GitHub Pages on each push to
 # main that touches either. The repo's Pages source has to be "GitHub
 # Actions" (Settings → Pages) for the deploy to have somewhere to go.
@@ -7,7 +7,7 @@ name: Tasks page
 on:
   push:
     branches: [main]
-    paths: [tasks/**, site/**, .github/workflows/pages.yml]
+    paths: [tasks/**, tasks.nu, site/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
           version: "0.115.1"
       # The tasks' bodies are rendered with it, GitHub's own Markdown.
       - run: sudo apt-get install -y --no-install-recommends cmark-gfm
-      - run: nu tasks/tasks.nu html --out _site
+      - run: nu tasks.nu html --out _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -1,5 +1,5 @@
 # The tasks' checks on every push to main: the tasks page commits straight
-# to it with taro's token, without passing through `nu tasks/tasks.nu
+# to it with taro's token, without passing through `nu tasks.nu
 # check` anywhere, so a task it breaks shows here, red. `--strict` fails
 # on what check reports as broken —a task without an author, a link that
 # does not hold—, not on the log-like headings, which are judged by
@@ -9,7 +9,7 @@ name: Tasks check
 on:
   push:
     branches: [main]
-    paths: [tasks/**, .claude/agents/**, .github/workflows/check.yml]
+    paths: [tasks/**, tasks.nu, .claude/agents/**, .github/workflows/check.yml]
   workflow_dispatch:
 
 permissions:
@@ -29,4 +29,4 @@ jobs:
       - uses: hustcer/setup-nu@v3
         with:
           version: "0.115.1"
-      - run: nu tasks/tasks.nu check --strict --docs the-advocate-docs
+      - run: nu tasks.nu check --strict --docs the-advocate-docs
