@@ -89,3 +89,60 @@ taro chose (b) on 2026-12-08: the baked translucent decorations share their pale
 ### 2026-12-08, Hornero: taken for Cardón
 
 Taken for Cardón, who found the window lights' opaque beams with the decorations' baking. From the-advocate a26b0ebf (the band of BG2 merged, its verification still running: Hornero says if it turns red), the ports 70aa5ee7, the docs 1c2ca0e.
+
+### 2026-12-08, Cardón: the measure: why the lights take four, and where else
+
+From the-advocate a26b0ebf, the ports 70aa5ee7, built with the tools
+of that commit and then with a measuring copy of `advocate` (an
+uncommitted print of each map's split, branch not to merge).
+
+#### Map 50, why the lights take four palettes
+
+Its ten window lights are `Torch` events, translucent, above the hero,
+**animating in place** (`animation_type` 1): so they are not decorations
+—`decor::select` leaves out one above the hero that animates, since the
+layer above has a single drawing— and stay objects. Being translucent,
+each is named `Torch~horneado:50:<x>:<y>` by the converter
+(`decorate_translucent`): its poses blended over the map under its own
+cell. Each cell's carpet or wall is different, so each light is a
+graphic of its own of up to fifteen colours, and in the map's order
+—events 1-6, 20, 21, 24, 25 are before the zombie, 23, and Asgar's and
+Alaine's rows, 29 and 30— they took five palettes holding only lights.
+With the leader's and the zombie's (`Monster1:5`) and `Formal:6`'s, the
+eight were gone, and the two characters left were lent one:
+`Chara4:6` (Alaine) and `modified2:2` (Asgar), drawn with the nearest
+colours of the zombie's greens. The converter's log said so: "2
+graphic(s) without a palette of their own, drawn with someone else's:
+Chara4:6, modified2:2".
+
+#### Across the ports (first measure: every blended graphic yielding)
+
+Maps where blended graphics have palettes holding only them, and of
+those where a character is lent one at the same time:
+
+| game | maps | blended-only palettes | and a character lent |
+|---|---|---|---|
+| A Blurred Line | 308 | 4 | 0 |
+| The Book of Three | 89 | 17 | 3 |
+| Desert Nightmare | 189 | 0 | 0 |
+| Dooms 2 | 93 | 8 | 1 |
+| El Dorado | 13 | 4 | 4 |
+| Frozen World | 155 | 1 | 1 |
+| Sunset over Imdahl | 65 | 11 | 5 |
+| Vampires Dawn | 438 | 67 | 17 |
+| Zounds | 189 | 7 | 2 |
+
+Most of those 17 in Vampires Dawn lend because the characters alone
+are more than the palettes (tiles and characters past the eighth); in
+two, 43 and 50, the lights are all that stands in the way.
+
+That first version made **every** blended graphic yield, and Dooms 2's
+map 1 showed why not: there the party is chosen among translucent
+characters (`June~horneado…`, `clown~horneado…`), which are characters,
+not lights; joining them cost up to 31 % of their pixels, and the split
+left a leader that is also an event, `Graignew:0`, without a palette
+(the build stopped: "Graignew:0 is not in the palette split"). So only
+the blended graphics of events that are **only a drawing standing
+still** yield: one page, no condition, no command, no way of moving,
+nobody names it —`decor::select`'s test before it looks at the layer
+and the animation—.
