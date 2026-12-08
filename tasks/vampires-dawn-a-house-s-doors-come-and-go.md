@@ -51,6 +51,15 @@ Recommendation: (c). The execution shows the cache is what bites, and a
 change in who gets a slot first (or more of them) would serve both; (a)
 costs colours and a half door for one house.
 
+### 2026-12-08, Hornero: a question for taro: no half door
+
+taro agrees with (a) in general, but not with half a door swinging. Two ways to keep the door whole:
+
+- **(1) The crowd's rule first, without baking.** The execution's (a), already queued, decides who waits for a sprite slot: those nearest the hero first. A door you are about to open is near you, so it would get a slot, and the ones that wait are the far ones. The doors stay sprites, whole, with their animation as in RM2k, and nothing of the ground's colours changes. What may remain: a far door flickering or missing while the screen is crowded.
+- **(2) Bake, and unbake to open.** The doors are background while closed. When one starts to open, the runtime puts back the cell's original tiles (the wall and ground under it, which the map already has) and draws the whole door as a sprite for the animation, then bakes it back when closed. It needs a slot only while opening, which the rule of (1) gives it because the hero is next to it. It costs everything (a) cost (the ground's colours, the parked branch) plus runtime work for the swap.
+
+Recommendation: (1) now, together with the crowd's task, and measure on map 15 whether a door still goes missing where it matters. Go to (2) only if (1) is not enough.
+
 ## Log
 
 ### 2026-12-07, Hornero: opened
