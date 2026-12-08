@@ -75,3 +75,7 @@ ROM; with it the VD test is green on both cores, and so is the test game's
 case. The whole chain, at the end,
 in the report of the merge. To look at: map 58, the guard's head flying
 down the corridor.
+
+### 2026-12-07, Calandria: captures
+
+Captures in `/shared/captures/2026-12-07-vd-object-layer/`: the head flying, a frame every 6 ticks.

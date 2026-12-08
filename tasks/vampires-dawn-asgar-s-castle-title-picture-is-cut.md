@@ -75,3 +75,7 @@ leaves this map as it was.
 
 The PPU drops the slivers of the lowest OAM indices first, and the
 picture's objects are 0 to 7: it is the picture that loses pieces.
+
+### 2026-12-07, Calandria: captures
+
+Captures in `/shared/captures/2026-12-07-vd-object-layer/`: the title on its fullest frame.
