@@ -59,6 +59,10 @@ says whether a rule pays or patches suffice.
 > hmm dale. creo que algunas cosas sí se podrían resolver estáticamente, y
 > me interesa la medición. vale la pena dejarlo como tarea.
 
+### 2026-12-07, Hornero: noted
+
+Noted: it stays in todo as a measurement, statically where it can be. Nobody is on it yet.
+
 ## Log
 
 ### 2026-12-06, Hornero: opened as a draft

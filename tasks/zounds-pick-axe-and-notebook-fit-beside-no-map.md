@@ -108,6 +108,10 @@ The shared captures folder, `2026-11-28-zounds-pick-axe-notebook`, held the same
 > La solución seguramente será usar el sistema custom de ventanas, tanto
 > para el pico como para el cuaderno.
 
+### 2026-12-07, Hornero: noted
+
+Noted: it stays in todo with the way you gave, the custom window system. Nobody is on it yet.
+
 ## Log
 
 ### 2026-11-28, Mulita: the original's screenshots

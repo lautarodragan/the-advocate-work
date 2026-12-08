@@ -68,6 +68,10 @@ copied here by Hornero:
 
 ![Can't carry in wolf form](images/vampires-dawn-transformations-dont-compile/cant-carry-wolf-form.png)
 
+### 2026-12-07, Hornero: the way back works
+
+Done by Hurón, and merged in the-advocate 1fab3fdc. The parallel common event that transforms Asgar did not compile, so switch 43 stayed on with nothing to turn it off. Now Retransform turns him back, and so does the wolf's time running out. It is in the build in /shared/builds/vampires-dawn/; the task is in testing.
+
 ## Log
 
 ### 2026-10-16, Mulita: a note
