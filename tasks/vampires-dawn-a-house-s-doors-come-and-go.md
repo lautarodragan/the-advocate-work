@@ -7,6 +7,8 @@ status: draft
 author: taro
 assignee: taro
 agents: [Calandria]
+links:
+  relates: [vampires-dawn-the-execution-s-crowd-vanishes-under-a-message]
 ---
 
 taro, on 2026-12-07 (`/shared/bug-reports-etc/vampires-dawn/2026-12-07-shannar-new-bugs/missing door/bug.txt`, frames 115969 to 115980: gone in 115974, back in 115975):
