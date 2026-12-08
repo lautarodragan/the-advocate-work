@@ -3,9 +3,9 @@ name: "Vampires Dawn: a house's doors come and go"
 description: "On Shannar (map 15) the blue-roofed house's doors (EV0031 and its mirror) vanish and come back depending on where the hero stands, both at once at times"
 type: bug
 game: vampires-dawn
-status: doing
+status: draft
 author: taro
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 ---
 
@@ -24,6 +24,31 @@ the RAM or the OAM's 128 objects rather than the 34 tiles a line.
 
 ![Both doors missing](images/vampires-dawn-a-house-s-doors-come-and-go/both_doors_missing.png)
 
+## Comments
+
+### 2026-12-07, Calandria: a question for taro: what gives way for the doors
+
+The doors vanish because Shannar has more characters on screen than
+sprite slots. Ways out, each with its cost:
+
+- **(a)** Let the doors' colours into Shannar's background, merging the
+  rarest of the ground's into their nearest, which the converter does
+  today only for a group such as Klennar's blood trail —plus merging the
+  parked `calandria-idle-turns` branch, which lifts the other three
+  rules; not measured whether it is the colours or the tiles that do not
+  fit—: the doors become background, the ground
+  shifts a step or two in a few colours, and while a door opens only its
+  bottom half swings.
+- **(b)** Share a slot between the two doors with the flip bit: they are
+  not exact mirrors, so one of them would be drawn as the other flipped.
+  Runtime and converter work.
+- **(c)** Leave it in the known issues until the cache's slots are
+  revised in general —the execution's crowd on map 57 is the same limit—.
+
+Recommendation: (c). The execution shows the cache is what bites, and a
+change in who gets a slot first (or more of them) would serve both; (a)
+costs colours and a half door for one house.
+
 ## Log
 
 ### 2026-12-07, Hornero: opened
@@ -36,3 +61,45 @@ From taro's reports of 2026-12-07, played on the build of the-advocate
 With the other graphical ones of the same day, after or beside the
 functional ones (taro's): cheap ways first —what could leave the object
 layer to make room—, before anything that changes how characters move.
+
+### 2026-12-07, Calandria: the cache's slots; baking them meets four walls, the last the colours
+
+Taken from the-advocate `b1db0d13`, the ports `c84211b8`.
+
+**Which limit: the sprite slots, not the line.** taro read it right from
+the whole doors: Shannar draws its characters through a cache —"43 events
+take a slot of a cache of 13 when they come into view [...] up to 15 are
+on screen at once"—, and the rows `build_oam` reaches last wait for a
+slot, whole. Walking the row in front of the house (y 26, x 8 to 26) the
+doors `EV0030` and `EV0031` are rows drawn as objects that take slots.
+
+**The doors are not mirror images**: `Object3` 6 flipped differs from
+`Object4` 7 in 171 to 376 pixels a pose (the shading), so the flip bit
+taro proposed would change how one of them looks.
+
+**Drawing them into the background** (`baked_events`) was the cheap way,
+and four rules keep them objects, one behind the other:
+
+1. They turn toward the hero when touched. Since the hero can only touch
+   them from below, where they already face, the turn never shows; but
+   `reach`, which says where the hero can stand, errs toward covering
+   —characters walk through each other, a cell is open if any side lets
+   one in, and Vampires Dawn's computed `RecallToLocation` puts him on any
+   open cell—, so the pocket of wall over each door, open only sideways,
+   and the other door of the pair count as cells beside it.
+2. Opening, a door draws past its cell (it is 32 px tall) differently in
+   each pose, and the console rewrites only its own cell.
+3. Someone can stand behind it: the same pocket.
+4. With those lifted, **the doors' colours or tiles do not fit Shannar's
+   background**: "drawn into the background they move its colours or its
+   tiles past the layouts".
+
+1 to 3 are lifted on the branch `calandria-idle-turns` of the-advocate
+(`cd05533b`, parked): an exact walk for decisions about what never shows,
+and a door that opens only on the way out going in with its closed top
+half. It runs into 4, and across the game it bakes 28 more events without
+taking any map under the line, so it is not for merging today.
+
+What did go in: `baked_events = true` for every Vampires Dawn map (the
+ports, `calandria-objects`), which takes the objects-per-line sweep from
+41 maps over and 7 with the hero to 23 and 5. Shannar is among the 23.
