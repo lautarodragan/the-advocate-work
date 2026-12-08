@@ -38,3 +38,7 @@ A flaky test with a clear fix to find: nothing seen or heard changes.
 ### 2026-12-07, Hornero: seen again in CI
 
 CI run 47946458210 on the-advocate 9e3ccbec (Mulita's flight merge) went red only on `test_the_pitch_is_the_bank_s_times_the_version_s_factor[bsnes]`: entry 2, version 0, pitch 64532 (0xFC14, above 14 bits again). The same merged tree passed locally. Nothing else in the run was red.
+
+### 2026-12-08, Hornero: two in three, run alone
+
+On the merged tree of Calandria's object layer (the-advocate 916dfa94), the bsnes case failed in the full test-game run, and then in 2 of 3 runs of the test alone. It seems more frequent than before, but the change does not touch the MSU, and CI already saw it on 9e3ccbec, before the merge. Not bisected.

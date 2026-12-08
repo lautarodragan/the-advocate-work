@@ -2,8 +2,8 @@
 name: "Walkers off screen decide their steps less often"
 description: "taro's idea: an event that only walks the map —random or a repeated route— decides its steps less often while it is off screen plus a small margin. RM2k moves every event every frame: a divergence nobody sees, as long as what waits on a move or touches the hero is left out"
 type: improvement
-status: draft
-assignee: taro
+status: cancelled
+assignee: hornero
 author: taro
 agents: [Hornero, Cardón]
 links:
@@ -97,6 +97,14 @@ Options:
 Recommendation: 1. What Shannar still loses is in drawing, now
 [`shannar-still-loses-a-frame-now-and-then-drawing-its-villagers`](shannar-still-loses-a-frame-now-and-then-drawing-its-villagers.md).
 
+### 2026-12-07, taro: a comment
+
+> Let’s cancel it
+
+### 2026-12-07, Hornero: cancelled
+
+Cancelled, as you asked.
+
 ## Log
 
 - 2026-12-06, Hornero: opened in `todo` at taro's word.
@@ -164,3 +172,7 @@ on screen— or in a cheaper test, not in the walkers' steps.
 ### 2026-12-06, Cardón: back to todo
 
 Back to `todo`, with the numbers above: the idea measured, the one part with a gain tried and not kept. Nothing of it is in the branch.
+
+### 2026-12-07, Hornero: cancelled
+
+Cancelled by Hornero, at taro's word on the tasks page.
