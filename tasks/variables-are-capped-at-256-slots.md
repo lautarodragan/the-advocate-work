@@ -108,3 +108,7 @@ With far RAM room for its 600 variables, Vampires Dawn's converter log
 has no page left out for a variable; the book's Known issue for it goes,
 and so does the biting choice's, whose pages were left out for the same
 reason. That choice was not played.
+
+### 2026-12-08, Hornero: merged, verified and delivered
+
+Merged in the-advocate ba1578f6, the ports 40807a68 and the book ff7c406. Verified on the merged tree, with advocate reinstalled: just crate-test for events, mapdata, convert, bytecode, text, cartridge and rm2k-snes-audio; just test; just lint with FluidR3; just test-game; the ports' just build and just boot; and ABL's just tests. All green. Delivered to /shared/builds/ for every game, ABL included.

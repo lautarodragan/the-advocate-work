@@ -263,3 +263,7 @@ bytecode, text, rm2k-snes-audio and cartridge, `just test`, lint
 (FluidR3), `just test-game` 1598 passed, ABL's `just tests` 665 passed,
 the ports' `just build` all eight, `just boot` 246 passed with the three
 above red, then those fixed and `-k vampires` 40 passed.
+
+### 2026-12-08, Hornero: merged, verified and delivered
+
+Merged in the-advocate ba1578f6, the ports 40807a68 and the book ff7c406. Verified on the merged tree, with advocate reinstalled: just crate-test for events, mapdata, convert, bytecode, text, cartridge and rm2k-snes-audio; just test; just lint with FluidR3; just test-game; the ports' just build and just boot; and ABL's just tests. All green. Delivered to /shared/builds/ for every game, ABL included.
