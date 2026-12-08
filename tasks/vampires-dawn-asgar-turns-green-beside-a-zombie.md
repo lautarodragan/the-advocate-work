@@ -146,3 +146,72 @@ the blended graphics of events that are **only a drawing standing
 still** yield: one page, no condition, no command, no way of moving,
 nobody names it —`decor::select`'s test before it looks at the layer
 and the animation—.
+
+### 2026-12-08, Cardón: the change: the still drawings yield their palettes first
+
+the-advocate `cardon-light-palettes` (84efcb77), on a26b0ebf:
+`drawable_npcs` in `rm2k-snes/wally/src/sprites/split.rs`. On a map
+where the map's order lends a character someone else's palette, the
+split is done again with the blended graphics of the events that are
+only a drawing standing still (`decor::only_a_drawing`, the new
+`Ask::yielding`) last: the characters with one palette fewer, then
+those, whose palettes `join_two` makes one in pairs —the pair that loses
+least— **only until they fit**. The second split is kept if it lends
+fewer characters and leaves nobody without a palette. Each join is a
+`palette-shared` note in the converter's log. The case is in
+`rm2k-snes/wally/tests/lending.rs`, shown red before the change (the
+browns lent).
+
+#### The measure again, only the still drawings yielding
+
+With the measuring copy of `advocate` over every port: the second split
+is taken on **ten maps, all of Vampires Dawn**; no other port changes.
+
+| map | characters lent | joins | what each join cost (colours, pixels moved of the joined ones') |
+|---|---|---|---|
+| 43 Gang links 2 | 2 → 0 | 2 | 2, 102/3,732; 2, 61/4,976 |
+| 47 Gang oben rechts | 2 → 0 | 1 | 3, 124/3,732 |
+| 50 Inneres Schloß | 2 → 0 | 2 | 1, 73/4,976; 3, 84/2,488 |
+| 77 | 2 → 1 | 1 | 1, 19/2,488 |
+| 95 | 14 → 10 | 6 | the last 13, 691/8,554 (8 %) |
+| 127 Beraterkeller | 8 → 6 | 2 | 5, 443/6,220; 9, 719/7,464 |
+| 220 Level2 | 7 → 5 | 8 | the last 13, 4,501/17,416 (26 %) |
+| 221 Level1 | 10 → 6 | 7 | the last 13, 5,447/17,416 (31 %) |
+| 222 Beraterkeller2 | 16 → 14 | 2 | 5, 443/6,220; 9, 719/7,464 |
+| 224 Beraterkeller3 | 9 → 7 | 2 | 5, 443/6,220; 9, 719/7,464 |
+
+On four (43, 47, 50, 77's nearly) the lights were all that stood in the
+way, and it costs a few percent of the lights' pixels. On the others the
+characters alone are more than the palettes, and the lights are joined
+hard for two to four characters fewer lent: on 220 and 221 the last join
+moves a quarter to a third of the lights' pixels. That is a matter of
+looks: see the question in the comments.
+
+#### How far down map 50's lights can go
+
+Forced with a knob of the measuring copy (`CARDON_BLENDED_TARGET`, not
+in the branch), each join after the previous one:
+
+| the lights' palettes | the join | colours | pixels moved of the joined ones' |
+|---|---|---|---|
+| 5 (before) | | | |
+| 4 | the four of the hall's middle | 1 | 73 of 4,976 (1.5 %) |
+| **3 (what the change does)** | the two by the stairs | 3 | 84 of 2,488 (3.4 %) |
+| 2 | the hall's six together | 5 | 368 of 7,464 (4.9 %) |
+| 1 | with the four of the corridor, y 21 | 14 | 3,565 of 12,440 (29 %) |
+
+The corridor's four lights are over another carpet than the hall's six:
+one palette for all ten loses fourteen colours. Two costs little more
+than three; one does not. On map 50 three is enough for no character to
+be lent, so the change stops there, and the two palettes more that
+forcing would free are used by nobody on that map.
+
+#### A trap of the second split, guarded
+
+The first version, with every blended graphic yielding, left Dooms 2's
+map 1 with a leader candidate that is also an event, `Graignew:0`,
+without a palette (the build stopped in the bank). With only the still
+drawings yielding Dooms 2 does not take the second split, and
+`drawable_npcs` now refuses a second split that leaves without a palette
+anyone the first one gave one. Why the second split dropped it I did not
+find; the guard holds whatever it is.
