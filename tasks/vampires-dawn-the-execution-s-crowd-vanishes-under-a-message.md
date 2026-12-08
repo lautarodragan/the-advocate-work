@@ -7,6 +7,8 @@ status: draft
 author: taro
 assignee: taro
 agents: [Calandria]
+links:
+  relates: [vampires-dawn-the-execution-s-message-has-black-letters]
 ---
 
 taro left two captures in `/shared/bug-reports-etc/vampires-dawn/2026-12-07-shannar-new-bugs/Shannar Hinrichtung Execution/`, no text: the Mayor's "AAAA... HE HAS FANGS !!!! A VAMPIRE" box, with characters missing on the map and the third line cut by black blocks.
