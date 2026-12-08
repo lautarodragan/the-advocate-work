@@ -1,6 +1,6 @@
 ---
-name: "Vampires Dawn: characters and letters go missing at the execution"
-description: "At the execution on Shannar Hinrichtung (map 57), with the Mayor's box up, characters are missing from the scene and the box's last line has black gaps"
+name: "Vampires Dawn: characters go missing at the execution"
+description: "At the execution on Shannar Hinrichtung (map 57), with the Mayor's box up, characters are missing from the scene: up to 25 on screen against 9 sprite slots. The black letters went to their own task"
 type: bug
 game: vampires-dawn
 status: draft
@@ -89,3 +89,7 @@ showed "A VAMPIRE !!!!!" whole, with no black pixel in the box (checked on
 every frame of the box). In taro's capture they hide BG2's tiles, so they
 are the window's own cells, not objects. What differs from taro's play:
 the scene is entered by a jump with switch 42 on, not played up to.
+
+### 2026-12-08, Hornero: the letters split off
+
+Split off by Hornero on 2026-12-08: the black letters are now vampires-dawn-the-execution-s-message-has-black-letters, with taro's savestate. This one keeps the crowd, and its question to taro still stands.
