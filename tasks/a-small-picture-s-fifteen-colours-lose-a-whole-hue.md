@@ -52,4 +52,8 @@ stage; (c) leave it.
 **Recommendation**: (a): one answer to "which colour was lost", and the
 big pictures already go that way.
 
+### 2026-12-07, taro: an answer: (a)
+
+> (a)
+
 ## Log

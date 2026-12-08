@@ -105,6 +105,10 @@ Recommendation: 1. What Shannar still loses is in drawing, now
 
 Cancelled, as you asked.
 
+### 2026-12-07, taro: a comment
+
+> Agreed. Cancelled.
+
 ## Log
 
 - 2026-12-06, Hornero: opened in `todo` at taro's word.

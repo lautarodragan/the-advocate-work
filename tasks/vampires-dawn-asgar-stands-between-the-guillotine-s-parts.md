@@ -33,6 +33,10 @@ Options: **(a)** close it, the game's own (recommended); (b) a patch of
 the game giving `EV0114`'s later pages "above the hero" —it would cover
 Asgar's head with the blade's frame, which is what the first page did—.
 
+### 2026-12-08, taro: an answer: (a)
+
+> (a)
+
 ## Log
 
 ### 2026-12-07, Hornero: opened

@@ -47,6 +47,10 @@ menu bank more room now.
 **Recommendation**: (a), or (b) if taro wants it loud: (c) spends room
 nothing needs yet.
 
+### 2026-12-07, taro: an answer: (a)
+
+> (a)
+
 ## Log
 
 ### 2026-11-22, Tijereta: still so

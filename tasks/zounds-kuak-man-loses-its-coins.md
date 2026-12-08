@@ -52,4 +52,10 @@ leave it, the right half of the maze empty.
 only if another game needs the same. It is a game's choice and has a cost,
 so it is yours.
 
+### 2026-12-07, taro: a comment
+
+> I think this could be related to zounds-map-96-without-its-decoy-switches, if we go (a). Zounds is not important so I wouldn't invest on it, but the concept in general may be valuable. It's another form of event deduplication. 
+>
+> I guess... let's pick (a), and move the task to wishlist.
+
 ## Log

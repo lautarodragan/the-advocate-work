@@ -67,4 +67,8 @@ fit; (c) leave it.
 **Recommendation**: (b) first, then (a) only for what still does not fit;
 link this draft as blocked by that inventory.
 
+### 2026-12-07, taro: an answer: (b)
+
+> (b)
+
 ## Log
