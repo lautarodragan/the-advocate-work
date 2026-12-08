@@ -3,9 +3,9 @@ name: "Vampires Dawn: a house's doors come and go"
 description: "On Shannar (map 15) the blue-roofed house's doors (EV0031 and its mirror) vanish and come back depending on where the hero stands, both at once at times"
 type: bug
 game: vampires-dawn
-status: queued
+status: doing
 author: taro
-assignee: hornero
+assignee: calandria
 agents: [Calandria]
 links:
   relates: [vampires-dawn-the-execution-s-crowd-vanishes-under-a-message]

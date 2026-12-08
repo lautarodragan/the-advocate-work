@@ -3,9 +3,9 @@ name: "Vampires Dawn: characters go missing at the execution"
 description: "At the execution on Shannar Hinrichtung (map 57), with the Mayor's box up, characters are missing from the scene: up to 25 on screen against 9 sprite slots. The black letters went to their own task"
 type: bug
 game: vampires-dawn
-status: queued
+status: doing
 author: taro
-assignee: hornero
+assignee: calandria
 agents: [Calandria]
 links:
   relates: [vampires-dawn-the-execution-s-message-has-black-letters, vampires-dawn-a-house-s-doors-come-and-go]

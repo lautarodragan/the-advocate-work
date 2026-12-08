@@ -152,3 +152,7 @@ only replays on its own ROM. A box whose face changes side and whose line
 reads 240 to 246 now waits a vblank, and at the ceiling (two) goes up in
 forced blank: none of the scenes measured here reached that, but a heavier
 map could.
+
+### 2026-12-08, Hornero: merged, verified and delivered
+
+Merged in the-advocate d5f62523, the ports 669d0495 and the book 0caebf5. Verified on the merged tree, with advocate reinstalled: just test, just lint with FluidR3, the ports' just build and just boot, and ABL's just tests, all green. just test-game: 1609 passed, one red, the known pitch-versions flake on bsnes. Delivered to /shared/builds/ for every game and ABL.

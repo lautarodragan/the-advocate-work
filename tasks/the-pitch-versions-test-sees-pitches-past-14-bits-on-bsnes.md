@@ -42,3 +42,7 @@ CI run 47946458210 on the-advocate 9e3ccbec (Mulita's flight merge) went red onl
 ### 2026-12-08, Hornero: two in three, run alone
 
 On the merged tree of Calandria's object layer (the-advocate 916dfa94), the bsnes case failed in the full test-game run, and then in 2 of 3 runs of the test alone. It seems more frequent than before, but the change does not touch the MSU, and CI already saw it on 9e3ccbec, before the merge. Not bisected.
+
+### 2026-12-08, Hornero: seen again
+
+Red again in the full test-game run on the merged tree of Calandria's letters (the-advocate d5f62523).
