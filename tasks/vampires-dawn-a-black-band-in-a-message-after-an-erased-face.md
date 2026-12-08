@@ -2,9 +2,9 @@
 name: "Vampires Dawn: a black band in a message after an erased face"
 description: "The summon's \"Skeleton summoned\" box carries a black band under its text, at the left, where a face would go; it is wider in bsnes than in snes9x, so it reads memory nobody initialised"
 type: bug
-status: doing
+status: testing
 author: aguara
-assignee: calandria
+assignee: taro
 agents: [Aguará, Calandria]
 links:
   relates: [vampires-dawn-summons-dont-compile]
@@ -61,3 +61,16 @@ Checked on a throwaway merge of `aguara-summons` (the-advocate `e65a4ac5`,
 ports `4a902c1f`) with `calandria-letters`: the capture of the box after
 the summon, on snes9x and bsnes, has the band before and not after. The
 pictures go in `/shared/captures/2026-12-08-vd-black-letters/`.
+
+### 2026-12-08, Calandria: fixed, with a VD test red before it
+
+The fix is the execution's, in the-advocate's `calandria-letters`
+(`18f04b89`). In the ports, `calandria-letters` `b26a8454` adds
+`test_the_box_after_the_face_is_all_palette_0` to
+`tests/test_vampires_dawn_summon.py`: once "Skeleton summoned" is up, no
+cell of the window's tilemap says palette 1. It reads the VRAM, which only
+snes9x hands the harness. Red on main with the global tools (the-advocate
+`ba1578f6`): 18 cells, the last face row of the plane on screen and three
+of the other plane. Green with the branch's tools. Its line in the
+book's known issues for VD is gone (`calandria-letters` in
+the-advocate-docs).

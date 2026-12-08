@@ -2,8 +2,8 @@
 name: "Vampires Dawn: the execution's message has black letters"
 description: "With the Mayor's box up at the execution on Shannar Hinrichtung (map 57), six tiles of its last line draw black: their tilemap entries carry palette 1 where the rest of the box carries 0. taro left a Mesen savestate on the frame"
 type: bug
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 author: taro
 agents: [Hornero, Calandria]
 links:
@@ -130,3 +130,25 @@ summoned" box before and after on snes9x and bsnes —the band of
 Hornero gave me with this one: the same cause, gone with the fix—. A VD
 test for it, red before and green after on a throwaway merge with
 `aguara-summons`, goes in the ports once main has the summons.
+
+### 2026-12-08, Calandria: merged with main, the chain green; to testing
+
+Merged with main (the-advocate `ba1578f6`, ports `40807a68`, book
+`ff7c406`, Aguará's summons). Branches, all `calandria-letters`:
+the-advocate `0ad9f544`, ports `b26a8454`, the-advocate-docs `e0b4062`.
+To install when merging: `advocate` (runtime only, no Rust changed).
+
+Run on the merged tree with the branch's `.local-tools` (rebuilt after
+the merge): `just test` green; `SOUNDFONT=…/FluidR3_GM.sf2 just lint`
+green; `just test-game`: 1609 passed, and one red, `test_hub.py`'s list of
+`cases/`, which did not know `face-sides`; fixed in `0ad9f544` and the
+file run again, green. In the ports, `just build` and `just boot` (250
+passed), the summon tests (3 passed) and ABL's `just tests` (665 passed, 2
+skipped); `abl.sfc` sha256 `b3171d1c…`.
+
+Not covered: the console's own timing and the FX Pak's hooks, only the
+emulators'; the after picture of the execution itself, since taro's state
+only replays on its own ROM. A box whose face changes side and whose line
+reads 240 to 246 now waits a vblank, and at the ceiling (two) goes up in
+forced blank: none of the scenes measured here reached that, but a heavier
+map could.
