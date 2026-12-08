@@ -2,9 +2,9 @@
 name: "Vampires Dawn's transformations don't compile"
 description: "The wolf and bat transformations (parallel common events 10, 11 and 18) stop at their ChangeSpriteAssociation: the CharSet is past the eight graphics every map reserves"
 type: bug
-status: doing
+status: testing
 author: aguara
-assignee: huron
+assignee: taro
 agents: [Hurón]
 links:
   relates: [vampires-dawn-summons-dont-compile, changemaptileset-is-not-done]
@@ -95,3 +95,113 @@ compile [1, 2, 5, 6, 8, 9, 10, 11, 18, 30, 48, 49]", the same as main.
 
 At taro's word on 2026-12-07: the functional ones first, what it takes to
 go on in the game. From the-advocate `b1db0d13` and the ports `c84211b8`.
+
+### 2026-12-07, Hurón: how the original turns back, and what was missing
+
+From the-advocate `b1db0d13` and the ports `c84211b8`, reading
+`vampires-dawn/data/` (common events 10, 11, 12, 18, skills, actors).
+
+**How the original turns back.** Not a key and not an item: two ways,
+both through the transformation's own parallel common event.
+
+* **A timer.** Each transformation sets the timer from variable 35 and
+  counts variable 1 up every 10 frames in a `Loop`; when variable 1
+  reaches variable 35 it breaks out, gives the hero back his CharSet
+  (`modified8` 1 for actor 11, and `modified2` 2 for Asgar, actor 2) and
+  turns its own switch off (28 wolf, 29 bat, 43 Asgar's wolf).
+* **The skill `Retransform`**, 77, which Asgar knows from level 1: it
+  turns switch 31 on, which runs common event 12, `Verwandlung beenden`
+  (parallel, compiles): it sets variable 1 to variable 35 and, after a
+  wait, turns 31 off; the transformation's loop also breaks on switch 31.
+
+So what was missing is the transformation's body itself: `Nature of the
+Wolf` (skill 98) turns switch 43 on, and common event 18, which would
+turn it off at the end, does not compile, so nobody ever turns 43 off.
+`Retransform` did run, but its common event 12 only shortens a loop that
+was never running. And the wolf was never drawn for the same reason.
+
+**Why 18 does not compile**: its `ChangeSpriteAssociation`. A common
+event's body is compiled without a map's table (`graphics: None` in
+`commons::body_of` and `parallel_commons`), and `associations` in
+`indices.rs` gathers only the maps' pages, so a body has nowhere to
+number `rs3monst` 3 in. The rest of the body is checked on the build.
+
+What else uses this: switch 43 is asked by 243 page conditions and
+branches across the maps (water, NPCs, doors), and by common events 1,
+2, 3, 5, 6, 8, 9, 26, 32, 50 and 51 (summons, saving, the options menu,
+Retreat), which refuse while transformed. Variable 35 (the length) is
+set to 60 on map 3 and raised by 10 on maps 77, 180, 220, 323, 333,
+341, 349 and 368. Other ports: El Dorado's called common events 1 to 4
+also give actor 1 `Hernando` graphics; they gain the same slots.
+
+### 2026-12-07, Hurón: the wolf and the bat compile, and the wolf turns back
+
+On the branches `huron-transform` of the-advocate (from `b1db0d13`),
+the ports (from `c84211b8`) and the book (from `73cadf0`).
+
+**The fix**, the-advocate `04e0e4ca`: `indices::associations` gathers
+every common event's `ChangeSpriteAssociation` after the maps' pages —each
+pair gets the same slot in every map's table—, and the command in a body
+without a map takes its index from there (`Landings::index_of_association`).
+A parallel common event gets a `Landings` with only the associations
+(`associations_only`): still no landings, but a route of its to an
+association keeps it now too. Shared files: `rm2k-snes/events/src/`
+`indices.rs`, `lib.rs`, `commons.rs`, `compile.rs` (only the
+`CHANGE_SPRITE_ASSOCIATION` arm), `landings.rs`. No opcode taken.
+
+Vampires Dawn's release, built with it: "parallel common events: 27 run,
+8 do not compile [1, 2, 5, 6, 8, 9, 48, 49]" —10, 11 and 18 out—. The
+graphics go as the leader's other looks (Wally's `hero_graphics`, own
+colours uploaded when taken), so they take no palette from any map, and
+no map warns of dropping them; the cartridge's free banks are the same as
+main's (0, bank 1 with 123 B). The test game's suite moved no golden.
+
+**What else it took**: the release did not build after it. 'Barrier', the
+transformations' sound, goes in every package —a skill turns their
+switches on anywhere— and the `.msu` sound effect rows went to 34784 B,
+over a 32 KB check written for LoROM the day before ExHiROM. Raised to the
+64 KB bank each `.block` gets (`bd476d37`, `rm2k-snes-audio/src/cartridge.rs`);
+the runtime reads them long-indexed by a 16-bit X. The measured limit is
+then 64 KB of rows: 8 B per (package, sound effect).
+
+**Tests**: the event compiler's
+`a_parallel_common_event_gives_an_actor_a_graphic_and_takes_it_back`
+(red without the compile change) and `a_common_event_s_association_gets_a_slot`;
+the test game's `test_shapeshift.py` —common event 43 `Shapeshift` on
+switches 1991/1992, case `shapeshift` in "Hero and keys"— (red before, the
+golden missing showed the hero unchanged); the ports'
+`test_vampires_dawn_wolf.py`, switch 43 and then 31 written as the skills
+do, with goldens. `test_vampires_dawn_bat_tileset.py` now meets the bat's
+incantation box and compares below it.
+
+**What no test covers**: casting the skills from the menu (the tests write
+the switches); the wolf's own timer running out (60 s; seen by hand in a
+script, variable 1 counting a second at a time); Valnar's wolf (10) and
+the bat (11) played through —only compiled, and the bat's box seen—; a
+`Retransform` cast during the flash is lost, as in RM2k (the body zeroes
+variable 1 after it).
+
+Captures: `/shared/captures/2026-12-07-vd-transformations/`.
+
+### 2026-12-07, Hurón: merged with main, verified, to testing
+
+Merged main (Mulita's flight) into the three branches: the-advocate
+`1c7c4393`, the ports `cac18c26`, the book's `huron-transform`. The
+villagers that now flee from Asgar moved 1112 pixels of the wolf's
+full-screen golden, far from him: the test's goldens are now the 48x64
+around Asgar (`084c51d1`, `cac18c26`).
+
+Run on the merged tree, with `.local-tools/bin/advocate` of the branch
+(only the `advocate` binary is reached): `just crate-test events` and
+`rm2k-snes-audio` (with the GS SoundFont; before the merge, which touched
+no Rust), `just test`, `SOUNDFONT=FluidR3_GM just lint` (the rustfmt it
+asked for is `c2d6e570`), `just test-game` (1594 passed), the ports'
+`just build` and `just boot` and `pytest tests -k vampires_dawn`, ABL's
+`just tests` (664 passed). The flaky `test_msu_versions` was not seen.
+
+When merging: `just install advocate`. Test-game numbers I took on my
+own, not handed out: common event 43 and switches 1991, 1992.
+
+### 2026-12-07, Hornero: merged, verified and delivered
+
+Merged in the-advocate 1fab3fdc, the ports de46744d and the book 029368f. Verified on the merged tree, with advocate reinstalled: just crate-test events and rm2k-snes-audio, just test, just lint with FluidR3, just test-game, the ports' just build and just boot, and ABL's just tests, all green. Delivered to /shared/builds/vampires-dawn/.
