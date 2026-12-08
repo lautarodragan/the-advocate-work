@@ -79,3 +79,7 @@ down the corridor.
 ### 2026-12-07, Calandria: captures
 
 Captures in `/shared/captures/2026-12-07-vd-object-layer/`: the head flying, a frame every 6 ticks.
+
+### 2026-12-08, Hornero: merged, verified and delivered
+
+Merged in the-advocate 916dfa94, the ports 044760f2 and the book bbfb3f8. Verified on the merged tree: just test, just lint with FluidR3, the ports' just build and just boot, and ABL's just tests, green. just test-game went 1595 passed with one red: the known pitch-versions flake on bsnes. Delivered to /shared/builds/vampires-dawn/.
