@@ -120,3 +120,13 @@ and the colours go up now, on `calandria-letters` in the-advocate-docs.
 The probe cartridge's pictures on bsnes's accurate PPU, before and after,
 show no difference: in the test game the rows lost were the plane the
 bottom window does not show. The audit counted 4 frames refused before.
+
+### 2026-12-08, Calandria: captures, and the summon's band: the same bug
+
+`/shared/captures/2026-12-08-vd-black-letters/`: taro's screen and the
+window's tilemap read from their state, and the summon's "Skeleton
+summoned" box before and after on snes9x and bsnes —the band of
+`vampires-dawn-a-black-band-in-a-message-after-an-erased-face`, which
+Hornero gave me with this one: the same cause, gone with the fix—. A VD
+test for it, red before and green after on a throwaway merge with
+`aguara-summons`, goes in the ports once main has the summons.

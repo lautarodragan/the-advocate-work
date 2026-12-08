@@ -2,10 +2,10 @@
 name: "Vampires Dawn: a black band in a message after an erased face"
 description: "The summon's \"Skeleton summoned\" box carries a black band under its text, at the left, where a face would go; it is wider in bsnes than in snes9x, so it reads memory nobody initialised"
 type: bug
-status: draft
+status: doing
 author: aguara
-assignee: hornero
-agents: [Aguará]
+assignee: calandria
+agents: [Aguará, Calandria]
 links:
   relates: [vampires-dawn-summons-dont-compile]
 ---
@@ -42,3 +42,22 @@ text tiles at colour 0; this may be a cousin.
 some 160 frames after switch 18. In play: any summon of Valnar's.
 
 ## Log
+
+### 2026-12-08, Calandria: taken: the same cause as the execution's black letters
+
+Taken by Calandria at Hornero's request, beside
+[`vampires-dawn-the-execution-s-message-has-black-letters`](vampires-dawn-the-execution-s-message-has-black-letters.md).
+
+The band is where the last rows of Valnar's face were, and it is what that
+task found: the vblank of the "Skeleton summoned" box's line clears the
+left face's cells back to palette 0, twelve DMAs after the line's 1920
+bytes, and when the line starts late —here after the summon's flash— the
+last rows go past line 261 and are lost. With no face the channel is off,
+so those cells take the map's palette 1: black. snes9x lost one row,
+bsnes two. Nothing uninitialised: the two cores differ in how late the
+line went up.
+
+Checked on a throwaway merge of `aguara-summons` (the-advocate `e65a4ac5`,
+ports `4a902c1f`) with `calandria-letters`: the capture of the box after
+the summon, on snes9x and bsnes, has the band before and not after. The
+pictures go in `/shared/captures/2026-12-08-vd-black-letters/`.
