@@ -3,7 +3,7 @@ name: "Vampires Dawn: Asgar turns green beside a zombie"
 description: "On Inneres Schloß (map 50) Asgar and the zombie EV0023 share sprite palette 6, so Asgar is drawn in the zombie's greens; the window lights take palettes 1-4"
 type: feature
 game: vampires-dawn
-status: draft
+status: todo
 assignee: taro
 author: taro
 ---
@@ -57,4 +57,30 @@ Ways, to be measured before choosing:
 Recommendation: measure map 50 first; then (a) and (b), cheap, and (c)
 only if the measure shows maps where that is not enough.
 
+### 2026-12-08, Hornero: taro's choice: (b)
+
+taro, on 2026-12-08:
+
+> Todas son buenas ideas. Por ahora, me gustaría ir or (b). Creo que las
+> luces podrían compartir 2 paletas (o incluso 1, tal vez) en lugar de 4.
+> El desafío sería poder analizar estáticamente y detectar estos casos,
+> pero tal vez ya tenemos la maquinaria: eventos que consideramos
+> decorativos y tienen transparencia, en los cuales horneamos parte del
+> mapa.
+>
+> Mi conjetura es que los colores perdidos en la luz se van a notar menos
+> que en otros lados. La alfombra o la pared pueden quedar "mal", pero de
+> una u otra ya están cambiadas para estar "iluminadas", así que se
+> disfraza un poco.
+
+So: the translucent decorations with the map baked under them —the
+machinery that already finds them— merge their palettes among
+themselves first, down to two or one, before any character's palette is
+merged. Their lost colours are the ones that show least. (a), (c) and
+(d) stay as ideas.
+
 ## Log
+
+### 2026-12-08, Hornero: to todo: (b)
+
+taro chose (b) on 2026-12-08: the baked translucent decorations share their palettes among themselves first. To todo; no agent until asked.
