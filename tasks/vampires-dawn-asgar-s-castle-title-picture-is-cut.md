@@ -38,6 +38,62 @@ anything else on its rows cuts it. Ways out:
 Recommendation: (c) now, and (a) as the real answer if more pictures over
 crowded screens turn up; (b) cuts letters and still loses to the doors.
 
+### 2026-12-08, Hornero: more ways, after taro's notes
+
+taro, in chat: a layer only while the picture shows; no colours lost for
+good; a flattened map would block movement, and one layer breaks the fade;
+narrowing or dropping objects does not hold for every map; a place's name
+the first time in is a pattern worth a solution of its own.
+
+What the runtime already has: the message window **is** a layer that
+shows for a while. On its lines HDMA switches BG2 to a tilemap of its own,
+with its scroll pinned, palette 0, and no VRAM write while it shows
+(`build_hdma` in `runtime/messages.s`). A title is the same kind of band.
+
+- **(d) The title as a band of BG2.** On the title's lines BG2 points at a
+  tilemap of its own, pinned to the screen; elsewhere it is still the
+  layer above. No objects, so the characters keep all 34 slivers; its
+  palette goes up while it shows and comes back after, so no colour is
+  lost for good; the map keeps scrolling, since only the band is pinned.
+  What it costs is the layer above on those lines, which a message without
+  a background already costs. That loss can shrink: **a camera at rest
+  sits on the 16-pixel grid**, so at rest the band can carry a copy of the
+  layer above's cells, with only the cells that have ink replaced. The
+  layer above is then lost by 8x8 cells under the letters, not on whole
+  lines, and only while the camera moves is the whole band lost. HDMA can
+  also switch BG2's tile base on those lines, so the tiles go wherever
+  VRAM has room. A message at the same time fits in the same tables; if
+  they overlap, the message wins, as in RM2k. Characters marked above
+  would pass in front of it; RM2k draws pictures over them.
+- **(e) Objects only where there is ink.** Today the title is eight 32x32
+  objects, so every line costs 32 slivers, letters or not. Cut into small
+  pieces over the cells with ink, a line costs only its letters. Cheap,
+  and good for every picture, but not enough alone: a dense line is still
+  full, and small pieces hit the 32 objects a line allows.
+- **(f) Choose who loses.** The PPU drops the lowest OAM indices' slivers
+  first, and that is the picture today. The order is ours: the doors
+  could lose instead, or the loss could rotate frame by frame (flicker).
+  A stopgap.
+- **(g) The converter measures and routes.** It knows a picture's slivers
+  per line when it builds: past a threshold, the picture goes to (d); if
+  it covers the screen, to the big picture (mode 1). The case is decided
+  per picture, not per game, and the build says so.
+
+The fade: no layer can fade a picture smoothly over an arbitrary map on
+this console. Colour math only adds, subtracts or halves. Objects are no
+better: only palettes 4-7 take part, and only at 50%. On the band's lines
+HDMA can move BG2 to the subscreen and add it, so the title glows in from
+black; or there can be a 50% step, or mosaic. Which of those is a
+question of looks.
+
+A Blurred Line's "1 year previously", over black, fits (d) as it is: there
+is no layer above to lose.
+
+Recommendation: (d) with (g) deciding, as a feature for every game (a
+project of its own: its own task), with (e) as the cheap half if (d)
+waits. To measure before choosing: free VRAM per layout for the band's
+tiles, and the fade the title is given in Vampires Dawn.
+
 ## Log
 
 ### 2026-12-07, Hornero: opened
