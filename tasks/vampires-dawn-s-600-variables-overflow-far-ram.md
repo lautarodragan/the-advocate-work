@@ -2,9 +2,9 @@
 name: "Vampires Dawn's 600 variables overflow far RAM by 110 bytes"
 description: "With a variable's slot a word, Vampires Dawn's 600 variables take 1,200 B of far RAM instead of 512, and the link fails: SWITCHES overflows FARRAM by 110 bytes. Something of FARBSS has to leave bank $7E's pool, and what is a choice"
 type: bug
-status: doing
+status: draft
 author: aguara
-assignee: aguara
+assignee: hornero
 agents: [Aguará]
 links:
   blocks: [vampires-dawn-summons-dont-compile]
@@ -55,3 +55,49 @@ without breaking Vampires Dawn's build, though every other game builds
 and the converter already compiles all its parallel common events.
 
 ## Log
+
+### 2026-12-07, Aguará: no durable room outside the pool: stopped, with the numbers
+
+Taken at Hornero's word (2026-12-07): a move that leaves room, of
+something durable and cold, to a place that survives a battle and `f:`
+reaches —option 1 or 2—, not a shrink. Measured with the-advocate at
+`efc73be8` (branch `aguara-summons`); **there is no such place**:
+
+* **Bank 0**: `BSS` leaves 30 B of `$0100-$1F7F` in Vampires Dawn's
+  build of `main` (its `.dbg`), and the direct page is whole.
+* **`$7E8000-$7EFFFF`, `GRIDLO`**: the grid's first half. The battle
+  decompresses its battlers there (`SCN_BATTLERS = GRID`, in
+  `battle_scene.s`) and `back_from_battle` decompresses the grid again.
+* **`$7F0000-$7F7FFF`, `LOADBUF`**: the battle's clean background
+  (`SCN_CLEAN`), whole, drawings included.
+* **`$7F8000-$7FFFFF`, `GRIDHI` and `GRID_TOP`**: the battle's scene
+  (`SCN_SCENE`), whole, `GRID_TOP` included —its tenants rebuild
+  themselves—. The 732 B the grid leaves there in this game are not kept.
+* **The SRAM**: 32 KB, every byte a save slot (`SRAM_SLOTS *
+  SRAM_STRIDE = SRAM_SIZE`, `save_game.s`). And a flash cart that
+  watches it would write the card each time it changed.
+
+So the 128 KB of WRAM are bank 0, the pool and three halves the battle
+takes whole; `INT_INIT`/`INT_END` and the variables live across a battle,
+and have nowhere to go but the pool.
+
+**The pool's margin in each game**, `FARRAM` minus `FARBSS` and
+`SWITCHES`, read from each `release`'s `.dbg` built with the branch (not
+written anywhere else): Vampires Dawn −110 B; Desert Nightmare **1 B**;
+ABL **62 B**; Zounds 1,130 B; Frozen World 1,289 B; Doom S2 1,846 B;
+Book of Three 2,052 B; El Dorado 2,720 B; Sunset 2,859 B. Two others are
+at the wall already, without the variables: whatever grows the pool next
+breaks Desert Nightmare.
+
+What is left, for Hornero and taro, none tried:
+
+* **What lives only while the battle lasts out of the pool**, into the
+  halves it borrows —`far_battle` 713 B, `far_ba_mbuf` 326,
+  `ba_bg_src` 192, `far_scene` 176 by the `.dbg`'s gaps—, once each is
+  shown not to be read on the map. It does not need to survive a battle,
+  so the battle's halves would do; what each holds before and after the
+  battle is what has to be read.
+* **Something the battle could rebuild** from ROM or from the save, as
+  `GRID_TOP`'s tenants do.
+* **A smaller save slot count** for a game that needs the SRAM: a visible
+  change, taro's.

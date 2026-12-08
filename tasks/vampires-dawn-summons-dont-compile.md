@@ -186,3 +186,21 @@ without experience slot; a page condition on a variable past the 256th
 none past 255); a `\V[n]` past 255 in a box on screen; the `.msu` rows of
 six bytes are read by the test game's MSU cases, but no game there has
 more than 8,190 entries.
+
+### 2026-12-07, Aguará: what the boot pays, and OP_PARAMETERS at 0x5E
+
+At Hornero's word: the boot map's audio package goes from 23,121 B and 45
+frames (`main`) to 54,171 B and 89 frames with the summons compiling: the
+converter's `BOOT_FRAMES` becomes 90, and **Vampires Dawn's boot holds
+three quarters of a second more** (45 frames at 60 Hz) on a black screen
+before the title. It is the summons' sound effects —Barrier, Dark2 to
+Dark5, Monster1, Cold5, Flash3 and their animations'— that every
+package carries, the boot's too, because a skill calls them anywhere.
+Left as is; Hornero tells taro.
+
+And `OP_PARAMETERS` is 0x5E since `efc73be8`: Hurón took no opcode, so
+the hold and its `page_ends` alias went.
+
+Still blocked by
+[`vampires-dawn-s-600-variables-overflow-far-ram`](vampires-dawn-s-600-variables-overflow-far-ram.md),
+which found no durable room outside the pool.
