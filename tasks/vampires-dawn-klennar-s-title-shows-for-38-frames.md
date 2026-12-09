@@ -3,10 +3,10 @@ name: "Vampires Dawn: Klennar's title shows for 38 frames"
 description: "Klennar's title, which in RM2k fades in over two seconds and out over two more, shows for only 38 frames in our build, though the runtime draws a picture from transparency 75 down"
 type: bug
 game: vampires-dawn
-status: draft
-assignee: hornero
+status: doing
+assignee: calandria
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Calandria]
 links:
   found-in: [a-title-the-vram-cannot-hold-is-not-drawn]
 ---
@@ -49,3 +49,11 @@ is; and fix it so the title is drawn from 75 down.
 ### 2026-12-09, Hornero: opened
 
 From taro's report in the chat; nothing measured yet.
+
+### 2026-12-09, Hornero: RM2k fades it in and out; taken for Calandria
+
+taro checked it in RPG_RT, on 2026-12-09:
+
+> Hmm en RPG_RT hace fade in y fade out la imagen. Tiene sentido.
+
+Promoted by Hornero: a bug against what RM2k does, with the fix not in doubt —the title drawn from transparency 75 down, as `PIC_HIDDEN` says—. Taken for Calandria, who wrote the slots' lending.
