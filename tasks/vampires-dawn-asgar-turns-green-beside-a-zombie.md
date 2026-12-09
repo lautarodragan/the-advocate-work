@@ -80,6 +80,41 @@ themselves first, down to two or one, before any character's palette is
 merged. Their lost colours are the ones that show least. (a), (c) and
 (d) stay as ideas.
 
+### 2026-12-08, Cardón: a question for taro: how far the lights go
+
+The change makes the lights share palettes **only until no character is
+lent one** (or as few as it can). On map 50 that is three palettes for
+the ten lights, at 4 colours and 157 of their pixels. The captures are
+in `/shared/captures/2026-12-08-asgar-green-lights/`, with the lights
+also forced down to two and to one so you can compare:
+
+| the lights' palettes | colours lost | of the lights' pixels |
+|---|---|---|
+| 3, what the branch does | 4 | 157 |
+| 2 | 9 | 525 |
+| 1 | 23 | 4,090 (the corridor's four sit over another carpet than the hall's six) |
+
+Two things to decide:
+
+- **(a) How far the lights go.** Only as far as needed: my pick, and what
+  the branch does. Two or one always frees palettes that map 50 then
+  does not use. Or always down to two, which costs little more there and
+  leaves room for what the map may show later (a picture, the timer, an
+  inn's window). One costs fourteen colours more on map 50.
+- **(b) The maps where it helps only in part.** On Vampires Dawn's 95,
+  127, 220, 221, 222 and 224 the characters alone are more than the
+  palettes, so the lights are joined hard and two to four fewer
+  characters are lent; on 220 and 221 (Level1 and Level2) the last join
+  moves a quarter to a third of the lights' pixels. Options: keep it
+  (my pick for a first version, since a character in someone else's
+  colours shows more), or take the second split only when it leaves *no*
+  character lent, or put a ceiling on what one join may cost, as the
+  pictures' join has (`JOIN_FOR_PICTURES_PERCENT`). I did not capture
+  those maps.
+
+Recommendation: (a) as needed, (b) keep it, and look at 220/221 when
+you pass through them.
+
 ## Log
 
 ### 2026-12-08, Hornero: to todo: (b)
