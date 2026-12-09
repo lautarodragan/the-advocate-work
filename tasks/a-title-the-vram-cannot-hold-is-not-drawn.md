@@ -3,9 +3,9 @@ name: "A title the VRAM cannot hold is not drawn"
 description: "Vampires Dawn's place titles on maps whose sprite bank has no room for them —Tranak, Klennar, Shannar, the earth shrine, the ice forest, and the ending's pictures— are left out, band or not"
 type: bug
 game: vampires-dawn
-status: queued
-assignee: hornero
-agents: [calandria]
+status: doing
+assignee: Calandria
+agents: [calandria, Calandria]
 author: calandria
 links:
   found-in: [a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2]
@@ -109,3 +109,7 @@ taro chose (a) and (b) on 2026-12-08, (e) optional and (g) as a small custom win
 ### 2026-12-08, Hornero: queued
 
 taro, 2026-12-08: queue the measure. It waits for Cardón's light palettes, merged and in its verification chain: it touches the same sprite bank, so the agent starts from that merge once green.
+
+### 2026-12-08, Hornero: taken for Calandria
+
+Taken for Calandria from the-advocate cd5eadd0, the ports e2d370b0, the docs 4745c2a (Cardón's light palettes merged and verified).

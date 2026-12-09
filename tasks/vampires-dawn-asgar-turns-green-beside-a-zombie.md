@@ -306,3 +306,7 @@ improved where the executioner, the flames, a guard, the chests and the
 statues get palettes of their own; not in 221's hall at (18, 30), whose
 soldiers and villagers are still lent, now another palette —the one
 under the hero is drawn with blue hair where the original has orange—.
+
+### 2026-12-08, Hornero: merged, verified and delivered
+
+Merged and verified at the-advocate cd5eadd0, the ports e2d370b0: crate-test wally, just test (31), lint, test-game 1616 passed, the ports' build and boot 253 passed, ABL 665 passed. Delivered every game and ABL.
