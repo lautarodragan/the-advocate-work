@@ -2,8 +2,8 @@
 name: "data/ names its enums again"
 description: "The resolved view writes every enum as the number the binary stores, so a page's trigger reads 4 and a command 11110 in every port's data/; Ditto already has the names, and the reason for dropping them is gone"
 type: improvement
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 author: hornero
 agents: [Hornero]
 ---
@@ -86,3 +86,13 @@ What to decide: whether `data/` writes enums by name.
 
 From taro's search for Klennar's title; the measure above is a grep, not
 an audit.
+
+### 2026-12-09, Hornero: taro chose (a); the Rust readers looked at
+
+taro chose (a), on 2026-12-09, in the chat:
+
+> Vamos con (a).
+
+So the resolved view keeps every field and its default and writes enums by name, `{"Other": n}` for a value liblcf does not name.
+
+The five Rust places of the measure, looked at one by one: only one reads `data/`. `convert/src/convert.rs:80` reads the hand-written test pages and already takes a name or a number; `cartridge/src/cartridges.rs:674` reads a case file, already by name (`"Teleport"`); the two in `events/src/culprits.rs` write a report and a test of it. The one that reads `data/` is `named_songs` in `rm2k-snes-audio/src/stage.rs`, as plain JSON on purpose —its comment says why, since 05f27b7b—, and it is the trap of this change: under (a) its `as_i64` finds no code, it collects no song, and nothing fails loudly. It goes to Ditto's types, or compares by name, in the same change; and every other reader is looked for the same way, by what it would silently stop finding, not only by what would crash.
