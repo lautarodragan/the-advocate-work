@@ -2,10 +2,10 @@
 name: "ABL's events.py keeps constants and a function nobody reads"
 description: "Most of the command codes in ABL's tests/harness/events.py, and index_animations with its ANIMATIONS, have no reader since the event compiler went to Rust"
 type: refactor
-status: queued
-assignee: hornero
+status: doing
+assignee: mulita
 author: huron
-agents: [Hurón]
+agents: [Hurón, Mulita]
 ---
 
 Found by Hurón while moving the readers of `data/` to enum names
