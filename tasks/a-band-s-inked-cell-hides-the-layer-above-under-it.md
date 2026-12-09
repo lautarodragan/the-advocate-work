@@ -9,6 +9,7 @@ author: calandria
 agents: [Calandria]
 links:
   found-in: [a-title-the-vram-cannot-hold-is-not-drawn]
+  relates: [the-characters-show-in-front-of-a-band]
 ---
 
 Seen by Calandria on 2026-12-09 in Vampires Dawn's Klennar, map 6, with

@@ -9,6 +9,7 @@ agents: [calandria]
 author: calandria
 links:
   found-in: [a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2]
+  relates: [a-band-s-inked-cell-hides-the-layer-above-under-it]
 ---
 
 Seen by Calandria on 2026-12-08, on the-advocate's `calandria-band`, on
