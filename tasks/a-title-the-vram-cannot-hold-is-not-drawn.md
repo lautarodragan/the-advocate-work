@@ -3,12 +3,13 @@ name: "A title the VRAM cannot hold is not drawn"
 description: "Vampires Dawn's place titles on maps whose sprite bank has no room for them —Tranak, Klennar, Shannar, the earth shrine, the ice forest, and the ending's pictures— are left out, band or not"
 type: bug
 game: vampires-dawn
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [calandria]
 author: calandria
 links:
   found-in: [a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2]
+  found: [vampires-dawn-the-ending-s-pictures-are-not-drawn]
 ---
 
 Seen by Calandria on 2026-12-08, on the-advocate's `calandria-band`: the
@@ -78,3 +79,29 @@ How short each map is, alone, is not measured yet.
 Recommendation: measure first how short each map is alone; then (a) and
 (b), which reuse rules that exist already; (f) as its own task; and (e)
 only for what is still a few tiles short.
+
+### 2026-12-08, Hornero: taro's answer: (a) and (b)
+
+taro, on 2026-12-08:
+
+> Me agrada. Coincido con a+b. (e) opcional. (g) podría ser con una
+> fuente custom, similar a la original, pero diseñada para las
+> limitaciones. La del ShowMessage no funcionaría — en ese caso, prefiero
+> usar el sistema de ventanas custom y mostrar una ventana como la de
+> ShowMessage pero más chiquita, tal vez en el borde superior de la
+> pantalla, con un margen superior de 8 o 16px.
+
+So: first measure how short each map is with its title alone; then (a),
+dropping only what does not fit and the title last, and (b), the title
+taking sprite slots while it shows. (e) is optional, for a map a few
+tiles short. (g), if a title still does not fit: not the message's font,
+but a custom font like the original's, designed for the limits, in a
+small window of the custom window system, like ShowMessage's, at the top
+of the screen with a margin of 8 or 16 pixels. (f), the ending's
+pictures on map 249, goes to its own task.
+
+## Log
+
+### 2026-12-08, Hornero: to todo: (a) and (b)
+
+taro chose (a) and (b) on 2026-12-08, (e) optional and (g) as a small custom window as the fallback. To todo; no agent until asked.
