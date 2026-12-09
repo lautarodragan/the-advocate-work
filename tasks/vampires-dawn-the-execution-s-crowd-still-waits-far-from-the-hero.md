@@ -7,6 +7,8 @@ status: draft
 author: Calandria
 assignee: taro
 agents: [Calandria]
+links:
+  relates: [a-crowd-too-big-for-the-sprite-cache-takes-turns]
 ---
 
 What vampires-dawn-the-execution-s-crowd-vanishes-under-a-message left.
