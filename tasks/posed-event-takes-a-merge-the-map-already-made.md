@@ -45,3 +45,27 @@ pixels —what the event draws over the copy of its cell—, refusing a pose
 that has any pixel of a victim colour; the ground under the pose is the
 map's and would not count. Whether it is worth it, against losing event
 42 and the like from the background, is not clear.
+
+## Comments
+
+### 2026-12-08, Hornero: a question for taro: a switch a shade off, or a sprite
+
+**What to decide**: what is seen. On ABL's map 3, event 42 (a switch)
+drawn into the background comes out with 46 pixels one 5-bit step
+lighter than the sprite drew it, because the map already merges that
+grey and the check only compares which colours merge.
+
+**Options**:
+
+* (a) **leave it**: the switch drawn in the background, a shade off;
+* (b) **count the merges on the pose's own pixels**, refusing a pose with
+  any pixel of a merged colour: the switch stays a sprite, exact, and
+  costs what a sprite costs; other events of other maps would leave the
+  background the same way, how many not measured;
+* (c) measure (b) over the ports first —how many events it sends back to
+  sprites— and decide with the number.
+
+**Recommendation**: (c): the book's divergence "Still events drawn into
+the background" says a switch that changes its colours is not the same
+switch, so (b) is the rule as written, but its cost in sprites is not
+known.

@@ -229,6 +229,14 @@
     padding: .5rem .9rem;
   }
   #queue:not([hidden]) + #selection { border-top: 1px solid var(--line); }
+  /* A newer build is published: said in the bars, above the queue. */
+  #update p { margin: 0; padding: .5rem .9rem; text-align: center; }
+  #update:not([hidden]) ~ :not([hidden]) { border-top: 1px solid var(--line); }
+  /* "Load more", under the last task drawn. */
+  #more { display: block; margin: 1rem auto 4rem; }
+  #more[hidden] { display: none; }
+  #also-closed { display: block; margin: -3rem auto 4rem; }
+  #also-closed[hidden] { display: none; }
   #queue-list {
     list-style: none; margin: 0 auto; padding: .25rem 1rem .5rem; max-width: 56rem;
     max-height: 40vh; overflow-y: auto; font-size: .9rem;
@@ -290,6 +298,9 @@
 <input id="search" type="search" placeholder="Filter by text…" aria-label="Filter by text">
 
 <div id="bars">
+<div id="update" role="status" hidden>
+  <p>A newer version of this page is published. <button type="button" id="update-reload">Reload</button> —what waits in the queue stays.</p>
+</div>
 <div id="queue" role="region" aria-label="Pending changes" hidden>
   <ul id="queue-list" hidden></ul>
   <p id="queue-note" hidden></p>
@@ -346,7 +357,11 @@
 
   let tasks = null, sections = null;
   const byId = new Map();
-  const update = () => tasks ? apply() : pending();
+  const update = () => {
+    if (!tasks) return pending();
+    if (closed === 'no' && wantsClosed()) { pending(); loadClosed(); return; }
+    apply();
+  };
   for (const [nav, key] of rows) nav.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -378,7 +393,22 @@
   // alone. The counts depend only on the state, and are redone only when
   // it changes.
   let last = null, visible = [];
-  function apply() {
+  // The page shows the first PAGE tasks the filters let through, and
+  // "Load more" PAGE more each time (taro's, 2026-12-08): unhiding the
+  // hundreds of `done` or `all` at once is what made the page lag. The
+  // filters, the search and the counts still see every task; only what is
+  // drawn is cut. The build cuts the default state the same way.
+  const PAGE = 20;
+  let limit = PAGE;
+  // The button is after the tasks, below this script: looked up when
+  // apply() runs, which is after DOMContentLoaded.
+  let more = null, alsoClosed = null;
+  document.addEventListener('click', e => {
+    if (e.target.id === 'more') { limit += PAGE; apply(true); }
+    if (e.target.id === 'also-closed') loadClosed();
+  });
+  function apply(keep) {
+    if (!keep) limit = PAGE;
     const q = query();
     const was = last;
     last = {q, status, type, game, author, waiting};
@@ -396,11 +426,22 @@
         && (author === 'all' || (t.author || 'none') === author)
         && (!waiting || t.el.hasAttribute('data-waiting'))
         && (!q || (t.text ??= textOf(t.el)).includes(q));
+      if (ok) visible.push(t);
+      const drawn = ok && visible.length <= limit;
       // Only what changes is touched: a hidden that is set again still
       // costs the browser a look at the task.
-      if (t.el.hidden === ok) t.el.hidden = !ok;
-      if (ok) { shown.add(t.status); visible.push(t); }
+      if (t.el.hidden === drawn) t.el.hidden = !drawn;
+      if (drawn) shown.add(t.status);
     }
+    // A pass that only narrows looked at the last pass's matches alone;
+    // the ones it hid past the limit were not among them, so none is left
+    // drawn by mistake: every candidate went through the loop.
+    const left = visible.length - limit;
+    more ??= document.getElementById('more');
+    more.hidden = left <= 0;
+    if (left > 0) more.textContent = `Load ${Math.min(PAGE, left)} more (showing ${limit} of ${visible.length})`;
+    alsoClosed ??= document.getElementById('also-closed');
+    alsoClosed.hidden = !(q && closed === 'no');
     for (const s of sections) s.hidden = !shown.has(s.dataset.status);
     root.classList.remove('pending');
     const url = new URL(location);
@@ -570,8 +611,12 @@
 
   function openHash() {
     const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t && location.hash && closed === 'no') { loadClosed().then(openHash); return; }
     if (!t || !t.matches('details.task')) return;
     status = byId.get(t.id).status; type = 'all'; game = 'all'; author = 'all'; search.value = ''; apply();
+    // A task past the first page is drawn by loading pages up to it.
+    const at = visible.indexOf(byId.get(t.id));
+    if (at >= limit) { limit = Math.ceil((at + 1) / PAGE) * PAGE; apply(true); }
     t.open = true; t.scrollIntoView();
   }
 
@@ -631,20 +676,56 @@
     mark(id, on); showSelection();
   });
 
-  document.addEventListener('DOMContentLoaded', () => {
+  // What the filters ask of each task, read once from its attributes:
+  // the page's at DOMContentLoaded, and again when the closed ones arrive.
+  function index() {
     sections = [...document.querySelectorAll('#tasks section')];
-    // What the filters ask of each task, read once from its attributes.
-    tasks = [...document.querySelectorAll('details.task')].map(el => ({
+    tasks = [...document.querySelectorAll('details.task')].map(el => byId.get(el.id) || ({
       el, status: el.dataset.status, type: el.dataset.type, author: el.dataset.author,
       games: (el.dataset.game || '').split(' ').filter(Boolean),
     }));
     for (const t of tasks) byId.set(t.el.id, t);
-    const ids = new Set(tasks.map(t => t.el.id));
-    selected = selected.filter(id => ids.has(id));     // a task renamed or gone
+    // A task renamed or gone leaves the selection; one that may be among
+    // the closed ones stays until they are loaded.
+    if (closed === 'loaded') { const ids = new Set(byId.keys()); selected = selected.filter(id => ids.has(id)); }
     for (const id of selected) mark(id, true);
     showSelection();
+  }
+
+  // The closed tasks —`done` and `cancelled`, most of the page's weight—
+  // are not in the page (taro's, 2026-12-08): the build writes them to
+  // `closed.html`, fetched only on an intentional act —choosing one of
+  // their states or `all`, the "search them too" button, a link to one of
+  // them—. Until then the search and the counts see the open tasks alone.
+  // `closed`: 'no' | 'loading' | 'loaded'.
+  let closed = document.querySelector('meta[name="tasks-closed"]') ? 'no' : 'loaded';
+  async function loadClosed() {
+    if (closed !== 'no') return;
+    closed = 'loading';
+    root.classList.add('pending');
+    try {
+      const r = await fetch('closed.html', {cache: 'no-cache'});
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById('tasks').insertAdjacentHTML('beforeend', await r.text());
+      closed = 'loaded';
+      index();
+      document.dispatchEvent(new Event('closed-loaded'));
+    } catch (e) {
+      closed = 'no';
+      root.classList.remove('pending');
+      return;
+    }
+    apply();
+  }
+  const wantsClosed = () => !waiting && ['done', 'cancelled', 'all'].includes(status);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    index();
     // A search the browser restored on a reload counts as one typed.
-    if (root.classList.contains('pending') || search.value.trim()) apply();
+    // Always: the build drew the default state's first page, and only
+    // apply() knows how many more there are, for the button. A URL that
+    // asks for a closed state is as intentional as the click.
+    if (closed === 'no' && wantsClosed()) loadClosed(); else apply();
     reveal();
     openHash();
     window.addEventListener('hashchange', openHash);
@@ -654,6 +735,8 @@
 <main id="tasks">
 <!-- TASKS -->
 </main>
+<button type="button" id="more" hidden></button>
+<button type="button" id="also-closed" hidden>Search the done and cancelled tasks too</button>
 <script>
   // Writing back (task `the-tasks-page-writes-back`): with a fine-grained
   // GitHub token for this repo alone, pasted once, taro changes a task's
@@ -708,7 +791,8 @@
     queue = queue.filter(c => {
       if (c.saved && built >= Date.parse(c.saved.date)) return false;
       const t = byId.get(c.task);
-      if (!t) return false;
+      // A closed task not loaded yet keeps its changes; a task gone drops them.
+      if (!t) return closed !== 'loaded';
       return c.kind === 'entry' || c.value !== published(t, c.kind) || 'conflict' in c;
     });
     persist();
@@ -1072,13 +1156,43 @@
     prune();
     const moved = new Set();
     for (const id of new Set(queue.map(c => c.task))) {
-      const t = byId.get(id), was = t.status;
+      const t = byId.get(id);
+      if (!t) continue;                  // a closed task not loaded yet
+      const was = t.status;
       render(t);
       if (t.status !== was) moved.add(t);
     }
     if (moved.size) apply();
     showQueue();
   });
+  // The queue's changes to closed tasks, once those arrive.
+  document.addEventListener('closed-loaded', () => {
+    for (const id of new Set(queue.map(c => c.task))) if (byId.has(id)) render(byId.get(id));
+  });
+</script>
+<script>
+  // A newer build published (taro's, 2026-12-08): the build writes
+  // `version.json` next to the page with the commit it was built from, and
+  // the page asks for it —a few bytes, not the page— every two minutes and
+  // whenever its tab comes back into view. When the commit differs, the
+  // bars say so; reloading keeps the queue, which lives in localStorage.
+  (() => {
+    const [mine] = (document.querySelector('meta[name="tasks-commit"]')?.content || '').split(' ');
+    const banner = document.getElementById('update');
+    if (!mine || !banner) return;
+    document.getElementById('update-reload').addEventListener('click', () => location.reload());
+    async function check() {
+      if (!banner.hidden || document.hidden) return;
+      try {
+        const r = await fetch('version.json', {cache: 'no-store'});
+        if (!r.ok) return;
+        const {commit} = await r.json();
+        if (commit && commit !== mine) banner.hidden = false;
+      } catch {}
+    }
+    setInterval(check, 120000);
+    document.addEventListener('visibilitychange', check);
+  })();
 </script>
 </body>
 </html>

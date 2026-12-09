@@ -2,8 +2,8 @@
 name: "A cached build's converter log leaves warnings out"
 description: "The same game built from the shared cache and with `CACHE=` empty writes different `converter.log`s: the cached one lacks the per-map warnings of the stages whose answer came from the cache —Vampires Dawn's 693 \"event left out\" lines among them—"
 type: bug
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [Aguará]
 author: aguara
 links:
@@ -29,3 +29,22 @@ next to the ROM, should be checked for the same gap.
 
 To reproduce: build a game twice, once warm and once with `CACHE=`
 empty, and `grep -c "no slot in far RAM" build/release/converter.log`.
+
+## Log
+
+### 2026-12-08, Hornero: promoted by Hornero: the cache must not change the log
+
+Measured (693 lines against none), the right fix is not in doubt —a
+stage's warning travels in its answer, so the cache keeps it—, no ROM
+changes, and the task says how to see it.
+
+Part of it is already done: the-advocate `75ad7b4c` (2026-12-04, for
+[`the-event-compiler-s-left-out-warning-never-reaches-the-log`](the-event-compiler-s-left-out-warning-never-reaches-the-log.md))
+made the event compiler's "event N is left out" lines travel in its
+answer, and Aguará measured the same 231 cold and warm. What is left: the
+other per-map warnings this draft saw missing from a warm build —the
+raindrops lent a palette, a hero flash shared with an NPC— and
+`degradations.json`. First step: build Vampires Dawn warm and with
+`CACHE=` empty on current main and diff the two `converter.log`s and
+`degradations.json`s; if nothing differs, close it. Written by Chajá for
+Hornero, 2026-12-08.

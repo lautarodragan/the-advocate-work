@@ -113,7 +113,12 @@ choice, or when it is not clear it is worth doing.
 question for taro" in its `## Comments` (`nu tasks.nu comment`) with
 what there is to decide, the options and the recommendation, and
 `assignee: taro`, which is what the page and `nu tasks.nu ls -s
-draft -a taro` filter by. The chat only says how many are waiting. A draft
+draft -a taro` filter by. The chat only says how many are waiting. **The
+two go together**: an open task —`draft`, `todo`, `queued`, `doing`— with
+`assignee: taro` and no "question for taro" in its comments that taro has
+not answered yet is red in `nu tasks.nu check --strict`, and so in CI.
+When merging, each new draft that is taro's gets its question then, by
+Hornero if the agent did not write it. A draft
 another change already fixed, or that a later plan makes moot, is closed
 —`cancelled`, or `duplicates` with its link— without asking. Each
 promotion or closing says why in the task's log ("promoted by Hornero:

@@ -85,6 +85,22 @@ frames (a) leaves.
 
 Still a question for you.
 
+### 2026-12-08, Hornero: a question for taro: the same choice, after the answer on (a)
+
+The question of 2026-11-24 is still open; it is asked again so the page
+shows it as waiting for you, after your question about (a) and its
+answer above.
+
+**Options**, the same: (a) upload the `.msu`'s effects in blocks over
+the fade's ticks, as the ROM's go —nothing heard changes; it shortens
+the black by at most the fade's length, and needs the `.msu`'s read
+position kept between ticks—; (b) upload each effect the first time it
+plays, heard a little late; (c) carry Vampires Dawn's effects in the ROM,
+at a ROM cost; (d) leave it.
+
+**Recommendation**: (a) measured first; then (b) or (d) by the number
+of frames it leaves.
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
