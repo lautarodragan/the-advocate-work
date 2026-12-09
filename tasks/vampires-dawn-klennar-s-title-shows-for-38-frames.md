@@ -168,3 +168,13 @@ which the window opens or closes; and the hardware, where only the face's
 channel had written CGRAM in HBlank before. Not changed: the title still
 appears at transparency 67 —its rows take some 20 frames to go up— and the
 cut at 76 is the one the band's task asked about.
+
+### 2026-12-09, Calandria: verified again after Carpintero's merge
+
+`main` moved while the suites ran: Carpintero's debug screen went to FAR4,
+the band's bank too. Merged into `calandria-fade` (the-advocate 37a802bf,
+docs 2187ce6) and run again with the merge's tools: `just test` 31
+passed, `just lint` green, `just test-game` 1627 passed, 52 skipped, 1
+xfailed; the ports' `just build` all built, `just boot` 253 passed; ABL's
+`just tests` 665 passed, 2 skipped, `abl.sfc` 44a34156. Vampires Dawn's
+FAR4 has 15,680 B left.
