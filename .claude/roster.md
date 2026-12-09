@@ -120,7 +120,13 @@ same thing before, start from there and do not measure it again.
   what was seen, in which game, at which commit and how to reproduce it
   —see this repo's README—, and, when it can be seen, a capture of it in
   `tasks/images/<draft>/`, shown in the draft, so taro tells it apart at a
-  glance. And if it shows while playing a port, a line in
+  glance. **If what to do about it is taro's to decide** —it changes what
+  is seen or heard, it has a cost to choose; AGENTS.md, "Hornero decides
+  the drafts"—, write the question yourself with `nu tasks.nu comment
+  <draft> <your name> "a question for taro"`: the options and your
+  recommendation, and `assignee: taro`. A question left in the draft's
+  body or log reaches nobody, and `check --strict` is red for a draft
+  assigned to taro without one. And if it shows while playing a port, a line in
   "Known issues" of its page in the book, `src/ports/<game>/README.md`,
   told from what is seen. A finding that only stays in your task or in
   your report is lost. A task you open on your own —a draft, a finding—

@@ -371,8 +371,39 @@ def "main check" [
     print $"($authorless | length) tasks."
   }
 
-  let bad = ($authorless | length) + (check_relations $tasks) + (check_prose_links $tasks $status $docs)
+  let bad = ($authorless | length) + (check_relations $tasks) + (check_prose_links $tasks $status $docs) + (check_questions $tasks)
   if $strict and $bad > 0 { exit 1 }
+}
+
+# The open tasks waiting on taro without a question for them. A task in
+# `draft`, `todo`, `queued` or `doing` with `assignee: taro` is one taro
+# has to answer, so its `## Comments` has to hold an entry titled "a
+# question for taro" —`nu tasks.nu comment`— that no later entry of
+# taro's answers. A question written in the log, or an assignee changed
+# with no question, is what the page cannot show taro (2026-12-08: a
+# draft's question sat in its opening log entry, and 14 tasks were
+# assigned to taro with none). `testing` is left out: there taro tests.
+def check_questions [tasks: list] {
+  let found = $tasks
+    | where { |t| $t.status in [draft todo queued doing] and (($t.assignee? | default "" | normalize) == "taro") }
+    | where { |t|
+      let lines = $t.raw | lines
+      let at = $lines | enumerate | where item == "## Comments" | get -o 0.index
+      if $at == null { return true }
+      let heads = $lines | skip ($at + 1) | take while { $in != "## Log" }
+        | parse --regex '^### \d{4}-\d{2}-\d{2}, (?<who>[^:]+):\s*(?<what>.*)$'
+        | each { |h| {who: ($h.who | normalize), question: (($h.what | normalize) =~ 'question for taro')} }
+      let last_q = $heads | enumerate | where { |e| $e.item.who != "taro" and $e.item.question } | get -o index | default [] | last
+      if $last_q == null { return true }
+      $heads | skip ($last_q + 1) | any { |h| $h.who == "taro" }
+    }
+  if ($found | is-not-empty) {
+    print ''
+    print $"(ansi yellow)Assigned to taro with no open question in ## Comments:(ansi reset)"
+    $found | sort-by status file | each { |t| print $"  (ansi green)($t.status)(ansi reset) ($t.file | path basename)" }
+    print $"($found | length) tasks. A question goes with `nu tasks.nu comment <task> <who> \"a question for taro\"`; a task with nothing for taro goes back to its assignee."
+  }
+  $found | length
 }
 
 # The typed links of every task, whatever its state: a relation that is not
@@ -604,6 +635,9 @@ def "main log" [
   let head = $"### (date now | format date '%Y-%m-%d'), ($who): ($title)"
   let entry = if $text == "" { $head } else { $"($head)\n\n($text)" }
   $"($raw)\n\n($entry)\n" | save --raw --force $file
+  # Said every time on purpose: a question for taro written here does not
+  # reach the page as one (see `check_questions`).
+  print "log: what happened goes here; a question for taro goes in ## Comments, with `nu tasks.nu comment <task> <who> \"a question for taro\"`."
 }
 
 # A task's text with a `## Log` heading: as it is if it has one; else
