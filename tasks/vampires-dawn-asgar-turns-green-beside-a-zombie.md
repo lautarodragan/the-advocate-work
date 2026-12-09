@@ -89,3 +89,7 @@ taro chose (b) on 2026-12-08: the baked translucent decorations share their pale
 ### 2026-12-08, Hornero: taken for Cardón
 
 Taken for Cardón, who found the window lights' opaque beams with the decorations' baking. From the-advocate a26b0ebf (the band of BG2 merged, its verification still running: Hornero says if it turns red), the ports 70aa5ee7, the docs 1c2ca0e.
+
+### 2026-12-08, Hornero: maps 220 and 221 captured
+
+Captures of maps 220 and 221, before and after, for taro: /shared/captures/2026-12-08-asgar-green-lights-220-221/.
