@@ -2,10 +2,10 @@
 name: "data/ names its enums again"
 description: "The resolved view writes every enum as the number the binary stores, so a page's trigger reads 4 and a command 11110 in every port's data/; Ditto already has the names, and the reason for dropping them is gone"
 type: improvement
-status: todo
-assignee: hornero
+status: doing
+assignee: huron
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Hurón]
 ---
 
 taro looked in Vampires Dawn's `data/maps/Map0006.json` for the
