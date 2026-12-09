@@ -34,6 +34,29 @@ Two things are seen:
 Captures: /shared/captures/2026-12-08-vd-sprite-slots/
 (`execution-scaffold-before.png`, `execution-scaffold-after.png`).
 
+## Comments
+
+### 2026-12-08, Hornero: a question for taro: measure from the camera?
+
+Calandria's opening entry asked it in the log, where the page does not
+show it as a question; here it is.
+
+Today, with the sprite cache full, the furthest **from the hero** wait.
+During the execution the camera is on the scaffold and Asgar is off the
+picture, so a villager at the foot of the scaffold (event 96, 11 cells)
+waits while one by the houses (event 83, 8 cells) is drawn.
+
+- **(a) Measure from the camera's centre** instead of the hero. It
+  follows the picture: the same as today while the camera follows the
+  hero, and different while it is panned.
+- **(b) Leave it.**
+- **(c) Fold it into
+  [`a-crowd-too-big-for-the-sprite-cache-takes-turns`](a-crowd-too-big-for-the-sprite-cache-takes-turns.md)**:
+  the fixed group and the turns measured from the camera's centre.
+
+Recommendation: (a) inside (c). The camera's centre is what is seen, and
+it is the same point as the hero whenever the camera follows him.
+
 ## Log
 
 ### 2026-12-08, Calandria: opened
