@@ -325,3 +325,9 @@ pictures to bands. Zounds, Desert Nightmare and Dooms 2 were not built.
 Branches: the-advocate `calandria-band` (`b9888690`, `90da73c4`,
 `8d03f33c`, `40bb4d8d`), the book `calandria-band` (`4326f1e`,
 `cd3011a`); the ports untouched. `main` had not moved in either.
+
+### 2026-12-08, Calandria: the bat's red door: a band's slot wrote a sprite palette
+
+Merged with the-advocate's local main a26b0ebf (Hornero's merge of the band and a rustfmt over it). The ports' `test_vampires_dawn_bat_tileset` failed on it: the right door of map 56 red after the bat's swap. `pic_slot_palette` built a sprite palette for a band's slot from its `PIC_PAL`, a background palette with `PIC_BAND` in it, and the castle's title, shown at 100 on arrival, put its reds over the door's. `7599150a` leaves a band's slot alone there, as `pic_oam` and `pic_blend` do. The test is red with the local tools before it and green after.
+
+Run with the merge's tools installed in `.local-tools`: `just lint` (rustfmt and clippy clean, Goombario green), the whole test game (1616 passed, its goldens unchanged by the fix), the ports' `just boot` (252 passed). Vampires Dawn's map 56 retaken on both cores, equal at 15 bits, in `/shared/captures/2026-12-08-the-band-of-bg2/`: my first captures had the red door too.
