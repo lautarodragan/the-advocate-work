@@ -178,3 +178,7 @@ passed, `just lint` green, `just test-game` 1627 passed, 52 skipped, 1
 xfailed; the ports' `just build` all built, `just boot` 253 passed; ABL's
 `just tests` 665 passed, 2 skipped, `abl.sfc` 44a34156. Vampires Dawn's
 FAR4 has 15,680 B left.
+
+### 2026-12-09, Hornero: merged and delivered
+
+Merged into main (the-advocate 83a9a55b, docs ec82d1de) by Hornero. Verified on the merged tree with the merge's advocate installed: just test, 31 passed; just lint; just test-game, 1627 passed, 52 skipped, 1 xfailed; the ports' just build and just boot, 253 passed; ABL's just tests, 665 passed, 2 skipped. Delivered to /shared/builds/ for every game, and ABL's. Not covered: Mednafen and the console, where taro plays.
