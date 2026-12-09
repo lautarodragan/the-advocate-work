@@ -815,20 +815,29 @@ def "main html" [
   # filter in the URL: the first state with any task, every type, game and
   # author. The rest is in the page, hidden, for the script to show.
   let default = $states | get -o 0 | default "all"
-  let html = $states | each { |s|
+  # The closed states go to `closed.html`, which the page fetches only on
+  # an intentional act (see `loadClosed` in `site/index.html`): they are
+  # most of its weight.
+  let closed_states = [done cancelled]
+  let section = { |s|
     let shown = $default in [$s all]
     # Only the first page of the default state is drawn, as the script's
     # PAGE in `site/index.html` cuts it: its "Load more" shows the rest.
     let items = $tasks | where status == $s | sort-by name | sort-by --reverse { |t| if ($t.changed | is-empty) { 0 } else { $t.changed | into datetime | into int } } | enumerate | each { |e| $e.item | task_html $index ($shown and $e.index < 20) } | str join "\n"
     $"<section data-status=\"($s | escape)\"(if $shown { '' } else { ' hidden' })>\n<h2>($s | escape)</h2>\n($items)\n</section>"
-  } | str join "\n"
+  }
+  let open_states = $states | where { $in not-in $closed_states }
+  let html = $open_states | each { |s| do $section $s } | str join "\n"
+  let closed_html = $states | where { $in in $closed_states } | each { |s| do $section $s } | str join "\n"
 
+  let closed_meta = if ($closed_html | is-empty) { "" } else { '<meta name="tasks-closed" content="closed.html">' }
   let page = open --raw ($root | path join site index.html)
     | str replace '<!-- FILTERS -->' ($tasks | filters_html $states $default)
     | str replace '<!-- TASKS -->' $html
-    | str replace '<!-- COMMIT -->' $"<meta name=\"tasks-commit\" content=\"(git -C $root log -1 --format='%H %cI' | str trim)\">"
+    | str replace '<!-- COMMIT -->' $"<meta name=\"tasks-commit\" content=\"(git -C $root log -1 --format='%H %cI' | str trim)\">($closed_meta)"
   mkdir ($root | path join $out)
   $page | save --force ($root | path join $out index.html)
+  $closed_html | save --force ($root | path join $out closed.html)
   # What the published page asks for to know a newer build is out: the
   # same commit as its `tasks-commit` meta (see the last script of
   # `site/index.html`).
