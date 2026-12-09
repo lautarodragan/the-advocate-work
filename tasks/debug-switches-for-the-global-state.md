@@ -8,6 +8,7 @@ author: taro
 agents: [Tijereta]
 links:
   found: [the-far-code-banks-are-nearly-full]
+  relates: [the-debug-screen-shows-the-map-s-name-and-id]
 ---
 
 Opened by Hornero on 2026-11-17, at the-advocate `ed8d8590` and the ports
