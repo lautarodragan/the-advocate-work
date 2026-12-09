@@ -3,8 +3,8 @@ name: "The battle model is played only by its own tests"
 description: "With the battle's JSON questions gone, rm2k-snes-battle's simulate.rs —the battle played with the console's rules, some 2,700 lines— and field.rs are reached only by the crate's tests; only the constants screen.rs reads are the converter's"
 type: refactor
 game: advocate
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [calandria]
 author: calandria
 links:
@@ -51,3 +51,25 @@ and `states.rs` the converter calls through the model: those would be
 retargeted, not dropped. It was left out of the task above because it is
 several thousand lines more than the task named. Nothing a ROM carries
 depends on it.
+
+## Log
+
+### 2026-12-08, Hornero: promoted by Hornero: taro already chose
+
+What it asks was answered before it was asked: taro, on 2026-11-24 in
+[`battle-tests-without-simulate`](battle-tests-without-simulate.md):
+
+> [the name] Something about simulate going away, because we are testing
+> implementation details; the random part is secondary.
+
+and, of dead code reached only by tests, on 2026-11-27 in
+[`the-screens-reference-drawing-has-no-caller`](the-screens-reference-drawing-has-no-caller.md):
+
+> If it is plain dead code, I suppose we can delete it and that is it
+
+So the model goes: `simulate.rs` and `field.rs` with the crate's tests
+that only play them, the constants `screen.rs` reads moved next to it,
+and the tests that also cover the converter's `attributes.rs` and
+`states.rs` retargeted, not dropped. Its net, as for that deletion: no
+dead-code warnings, the-advocate's suites, and every port's ROMs byte
+for byte equal to `main`'s. Written by Chajá for Hornero, 2026-12-08.

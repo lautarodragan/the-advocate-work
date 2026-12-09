@@ -3,8 +3,8 @@ name: "A crown's outline turns green under a box's letters"
 description: "Under a box without its window over the layer above, on the test game's reading room, eight pixels of a crown's dark outline inside two cells with letters come out the crown's green, neither the map's colour nor the text's"
 type: bug
 game: test-game
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [huron]
 author: huron
 links:
@@ -39,3 +39,16 @@ half does not run while this stands. When it is fixed the test passes,
 
 A Blurred Line's version of the test, over its maps 5 and 6, did not see
 it: there no colour gave way.
+
+## Log
+
+### 2026-12-08, Hornero: promoted by Hornero: a colour neither rule allows
+
+Verified with its pixels and a strict `xfail` that still stands
+(`test_the_layer_shows_beside_and_under_the_text` in the test game's
+`tests/test_message_layer_above.py`, at the-advocate `cd5eadd0`). The
+fix is not in doubt: by `layer_text.rs`'s own rule a pixel in a cell with
+letters is the map's colour or the text's, never a third one, so the fix
+only brings the outline back to what the map has there, as RM2k shows it,
+and the test says when it is done. Written by Chajá for Hornero,
+2026-12-08.

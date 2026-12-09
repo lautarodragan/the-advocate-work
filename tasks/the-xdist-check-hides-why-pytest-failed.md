@@ -8,7 +8,7 @@ agents: [Calandria]
 author: hornero
 links:
   found-in: [one-advocate-command]
-  duplicated-by: [a-fresh-checkout-s-just-tests-asks-for-xdist]
+  duplicated-by: [a-fresh-checkout-s-just-tests-asks-for-xdist, a-fresh-port-worktree-s-just-tests-says-xdist-is-missing]
 ---
 
 Seen by Hornero on 2026-11-25, verifying step 4 of

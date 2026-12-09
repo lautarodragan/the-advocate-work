@@ -41,6 +41,25 @@ frame—, and it would delay the first picture by up to a frame.
 **What there is to decide**: whether that frame is worth a frame of
 delay at boot, which is what is seen.
 
+## Comments
+
+### 2026-12-08, Hornero: a question for taro: one torn frame at boot, or one frame later
+
+**What to decide**: what Cardón's draft leaves open. A cartridge with no
+title turns the screen on wherever the beam is, so its first frame shows
+the first map from some line down and black above, for a sixtieth of a
+second (ABL never shows it: its first map is black).
+
+**Options**:
+
+* (a) **wait for the vblank before turning the screen on**: no torn
+  frame, the first picture up to a frame later, and the test game's
+  `test_msu_twins.py` can compare that frame too;
+* (b) **leave it**.
+
+**Recommendation**: (a): a frame at power-on is not felt, a torn frame
+can be seen, and it lets the test cover every frame.
+
 ## Log
 
 ### 2026-11-29, Cardón: opened

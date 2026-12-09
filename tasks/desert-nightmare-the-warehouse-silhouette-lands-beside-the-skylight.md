@@ -3,7 +3,7 @@ name: "Desert Nightmare: the warehouse's silhouette comes down beside the skylig
 description: "On map 28 the silhouette before the monster's battle is drawn since 2026-12-05, but some twenty pixels left of and above the skylight RPG_RT puts it on: the console scales a screen picture four fifths across, and on a map of one screen RM2k's screen is the map"
 type: bug
 status: todo
-assignee: taro
+assignee: hornero
 agents: [Aguará]
 author: aguara
 game: desert-nightmare
@@ -75,3 +75,12 @@ row 1 RPG_RT, row 2 the console before the silhouette was drawn
 (the-advocate `7441553b`), row 3 after (`2d9bb4c5`), row 4 where 2 and 3
 differ; matched by eye, not to the tick. The console's own frames were
 left out: whoever fixes this captures them from their main.
+
+### 2026-12-08, Hornero: back to Hornero: nothing to ask taro yet
+
+Promoted to `todo` on 2026-12-05, but its `assignee` stayed taro, so it
+read as waiting on them. It waits for an agent; the first step, by its
+own text, is measuring which pictures over the eight games the rule would
+move. If the rule then has to tell menus from scenery, that choice of
+looks goes back to taro as a question in its comments. Written by Chajá
+for Hornero, 2026-12-08.

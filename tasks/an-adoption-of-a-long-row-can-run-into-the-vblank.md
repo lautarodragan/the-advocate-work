@@ -43,3 +43,26 @@ made its "back from body" 11, one more than
 `test_menu_equipment_frames_drawing.py` allows in both; a check at 205
 after resolving did not catch the items' case. Lowering `TL_LAST_STEP` to
 160 made the items' pace a little worse.
+
+## Comments
+
+### 2026-12-08, Hornero: a question for taro: is two frames now and then on the lists worth chasing
+
+**What to decide**: whether to work on it at all. Nothing on screen
+shows it: some scrolling steps of the items' and skills' lists take two
+frames more than others (on the skills, two in a hundred while holding
+down), and a one-frame press could be lost in them.
+
+**Options**:
+
+* (a) **checks against what each step costs** —the rows written, the
+  inked columns— before choosing and before adopting, as the draft
+  proposes: the fixed checks tried cost frames elsewhere (the
+  equipment's "choose body" to 7, "back from body" to 11) and broke
+  `test_menu_equipment_frames_drawing.py`, so it is measuring work with
+  no promise;
+* (b) **leave it**, closed, with the measurements kept here.
+
+**Recommendation**: (b), or a `wishlist`: it is invisible, rare, and
+every fixed attempt made something visible worse. Unless a lost press is
+something you have felt while playing.
