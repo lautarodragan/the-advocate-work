@@ -229,6 +229,12 @@
     padding: .5rem .9rem;
   }
   #queue:not([hidden]) + #selection { border-top: 1px solid var(--line); }
+  /* A newer build is published: said in the bars, above the queue. */
+  #update p { margin: 0; padding: .5rem .9rem; text-align: center; }
+  #update:not([hidden]) ~ :not([hidden]) { border-top: 1px solid var(--line); }
+  /* "Load more", under the last task drawn. */
+  #more { display: block; margin: 1rem auto 4rem; }
+  #more[hidden] { display: none; }
   #queue-list {
     list-style: none; margin: 0 auto; padding: .25rem 1rem .5rem; max-width: 56rem;
     max-height: 40vh; overflow-y: auto; font-size: .9rem;
@@ -290,6 +296,9 @@
 <input id="search" type="search" placeholder="Filter by text…" aria-label="Filter by text">
 
 <div id="bars">
+<div id="update" role="status" hidden>
+  <p>A newer version of this page is published. <button type="button" id="update-reload">Reload</button> —what waits in the queue stays.</p>
+</div>
 <div id="queue" role="region" aria-label="Pending changes" hidden>
   <ul id="queue-list" hidden></ul>
   <p id="queue-note" hidden></p>
@@ -378,7 +387,19 @@
   // alone. The counts depend only on the state, and are redone only when
   // it changes.
   let last = null, visible = [];
-  function apply() {
+  // The page shows the first PAGE tasks the filters let through, and
+  // "Load more" PAGE more each time (taro's, 2026-12-08): unhiding the
+  // hundreds of `done` or `all` at once is what made the page lag. The
+  // filters, the search and the counts still see every task; only what is
+  // drawn is cut. The build cuts the default state the same way.
+  const PAGE = 20;
+  let limit = PAGE;
+  // The button is after the tasks, below this script: looked up when
+  // apply() runs, which is after DOMContentLoaded.
+  let more = null;
+  document.addEventListener('click', e => { if (e.target.id === 'more') { limit += PAGE; apply(true); } });
+  function apply(keep) {
+    if (!keep) limit = PAGE;
     const q = query();
     const was = last;
     last = {q, status, type, game, author, waiting};
@@ -396,11 +417,20 @@
         && (author === 'all' || (t.author || 'none') === author)
         && (!waiting || t.el.hasAttribute('data-waiting'))
         && (!q || (t.text ??= textOf(t.el)).includes(q));
+      if (ok) visible.push(t);
+      const drawn = ok && visible.length <= limit;
       // Only what changes is touched: a hidden that is set again still
       // costs the browser a look at the task.
-      if (t.el.hidden === ok) t.el.hidden = !ok;
-      if (ok) { shown.add(t.status); visible.push(t); }
+      if (t.el.hidden === drawn) t.el.hidden = !drawn;
+      if (drawn) shown.add(t.status);
     }
+    // A pass that only narrows looked at the last pass's matches alone;
+    // the ones it hid past the limit were not among them, so none is left
+    // drawn by mistake: every candidate went through the loop.
+    const left = visible.length - limit;
+    more ??= document.getElementById('more');
+    more.hidden = left <= 0;
+    if (left > 0) more.textContent = `Load ${Math.min(PAGE, left)} more (showing ${limit} of ${visible.length})`;
     for (const s of sections) s.hidden = !shown.has(s.dataset.status);
     root.classList.remove('pending');
     const url = new URL(location);
@@ -572,6 +602,9 @@
     const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!t || !t.matches('details.task')) return;
     status = byId.get(t.id).status; type = 'all'; game = 'all'; author = 'all'; search.value = ''; apply();
+    // A task past the first page is drawn by loading pages up to it.
+    const at = visible.indexOf(byId.get(t.id));
+    if (at >= limit) { limit = Math.ceil((at + 1) / PAGE) * PAGE; apply(true); }
     t.open = true; t.scrollIntoView();
   }
 
@@ -644,7 +677,9 @@
     for (const id of selected) mark(id, true);
     showSelection();
     // A search the browser restored on a reload counts as one typed.
-    if (root.classList.contains('pending') || search.value.trim()) apply();
+    // Always: the build drew the default state's first page, and only
+    // apply() knows how many more there are, for the button.
+    apply();
     reveal();
     openHash();
     window.addEventListener('hashchange', openHash);
@@ -654,6 +689,7 @@
 <main id="tasks">
 <!-- TASKS -->
 </main>
+<button type="button" id="more" hidden></button>
 <script>
   // Writing back (task `the-tasks-page-writes-back`): with a fine-grained
   // GitHub token for this repo alone, pasted once, taro changes a task's
@@ -1079,6 +1115,30 @@
     if (moved.size) apply();
     showQueue();
   });
+</script>
+<script>
+  // A newer build published (taro's, 2026-12-08): the build writes
+  // `version.json` next to the page with the commit it was built from, and
+  // the page asks for it —a few bytes, not the page— every two minutes and
+  // whenever its tab comes back into view. When the commit differs, the
+  // bars say so; reloading keeps the queue, which lives in localStorage.
+  (() => {
+    const [mine] = (document.querySelector('meta[name="tasks-commit"]')?.content || '').split(' ');
+    const banner = document.getElementById('update');
+    if (!mine || !banner) return;
+    document.getElementById('update-reload').addEventListener('click', () => location.reload());
+    async function check() {
+      if (!banner.hidden || document.hidden) return;
+      try {
+        const r = await fetch('version.json', {cache: 'no-store'});
+        if (!r.ok) return;
+        const {commit} = await r.json();
+        if (commit && commit !== mine) banner.hidden = false;
+      } catch {}
+    }
+    setInterval(check, 120000);
+    document.addEventListener('visibilitychange', check);
+  })();
 </script>
 </body>
 </html>

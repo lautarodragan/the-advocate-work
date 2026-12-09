@@ -817,7 +817,9 @@ def "main html" [
   let default = $states | get -o 0 | default "all"
   let html = $states | each { |s|
     let shown = $default in [$s all]
-    let items = $tasks | where status == $s | sort-by name | sort-by --reverse { |t| if ($t.changed | is-empty) { 0 } else { $t.changed | into datetime | into int } } | each { task_html $index $shown } | str join "\n"
+    # Only the first page of the default state is drawn, as the script's
+    # PAGE in `site/index.html` cuts it: its "Load more" shows the rest.
+    let items = $tasks | where status == $s | sort-by name | sort-by --reverse { |t| if ($t.changed | is-empty) { 0 } else { $t.changed | into datetime | into int } } | enumerate | each { |e| $e.item | task_html $index ($shown and $e.index < 20) } | str join "\n"
     $"<section data-status=\"($s | escape)\"(if $shown { '' } else { ' hidden' })>\n<h2>($s | escape)</h2>\n($items)\n</section>"
   } | str join "\n"
 
@@ -827,6 +829,11 @@ def "main html" [
     | str replace '<!-- COMMIT -->' $"<meta name=\"tasks-commit\" content=\"(git -C $root log -1 --format='%H %cI' | str trim)\">"
   mkdir ($root | path join $out)
   $page | save --force ($root | path join $out index.html)
+  # What the published page asks for to know a newer build is out: the
+  # same commit as its `tasks-commit` meta (see the last script of
+  # `site/index.html`).
+  let head = git -C $root log -1 --format='%H %cI' | str trim | split row ' '
+  {commit: $head.0, date: $head.1} | to json | save --force ($root | path join $out version.json)
   # The page's icon, which `index.html` names next to it.
   cp ($root | path join site favicon.png) ($root | path join $out favicon.png)
   # The tasks' images, at the same path relative to the page as to the
