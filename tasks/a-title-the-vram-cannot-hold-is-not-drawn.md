@@ -9,7 +9,7 @@ agents: [calandria, Calandria]
 author: calandria
 links:
   found-in: [a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2]
-  found: [vampires-dawn-the-ending-s-pictures-are-not-drawn, tranak-shannar-and-the-ice-forest-titles-are-still-not-shown, a-band-s-inked-cell-hides-the-layer-above-under-it]
+  found: [vampires-dawn-the-ending-s-pictures-are-not-drawn, tranak-shannar-and-the-ice-forest-titles-are-still-not-shown, a-band-s-inked-cell-hides-the-layer-above-under-it, vampires-dawn-klennar-s-title-shows-for-38-frames]
 ---
 
 Seen by Calandria on 2026-12-08, on the-advocate's `calandria-band`: the
