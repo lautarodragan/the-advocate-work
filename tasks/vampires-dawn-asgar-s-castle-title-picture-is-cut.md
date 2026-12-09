@@ -3,7 +3,7 @@ name: "Vampires Dawn: the 'Asgar's Castle' picture is cut"
 description: "On Eingang Schloss (map 56) EV0017's picture saying ASGAR'S CASTLE shows with pieces missing: it is drawn as objects, and the line is full"
 type: bug
 game: vampires-dawn
-status: queued
+status: testing
 author: taro
 assignee: taro
 agents: [Calandria]
@@ -141,3 +141,7 @@ Captures in `/shared/captures/2026-12-07-vd-object-layer/`: the title on its ful
 ### 2026-12-08, Hornero: taro's choice: (d) and (g)
 
 taro chose (d) and (g) on 2026-12-08: the band of BG2, with the converter routing each picture. It waits for that feature, its own task, which Calandria takes now.
+
+### 2026-12-08, Hornero: to testing with the band
+
+The band of BG2 is merged and verified (the-advocate 3a0a62a5: test-game 1616 passed, the ports' boot 252, ABL 665): the title shows whole on map 56 beside Asgar's box. To testing with it.
