@@ -41,3 +41,27 @@ calls it —or on every map, if it is parallel or autostart—, so the
 simplest right answer counts the actors it puts first as possible leaders
 on every map, which costs each map a palette per actor; following which
 maps call it is cheaper and more work.
+
+## Comments
+
+### 2026-12-08, Hornero: a question for taro: who can lead where, when a common event changes the party
+
+**What to decide**: the members' half is not in doubt —the converter
+sweeps the common events' `ChangePartyMembers` too, as `has_sandstorm`
+already does—. The leaders' half has a cost to choose: each possible
+leader on a map is one more palette that map loads.
+
+**Options**:
+
+* (a) **every actor a common event puts first counts as a possible leader
+  on every map**: simple and always right, and costs every map of the
+  game a palette per such actor —for a game with many, maps that are
+  tight on palettes lose something else—;
+* (b) **follow which maps call each common event** (and every map for a
+  parallel or autostart one, whose switch can be on anywhere): only the
+  maps that can run it pay, more converter work;
+* (c) (a) now, (b) when a game is seen paying for it.
+
+**Recommendation**: (b). It costs only converter code, nothing at run
+time and no palette a map does not need; (a) is the kind of cost the
+tightest maps notice, and no port needs this today but the test game.

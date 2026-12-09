@@ -2,8 +2,8 @@
 name: "Vampires Dawn: the world keeps its ChipSet when the hero is a bat"
 description: "The bat's ChipSet is a variant of each castle map since 2026-11-23, but the converter refuses it on the world, map 1, because its grid does not fit in WRAM: since the grid can stay in the cartridge, that reason no longer holds"
 type: bug
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [cardon]
 author: cardon
 links:
@@ -40,3 +40,15 @@ stopped by what it flies over in RM2k.
 fit behind an empty grid —`ram > BEHIND_ROOM`, as `convert.rs` does for
 leaving a map out—, and add the world to the bat's test, which already
 names it among the maps with the swap.
+
+## Log
+
+### 2026-12-08, Hornero: promoted by Hornero: the reason for refusing no longer holds
+
+The build's warning shows it, and the check is still
+`cell_bytes(...).is_none()` in `take` (`rm2k-snes/convert/src/variants.rs`,
+the-advocate `cd5eadd0`). The fix is the task's own —refuse only when
+the joined block table does not fit behind an empty grid, as
+`convert.rs` does—, it changes nothing played today, and once the bat
+compiles it moves towards RM2k with nothing to choose. Written by Chajá
+for Hornero, 2026-12-08.

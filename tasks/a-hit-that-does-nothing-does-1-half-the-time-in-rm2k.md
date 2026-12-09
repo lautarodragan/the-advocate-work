@@ -4,7 +4,7 @@ description: "In the legacy RM2k 2000 a normal attack or a skill whose effect co
 type: bug
 game: advocate
 status: draft
-assignee: taro
+assignee: hornero
 agents: [cardon]
 author: cardon
 links:
@@ -42,3 +42,20 @@ half the time; on the console, always 0.
 every battle golden whose seed passes through such a hit—, and the
 model's, unless it is gone by then
 ([`battle-tests-without-simulate`](battle-tests-without-simulate.md)).
+
+## Log
+
+### 2026-12-08, Hornero: not taro's: to confirm under Wine first
+
+Nothing in it is taro's to choose: if the original does 1 HP on such
+hits, the console rolls on 0 as RM2k does, with nothing to choose, and
+the battle goldens it moves move towards RM2k. But it is read from
+easyrpg's code, not seen: it stays a draft until someone runs the
+draft's Wine check (Kersh against the Junkbot of
+`battle-114-attributes`, a dozen turns). Seen, it meets the four
+conditions and goes to `todo`; not seen, it is closed. The battle tests
+no longer depend on it (`harness/rules.py` allows 0 or 1, per
+[`battle-tests-without-simulate`](battle-tests-without-simulate.md)), and
+the model's half goes with
+[`the-battle-model-is-played-only-by-its-tests`](the-battle-model-is-played-only-by-its-tests.md).
+Written by Chajá for Hornero, 2026-12-08.

@@ -3,7 +3,7 @@ name: "apply_tint takes three to five frames on some of ABL's maps"
 description: "On 21 of ABL's maps one application of the screen tint costs 700 to 1300 lines of the line profiler, against 100 to 300 on the rest; a tint set at once loses three to five frames there, and a fade loses them on every step"
 type: bug
 status: todo
-assignee: taro
+assignee: hornero
 agents: [Calandria]
 author: calandria
 links:
@@ -40,3 +40,9 @@ the debug screen's lag count standing on map 41.
 ### 2026-12-05, Hornero: promoted to todo
 
 Measured with the line profiler; making apply_tint cheaper changes nothing seen, and the fades of the TintScreen task pay it on every step.
+
+### 2026-12-08, Hornero: back to Hornero: nothing to ask taro
+
+Promoted to `todo` on 2026-12-05 —making `apply_tint` cheaper changes
+nothing seen—, but its `assignee` stayed taro, so it read as waiting on
+them. It waits for an agent. Written by Chajá for Hornero, 2026-12-08.

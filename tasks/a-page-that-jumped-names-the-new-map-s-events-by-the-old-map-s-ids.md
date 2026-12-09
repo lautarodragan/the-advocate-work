@@ -2,8 +2,8 @@
 name: "A page that jumped to another map names that map's events by the old map's ids"
 description: "After a Teleport to another map, a page that goes on there and names an event —MoveEvent, ControlVars of a character, ChangeEventLocation, FlashSprite— reaches the event that has that id's index on the map the page came from, not the event with that id on the new one, as RM2k does"
 type: bug
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 agents: [tijereta]
 author: tijereta
 links:
@@ -39,3 +39,13 @@ cartridge, translate ids against the destination's table, which the
 compiler knows as it knows `ctx.jump`. It changes no game that compiles
 today, by the comment's own account; the test game's case could then
 name the Mover itself, as RM2k's would.
+
+## Log
+
+### 2026-12-08, Hornero: promoted by Hornero: towards RM2k, nothing to choose
+
+Reproduced in the test game with the case the draft gives; the fix is
+not in doubt (ids after a `Teleport` translated against the
+destination's table) and changes no game that compiles today, by
+`MapEvents::after_jump`'s own comment, still so at the-advocate
+`cd5eadd0`. Written by Chajá for Hornero, 2026-12-08.
