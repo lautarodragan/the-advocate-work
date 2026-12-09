@@ -3,8 +3,8 @@ name: "Vampires Dawn: Asgar turns green beside a zombie"
 description: "On Inneres Schloß (map 50) Asgar and the zombie EV0023 share sprite palette 6, so Asgar is drawn in the zombie's greens; the window lights take palettes 1-4"
 type: feature
 game: vampires-dawn
-status: doing
-assignee: Cardón
+status: testing
+assignee: taro
 author: taro
 agents: [Cardón]
 ---
@@ -250,3 +250,49 @@ drawings yielding Dooms 2 does not take the second split, and
 `drawable_npcs` now refuses a second split that leaves without a palette
 anyone the first one gave one. Why the second split dropped it I did not
 find; the guard holds whatever it is.
+
+### 2026-12-08, Cardón: verified, and to testing
+
+#### A correction to the count above
+
+The table above lists the maps where the second split joins palettes.
+Three more take it without any join, because the still drawings fit into
+the characters' palettes once they come last: Vampires Dawn's Shannar,
+15 (`blacksmith:6` no longer lent, 6 → 5), and 150 (4 → 3), and Sunset
+over Imdahl's map 3 (16 → 15). So it is **thirteen maps of Vampires Dawn
+and one of Sunset**; the other ports do not change.
+
+#### Verified, with the branch's tools (`just install-local .local-tools advocate`)
+
+- `cargo test -p wally` and `cargo clippy -p wally --all-targets`:
+  green, clean. `lending.rs`'s new case was red before the change.
+- `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`: 1616 passed, 52 skipped,
+  1 xfailed.
+- the-advocate's `just test`: 31 passed.
+- ABL's `just tests`: 665 passed, 2 skipped; `abl.sfc` sha256 `a46c3a8b…`.
+- Vampires Dawn built; its tests (`pytest -k vampires_dawn`): green but
+  `test_vampires_dawn_bat_tileset.py`, the band's known red, which
+  Calandria's fix on main (3a0a62a5, merged into the branch) addresses.
+  Two goldens of Shannar changed, in their own commit
+  (`vampires-dawn-shade-shannar`, 126 pixels; `…-hero-on-shannar-s-road`,
+  92 among the chickens): the blacksmith in its own palette and the other
+  lent sprites a step off in a few pixels.
+- A new test, `tests/test_vampires_dawn_lights_yield.py`: Asgar and
+  Alaine on map 50 with switches 425 and 426, both cores. It was red
+  without its golden; the converter before the change draws 518 of its
+  pixels differently. Golden in its own commit.
+- Sunset over Imdahl rebuilt; its tests: 5 passed.
+
+After merging main (Calandria's band fix, `runtime/picture_far.s`) the
+suites were not run again on the merged tree.
+
+Captures, before / after / forced to two / forced to one, both cores
+(identical at 15 bits): `/shared/captures/2026-12-08-asgar-green-lights/`.
+
+The book: the divergence "Translucent events end up opaque" and the
+optimization's entry say it (the-advocate-docs `cardon-light-palettes`).
+
+#### To merge
+
+the-advocate `cardon-light-palettes`, the ports `cardon-light-palettes`,
+the-advocate-docs `cardon-light-palettes`. Reinstall `advocate`.
