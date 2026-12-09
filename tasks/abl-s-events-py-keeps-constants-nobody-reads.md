@@ -2,7 +2,7 @@
 name: "ABL's events.py keeps constants and a function nobody reads"
 description: "Most of the command codes in ABL's tests/harness/events.py, and index_animations with its ANIMATIONS, have no reader since the event compiler went to Rust"
 type: refactor
-status: todo
+status: queued
 assignee: hornero
 author: huron
 agents: [Hurón]
@@ -43,3 +43,7 @@ none is left a number.
 ### 2026-12-09, Hornero: promoted to todo
 
 Promoted by Hornero: verified by grep in the draft, code debt, nothing seen or heard changes, and the task says what to do.
+
+### 2026-12-09, Hornero: queued
+
+Queued by Hornero at taro's ask. It waits for Hurón's enums (data-names-its-enums-again) to land on the ports' main —merged, its chain running—, since that change rewrote the same events.py; then an agent takes it from that main.
