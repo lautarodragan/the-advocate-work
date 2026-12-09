@@ -3,13 +3,13 @@ name: "A title the VRAM cannot hold is not drawn"
 description: "Vampires Dawn's place titles on maps whose sprite bank has no room for them —Tranak, Klennar, Shannar, the earth shrine, the ice forest, and the ending's pictures— are left out, band or not"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: Calandria
+status: testing
+assignee: taro
 agents: [calandria, Calandria]
 author: calandria
 links:
   found-in: [a-picture-too-wide-for-the-objects-shows-as-a-band-of-bg2]
-  found: [vampires-dawn-the-ending-s-pictures-are-not-drawn]
+  found: [vampires-dawn-the-ending-s-pictures-are-not-drawn, tranak-shannar-and-the-ice-forest-titles-are-still-not-shown, a-band-s-inked-cell-hides-the-layer-above-under-it]
 ---
 
 Seen by Calandria on 2026-12-08, on the-advocate's `calandria-band`: the
@@ -153,3 +153,74 @@ What decides each one:
   would need the general rounds of
   [`a-map-s-small-pictures-go-in-all-or-none`](a-map-s-small-pictures-go-in-all-or-none.md),
   after its windows).
+
+### 2026-12-09, Calandria: done: two titles rescued, three still out
+
+On the-advocate's `calandria-titles` (from cd5eadd0, main not moved since)
+and the book's `calandria-titles` (from 4745c2a). The ports did not change.
+
+the-advocate, in order:
+
+- `b914dbaa`: a band's palette goes past every palette the map's cells
+  use, not only past its colours counted, and never 0 or 1 on a map with
+  shades. Found here, a birth defect of bands: Adeleine's palettes repeat
+  colours, so the count fell short. The first lend drew the ice forest's
+  trunks red, and clobbered palette 6 off screen in Shannar.
+- `97965c2a`, **(a)**: Wally tries the titles alone before none, and the
+  pictures beside a fusion the map does anyway. Neither takes a band past
+  BG2's reach (`bands_reached`).
+- `4cfc1446`, **(b)**: a title the bank cannot hold borrows the cache's
+  slots while it shows (`pictures::lend`, `cache_lend` and `lend_*` in
+  band.s). Test game: the pageant, map 74, `test_pageant.py`. Seen red
+  with the tools from before the change (the banner "aren't drawn here",
+  no band), green after.
+- `495fbbec`: the pageant's golden.
+
+The six maps, in VD's `converter.log` and on screen:
+
+| map | title | how |
+|---|---|---|
+| 6 | klennar | lent 6 of 17 slots; the `Valnar` pictures stay out |
+| 239 | klennar | lent 6 of 17 slots |
+| 321 | erdeschrein | fits beside the fusion its background does anyway, with `totenk` |
+| 126 | Tranak | out: fits alone only at tile 192 in "+above", past BG2's 256; no cache to lend |
+| 150 | shannar | out: lend fits, but its cells use palettes 2–6 and shades take 0–1 |
+| 399 | eiswald | out: the same as 150 |
+
+The three still out, with options and a question for taro:
+[`tranak-shannar-and-the-ice-forest-titles-are-still-not-shown`](tranak-shannar-and-the-ice-forest-titles-are-still-not-shown.md).
+Seen while capturing:
+[`a-band-s-inked-cell-hides-the-layer-above-under-it`](a-band-s-inked-cell-hides-the-layer-above-under-it.md),
+a black strip of roof under Klennar's "NAR". (g) was not built: it is an
+option in the new draft. (e) was not needed for any of the six.
+
+Captures on both cores, equal at 15 bits:
+`/shared/captures/2026-12-09-vampires-dawn-titles/`.
+
+Run, with the branch's tools in `.local-tools`:
+
+- `just lint`;
+- `cargo test` of convert, wally and mapdata;
+- `just test`;
+- `just test-game`: 1620 passed, 52 skipped, 1 xfailed;
+- the ports' `just build`: all eight build;
+- ABL's `just tests`: 665 passed, 2 skipped;
+- the ports' `just boot`: see the next entry.
+
+Not covered by a test: the lend's `lend_reload` after a battle, the menu
+or a big picture. The pageant does not open any of them while the banner
+is up.
+
+### 2026-12-09, Calandria: the ports' boot, and Klennar's bend
+
+The ports' `just boot`, first run: `test_vampires_dawn_klennar_blood.py`'s
+bend was red on both cores. Klennar's title now fades in over the bend
+and covers the hero the test looks at. The ports' `calandria-titles`
+(from e2d370b0, main not moved since):
+
+- `e7882e87`: the test waits for the title to come and go before
+  looking.
+- `75613bdf`: its golden, its own commit. The same frame, darker,
+  because Klennar's night tint has settled by then. Equal on both cores.
+
+The second run: 253 passed.
