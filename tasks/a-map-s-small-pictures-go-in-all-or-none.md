@@ -80,3 +80,12 @@ link this draft as blocked by that inventory.
 ### 2026-12-08, Hornero: to todo
 
 Promoted by Hornero: taro chose (b).
+
+### 2026-12-09, Calandria: titles only: done in the titles' task
+
+`a-title-the-vram-cannot-hold-is-not-drawn` did this task's (a) for one kind
+of picture only: a map's place titles, the pictures that go as bands of
+BG2, are tried alone before none (`picture_title` in Wally, the-advocate
+`97965c2a` on `calandria-titles`). The same commit tries the pictures
+beside a fusion the map does anyway. Dropping any other picture, round by
+round, is still this task's.
