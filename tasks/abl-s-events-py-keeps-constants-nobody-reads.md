@@ -2,7 +2,7 @@
 name: "ABL's events.py keeps constants and a function nobody reads"
 description: "Most of the command codes in ABL's tests/harness/events.py, and index_animations with its ANIMATIONS, have no reader since the event compiler went to Rust"
 type: refactor
-status: draft
+status: todo
 assignee: hornero
 author: huron
 agents: [Hurón]
@@ -39,3 +39,7 @@ what is seen or heard.
 
 While renaming the codes to liblcf's names, which these got too so that
 none is left a number.
+
+### 2026-12-09, Hornero: promoted to todo
+
+Promoted by Hornero: verified by grep in the draft, code debt, nothing seen or heard changes, and the task says what to do.
