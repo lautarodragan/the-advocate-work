@@ -113,3 +113,43 @@ taro, 2026-12-08: queue the measure. It waits for Cardón's light palettes, merg
 ### 2026-12-08, Hornero: taken for Calandria
 
 Taken for Calandria from the-advocate cd5eadd0, the ports e2d370b0, the docs 4745c2a (Cardón's light palettes merged and verified).
+
+### 2026-12-08, Calandria: the measure, before code
+
+Measured on Vampires Dawn with the-advocate `cd5eadd0` plus a scratch
+instrumentation (not committed): Wally printing, for each map's picture
+branch, the bank as plain and as a cache with and without the pictures,
+and the converter asking Wally again for each map with only the title,
+the title plus each other picture, and the others without the title.
+"Slots" are the cache's 32x32 blocks, 16 tiles each.
+
+| map | title, tiles | the bank without pictures | with the title alone | with the title plus |
+|---|---|---|---|---|
+| 6 `klennar` | 83 | cache of 17, 12 on screen at most; 384 of 384, the battle box at 320 | a cache of 9 for 12: refused, people would wait | any `Valnar`: 121, out; the five `Valnar` alone, out too |
+| 126 `Tranak` | 110 | plain, 17 slots, 384 of 384, the box at 320 | **fits**: a cache of 9 for 4 | one `Valnar`: 148, fits (cache of 5 for 4); all five: 260, out |
+| 150 `shannar` | 84 | cache of 13 for 14 (already one waits), 252 of 256, no battle box | a cache of 5 for 14: refused | — |
+| 239 `klennar` | 83 | cache of 17 for 13, 384 of 384, the box at 320 | a cache of 9 for 13: refused | — |
+| 321 `erdeschrein` | 93 | plain, 128 tiles; its background is 401 tiles, fused to 383 | 256 tiles: fits the "+above" layout's 384 **once the background is fused** | `totenk`: 109, the same |
+| 399 `eiswald` | 59 | cache of 9 for 8, 256 of 256, the box at 192 | a cache of 5 for 8: refused | `totenk`: 75, out; any `Valnar`: 97, out |
+
+What decides each one:
+
+* **126: (a) alone rescues it.** The five `Valnar` pictures are shown
+  together by one command list (the gate guards' scene: five pictures
+  stacked at 20 to 100), so they go or stay as a group: without them the
+  title fits, with nobody waiting.
+* **321: neither (a) nor (b), but the order of Wally's steps.** It drops
+  the pictures before it fuses the background, and the conversion
+  without them fuses the same 17 tiles anyway: fused first, the title and
+  `totenk` fit with room to spare. The fusion is "the very last" step
+  because it changes what is seen; here it is spent either way.
+* **6, 150, 239 and 399 need (b).** Each title alone takes 4 to 8 of the
+  cache's slots for good, and the cache would then have fewer slots than
+  people on screen. Borrowed only while the title shows —6 slots for
+  `klennar` and `shannar`, 4 for `eiswald`, packed by 16 tiles— the cache
+  keeps them the rest of the time.
+* **The `Valnar` pictures on 6 and 399 stay out** whatever is done: they
+  do not fit even without the title, and they are not a title (they
+  would need the general rounds of
+  [`a-map-s-small-pictures-go-in-all-or-none`](a-map-s-small-pictures-go-in-all-or-none.md),
+  after its windows).
