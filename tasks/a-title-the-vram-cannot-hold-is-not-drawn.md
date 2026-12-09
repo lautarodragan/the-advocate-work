@@ -224,3 +224,7 @@ and covers the hero the test looks at. The ports' `calandria-titles`
   because Klennar's night tint has settled by then. Equal on both cores.
 
 The second run: 253 passed.
+
+### 2026-12-09, Hornero: merged and delivered
+
+Merged into main (the-advocate 26d8ca1d, ports 8ffd8581, docs 9f8e6a5) by Hornero, with one fix of its own: the guard on game names (tests/test_no_game_names.py) had no exception for map 74, whose throng wears EasyRPG's People3, as map 73's does (26d8ca1d). Verified on the merged tree with the merge's advocate installed: crate tests of wally, convert and mapdata; just test, 31 passed; just lint; just test-game, 1620 passed, 52 skipped, 1 xfailed; the ports' just build and just boot, 253 passed; ABL's just tests, 665 passed, 2 skipped. Delivered to /shared/builds/ for every game, and ABL's.
