@@ -4,7 +4,7 @@ description: "Vampires Dawn's place titles on maps whose sprite bank has no room
 type: bug
 game: vampires-dawn
 status: draft
-assignee: hornero
+assignee: taro
 agents: [calandria]
 author: calandria
 links:
@@ -30,3 +30,51 @@ the objects already had.
 
 To see it: `build/release/converter.log` of Vampires Dawn, the "aren't
 drawn" lines of those maps.
+
+## Comments
+
+### 2026-12-08, Hornero: a question for taro: ways to rescue them
+
+taro asked on 2026-12-08 what options there are. What the converter log
+says today (`build/release/converter.log`, the-advocate 3a0a62a5):
+
+| map | left out | tiles |
+|---|---|---|
+| 6 | Valnar1-5, klennar | 233 |
+| 126 | Valnar1-5, Tranak | 260 |
+| 150 | shannar | 84 |
+| 239 | klennar | 83 |
+| 249 | ende41-ende47 | 852 |
+| 321 | erdeschrein, totenk | 109 |
+| 399 | eiswald, Valnar1-5, totenk | 225 |
+
+On three maps the title falls with the `Valnar` pictures: a map's small
+pictures go in all or none
+([`a-map-s-small-pictures-go-in-all-or-none`](a-map-s-small-pictures-go-in-all-or-none.md)).
+How short each map is, alone, is not measured yet.
+
+- **(a) Not all or none.** Drop only what does not fit, the title last:
+  on maps 6, 126 and 399 the title may fit without the `Valnar`
+  pictures. This is that task's (a), for these maps.
+- **(b) Borrow sprite slots while the title shows.** The sprite cache
+  already decides who waits when it is full (the furthest from the
+  hero). A title, a few seconds on arrival, takes slots like a
+  character, and the furthest wait meanwhile. No VRAM is lost for good.
+- **(c) Borrow other VRAM while it shows**: the battle animations' 64
+  tiles when none plays, or the window's tiles when no message is up.
+  Each is a case to give back, and the castle shows that a message can
+  come with a title.
+- **(d) Load it with the map, with the screen off**, into the layer
+  above's bank, and take it back when it goes. That is the first plan in
+  the band's task: each map must be measured for room.
+- **(e) Fewer tiles**: merge near-identical cells, at the cost of a few
+  pixels of the letters.
+- **(f) The ending (map 249) is not a title**: seven pictures, 852 tiles,
+  more like the big pictures (mode 1, the map hidden). It is a task of
+  its own.
+- **(g) The name in the font**, inside the band: costs no VRAM, but
+  loses the art. A last resort.
+
+Recommendation: measure first how short each map is alone; then (a) and
+(b), which reuse rules that exist already; (f) as its own task; and (e)
+only for what is still a few tiles short.
