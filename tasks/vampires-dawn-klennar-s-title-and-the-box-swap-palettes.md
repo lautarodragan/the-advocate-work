@@ -64,3 +64,15 @@ taro reported it with the frames in /shared/bug-reports-etc/vampires-dawn/klenna
 ### 2026-12-09, Hornero: taken for Calandria
 
 taro asked for it on 2026-12-09; taken for Calandria.
+
+### 2026-12-09, Calandria: started: worktrees and the reading of the frames
+
+Worktrees `calandria-swap` in the-advocate (from 83a9a55b), the ports
+(b6b5ee71) and the docs (ec82d1d). Read from the code, before measuring:
+`flush_video` runs in the main loop after `wait_vblank`, so on a frame the
+main loop overran nothing of the vblank runs, and the HDMA draws with the
+table it had. Palette 0 at the top of such a frame is what the gap's lines
+left at the bottom of the last one: the lower one's colours, the window's
+—the title drawn in them—. Every write that makes the swap work but the
+table's is the CPU's in the vblank (`share_vblank`'s `band_colours`), so a
+frame without it is wrong. To measure: whether the wrong frames are those.
