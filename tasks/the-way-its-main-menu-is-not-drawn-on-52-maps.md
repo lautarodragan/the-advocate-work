@@ -1,0 +1,48 @@
+---
+name: "The Way: its main menu is not drawn on 52 maps"
+description: "The game's own main menu is five pictures picked with the arrows (common event 135); on 52 of its 53 maps the sprites have no room for them besides the map's own, and the menu opens unseen"
+type: bug
+status: draft
+author: tijereta
+assignee: taro
+links:
+  found-in: [the-way-ported]
+---
+
+Seen by Tijereta on 2026-12-10, in `converter.log` of the-way's
+`release`, with the-advocate `c7e52759` (branch `tijereta-the-way`) and
+the ports' branch `tijereta-the-way`. Not played up to it.
+
+**What the game does**: the menu is its own. Common event 134,
+"CALL MAIN MENU", is parallel and turns switch 322 on. Common event 135,
+"CHOICE MAIN MENU", autostarts on it, shows five pictures
+(`MainMenuBladeArtPic`, `MainMenuAurasPic`, `MainMenuNotchesPic`,
+`MainMenuStatPic`, `MainMenuLinksPic`), and reads the arrows with
+`KeyInputProc`: each direction calls the screen of that picture. Other
+common events draw the screens behind it with more pictures —the
+`number0`–`number9` digits, `MenuSword1Slasher`, `BarB0`…—.
+
+**What the port does**: on 52 maps the converter says `WARNING, the
+common events' pictures "MainMenuBladeArtPic, …" aren't drawn here: the
+map has no room for them besides its own`. The menu's page runs, but
+nothing of it is seen. It is the same case as The Frozen World's B menu,
+[`frozen-world-the-b-menu-is-blind-on-the-maps-without-room`](frozen-world-the-b-menu-is-blind-on-the-maps-without-room.md),
+which taro had redone as a `ShowChoice` in the port's
+`patches/manual/commonevents/`.
+
+**Reproduce**: `just build` in `the-way/`, and `grep "common events'
+pictures" build/release/converter.log`.
+
+## Comments
+
+### 2026-12-10, Tijereta: a question for taro
+
+The Way's own main menu is five pictures picked with the arrows, and on 52 of its 53 maps the sprites have no room for them, so it opens unseen. The Frozen World had the same problem, and you chose to redo its menu as a `ShowChoice` on every map. Which way here?
+
+1. **The same as Frozen World**: common event 135 redone in `patches/manual/commonevents/` as a `ShowChoice` of its five entries ("Blade Arts / Auras / Sword Notches / Stats / Links"). Each entry calls what its arrow calls. Every map gets the same menu, drawn with the message window.
+2. **Room for the pictures**: make the menu's pictures fit, by taking the map's sprites off while it is open. That is tool work, and it is not measured.
+3. **Left as it is**: the menu is not seen.
+
+I recommend **1**, for the same reason as Frozen World's: it works on every map, and the pictures are only how the entries look.
+
+## Log

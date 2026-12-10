@@ -3,9 +3,9 @@ name: "A picture zoomed under a pixel stops the build"
 description: "A ShowPicture whose zoom leaves the picture less than a pixel high or wide on the console is an error that stops the build, where RM2k draws nothing; The Way's opening shows three at 1% and one at 6%"
 type: bug
 game: the-way
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-way-ported]
@@ -45,3 +45,11 @@ and `start_map = 21` to see the rest build.
 ### 2026-12-10, Hornero: promoted and taken for Tijereta
 
 Promoted by Hornero: reproduced by Tijereta with its case and its line, and RM2k draws nothing there, so the fix is not in doubt and goes towards RM2k. It blocks the build taro asked for; taken for Tijereta.
+
+### 2026-12-10, Tijereta: fixed: under a pixel draws nothing
+
+the-advocate `55225832` on `tijereta-the-way`. `convert_shown` in `rm2k-snes/images/src/show_picture.rs`, its zoomed path, and `background::convert` both answer one transparent pixel where the picture lands, instead of an `Err`. The rest of the pipeline takes it as any picture. The plain path at 100% (`show_picture::convert`) is not touched: a picture one pixel wide at 100% can still round to zero there, and nothing has met that.
+
+Test `zoomed_under_a_pixel_it_draws_nothing`, in both modules, with the two cases of The Way (458x60 at 1%, 24x32 at 6%). It was shown red first: both failed on the old `Err`. `just crate-test images` is green.
+
+It does not reach the runtime, so there is no test-game case. What the three logos look like now, never grown, is the draft [`the-way-pictures-that-grow-are-not-drawn`](the-way-pictures-that-grow-are-not-drawn.md).
