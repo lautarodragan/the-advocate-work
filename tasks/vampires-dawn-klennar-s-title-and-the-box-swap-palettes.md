@@ -3,8 +3,8 @@ name: "Vampires Dawn: Klennar's title and the box swap palettes"
 description: "With the title and Valnar's box up together, one or the other is drawn in the other's palette 0: on the box's first frame, every other frame through the lightning, and on the box's name once the title goes"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Calandria]
 links:
@@ -160,3 +160,35 @@ frame, its face in its own colours; the name in colour 2 after the
 title. Before, on the same path: 2 frames of a red box, 1 of the title
 wrong at the opening, 20 of the title wrong in the lightning, and the
 name black from the title's going on.
+
+### 2026-12-09, Calandria: verified; to testing
+
+Branches: `calandria-swap` in the-advocate (6a30f7af) and in the docs
+(3735fa7); the ports' is `main` as it was, nothing of mine there. `main`
+did not move in any repo while I worked. When merging: `just install
+advocate` (only the runtime changed).
+
+After the fix, two more commits the whole runs caught: ed9591d8,
+`test_hub.py`'s list of the cases the harness injects gets `storm`; and
+6a30f7af, Goombario's `pull-branch` on `band_with_window`'s branch on the
+pulled `SHARE_CH5`, which is on purpose and now says so (a comment, every
+ROM the same).
+
+Run with the branch's tools (`install-local .local-tools advocate`):
+`just test` 31 passed; `just test-game` 1636 passed, 52 skipped, 1
+xfailed, and `test_hub.py` red until ed9591d8, then 150 passed on its
+own; `test_storm.py` 8 passed, red before; `just lint` green after
+6a30f7af; the ports' `just build` and `just boot`, 253 passed; ABL's
+`just tests` 665 passed, 2 skipped, `abl.sfc` b9d4224c. Vampires Dawn
+`vampires-dawn.sfc` df6b9206, bank 1 still 49 B: the new code is FAR4's.
+Played into Klennar frame by frame on both cores, as in the entry above.
+
+Not covered by any test: a box at the top or in the middle beside a
+band in palette 0 —the same table, the face's entries before the
+band's—; a band coming while a box is up; a frame the main loop overran,
+where the HDMA runs last frame's table, right if that one was; the
+console, where only the emulators were looked at. Not looked at: a band
+in a palette of its own beside a box with a face, whose opening could
+show the face's square in the map's colours on one frame for the same
+reason as case 1 —its channels are live when `msg_hdma_build` rewrites
+the tables— but no port shows one and I did not measure it.
