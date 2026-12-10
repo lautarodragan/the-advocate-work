@@ -192,3 +192,7 @@ in a palette of its own beside a box with a face, whose opening could
 show the face's square in the map's colours on one frame for the same
 reason as case 1 —its channels are live when `msg_hdma_build` rewrites
 the tables— but no port shows one and I did not measure it.
+
+### 2026-12-09, Hornero: merged
+
+Merged on the-advocate 801ccf5b, ports 15739ec3, docs bd430a4, together with the other's branch. Verified on the merged tree: just test 31, crate-test rules and wally, just lint, test game 1653 passed 52 skipped 1 xfailed, ports build and boot 254, ABL 665 passed 2 skipped. The test game's hub conflict (maps 76 and 77) resolved keeping both, Map0001 regenerated; rules' test reformatted by rustfmt, which lint-rust asked for.

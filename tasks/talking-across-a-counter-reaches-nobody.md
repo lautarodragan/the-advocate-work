@@ -102,3 +102,7 @@ With the branch's tools (`just install-local .local-tools advocate` in the-advoc
 **What to install when merging**: `advocate` (the runtime and Wally both change). Branches: `mulita-counter` in the-advocate (c4a5b3a2, a6c5f12a, 5ae581b1), the ports (e05e5850) and the book (6d45073).
 
 **Not covered by any test**: the loop on a looping map at a seam —it does not fold there, as `front_cell` does not; the wrap task left the action key across a seam out—, and a counter under a cartridge whose grid stays in the cartridge (`rom_grids`, `cell_ptr`'s other path): `counter_cell` goes through `cell_ptr`, which takes it, but no test stands at a counter on such a map. A counter drawn below the hero cannot be swapped by `TileSubstitution` on the console, as no baked upper tile can; that is the old limit, not this change's.
+
+### 2026-12-09, Hornero: merged
+
+Merged on the-advocate 801ccf5b, ports 15739ec3, docs bd430a4, together with the other's branch. Verified on the merged tree: just test 31, crate-test rules and wally, just lint, test game 1653 passed 52 skipped 1 xfailed, ports build and boot 254, ABL 665 passed 2 skipped. The test game's hub conflict (maps 76 and 77) resolved keeping both, Map0001 regenerated; rules' test reformatted by rustfmt, which lint-rust asked for.
