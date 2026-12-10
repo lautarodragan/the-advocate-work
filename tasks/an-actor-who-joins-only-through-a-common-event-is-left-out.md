@@ -2,8 +2,8 @@
 name: "An actor who joins only through a common event is left out"
 description: "The converter sweeps the maps' pages for ChangePartyMembers to know who can be in the party and who can lead, and not the common events': an actor only a common event adds has no name in the battle's band and walks undrawn when it leads"
 type: bug
-status: doing
-assignee: chaja
+status: testing
+assignee: taro
 agents: [chaja, Chajá]
 author: chaja
 links:
@@ -169,3 +169,35 @@ a `ChangePartyMembers`.
 * the test game, every cartridge (with this branch's data, old tools
   against new): Rook as member and leader, 16 to 32 B of far RAM and some
   2 KB of the gaps each; no bank.
+
+### 2026-12-10, Chajá: Verified; to testing
+
+What was run, with this branch's tools (`just install-local .local-tools
+advocate`; on merging, `just install advocate`):
+
+* `cargo test -p rm2k-snes-convert` (110 passed), `cargo clippy -p
+  rm2k-snes-convert --all-targets -D warnings`, `cargo fmt --all --check`;
+  `just test` (31 passed);
+* the test game, `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`, snes9x and
+  bsnes: 1659 passed, 52 skipped, 1 xfailed, before merging main; after
+  merging main (`7a820049`, Carpintero's face change), rebuilt and
+  `test_joins_by_a_common_event.py`, `test_boxes_in_a_row.py` and
+  `test_party_handed_over.py`, 8 passed;
+* ABL's suite, `just tests` in the ports: 665 passed, 2 skipped; the
+  ports' `just build` and `just boot`: every game builds, 254 passed. The
+  ports are not touched: their branch has no commits.
+
+Captures, before and after with the difference: `/shared/captures/
+2026-12-10-actor-joining-through-a-common-event/`. New golden:
+`joins-by-a-common-event-band` (`b33d41f4`).
+
+**Not covered**: no test game case for a parallel or autostart common
+event that changes the party, nor for a loop of calls —both are the
+converter's unit tests only—; Vampires Dawn's summons named in the band,
+which no case of that port shows; a call the event compiler skips (a
+common event that does not compile where it is called) is still followed,
+so its actors can lead in the list without leading on the console —one
+more row, never one less—; and the troop pages' `ChangePartyMembers`, and
+the common events they call, still count for no leader (ABL's Lerle
+shapes are added only there; whether that shows on screen is not
+measured here).
