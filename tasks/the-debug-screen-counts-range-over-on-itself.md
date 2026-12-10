@@ -59,3 +59,19 @@ taro, through Hornero, which maps of Vampires Dawn:
 > map 4 (Valnars Haus) is where they measured 4 range over every 4 frames with the debug screen up; map 6 (Klennar) is where it climbs constantly with the debug menu closed too; then they went back to map 4 and confirmed it isn't specific to either map.
 
 (Hornero's relay of taro's words.) So it happens on at least two ordinary maps with nothing visibly crowded: measured there first.
+
+### 2026-12-10, Carpintero: measured: it is Mesen2's line 224, and every OAM hides at Y 224
+
+taro, through Hornero, after the maps: on map 4 they turned switch 4 (Donnerlicht) off —the lightning's light events, Licht1, four on one line— and took the sword and the armour, and it was still 4 range over every 4 frames; events not drawn and many others switched off changed nothing. So the count does not follow the visible events.
+
+Measured with a scratch script (`~/scratch/carpintero/rangeover/measure/vd.py`): Vampires Dawn `release` built with this branch's tools at 2f91ccdb, played to map 4 and to map 6 from their start cells, 120 frames on the map, 120 on the pause menu, 120 with the debug screen up; each frame the `oam` shadow counted with `ppu_objects` against `dbg_range_over`.
+
+| core | map 4 / map 6 | pause menu | debug screen | the OAM's most objects on a line |
+|---|---|---|---|---|
+| snes9x | 0 | 0 | 0 | 6 |
+| bsnes | 0 / 0 | 0 / 0 | 0 / 0 | 6 |
+| mesen-s (Mesen2's core) | 120 of 120 | 120 of 120 | 120 of 120 | 6 |
+
+So it is not the map, the menu nor the screen: it is the emulator taro plays on. Mesen2 evaluates the objects on lines 0 to **224** —`RenderScanline` runs while `_scanline < _vblankStartScanline`, 225 without overscan, in `Core/SNES/SnesPpu.cpp`—, and bsnes and ares stop at 223 (`t.y >= vdisp() - 1` in `sfc/ppu/object.cpp`). Line 224's objects would be drawn on line 225, which is not shown. And **every OAM of the runtime hides what it does not use at Y 224** (`$E0`): the map's `oam_hide` (all 128 rows, then the ones the frame uses written over), the pause menu's `menu_oam_hide`, the custom menus' `cm_oam`, the skills screen, the shop's party (`ti_party_oam`, from the converter). So on Mesen2 some hundred objects are in range on line 224 every frame, on every map and every screen. The debug screen uploads no OAM: it keeps the pause menu's, hidden at 224 too. Whether the console evaluates line 224 is not measured: the FX Pak is not reachable.
+
+What it costs: nothing visible —line 224 draws nothing, so no visible object loses its slot to them—, but the count means nothing on Mesen2, and on line 224 a real object that reaches the bottom shares it with a hundred hidden ones. The fix is to hide where no emulator evaluates: a hidden 8x8 object at Y 240 covers 240-247, off every evaluated line and without wrapping, and where the small size is 32 tall —the custom menus and the skills screen— no Y does both (224 is evaluated and 225-255 wrap into the top), so there the hidden objects go off the left edge, X -128 with the ninth bit set.
