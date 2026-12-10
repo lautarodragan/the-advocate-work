@@ -2,8 +2,8 @@
 name: "Two messages in a row close the box between them"
 description: "In RM2k two ShowMessage in a row keep the box open and only change the text; ours hides it and shows it again"
 type: bug
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]
 links:
@@ -108,3 +108,42 @@ way.
 
 Book (docs branch `carpintero-msgrow`, c106ffa): a bullet in "What message
 escapes do not model", "The pace", and the row of `internals/events.md`.
+
+### 2026-12-09, Carpintero: Verified on the merged trees; to testing
+
+Desert Nightmare's release did not link with `msg_keep` beside
+`msg_place`: FAR2, bank $C0, 11 bytes over. `msg_keep` moved to FAR3
+(`5b4f26d3`); `msg_place` keeps 8 bytes there.
+
+Three boot tests in the ports took the window going off for "the box is
+over" (ports `afe3424a`, no golden changed): Zounds' ship
+(`test_zounds_ship_messages.py`) and Desert Nightmare's corridor
+(`test_desert_nightmare_after_the_bar.py`) now see a box open once its
+lines are blanked —`msg_open` and `MSG_TYPE` past `TYPE_BLANK`—; the Book
+of Three's Gurgi photo moved from tick 311, which now has the window kept
+up between two boxes, to 400, inside 382–474 where the picture is the old
+golden pixel for pixel on snes9x.
+
+Merged `main` into the three branches (the-advocate `ab217e9f`, ports,
+docs) —the hub's Map0001.json conflicted and was regenerated with
+`python3 tests/hub.py`— and ran, with `just install-local .local-tools
+advocate` of the merged tree:
+
+* the test game, `just test -n 4`: 1655 passed, 52 skipped, 1 xfailed, both
+  cores; `just lint`: clean;
+* ABL's `just tests`: 665 passed, 2 skipped; `abl.sfc` sha256 `2c54a652…`;
+* the ports' `just boot` (builds every game): 254 passed.
+
+Captures: `/shared/captures/2026-12-09-boxes-in-a-row/` —the six new
+goldens, each tick from every A to the next box, and `faces` kept up across
+face changes (not shipped)—.
+
+**Not covered**: an `InputNumber` after a box (its close sets `msg_held`,
+nothing runs it); a box from the next page waiting, which the same tick
+starts; `MessageOptions` between two boxes (closes, as a place change);
+the console's timing, only the emulators'. Desert Nightmare's "Known
+issues" line about its box closing between two messages "with something
+else in between —a wait, a sound—" was not touched: a sound between them
+should now keep it up, unverified.
+
+To merge: reinstall `advocate`.
