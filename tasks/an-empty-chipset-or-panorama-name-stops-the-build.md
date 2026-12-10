@@ -3,9 +3,9 @@ name: "An empty chipset or panorama name stops the build"
 description: "Wally looks an empty ChipSet or Panorama name up as a file and fails, where RM2k draws nothing; The Way's start map has such a chipset, so the game does not build"
 type: bug
 game: the-way
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-way-ported]
@@ -47,3 +47,19 @@ builds (see the task's log for the other cause, map 15 and 32).
 ### 2026-12-10, Hornero: promoted and taken for Tijereta
 
 Promoted by Hornero: reproduced by Tijereta with its case and its line, and RM2k draws nothing there, so the fix is not in doubt and goes towards RM2k. It blocks the build taro asked for; taken for Tijereta.
+
+### 2026-12-10, Tijereta: fixed: no tiles, no panorama
+
+the-advocate `c7e52759` on `tijereta-the-way`.
+
+- Wally (`rm2k-snes/wally/src/layers.rs`) draws a map whose ChipSet name is empty with a transparent 480x256 sheet, as `sheets` already did for a CharSet with no name: every cell is the screen's black.
+- A panorama turned on with no name gives `own = None`: no panorama.
+- The converter's `has_panorama` (`rm2k-snes/convert/src/game.rs`), which decides whether a veil has room, says the same through `panorama_of_its_own`.
+
+Tests:
+- `a_chipset_and_a_panorama_without_a_name_draw_nothing`, in Wally's `tests/whole_map.rs`, runs the whole map stage. It was red first with the old error, `can't find the chipset of map 7: ""`. It now checks there is no panorama and that the background is one colour, black.
+- `a_panorama_turned_on_without_a_name_is_none`, in the converter.
+
+`just crate-test wally` and `just crate-test convert` are green. It does not reach the runtime, so there is no test-game case.
+
+The Way's start map, 4, the black screen of the difficulty choice, builds and plays.
