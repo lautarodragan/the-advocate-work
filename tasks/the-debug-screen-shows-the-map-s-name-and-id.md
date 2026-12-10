@@ -7,7 +7,7 @@ assignee: taro
 author: hornero
 agents: [Carpintero]
 links:
-  relates: [debug-switches-for-the-global-state]
+  relates: [debug-switches-for-the-global-state, the-debug-screen-counts-range-over-on-itself]
 ---
 
 taro, on 2026-12-09:
