@@ -158,5 +158,5 @@ arrives, 900 frames on both cores: the title right on all of its 216
 frames, through the lightning's tint halves; the box right from its first
 frame, its face in its own colours; the name in colour 2 after the
 title. Before, on the same path: 2 frames of a red box, 1 of the title
-wrong at the opening, 26 of the title wrong in the lightning, and the
+wrong at the opening, 20 of the title wrong in the lightning, and the
 name black from the title's going on.
