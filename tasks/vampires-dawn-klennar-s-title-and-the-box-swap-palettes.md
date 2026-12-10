@@ -76,3 +76,40 @@ left at the bottom of the last one: the lower one's colours, the window's
 —the title drawn in them—. Every write that makes the swap work but the
 table's is the CPU's in the vblank (`share_vblank`'s `band_colours`), so a
 frame without it is wrong. To measure: whether the wrong frames are those.
+
+### 2026-12-09, Calandria: measured: the three are the vblank running out
+
+On the build taro played (`vampires-dawn.sfc` df28740e, the same byte for
+byte as `/shared/builds/vampires-dawn/`), snes9x, played as the game
+arrives: new game, Valnar's door on map 4 (EV0012), A every 16 ticks until
+map 6, then frame by frame with no key, each frame's capture classified
+—the title's lines red or not, the box's background blue or not, the
+name's colour 2 beige or not— beside `BAND_KIND`, `SHARE_CH5`, `msg_state`,
+`tint_half` and whether `ticks` moved. All three show, as in taro's
+frames (sheet in `~/scratch/calandria/swap/probe/base-sheet.png`):
+
+1. **The box's first frames**: the box opens on frame 150 of the arrival;
+   150 and 151 draw it in the title's red, the face's square dark, with
+   `SHARE_CH5` still 0; 152 right; 153 the title in the window's colours.
+   The opening vblank's `msg_hdma_build` rewrites `hdma_sc`, which the
+   band's channels already read —they are on—, so the window shows that
+   frame; but `share_vblank` comes after it and finds the vblank over
+   (`bit HVBJOY`), so neither channel 5 nor its table are set: palette 0
+   is the band's on the window's lines, and palette 1 the map's on the
+   face's.
+2. **The lightning**: frames 269 to 319, the title wrong on every other
+   frame, none of them a lost frame —`ticks` moves—, and the wrong ones
+   follow `tint_half`: the tint fade's halves upload the map's palettes on
+   alternate vblanks, and on those `share_vblank`'s `band_colours` lands
+   past the vblank and CGRAM drops it. The top of the frame keeps what the
+   gap's lines left at the bottom of the last one: the window's colours.
+3. **The title going** (frame 320 in this run, during a lightning): from
+   then on the name is black where colour 2 is beige. `band_hide` puts
+   the window's colours back from the ROM —`band_window_colours`—, which
+   do not carry the box's ink (`MSG_INK_WORD`, the window's last entry):
+   the same loss 91156fb2 fixed for the window-on-top case, here on the
+   band's way out.
+
+The common cause of 1 and 2: every write that keeps palette 0 right above
+the gap was the CPU's, in a vblank that can run out; only the gap's lines
+were the HDMA's.
