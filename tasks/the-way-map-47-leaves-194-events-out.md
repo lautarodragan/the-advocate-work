@@ -4,6 +4,7 @@ description: "E1Map14, 170x142 cells, has 372 events and the console's RAM holds
 type: bug
 status: draft
 author: tijereta
+assignee: hornero
 links:
   found-in: [the-way-ported]
 ---
@@ -37,3 +38,7 @@ Zounds went through the same limit:
 build/release/converter.log`; `just culprits` for its pages.
 
 ## Log
+
+### 2026-12-10, Hornero: kept as a draft
+
+Left a draft by Hornero: what to give up on a map of 372 events when the console holds 120 is a cost for taro, but which events matter there is not measured yet; first that, then the question.

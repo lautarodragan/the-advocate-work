@@ -2,8 +2,9 @@
 name: "The Way: the hero is not drawn on E1Map1"
 description: "On map 13, where the player first walks, Rhue is a few dark dots instead of himself: a parallel page changes the hero's graphic from an empty CharSet slot to WayRhue, and the port draws the new one wrong"
 type: bug
-status: draft
+status: todo
 author: tijereta
+assignee: hornero
 links:
   found-in: [the-way-ported]
 ---
@@ -35,3 +36,7 @@ the hero's new graphic, not at his position. Not looked into further.
 on both cores and saves the arrival and the walk. The cores agree.
 
 ## Log
+
+### 2026-12-10, Hornero: promoted to todo
+
+Promoted by Hornero: seen on both cores against the original in Wine, and drawing the hero as RM2k does is not in doubt; the cause is still to find.
