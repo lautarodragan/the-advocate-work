@@ -113,3 +113,50 @@ frames (sheet in `~/scratch/calandria/swap/probe/base-sheet.png`):
 The common cause of 1 and 2: every write that keeps palette 0 right above
 the gap was the CPU's, in a vblank that can run out; only the gap's lines
 were the HDMA's.
+
+### 2026-12-09, Calandria: fixed: every colour of the swap is the HDMA's
+
+On `calandria-swap` in the-advocate: 3aba845d, 5d401fa2, 70c5c49c,
+853e2daf; and the docs' 3735fa7.
+
+#### The fix
+
+Channel 5 writes the band's colours into palette 0 on the fifteen lines
+above the band and the window's back on the fifteen below it: palette 0
+is the window's everywhere else, as with no band, and nothing depends on
+when the vblank ends. It needs fifteen lines above and below the band
+(`share_fits`): Klennar's title, 88 to 127, has them. The channel runs
+while the band is up, with a box or not (`band_vblank`), so a box that
+opens finds the window's colours already written below the band; the
+opening's vblank only adds the face's entries to the table, in
+`band_off`, before `msg_hdma_build` makes the window show. A band that
+comes while a box is up waits one vblank for the channel. And
+`band_window_colours`, on the band's way out, writes the box's ink over
+the System's colours when a box is up. All in `runtime/band.s`; the
+message code is not touched —only `msg_open`, `MSG_INK`, `MSG_INK_WORD`
+and `MSG_FACE_HDMA` are read—.
+
+Found on the way and fixed apart (3aba845d): a cartridge with one System
+and a band in palette 0 did not assemble —`WINDOW_NOW` exists only with
+more than one—. No port had one. Vampires Dawn's ROM byte for byte the
+same after it (df28740e).
+
+#### Test
+
+The test game's storm, map 76, on a cartridge of its own, `test-storm`,
+with the vblank probe; the case `storm` takes it there, and the guide's
+"Storm". `test_storm.py` looks at every frame, with `VBLANK_STALL` at 0,
+248, 254 and 258: red with 3aba845d's runtime on both cores at every
+stall (the name black after the banner at 0; the box's background in the
+banner's colours on its first frames from 248; the banner in the
+window's colours at 248 and 254 on snes9x), 8 passed after.
+
+#### Measured after
+
+Vampires Dawn (`vampires-dawn.sfc` df6b9206), into Klennar as the game
+arrives, 900 frames on both cores: the title right on all of its 216
+frames, through the lightning's tint halves; the box right from its first
+frame, its face in its own colours; the name in colour 2 after the
+title. Before, on the same path: 2 frames of a red box, 1 of the title
+wrong at the opening, 26 of the title wrong in the lightning, and the
+name black from the title's going on.
