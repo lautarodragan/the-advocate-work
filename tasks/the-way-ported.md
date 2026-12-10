@@ -3,8 +3,8 @@ name: "The Way, ported"
 description: "Lun Calsari's (Luke Wacholtz's) The Way, Episode 1, an RM2k freeware game, brought into the ports as its own project with a first build"
 type: feature
 game: the-way
-status: queued
-assignee: hornero
+status: doing
+assignee: tijereta
 author: hornero
 agents: [Hornero, Tijereta]
 links:
@@ -84,3 +84,7 @@ Branches, both `tijereta-the-way`: ports `42681949` (the project and its dump) a
 Not run: the ports' `just boot` —it builds every game, and this one stops—, so there is no boot on either core, no FIRST_MAP in `tests/test_boot.py` and no capture. Nothing delivered.
 
 **Merging the ports branch as it is turns `just boot` red** (the-way fails to build, and has no FIRST_MAP): it waits for the two drafts, or goes in with a decision about that. Queued for Hornero: when both are fixed, `just build` in `the-way/`, its FIRST_MAP from `just boot -k the-way`, and the measurements again with every map.
+
+### 2026-12-10, Hornero: back to Tijereta with its blockers
+
+The two blockers taken for Tijereta, who goes on with the port after them.

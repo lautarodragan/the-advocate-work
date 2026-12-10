@@ -3,8 +3,10 @@ name: "A picture zoomed under a pixel stops the build"
 description: "A ShowPicture whose zoom leaves the picture less than a pixel high or wide on the console is an error that stops the build, where RM2k draws nothing; The Way's opening shows three at 1% and one at 6%"
 type: bug
 game: the-way
-status: draft
+status: doing
 author: tijereta
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [the-way-ported]
   blocks: [the-way-ported]
@@ -37,3 +39,9 @@ first frame is a dot or nothing. The others at small zooms —15% on map
 **Reproduce**: `just build` in `the-way/` of the branch: map 15 is the
 first error. With `excluded = [4, 5, 15, 32, 49, 51]`
 and `start_map = 21` to see the rest build.
+
+## Log
+
+### 2026-12-10, Hornero: promoted and taken for Tijereta
+
+Promoted by Hornero: reproduced by Tijereta with its case and its line, and RM2k draws nothing there, so the fix is not in doubt and goes towards RM2k. It blocks the build taro asked for; taken for Tijereta.

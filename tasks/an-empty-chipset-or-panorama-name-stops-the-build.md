@@ -3,8 +3,10 @@ name: "An empty chipset or panorama name stops the build"
 description: "Wally looks an empty ChipSet or Panorama name up as a file and fails, where RM2k draws nothing; The Way's start map has such a chipset, so the game does not build"
 type: bug
 game: the-way
-status: draft
+status: doing
 author: tijereta
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [the-way-ported]
   blocks: [the-way-ported]
@@ -39,3 +41,9 @@ under them is black. Not looked at in the original with Wine.
 and 32 excluded —the other cause stops the build before this one—. With `excluded = [4, 5, 15, 32, 49, 51]` and
 `start_map = 21` —not committed: it skips the difficulty choice— the game
 builds (see the task's log for the other cause, map 15 and 32).
+
+## Log
+
+### 2026-12-10, Hornero: promoted and taken for Tijereta
+
+Promoted by Hornero: reproduced by Tijereta with its case and its line, and RM2k draws nothing there, so the fix is not in doubt and goes towards RM2k. It blocks the build taro asked for; taken for Tijereta.
