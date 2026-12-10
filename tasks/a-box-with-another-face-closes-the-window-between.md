@@ -2,12 +2,13 @@
 name: "A box with another face closes the window between"
 description: "Two boxes in a row keep the window up since 2026-12-09, but not when the second draws another face, another side, another place or another background: there it still closes and opens again, where RM2k keeps it up and redraws it at once"
 type: bug
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 author: carpintero
 agents: [Carpintero]
 links:
   found-in: [two-messages-in-a-row-close-the-box-between-them]
+  found: [a-box-elsewhere-closes-the-window-between, a-line-at-line-latest-ends-inside-the-margin]
 ---
 
 Found by Carpintero on 2026-12-09, fixing
@@ -85,3 +86,43 @@ Option 3, the clean one, for a change of face and side; a change of place or bac
 ### 2026-12-10, Hornero: taken for Carpintero
 
 taro chose option 3 on 2026-12-10, place and background lower priority; taken for Carpintero.
+
+### 2026-12-10, Carpintero: started
+
+Started from the-advocate 59ff4aba, ports 5e855b09, docs ce45f01, on branches carpintero-face in ~/scratch/carpintero/face/. Building every cartridge at 59ff4aba for the baseline of space.
+
+### 2026-12-10, Carpintero: option 3, how
+
+The text area has no blank copy in VRAM —the window's background under the text is in the text's own 240 tiles—, so "the four bands pointed at a blank background" has nothing to point at, and blanking the four lines at once does not fit a vblank. What was done instead, in `face_swap_begin` (runtime/message_face.s), from `msg_keep` when the face or its side changes:
+
+* the four lines are blanked **with no face**, and in each line's vblank the old side's rows that line carries go back to palette 0: the old face goes with the text, a line a frame, never in other colours;
+* with no cell left in palette 1, the main loop composes the new face's colours in channel 5's table (the old ones still being read show nowhere);
+* a vblank points the channel at them; the next puts the face's 36 tiles straight from the ROM into the text area and its side's cells in palette 1, at once (`msg_face_put`, called from `flush_video` before a box opens, which holds the opening until it is done);
+* then the box is typed.
+
+Measured on the test game: the new face is up whole 6 frames after the A on snes9x and bsnes, for each of the four changes. Place and background changes still close and open: draft [`a-box-elsewhere-closes-the-window-between`](a-box-elsewhere-closes-the-window-between.md).
+
+The test, `test_boxes_in_a_row.py`, extended with four changes —another face on the same side, the same face on the other side, none (an empty box, the window's background, which is the blank reference), a face after none—, frame by frame: window up on every frame, each face cell row on either side the box before's or blank until the new face is up whole with the other side blank, and the new face unchanged after. Red before the change (59ff4aba's runtime with the new case: "frame 0 after the A: the window is not up", both cores), and red with option 2 (the face condition dropped, no swap steps: "frame 1: the left side's face row 0 is neither the box before's nor blank"); green with the change on both cores.
+
+### 2026-12-10, Carpintero: verified; to testing
+
+#### Branches
+
+the-advocate `carpintero-face` (480afb96 the test, 9d0c8e03 the runtime, 8ace42ca the goldens); ports `carpintero-face` (07f611b7, Zounds' golden); docs `carpintero-face` (c47953f). `main` had not moved in any of the three. To install when merging: `advocate` (runtime only; no Rust touched).
+
+#### Cost, measured on every cartridge (`space.json`, before at 59ff4aba / after)
+
+Bank 0: 6 B less on every one (the `jsl`/`bcs` in `flush_video`). Bank 1, bank $C0, far RAM, free banks: unchanged (Vampires Dawn's bank 1 stays at 45 B, its far RAM at 351 B). FAR3, bank $C1: 236 B less on the cartridges without faces (ABL, Book of Three, El Dorado, Frozen World, Sunset), 515 to 531 B less on those with them; the tightest $C1 is Desert Nightmare's, 3,428 → 2,913 B. Vblank: each line's vblank in a swap clears two to four rows of six words, within `LINE_LATEST_FACE`; the put is some fifteen lines, started on 242 at the latest (`FACE_PUT_LATEST`): `test_face_sides.py` caught the first value, 244, ending on 259.
+
+#### What was run
+
+* The test game, whole, with this branch's tools: 1,644 passed and 11 red, all of `test_msu_versions.py` and `test_music_package.py`, because the build used another SoundFont than CI's; rebuilt with FluidR3_GM as CI does, those 11 passed (`--lf`). `just lint` (Goombario) green.
+* ABL's suite (`just tests` in `abl/`): 665 passed.
+* The ports' `just build` and `just boot`: 253 passed and one red, `test_zounds_ship_messages.py`'s golden of Kazar's box, whose face goes from the left to the right in a window now kept: 107 pixels, all in the furnace's animated tile, because the box opens later; golden moved in its own commit, then green.
+* `test_face_sides.py` with stalls 241 to 252: 245 and 246 end on 259 and 260 on 59ff4aba too, not this change's: draft [`a-line-at-line-latest-ends-inside-the-margin`](a-line-at-line-latest-ends-inside-the-margin.md).
+
+Frame-by-frame captures of the four changes, the new goldens and Zounds' before and after: `/shared/captures/2026-12-10-a-face-changed-in-a-window-kept-up/`.
+
+#### Not covered
+
+A change of place or background (still closes; draft [`a-box-elsewhere-closes-the-window-between`](a-box-elsewhere-closes-the-window-between.md), and the book's divergence says so); a face change beside a band sharing channel 5 (the storm case has a face, not a change; `test_storm.py` is green); the put's forced-blank path after `WAIT_CEILING` late vblanks, which no test reaches; the console's own timing.
