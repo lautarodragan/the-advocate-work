@@ -106,3 +106,7 @@ With the branch's tools (`just install-local .local-tools advocate` in the-advoc
 ### 2026-12-09, Hornero: merged
 
 Merged on the-advocate 801ccf5b, ports 15739ec3, docs bd430a4, together with the other's branch. Verified on the merged tree: just test 31, crate-test rules and wally, just lint, test game 1653 passed 52 skipped 1 xfailed, ports build and boot 254, ABL 665 passed 2 skipped. The test game's hub conflict (maps 76 and 77) resolved keeping both, Map0001 regenerated; rules' test reformatted by rustfmt, which lint-rust asked for.
+
+### 2026-12-10, Hornero: delivered
+
+Delivered with Carpintero's merge, the-advocate 59ff4aba, ports 5e855b09: every game and ABL in /shared/builds/.
