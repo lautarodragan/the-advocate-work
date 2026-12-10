@@ -6,6 +6,8 @@ status: doing
 assignee: carpintero
 author: hornero
 agents: [Hornero, Carpintero]
+links:
+  found: [a-box-with-another-face-closes-the-window-between]
 ---
 
 taro, on 2026-12-09, playing Vampires Dawn in the build of the-advocate
@@ -29,3 +31,80 @@ taro asked for it on 2026-12-09; taken for Carpintero.
 ### 2026-12-09, Hornero: opened
 
 taro reported it on 2026-12-09, playing Vampires Dawn.
+
+### 2026-12-09, Carpintero: RPG_RT's rule, from EasyRPG
+
+Read in `~/ref/easyrpg-player` (`window_message.cpp`/`.h`,
+`game_message.cpp`, `game_interpreter.cpp`, `game_map.cpp`):
+
+* The A on a box's last page calls `FinishMessageProcessing`, which starts
+  the close animation (7 frames on the map, 0 in battle) and sets
+  `close_started_this_frame`. The window is still visible.
+* `Game_Map::Update` runs the message's update **before** the foreground
+  interpreter, on the same frame. The foreground's `CanShowMessage(true)` is
+  `!is_active || close_started_this_frame`, so on that frame —and only
+  that one— `ShowMessage`, `ShowChoice`, `InputNumber`,
+  `MessageOptions` and `ChangeFaceGraphic` run.
+* `StartMessageProcessing` opens with `SetOpenAnimation(!IsVisible() ? 7 : 0)`:
+  a window still closing is visible, so it opens with 0 frames, which
+  cancels the close. `InsertNewPage` clears the contents, puts the window
+  at the position `MessageOptions` says now, and draws the face.
+* So **anything the page reaches before ending the frame keeps the window
+  up**: switches, variables, a face change, `MessageOptions` —the window
+  jumps to its new place, no close—, and the next page waiting, which the
+  `while (!interp.IsRunning())` starts on the same frame. A command that
+  ends the frame —a `Wait`, a route that waits, a page that ends with
+  nothing waiting— lets the close go through; the next frame
+  `CanShowMessage(true)` is false while it closes, and the box after opens
+  a window again (7 frames).
+* A choice picked and a number entered end in `FinishMessageProcessing`
+  too: the same rule.
+* Parallel interpreters: `CanShowMessage(false)` is `!is_active` only, so
+  they never take a closing window; besides, they run before the message's
+  update.
+
+### 2026-12-09, Carpintero: The window stays up for a box opened on the tick the one before closed
+
+Blame of the close: `stz msg_open` on the A in `events_tick` is from the
+first message window (2026-09, `paginas_de_eventos.s`), with no reason
+tied to the box after it; what it does protect is `msg_face_vblank`'s
+note (18f04b89, 2026-12-08): no window is up while a box's lines go up,
+so `msg_face_fill` can write channel 5's table out of the vblank.
+
+the-advocate, branch `carpintero-msgrow`:
+
+* `6d25033f` the test game's case `boxes-in-a-row` (tester, "Boxes") and
+  `tests/test_boxes_in_a_row.py`: the window looked at on every tick from
+  each A to the next box. Red on the old runtime on both cores ("the
+  window went off between two boxes in a row").
+* `812965ea` the runtime. `msg_held` (BSS, `low_ram.s`): `events_tick`
+  clears it on entering and sets it where the A or the `\^` closes a box;
+  `choice_pick` (`gold_window.s`) and the number's A (`number_input.s`)
+  set it too. `msg_keep` (`message_place.s`), at the end of
+  `msg_face_begin`, turns `msg_open` back on for a foreground box with
+  `msg_held`, if it draws in the same place and background
+  (`MSG_PLACE_WAS`, noted by `msg_place`) with the same face and side
+  (`MSG_FACE_WAS`, `MSG_FACE_RIGHT_WAS`, noted on every box). Comments in
+  `message_face.s` and `message_pace.s` follow.
+* `38f3b47e` `test_event_experience.py`'s `window_ready` took
+  `msg_state` 2 with the window on as "ready": with the window kept it is
+  "blanked, about to be typed". Now `box_up()`.
+
+**Measured, and why the face is a condition**: kept up across a face
+change, the test game's `faces` showed three or four frames of the old
+face in the new face's colours and the other way round (the image in the
+draft). So a box with another face, side, place or background still closes
+and opens: draft
+[`a-box-with-another-face-closes-the-window-between`](a-box-with-another-face-closes-the-window-between.md),
+with a question for taro. Same face or none: the old text is blanked a
+line a frame in the window up, then typed.
+
+The band's hooks: `band_off` and `msg_hdma_build` still run in the vblank
+where the box is done blanking (`msg_state` 2), kept or not;
+`band_with_window` every frame with `msg_open`. The band's own check reads
+`msg_state | msg_open`, which was already non-zero from the A's tick on
+(`msg_start` sets `msg_state` in the same tick), so it sees no gap either
+way.
+
+Book (docs branch `carpintero-msgrow`, c106ffa): a bullet in "What message
+escapes do not model", "The pace", and the row of `internals/events.md`.
