@@ -75,3 +75,34 @@ Measured with a scratch script (`~/scratch/carpintero/rangeover/measure/vd.py`):
 So it is not the map, the menu nor the screen: it is the emulator taro plays on. Mesen2 evaluates the objects on lines 0 to **224** —`RenderScanline` runs while `_scanline < _vblankStartScanline`, 225 without overscan, in `Core/SNES/SnesPpu.cpp`—, and bsnes and ares stop at 223 (`t.y >= vdisp() - 1` in `sfc/ppu/object.cpp`). Line 224's objects would be drawn on line 225, which is not shown. And **every OAM of the runtime hides what it does not use at Y 224** (`$E0`): the map's `oam_hide` (all 128 rows, then the ones the frame uses written over), the pause menu's `menu_oam_hide`, the custom menus' `cm_oam`, the skills screen, the shop's party (`ti_party_oam`, from the converter). So on Mesen2 some hundred objects are in range on line 224 every frame, on every map and every screen. The debug screen uploads no OAM: it keeps the pause menu's, hidden at 224 too. Whether the console evaluates line 224 is not measured: the FX Pak is not reachable.
 
 What it costs: nothing visible —line 224 draws nothing, so no visible object loses its slot to them—, but the count means nothing on Mesen2, and on line 224 a real object that reaches the bottom shares it with a hundred hidden ones. The fix is to hide where no emulator evaluates: a hidden 8x8 object at Y 240 covers 240-247, off every evaluated line and without wrapping, and where the small size is 32 tall —the custom menus and the skills screen— no Y does both (224 is evaluated and 225-255 wrap into the top), so there the hidden objects go off the left edge, X -128 with the ninth bit set.
+
+### 2026-12-10, Carpintero: fixed: hidden objects off every evaluated line
+
+A correction to the entry above: the skills screen sets no `OBSEL` —it keeps the pause menu's, 8x8—; it goes off the left edge like the custom menus anyway, since it has no visible object and that holds for any size.
+
+#### The test, red first
+
+`test_the_counts_stay_still_where_nothing_crowds`, in the test game's `tests/test_debug_screen.py`, on both cores: on the outfitter's map, its pause menu and the debug screen, no line of the `oam` shadow goes over by Mesen2's rules —`ppu_objects` learned `FLAGGED_LINES`, 0 to 224; `per_line` takes `lines=`—, and the counts do not move over 120 frames of the screen. Red at 2f91ccdb on both cores: `(224, 125 objects, 35 slivers)` on the map. Green after the fix. It asks the shadow and not the counts alone because on bsnes and snes9x the counts never moved: the emulators CI runs do not evaluate line 224.
+
+#### The fix (the-advocate, `carpintero-rangeover`)
+
+* Where the small size is 8x8 the hidden objects go to Y 240 (240-247: no evaluated line, no wrap): the map's `oam_hide` —all small now, object 0 too, a leftover from when the hero was written there by hand— and `flush_high`'s pads, small; the pause menu's `MENU_EXP_HIDDEN`; the shop's party, `TI_PARTY_HIDDEN` and the converter's `ti_party_oam` (`emit.rs`).
+* Where it is 32 tall —the custom menus' `cm_oam`, OBSEL `$A0`— no Y does both, so off the left edge, X -128 with the ninth bit; and the skills screen the same.
+* Cost: nothing per frame and nothing in bank 0. `oam_hide` (bank 1, `FAR`) is the same stores with another constant and lost its last two instructions —Vampires Dawn's tightest bank, bank 1, went from 45 to 50 bytes left—; `cm_oam` grows by one loop of three stores, once per opening, `FAR2`; the skills screen by an `lda`.
+* `ppu_objects.py` in the ports' ABL harness mirrors the test game's.
+* The book: "The PPU's counts" in `internals/the-pause-menu.md`.
+
+#### Verified on Mesen2's core
+
+`mesen-s_libretro.so`, which is installed here and not in CI:
+
+* Vampires Dawn `release` at this branch, maps 4 and 6, 120 frames each of map, pause menu and debug screen: 0 and 0 everywhere, where it was 120 of 120 (and time over 120 of 120 on map 6) before.
+* The test game's `debug` cartridge: map, pause menu, 240 frames of the debug screen, counts at 0. Its `lint` cartridge —the whole game with the debug screen—: the camp, the pause menu, the journal (a custom menu, whose portrait shows) and the skills screen, counts at 0. Not run before the fix on the test game: what it would have shown is the map's 224 line, which the red test above shows.
+
+Scratch scripts in `~/scratch/carpintero/rangeover/measure/` and `mesen/`.
+
+#### Not covered
+
+* Whether the console evaluates line 224: the FX Pak is not reachable. The fix holds either way.
+* A battle keeps the map's OAM and shows no objects: on a crowded map its frames would count. From the code, not run: the draft [`a-battle-over-a-crowded-map-counts-range-over`](a-battle-over-a-crowded-map-counts-range-over.md).
+* The shop's party and the title on Mesen2: not opened there; both are 8x8 at Y 240 by the same rule as the pause menu.
