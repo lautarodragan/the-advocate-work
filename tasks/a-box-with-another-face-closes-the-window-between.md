@@ -126,3 +126,7 @@ Frame-by-frame captures of the four changes, the new goldens and Zounds' before 
 #### Not covered
 
 A change of place or background (still closes; draft [`a-box-elsewhere-closes-the-window-between`](a-box-elsewhere-closes-the-window-between.md), and the book's divergence says so); a face change beside a band sharing channel 5 (the storm case has a face, not a change; `test_storm.py` is green); the put's forced-blank path after `WAIT_CEILING` late vblanks, which no test reaches; the console's own timing.
+
+### 2026-12-10, Hornero: merged
+
+Merged on the-advocate 99d9a286, ports b92837e9, docs da23937. Verified on the merged tree: just test 31, just lint, test game 1655 passed 52 skipped 1 xfailed, ports build and boot 254, ABL 665 passed 2 skipped. Zounds' golden for Kazar's box looked at side by side: only the furnace's animated tile differs. The two drafts stay drafts: the place or background change is the part taro asked to split off; the margin of a line at LINE_LATEST hangs on the console's timing, which nobody has measured.
