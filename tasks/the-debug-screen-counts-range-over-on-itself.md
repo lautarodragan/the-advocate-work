@@ -51,3 +51,11 @@ Worktrees in `~/scratch/carpintero/rangeover/{the-advocate,ports,docs}`, on `car
 taro, through Hornero, the same day: the Vampires Dawn map they were on climbs `Range over` constantly too, **without** the debug screen. So the measurement asks two things: on the map, which line goes over and with what —visible characters, or objects parked or hidden that still sit on a line that is evaluated, e.g. a 32-tall object whose Y wraps into lines 0-15—; and on the debug screen, whether the OAM is the same. Over from hidden objects is a runtime bug, since they can cost visible objects their slots on that line; real crowding is a right count, and then only the debug screen's part, if any, is fixed.
 
 What the code says before measuring: the debug screen uploads no OAM and sets no `OBSEL`; the pause menu leaves `OBSEL` 8x8/16x16 and its experience objects, hidden at Y 224, which an 8-tall object keeps off every evaluated line. The test game's `test_the_state_s_page_shows_the_counts_and_a_zeroes_one` holds a count at 123 through a walk on the screen, so there it does not climb.
+
+### 2026-12-10, Carpintero: taro's maps, through Hornero
+
+taro, through Hornero, which maps of Vampires Dawn:
+
+> map 4 (Valnars Haus) is where they measured 4 range over every 4 frames with the debug screen up; map 6 (Klennar) is where it climbs constantly with the debug menu closed too; then they went back to map 4 and confirmed it isn't specific to either map.
+
+(Hornero's relay of taro's words.) So it happens on at least two ordinary maps with nothing visibly crowded: measured there first.
