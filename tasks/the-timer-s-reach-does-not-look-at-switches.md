@@ -2,7 +2,7 @@
 name: "The timer's reach does not look at switches"
 description: "timer_reach walks each page in order without its branches or page conditions, so it errs both ways: ABL needs timer_never_runs_in = [66] and timer_stays_in = [108] by hand, the latter leaves Paradise's houses without the timer during the quarry job, and the code's comment says it can only err one way"
 type: feature
-status: draft
+status: todo
 assignee: taro
 author: hornero
 agents: [Hornero]
@@ -63,6 +63,12 @@ The comment's fix (1) is worth doing whatever is chosen for 2.
 ### 2026-12-06, Hornero: a question for taro
 
 Two options, in "What there is to decide" above: (1) only fix the comment, free; (2) an approximation that looks at switches, which would have to remove both of ABL's keys and give the timer back to Paradise's houses to be worth it, at the cost of more machinery in the converter. Recommendation: (1) now, as a todo of its own; (2) only if more games need such keys.
+
+### 2026-12-10, taro: a comment
+
+> Let’s try (b). If it can’t be done without adding too much complexity to timer_reach, or if the walk becomes O(n^2), just update the comment.
+>
+> As a last resort, we could evaluate entries in timer_stays_in as start points for walks, so setting it to 108 would find the houses (but this too can start adding incorrect maps back, maybe), or, worst option, list every map we need to in the toml.
 
 ## Log
 

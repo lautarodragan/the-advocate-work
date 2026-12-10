@@ -2,8 +2,8 @@
 name: "A box with another face closes the window between"
 description: "Two boxes in a row keep the window up since 2026-12-09, but not when the second draws another face, another side, another place or another background: there it still closes and opens again, where RM2k keeps it up and redraws it at once"
 type: bug
-status: draft
-assignee: taro
+status: queued
+assignee: hornero
 author: carpintero
 agents: [Carpintero]
 links:
@@ -69,5 +69,11 @@ alternating faces, so it is yours. The options:
 My recommendation: 1 now (it is already what the build does), and 3 if the
 blink between two speakers bothers you while playing Vampires Dawn; 2 looks
 worse than the blink.
+
+### 2026-12-10, taro: a comment
+
+> Let’s do 3 now. Doing it when the background changes has lower priority — since there’s a ton of pixels changing in the screen, those situations aren’t as obvious; nor are they as frequent, either. If it costs more, we can leave it out of this task (and create a draft for it).
+>
+> The face change is important.
 
 ## Log

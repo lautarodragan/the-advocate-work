@@ -2,8 +2,8 @@
 name: "An actor who joins only through a common event is left out"
 description: "The converter sweeps the maps' pages for ChangePartyMembers to know who can be in the party and who can lead, and not the common events': an actor only a common event adds has no name in the battle's band and walks undrawn when it leads"
 type: bug
-status: draft
-assignee: taro
+status: queued
+assignee: hornero
 agents: [chaja]
 author: chaja
 links:
@@ -65,3 +65,7 @@ leader on a map is one more palette that map loads.
 **Recommendation**: (b). It costs only converter code, nothing at run
 time and no palette a map does not need; (a) is the kind of cost the
 tightest maps notice, and no port needs this today but the test game.
+
+### 2026-12-10, taro: an answer: (b)
+
+> (b)
