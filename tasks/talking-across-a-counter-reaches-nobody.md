@@ -3,10 +3,10 @@ name: "Talking across a counter reaches nobody"
 description: "RM2k lets the action key reach an event up to three counter tiles away —the innkeeper behind the bar—; the runtime only asks the cell in front, so in Vampires Dawn's inn at Klennar Valnar cannot talk to Aysha"
 type: bug
 game: vampires-dawn
-status: todo
-assignee: hornero
+status: doing
+assignee: mulita
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Mulita]
 ---
 
 taro, on 2026-12-09, playing Vampires Dawn in the build of the-advocate
@@ -40,3 +40,7 @@ is seen towards RM2k with nothing to choose.
 ### 2026-12-09, Hornero: opened
 
 taro reported it with the pictures in /shared/bug-reports-etc/vampires-dawn/klennar-inn-counter-tileset-setting/. RM2k's counter loop, which the action key never had; against what RM2k does, with nothing to choose, so todo without asking.
+
+### 2026-12-09, Hornero: taken for Mulita
+
+taro asked for it on 2026-12-09; taken for Mulita.

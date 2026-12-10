@@ -3,10 +3,10 @@ name: "Vampires Dawn: Klennar's title and the box swap palettes"
 description: "With the title and Valnar's box up together, one or the other is drawn in the other's palette 0: on the box's first frame, every other frame through the lightning, and on the box's name once the title goes"
 type: bug
 game: vampires-dawn
-status: todo
-assignee: hornero
+status: doing
+assignee: calandria
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Calandria]
 links:
   found-in: [vampires-dawn-klennar-s-title-shows-for-38-frames]
 ---
@@ -60,3 +60,7 @@ no flash, nor a box appearing or a band going while the other is up.
 ### 2026-12-09, Hornero: opened
 
 taro reported it with the frames in /shared/bug-reports-etc/vampires-dawn/klennar-title-lightning-breaks-palette/. A regression of the fix of vampires-dawn-klennar-s-title-shows-for-38-frames, and against what RM2k does, so todo without asking.
+
+### 2026-12-09, Hornero: taken for Calandria
+
+taro asked for it on 2026-12-09; taken for Calandria.
