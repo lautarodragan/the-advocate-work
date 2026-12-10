@@ -201,3 +201,7 @@ more row, never one less—; and the troop pages' `ChangePartyMembers`, and
 the common events they call, still count for no leader (ABL's Lerle
 shapes are added only there; whether that shows on screen is not
 measured here).
+
+### 2026-12-10, Hornero: merged and delivered
+
+Merged on the-advocate 2f91ccdb, docs b2fbbb9 (the ports branch had no commits). Verified on the merged tree: crate-test convert 110, just test 31, just lint, test game 1659 passed 52 skipped 1 xfailed, ports build and boot 254, ABL 665 passed 2 skipped. Every game and ABL delivered to /shared/builds/. My question's premise was wrong, as Chajá found: the possible leaders are one list for the whole cartridge, since the party outlives the map, so (b) decides which common events count and from which party, not which maps pay; no port gains a leader today.

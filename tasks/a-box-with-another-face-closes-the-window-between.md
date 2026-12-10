@@ -130,3 +130,7 @@ A change of place or background (still closes; draft [`a-box-elsewhere-closes-th
 ### 2026-12-10, Hornero: merged
 
 Merged on the-advocate 99d9a286, ports b92837e9, docs da23937. Verified on the merged tree: just test 31, just lint, test game 1655 passed 52 skipped 1 xfailed, ports build and boot 254, ABL 665 passed 2 skipped. Zounds' golden for Kazar's box looked at side by side: only the furnace's animated tile differs. The two drafts stay drafts: the place or background change is the part taro asked to split off; the margin of a line at LINE_LATEST hangs on the console's timing, which nobody has measured.
+
+### 2026-12-10, Hornero: delivered
+
+Delivered with Chajá's merge, the-advocate 2f91ccdb: every game and ABL in /shared/builds/.
