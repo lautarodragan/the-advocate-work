@@ -9,6 +9,7 @@ author: hornero
 agents: [Hornero, Calandria]
 links:
   found-in: [a-title-the-vram-cannot-hold-is-not-drawn]
+  found: [vampires-dawn-klennar-s-title-and-the-box-swap-palettes]
 ---
 
 taro, on 2026-12-09, playing the build of the-advocate 26d8ca1d and the
