@@ -3,7 +3,7 @@ name: "The timer's reach does not look at switches"
 description: "timer_reach walks each page in order without its branches or page conditions, so it errs both ways: ABL needs timer_never_runs_in = [66] and timer_stays_in = [108] by hand, the latter leaves Paradise's houses without the timer during the quarry job, and the code's comment says it can only err one way"
 type: feature
 status: todo
-assignee: taro
+assignee: hornero
 author: hornero
 agents: [Hornero]
 links:
@@ -69,6 +69,10 @@ Two options, in "What there is to decide" above: (1) only fix the comment, free;
 > Let’s try (b). If it can’t be done without adding too much complexity to timer_reach, or if the walk becomes O(n^2), just update the comment.
 >
 > As a last resort, we could evaluate entries in timer_stays_in as start points for walks, so setting it to 108 would find the houses (but this too can start adding incorrect maps back, maybe), or, worst option, list every map we need to in the toml.
+
+### 2026-12-10, Hornero: your answer, noted
+
+Noted: (2), the approximation that looks at switches, within your limits —no O(n²) walk and not much more machinery in `timer_reach`—; otherwise only the comment. The fallbacks in your order: `timer_stays_in` entries as start points of the walk, then the list in the toml. It stays in `todo` until you ask for an agent.
 
 ## Log
 

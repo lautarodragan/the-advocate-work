@@ -2,9 +2,9 @@
 name: "An actor who joins only through a common event is left out"
 description: "The converter sweeps the maps' pages for ChangePartyMembers to know who can be in the party and who can lead, and not the common events': an actor only a common event adds has no name in the battle's band and walks undrawn when it leads"
 type: bug
-status: queued
-assignee: hornero
-agents: [chaja]
+status: doing
+assignee: chaja
+agents: [chaja, Chajá]
 author: chaja
 links:
   found-in: [the-move-battle]
@@ -69,3 +69,13 @@ tightest maps notice, and no port needs this today but the test game.
 ### 2026-12-10, taro: an answer: (b)
 
 > (b)
+
+### 2026-12-10, Hornero: your answer, taken
+
+(b): the converter follows which maps call each common event —every map for a parallel or autostart one—. Taken for Chajá, who found it.
+
+## Log
+
+### 2026-12-10, Hornero: taken for Chajá
+
+taro chose (b) on 2026-12-10; taken for Chajá.

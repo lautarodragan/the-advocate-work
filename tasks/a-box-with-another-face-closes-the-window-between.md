@@ -2,8 +2,8 @@
 name: "A box with another face closes the window between"
 description: "Two boxes in a row keep the window up since 2026-12-09, but not when the second draws another face, another side, another place or another background: there it still closes and opens again, where RM2k keeps it up and redraws it at once"
 type: bug
-status: queued
-assignee: hornero
+status: doing
+assignee: carpintero
 author: carpintero
 agents: [Carpintero]
 links:
@@ -76,4 +76,12 @@ worse than the blink.
 >
 > The face change is important.
 
+### 2026-12-10, Hornero: your answer, taken
+
+Option 3, the clean one, for a change of face and side; a change of place or background stays closing and opening if it costs more, with a draft of its own. Taken for Carpintero, who found it.
+
 ## Log
+
+### 2026-12-10, Hornero: taken for Carpintero
+
+taro chose option 3 on 2026-12-10, place and background lower priority; taken for Carpintero.
