@@ -79,3 +79,93 @@ tightest maps notice, and no port needs this today but the test game.
 ### 2026-12-10, Hornero: taken for Chajá
 
 taro chose (b) on 2026-12-10; taken for Chajá.
+
+### 2026-12-10, Chajá: (b) in the converter, and what it costs
+
+Branches `chaja-ce-party` in the-advocate (from `59ff4aba`), the ports
+(`5e855b09`) and the docs (`ce45f01`).
+
+**What (b) can and cannot buy.** Reading `possible_leaders` again: the
+leaders it returns are **one list for the whole cartridge**, which every
+map's request carries (`Cartridge::leaders` in `maps.rs`, then Wally's
+`leaders`). The party is played per map only to find who can be put
+first; the result is global because the party outlives the map —a leader
+some page of map A puts first still leads after a `Teleport` to B, and B
+needs his row too—. So "only the maps that call it pay a palette" is not
+something the converter can give for a common event any more than for a
+page: a leader drawn on A and not on B walks undrawn on B. What (b) does
+buy, against (a):
+
+* a common event counts **only if it can run**: called, at any depth,
+  from a page that compiles, from a test page, or parallel or autostart
+  (those run wherever their switch is on). One nothing calls adds no
+  leader;
+* its `ChangePartyMembers` are played **in place, in the calling page**,
+  from the party that page left: a page that takes the hero out and then
+  calls a common event that adds Kael leaves Kael leading, which played
+  on its own from the cartridge's party it would not.
+
+Per-map leaders would be a change of the actor tables' model for every
+page, not this task's.
+
+**Transitive calls and loops**: each page's commands are walked with every
+`CallEvent` to a common event followed in place, and the calls inside it
+too; a call ends a batch. A loop of calls is cut where it closes: a common
+event already on the way down from the page is not entered again from
+inside itself —RM2k runs such a loop while a switch lets it, and walked
+once each `ChangePartyMembers` is already played from the party the way
+in leaves—. Called twice in a row is no loop, and walked twice. Only the
+common events that reach a `ChangePartyMembers` at any depth (a fixed
+point) are walked into, so menus of common events calling each other cost
+nothing.
+
+**Members**: every common event's `ChangePartyMembers`, called or not, as
+`has_sandstorm` does: the members are a superset on purpose.
+
+### 2026-12-10, Chajá: Done in the converter; what each port's ROM does
+
+the-advocate `chaja-ce-party`: `f6f8d2d8` the test game's case, `ccaff4d8`
+the converter, `b33d41f4` the golden, `b6baa837` the fourth way's
+refinement. Docs `chaja-ce-party`: the decision "The possible leaders are
+an approximation" says both.
+
+#### The test game's case
+
+Rook (actor 17, People1's sixth cell, Kael's and Fen's, so no map pays a
+palette for his colours) joins only through common event 80, called from
+79, called from the tester's `joins-by-a-common-event`;
+`joins-by-a-common-event-battle` also fights the Avispón.
+`test_joins_by_a_common_event.py`, red with the tools of `59ff4aba` on
+both cores: the meadow's actor table had no row for Rook (`hero_poses`
+zero) and the band had his HP, no name and no commands. Green after.
+Common events 79 and 80 and actor 17 are this case's.
+
+#### A finding on the way, fixed: Lerle in ABL
+
+With the calls followed, ABL's common event 35 (`ResetAfterBattles`,
+called from some ninety maps) came in: it takes out each of Lerle's
+eighteen battle shapes, actors 36 to 53, and puts her (26) back after
+each. The fourth way played it from the party it presumes, cut to the
+first four shapes, and made her a leader she never is —Talan leads—: ABL's
+`release` went from 1 free data bank to 0 (107 to 108 used). A page that
+takes out more actors than a party holds now presumes nothing: they never
+stood together. Its own commit, `b6baa837`, with a unit test of CE 35's
+shape (red with the old cut: `[14, 26]`).
+
+#### What changes, release cartridges against `59ff4aba`
+
+Measured over each game's `data/`: only ABL (CE 32 and 35, adding actors
+map pages already add), Vampires Dawn (six parallel summon common events
+adding actors 7 to 10, the Skeleton, the Demon, the Skeleton mage and the
+Golem, which no map page adds) and the test game have a common event with
+a `ChangePartyMembers`.
+
+* byte for byte identical: ABL, The Book of Three, Desert Nightmare,
+  Dooms 2, El Dorado, Frozen World, Sunset over Imdahl, Zounds;
+* Vampires Dawn: the four summons are members now —their names and faces
+  in the cartridge, so a summoned Skeleton has a name in the battle's
+  band and the menu, as in RM2k—. 64 B less of far RAM (351 -> 287), 37 B
+  less in the gaps; no bank, no leader;
+* the test game, every cartridge (with this branch's data, old tools
+  against new): Rook as member and leader, 16 to 32 B of far RAM and some
+  2 KB of the gaps each; no bank.
