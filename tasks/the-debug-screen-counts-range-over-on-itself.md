@@ -2,7 +2,7 @@
 name: "The debug screen counts range over on itself"
 description: "With the debug screen up, its Range over row climbs one a frame, though the screen shows no objects: the count is of something nobody sees"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]
@@ -139,3 +139,7 @@ When merging: `just install advocate` (the runtime, and `emit.rs` for the shop's
 ### 2026-12-10, Hornero: merged and delivered
 
 Merged on the-advocate 1f99224b, ports 5ba72754, docs d275346. Verified on the merged tree: crate-test mapdata, just test 31, just lint, test game 1661 passed 52 skipped 1 xfailed, ports build and boot 258, ABL 665 passed 2 skipped. Every game and ABL delivered. taro saw it climb in Mednafen's faust core too, on the build before this: faust evaluates line 224 as well (ppu_common.inc fetches sprites on every line out of the vblank, which starts at 225), so the fix covers it; not run in Mednafen here.
+
+### 2026-12-10, Hornero: done, by taro
+
+taro confirmed it in Mesen on the delivered build and closed it on 2026-12-10.
