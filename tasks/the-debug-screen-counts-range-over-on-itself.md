@@ -106,3 +106,17 @@ Scratch scripts in `~/scratch/carpintero/rangeover/measure/` and `mesen/`.
 * Whether the console evaluates line 224: the FX Pak is not reachable. The fix holds either way.
 * A battle keeps the map's OAM and shows no objects: on a crowded map its frames would count. From the code, not run: the draft [`a-battle-over-a-crowded-map-counts-range-over`](a-battle-over-a-crowded-map-counts-range-over.md).
 * The shop's party and the title on Mesen2: not opened there; both are 8x8 at Y 240 by the same rule as the pause menu.
+
+### 2026-12-10, Carpintero: bsnes's accurate PPU counted too; Y 248, and a test that asked for the bug
+
+The first whole test game run went red on `test_the_state_s_page_reads_the_map_with_three_seeks` (the audited bsnes, accurate PPU): 3 seeks where it asks for 3 + 1. Green on main (da493806), red on this branch, every time. Measured on the audited core, seeks frame by frame after `left` into the state's page:
+
+| | counts before the page | seeks |
+|---|---|---|
+| main | 77 on the map, 199 on the screen, climbing one a frame | 3 on frame 0, 1 on frame 8 |
+| this branch, counts at 0 | 0, still | 3 on frame 0 |
+| this branch, counts written 7 | 7, still | 3 on frame 0, 1 on frame 8 |
+
+So **bsnes's accurate PPU counted the hidden objects too** —its `main.cpp` evaluates every line up to 240 and `fetch` raises the flags whatever the line—, and the test's fourth seek, which its comment said was the counts' `0`, was a digit of the climbing count: a birth defect in its golden number. The `0` is in the cache already. The test asks for 3 now, and says why.
+
+And since that PPU goes on evaluating the vblank's lines up to 240 —after the NMI's read, cleared at line 0, so the NMI never sees them, but a later read would—, the hidden 8x8 objects go to **Y 248** (248-255), not 240: the same cost. The comments, `ppu_objects`' docstring and the book say "Mesen2 and bsnes's accurate PPU" now; the cores CI runs —the libretro bsnes, its fast PPU, and snes9x— do not evaluate line 224.
