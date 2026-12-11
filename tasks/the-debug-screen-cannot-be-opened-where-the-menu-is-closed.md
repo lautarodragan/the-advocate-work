@@ -2,9 +2,9 @@
 name: "The debug screen cannot be opened where the menu is closed"
 description: "The debug screen is the pause menu's last row, so a game that disables the menu, or replaces it with its own, leaves no way to open it"
 type: feature
-status: draft
+status: todo
 author: hornero
-assignee: taro
+assignee: hornero
 links:
   relates: [the-way-its-main-menu-is-not-drawn-on-52-maps]
 ---
@@ -48,8 +48,18 @@ playing, and it is the same in every game.
 
 > Let’s use START exclusively in debug builds to open de debug menu. The normal menu can still be accessed by pressing B. This solves it for both games with and without custom menues.
 
+### 2026-12-11, hornero: START opens the debug screen
+
+Done that way: in a cartridge with `[debug] debug_screen`, START opens the
+debug screen directly, and the pause menu stays on B. A cartridge without
+it keeps START as it is. It goes to `todo`.
+
 ## Log
 
 ### 2026-12-11, hornero: Opened by Hornero from taro's question
 
 The question is in the comments.
+
+### 2026-12-11, hornero: taro chose; status set by Hornero
+
+taro's answer is in the comments; status follows it.

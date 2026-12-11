@@ -2,12 +2,13 @@
 name: "The Way: the pictures its opening grows are not drawn"
 description: "The opening's logos grow from 1% and the title from 75% to 160%; the console does not zoom small pictures, nor show one over 100%, so map 15 is a white screen and map 32 has no title"
 type: feature
-status: draft
+status: doing
 author: tijereta
-assignee: taro
+assignee: calandria
+agents: [Calandria]
 links:
   found-in: [the-way-ported]
-  relates: [the-way-the-mist-pictures-are-not-drawn]
+  relates: [the-way-the-mist-pictures-are-not-drawn, pictures-that-grow-by-frames]
 ---
 
 Seen by Tijereta on 2026-12-10, with the-advocate `c7e52759` (branch
@@ -64,4 +65,17 @@ I recommend **1**: it is cheap, and it gives back the logos and the title.
 
 > (1) now, (2) as a research task.
 
+### 2026-12-11, hornero: Option 1 now, option 2 as research
+
+Option 1 is queued and taken now. Option 2 is the research
+[`pictures-that-grow-by-frames`](pictures-that-grow-by-frames.md), in `todo`.
+
 ## Log
+
+### 2026-12-11, hornero: taro chose; status set by Hornero
+
+taro's answer is in the comments; status follows it.
+
+### 2026-12-11, hornero: Taken for Calandria
+
+From the-advocate d2e6c40e, ports 5ba72754, book f14c488. Test-game map, if needed: Map0080.

@@ -2,12 +2,13 @@
 name: "The Way: its main menu is not drawn on 52 maps"
 description: "The game's own main menu is five pictures picked with the arrows (common event 135); on 52 of its 53 maps the sprites have no room for them besides the map's own, and the menu opens unseen"
 type: bug
-status: draft
+status: doing
 author: tijereta
-assignee: taro
+assignee: chaja
+agents: [Chajá]
 links:
   found-in: [the-way-ported]
-  relates: [the-debug-screen-cannot-be-opened-where-the-menu-is-closed]
+  relates: [the-debug-screen-cannot-be-opened-where-the-menu-is-closed, the-way-room-for-its-menu-pictures]
 ---
 
 Seen by Tijereta on 2026-12-10, in `converter.log` of the-way's
@@ -52,4 +53,19 @@ I recommend **1**, for the same reason as Frozen World's: it works on every map,
 >
 > Queue this one, and the research afterwards or in parallel.
 
+### 2026-12-11, hornero: Option 1 queued, and its research
+
+Option 1, the `ShowChoice` as in Frozen World, is queued and taken now.
+Option 2 is the research
+[`the-way-room-for-its-menu-pictures`](the-way-room-for-its-menu-pictures.md),
+also queued and running in parallel.
+
 ## Log
+
+### 2026-12-11, hornero: taro chose; status set by Hornero
+
+taro's answer is in the comments; status follows it.
+
+### 2026-12-11, hornero: Taken for Chajá
+
+From the-advocate d2e6c40e, ports 5ba72754, book f14c488. Test-game map, if needed: Map0079.
