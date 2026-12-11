@@ -55,7 +55,7 @@ is changed. The tasks all live in `tasks/`, and **their file name never
 changes**: it is what links them from the other repos and the book.
 
 **taro writes to the tasks from their page**: a task's state and
-assignee, a comment, a question for Hornero, the answer to a question's
+assignee, a comment, the answer to a question's
 options —each an entry `### <date>, taro: …` of the task's `## Comments`,
 right above its `## Log`—, as commits straight to `main` on GitHub. So
 Hornero, when starting, also reads `nu tasks.nu inbox` —taro's
@@ -111,8 +111,10 @@ choice, or when it is not clear it is worth doing.
 
 **The question lives in the task, not in the chat**: an entry "Hornero: a
 question for taro" in its `## Comments` (`nu tasks.nu comment`) with
-what there is to decide, the options and the recommendation, and
-`assignee: taro`, which is what the page and `nu tasks.nu ls -s
+what there is to decide, the options as a numbered list whose items open
+with their label in bold —`1. **Label**: …`, which the page turns into
+buttons and `check --strict` asks for; the README, "A task's comments"—
+and the recommendation, and `assignee: taro`, which is what the page and `nu tasks.nu ls -s
 draft -a taro` filter by. The chat only says how many are waiting. **The
 two go together**: an open task —`draft`, `todo`, `queued`, `doing`— with
 `assignee: taro` and no "question for taro" in its comments that taro has

@@ -7,7 +7,7 @@ assignee: taro
 author: taro
 agents: [Mulita]
 links:
-  relates: [an-inventory-of-the-pictures-that-may-be-windows, cheaper-windows, a-window-system-for-rm]
+  relates: [an-inventory-of-the-pictures-that-may-be-windows, cheaper-windows, a-window-system-for-rm, the-way-its-menu-s-screens-are-not-drawn]
 ---
 
 Asked by taro on 2026-10-19, while Frozen World's B menu was blind on 22
