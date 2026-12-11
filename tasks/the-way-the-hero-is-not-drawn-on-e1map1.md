@@ -2,13 +2,13 @@
 name: "The Way: the hero is not drawn on E1Map1"
 description: "On map 13, where the player first walks, Rhue is a few dark dots instead of himself: a parallel page changes the hero's graphic from an empty CharSet slot to WayRhue, and the port draws the new one wrong"
 type: bug
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-way-ported]
-  found: [a-hero-with-no-graphic-loses-his-block-to-a-graphic-events-share]
+  found: [a-hero-with-no-graphic-loses-his-block-to-a-graphic-events-share, a-vblank-s-poses-can-push-a-panorama-strip-past-it]
 ---
 
 Seen by Tijereta on 2026-12-10, with the-advocate `c7e52759` (branch
@@ -139,3 +139,28 @@ of the map cut short or shifted sideways. The hero is drawn whole.
 Tijereta's captures at the arrival spot show no bands, so it is not known
 yet whether the fix caused this. Back to Tijereta to measure it: the
 build at 1f99224b against the one at d2e6c40e, on the same spot.
+
+### 2026-12-11, Tijereta: the bands are older than the fix: they show on Mesen2 only, before and after
+
+Worktrees in `~/scratch/tijereta/hero2/`: the-advocate at `d2e6c40e` (branch `tijereta-hero-bands`) and a detached one at `1f99224b` with its own `.local-tools`; two ports worktrees at `5ba72754`, `ports` built with the global tools (d2e6c40e) and `ports-before` with 1f99224b's. Scripts in `~/scratch/tijereta/hero2/py/`.
+
+`walk.py` plays the boot to E1Map1's control and walks up 240 ticks, left 120, down 120 and up 120: up from the arrival the camera reaches the rock in the river and the tree's shadow, the spot of taro's screenshots.
+
+* **snes9x and bsnes**: no bands on either build, 600 frames each (`w-before/`, `w-after/`). The two builds' frames differ only where the hero is.
+* **Mesen2** (`/usr/local/lib/libretro/mesen2_libretro.so`, the core `just profile` uses): bands on **both** builds —rows 8 px tall of the river's light blue across the grass, rows cut short and shifted—, entering where the camera uncovers new rows of the panorama (the top of the screen walking up, the bottom walking down). The "before" build shows the hero as dots and his light-blue copy in the river as well, as taro reported then. Sheets: `sheet-m-before.png`, `sheet-m-after.png`.
+
+So the fix did not bring them: they were there, behind the hero bug, and only an emulator that drops VRAM writes outside the vblank shows them. E1Map1 has a panorama in mode 3 (BG2, `WINDOW_PANORAMA`) that does not fit the 64x32 ring, so `pano_vblank` uploads a row or a column of it as the camera moves. Measuring next at which line it runs on Mesen2.
+
+### 2026-12-11, Tijereta: the bands: a vblank overrun the fix did not bring; a draft, back to testing
+
+Measured on Mesen2 with `lines.py` and `poses.py` (`~/scratch/tijereta/hero2/py/`): the scanline every instruction of `vram_drain`, `push_strips`, `upload_tint` and `pano_vblank` ran on, 236 ticks up and left from the arrival, on both builds.
+
+* Every twelve frames the river's ripples queue their poses at once and `vram_drain` uploads five, about 6 lines each with their slots' zeroing: from line 233-239 it ends at 257-261.
+* On three frames of the walk up a panorama row was waiting, and `pano_vblank`, which runs after the drain, uploaded it at lines 261 and 0, with the screen on. Those are the bands. The same three frames on `1f99224b` and on `d2e6c40e`.
+* What the fix did change: with the hero in a block of his own the ripples' burst carries one pose more, and the drain itself ran past line 261 on 9 frames of 236 instead of 3 —the last rows of the fifth pose lost; not looked for on screen—. It brought no band in this walk.
+
+Tried and reverted: charging a waiting panorama strip one pose of `vq_cap`, as the map's strips are since 2026-09-10. The frames with a row then upload four poses and the fourth still ends at 257-259: the row still lands at line 261-0. The count of poses is the wrong unit while one costs twice another; what would fix it —`vram_drain` looking at the clock, or a budget in bytes— is in the draft [`a-vblank-s-poses-can-push-a-panorama-strip-past-it`](a-vblank-s-poses-can-push-a-panorama-strip-past-it.md), with the capture side by side. It is generic: any map with a streamed panorama and enough poses in one vblank.
+
+Captures: `/shared/captures/2026-12-11-the-way-bands/` (Mesen2 before and after, snes9x after, the line logs). The book: The Way's "Known issues" gets the bands, branch `tijereta-hero-bands` of the-advocate-docs, `b334cc3`.
+
+No change to the tools or the ports, so no suite was run: the hero's fix stands as merged and verified by Hornero.
