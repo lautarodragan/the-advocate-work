@@ -2,9 +2,10 @@
 name: "The Way: the mist pictures are not drawn"
 description: "Six maps lay cloudsky over the map as a translucent mist, zoomed 135-290% and sliding or breathing; the converter only shrinks pictures and slides none sideways, so none is shown"
 type: bug
-status: todo
+status: doing
 author: hornero
-assignee: hornero
+assignee: calandria
+agents: [Calandria]
 links:
   relates: [the-way-pictures-that-grow-are-not-drawn, pictures-that-grow-by-frames]
 ---
@@ -90,3 +91,11 @@ Measured in the-way's `release` `degradations.json` and the maps' `data/`. The q
 ### 2026-12-11, hornero: taro chose; status set by Hornero
 
 taro's answer is in the comments; status follows it.
+
+### 2026-12-11, Hornero: taken for Calandria
+
+taro, in the chat:
+
+> Dale, lanzalos.
+
+Launched Calandria, from the-advocate `da5076d5`, the ports `d2ecef47`, the book `6b5bf62`.
