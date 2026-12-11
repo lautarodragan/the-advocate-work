@@ -9,7 +9,7 @@ agents: [Calandria]
 links:
   found-in: [the-way-ported]
   relates: [the-way-the-mist-pictures-are-not-drawn, pictures-that-grow-by-frames]
-  found: [the-way-the-logo-and-the-title-are-shown-over-black, the-storm-s-stall-258-is-red-on-bsnes-now-and-then]
+  found: [the-way-the-logo-and-the-title-are-shown-over-black]
 ---
 
 Seen by Tijereta on 2026-12-10, with the-advocate `c7e52759` (branch
@@ -141,4 +141,4 @@ Not covered by any test: the settle on the ports' own pictures (only its unit te
 
 ### 2026-12-11, Calandria: main merged, verified again
 
-the-advocate main moved (Carpintero's debug screen on START) and was merged into `calandria-grow` (`b23cf1bf`), with the tools reinstalled from the merge. On it: `just test` 31 passed, `cargo fmt` clean, `just test-game` both cores 1673 passed and only the storm's `bsnes-258` red (the draft [`the-storm-s-stall-258-is-red-on-bsnes-now-and-then`](the-storm-s-stall-258-is-red-on-bsnes-now-and-then.md)); the ports' `just build` and `just boot` on ports main `5dabb80b`, 262 passed; ABL's `just tests`, 665 passed, 2 skipped.
+the-advocate main moved (Carpintero's debug screen on START) and was merged into `calandria-grow` (`b23cf1bf`), with the tools reinstalled from the merge. On it: `just test` 31 passed, `cargo fmt` clean, `just test-game` both cores 1673 passed and only the storm's `bsnes-258` red (Hornero's [`the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then`](the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then.md)); the ports' `just build` and `just boot` on ports main `5dabb80b`, 262 passed; ABL's `just tests`, 665 passed, 2 skipped.
