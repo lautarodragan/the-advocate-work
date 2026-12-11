@@ -2,8 +2,9 @@
 name: "A vblank's poses can push a panorama strip past it"
 description: "With five poses to upload, each with its slot's zeroing, vram_drain runs to line 257-261 and the panorama's row that pano_vblank uploads after it lands on the screen's lines, where VRAM ignores it: bands of the wrong panorama across The Way's E1Map1 on Mesen2 and, by the same rule, on the console"
 type: bug
-status: draft
+status: todo
 author: tijereta
+assignee: hornero
 links:
   found-in: [the-way-the-hero-is-not-drawn-on-e1map1]
 ---
@@ -69,3 +70,7 @@ and walks; `lines.py <ports checkout> pano_vblank vram_drain` prints the
 lines.
 
 ## Log
+
+### 2026-12-11, hornero: Promoted to todo by Hornero
+
+Promoted to todo by Hornero when merging. The finding is verified: lines measured in Mesen2 on both builds. The fix is not in doubt: a vblank upload must not run past the vblank, which is the hardware's rule. The only change to what is seen is the bands going away, and the draft says what to try (have `vram_drain` watch the clock, or give it a byte budget). taro reported the bands.
