@@ -2,9 +2,10 @@
 name: "The debug screen cannot be opened where the menu is closed"
 description: "The debug screen is the pause menu's last row, so a game that disables the menu, or replaces it with its own, leaves no way to open it"
 type: feature
-status: todo
+status: doing
 author: hornero
-assignee: hornero
+assignee: carpintero
+agents: [Carpintero]
 links:
   relates: [the-way-its-main-menu-is-not-drawn-on-52-maps]
 ---
@@ -63,3 +64,7 @@ The question is in the comments.
 ### 2026-12-11, hornero: taro chose; status set by Hornero
 
 taro's answer is in the comments; status follows it.
+
+### 2026-12-11, hornero: Taken for Carpintero
+
+taro asked for it to start as soon as possible. Started from the-advocate d2e6c40e, ports 5ba72754, book f14c488. Its test-game map, if it needs one, is Map0082.
