@@ -132,7 +132,7 @@ Run, with the branch's tools (`.local-tools`, `advocate`):
 
 * `just test`: 31 passed. `cargo fmt --all --check`: clean. `SOUNDFONT=…/FluidR3_GM.sf2 just lint`: green.
 * `just crate-test` images (30 + 5), events (244 + 3 + 2 + 10), convert (112): all passed.
-* `just test-game`, both cores: 1667 passed, 3 red. `test_promenade.py`'s `walking-animated` on both: the greenhouse's tester group moved the pond's phase, which the case did not pin; fixed (`3c43841c`, the walk on the water's period) and its four goldens retaken (`d27e3bd2`), the capture now the same with the hub before and after the greenhouse. `test_storm.py`'s `bsnes-258`: passed run again, three times; the one Tijereta saw red on this machine's bsnes (`the-way-the-hero-is-not-drawn-on-e1map1`).
+* `just test-game`, both cores: 1667 passed, 3 red. `test_promenade.py`'s `walking-animated` on both: the greenhouse's tester group moved the pond's phase, which the case did not pin; fixed (`3c43841c`, the walk on the water's period) and its four goldens retaken (`d27e3bd2`), the capture now the same with the hub before and after the greenhouse. `test_storm.py`'s `bsnes-258` ("wrong on frames the banner: 1 of them, from 84"): run again three times, it passed once and failed twice; the one Tijereta saw red and then green on this machine's bsnes (`the-way-the-hero-is-not-drawn-on-e1map1`), intermittent before this branch, not looked into.
 * The greenhouse's two cases red with the tools of `d2e6c40e`, green with the branch's.
 * The ports' `just build` and `just boot` on main `94095998`: 262 passed.
 * ABL's `just tests` from `abl/`: 665 passed, 2 skipped.
