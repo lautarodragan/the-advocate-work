@@ -65,6 +65,10 @@ The Way's three menu screens are not drawn on any map, and the main menu's `Show
 
 I recommend **1**, for the same reason the main menu went to a `ShowChoice`: the screens are text and numbers, and a window fits every map. But first it is worth knowing what RPG_RT does with the 131 missing files: if it stops on them, part of these screens was never reachable in the original either.
 
+### 2026-12-11, taro: an answer: (1)
+
+> (1)
+
 ## Log
 
 ### 2026-12-11, Chajá: Played: each screen runs unseen, and the notch tutorial

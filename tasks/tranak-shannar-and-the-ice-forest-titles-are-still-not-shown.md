@@ -60,6 +60,10 @@ Recommendation: (a) for Tranak, which costs nothing seen. For Shannar and
 the ice forest, (b) only if a capture of the map with one palette fewer
 looks fine to you; if not, (d).
 
+### 2026-12-11, taro: a comment
+
+> What does (a) do, exactly? I didn't understand the description.
+
 ## Log
 
 ### 2026-12-09, Calandria: opened

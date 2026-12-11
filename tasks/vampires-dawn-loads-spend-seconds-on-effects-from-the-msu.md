@@ -101,6 +101,10 @@ at a ROM cost; (d) leave it.
 **Recommendation**: (a) measured first; then (b) or (d) by the number
 of frames it leaves.
 
+### 2026-12-11, taro: an answer: (a)
+
+> (a)
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
