@@ -256,6 +256,13 @@ to alter behaviour —both ROMs byte for byte equal—. If an IDE ignores it,
 log` and `git diff` there is no equivalent: `git log -S '<text>'` tracks
 when something changed, and ignores the noise on its own.
 
+**"Byte for byte equal" is `advocate compare <before>.sfc <after>.sfc`**,
+on each cartridge, since every ROM carries its build's id (2026-12-11):
+equal but for the id and the header's checksum, which each ROM's `.dbg`
+locates, and the `.msu` whole. A cartridge with the debug screen —every
+port's today— compares only built with the same `[rom] fixed_build_id` on
+both sides.
+
 **`runtime/` crosses the split of `main.s` only with `git blame -C
 --diff-algorithm=histogram <file>`**: then each line comes out with the
 commit the old single `main.s` gave, across its move from `rom/src/` too.
