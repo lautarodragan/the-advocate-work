@@ -83,3 +83,69 @@ taro, in the chat:
 > Dale, lanzalos.
 
 Launched Tijereta on this and its sibling together (the E1Map1 bands and the storm's bsnes flake), from the-advocate `da5076d5`, the ports `d2ecef47`, the book `6b5bf62`.
+
+### 2026-12-11, Tijereta: The carousel shows it, and the poses yield to the strips
+
+From the-advocate `da5076d5` and the ports `d2ecef47`, on branch
+`tijereta-vblank` in both.
+
+#### Measured again on E1Map1 before
+
+Mesen2, `~/scratch/tijereta/hero2/py/lines.py` and `poses.py`, 240
+frames walking up and left from the arrival: the ripples' burst every
+twelve frames; on 18 frames `pano_vblank` or `push_strips` ran at
+255-261 or on lines 0-2 of the screen. A pose took 2-3 lines without
+zeroing and 6-7 with it; on 5 frames five poses ran to 260-261 or line
+0 (`~/scratch/tijereta/vblank/way/before-*.txt`).
+
+#### The case: the carousel, map 85
+
+On `test-vblank`: `Quilt`, a 640x480 panorama too big for the ring,
+scrolling 8 px a frame on both axes (a row and a column every vblank),
+and eight `Pinwheel` characters spinning in step every six frames, a
+whole block facing up or down and a dot facing sideways, so each turn
+queues seven poses that draw or zero a whole slot. The probe leaves
+`VBLANK_MAP_LINE`, the line the map's uploads ended on.
+`tests/test_carousel.py`, red before the fix on both cores: 39 of 120
+frames past `VBLANK_WRITES_END`, every turn's first on line 4 or 7 of
+the screen; the audit core: 192 or 352 VRAM writes lost on 20 frames.
+
+#### The fix, and what yields to what
+
+1. The strips —the map's and the panorama's, with the flash palettes and
+   the scroll— go **before** the poses in `flush_video`: one left out
+   stays wrong until the camera goes over it again.
+2. The poses after them, while a whole one fits: `vram_drain` asks
+   `vblank_line` before each and stops at `POSE_LATEST`,
+   `VBLANK_WRITES_END` less 7 lines (the heaviest pose measured). One
+   left out goes up in the next vblank, a frame late.
+3. The window's line after the poses, with its own clock and its
+   `vq_cap` reservation, untouched (the map strip's subtraction of a pose
+   stays, for it).
+
+`build_oam_settled` (screen off) sets `vb_forced` around its drain, or
+it would loop for ever.
+
+**The measured limit**: on the carousel, with a row and a column of the
+panorama in every vblank, the map's uploads end at 253 at worst, and
+two of the heaviest poses fit in a vblank (one on a turn's first): a
+turn of seven takes four frames, where it took two —past the vblank—.
+Green on snes9x, bsnes and the audit core.
+
+### 2026-12-11, Tijereta: E1Map1 on Mesen2, before and after
+
+The Way built in the ports' `d2ecef47` with the-advocate's `da5076d5`
+(before) and `f7013cc0` (after), on Mesen2's core, walking E1Map1 from
+the arrival —240 frames up, 120 left, 120 down, 120 up—:
+
+* Before: the bands at the top on the way up and at the bottom on the
+  way down; per frame, five poses ending on 260-261 or line 0 and the
+  panorama's strip on lines 0-2, 18 frames late.
+* After: no band in the same frames; no pose ends past 253, the
+  panorama's strip by 239, no frame late. Poses per frame over the walk:
+  139 frames with none, 41 with one, 55 with two, 5 with three: a burst
+  of five goes up over two or three frames.
+
+Captures and the per-frame lines in `/shared/captures/2026-12-11-vblank-bands/`.
+The bands' line comes out of The Way's "Known issues" in the book
+(branch `tijereta-vblank` of the-advocate-docs).
