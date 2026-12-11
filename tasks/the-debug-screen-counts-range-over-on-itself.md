@@ -2,12 +2,13 @@
 name: "The debug screen counts range over on itself"
 description: "With the debug screen up, its Range over row climbs one a frame, though the screen shows no objects: the count is of something nobody sees"
 type: bug
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]
 links:
   relates: [the-debug-screen-shows-the-map-s-name-and-id]
+  found: [a-battle-over-a-crowded-map-counts-range-over]
 ---
 
 taro, on 2026-12-10, playing Vampires Dawn:
@@ -120,3 +121,17 @@ The first whole test game run went red on `test_the_state_s_page_reads_the_map_w
 So **bsnes's accurate PPU counted the hidden objects too** —its `main.cpp` evaluates every line up to 240 and `fetch` raises the flags whatever the line—, and the test's fourth seek, which its comment said was the counts' `0`, was a digit of the climbing count: a birth defect in its golden number. The `0` is in the cache already. The test asks for 3 now, and says why.
 
 And since that PPU goes on evaluating the vblank's lines up to 240 —after the NMI's read, cleared at line 0, so the NMI never sees them, but a later read would—, the hidden 8x8 objects go to **Y 248** (248-255), not 240: the same cost. The comments, `ppu_objects`' docstring and the book say "Mesen2 and bsnes's accurate PPU" now; the cores CI runs —the libretro bsnes, its fast PPU, and snes9x— do not evaluate line 224.
+
+### 2026-12-10, Carpintero: verified; to testing
+
+Branches, all `carpintero-rangeover`, with main merged: the-advocate d071b94c (main da493806), ports 7eb66f01 (main 9058fa0d), docs a3782e5 (main cfb8caa).
+
+What was run on the merged tree, with this branch's `advocate` (`just install-local .local-tools advocate`):
+
+* `just test` (31 passed), `just crate-test mapdata`, `just lint`: green.
+* The test game, `just test` in `test-game/` with `SOUNDFONT` FluidR3_GM, both cores and the audited one: 1661 passed, 52 skipped, 1 xfailed.
+* ABL's `just tests`: 665 passed, 2 skipped. `abl.sfc` sha256 `7f50e708…16b34b5`. No golden changed: nothing hidden is drawn.
+* The ports' `just boot`, every game built: 258 passed.
+* On the Mesen-S core, at Y 248: Vampires Dawn maps 4 and 6 —map, pause menu, debug screen—, and the test game's map, pause menu, debug screen, journal and skills screen: the counts at 0.
+
+When merging: `just install advocate` (the runtime, and `emit.rs` for the shop's party table).
