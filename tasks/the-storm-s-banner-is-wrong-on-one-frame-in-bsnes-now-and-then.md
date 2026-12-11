@@ -41,3 +41,7 @@ To `todo` without asking: a flaky test, whose right fix is not in doubt.
 ### 2026-12-11, Hornero: opened in todo
 
 A flaky test, measured as above: todo without asking (AGENTS.md).
+
+### 2026-12-11, Calandria: Seen on calandria-grow too
+
+Red in two full `just test-game` runs of the-advocate `calandria-grow` (before and after merging main's debug screen on START), and run alone three times in a row (`just test-game -k storm`): passed once, failed twice, every time `stall 258: wrong on frames the banner: 1 of them, from 84`. The branch does not reach the storm's cartridge.
