@@ -78,6 +78,10 @@ tightest maps notice, and no port needs this today but the test game.
 
 > Can this be seen in ABL or one of the other games currently ported?
 
+### 2026-12-10, Hornero: your question, answered
+
+Yes, in Vampires Dawn; in no other port —ABL and the other seven came out byte for byte the same—. Its summoning skills turn a switch on, and a parallel common event adds the summoned actor to the party: Summon Skeleton (skill 67, switch 18, common event 1), Summon Skeleton Mage (70, switch 22, common event 5), Summon Demon (73, switch 25, common event 8), Summon Golem (74, switch 26, common event 9), and Asgar's twins (68 and 71, switches 148 and 149). The actor-side Valnar learns Summon Skeleton at level 6 and Asgar has his from level 1, per the database. Before the fix those four actors (7 to 10) were in no map's sweep, so a summoned one showed in the battle's band and the menu with no name; now they have it. Where to see it: cast one of those in battle, or from the menu if the game allows it, and look at the band. Chajá saw it in the code and the ROM, not by playing to a summon.
+
 ## Log
 
 ### 2026-12-10, Hornero: taken for Chajá
