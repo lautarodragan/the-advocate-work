@@ -2,9 +2,9 @@
 name: "The storm's banner is wrong on one frame in bsnes, now and then"
 description: "test_storm.py's stall 258 on bsnes fails about one run in five with a single banner frame wrong, frame 84; the storm cartridge is byte for byte the same before and after the debug screen's merge, so it predates it"
 type: bug
-status: doing
+status: testing
 author: hornero
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-debug-screen-cannot-be-opened-where-the-menu-is-closed]
@@ -125,3 +125,38 @@ green with it: the test now catches this every run, not one in a few.
 stall 258 on bsnes (before: 5 of 8 red); the same plus one unused
 FARBSS word, which made it red 12 of 12, 12 of 12 green; stalls 260 and
 261 green on both cores; `test_storm.py` whole, 10 of 10.
+
+### 2026-12-11, Tijereta: Verified merged, to testing
+
+**Branches** (`tijereta-vblank`, main merged in each): the-advocate
+`e39be072` —the carousel `0da08481`, the fix `f7013cc0`, its golden
+`79724994`, the storm's `9280f8b9`, the grove's and terrace's goldens
+`e39be072`—; the ports `0fd3c119` —ABL's save point goldens—; the book
+`89a3207` —the bands out of The Way's "Known issues", and channel 5 in
+`internals/cgram.md`—.
+
+**Verified on the tree merged with main** (`f3e9f406`, Calandria's
+mist), with the branch's `advocate` from `just install-local`:
+`cargo fmt --all --check`, `just test`, `just lint` (SOUNDFONT
+FluidR3_GM; the lint cartridge's bank 1 has 9 B left), `just test-game`
+1689 passed, 53 skipped, 1 xfailed; the ports' `just build` and `just
+boot` (262 passed); ABL's `just tests` 665 passed, 2 skipped. ABL's
+`abl.sfc`: sha256 `8a0f453bee7c7dfd…`.
+
+**Every release ROM changes beyond the build id**: every cartridge
+assembles the runtime this changes (`vblank.s`, `load_graphics.s`,
+`oam.s`, `message_face.s`); the test game's also gains map 85 in the
+guide's hub, under one more "More". Not measured with `advocate
+compare`: there is nothing the same to show.
+
+**What no test covers**: The Way's E1Map1 itself (the walk on Mesen2
+is a scratch script, `~/scratch/tijereta/hero2/py/`); Mesen2's core
+—the one that drops VRAM writes out of the vblank as the console does—
+runs no test; a face that changes in a box kept up (`msg_face_put`'s
+channel step) while a band in palette 0 shares channel 5, which
+`face_channel` now leaves to the band.
+
+**What to look at, playing**: the bands gone on E1Map1; anything
+animated a frame late where a vblank is full —ABL's save point's
+sparkle is one frame behind in every golden of its scene, and why that
+room's vblank leaves no room for it was not measured—.

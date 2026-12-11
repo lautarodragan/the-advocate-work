@@ -2,9 +2,9 @@
 name: "A vblank's poses can push a panorama strip past it"
 description: "With five poses to upload, each with its slot's zeroing, vram_drain runs to line 257-261 and the panorama's row that pano_vblank uploads after it lands on the screen's lines, where VRAM ignores it: bands of the wrong panorama across The Way's E1Map1 on Mesen2 and, by the same rule, on the console"
 type: bug
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-way-the-hero-is-not-drawn-on-e1map1]
@@ -149,3 +149,57 @@ the arrival —240 frames up, 120 left, 120 down, 120 up—:
 Captures and the per-frame lines in `/shared/captures/2026-12-11-vblank-bands/`.
 The bands' line comes out of The Way's "Known issues" in the book
 (branch `tijereta-vblank` of the-advocate-docs).
+
+### 2026-12-11, Tijereta: Three test-game goldens move with it
+
+On the tree merged with main (Calandria's mist), the test game had four
+reds, two tests on both cores, all on the `test-vblank` cartridge; on
+main's runtime with the rest of the branch they are green, and with only
+the bands' commit back in they are red again:
+
+* `grove-middle`: the old golden had the crowns behind the middle box's
+  first line sliced —a flat top and a seam, rows of the map out of
+  place—; the new capture has them whole. A birth defect of the golden,
+  the bands' family.
+* `terrace-rain-first-box` and `terrace-rain-three-lines`: the same
+  scene a frame apart (rain, the panorama's scroll a pixel over, a
+  walker's step): a pose that does not fit goes up a vblank later.
+
+Taken from snes9x, the same at 15 bits on bsnes, in their own commit,
+the-advocate `e39be072`; side by side in
+`/shared/captures/2026-12-11-vblank-bands/`.
+
+### 2026-12-11, Tijereta: Verified merged, to testing
+
+**Branches** (`tijereta-vblank`, main merged in each): the-advocate
+`e39be072` —the carousel `0da08481`, the fix `f7013cc0`, its golden
+`79724994`, the storm's `9280f8b9`, the grove's and terrace's goldens
+`e39be072`—; the ports `0fd3c119` —ABL's save point goldens—; the book
+`89a3207` —the bands out of The Way's "Known issues", and channel 5 in
+`internals/cgram.md`—.
+
+**Verified on the tree merged with main** (`f3e9f406`, Calandria's
+mist), with the branch's `advocate` from `just install-local`:
+`cargo fmt --all --check`, `just test`, `just lint` (SOUNDFONT
+FluidR3_GM; the lint cartridge's bank 1 has 9 B left), `just test-game`
+1689 passed, 53 skipped, 1 xfailed; the ports' `just build` and `just
+boot` (262 passed); ABL's `just tests` 665 passed, 2 skipped. ABL's
+`abl.sfc`: sha256 `8a0f453bee7c7dfd…`.
+
+**Every release ROM changes beyond the build id**: every cartridge
+assembles the runtime this changes (`vblank.s`, `load_graphics.s`,
+`oam.s`, `message_face.s`); the test game's also gains map 85 in the
+guide's hub, under one more "More". Not measured with `advocate
+compare`: there is nothing the same to show.
+
+**What no test covers**: The Way's E1Map1 itself (the walk on Mesen2
+is a scratch script, `~/scratch/tijereta/hero2/py/`); Mesen2's core
+—the one that drops VRAM writes out of the vblank as the console does—
+runs no test; a face that changes in a box kept up (`msg_face_put`'s
+channel step) while a band in palette 0 shares channel 5, which
+`face_channel` now leaves to the band.
+
+**What to look at, playing**: the bands gone on E1Map1; anything
+animated a frame late where a vblank is full —ABL's save point's
+sparkle is one frame behind in every golden of its scene, and why that
+room's vblank leaves no room for it was not measured—.
