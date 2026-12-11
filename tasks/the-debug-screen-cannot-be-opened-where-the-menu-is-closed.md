@@ -102,3 +102,31 @@ does nothing, START opens the screen (the existing
 on d2e6c40e's runtime ("START did not open the debug screen"), green
 after. The other twelve ROMs of the test game, `release` with them, are
 byte for byte d2e6c40e's.
+
+### 2026-12-11, Carpintero: The pause menu's row goes
+
+**Decided: the Debug row leaves the pause menu.** taro asked for START
+"exclusively"; a row that only works where the game lets the menu open
+is a second way in that the first already covers; and the row cost the
+menu two seeks of the `.msu` each time it was drawn (`dbg_available`).
+Without it, a debugging cartridge's pause menu is a clean delivery's:
+the screens stage no longer draws the "Debug" label, and the emission no
+longer gives it a row (`rm2k-snes-screens`, `rm2k-snes-mapdata`, so
+`advocate` has to be reinstalled when merging).
+
+START's screen also hides the map's objects before opening, as the pause
+menu does: otherwise the PPU went on evaluating the map's OAM behind it,
+and on a crowded map the counts on the state's page climbed while it
+was up.
+
+The test game's debug tests open it with START now; the two goldens that
+showed the menu's row are gone, and every other golden is unchanged.
+`just crate-test screens` and `mapdata` green; the test game's
+`test_debug_screen.py`, 17 green; its eleven ROMs without
+`--debug-screen`, `release` among them, byte for byte d2e6c40e's.
+
+Ports: `tests/test_debug_screen_room.py` presses START instead of asking
+for the menu in RAM and ending the hero's route; ABL's
+`test_debug_screen_ranges.py` and `test_zounds_common_pictures.py` press
+START. The book: the divergence `the-debug-screen-opens-on-start`, and
+the pause menu's, the `.msu`'s, VRAM's and mode 3's pages.
