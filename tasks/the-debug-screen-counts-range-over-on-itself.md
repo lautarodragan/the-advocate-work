@@ -135,3 +135,7 @@ What was run on the merged tree, with this branch's `advocate` (`just install-lo
 * On the Mesen-S core, at Y 248: Vampires Dawn maps 4 and 6 —map, pause menu, debug screen—, and the test game's map, pause menu, debug screen, journal and skills screen: the counts at 0.
 
 When merging: `just install advocate` (the runtime, and `emit.rs` for the shop's party table).
+
+### 2026-12-10, Hornero: merged and delivered
+
+Merged on the-advocate 1f99224b, ports 5ba72754, docs d275346. Verified on the merged tree: crate-test mapdata, just test 31, just lint, test game 1661 passed 52 skipped 1 xfailed, ports build and boot 258, ABL 665 passed 2 skipped. Every game and ABL delivered. taro saw it climb in Mednafen's faust core too, on the build before this: faust evaluates line 224 as well (ppu_common.inc fetches sprites on every line out of the vblank, which starts at 225), so the fix covers it; not run in Mednafen here.
