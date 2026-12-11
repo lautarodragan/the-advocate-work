@@ -111,3 +111,16 @@ What ran, with the branch's tools (`.local-tools`), on the final commit:
 **Which ROMs change**: of the ports' `release`, only The Way's (`the-way.sfc` sha256 `5faaccb43189d935…`); ABL (`abl.sfc` `7f50e70806ab502f…`), Book of Three, Desert Nightmare, Dooms 2, El Dorado, Frozen World, Sunset over Imdahl, Vampires Dawn and Zounds are byte for byte main's. Of the test game, only the new `nobody-dressed` cartridge.
 
 **Not covered by any test**: The Way itself has no case for E1Map1's hero (measured by hand, both cores, `~/scratch/tijereta/hero/m3/`); nor the hero given a graphic by a `ChangeSpriteAssociation` on a leader with no picture —the test game's case gives it with a route's command 34; both go through `hero_poses_of_graphic` and the same table, and The Way's is the association—; nor whether the river's ripples still show Rhue anywhere (they have their own block now; looked at only in the frames measured). The two cases the fix leaves out are the draft named above.
+
+### 2026-12-11, hornero: Merged, verified and delivered
+
+Merged by Hornero into the-advocate `d2e6c40e` and the book `7de4a5c`; the
+ports had no commits. Verified on the merged tree, with `advocate` from it
+installed:
+- `cargo fmt --check`, `just test`, `just crate-test convert`, `just crate-test wally`, `just lint`;
+- `just test-game` on both cores: 1664 passed, 53 skipped, 1 xfailed. The storm case Tijereta saw red on bsnes passed this time;
+- the ports' `just build` and `just boot`: 258 passed;
+- ABL's suite: 665 passed, 2 skipped.
+
+The games were delivered to `/shared/builds/`, and only the-way changed.
+ABL was not delivered again: its ROM is byte for byte the same.

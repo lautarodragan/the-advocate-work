@@ -46,3 +46,12 @@ sprite bank `test_nobody_drawn.py` needs.
 **Reproduce**: none in a game yet. In the test game, the
 `nobody-dressed` cartridge with a route that gives the hero a graphic the
 Mover also takes.
+
+## Log
+
+### 2026-12-11, hornero: Kept as draft by Hornero
+
+Kept as a draft when merging Tijereta's branch: it is read in the code, and no
+game shows it. Telling the two cases apart needs a new field in the scan's
+answer, which is not worth it until a port hits it. It is promoted when one
+does, or when a test-game case reproduces it.
