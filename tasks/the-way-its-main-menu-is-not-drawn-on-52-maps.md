@@ -127,3 +127,7 @@ what the screens do inside, and the Stats screen left with A.
 From the root of the ports branch `chaja-the-way-menu` (`a6694ae1`), with the global tools (the-advocate `d2e6c40e`), I ran `just boot`. It builds every game first, which is `just build`, then runs the suite: 262 passed, including the 4 new ones. ABL's `just tests` and the test game were not run, because nothing shared or in the tools changed.
 
 Branches: ports `chaja-the-way-menu`, three commits on `main` 5ba72754: the patch, the test, and the goldens. Book `chaja-the-way-menu`, one commit on main `af6faf2`. To install when merging: nothing.
+
+### 2026-12-11, hornero: Merged, verified and delivered
+
+Merged by Hornero into ports `94095998` and the book `4616473`. Verified on the merged tree: the ports' `just build` and `just boot`, 262 passed, including Chajá's new `test_the_way_menu.py` on both cores. The tools were not touched, so the test game and ABL were not run. Delivered to `/shared/builds/the-way/`.
