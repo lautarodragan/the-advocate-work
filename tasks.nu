@@ -371,7 +371,7 @@ def "main check" [
     print $"($authorless | length) tasks."
   }
 
-  let bad = ($authorless | length) + (check_relations $tasks) + (check_prose_links $tasks $status $docs) + (check_questions $tasks)
+  let bad = ($authorless | length) + (check_relations $tasks) + (check_prose_links $tasks $status $docs) + (check_questions $tasks) + (check_options $tasks)
   if $strict and $bad > 0 { exit 1 }
 }
 
@@ -379,7 +379,8 @@ def "main check" [
 # `draft`, `todo`, `queued` or `doing` with `assignee: taro` is one taro
 # has to answer, so its `## Comments` has to hold an entry titled "a
 # question for taro" —`nu tasks.nu comment`— that no later entry of
-# taro's answers. A question written in the log, or an assignee changed
+# taro's answers —unless taro's entry is the last one, which waits in
+# Hornero's inbox—. A question written in the log, or an assignee changed
 # with no question, is what the page cannot show taro (2026-12-08: a
 # draft's question sat in its opening log entry, and 14 tasks were
 # assigned to taro with none). `testing` is left out: there taro tests.
@@ -393,6 +394,11 @@ def check_questions [tasks: list] {
       let heads = $lines | skip ($at + 1) | take while { $in != "## Log" }
         | parse --regex '^### \d{4}-\d{2}-\d{2}, (?<who>[^:]+):\s*(?<what>.*)$'
         | each { |h| {who: ($h.who | normalize), question: (($h.what | normalize) =~ 'question for taro')} }
+      # taro's word is the last one: an answer or a comment waiting in
+      # Hornero's inbox, whose turn it is. Red there would only mean "taro
+      # wrote" (2026-12-11, taro's: every answer from the page turned CI
+      # red until Hornero moved the task).
+      if ($heads | is-not-empty) and ($heads | last | get who) == "taro" { return false }
       let last_q = $heads | enumerate | where { |e| $e.item.who != "taro" and $e.item.question } | get -o index | default [] | last
       if $last_q == null { return true }
       $heads | skip ($last_q + 1) | any { |h| $h.who == "taro" }
@@ -402,6 +408,47 @@ def check_questions [tasks: list] {
     print $"(ansi yellow)Assigned to taro with no open question in ## Comments:(ansi reset)"
     $found | sort-by status file | each { |t| print $"  (ansi green)($t.status)(ansi reset) ($t.file | path basename)" }
     print $"($found | length) tasks. A question goes with `nu tasks.nu comment <task> <who> \"a question for taro\"`; a task with nothing for taro goes back to its assignee."
+  }
+  $found | length
+}
+
+# The open questions for taro whose options the tasks page cannot read.
+# The page turns a question's options into buttons (`question` in
+# `site/index.html`); from 2026-12-11 the format is a numbered list whose
+# items open with their label in bold, `1. **Label**: …` (README, "A
+# task's comments"), and a question written in another one reached taro
+# as plain text. So the last "a question for taro" of a task in `draft`,
+# `todo`, `queued` or `doing` that no later entry of taro's answers has
+# to list two options or more: numbered so, or lettered —`(a)`, `a)`,
+# `**a)**`—, as the questions before that day were. One with nothing to
+# choose from is titled "an open question for taro", and needs none.
+def check_options [tasks: list] {
+  let found = $tasks
+    | where { |t| $t.status in [draft todo queued doing] }
+    | where { |t|
+      let lines = $t.raw | lines
+      let at = $lines | enumerate | where item == "## Comments" | get -o 0.index
+      if $at == null { return false }
+      let section = $lines | skip ($at + 1) | take while { $in != "## Log" }
+      let heads = $section | enumerate
+        | each { |l| $l.item | parse --regex '^### \d{4}-\d{2}-\d{2}, (?<who>[^:]+):\s*(?<what>.*)$' | each { |h| {at: $l.index, who: ($h.who | normalize), what: ($h.what | normalize)} } }
+        | flatten
+      let asked = $heads | enumerate | where { |e| $e.item.who != "taro" and $e.item.what =~ 'question for taro' } | get -o index | default [] | last
+      if $asked == null { return false }
+      let q = $heads | get $asked
+      if ($heads | skip ($asked + 1) | any { |h| $h.who == "taro" }) { return false }
+      if $q.what =~ 'open question for taro' { return false }
+      let until = $heads | get -o ($asked + 1) | get -o at | default ($section | length)
+      let text = $section | skip ($q.at + 1) | take ($until - $q.at - 1) | str join "\n"
+      let numbered = $text | lines | where { $in =~ '^\d+\. \*\*[^*]+\*\*' } | length
+      let lettered = $text | parse --regex '(?m)(?:^|[\s*])\(?(?<k>[a-h])\)(?:\*\*)?\s' | get k | uniq | length
+      $numbered < 2 and $lettered < 2
+    }
+  if ($found | is-not-empty) {
+    print ''
+    print $"(ansi yellow)An open question for taro whose options the page cannot read:(ansi reset)"
+    $found | sort-by status file | each { |t| print $"  (ansi green)($t.status)(ansi reset) ($t.file | path basename)" }
+    print $"($found | length) tasks. Options go as a numbered list, `1. **Label**: …`, one per item \(README, \"A task's comments\"\); a question with none is titled \"an open question for taro\"."
   }
   $found | length
 }

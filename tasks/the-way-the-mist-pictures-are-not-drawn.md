@@ -2,11 +2,11 @@
 name: "The Way: the mist pictures are not drawn"
 description: "Six maps lay cloudsky over the map as a translucent mist, zoomed 135-290% and sliding or breathing; the converter only shrinks pictures and slides none sideways, so none is shown"
 type: bug
-status: draft
+status: todo
 author: hornero
-assignee: taro
+assignee: hornero
 links:
-  relates: [the-way-pictures-that-grow-are-not-drawn]
+  relates: [the-way-pictures-that-grow-are-not-drawn, pictures-that-grow-by-frames]
 ---
 
 Reported by taro on 2026-12-11, on map 29 (MistyGreen), the intro map
@@ -70,8 +70,23 @@ the first thing to measure. Enlarging when converting also fixes the
 helps [`the-way-pictures-that-grow-are-not-drawn`](the-way-pictures-that-grow-are-not-drawn.md)
 if you pick its option 1.
 
+### 2026-12-11, taro: a comment
+
+> (1)
+
+### 2026-12-11, hornero: Option 1
+
+Option 1, then: an enlarged, translucent layer that slides. It goes to
+`todo`. It shares "enlarge when converting" with
+`the-way-pictures-that-grow-are-not-drawn`, which is being done now, so
+it starts after that one merges.
+
 ## Log
 
 ### 2026-12-11, hornero: Opened by Hornero from taro's report
 
 Measured in the-way's `release` `degradations.json` and the maps' `data/`. The question is in the comments.
+
+### 2026-12-11, hornero: taro chose; status set by Hornero
+
+taro's answer is in the comments; status follows it.
