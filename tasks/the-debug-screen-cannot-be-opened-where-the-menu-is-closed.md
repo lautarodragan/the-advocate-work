@@ -175,3 +175,8 @@ menu without its row—.
   the guards are the pause menu's, but no case presses START there.
 * A one-frame B right after the screen opens can be missed while it
   composes its first page; the tests let it settle, as they always did.
+
+### 2026-12-11, Carpintero: The golden, for taro to look at
+
+The new golden and the camp before START, beside the screen they open, in
+`/shared/captures/2026-12-11-debug-screen-on-start/`.
