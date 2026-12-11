@@ -158,3 +158,7 @@ Branches `calandria-mist`: the-advocate `692f67f5` (main merged), the book `dccf
 **Not covered by any test**: the windowed and repeat-fitted veil in The Way itself (the test game's map 84 covers the slide past the tilemap, at 55 %, not the still window of map 7); the pull under half (the Wally unit test covers its arithmetic, no golden sees it); the breathing zoom, still not done.
 
 Captures before and after of maps 29, 7, 3 and 36: `/shared/captures/2026-12-11-the-way-mist/`.
+
+### 2026-12-11, Hornero: merged to main
+
+Calandria's branches merged into the-advocate and the book. Verified on the merged tree with its `advocate`: `cargo fmt --check`, `just test`, `just crate-test` of convert, wally, events and images, `just lint`, the test game on both cores (31 passed, 1 failed: the storm's known flake, Tijereta's), the ports' `just build` and `just boot` (262 passed), ABL's `just tests` (665 passed). Delivered: every game.
