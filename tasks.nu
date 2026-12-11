@@ -379,7 +379,8 @@ def "main check" [
 # `draft`, `todo`, `queued` or `doing` with `assignee: taro` is one taro
 # has to answer, so its `## Comments` has to hold an entry titled "a
 # question for taro" —`nu tasks.nu comment`— that no later entry of
-# taro's answers. A question written in the log, or an assignee changed
+# taro's answers —unless taro's entry is the last one, which waits in
+# Hornero's inbox—. A question written in the log, or an assignee changed
 # with no question, is what the page cannot show taro (2026-12-08: a
 # draft's question sat in its opening log entry, and 14 tasks were
 # assigned to taro with none). `testing` is left out: there taro tests.
@@ -393,6 +394,11 @@ def check_questions [tasks: list] {
       let heads = $lines | skip ($at + 1) | take while { $in != "## Log" }
         | parse --regex '^### \d{4}-\d{2}-\d{2}, (?<who>[^:]+):\s*(?<what>.*)$'
         | each { |h| {who: ($h.who | normalize), question: (($h.what | normalize) =~ 'question for taro')} }
+      # taro's word is the last one: an answer or a comment waiting in
+      # Hornero's inbox, whose turn it is. Red there would only mean "taro
+      # wrote" (2026-12-11, taro's: every answer from the page turned CI
+      # red until Hornero moved the task).
+      if ($heads | is-not-empty) and ($heads | last | get who) == "taro" { return false }
       let last_q = $heads | enumerate | where { |e| $e.item.who != "taro" and $e.item.question } | get -o index | default [] | last
       if $last_q == null { return true }
       $heads | skip ($last_q + 1) | any { |h| $h.who == "taro" }

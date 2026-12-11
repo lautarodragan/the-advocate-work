@@ -118,7 +118,9 @@ and the recommendation, and `assignee: taro`, which is what the page and `nu tas
 draft -a taro` filter by. The chat only says how many are waiting. **The
 two go together**: an open task —`draft`, `todo`, `queued`, `doing`— with
 `assignee: taro` and no "question for taro" in its comments that taro has
-not answered yet is red in `nu tasks.nu check --strict`, and so in CI.
+not answered yet is red in `nu tasks.nu check --strict`, and so in CI,
+unless taro's entry is the last of its comments: that one waits in the
+inbox, and it is Hornero's turn (taro's, 2026-12-11).
 When merging, each new draft that is taro's gets its question then, by
 Hornero if the agent did not write it. A draft
 another change already fixed, or that a later plan makes moot, is closed
