@@ -2,9 +2,10 @@
 name: "A build does not say which it is"
 description: "The ROM carries the two commits it was built from —the-advocate's and the port's—, copies them to WRAM at boot so every savestate has them, writes them in each save's header so an .srm says which build wrote it, and the debug screen shows them"
 type: feature
-status: todo
+status: doing
 author: hornero
-assignee: hornero
+assignee: carpintero
+agents: [Carpintero]
 ---
 
 taro's, 2026-12-11, in the chat:
@@ -58,3 +59,7 @@ sends with a report.
 ### 2026-12-11, Hornero: opened from taro's idea
 
 taro proposed it in the chat; written as todo, not launched.
+
+### 2026-12-11, Hornero: taken for Carpintero
+
+taro, in the chat: "Dale! Vamos ahora. Puede que pague su costo rápidamente." Launched Carpintero, from the-advocate 8efe7300, the ports 5dabb80b, the book d33b64e.
