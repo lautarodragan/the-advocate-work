@@ -79,3 +79,12 @@ taro's answer is in the comments; status follows it.
 ### 2026-12-11, hornero: Taken for Calandria
 
 From the-advocate d2e6c40e, ports 5ba72754, book f14c488. Test-game map, if needed: Map0080.
+
+### 2026-12-11, Calandria: Started: enlarging, then which size
+
+Worktrees in `~/scratch/calandria/grow/`, branches `calandria-grow`, from the-advocate `d2e6c40e`, ports `5ba72754`, book `f14c488`. Baseline `release` ROMs of every port built there with the global tools (`d2e6c40e`).
+
+Two commits, as AGENTS.md asks:
+
+1. **Enlarging** (mechanical), `5a9e9ba3`: `enlarge.rs` in rm2k-snes-images. RPG_RT enlarges by repeating pixels; that picture is drawn on RM2k's screen and the screen goes to the console's with the LANCZOS every picture takes. Only a window of the screen is drawn, cut on whole cells of the 5x15 grid that maps onto whole console pixels plus a cell each side, so any window has the pixels the whole screen would: the cost is the window's, not the zoom's. The event compiler gathers pictures up to 2000 %.
+2. **Which size** (judgement): `zooms.rs` in rm2k-snes-events settles a picture that grows at the size it is *seen best* at, not where its last move leaves it: The Way's logo is taken to 1000 % fading out after six seconds of growing (at 52 % by then), and the title to 160 % fading out after resting at 90 %. "Seen best" = opacity times its size counted up to what fits RM2k's screen, the last such moment, over the time line RM2k plays (moves cut short by the next, waits). Only for pictures that grow or are shown over 100 %: a shrink from a drawable size is left as it was (mode 7 does it for big pictures with a texture).
