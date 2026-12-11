@@ -69,3 +69,7 @@ taro's answer is in the comments; status follows it.
 ### 2026-12-11, hornero: Taken for Chajá
 
 From the-advocate d2e6c40e, ports 5ba72754, book f14c488. Test-game map, if needed: Map0079.
+
+### 2026-12-11, Chajá: What the original menu does
+
+Read the original's events 134, 135, 170, 189 and 212. The menu has five pictures but works with three of them: right is Auras (CE 189), down is Notches (CE 170), left is Stats (CE 212). Up, Blade Arts, and decision, Links, only play BeepLow and wait again, and their pictures are tinted red. Those two are Episode 1's locked entries. RM2k's ShowChoice holds four options at most, so the choice is "Auras/Notches/Stats", in the clockwise order of their arrows, with its own cancel branch. The labels are the ones the pictures carry. The menu opens with the cancel key, read by CE 134, which is parallel on switch 321; map 13's EV1 turns 321 on when the game starts.
