@@ -40,3 +40,13 @@ on both cores and saves the arrival and the walk. The cores agree.
 ### 2026-12-10, Hornero: promoted to todo
 
 Promoted by Hornero: seen on both cores against the original in Wine, and drawing the hero as RM2k does is not in doubt; the cause is still to find.
+
+### 2026-12-10, Hornero: taro's frames: it flickers, and a second hero shows in the water
+
+taro, on 2026-12-10, playing the build of the-advocate 1f99224b and the ports 5ba72754 in Mesen, left frames in /shared/bug-reports-etc/theway/ (trimmed with tests/dedupe_frames.py; its runs.txt says how long each image lasted):
+
+> Te dejé un montón de capturas en bug-reports-etc/theway. Son muchos (demasiados) cuadros para mostrar lo que ocurre: el héroe titila. Esto ocurre en cualquier dirección. Pareciera que el problema es que falta un cuadro de la animación..
+>
+> Son dos tandas de capturas. A partir de 24345, también se ve que aparece _algo_ en el agua. Parece ser el mismo héroe, con otra paleta. Se ve por primera vez en frame-24357.
+
+What the frames show, looked at by Hornero: the hero is not always dots. While he walks the frames alternate between Rhue drawn whole and the dark dots (23903 on, 24357 on); standing, the dots stay (23894-23902, 24350-24356). And the figure in the water, at the left of the river, a Rhue-shaped sprite in light blue, shows on exactly the frames he is whole and is gone on the frames he is dots —at the screen's left edge in the first batch, further in in the second—. So the hero's poses do not all reach the screen: some go up as dots, and the ones that are whole bring a second copy with another palette elsewhere. Not measured: OAM, the hero's pose bank and which poses each frame shows.
