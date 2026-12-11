@@ -3,12 +3,12 @@ name: "The Way, ported"
 description: "Lun Calsari's (Luke Wacholtz's) The Way, Episode 1, an RM2k freeware game, brought into the ports as its own project with a first build"
 type: feature
 game: the-way
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Tijereta]
 links:
-  found: [an-empty-chipset-or-panorama-name-stops-the-build, a-picture-zoomed-under-a-pixel-stops-the-build]
+  found: [an-empty-chipset-or-panorama-name-stops-the-build, a-picture-zoomed-under-a-pixel-stops-the-build, the-way-pictures-that-grow-are-not-drawn, the-way-the-hero-is-not-drawn-on-e1map1, the-way-its-main-menu-is-not-drawn-on-52-maps, the-way-map-47-leaves-194-events-out]
   blocked-by: [an-empty-chipset-or-panorama-name-stops-the-build, a-picture-zoomed-under-a-pixel-stops-the-build]
 ---
 
@@ -88,3 +88,80 @@ Not run: the ports' `just boot` —it builds every game, and this one stops—, 
 ### 2026-12-10, Hornero: back to Tijereta with its blockers
 
 The two blockers taken for Tijereta, who goes on with the port after them.
+
+### 2026-12-10, Tijereta: builds whole, boots to E1Map1 on both cores; to testing
+
+#### Branches
+
+`tijereta-the-way` in the three repos:
+
+- **the-advocate**: `55225832` (a picture under a pixel), `c7e52759` (an empty ChipSet or panorama name).
+- **ports**:
+  - `42681949`, the project;
+  - `09dbfb14`, the XYZ images as PNG;
+  - `394535d0`, `FIRST_MAP` 13 and `PARALLEL_INTRO` in `tests/test_boot.py`, and the README.
+- **docs**: `b6833cd` and `5f58523`, the page and its Known issues.
+
+`main` of each is merged in, up to date. **To install when merging: `advocate`.**
+
+#### The boot
+
+Start map 4, nothing excluded. `just build` builds `release` with all 53 maps.
+
+The intro runs on parallel pages across ten maps: 29, 21, 15, 22, 15, 32, 33, 31, 30, 34. On map 29 the old boot took a pause between messages for control, with the hero on a cell he cannot leave. `PARALLEL_INTRO` plays through those maps in order. `FIRST_MAP` is 13, E1Map1, where the original first lets Rhue walk too. Both cores arrive on tick 14690 and walk down.
+
+test_boot has no goldens for any game, by design (its docstring, taro's of 2026-10-11), so there is no golden commit. I looked at the arrival, and at the whole intro every 120 ticks, next to the original. The original ran in Wine (RPG_RT 2015) in a copy of the game under `~/scratch/tijereta/the-way/wine/`, with a capture every 5 s.
+
+#### What was run, with the branch's tools (`.local-tools`, `advocate`)
+
+- **the-advocate**:
+  - `just test`: 31 passed;
+  - `just lint` (lint-rust and lint-runtime): clean;
+  - `just crate-test images`, `wally` and `convert`: green;
+  - `just test-game -n 8` with `SOUNDFONT=FluidR3_GM.sf2`: 1659 passed, 52 skipped, 1 xfailed.
+- **ABL**: `just tests`, 665 passed and 2 skipped.
+- **Ports**: `just boot`, every game, 258 passed.
+
+**The other nine ROMs are byte for byte equal**: abl, book-of-three, desert-nightmare, dooms2, el-dorado, frozen-world, sunset-over-imdahl, vampires-dawn and zounds, each built with the global tools and then with the branch's, with the same sha256. None of them has an empty ChipSet or panorama name, or a picture under a pixel.
+
+#### Measured with every map
+
+`just space`:
+- data banks: 45 of 126 used; 62 whole banks free (16 fast) and 19 halves;
+- bank 0: 2,599 B; **bank 1: 713 B**, the tightest; $C0: 2,078 B; $C1: 5,878 B; $FF: 20,898 B;
+- BSS 34 B, ZEROPAGE 0 B, far RAM 1,594 B;
+- texts: 31,829 B of 524,288 B.
+
+`just culprits`:
+- maps: 1807 of 1824 pages compile; 14 are left out whole, 13 of them on map 47;
+- common events: 207 of 230;
+- troops: 38 of 60, 12 of them with a condition the ROM does not check.
+
+The opening's `MovePicture`s of another zoom compile to nothing, as the console does with any small picture.
+
+#### Drafts, from what is seen
+
+- [`the-way-pictures-that-grow-are-not-drawn`](the-way-pictures-that-grow-are-not-drawn.md): the opening is white and the title missing. A question for taro.
+- [`the-way-the-hero-is-not-drawn-on-e1map1`](the-way-the-hero-is-not-drawn-on-e1map1.md): Rhue is dots after the graphic change on his first map. A bug, with its capture.
+- [`the-way-its-main-menu-is-not-drawn-on-52-maps`](the-way-its-main-menu-is-not-drawn-on-52-maps.md): the same case as Frozen World's. A question for taro.
+- [`the-way-map-47-leaves-194-events-out`](the-way-map-47-leaves-194-events-out.md).
+
+Each one is a line in Known issues of the book's page.
+
+#### What else does not fit
+
+These are generic limits, measured in `converter.log` and not drafted:
+- raindrops lent a palette on 14 maps;
+- pictures not drawn for want of a ninth sprite palette on maps 2, 20, 23, 30 and 46;
+- pictures that fit no VRAM layout on maps 25, 38, 47 and 51;
+- the sprite cache short on maps 36 and 38;
+- 13 routes for 12 slots on map 44;
+- `ShowBattleAnimation_B` in troops 3 and 4.
+
+#### Not covered
+
+Nothing past E1Map1 was played. Battles, the menu, map 47 and the end are unplayed. The hero bug was not looked into beyond the capture.
+
+### 2026-12-10, Hornero: merged and delivered
+
+Merged on the-advocate da493806, ports 9058fa0d, docs cfb8caa. Verified on the merged tree: crate-test images, wally and convert, just test 31, just lint, test game 1659 passed 52 skipped 1 xfailed, ports build and boot 258 (The Way's included), ABL 665 passed 2 skipped. Every game delivered to /shared/builds/, The Way for the first time.
