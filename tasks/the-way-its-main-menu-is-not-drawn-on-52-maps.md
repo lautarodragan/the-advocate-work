@@ -7,6 +7,7 @@ author: tijereta
 assignee: taro
 links:
   found-in: [the-way-ported]
+  relates: [the-debug-screen-cannot-be-opened-where-the-menu-is-closed]
 ---
 
 Seen by Tijereta on 2026-12-10, in `converter.log` of the-way's

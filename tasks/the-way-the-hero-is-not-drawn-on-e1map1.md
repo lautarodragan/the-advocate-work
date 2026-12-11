@@ -2,9 +2,9 @@
 name: "The Way: the hero is not drawn on E1Map1"
 description: "On map 13, where the player first walks, Rhue is a few dark dots instead of himself: a parallel page changes the hero's graphic from an empty CharSet slot to WayRhue, and the port draws the new one wrong"
 type: bug
-status: testing
+status: doing
 author: tijereta
-assignee: taro
+assignee: tijereta
 agents: [Tijereta]
 links:
   found-in: [the-way-ported]
@@ -124,3 +124,18 @@ installed:
 
 The games were delivered to `/shared/builds/`, and only the-way changed.
 ABL was not delivered again: its ROM is byte for byte the same.
+
+### 2026-12-11, hornero: taro: the hero is right, the map glitches; back to Tijereta
+
+taro played the build delivered from the-advocate `d2e6c40e`:
+
+> Respecto al último bugfix: ahora el héroe se ve bien, pero aparecen glitches en el mapa.
+
+taro's two screenshots were pasted in the chat, not saved. Both are on
+E1Map1, further down from the arrival, by the grey rock and the tree's
+shadow. Horizontal bands 8 px tall cross the map: some light-blue rows
+(the river's colour) carried to the right across the grass, and some rows
+of the map cut short or shifted sideways. The hero is drawn whole.
+Tijereta's captures at the arrival spot show no bands, so it is not known
+yet whether the fix caused this. Back to Tijereta to measure it: the
+build at 1f99224b against the one at d2e6c40e, on the same spot.
