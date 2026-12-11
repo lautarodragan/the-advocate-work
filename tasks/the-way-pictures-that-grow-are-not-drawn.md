@@ -60,4 +60,8 @@ The opening's logos and the title grow by zoom, and the console zooms no small p
 
 I recommend **1**: it is cheap, and it gives back the logos and the title.
 
+### 2026-12-11, taro: a comment
+
+> (1) now, (2) as a research task.
+
 ## Log

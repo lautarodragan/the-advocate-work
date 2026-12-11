@@ -46,4 +46,10 @@ The Way's own main menu is five pictures picked with the arrows, and on 52 of it
 
 I recommend **1**, for the same reason as Frozen World's: it works on every map, and the pictures are only how the entries look.
 
+### 2026-12-11, taro: a comment
+
+> Let’s do (1) but also create a research task for (2).
+>
+> Queue this one, and the research afterwards or in parallel.
+
 ## Log

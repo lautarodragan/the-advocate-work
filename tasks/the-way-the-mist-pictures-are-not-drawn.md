@@ -70,6 +70,10 @@ the first thing to measure. Enlarging when converting also fixes the
 helps [`the-way-pictures-that-grow-are-not-drawn`](the-way-pictures-that-grow-are-not-drawn.md)
 if you pick its option 1.
 
+### 2026-12-11, taro: a comment
+
+> (1)
+
 ## Log
 
 ### 2026-12-11, hornero: Opened by Hornero from taro's report

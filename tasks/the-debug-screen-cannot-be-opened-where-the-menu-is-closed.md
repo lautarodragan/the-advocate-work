@@ -44,6 +44,10 @@ How should the debug screen open, in the cartridges that have it?
 I recommend **1**: it is one press, it cannot be hit by accident while
 playing, and it is the same in every game.
 
+### 2026-12-11, taro: a comment
+
+> Let’s use START exclusively in debug builds to open de debug menu. The normal menu can still be accessed by pressing B. This solves it for both games with and without custom menues.
+
 ## Log
 
 ### 2026-12-11, hornero: Opened by Hornero from taro's question
