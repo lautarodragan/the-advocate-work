@@ -68,3 +68,37 @@ taro's answer is in the comments; status follows it.
 ### 2026-12-11, hornero: Taken for Carpintero
 
 taro asked for it to start as soon as possible. Started from the-advocate d2e6c40e, ports 5ba72754, book f14c488. Its test-game map, if it needs one, is Map0082.
+
+### 2026-12-11, Carpintero: START opens it from the map
+
+Worktrees in `~/scratch/carpintero/debugstart/`, branches
+`carpintero-debug-start` in the-advocate, the ports and the book.
+
+#### What was read
+
+* The pause menu is already on B (`request_menu` in `runtime/menu.s`):
+  START did nothing on the map. RM2k's `KeyInputProc` reaches B, A and
+  the arrows only (`key_value`), so **no game reads START** and none
+  loses it.
+* easyrpg's F9 is `Scene_Map::UpdateSceneCalling`: any frame of the map,
+  over a page or a move route, whatever the menu's permission.
+
+#### What was done
+
+`dbg_keys`, in `runtime/debug_screen.s`: START's edge notes a request
+(bit 7 of `dbg_off`, which the boot already zeroes), served on the first
+frame the hero is between two steps. A move route or a page running do
+not hold it back —Sunset over Imdahl's hero walks a route that never
+ends—; a box up or being composed, a big picture, or no matching `.msu`
+drop it. Closing is the pause menu's, with `big_back_far`. It is
+`phasing_keys`' tail where phasing is on, so bank 0 pays nothing in the
+ports; the test game's `debug` cartridge calls it alone.
+
+The test game's `test_start_opens_it_where_the_menu_is_closed`, on both
+cores: B opens the pause menu at the outfitter's; at the camp, map 33
+—added to the `debug` cartridge—, the night watch closes the menu, B
+does nothing, START opens the screen (the existing
+`debug-screen-opened` golden) and B brings the camp back as it was. Red
+on d2e6c40e's runtime ("START did not open the debug screen"), green
+after. The other twelve ROMs of the test game, `release` with them, are
+byte for byte d2e6c40e's.
