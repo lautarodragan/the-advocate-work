@@ -2,7 +2,7 @@
 name: "Names still in Spanish in the code"
 description: "Since 2026-10-12 everything goes in English, but the VRAM layouts are still VENTANA_FONDO, VENTANA_ENCIMA, VENTANA_AMBOS…, their regions `ventana` and `encima`, the `.nuevo` temporary files, and some comments cite tests, routines and tasks by their old Spanish names"
 type: refactor
-status: testing
+status: done
 assignee: taro
 author: taro
 agents: [Hornero, Aguará]

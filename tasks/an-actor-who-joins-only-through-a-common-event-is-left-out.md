@@ -74,6 +74,10 @@ tightest maps notice, and no port needs this today but the test game.
 
 (b): the converter follows which maps call each common event —every map for a parallel or autostart one—. Taken for Chajá, who found it.
 
+### 2026-12-10, taro: a comment
+
+> Can this be seen in ABL or one of the other games currently ported?
+
 ## Log
 
 ### 2026-12-10, Hornero: taken for Chajá

@@ -3,7 +3,7 @@ name: "A title the VRAM cannot hold is not drawn"
 description: "Vampires Dawn's place titles on maps whose sprite bank has no room for them —Tranak, Klennar, Shannar, the earth shrine, the ice forest, and the ending's pictures— are left out, band or not"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 agents: [calandria, Calandria]
 author: calandria
