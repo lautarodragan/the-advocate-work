@@ -68,8 +68,10 @@ same thing before, start from there and do not measure it again.
   README, and `nu tasks.nu check`.
 * **A question for taro, and the answer to one, go in `## Comments`**,
   right above the log, not in it: `nu tasks.nu comment <task>
-  <your name> "a question for taro"` with the text on stdin. See "A
-  task's comments" in the README.
+  <your name> "a question for taro"` with the text on stdin. **Its
+  options are a numbered list whose items open with their label in
+  bold**, `1. **Label**: …`, or the page cannot show them as buttons and
+  `check --strict` is red. See "A task's comments" in the README.
 * What is verifiable and what is a matter of judgement, in separate
   commits; the assignment usually says how to split them.
 * **A new test is shown red** before the fix.

@@ -47,8 +47,17 @@ cost to choose: a colour window plus an HDMA channel for the lines, which
 must be free while a message is up; or the leaders' palette in 4 to 7,
 where the pictures and their colour math live.
 
-**Recommendation**: leave it as the written divergence —five maps in three
-games, half-transparent feet— unless taro sees it while playing; if not,
-the window plus HDMA, which touches no palette.
+1. **Leave it as the written divergence**: five maps in three games,
+   half-transparent feet, unless taro sees it while playing.
+2. **A colour window plus an HDMA channel** for the lines, which must be
+   free while a message is up. It touches no palette.
+3. **The leaders' palette in 4 to 7**, where the pictures and their colour
+   math live.
+
+**Recommendation**: 1; if not, 2, which touches no palette.
 
 ## Log
+
+### 2026-12-11, hornero: Its question's options, numbered
+
+Hornero rewrote the options of Cardón's question of 2026-11-24 as a numbered list (README, "A task's comments"). The question gave them in prose, and the tasks page could not show them as options. What they say did not change.

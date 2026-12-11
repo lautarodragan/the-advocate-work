@@ -60,6 +60,53 @@ Recommendation: (a) for Tranak, which costs nothing seen. For Shannar and
 the ice forest, (b) only if a capture of the map with one palette fewer
 looks fine to you; if not, (d).
 
+### 2026-12-11, taro: a comment
+
+> What does (a) do, exactly? I didn't understand the description.
+
+### 2026-12-11, hornero: a question for taro: what (a) is, and the same choice
+
+**Where the title lives.** A map's title is a picture drawn as a band
+of BG2, the layer over the map, for the four seconds it shows. Its tiles
+do not get space of their own in video memory. They borrow the end of
+the **sprite bank**, the region where the map's characters keep their
+poses.
+
+**Why Tranak's is left out.** On map 126, Wally lays the bank out in this
+order: the characters' poses first, in tiles 0 to 191, then the pictures.
+The title's 110 tiles land in 192 to 301. But Tranak has a layer above
+the hero ("+above" layout), and with that layout BG2 can only point at
+the bank's **first 256 tiles**. The title's tiles from 256 onwards are
+out of reach, so the converter does not draw it at all, rather than half
+of it.
+
+**What (a) does.** It reverses the order on maps like that: the title
+first and the characters after. The title would take 0 to 109, within
+BG2's reach, and the characters 110 to 301. Sprites can point at any tile
+in the bank, so for the characters their position changes nothing.
+
+**What is seen:** Tranak's title, and nothing else changes. **What it
+costs:** converter work in Wally, and nothing in ROM. One detail for
+whoever does it: since 2026-12-10 the hero always draws from block 0 of
+the bank (`the-way-the-hero-is-not-drawn-on-e1map1`), so the title would
+go right after the hero's block and not at tile 0. It still fits within
+256.
+
+It only applies to Tranak: Shannar and the ice forest are missing a
+palette, not tiles, which is (b) to (d). The same choice, numbered:
+
+1. **Tranak: the title first in the sprite bank**: what is described above.
+2. **Shannar and the ice forest: a background palette kept for the
+   title**: the map's colours in one palette fewer, always.
+3. **The title's colours in a palette the map already has**: the title
+   changes colour.
+4. **The name in a custom font**, in a small window at the top: loses the
+   art.
+5. **Leave them out.**
+
+I recommend Calandria's: **1** for Tranak, and for the other two, 2 only
+if a capture with one palette fewer looks fine to you; if not, 4.
+
 ## Log
 
 ### 2026-12-09, Calandria: opened
