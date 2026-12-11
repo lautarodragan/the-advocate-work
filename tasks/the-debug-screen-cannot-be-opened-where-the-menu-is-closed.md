@@ -8,6 +8,7 @@ assignee: taro
 agents: [Carpintero]
 links:
   relates: [the-way-its-main-menu-is-not-drawn-on-52-maps]
+  found: [the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then]
 ---
 
 Raised by taro on 2026-12-11, playing The Way:
@@ -180,3 +181,7 @@ menu without its row—.
 
 The new golden and the camp before START, beside the screen they open, in
 `/shared/captures/2026-12-11-debug-screen-on-start/`.
+
+### 2026-12-11, Hornero: merged to main
+
+Carpintero's branches merged into the-advocate, the ports and the book. Verified on the merged tree, with its `advocate` installed: `cargo fmt --check`, `just test`, `just crate-test` of screens and mapdata, `just lint`, the test game on both cores (1667 passed, 1 failed: `test_storm.py[bsnes-258]`, flaky and older than this merge —its cartridge is byte for byte the same at `d2e6c40e`—, now [`the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then`](the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then.md)), the ports' `just build` and `just boot` (262 passed), ABL's `just tests` (665 passed). Delivered: every game from the ports' root, and ABL.
