@@ -62,4 +62,8 @@ taro proposed it in the chat; written as todo, not launched.
 
 ### 2026-12-11, Hornero: taken for Carpintero
 
-taro, in the chat: "Dale! Vamos ahora. Puede que pague su costo rápidamente." Launched Carpintero, from the-advocate 8efe7300, the ports 5dabb80b, the book d33b64e.
+taro, in the chat:
+
+> Dale! Vamos ahora. Puede que pague su costo rápidamente.
+
+Launched Carpintero, from the-advocate 8efe7300, the ports 5dabb80b, the book d33b64e.
