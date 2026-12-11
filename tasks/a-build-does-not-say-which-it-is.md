@@ -213,3 +213,7 @@ bank 0 or 1.
 a draft: comparing ROMs byte for byte across two commits —what
 `.git-blame-ignore-revs` asks of a mechanical commit— now differs in the
 id, and a port's build cannot fix the tools' half.
+
+### 2026-12-11, Hornero: merged to main
+
+Carpintero's branches merged into the-advocate, the ports and the book. Verified on the merged tree with its `advocate`: `cargo fmt --check`, `just test`, `just crate-test` of screens, convert, cartridge, advocate and mapdata, `just lint`, the test game on both cores (1674 passed, 1 failed: the storm's known flake, Tijereta's), the ports' `just build` and `just boot` (262 passed), ABL's `just tests` (665 passed). Delivered: every game and ABL, each with its id.

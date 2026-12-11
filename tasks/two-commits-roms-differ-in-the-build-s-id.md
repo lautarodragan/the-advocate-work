@@ -90,3 +90,7 @@ Branches: the-advocate `aguara-rom-cmp` (`6bb7c0ce`, main `da5076d5` merged: not
 * **What no test covers**: the subcommand's `run` —reading the files, the `.msu` beside, the exit code— is exercised only by the measurement, not by a test (no test runs a binary of ours); the unit tests build the ROM and the `.dbg` by hand. No port was compared: ABL's or another's `release` has the debug screen, so across commits it differs as the draft says.
 * **The book**: `decisions/a-build-says-which-it-is.md` says two commits' ROMs no longer compare byte for byte and points to `advocate compare`, with the debug screen's exception; `tools.md`, "Running them by hand", lists `compare` and `build-id`. The research pages that say "byte for byte" are snapshots and stay. `.git-blame-ignore-revs`'s header, in the-advocate, points to it. AGENTS.md's line is proposed to Hornero in the report.
 * **When merging**: `just install advocate`.
+
+### 2026-12-11, Hornero: merged to main
+
+Aguará's branches merged into the-advocate and the book, on top of the build id's merge; AGENTS.md takes the proposed line. Verified with the merge's `advocate`: `cargo fmt --check`, `just test`, `just crate-test` of advocate, cartridge and mapdata, `just lint`, and the test game's 26 ROMs and `.msu`s rebuilt and `sha256`-identical to the ones before the merge (its cartridges have a fixed id), so it changes no ROM. The test game's suite was not rerun for that reason.
