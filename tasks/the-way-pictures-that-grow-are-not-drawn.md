@@ -142,3 +142,7 @@ Not covered by any test: the settle on the ports' own pictures (only its unit te
 ### 2026-12-11, Calandria: main merged, verified again
 
 the-advocate main moved (Carpintero's debug screen on START) and was merged into `calandria-grow` (`b23cf1bf`), with the tools reinstalled from the merge. On it: `just test` 31 passed, `cargo fmt` clean, `just test-game` both cores 1673 passed and only the storm's `bsnes-258` red (Hornero's [`the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then`](the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then.md)); the ports' `just build` and `just boot` on ports main `5dabb80b`, 262 passed; ABL's `just tests`, 665 passed, 2 skipped.
+
+### 2026-12-11, Hornero: merged to main
+
+Calandria's branches merged into the-advocate and the book. Verified on the merged tree, with its `advocate` installed: `cargo fmt --check`, `just test`, `just crate-test` of images, events and convert, `just lint`, the test game on both cores (1674 passed, the storm's flake green this time), the ports' `just build` and `just boot` (262 passed), ABL's `just tests` (665 passed). Delivered: every game from the ports' root; ABL's ROM is byte for byte the same, so not delivered again.
