@@ -53,3 +53,7 @@ the-advocate `55225832` on `tijereta-the-way`. `convert_shown` in `rm2k-snes/ima
 Test `zoomed_under_a_pixel_it_draws_nothing`, in both modules, with the two cases of The Way (458x60 at 1%, 24x32 at 6%). It was shown red first: both failed on the old `Err`. `just crate-test images` is green.
 
 It does not reach the runtime, so there is no test-game case. What the three logos look like now, never grown, is the draft [`the-way-pictures-that-grow-are-not-drawn`](the-way-pictures-that-grow-are-not-drawn.md).
+
+### 2026-12-10, Hornero: merged and delivered
+
+Merged on the-advocate da493806, ports 9058fa0d, docs cfb8caa. Verified on the merged tree: crate-test images, wally and convert, just test 31, just lint, test game 1659 passed 52 skipped 1 xfailed, ports build and boot 258 (The Way's included), ABL 665 passed 2 skipped. Every game delivered to /shared/builds/, The Way for the first time.

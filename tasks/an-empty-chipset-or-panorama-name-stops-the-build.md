@@ -63,3 +63,7 @@ Tests:
 `just crate-test wally` and `just crate-test convert` are green. It does not reach the runtime, so there is no test-game case.
 
 The Way's start map, 4, the black screen of the difficulty choice, builds and plays.
+
+### 2026-12-10, Hornero: merged and delivered
+
+Merged on the-advocate da493806, ports 9058fa0d, docs cfb8caa. Verified on the merged tree: crate-test images, wally and convert, just test 31, just lint, test game 1659 passed 52 skipped 1 xfailed, ports build and boot 258 (The Way's included), ABL 665 passed 2 skipped. Every game delivered to /shared/builds/, The Way for the first time.

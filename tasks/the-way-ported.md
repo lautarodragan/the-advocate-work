@@ -161,3 +161,7 @@ These are generic limits, measured in `converter.log` and not drafted:
 #### Not covered
 
 Nothing past E1Map1 was played. Battles, the menu, map 47 and the end are unplayed. The hero bug was not looked into beyond the capture.
+
+### 2026-12-10, Hornero: merged and delivered
+
+Merged on the-advocate da493806, ports 9058fa0d, docs cfb8caa. Verified on the merged tree: crate-test images, wally and convert, just test 31, just lint, test game 1659 passed 52 skipped 1 xfailed, ports build and boot 258 (The Way's included), ABL 665 passed 2 skipped. Every game delivered to /shared/builds/, The Way for the first time.
