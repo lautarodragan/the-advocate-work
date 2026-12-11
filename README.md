@@ -43,8 +43,9 @@ push. It is taro's, from 2026-10-11.
 
 **The page also writes**, with a fine-grained GitHub token for this repo
 alone that taro pastes once ("write", at the top) and the browser keeps:
-a task's `status` and `assignee`, a comment or a question for Hornero, and
-the answer to a "question for taro" whose options are listed —each as a
+a task's `status` and `assignee`, a comment —every one reaches Hornero
+through the inbox, so there is no separate "ask"—, and the answer to a
+"question for taro" whose options are listed —each as a
 log entry `### <date>, taro: …` with the text as a `> ` quote—. Each
 change shows at once and waits in a queue in the browser; "Save" makes
 the queue one commit on `main`, and a field someone else changed
@@ -163,13 +164,28 @@ agent's. Same entries as the log's, oldest first:
 
     ### 2026-11-27, Cardón: a question for taro
 
-    What there is to decide, the options and the recommendation.
+    What there is to decide, in a paragraph or two.
 
-    ### 2026-11-27, taro: a comment
+    1. **Leave it**: what that keeps and what it loses.
+    2. **Fix it in the tools**: what it costs.
+    3. **Patch the game**: what it costs.
 
-    > Let's go with B.
+    I recommend **2**: why.
+
+    ### 2026-11-27, taro: an answer: (2)
+
+    > (2)
 
     ## Log
+
+**A question's options are a numbered list whose items open with their
+label in bold**, `1. **Label**: …`, the last such list of the entry: the
+page shows each as a button, and the one taro presses writes "an answer:
+(N)". `nu tasks.nu check --strict` —and so CI— is red for an open task
+whose unanswered question lists fewer than two options it can read. A
+question with nothing to choose from is titled "an open question for
+taro" and needs none. Lettered options, `(a)`, are the questions written
+before 2026-12-11, still read. It is taro's, from 2026-12-11.
 
 `nu tasks.nu comment <task> <who> <title>`, with the text on
 stdin, adds one, making the section if the task has none; the page does
