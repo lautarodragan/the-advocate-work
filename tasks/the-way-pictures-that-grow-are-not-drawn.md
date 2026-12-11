@@ -9,7 +9,7 @@ agents: [Calandria]
 links:
   found-in: [the-way-ported]
   relates: [the-way-the-mist-pictures-are-not-drawn, pictures-that-grow-by-frames]
-  found: [the-way-the-logo-and-the-title-are-shown-over-black]
+  found: [the-way-the-logo-and-the-title-are-shown-over-black, the-storm-s-stall-258-is-red-on-bsnes-now-and-then]
 ---
 
 Seen by Tijereta on 2026-12-10, with the-advocate `c7e52759` (branch
