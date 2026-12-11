@@ -75,3 +75,7 @@ Cut with the converter's own `pictures::for_map` (a throwaway test in rm2k-snes-
 #### Conclusion
 
 Keep the ShowChoice; ShowWindow if the look is wanted back; freeing the sprites only for a menu of art a window cannot stand for, and palettes first. Split the sets per screen anyway. The screens are a new draft, `the-way-its-menu-s-screens-are-not-drawn`, with a question for taro.
+
+### 2026-12-11, hornero: Merged
+
+Merged by Hornero: the book `af6faf2` (the page `research/2026-12-11-room-for-a-menu-of-pictures.md`) and this repo. No code changed, so no suite was run. `mdbook build` is clean and the page's relative links resolve. The new draft `the-way-its-menu-s-screens-are-not-drawn` already carries its question for taro.
