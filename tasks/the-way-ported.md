@@ -3,7 +3,7 @@ name: "The Way, ported"
 description: "Lun Calsari's (Luke Wacholtz's) The Way, Episode 1, an RM2k freeware game, brought into the ports as its own project with a first build"
 type: feature
 game: the-way
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Tijereta]
@@ -165,3 +165,7 @@ Nothing past E1Map1 was played. Battles, the menu, map 47 and the end are unplay
 ### 2026-12-10, Hornero: merged and delivered
 
 Merged on the-advocate da493806, ports 9058fa0d, docs cfb8caa. Verified on the merged tree: crate-test images, wally and convert, just test 31, just lint, test game 1659 passed 52 skipped 1 xfailed, ports build and boot 258 (The Way's included), ABL 665 passed 2 skipped. Every game delivered to /shared/builds/, The Way for the first time.
+
+### 2026-12-10, Hornero: done, by taro
+
+taro closed it on 2026-12-10.

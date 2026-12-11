@@ -2,7 +2,7 @@
 name: "Two messages in a row close the box between them"
 description: "In RM2k two ShowMessage in a row keep the box open and only change the text; ours hides it and shows it again"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]
@@ -151,3 +151,7 @@ To merge: reinstall `advocate`.
 ### 2026-12-10, Hornero: merged and delivered
 
 Merged on the-advocate 59ff4aba, ports 5e855b09, docs ce45f01, after Mulita's counter and Calandria's palettes. Verified on the merged tree: just test 31, just lint, test game 1655 passed 52 skipped 1 xfailed, ports build and boot 254, ABL 665 passed 2 skipped. Every game and ABL delivered to /shared/builds/.
+
+### 2026-12-10, Hornero: done, by taro
+
+taro closed it on 2026-12-10.

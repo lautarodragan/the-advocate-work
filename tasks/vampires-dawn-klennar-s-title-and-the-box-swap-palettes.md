@@ -3,7 +3,7 @@ name: "Vampires Dawn: Klennar's title and the box swap palettes"
 description: "With the title and Valnar's box up together, one or the other is drawn in the other's palette 0: on the box's first frame, every other frame through the lightning, and on the box's name once the title goes"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Calandria]
@@ -200,3 +200,7 @@ Merged on the-advocate 801ccf5b, ports 15739ec3, docs bd430a4, together with the
 ### 2026-12-10, Hornero: delivered
 
 Delivered with Carpintero's merge, the-advocate 59ff4aba, ports 5e855b09: every game and ABL in /shared/builds/.
+
+### 2026-12-10, Hornero: done, by taro
+
+taro closed it on 2026-12-10.

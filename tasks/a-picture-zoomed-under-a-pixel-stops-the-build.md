@@ -3,7 +3,7 @@ name: "A picture zoomed under a pixel stops the build"
 description: "A ShowPicture whose zoom leaves the picture less than a pixel high or wide on the console is an error that stops the build, where RM2k draws nothing; The Way's opening shows three at 1% and one at 6%"
 type: bug
 game: the-way
-status: testing
+status: done
 author: tijereta
 assignee: taro
 agents: [Tijereta]
@@ -57,3 +57,7 @@ It does not reach the runtime, so there is no test-game case. What the three log
 ### 2026-12-10, Hornero: merged and delivered
 
 Merged on the-advocate da493806, ports 9058fa0d, docs cfb8caa. Verified on the merged tree: crate-test images, wally and convert, just test 31, just lint, test game 1659 passed 52 skipped 1 xfailed, ports build and boot 258 (The Way's included), ABL 665 passed 2 skipped. Every game delivered to /shared/builds/, The Way for the first time.
+
+### 2026-12-10, Hornero: done, by taro
+
+taro closed it on 2026-12-10.

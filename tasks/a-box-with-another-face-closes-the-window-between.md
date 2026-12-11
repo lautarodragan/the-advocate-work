@@ -2,7 +2,7 @@
 name: "A box with another face closes the window between"
 description: "Two boxes in a row keep the window up since 2026-12-09, but not when the second draws another face, another side, another place or another background: there it still closes and opens again, where RM2k keeps it up and redraws it at once"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: carpintero
 agents: [Carpintero]
@@ -134,3 +134,7 @@ Merged on the-advocate 99d9a286, ports b92837e9, docs da23937. Verified on the m
 ### 2026-12-10, Hornero: delivered
 
 Delivered with Chajá's merge, the-advocate 2f91ccdb: every game and ABL in /shared/builds/.
+
+### 2026-12-10, Hornero: done, by taro
+
+taro closed it on 2026-12-10.

@@ -3,7 +3,7 @@ name: "Vampires Dawn: Asgar turns green beside a zombie"
 description: "On Inneres Schloß (map 50) Asgar and the zombie EV0023 share sprite palette 6, so Asgar is drawn in the zombie's greens; the window lights take palettes 1-4"
 type: feature
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: taro
 agents: [Cardón]
@@ -310,3 +310,7 @@ under the hero is drawn with blue hair where the original has orange—.
 ### 2026-12-08, Hornero: merged, verified and delivered
 
 Merged and verified at the-advocate cd5eadd0, the ports e2d370b0: crate-test wally, just test (31), lint, test-game 1616 passed, the ports' build and boot 253 passed, ABL 665 passed. Delivered every game and ABL.
+
+### 2026-12-10, Hornero: done, by taro
+
+taro closed it on 2026-12-10.

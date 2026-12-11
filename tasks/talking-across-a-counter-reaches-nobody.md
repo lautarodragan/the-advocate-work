@@ -3,7 +3,7 @@ name: "Talking across a counter reaches nobody"
 description: "RM2k lets the action key reach an event up to three counter tiles away —the innkeeper behind the bar—; the runtime only asks the cell in front, so in Vampires Dawn's inn at Klennar Valnar cannot talk to Aysha"
 type: bug
 game: vampires-dawn
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Mulita]
@@ -110,3 +110,7 @@ Merged on the-advocate 801ccf5b, ports 15739ec3, docs bd430a4, together with the
 ### 2026-12-10, Hornero: delivered
 
 Delivered with Carpintero's merge, the-advocate 59ff4aba, ports 5e855b09: every game and ABL in /shared/builds/.
+
+### 2026-12-10, Hornero: done, by taro
+
+taro closed it on 2026-12-10.

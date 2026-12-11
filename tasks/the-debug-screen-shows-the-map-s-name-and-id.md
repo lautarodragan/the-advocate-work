@@ -2,7 +2,7 @@
 name: "The debug screen shows the map's name and id"
 description: "The debug screen's page of global state —Tint, Timer, Weather, Range over, Time over— also says which map the hero is on: its id and the name RM2k's map tree gives it"
 type: feature
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Carpintero]
@@ -144,3 +144,7 @@ game's nine cartridges without the screen still byte for byte those of
 merge, not after.
 
 **To install when merging**: `advocate` (`just install advocate`).
+
+### 2026-12-10, Hornero: done, by taro
+
+taro closed it on 2026-12-10.
