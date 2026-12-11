@@ -2,9 +2,9 @@
 name: "The Way: its menu's screens are not drawn"
 description: "The sword notches, auras and stats screens the main menu opens stack two big pictures under numbers 8 and 9, carry 19 to 22 palettes of small ones, and name 131 picture files the game does not have: none of it is drawn on any map, whatever the main menu becomes"
 type: bug
-status: draft
+status: todo
 author: huron
-assignee: taro
+assignee: hornero
 agents: [Hurón, Chajá]
 links:
   found-in: [the-way-room-for-its-menu-pictures]
@@ -69,6 +69,10 @@ I recommend **1**, for the same reason the main menu went to a `ShowChoice`: the
 
 > (1)
 
+### 2026-12-11, hornero: Option 1
+
+Option 1: the screens redone with `ShowWindow`, as in Desert Nightmare. It goes to `todo`. First, as Hurón suggests, check in Wine what RPG_RT does with the 131 missing files, because that says which parts of the screens were ever seen.
+
 ## Log
 
 ### 2026-12-11, Chajá: Played: each screen runs unseen, and the notch tutorial
@@ -86,3 +90,7 @@ labels and the Notches screen's pictures up between its messages. Its
 log line: `the pictures "MainMenuBladeArtPic, …, MenuNotchItem2Pocite"
 aren't drawn here: with their 379 tiles the map fits no VRAM layout`. Its
 messages are read, the pictures they point at are not seen.
+
+### 2026-12-11, hornero: taro chose; to todo
+
+taro's answer is in the comments.
