@@ -5,10 +5,10 @@ type: bug
 status: draft
 author: huron
 assignee: taro
-agents: [Hurón]
+agents: [Hurón, Chajá]
 links:
   found-in: [the-way-room-for-its-menu-pictures]
-  relates: [show-window-a-window-command-of-our-own]
+  relates: [show-window-a-window-command-of-our-own, the-way-its-main-menu-is-not-drawn-on-52-maps]
 ---
 
 Seen by Hurón on 2026-12-11, measuring for
@@ -66,3 +66,19 @@ The Way's three menu screens are not drawn on any map, and the main menu's `Show
 I recommend **1**, for the same reason the main menu went to a `ShowChoice`: the screens are text and numbers, and a window fits every map. But first it is worth knowing what RPG_RT does with the 131 missing files: if it stops on them, part of these screens was never reachable in the original either.
 
 ## Log
+
+### 2026-12-11, Chajá: Played: each screen runs unseen, and the notch tutorial
+
+Played on E1Map1 (map 13) with the main menu as a `ShowChoice`, ports
+branch `chaja-the-way-menu`, in snes9x and bsnes with identical captures:
+each option runs its screen's event —its variables change, B leaves it
+and gives control back— and the map stays on screen the whole time.
+
+![The port with Notches picked, and the original's first screen](images/the-way-its-menu-s-screens-are-not-drawn/notches.png)
+
+One more place that shows these screens' pictures: chest #4 of map 47
+(E1Map14, EV231), the notch item tutorial, which puts the main menu's
+labels and the Notches screen's pictures up between its messages. Its
+log line: `the pictures "MainMenuBladeArtPic, …, MenuNotchItem2Pocite"
+aren't drawn here: with their 379 tiles the map fits no VRAM layout`. Its
+messages are read, the pictures they point at are not seen.
