@@ -2,9 +2,10 @@
 name: "The storm's banner is wrong on one frame in bsnes, now and then"
 description: "test_storm.py's stall 258 on bsnes fails about one run in five with a single banner frame wrong, frame 84; the storm cartridge is byte for byte the same before and after the debug screen's merge, so it predates it"
 type: bug
-status: todo
+status: doing
 author: hornero
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [the-debug-screen-cannot-be-opened-where-the-menu-is-closed]
 ---
@@ -45,3 +46,11 @@ A flaky test, measured as above: todo without asking (AGENTS.md).
 ### 2026-12-11, Calandria: Seen on calandria-grow too
 
 Red in two full `just test-game` runs of the-advocate `calandria-grow` (before and after merging main's debug screen on START), and run alone three times in a row (`just test-game -k storm`): passed once, failed twice, every time `stall 258: wrong on frames the banner: 1 of them, from 84`. The branch does not reach the storm's cartridge.
+
+### 2026-12-11, Hornero: taken for Tijereta
+
+taro, in the chat:
+
+> Dale, lanzalos.
+
+Launched Tijereta on this and its sibling together (the E1Map1 bands and the storm's bsnes flake), from the-advocate `da5076d5`, the ports `d2ecef47`, the book `6b5bf62`.
