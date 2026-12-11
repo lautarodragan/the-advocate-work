@@ -740,7 +740,7 @@
 <script>
   // Writing back (task `the-tasks-page-writes-back`): with a fine-grained
   // GitHub token for this repo alone, pasted once, taro changes a task's
-  // state and assignee, comments, asks Hornero or answers a question's
+  // state and assignee, comments, or answers a question's
   // options. Each change shows at once and waits in a queue in
   // localStorage, over what is published, until "Save" makes them one
   // commit on main through GitHub's git data API. GitHub stays the source
@@ -876,11 +876,34 @@
   }
 
   // The last "a question for taro" in the published log, if no entry of
-  // taro's follows it, and the options it lists: `(a)`, `a)`, `**a)**`.
+  // taro's follows it, and the options it lists. The format is a numbered
+  // list whose items open with their label in bold, `1. **Label**: …`, the
+  // last such list of the entry; `nu tasks.nu check --strict` holds every
+  // open question to it (README, "A task's comments"). Lettered options,
+  // `(a)`, `a)`, `**a)**`, are the questions written before 2026-12-11,
+  // still read. "An open question for taro" lists none, and shows none.
   function question(body) {
     const hs = [...body.querySelectorAll('.log-body > h3')];
     const at = hs.findLastIndex(x => /question for taro/i.test(x.textContent));
     if (at === -1 || hs.slice(at + 1).some(x => /, taro\b/i.test(x.textContent))) return null;
+    if (/open question for taro/i.test(hs[at].textContent)) return null;
+    // A numbered list whose every item opens with its label in bold: loose
+    // lists wrap the item's text in a <p>.
+    const labelled = ol => [...ol.children].every(li => {
+      const s = li.querySelector(':scope > strong:first-child, :scope > p:first-child > strong:first-child');
+      return s && li.textContent.trim().startsWith(s.textContent.trim());
+    });
+    let list = null;
+    for (let n = hs[at].nextElementSibling; n && n.tagName !== 'H3'; n = n.nextElementSibling) {
+      if (n.tagName === 'OL' && n.children.length > 1 && labelled(n)) list = n;
+    }
+    if (list) {
+      const start = Number(list.getAttribute('start') || 1);
+      return new Map([...list.children].map((li, i) => {
+        const label = li.querySelector('strong').textContent.trim().replace(/[.:;]$/, '');
+        return [String(start + i), [label, li.textContent.replace(/\s+/g, ' ').trim()]];
+      }));
+    }
     let text = '';
     // A line per paragraph and per list item —textContent, not innerText,
     // which a closed log does not render—, with the source's soft breaks
@@ -892,7 +915,7 @@
     const options = new Map();
     // An option's text runs to the next option or the end of its line:
     // several often share a paragraph.
-    for (const m of text.matchAll(/(?:^|[\s*])\(?([a-h])\)\s+((?:(?!\s\(?[a-h]\)\s)[^\n])*)/g)) {
+    for (const m of text.matchAll(/(?:^|[\s*])\(?([a-h])\)(?:\*\*)?\s+((?:(?!\s\(?[a-h]\)\s)[^\n])*)/g)) {
       // The button says the option's first words, up to its first stop,
       // and its title the whole option.
       if (options.has(m[1])) continue;
@@ -909,13 +932,12 @@
       const status = h('select', {}, ...STATES.map(s => h('option', {value: s, textContent: s})));
       const who = h('input', {size: 10, placeholder: 'nobody', autocomplete: 'off'});
       who.setAttribute('list', 'assignees');
-      const text = h('textarea', {rows: 3, placeholder: 'A comment, or a question for Hornero'});
+      const text = h('textarea', {rows: 3, placeholder: 'A comment: Hornero reads every one'});
       const comment = h('button', {type: 'button', className: 'primary', textContent: 'Comment'});
-      const ask = h('button', {type: 'button', textContent: 'Ask Hornero'});
       f = h('div', {className: 'write'},
         h('div', {className: 'fields'}, h('label', {}, 'status ', status), h('label', {}, 'assignee ', who)),
         h('div', {className: 'answer', hidden: true}),
-        text, h('div', {className: 'acts'}, comment, ask));
+        text, h('div', {className: 'acts'}, comment));
       // The task stays in view in its new state until the status filter
       // is clicked, rather than vanish under the reader.
       status.onchange = () => { t.sticky = true; queueField(t, 'status', status.value); apply(); };
@@ -928,7 +950,6 @@
       };
       const entry = title => { const v = text.value.trim(); if (!v) { text.focus(); return; } queueEntry(t, title, v); text.value = ''; };
       comment.onclick = () => entry('a comment');
-      ask.onclick = () => entry('a question for Hornero');
       assignees();
       body.insertBefore(f, body.querySelector('.fold-row'));
     }

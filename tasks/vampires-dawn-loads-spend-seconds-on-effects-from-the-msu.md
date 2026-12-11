@@ -2,8 +2,8 @@
 name: "Vampires Dawn's loads spend seconds on effects from the .msu"
 description: "A door in Vampires Dawn adds 78 frames to the fade on average, up to 215: most of it uploading sound effects read from the .msu, which go up whole and do not fit in the fade's frozen ticks"
 type: refactor
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 author: cardon
 agents: [cardon]
 links:
@@ -101,6 +101,14 @@ at a ROM cost; (d) leave it.
 **Recommendation**: (a) measured first; then (b) or (d) by the number
 of frames it leaves.
 
+### 2026-12-11, taro: an answer: (a)
+
+> (a)
+
+### 2026-12-11, hornero: (a)
+
+(a): upload the `.msu`'s effects in blocks over the fade's ticks, as the ROM's go up. It goes to `todo`. Once it is done, the frames it leaves on the slowest maps are measured. If many are left, (b) or (d) comes back to you with that number.
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
@@ -111,3 +119,7 @@ the fade's last black tick, and `se_msu_upload` reads each one in one go.
 What to do is open: uploading them from the `.msu` in blocks, as the
 ROM's go, spreads them over the black ticks but does not make them
 fewer bytes, and the fade has a fixed number of black ticks.
+
+### 2026-12-11, hornero: taro chose; to todo
+
+taro's answer is in the comments.
