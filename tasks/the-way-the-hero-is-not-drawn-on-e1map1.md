@@ -2,9 +2,10 @@
 name: "The Way: the hero is not drawn on E1Map1"
 description: "On map 13, where the player first walks, Rhue is a few dark dots instead of himself: a parallel page changes the hero's graphic from an empty CharSet slot to WayRhue, and the port draws the new one wrong"
 type: bug
-status: todo
+status: doing
 author: tijereta
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [the-way-ported]
 ---
@@ -50,3 +51,7 @@ taro, on 2026-12-10, playing the build of the-advocate 1f99224b and the ports 5b
 > Son dos tandas de capturas. A partir de 24345, también se ve que aparece _algo_ en el agua. Parece ser el mismo héroe, con otra paleta. Se ve por primera vez en frame-24357.
 
 What the frames show, looked at by Hornero: the hero is not always dots. While he walks the frames alternate between Rhue drawn whole and the dark dots (23903 on, 24357 on); standing, the dots stay (23894-23902, 24350-24356). And the figure in the water, at the left of the river, a Rhue-shaped sprite in light blue, shows on exactly the frames he is whole and is gone on the frames he is dots —at the screen's left edge in the first batch, further in in the second—. So the hero's poses do not all reach the screen: some go up as dots, and the ones that are whole bring a second copy with another palette elsewhere. Not measured: OAM, the hero's pose bank and which poses each frame shows.
+
+### 2026-12-10, Hornero: taken for Tijereta
+
+taro asked for an agent on 2026-12-10; taken for Tijereta, who found it.
