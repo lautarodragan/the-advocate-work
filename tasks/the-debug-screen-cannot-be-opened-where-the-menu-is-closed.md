@@ -2,9 +2,9 @@
 name: "The debug screen cannot be opened where the menu is closed"
 description: "The debug screen is the pause menu's last row, so a game that disables the menu, or replaces it with its own, leaves no way to open it"
 type: feature
-status: doing
+status: testing
 author: hornero
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 links:
   relates: [the-way-its-main-menu-is-not-drawn-on-52-maps]
@@ -130,3 +130,48 @@ for the menu in RAM and ending the hero's route; ABL's
 `test_debug_screen_ranges.py` and `test_zounds_common_pictures.py` press
 START. The book: the divergence `the-debug-screen-opens-on-start`, and
 the pause menu's, the `.msu`'s, VRAM's and mode 3's pages.
+
+### 2026-12-11, Carpintero: Verified, and handed to taro
+
+#### Branches
+
+`carpintero-debug-start` in the-advocate (from d2e6c40e, which is still
+main), the ports (main 94095998 merged) and the book (main 737ac62
+merged). **`advocate` has to be reinstalled when merging**: the screens
+stage and the emission changed.
+
+#### What was run, with the branch's tools
+
+* `cargo fmt --all --check`; `just test`, 31 passed; `just crate-test
+  screens` and `mapdata`, green; `SOUNDFONT=…/FluidR3_GM.sf2 just lint`,
+  Goombario green on every cartridge.
+* `just test-game`, both cores: 1665 passed, 53 skipped, 1 xfailed, 1
+  red: `test_storm.py::…[bsnes-258]`, red again alone. Not this change:
+  the storm cartridge is byte for byte d2e6c40e's, and Tijereta saw the
+  same red in `the-way-the-hero-is-not-drawn-on-e1map1` (this machine's
+  bsnes core).
+* After it, `test_start_halfway_through_a_step_waits_for_the_cell`: red
+  on d2e6c40e's main loop, green after; `test_debug_screen.py` whole, 19
+  green.
+* The ports' `just build` and `just boot`: 262 passed. ABL's `just
+  tests`: 665 passed, 2 skipped (not the debug screen's: its ranges walk
+  passes alone).
+
+#### Which ROMs changed
+
+The test game: only `debug` and `lint`, the two with `--debug-screen`;
+`release` and the other ten are byte for byte d2e6c40e's. **Every
+port's `release` changes**, ABL's included: all ten have `[debug]
+debug_screen = true`, so they are debug builds —START, and the pause
+menu without its row—.
+
+#### What no test covers
+
+* START **over a page running**: allowed on purpose, and the map comes
+  back as from a custom menu a page opened, but no case opens it with a
+  foreground page halfway (the ports' room test opens it on each game's
+  first map, Sunset over Imdahl's endless move route included).
+* START **dropped by a box up or being composed, or by a big picture**:
+  the guards are the pause menu's, but no case presses START there.
+* A one-frame B right after the screen opens can be missed while it
+  composes its first page; the tests let it settle, as they always did.
