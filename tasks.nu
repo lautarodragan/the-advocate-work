@@ -185,7 +185,21 @@ def all_tasks [] {
 # state. Hornero reads it at the start of a session, with `doing` and
 # `testing` (AGENTS.md).
 def "main inbox" [] {
-  let found = all_tasks | each { |t|
+  let found = inbox_entries
+  if ($found | is-empty) { print "Nothing from taro waiting."; return }
+  $found | sort-by date | each { |e|
+    print $"(ansi green)($e.status)(ansi reset) ($e.task).md"
+    print $"  ($e.date): ($e.what)"
+    if ($e.text | is-not-empty) { print $"  (ansi dark_gray)> ($e.text)(ansi reset)" }
+  }
+  print $"($found | length) entries."
+}
+
+# What `inbox` lists: taro's entries that no later Hornero entry answers,
+# with the task, its state, the entry's date and title, and its first
+# quoted line.
+def inbox_entries [] {
+  all_tasks | each { |t|
     let lines = $t.raw | lines
     # The conversation lives in `## Comments`, above the log; a task
     # without that section —the `done` ones, older than it— has it in its
@@ -213,13 +227,30 @@ def "main inbox" [] {
     if ($current | is-not-empty) { $open = $open | append $current }
     $open
   } | flatten
-  if ($found | is-empty) { print "Nothing from taro waiting."; return }
-  $found | sort-by date | each { |e|
-    print $"(ansi green)($e.status)(ansi reset) ($e.task).md"
-    print $"  ($e.date): ($e.what)"
-    if ($e.text | is-not-empty) { print $"  (ansi dark_gray)> ($e.text)(ansi reset)" }
+}
+
+# How many days an entry of taro's may wait in the inbox before `check`
+# warns about it.
+const INBOX_DAYS = 2
+
+# taro's entries waiting in the inbox for more than INBOX_DAYS days. A
+# warning, never a failure: `check` lets a task whose last comment is
+# taro's through (`check_questions`), so without this an answer nobody
+# reads would wait in silence (taro's, 2026-12-11). In GitHub Actions it is
+# also an annotation, which the run's summary shows.
+def warn_inbox [] {
+  let today = date now | format date '%Y-%m-%d' | into datetime
+  let late = inbox_entries | where { |e| (($today - ($e.date | into datetime)) / 1day) > $INBOX_DAYS }
+  if ($late | is-empty) { return }
+  print ''
+  print $"(ansi yellow)Waiting in Hornero's inbox for more than ($INBOX_DAYS) days \(a warning\):(ansi reset)"
+  $late | sort-by date | each { |e|
+    print $"  (ansi green)($e.status)(ansi reset) ($e.task).md  ($e.date): ($e.what)"
+    if ($env.GITHUB_ACTIONS? | default "") == "true" {
+      print $"::warning file=tasks/($e.task).md::taro's entry of ($e.date) waits in Hornero's inbox: ($e.what)"
+    }
   }
-  print $"($found | length) entries."
+  print $"($late | length) entries. `nu tasks.nu inbox` lists them all."
 }
 
 # The tasks whose history is not in their `## Log` (README, "A task's
@@ -372,6 +403,7 @@ def "main check" [
   }
 
   let bad = ($authorless | length) + (check_relations $tasks) + (check_prose_links $tasks $status $docs) + (check_questions $tasks) + (check_options $tasks)
+  warn_inbox
   if $strict and $bad > 0 { exit 1 }
 }
 
