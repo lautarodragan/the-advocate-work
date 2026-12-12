@@ -2,7 +2,7 @@
 name: "A build does not say which it is"
 description: "The ROM carries the two commits it was built from —the-advocate's and the port's—, copies them to WRAM at boot so every savestate has them, writes them in each save's header so an .srm says which build wrote it, and the debug screen shows them"
 type: feature
-status: testing
+status: done
 author: hornero
 assignee: taro
 agents: [Carpintero]
@@ -217,3 +217,13 @@ id, and a port's build cannot fix the tools' half.
 ### 2026-12-11, Hornero: merged to main
 
 Carpintero's branches merged into the-advocate, the ports and the book. Verified on the merged tree with its `advocate`: `cargo fmt --check`, `just test`, `just crate-test` of screens, convert, cartridge, advocate and mapdata, `just lint`, the test game on both cores (1674 passed, 1 failed: the storm's known flake, Tijereta's), the ports' `just build` and `just boot` (262 passed), ABL's `just tests` (665 passed). Delivered: every game and ABL, each with its id.
+
+### 2026-12-12, Hornero: done: taro saw it working
+
+taro, in the chat, with a capture of Vampires Dawn's debug screen showing `Build a0fb e755 / 47ca 6663`:
+
+> nice
+
+> Siii
+>
+> En ABL, y más importante, en The Way y Frozen World, también anda perfecto!
