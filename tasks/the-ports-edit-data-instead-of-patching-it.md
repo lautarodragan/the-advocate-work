@@ -7,7 +7,7 @@ author: hornero
 assignee: taro
 agents: [Cardón]
 links:
-  relates: [el-dorado-the-timer-s-box-is-painted-on-the-map]
+  relates: [el-dorado-the-timer-s-box-is-painted-on-the-map, advocate-export-cannot-write-back-a-port-s-data]
   blocks: [el-dorado-the-timer-s-box-is-painted-on-the-map]
   found: [abl-an-edited-map-is-no-longer-checked-against-the-game-s, rm2k-snes-events-depends-on-rm2k-project-for-nothing]
 ---
