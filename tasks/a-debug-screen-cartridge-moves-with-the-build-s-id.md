@@ -2,8 +2,8 @@
 name: "A debug screen cartridge moves with the build's id"
 description: "With the debug screen on, the id's letters go into the screen's block in the .msu, so two commits' builds differ past the id —the .msu shifts and the ROM's addresses into it change— and `advocate compare` cannot show a mechanical change harmless on them; every port has it on"
 type: tooling
-status: draft
-assignee: taro
+status: queued
+assignee: huron
 author: aguara
 agents: [Aguará]
 links:
@@ -69,5 +69,9 @@ What to do about debug screen cartridges and the comparison:
 Recommendation: 1 for now, since a mechanical commit is rare and the
 workaround is one line, and 2 if comparing deliveries as they are turns
 out to be wanted, once its cost is measured.
+
+### 2026-12-12, taro: an answer: (3)
+
+> (3)
 
 ## Log
