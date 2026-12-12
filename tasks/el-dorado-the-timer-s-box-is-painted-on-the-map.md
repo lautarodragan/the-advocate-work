@@ -2,9 +2,9 @@
 name: "El Dorado: the timer's box is painted on the map"
 description: "Every map of El Dorado is 20x15, RM2k's screen, with no scroll; the box the timer sits in is painted on the map's top-left corner, so on the console's 256x224, where the camera follows the hero, the box slides away from the timer"
 type: bug
-status: draft
+status: todo
 author: hornero
-assignee: taro
+assignee: hornero
 ---
 
 Reported by taro on 2026-12-12, playing the build of the-advocate
@@ -59,8 +59,25 @@ there. What to do:
 Recommendation: 2, the cheap one and a patch of the kind we already have;
 3 if the bare digits look poor on the grass.
 
+### 2026-12-12, taro: a comment
+
+> hmm creo que lo mejor sería usar parches de los mapas que cambien esos tiles por algo que tenga sentido en cada mapa en particular, y tal vez un ShowPicture con la misma imagen sacada del chipset, no?
+
+### 2026-12-12, Hornero: taro's way
+
+taro's own way, better than the three: keep the box as the original shows it, fixed to the screen, without an engine feature. Two halves:
+
+* **Each map's box tiles redone in a patch of the map**, with whatever fits that spot of that map —grass, the rock, the trees' edge—: a per-map judgement, shown to taro in captures. The ports have no map patches yet (`patches/manual/` takes `Picture/` and `commonevents/`), so a new kind: a map's record as Ditto dumps it, replacing the game's, as `commonevents/` does.
+* **The box as a picture**: cut from the ChipSet into `patches/manual/Picture/`, shown where each map starts its timer and erased where it stops, under the timer's digits. Things to measure first: the maps already show 5 to 16 pictures each, so whether a picture number is free and the sprites and palettes have room; and that our timer draws above pictures, as RM2k's does.
+
+To `todo`.
+
 ## Log
 
 ### 2026-12-12, Hornero: opened from taro's report
 
 Measured the maps' sizes and which run the timer; the question above.
+
+### 2026-12-12, Hornero: to todo: taro's way
+
+taro proposed patching each map's box tiles and showing the box as a picture; see the comments.
