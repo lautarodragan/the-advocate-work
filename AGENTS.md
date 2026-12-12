@@ -259,9 +259,10 @@ when something changed, and ignores the noise on its own.
 **"Byte for byte equal" is `advocate compare <before>.sfc <after>.sfc`**,
 on each cartridge, since every ROM carries its build's id (2026-12-11):
 equal but for the id and the header's checksum, which each ROM's `.dbg`
-locates, and the `.msu` whole. A cartridge with the debug screen —every
-port's today— compares only built with the same `[rom] fixed_build_id` on
-both sides.
+locates, and the `.msu` up to its tail, where the debug screen keeps the
+id's letters, which the `.dbg` locates too. A build from before 2026-12-12
+with the debug screen has no tail in its `.dbg` and compares only built
+with the same `[rom] fixed_build_id` on both sides.
 
 **`runtime/` crosses the split of `main.s` only with `git blame -C
 --diff-algorithm=histogram <file>`**: then each line comes out with the
