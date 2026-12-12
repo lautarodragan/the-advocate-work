@@ -5,6 +5,8 @@ type: bug
 status: todo
 author: hornero
 assignee: hornero
+links:
+  relates: [the-ports-edit-data-instead-of-patching-it]
 ---
 
 Reported by taro on 2026-12-12, playing the build of the-advocate
@@ -71,6 +73,18 @@ taro's own way, better than the three: keep the box as the original shows it, fi
 * **The box as a picture**: cut from the ChipSet into `patches/manual/Picture/`, shown where each map starts its timer and erased where it stops, under the timer's digits. Things to measure first: the maps already show 5 to 16 pictures each, so whether a picture number is free and the sprites and palettes have room; and that our timer draws above pictures, as RM2k's does.
 
 To `todo`.
+
+### 2026-12-12, taro: a comment
+
+> creo que ahora le inclino por mi versión original para esto, y abandonar los parches como tales: editar directamente el output de ditto.
+>
+> git trackea esos cambios, y tanto los .tiles como los .json son fácilmente diffeables.
+>
+> si queremos revertir algo, podemos correr el import nuevamente, pisar los archivos, y ver el git diff.
+
+### 2026-12-12, Hornero: the maps in data/
+
+Then the maps' box tiles are edited in El Dorado's `data/maps/`, directly, and the ShowPicture and EraseDisplayedPicture go into the same maps' events there. The box's picture itself, cut from the ChipSet, has no place in `data/` today —images are not imported—: that is the question of [`the-ports-edit-data-instead-of-patching-it`](the-ports-edit-data-instead-of-patching-it.md). Still `todo`.
 
 ## Log
 
