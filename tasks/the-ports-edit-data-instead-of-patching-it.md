@@ -2,9 +2,10 @@
 name: "The ports edit data/ instead of patching it"
 description: "taro's direction, 2026-12-12: a change to a game's maps or events is made in data/, Ditto's output, tracked and diffed by git, instead of a patch beside it; reverting is importing again and reading the diff"
 type: tooling
-status: todo
+status: doing
 author: hornero
-assignee: hornero
+assignee: cardon
+agents: [Cardón]
 links:
   relates: [el-dorado-the-timer-s-box-is-painted-on-the-map]
   blocks: [el-dorado-the-timer-s-box-is-painted-on-the-map]
@@ -82,3 +83,11 @@ The question is how far it reaches.
 ### 2026-12-12, Hornero: to todo: taro chose (2)
 
 See the comments.
+
+### 2026-12-12, Hornero: taken for Cardón
+
+taro, in the chat:
+
+> Dale, lanzalo. Creo que en ABL es donde más se va a notar — tenemos varias cosas custom, no?
+
+Launched Cardón, from the-advocate `64dbc302`, the ports `47ca6663`, the book `3454d57`.
