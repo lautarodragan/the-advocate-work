@@ -2,8 +2,8 @@
 name: "The games and the RTP live outside the ports repo"
 description: "Each port's original .zip and Don Miguel's RTP are read from this machine's ~/juegos and ~/assets; taro: commit them to the-advocate-ports, so a fresh clone builds and a CI can"
 type: tooling
-status: doing
-assignee: chaja
+status: testing
+assignee: taro
 author: hornero
 agents: [Chajá]
 ---
@@ -113,3 +113,18 @@ the ten ports' `release` —`.sfc` and `.msu`—: all "equal byte for byte but
 for the id … and the header's checksum", the `.msu` equal up to its tail.
 Log in `~/scratch/chaja/games/compare.log`. Only `release` is built by
 `just build`, in every port, ABL's included.
+
+### 2026-12-12, Chajá: suites green; to testing
+
+On ports `b89b3470` (branch `chaja-games`, main has not moved since
+83498637), global tools (the-advocate 4023d3b1): root `just boot` 262
+passed; ABL's `just tests` 659 passed, 2 skipped. `abl.sfc` sha256
+a413ef09…, build `4023d3b1 / b89b3470`. Book `chaja-games` one commit;
+nothing to install when merging (no tool touched).
+
+Not covered: Zounds still needs `~/juegos/zounds`; a fresh clone still
+needs the SoundFont and ABL's `Gaden.mp3` —the draft
+[a-ci-for-the-ports](a-ci-for-the-ports.md) asks taro—. No build from a
+clean clone elsewhere was tried: the builds ran in this machine's
+worktree, with this machine's SoundFont and cache. When pushing,
+GitHub will warn about `vampires-dawn.zip` (67.6 MB, over 50 MB).
