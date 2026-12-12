@@ -105,3 +105,7 @@ The suites ran before the last two commits of the-advocate, which change only wh
 ### 2026-12-12, Mulita: to testing
 
 Branches `mulita-export`: the-advocate at `67c6eb1c`, the ports at `d083082a`, the book at `c8a0807`. **To install when merging: `just install advocate`** —Ditto and `rm2k-project` reach only it—; no ROM changes (all ten equal to main's), and the ports' `data/` change is ABL's ChipSet 53 blank and two `.tiles` respaced. What taro tries first: the loop in `advocate export --help`, on a port of theirs, with RPG Maker or EasyRPG; on ABL the diff after it shows the debug map's `start` gone (the draft's question).
+
+### 2026-12-12, Hornero: merged and verified
+
+Merged: the-advocate 4023d3b1, ports 83498637, docs 116c797. Verified on the merged tree with the merge's advocate installed: cargo fmt --check, just test (31), crate tests of ditto, advocate and project, just lint, just test-game (1689 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (262), ABL's just tests (659, 2 skipped). Not covered: opening the exported game in RPG Maker or EasyRPG, which is taro's to try.
