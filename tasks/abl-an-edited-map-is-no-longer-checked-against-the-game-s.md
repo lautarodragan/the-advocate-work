@@ -2,7 +2,7 @@
 name: "ABL: an edited map is no longer checked against the game's"
 description: "With the forks folded into data/, the guards that compared each forked map against the game's —size kept, an erased person's cell still closed, the ChipSet's recipe drawing over no slot the map drew, a copied tile keeping its source's passability— went, since the game's map is no longer beside the edit"
 type: test
-status: draft
+status: cancelled
 assignee: hornero
 agents: [cardon]
 author: cardon
@@ -35,3 +35,9 @@ exists only after a dump and is the exact view, not the resolved one.
 Neither is obviously worth it: the edits are fixed files now, and `just
 dump`'s `git diff` shows what each changes against the game the day
 someone looks.
+
+## Log
+
+### 2026-12-12, Hornero: cancelled by Hornero: taro's plan makes it moot
+
+With taro's direction the comparison against the game is `just dump` and its `git diff`, which shows every edit against the original the day someone looks; the edited maps are fixed files that only change when edited on purpose. Bringing the guards back would need an LCF reader in the harness or the exact dump, for checks of files that no longer move.

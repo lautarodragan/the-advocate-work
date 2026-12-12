@@ -29,7 +29,8 @@ file—, from `abl/` in `the-advocate-ports`. In `the-advocate`, the
 `justfile` says what can be run and why, the `README.md` how it is
 installed, and `LAYOUT.md` what each folder does. Each game in the ports is
 a whole project in its directory, run standing in it, with its own
-`justfile`, `README.md`, `data/` —the dump to JSON— and tests. In all four,
+`justfile`, `README.md`, `data/` —the dump to JSON and its images, with
+the port's edits— and tests. In all four,
 **the `git log` messages are long on purpose: they are the record**.
 
 **Old citations.** ABL left the tools for its own repo on 2026-10-02
@@ -379,8 +380,10 @@ here rather than mounted from the host. Besides the four repos:
     ~/scratch/     the temporary files, each agent in `<name>/`
 
 **The games and the RTP are read from their `.zip`, and are not touched**:
-a change to a game goes through its patches —"it forces us a bit not to
-modify them" (taro)—. A copy retouched to measure something is unzipped
+a change to a game is edited in its port's `data/` —maps, database,
+images— and committed, its why in that `data/README.md`; `just dump`
+brings the game back and `git diff` shows the port's edits (taro's,
+2026-12-12: no patches beside it, no transformations in the `.toml`). A copy retouched to measure something is unzipped
 into `~/scratch/<name>/` and passed in `GAME_DIR`; `~/juegos` is never
 edited. What taro wants looked at they leave in `/shared`.
 

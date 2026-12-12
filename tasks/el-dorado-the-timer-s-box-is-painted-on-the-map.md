@@ -87,6 +87,18 @@ To `todo`.
 
 Then the maps' box tiles are edited in El Dorado's `data/maps/`, directly, and the ShowPicture and EraseDisplayedPicture go into the same maps' events there. The box's picture itself, cut from the ChipSet, has no place in `data/` today —images are not imported—: that is the question of [`the-ports-edit-data-instead-of-patching-it`](the-ports-edit-data-instead-of-patching-it.md). Still `todo`.
 
+### 2026-12-12, taro: a comment
+
+> Para los cambios en El Dorado, estoy pensando que tal vez lo más simple sería que lo edite en Easy RPG o RPG Maker 2000 y te pase los mapas, o tal vez directamente que yo corra el advocate import fuera del contenedor y haga un PR al repo de ports, y que vos lo revises.
+>
+> Esto último estaría bueno porque literalmente cero veces usé el programa a mano. Siempre hiciste todo vos. Es hora de que aprenda a usarlo, especialmente ahora que quedó más simple.
+>
+> Supongo que podría armar un contenedor nuevo que tenga el binario descargado del release de github, sin nada de Rust, y las dependencias necesarias...
+
+### 2026-12-12, Hornero: taro edits the maps, Hornero reviews the PR
+
+taro takes the maps: edited in RPG Maker 2000 over the unzipped game, `advocate import --project el-dorado --game-dir <that folder>` from the ports' root with a release binary, and a PR to the ports that Hornero reviews —the diff of `data/maps/`, and the build—. El Dorado's `data/` has no edits of the port yet, so the game unzipped is exactly what `data/` holds. The ShowPicture/Erase and the box's picture in `data/Picture/` can go in the same PR or after it.
+
 ## Log
 
 ### 2026-12-12, Hornero: opened from taro's report

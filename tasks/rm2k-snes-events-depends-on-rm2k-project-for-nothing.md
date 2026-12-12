@@ -2,7 +2,7 @@
 name: "rm2k-snes-events depends on rm2k-project for nothing"
 description: "The event compiler's Cargo.toml lists rm2k-project, for its log macros, and nothing in the crate uses it"
 type: chore
-status: draft
+status: todo
 assignee: hornero
 agents: [cardon]
 author: cardon
@@ -20,3 +20,9 @@ stderr otherwise. See `rm2k_project::log`", and no file of
 `rm2k-snes/events/` names `rm2k_project`, `outln!` or `errln!`. Either a
 warning that should go through the log does not, or the dependency is
 left over; `git blame` on the line says which.
+
+## Log
+
+### 2026-12-12, Hornero: promoted by Hornero: code debt
+
+Verified on main by Cardón (no file of the crate names it); a leftover dependency or a missing log line, which git blame settles: no choice for taro.
