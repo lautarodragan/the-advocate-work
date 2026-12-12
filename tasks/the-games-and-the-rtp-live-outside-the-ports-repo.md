@@ -128,3 +128,7 @@ needs the SoundFont and ABL's `Gaden.mp3` —the draft
 clean clone elsewhere was tried: the builds ran in this machine's
 worktree, with this machine's SoundFont and cache. When pushing,
 GitHub will warn about `vampires-dawn.zip` (67.6 MB, over 50 MB).
+
+### 2026-12-12, Hornero: merged and verified
+
+Merged: ports 02552389, docs ef5f488. Verified on the merged tree (with El Dorado's maps 2 and 3 from main): the ports' just build, just boot (262), ABL's just tests (659, 2 skipped); build/advocate.json reads abl/abl.zip and rtp.zip from the repo. GitHub warned on vampires-dawn.zip (64.5 MB), and took it.

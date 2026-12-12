@@ -52,3 +52,7 @@ code changes, so the ROMs cannot. Run with the branch: `cargo check
 (245 + 3 + 2 + 10 green), `just test` (31, `test_layers.py` among them).
 Not run: `just test-game` and `just lint`, nothing they look at changed;
 no `install-local` either.
+
+### 2026-12-12, Hornero: merged and verified
+
+Merged: the-advocate 707b6bac. Verified on the merged tree: cargo fmt --check, cargo check of the workspace, just crate-test events (260), just test (31). No code changed, so no ROM ran.
