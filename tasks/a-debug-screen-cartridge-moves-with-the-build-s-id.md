@@ -37,12 +37,23 @@ moves, and with it the addresses the ROM keeps there and the `.msu`'s
 signature; and the block's size sizes the screen's cache. It is not the
 id's bytes, so no mask can leave it out.
 
-**What it costs**: every port has `debug_screen = true`, so a port's
-cartridge cannot be shown unchanged across two commits by comparing the
-builds as they are; it compares when both sides are built with the same
+**What it cost**: every port has `debug_screen = true`, so a port's
+cartridge could not be shown unchanged across two commits by comparing the
+builds as they were; it compared when both sides were built with the same
 `[rom] fixed_build_id`, which is what `.git-blame-ignore-revs`'s header
-says to do for now. The comparison says so when it sees the runtime's
+said to do. The comparison said so when it saw the runtime's
 `DEBUG_SCREEN`.
+
+**Since 2026-12-12 (taro's option 3, Hurón's change)**: the id's letters
+the state's block lacks go in a block of their own, `dbg_id_block`, the
+last piece of the `.msu` —the region's tail, `.msu_last` in the packing,
+which the region's signature leaves out and whose start the `.dbg` gives
+as `MSU_SPILL_TAIL`—, and the screen's cache keeps room for the most
+letters any id shows, so nothing else in the ROM or the `.msu` moves with
+the id. `advocate compare` compares each `.msu` up to that tail, and a
+debug screen cartridge compares like any other. What is left of the limit:
+a build from before this change, whose `.dbg` has no `MSU_SPILL_TAIL`, is
+compared as before, whole, and needs the same fixed id on both sides.
 
 ## Comments
 
@@ -83,3 +94,28 @@ Option 3, then: the id's letters in a block of their own, last in the `.msu`, an
 ### 2026-12-12, Hornero: taken for Hurón
 
 taro chose (3) and queued it for Hurón. Launched Hurón, from the-advocate `a0fbe755`, the ports `47ca6663`, the book `3da6e4d`.
+
+### 2026-12-12, Hurón: The id's letters in a block of their own, last in the .msu
+
+The id's letters that the state's block lacks go in `dbg_id_block`, a piece marked `.msu_last`: the packing puts such pieces after every other in the `.msu`'s region —its tail—, emits `MSU_SPILL_TAIL` (the tail's unit from the region's start) and leaves the tail out of the region's signature, so `msu_spill_signature` no longer changes with the id. The cache keeps room for the most letters any id shows, `SHOWN_MAX` in mapdata's `build_id.rs` (23), instead of the id's own count, so `DBG_BLOCK_MAX` no longer depends on it. `block_load` reads the id's block after the state's, `block_read`. `advocate compare` compares each `.msu` up to `(MSU_SPILL_AT + MSU_SPILL_TAIL) * 256`, from each side's `.dbg`; a `.dbg` without `MSU_SPILL_TAIL` is a build from before, compared whole as until now.
+
+Crate tests green: cartridge (with `what_goes_last_goes_after_the_rest_and_out_of_the_signature`), screens, mapdata, advocate's `compare` (with `the_msu_s_tail_is_left_out`). Next: the measurement on the test game's `debug` and `lint`.
+
+### 2026-12-12, Hurón: What the id's block costs
+
+Measured on the test game, the-advocate `a0c44ab4` against `a0fbe755` (both with the test game's fixed id; `advocate compare` on all thirteen cartridges): only `debug` and `lint` change, as expected, and `release` and the other ten are equal, `.msu` included.
+
+* **ROM**: 11 bytes more of code in the debug screen's bank (FAR4: the id moved from `$3F2FCE` to `$3F2FD9` in `debug`), `block_read` and the second call; bank 1 unchanged (`lint` still 9 B left).
+* **`.msu`**: the id's block, `2 + 106 n` bytes for its `n` letters, padded to its own unit: +256 bytes in `debug` and `lint` with the test game's id (n = 15; the state's block shrank by the same letters). In general up to 255 bytes of padding more.
+* **WRAM cache**: `DBG_BLOCK_MAX` is the screens' count plus `SHOWN_MAX` (23) instead of plus n: `$60` → `$68` with the test game's id, so the ring goes from 68 to 60 of its 164 slots; it keeps its 32 at least, asserted.
+* **Seeks**: the state's page opens with four instead of three —`test_the_state_s_page_reads_its_letters_with_four_seeks` on the audit core—: some three frames more in Mednafen by the earlier measurement of a seek, not measured again frame by frame.
+
+### 2026-12-12, Hurón: Two builds of one program now compare equal
+
+Two worktrees of `a0c44ab4` and one commit on top of it, each with its own `just install-local .local-tools advocate` and `[rom] fixed_build_id` taken out uncommitted, the test game built in each:
+
+* **A** `a0c44ab4` (id `a0c4 4ab4 / unknown`) against **B**, A plus a runtime comment (`0271 8dde / unknown`): `advocate compare` calls all thirteen cartridges equal, `debug` and `lint` too, each `.msu` up to its tail (`$250600` and `$2EB800`), whose bytes do differ.
+* **A** against **C**, A plus one byte of the runtime (`lda #$08` → `#$09` in `dbg_more`): `debug` and `lint` differ in exactly that byte, `$FF:28C7 in FAR4, dbg_more+35: 08 / 09`, and the `.msu` up to its tail is equal.
+* **A** against B with one byte of B's `.msu` flipped right before the tail: "the .msu differ up to its tail …: 1 bytes, the first at $2505FF".
+
+The throwaway branches `huron-idblock-cmpB` and `huron-idblock-cmpC` in the-advocate are deleted after.
