@@ -2,8 +2,8 @@
 name: "A debug screen cartridge moves with the build's id"
 description: "With the debug screen on, the id's letters go into the screen's block in the .msu, so two commits' builds differ past the id —the .msu shifts and the ROM's addresses into it change— and `advocate compare` cannot show a mechanical change harmless on them; every port has it on"
 type: tooling
-status: doing
-assignee: huron
+status: testing
+assignee: taro
 author: aguara
 agents: [Aguará, Hurón]
 links:
@@ -119,3 +119,15 @@ Two worktrees of `a0c44ab4` and one commit on top of it, each with its own `just
 * **A** against B with one byte of B's `.msu` flipped right before the tail: "the .msu differ up to its tail …: 1 bytes, the first at $2505FF".
 
 The throwaway branches `huron-idblock-cmpB` and `huron-idblock-cmpC` in the-advocate are deleted after.
+
+### 2026-12-12, Hurón: Which release ROMs change
+
+Every port's release ROM changes, as it has to: `advocate compare` of the ports built at the-advocate `a0c44ab4` against main's builds (`a0fbe755`, the ports `47ca6663`) finds all ten different —ABL, The Book of Three, Desert Nightmare, Doom S2, El Dorado, The Frozen World, Sunset over Imdahl, The Way, Vampires Dawn and Zounds—, each with `debug_screen = true`: the 11 bytes of code in FAR4 move what follows them in that bank (the id moved 11 bytes in every one), the cache's layout and the addresses into the `.msu` after the state's block. In the test game, only `debug` and `lint`, the two with the screen.
+
+### 2026-12-12, Hurón: Verified, to testing
+
+Verified on the-advocate `a0c44ab4` (main had not moved: `a0fbe755`), with its tools in `.local-tools`: `cargo fmt --all --check`; `just test`, 31 passed; `just rust-test`, the whole workspace, green; `SOUNDFONT=…/FluidR3_GM.sf2 just lint` (clippy and Goombario) green; `just test-game`, both cores, 1689 passed, 53 skipped, 1 xfailed, no golden moved. The ports at `47ca6663` with those tools: `just boot` (which builds every game) 262 passed; ABL's `just tests`, 665 passed, 2 skipped.
+
+**What no test covers**: a `.msu` whose tail is another build's (it passes the signature by design, and the screen reads the letters it lacks one at a time: reasoned, not run); `.msu_last` in a cartridge that needs the MSU-1 and spills `.msu` pieces too (the order is the same code path, tested only with `.msu_only` pieces); the extra seek's frames in Mednafen and on the FX Pak.
+
+To install when merging: `advocate` (`just install advocate`). The book: `huron-id-block` in the-advocate-docs (`94a24ed`). The ports: nothing changed. AGENTS.md's paragraph on `advocate compare` ("A cartridge with the debug screen … compares only built with the same `[rom] fixed_build_id`") is proposed in Hurón's report, not edited.
