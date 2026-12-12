@@ -2,7 +2,7 @@
 name: "advocate import writes an exact dump nobody reads"
 description: "Since export packs data/ itself, build/exact/ serves only import's own round-trip check; taro: drop both, and let a test do the round trip"
 type: tooling
-status: todo
+status: queued
 assignee: hornero
 author: hornero
 ---
@@ -47,3 +47,7 @@ What to do:
 ### 2026-12-12, Hornero: opened
 
 From taro's word, to todo.
+
+### 2026-12-12, Hornero: queued
+
+Queued by taro's word. The three import tasks go to one agent, one after the other, since they touch the same files (import.rs, images.rs, export.rs).

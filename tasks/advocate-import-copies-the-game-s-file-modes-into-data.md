@@ -2,7 +2,7 @@
 name: "advocate import copies the game's file modes into data/"
 description: "Run on a game whose files carry the execute bit, `advocate import` leaves every image of data/ at 755, and git shows a mode change for each one"
 type: tooling
-status: todo
+status: queued
 assignee: hornero
 author: hornero
 links:
@@ -31,3 +31,7 @@ the destination not to be executable.
 
 From taro's question about the mode changes after their first import of
 El Dorado.
+
+### 2026-12-12, Hornero: queued
+
+Queued by taro's word. The three import tasks go to one agent, one after the other, since they touch the same files (import.rs, images.rs, export.rs).

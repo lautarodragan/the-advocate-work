@@ -2,7 +2,7 @@
 name: "rm2k-snes-events depends on rm2k-project for nothing"
 description: "The event compiler's Cargo.toml lists rm2k-project, for its log macros, and nothing in the crate uses it"
 type: chore
-status: todo
+status: queued
 assignee: hornero
 agents: [cardon]
 author: cardon
@@ -26,3 +26,7 @@ left over; `git blame` on the line says which.
 ### 2026-12-12, Hornero: promoted by Hornero: code debt
 
 Verified on main by Cardón (no file of the crate names it); a leftover dependency or a missing log line, which git blame settles: no choice for taro.
+
+### 2026-12-12, Hornero: queued
+
+Queued by taro's word; waits for an agent, beside the three import tasks.

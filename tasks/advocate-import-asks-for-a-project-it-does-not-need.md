@@ -2,7 +2,7 @@
 name: "advocate import asks for a project it does not need"
 description: "Given --game-dir, --data and --exact, `advocate import` still refuses to run without an advocate.toml above the current directory, though it reads nothing else from it"
 type: tooling
-status: todo
+status: queued
 assignee: hornero
 author: hornero
 ---
@@ -29,3 +29,7 @@ three flags. `--help` says it.
 ### 2026-12-12, Hornero: opened
 
 From taro's question; to todo by their word.
+
+### 2026-12-12, Hornero: queued
+
+Queued by taro's word. The three import tasks go to one agent, one after the other, since they touch the same files (import.rs, images.rs, export.rs).

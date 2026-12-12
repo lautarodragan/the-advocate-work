@@ -108,3 +108,7 @@ Measured the maps' sizes and which run the timer; the question above.
 ### 2026-12-12, Hornero: to todo: taro's way
 
 taro proposed patching each map's box tiles and showing the box as a picture; see the comments.
+
+### 2026-12-12, Hornero: maps 2 and 3 merged
+
+taro's maps 2 and 3, from their pull request #1, squashed by their word: ports 9c0afd59, with el-dorado/data/README.md new. Verified: El Dorado's just build and its four boot tests. Maps 4 to 13 still have the box.
