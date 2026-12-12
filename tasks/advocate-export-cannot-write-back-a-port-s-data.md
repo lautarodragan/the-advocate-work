@@ -7,7 +7,7 @@ author: hornero
 assignee: taro
 agents: [Mulita]
 links:
-  relates: [the-ports-edit-data-instead-of-patching-it]
+  relates: [the-ports-edit-data-instead-of-patching-it, advocate-import-copies-the-game-s-file-modes-into-data]
   found: [ditto-s-corpus-tests-skip-a-game-whose-files-are-in-capitals, the-debug-map-s-start-does-not-go-through-rpg-maker]
 ---
 
