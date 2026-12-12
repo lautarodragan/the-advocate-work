@@ -8,6 +8,7 @@ assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-way-the-hero-is-not-drawn-on-e1map1]
+  found: [abl-s-save-point-room-fills-the-vblank]
 ---
 
 Found by Tijereta on 2026-12-11, measuring taro's report on
@@ -203,3 +204,7 @@ channel step) while a band in palette 0 shares channel 5, which
 animated a frame late where a vblank is full —ABL's save point's
 sparkle is one frame behind in every golden of its scene, and why that
 room's vblank leaves no room for it was not measured—.
+
+### 2026-12-11, Hornero: merged to main
+
+Tijereta's branches merged into the-advocate, the ports and the book. Verified on the merged tree with its `advocate`: `cargo fmt --check`, `just test`, `just lint`, the test game on both cores (1689 passed, the storm included), the ports' `just build` and `just boot` (262 passed), ABL's `just tests` (665 passed). Goldens looked at: the grove's old one had the tree tops cut, the new one is whole; ABL's save point glow is a frame late, now `abl-s-save-point-room-fills-the-vblank`. Delivered: every game and ABL.
