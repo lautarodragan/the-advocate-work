@@ -2,8 +2,9 @@
 name: "Ditto's corpus tests skip a game whose files are in capitals"
 description: "With DITTO_CORPUS on Sunset Over Imdahl, which ships RPG_RT.LDB and RPG_RT.LMT, every corpus test of Ditto skips: `common::files` looks for RPG_RT.ldb in that case only"
 type: test
-status: draft
+status: todo
 author: mulita
+assignee: hornero
 links:
   found-in: [advocate-export-cannot-write-back-a-port-s-data]
 ---
@@ -32,3 +33,7 @@ lowercase, as `round_trip` in `dump.rs` already does —`there_and_back` in
 ### 2026-12-12, Mulita: opened
 
 Seen running Ditto's corpus tests on the ten games of the ports.
+
+### 2026-12-12, Hornero: promoted to todo
+
+Test debt with its file and its fix named; nothing seen or heard changes.
