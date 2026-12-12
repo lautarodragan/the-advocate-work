@@ -2,11 +2,12 @@
 name: "The ports edit data/ instead of patching it"
 description: "taro's direction, 2026-12-12: a change to a game's maps or events is made in data/, Ditto's output, tracked and diffed by git, instead of a patch beside it; reverting is importing again and reading the diff"
 type: tooling
-status: draft
+status: todo
 author: hornero
-assignee: taro
+assignee: hornero
 links:
   relates: [el-dorado-the-timer-s-box-is-painted-on-the-map]
+  blocks: [el-dorado-the-timer-s-box-is-painted-on-the-map]
 ---
 
 taro's, 2026-12-12, in the chat, about
@@ -62,8 +63,22 @@ How far does it go?
 Recommendation: 1 now —it covers El Dorado's maps and every edit we have
 made by hand to maps and events— and 2 when an image edit asks for it.
 
+### 2026-12-12, taro: an answer: (2)
+
+> Vamos con 2. Era mi idea original para todo.
+>
+> Simplifica el sistema en general. Soportar transformaciones simples en el .toml no es mala idea, pero es otra cosa más para aprender, y dificulta el mapa mental porque no podés ver cómo quedaría en el juego solo viendo las imágenes y, tal vez, leyendo los parámetros del ShowPicture o lo que sea — te agrega una tercera cosa para tener en cuenta, el toml.
+
+### 2026-12-12, Hornero: Option 2
+
+Option 2, then: `advocate import` brings the game's images into `data/` too, the port's edits to maps, events and images are made there and committed, and `patches/manual/` goes away —its maps, common events, ChipSets, System and Pictures folded into `data/`, each port's diff against a fresh import being what the port changed—. `auto/` stays, written by the converter. And no transformations in a project's `.toml` in its place: what the game shows is read from `data/` alone (taro's, above). To `todo`; El Dorado's timer box waits for it.
+
 ## Log
 
 ### 2026-12-12, Hornero: opened from taro's direction
 
 The question is how far it reaches.
+
+### 2026-12-12, Hornero: to todo: taro chose (2)
+
+See the comments.
