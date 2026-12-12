@@ -2,7 +2,7 @@
 name: "A debug screen cartridge moves with the build's id"
 description: "With the debug screen on, the id's letters go into the screen's block in the .msu, so two commits' builds differ past the id —the .msu shifts and the ROM's addresses into it change— and `advocate compare` cannot show a mechanical change harmless on them; every port has it on"
 type: tooling
-status: testing
+status: done
 assignee: taro
 author: aguara
 agents: [Aguará, Hurón]
@@ -135,3 +135,9 @@ To install when merging: `advocate` (`just install advocate`). The book: `huron-
 ### 2026-12-12, Hornero: merged to main
 
 Hurón's branches merged into the-advocate and the book; AGENTS.md takes Hurón's line. Verified on the merged tree with its `advocate`: `cargo fmt --check`, `just test`, `just crate-test` of screens, cartridge, advocate and mapdata, `just lint`, the test game on both cores (1689 passed), the ports' `just build` and `just boot` (262 passed), ABL's `just tests` (665 passed). Not delivered: what changes in the ports' ROMs is the debug screen's internals and how they compare, nothing to look at.
+
+### 2026-12-12, Hornero: done, closed by Hornero at taro's word
+
+taro, in the chat:
+
+> Dale, cerralas vos.

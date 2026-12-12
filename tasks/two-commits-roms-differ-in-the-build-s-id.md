@@ -2,7 +2,7 @@
 name: "Two commits' ROMs differ in the build's id"
 description: "Since every ROM carries the commits it was built from, a mechanical change can no longer be shown harmless by building the ROM before and after it and comparing byte for byte: the 18 bytes of the id differ, and nothing lets a build of a port fix them"
 type: tooling
-status: testing
+status: done
 assignee: taro
 agents: [Carpintero, Aguará]
 author: carpintero
@@ -94,3 +94,9 @@ Branches: the-advocate `aguara-rom-cmp` (`6bb7c0ce`, main `da5076d5` merged: not
 ### 2026-12-11, Hornero: merged to main
 
 Aguará's branches merged into the-advocate and the book, on top of the build id's merge; AGENTS.md takes the proposed line. Verified with the merge's `advocate`: `cargo fmt --check`, `just test`, `just crate-test` of advocate, cartridge and mapdata, `just lint`, and the test game's 26 ROMs and `.msu`s rebuilt and `sha256`-identical to the ones before the merge (its cartridges have a fixed id), so it changes no ROM. The test game's suite was not rerun for that reason.
+
+### 2026-12-12, Hornero: done, closed by Hornero at taro's word
+
+taro, in the chat:
+
+> Dale, cerralas vos.
