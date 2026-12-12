@@ -131,3 +131,7 @@ Verified on the-advocate `a0c44ab4` (main had not moved: `a0fbe755`), with its t
 **What no test covers**: a `.msu` whose tail is another build's (it passes the signature by design, and the screen reads the letters it lacks one at a time: reasoned, not run); `.msu_last` in a cartridge that needs the MSU-1 and spills `.msu` pieces too (the order is the same code path, tested only with `.msu_only` pieces); the extra seek's frames in Mednafen and on the FX Pak.
 
 To install when merging: `advocate` (`just install advocate`). The book: `huron-id-block` in the-advocate-docs (`94a24ed`). The ports: nothing changed. AGENTS.md's paragraph on `advocate compare` ("A cartridge with the debug screen … compares only built with the same `[rom] fixed_build_id`") is proposed in Hurón's report, not edited.
+
+### 2026-12-12, Hornero: merged to main
+
+Hurón's branches merged into the-advocate and the book; AGENTS.md takes Hurón's line. Verified on the merged tree with its `advocate`: `cargo fmt --check`, `just test`, `just crate-test` of screens, cartridge, advocate and mapdata, `just lint`, the test game on both cores (1689 passed), the ports' `just build` and `just boot` (262 passed), ABL's `just tests` (665 passed). Not delivered: what changes in the ports' ROMs is the debug screen's internals and how they compare, nothing to look at.
