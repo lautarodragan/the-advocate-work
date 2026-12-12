@@ -2,10 +2,10 @@
 name: "A debug screen cartridge moves with the build's id"
 description: "With the debug screen on, the id's letters go into the screen's block in the .msu, so two commits' builds differ past the id —the .msu shifts and the ROM's addresses into it change— and `advocate compare` cannot show a mechanical change harmless on them; every port has it on"
 type: tooling
-status: queued
+status: doing
 assignee: huron
 author: aguara
-agents: [Aguará]
+agents: [Aguará, Hurón]
 links:
   found-in: [two-commits-roms-differ-in-the-build-s-id]
 ---
@@ -74,4 +74,12 @@ out to be wanted, once its cost is measured.
 
 > (3)
 
+### 2026-12-12, Hornero: Option 3
+
+Option 3, then: the id's letters in a block of their own, last in the `.msu`, and `advocate compare` leaving out that tail and the block's size in the ROM. Hurón takes it now.
+
 ## Log
+
+### 2026-12-12, Hornero: taken for Hurón
+
+taro chose (3) and queued it for Hurón. Launched Hurón, from the-advocate `a0fbe755`, the ports `47ca6663`, the book `3da6e4d`.
