@@ -2,9 +2,10 @@
 name: "advocate import asks for a project it does not need"
 description: "Given --game-dir, --data and --exact, `advocate import` still refuses to run without an advocate.toml above the current directory, though it reads nothing else from it"
 type: tooling
-status: queued
-assignee: hornero
+status: doing
+assignee: mulita
 author: hornero
+agents: [Mulita]
 ---
 
 taro asked on 2026-12-12 why `advocate import` wanted `--project`; it
@@ -33,3 +34,7 @@ From taro's question; to todo by their word.
 ### 2026-12-12, Hornero: queued
 
 Queued by taro's word. The three import tasks go to one agent, one after the other, since they touch the same files (import.rs, images.rs, export.rs).
+
+### 2026-12-12, Hornero: taken for Mulita
+
+Taken for Mulita with the other two import tasks, in this order: file modes, the project, the exact dump; from the-advocate 4023d3b1.

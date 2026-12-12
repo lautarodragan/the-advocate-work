@@ -2,9 +2,10 @@
 name: "advocate import writes an exact dump nobody reads"
 description: "Since export packs data/ itself, build/exact/ serves only import's own round-trip check; taro: drop both, and let a test do the round trip"
 type: tooling
-status: queued
-assignee: hornero
+status: doing
+assignee: mulita
 author: hornero
+agents: [Mulita]
 ---
 
 Since [`advocate-export-cannot-write-back-a-port-s-data`](advocate-export-cannot-write-back-a-port-s-data.md)
@@ -51,3 +52,7 @@ From taro's word, to todo.
 ### 2026-12-12, Hornero: queued
 
 Queued by taro's word. The three import tasks go to one agent, one after the other, since they touch the same files (import.rs, images.rs, export.rs).
+
+### 2026-12-12, Hornero: taken for Mulita
+
+Taken for Mulita with the other two import tasks, in this order: file modes, the project, the exact dump; from the-advocate 4023d3b1.

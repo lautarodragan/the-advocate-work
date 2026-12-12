@@ -2,9 +2,9 @@
 name: "rm2k-snes-events depends on rm2k-project for nothing"
 description: "The event compiler's Cargo.toml lists rm2k-project, for its log macros, and nothing in the crate uses it"
 type: chore
-status: queued
-assignee: hornero
-agents: [cardon]
+status: doing
+assignee: huron
+agents: [cardon, Hurón]
 author: cardon
 links:
   found-in: [the-ports-edit-data-instead-of-patching-it]
@@ -30,3 +30,7 @@ Verified on main by Cardón (no file of the crate names it); a leftover dependen
 ### 2026-12-12, Hornero: queued
 
 Queued by taro's word; waits for an agent, beside the three import tasks.
+
+### 2026-12-12, Hornero: taken for Hurón
+
+Taken for Hurón, from the-advocate 4023d3b1.
