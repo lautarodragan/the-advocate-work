@@ -126,3 +126,7 @@ Merged with `main` in the three repos (nothing new). Run with these tools: `carg
 Each port's `just dump` over its `data/`, then `git status`: Book of Three, Doom's 2, El Dorado, Sunset and Vampire's Dawn come back unchanged; ABL, Desert Nightmare, Frozen World, The Way and Zounds show exactly the edits their `data/README.md` lists, undone —The Way's XYZ images come back as `.xyz` and its PNGs go—. `data/` restored after each.
 
 Not covered: the depot's ChipSet of the test game was not opened in RPG_RT; the comparisons of the old forks against the game's maps went with `test_fork_maps.py`, written as [`abl-an-edited-map-is-no-longer-checked-against-the-game-s`](abl-an-edited-map-is-no-longer-checked-against-the-game-s.md).
+
+### 2026-12-12, Hornero: merged to main
+
+Cardón's branches merged into the-advocate, the ports and the book; AGENTS.md takes Cardón's wording. Verified on the merged tree with its `advocate`: `cargo fmt --check`, `just test`, `just crate-test` of convert, events and project, `just lint`, the test game on both cores (1689 passed), the ports' `just build` and `just boot` (262 passed), ABL's whole `just tests` (659 passed: six fewer than before, the fork guards that went with `patches/manual/`, the draft cancelled). Not delivered: every ROM compares equal to main's.
