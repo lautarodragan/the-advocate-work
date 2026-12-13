@@ -2,8 +2,8 @@
 name: "advocate import asks for a project it does not need"
 description: "Given --game-dir, --data and --exact, `advocate import` still refuses to run without an advocate.toml above the current directory, though it reads nothing else from it"
 type: tooling
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 author: hornero
 agents: [Mulita]
 ---
@@ -38,3 +38,22 @@ Queued by taro's word. The three import tasks go to one agent, one after the oth
 ### 2026-12-12, Hornero: taken for Mulita
 
 Taken for Mulita with the other two import tasks, in this order: file modes, the project, the exact dump; from the-advocate 4023d3b1.
+
+### 2026-12-12, Mulita: the project located only for a missing default
+
+the-advocate `9dda07cc`, on `mulita-import`: `run` in
+`rm2k-snes/advocate/src/import.rs` locates the project only when
+`--data` or `--exact` is missing, or `--cache` for a `.zip` game; without
+one, the error says those flags stand in for it, beside `--project`.
+`--help` says it in `--project`'s text.
+
+`run` became `run_from(matches, here)`, the directory the project is
+looked up from, so the tests run in a temp directory without changing
+the process's: `with_its_flags_it_needs_no_project` exports
+`test-game/src` into a temp game and imports it with the three flags
+from a directory with no `advocate.toml` above it (asserted);
+`without_them_it_says_which_flags_stand_in_for_the_project`. The first
+shown red with the lookup forced as before, both green after.
+
+The third task takes `--exact` away, so after it the flags are
+`--game-dir` and `--data`, and `--cache` for a `.zip`.

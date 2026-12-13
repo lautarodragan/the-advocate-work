@@ -2,8 +2,8 @@
 name: "advocate import copies the game's file modes into data/"
 description: "Run on a game whose files carry the execute bit, `advocate import` leaves every image of data/ at 755, and git shows a mode change for each one"
 type: tooling
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 author: hornero
 agents: [Mulita]
 links:
@@ -40,3 +40,23 @@ Queued by taro's word. The three import tasks go to one agent, one after the oth
 ### 2026-12-12, Hornero: taken for Mulita
 
 Taken for Mulita with the other two import tasks, in this order: file modes, the project, the exact dump; from the-advocate 4023d3b1.
+
+### 2026-12-12, Mulita: the images written as new files
+
+the-advocate `cf0c71ea`, on branch `mulita-import` from `4023d3b1`: the
+four `fs::copy` of `rm2k-snes/project/src/images.rs` —import into the
+dump, export into a game, the build's game directory, and the copy where
+a link cannot be made— go through one `copy` that reads the bytes and
+writes them into a new file, so it gets the umask's mode. A file that
+already existed in a game keeps its own mode on export: it is the game's.
+
+Test: `import_and_export_do_not_copy_the_execute_bit` in
+`rm2k-snes/project/tests/images.rs` sets a game's image to 755 and
+expects it not executable in `data/` after import, in a new game after
+export of a 755 dump image, and in the build's directory. Shown red
+before the fix (the import assertion), green after; `just crate-test
+project` green.
+
+The other `fs::copy` of the workspace are in tests, and the cache's
+fallback when a hard link fails (`cache.rs`), which writes neither a
+dump nor a game.
