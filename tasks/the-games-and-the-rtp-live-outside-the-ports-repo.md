@@ -6,6 +6,8 @@ status: testing
 assignee: taro
 author: hornero
 agents: [Chajá]
+links:
+  relates: [abl-s-gaden-is-a-rip-and-the-soundfont-lives-outside-the-repo]
 ---
 
 taro, on 2026-12-12:

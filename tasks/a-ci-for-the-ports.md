@@ -3,8 +3,10 @@ name: "A CI for the ports"
 description: "the-advocate-ports has no CI; with the games and the RTP in the repo, what is still read from outside it —the SoundFont, ABL's MSU-1 replacement, Zounds' clone, the cores, the tools— is what one would need, and some of it is taro's to choose"
 type: tooling
 status: draft
-assignee: taro
+assignee: hornero
 author: chaja
+links:
+  relates: [abl-s-gaden-is-a-rip-and-the-soundfont-lives-outside-the-repo]
 ---
 
 **What there is**, on 2026-12-12, ports at `83498637` plus
@@ -74,6 +76,14 @@ on eight cores here, more on a two-core runner.
 I recommend **1**: it is the same call taro made for the games, 8.8 MB
 more against a 95 MB `.git` plus the games' 149 MB, and it leaves a clone
 with nothing to fetch by hand.
+
+### 2026-12-12, Hornero: taro's answer, in chat
+
+taro, on 2026-12-12, on the SoundFont and Gaden.mp3:
+
+> Dejemos de usar Gaden.mp3 y subamos la soundfont.
+
+So the files part of the question is settled, near option 1 but without Gaden: abl-s-gaden-is-a-rip-and-the-soundfont-lives-outside-the-repo does it. Whether to have a CI for the ports, and its minutes, is asked again once that lands.
 
 ## Log
 
