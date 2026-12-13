@@ -365,9 +365,9 @@ in here the screen is captured with Xvfb and the audio recorded to a wav.
 `~` is **free to use**, and reference material is cloned or downloaded in
 here rather than mounted from the host. Besides the four repos:
 
-    ~/juegos/      the RM2k originals: `<port>.zip` is each port's
-                   `GAME_DIR`, and next to it the same game unzipped, for
-                   Wine
+    ~/juegos/      the RM2k originals, each `<port>.zip` and the same game
+                   unzipped, for Wine; `zounds/`, the clone of taro's
+                   repository that is Zounds' `GAME_DIR`
     ~/assets/      `rtp.zip`, Don Miguel's RTP —`rtp/` unzipped—;
                    `rtpe/`, the extended RTP; `soundfonts/`; `msu/`, the
                    replacements for the MSU-1 tracks; `easyrpg-rtp.zip`,
@@ -379,20 +379,25 @@ here rather than mounted from the host. Besides the four repos:
     ~/wine/        the original ABL running with Wine: `~/wine/abl/LEEME.txt`
     ~/scratch/     the temporary files, each agent in `<name>/`
 
-**The games and the RTP are read from their `.zip`, and are not touched**:
-a change to a game is edited in its port's `data/` —maps, database,
+**The games and the RTP are in the ports repo, and are not touched**:
+each port's `<port>.zip` in its directory and `rtp.zip` at the root,
+which `GAME_DIR` and `RTP_DIR` point to unless they are set (taro's,
+2026-12-12: a clone builds, and a CI could; the repo is private, which is
+what allows it). The same bytes as `~/juegos` and `~/assets`, which stay
+for Wine. Zounds is the exception, a clone of its own repository. A change to a game is edited in its port's `data/` —maps, database,
 images— and committed, its why in that `data/README.md`; `just dump`
 brings the game back and `git diff` shows the port's edits (taro's,
 2026-12-12: no patches beside it, no transformations in the `.toml`). A copy retouched to measure something is unzipped
-into `~/scratch/<name>/` and passed in `GAME_DIR`; `~/juegos` is never
-edited. What taro wants looked at they leave in `/shared`.
+into `~/scratch/<name>/` and passed in `GAME_DIR`; neither the `.zip`
+in the ports nor `~/juegos` is ever edited. What taro wants looked at they leave in `/shared`.
 
 **The tools know no value of this machine**: they reach `~` and `/shared`
 through flags —`--game-dir`, `--rtp-dir`, `--soundfont`, `--replacements`,
 `--shared`, `--cache`—, set by `machine.just`, at the root of the ports,
-which each game's `justfile` imports and which exports `RTP_DIR`,
-`SOUNDFONT`, `SHARED`, `GAMES` and `CACHE` with this machine's values; each
-game adds its `GAME_DIR`. If the environment changes, it changes there.
+which each game's `justfile` imports and which exports `SOUNDFONT`,
+`SHARED` and `CACHE` with this machine's values, and `RTP_DIR` with the
+repo's `rtp.zip`; each game adds its `GAME_DIR`, its `.zip` beside it
+—Zounds', from `GAMES`—. If the environment changes, it changes there.
 
 **`liblcf`, in `~/ref`, is where Ditto's schema comes from** —and with it
 the defaults a game's `data/` already brings and the names of RM2k's

@@ -2,8 +2,8 @@
 name: "rm2k-snes-events depends on rm2k-project for nothing"
 description: "The event compiler's Cargo.toml lists rm2k-project, for its log macros, and nothing in the crate uses it"
 type: chore
-status: doing
-assignee: huron
+status: testing
+assignee: taro
 agents: [cardon, Hurón]
 author: cardon
 links:
@@ -34,3 +34,25 @@ Queued by taro's word; waits for an agent, beside the three import tasks.
 ### 2026-12-12, Hornero: taken for Hurón
 
 Taken for Hurón, from the-advocate 4023d3b1.
+
+### 2026-12-12, Hurón: a leftover, dropped
+
+`git blame` on the line gives `d2080587` (2026-11-25), which brought it
+for the one `errln!` in `pages.rs` that printed the left-out events.
+`75ad7b4c` (2026-12-04) moved those into the compilation's answer,
+`CompiledMap::left_out`, and wrote in `rm2k_project::log` that a stage
+whose answer the cache keeps does not write into the log; the `errln!`
+went and the dependency and its comment stayed. So nothing should route
+through the log: the dependency goes.
+
+the-advocate `huron-events`, `269f15be`, from `4023d3b1` (main has not
+moved since): only `rm2k-snes/events/Cargo.toml` and `Cargo.lock`. No
+code changes, so the ROMs cannot. Run with the branch: `cargo check
+--workspace --all-targets`, `cargo fmt --check`, `just crate-test events`
+(245 + 3 + 2 + 10 green), `just test` (31, `test_layers.py` among them).
+Not run: `just test-game` and `just lint`, nothing they look at changed;
+no `install-local` either.
+
+### 2026-12-12, Hornero: merged and verified
+
+Merged: the-advocate 707b6bac. Verified on the merged tree: cargo fmt --check, cargo check of the workspace, just crate-test events (260), just test (31). No code changed, so no ROM ran.
