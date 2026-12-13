@@ -2,8 +2,8 @@
 name: "The debug map's start does not go through RPG Maker"
 description: "ABL's Map1000.json carries a `start`, a field of ours RPG Maker's files have no place for: exported with `advocate export` and imported again, data/ loses it"
 type: tooling
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 author: mulita
 links:
   found-in: [advocate-export-cannot-write-back-a-port-s-data]
@@ -65,8 +65,18 @@ the other two cost a written reason or a principle for it.
 >
 > For now, we can ignore it. We can figure out how to handle advocate export for debug and release builds differently, in the future.
 
+### 2026-12-12, Hornero: answer to taro
+
+Yes: the game's own start, in `data/maps.json`, stays as the author left it, so `debug_map = false` in ABL's `advocate.toml` gives back a clean delivery that starts on map 4 like the game, with nothing to undo in `data/`. The `start` in `Map1000.json` is read only while the debug map is in the cartridge, and moves the party's start then.
+
+So option 2 as you put it: `[debug] start = { map = 1000, x = 13, y = 9 }` in `advocate.toml`, applied by the build in place of the tree's start only while `debug_map` is on; `Map1000.json` loses its `start`, and the loop through RPG Maker loses nothing. The comment over `[debug]` that kept the cell in the room's file changes with it. To todo.
+
 ## Log
 
 ### 2026-12-12, Mulita: opened
 
 Found while measuring the loop through the editor on the ten ports.
+
+### 2026-12-12, Hornero: promoted to todo
+
+taro chose option 2 in the comments: the start in advocate.toml's [debug], applied at build time while the debug map is on.
