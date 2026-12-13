@@ -2,10 +2,12 @@
 name: "A picture cannot share a palette with the map's characters"
 description: "A picture drawn as objects only shares sprite palettes with other pictures, so on a map whose characters and battle-animation box take all eight, even a one-colour picture is not drawn: ABL's ABLrec on map 45"
 type: feature
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 author: hornero
 agents: [Calandria]
+links:
+  found: [desert-nightmare-s-cores-part-on-a-message-s-blank-when-map-16-loads-later]
 ---
 
 ABL's map 45, "Security Footage", has a parallel page (event 10 at (0, 1))
@@ -152,3 +154,27 @@ port draws into the map anyway).
 **Room.** Bank 1 has 1 byte left in the test game's `lint` cartridge
 (every flag), with the `PIC_LENT` check: `pic_lent_raw` went to FAR4 for
 that. ABL's `release`: bank 1, 666 B.
+
+### 2026-12-13, Calandria: verified, with one red: Desert Nightmare's boot
+
+With main merged (the-advocate 146374f5, ports 80fb2736, docs 583ee0b)
+and the branch's `advocate` in `.local-tools`:
+`cargo fmt --check`, clippy and `cargo test --workspace` green; `just
+test` green (31, after letting map 86 name People3); `just lint-runtime`
+green; `just test-game` 1694 passed, 53 skipped, 1 xfailed; the ports'
+`just build` green; ABL's `just tests` 659 passed, 2 skipped, with
+`panorama-45-arrival` moved in its own commit (ports f7eddcfa: only the
+badge's 325 pixels).
+
+**`just boot`: 261 passed, desert-nightmare red**, green with main's
+tools: snes9x and bsnes reach control sixteen ticks apart. Map 16 now
+draws the map cursor and loads two frames later, and one page of the
+intro's message blanks a tick later on bsnes than on snes9x, by the
+vblank-room gate. A timing edge, not the tint hook (commented out, the
+cores still part). The draft
+`desert-nightmare-s-cores-part-on-a-message-s-blank-when-map-16-loads-later`
+has the trace; it is what is left to decide before merging.
+
+To install: `advocate`. To look at: `/shared/captures/2026-12-13-abl-rec/`
+(map 45 with the "REC", and the arrival golden before and after). Not
+seen by eye: Desert Nightmare's cursor on maps 16, 44 and 180.
