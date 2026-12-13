@@ -46,3 +46,7 @@ Branches `huron-lr`: the-advocate d8082184 (runtime + test; merged with main aft
 The new test was red before the runtime change (R stayed on page 0) and green after. Verified with the branch's tools, before merging main: `cargo fmt --check`, `just lint` (Goombario green on every cartridge), `just test` (31), `just test-game` (1690 passed, 53 skipped, 1 xfailed), ports `just boot` (262) and ABL `just tests` (659 passed, 2 skipped), abl.sfc sha256 37abf01d6b7c0033…. No golden changed or added.
 
 Not covered: L and R on a game with no variables (or no switches), where two section starts are the same page; the comparisons handle it by construction, but no cartridge of ours has that shape. Nor L or R pressed together with left or right in one frame (the section wins).
+
+### 2026-12-13, Hornero: merged and verified
+
+Merged: the-advocate 28d89e78, docs 37056a8. Verified on the merged tree with its advocate installed: cargo fmt --check, just test, just lint, just test-game (1690 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (262), ABL's just tests (659, 2 skipped).
