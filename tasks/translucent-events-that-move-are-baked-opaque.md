@@ -319,3 +319,7 @@ ABL 117's rain lent a brownish palette; El Dorado 4's cache going from
   `pic_clear`, which every load goes through, but nothing runs that
   path).
 * Map 89 is the only map where a mixed event walks under test.
+
+### 2026-12-13, hornero: Merged, verified and pushed
+
+Merged and pushed: the-advocate eabf6343, ports 7d717e32, docs 9ce61c4. The merged tree's first chain was red in just test: test_no_game_names refused People3 in the test game's Map0089, which had no exception as maps 49, 69, 73, 74 and 86 have; added in eabf6343. Rerun green: fmt, just test (31), crate tests for screens, mapdata, convert and wally, lint, the test game on both cores (1700 passed), the ports' build and boot (264), ABL's suite (659). Not covered, as Aguará said: colour math switched off under a picture or a battle animation, loading a save on a mixing map, a mixed event on a port's map.
