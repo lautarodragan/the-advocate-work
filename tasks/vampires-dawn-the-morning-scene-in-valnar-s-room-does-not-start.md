@@ -49,6 +49,16 @@ the carried event ends, as RM2k does, and check map 87 in Vampires Dawn.
 
 Taken for Cardón, from the-advocate eabf6343, ports 7d717e32, docs 14ec302. Test-game map for it: Map0090.
 
+### 2026-12-13, hornero: taro came by the escape branch
+
+> Yo elegí la otra opción — escapar. Fui al bosque, me encontraron los lobos, y aparecí nuevamente en el castillo.
+
+So the path was map 91 (Asgars Wald), events 27 and 29 to 33, page 1: collision pages on switch 126. Each one does Teleport to map 87 (3, 6), Wait 30, TintScreen, ControlSwitches 127 ON, end. It is the same shape as map 88: a carried event turns on map 87's AutoStart switch after the teleport. Cardón was told.
+
+### 2026-12-13, hornero: taro's save
+
+taro's save (slot 2, at the save stone in map 87, before the balcony) is in /shared/captures/2026-12-13-valnar-morning/, with its README. Cardón was told.
+
 ### 2026-12-13, Cardón: A first case in the test game, which does not reproduce it
 
 The test game's map 90, "Bedchamber" (the guide's last teleport), and the tester's case `carried-autostart` ("Commands"): the case —a shelf page the board calls— teleports to map 90, waits 5 frames there and turns switch 1993 on; the Waker, event 1, has an autostart page on 1993 that adds 1 to variable 2050 and shows a box; the Guest, event 2, is drawn on 1993. Switch numbers past 2047 do not fit the ROM's table (SWITCHRAM), so 1993/1994 and not 2050/2051. The map needed `[maps] below = 91` in the test game's `advocate.toml`, or the teleport went to a "missing map 90" box.
