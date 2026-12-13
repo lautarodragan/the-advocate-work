@@ -62,6 +62,10 @@ What to do on the 13 and on the two with the veil:
 
 > (1)
 
+### 2026-12-13, Hornero: answer to taro
+
+Option 1, then: colour math on the 20 maps, the 13 merging palettes with the converter's log saying each merge; VD 62 and 456 keep their veil and the event stays baked. Step 2 still waits for Calandria's palette change to merge.
+
 ## Log
 
 ### 2026-12-13, Hornero: opened and taken for Aguará
