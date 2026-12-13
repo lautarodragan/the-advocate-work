@@ -158,3 +158,7 @@ in CGRAM (80 merged) against 92 in 96 today, the layer above in 121 tiles,
 no fused-tiles warning, battle animations drawn in 64 tiles, the sprite
 bank full (256 of 256), the 24 leaf decorations kept as objects; the
 tightest bank the same.
+
+### 2026-12-13, Aguará: verified
+
+On `aguara-forest` (the-advocate `3f1dbde1`, the ports `7d717e32` with its tools): `cargo fmt --all --check`, `just test` (31 passed), `just test-game` (1700 passed, 53 skipped, 1 xfailed), `just lint`, the ports' `just build` and `just boot` (264 passed), ABL's `just tests` (659 passed, 2 skipped), all green. `abl.sfc` byte for byte the same as main's but for the build id. No test of the suite looks at map 91 or 166: what the fix changes there is seen only in the captures and Wally's test.
