@@ -2,12 +2,12 @@
 name: "Translucent events that move are baked opaque"
 description: "A translucent event is blended into its graphic against the floor where it starts, so one that walks carries that floor with it; taro: measure, then color math on the maps that need it"
 type: feature
-status: doing
-assignee: aguara
+status: testing
+assignee: taro
 author: hornero
 agents: [Aguará]
 links:
-  found: [the-way-translucent-events-over-the-panorama-are-baked-against-black]
+  found: [the-way-translucent-events-over-the-panorama-are-baked-against-black, the-maps-the-colour-math-mixes-pay-in-their-opaque-palettes]
 ---
 
 Vampires Dawn's map 6, "Klennar", event 121 at (18, 24): page 1 is
@@ -229,3 +229,93 @@ Step 2 waits for Calandria's a-picture-cannot-share-a-palette-with-the-map-s-cha
 ### 2026-12-13, Hornero: step 2 taken for Aguará
 
 Step 2 taken for Aguará, from the-advocate 335b2e3b, ports 7fc0d76d, docs 16a8b3e (Calandria's palette change merged, its chain running).
+
+### 2026-12-13, Aguará: step 2: colour math on the 18 maps, to testing
+
+Branch `aguara-colourmath` in the-advocate (b397adac), the ports
+(cd7ebf00) and the book (2d484bb), from 335b2e3b / 7fc0d76d / 16a8b3e;
+`main` has not moved in any of the three since. Not pushed.
+
+#### What was done
+
+* **Converter** (`colour_math` in rm2k-snes-convert). The translucent
+  events whose bake goes wrong get `~mixed` instead of being baked. Those
+  are: one that walks (its own move type or its route); one a page of the
+  map steps (`MoveEvent` with steps, `SetEventLocation`,
+  `SwapEventLocations`); one over an animated lower tile, in its cell or
+  the one above. A still event whose every translucent page draws what a
+  mixed one draws goes with it too. A map with a veil and no panorama of
+  its own keeps everything baked: VD 62 and 456.
+* **Wally**. The mixed graphics take palettes no opaque character
+  shares, in 4 to 7. The opaque ones go in 0 to 3, joining the pair that
+  loses least until both sides fit (`fit_mixed`, `deal_mixed` in
+  `sprites/split.rs`). Each join is a log line, "two sprite palettes share
+  one to leave 4 to 7", with its colours and pixels. A map where they
+  don't fit is drawn opaque, with a WARNING; none of the 18 hit it. The
+  timer, the rain and the sand stay in 0 to 3, lent one if none has room.
+* **Runtime**. `mixed_table`, one byte per map, emitted only for a game
+  that mixes. Its byte goes to `MIXED_MAP` when the map loads
+  (`mixed_enter`, through `picc_clear`). `bush_blend` reads it in the
+  vblank and turns on CGWSEL=$02, CGADSUB=$50, TS=$03 when there is no
+  bush, no battle animation and no picture up.
+* **Test game**: map 89, "Ghost walk", and `test_ghost_walk.py`. It is red
+  with main's tools (the ghost carries the grass) and green with these,
+  on both cores.
+* **The book**: "Translucent events end up opaque" lists what this leaves
+  out against RM2k. It also corrects the old claim that ABL has none: 117
+  and 305 are among them. Also updated: cgram.md and the optimization's
+  page.
+
+All 18 maps of the plan mix, and nothing else does: ABL 117, 305; Dooms 2
+12; El Dorado 2, 4, 5, 11; Sunset 13; VD 6, 37, 95, 114, 127, 182, 222,
+224, 239, 242. `advocate compare` against 335b2e3b: Book of Three, Desert
+Nightmare, Frozen World, The Way and Zounds are equal byte for byte. ABL,
+Dooms 2, El Dorado, Sunset and VD differ. The only maps whose log changed
+are the mixed ones, plus pose-bank notes on neighbours. VD still links
+with 0 free data banks.
+
+#### What was run
+
+`cargo fmt --check`, clippy on the workspace, and the tests of wally,
+convert and mapdata. `just test`: 31 passed. `just lint`: green.
+`just test-game`: 1700 passed, 53 skipped, 1 xfailed. The ports' `just
+build` and `just boot`: 264 passed. ABL's `just tests`: 659 passed, 2
+skipped. `abl.sfc`:
+`c1562266b0c45fbaad722bd2046a5eac34bb3d22493f0e5748453e50d16e8e03`.
+
+#### Three things the suites caught
+
+* **The arrow of test_screen_letters.py**. The table's lookup in the
+  vblank cost some forty cycles on every map of the test game. On a map
+  that mixes nothing, that kept a message's arrow out of the vblank for
+  fourteen frames. The lookup now happens once, when the map loads; the
+  vblank reads one byte.
+* **El Dorado's boot**. Map 2 mixes as you arrive, and snes9x's RGB565
+  keeps a half step of green that bsnes drops, so the boot test's
+  comparison of the two cores went red. The ports' `identical()` now lets
+  exactly that through, and only where the map mixes.
+* **`klennar-blood-at-the-bend`**: a new golden, in its own commit. The
+  rain is lent another palette (grey now) and the palettes are dealt
+  again.
+
+#### For taro
+
+Captures in `/shared/captures/2026-12-13-translucent-colour-math/`:
+Klennar's ghost walking, and Dooms 2's map 12 with one join.
+
+What these maps pay is in the draft
+[`the-maps-the-colour-math-mixes-pay-in-their-opaque-palettes`](the-maps-the-colour-math-mixes-pay-in-their-opaque-palettes.md),
+with a question for taro. It covers the joins, up to 43% on Sunset 13;
+ABL 117's rain lent a brownish palette; El Dorado 4's cache going from
+27 to 23 slots; and VD 37's lights, which still cost two joins.
+
+#### What no suite covers
+
+* No test mixes on a ports map: they check that the games boot and that
+  Klennar's golden (with no ghost) holds.
+* Nothing turns the math off while a picture or a battle animation is up
+  on a map that mixes.
+* Nothing loads a save on a map that mixes (`mixed_enter` runs on every
+  `pic_clear`, which every load goes through, but nothing runs that
+  path).
+* Map 89 is the only map where a mixed event walks under test.
