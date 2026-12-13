@@ -29,3 +29,11 @@ A test in the test game, and the book's page on the debug screen.
 ### 2026-12-13, Hornero: opened and taken for Hurón
 
 Taken for Hurón, from the-advocate a6656ba8, ports d02e28a2, docs 374e00b; test-game Map0087 is his if a map is needed.
+
+### 2026-12-13, Hurón: what L and R did, and what they do now
+
+In the ranges, at a6656ba8, L and R did nothing: `DBG_T1` (their edges, by hand from `JOY1L`) is read only in the list, where they change a variable by ten. So the task's title is what taro remembered, not the code; the list keeps its ten.
+
+Now, in the ranges, R goes to the first section start past the page and L to the last one before it, round; the starts are 0 (switches), `DBG_SWITCH_PAGES` (variables) and `DBG_PAGES` (the state's single page, where Tint, Timer, Weather… are its rows). So L off a section's first page goes back to it, and from there to the previous section: the judgement call, chosen because it is the same rule as R mirrored. Either puts the cursor on the first range. It goes through `DBG_FLIP`, as left and right do, so it waits for the text the same way.
+
+Test: `test_l_and_r_jump_to_a_section_s_first_page` in the test game, against RAM (page and range), no golden.
