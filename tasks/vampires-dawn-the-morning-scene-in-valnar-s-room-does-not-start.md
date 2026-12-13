@@ -48,3 +48,34 @@ the carried event ends, as RM2k does, and check map 87 in Vampires Dawn.
 ### 2026-12-13, hornero: Taken for Cardón
 
 Taken for Cardón, from the-advocate eabf6343, ports 7d717e32, docs 14ec302. Test-game map for it: Map0090.
+
+### 2026-12-13, Cardón: A first case in the test game, which does not reproduce it
+
+The test game's map 90, "Bedchamber" (the guide's last teleport), and the tester's case `carried-autostart` ("Commands"): the case —a shelf page the board calls— teleports to map 90, waits 5 frames there and turns switch 1993 on; the Waker, event 1, has an autostart page on 1993 that adds 1 to variable 2050 and shows a box; the Guest, event 2, is drawn on 1993. Switch numbers past 2047 do not fit the ROM's table (SWITCHRAM), so 1993/1994 and not 2050/2051. The map needed `[maps] below = 91` in the test game's `advocate.toml`, or the teleport went to a "missing map 90" box.
+
+**This shape does not reproduce it**: on snes9x, with the runtime at eabf6343, the Waker's autostart runs as soon as the carried page ends (variable 2050 = 1, its box up). So the cause depends on something map 87 or the carried pages of Vampires Dawn have and this case does not. Next: run Vampires Dawn itself, both paths (map 88's balcony choosing to sleep, and map 91's wolves, a collision page), with a scratch script over the ports' harness.
+
+### 2026-12-13, Cardón: The cause: event 27's page asks for Valnar's level, which did not compile
+
+Reproduced in Vampires Dawn with a scratch script over the ports' harness (`~/scratch/cardon/morning/vd_check.py`): new game, switches 121 to 125 on, `go_to_map(88, 3, 11)`, A through the boxes, the second option. On map 87 switch 127 turns on at tick 6431 and then nothing: `auto_n`, `waiting_n` and `ev_active` stay 0, and a forced refresh changes nothing. The page table says why: event 27's two pages have their code pointer at 0 and bit 7 of +13 clear, so no refresh can make them autostart.
+
+**It is not the carried page.** `culprits.json` of the build names it: map 87, event 27, page 1, command 4, `ConditionalBranch [5, 1, 2, 30, 0, 0]`: "is actor 1 at level 30 or more", RM2k's actor question 2 (`actor->GetLevel() >= p[3]` in easyrpg's `CommandConditionalBranch`). The events compiler knew questions 0, 3, 4, 5 and 6 and not 2, so it said `cannot`, and a page that cannot is dropped whole: an autostart page with no code. Both of taro's paths land on the same page.
+
+The test game's case keeps the carried shape and its Waker now asks Bram's level twice, with an `else` each, into variable 2051. Red on both cores with the runtime at eabf6343: no box in 240 ticks.
+
+### 2026-12-13, Cardón: Fixed: ConditionalBranch asks an actor for its level
+
+the-advocate, branch `cardon-morning`: 691ef426 the test game's case (red), f5d6b8bf the fix, 8e60bee9 the golden.
+
+RM2k's actor question 2 of `ConditionalBranch`, `actor->GetLevel() >= p[3]`, is now `OP_IF_ACTOR` with `COND_ACTOR_LEVEL`: the threshold in the operand's low byte, against the level byte of the actor's `FAR_EXP` slot; an actor with no slot answers with its starting level, which the compiler puts in the high byte (`Game::actor_levels`, from `rm2k_rules::actor::initial_level`). In the runtime its piece goes last in `op_if_actor`, past `actor_yes`: anywhere above, the dispatch's `beq`s to the questions below went past 127 bytes.
+
+Vampires Dawn has 84 pages where this question was the only culprit; with the fix the build compiles 18556 of 18562 map pages, against 18472 before, and still fits (0 free data banks before and after, bank 1 with 39 B left).
+
+#### What was run
+
+* `test_carried_autostart.py`: red on both cores with the runtime at eabf6343, green with these tools; golden equal at 15 bits on both.
+* `cargo test -p rm2k-snes-events -p rm2k-snes-mapdata`: green, with a new unit test for the bytes; `just test` (the root's pytest): 31 passed.
+* Vampires Dawn built with these tools (`just build` in the ports worktree), and `~/scratch/cardon/morning/vd_check.py`: the balcony path (snes9x) and the wolves path (snes9x and bsnes): event 27 starts as soon as the carried page ends, Asgar and Alaine walk to the bed and talk, and on the runs given enough ticks the scene ends with switch 128 on and control back. Before the fix the same script left `auto_n` at 0 and the hero free.
+* taro's `.srm` (copied to the scratch): it holds **one** save, in the first slot's place ("File 1", Valnar L 1), and it loads on map 7, not in Valnar's room, with switches 121 to 127 off; slot 2 shows empty. From it, `go_to_map(88)` and the balcony path: the scene runs and ends (128 on) with that save's Valnar too.
+
+Captures: `/shared/captures/2026-12-13-valnar-morning-runs/`.
