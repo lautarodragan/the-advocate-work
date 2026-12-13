@@ -2,7 +2,7 @@
 name: "ABL's Gaden is a rip, and the SoundFont lives outside the repo"
 description: "A fresh clone of the ports still needs the Microsoft GS SoundFont and ABL's Gaden.mp3 replacement from this machine; taro: drop Gaden.mp3, commit the SoundFont"
 type: tooling
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Chajá]
