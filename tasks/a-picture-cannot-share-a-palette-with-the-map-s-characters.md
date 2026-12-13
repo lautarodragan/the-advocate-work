@@ -191,3 +191,7 @@ regenerated; ports bdabd4d8; docs 583ee0b). On it, with `advocate`
 reinstalled: `cargo test -p rm2k-snes-events`, the test game's
 `picture_lent`, `party_state` and `test_hub`, and `just boot -k desert`
 (45 passed), green.
+
+### 2026-12-13, hornero: Merged, verified and pushed
+
+Pushed the-advocate 335b2e3b, ports 7fc0d76d, docs 16a8b3e after the chain on the merged tree went green: fmt, just test, crate tests for screens, mapdata, convert and wally, lint, the test game on both cores, the ports' build and boot, and ABL's suite (1696 passed). Delivered: ABL (REC on map 45) and the ports (Desert Nightmare's Kartencursor).
