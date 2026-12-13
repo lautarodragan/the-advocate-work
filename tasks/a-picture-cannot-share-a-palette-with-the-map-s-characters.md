@@ -50,3 +50,58 @@ What to do:
 ### 2026-12-13, Hornero: opened and taken for Calandria
 
 Taken for Calandria, from the-advocate a6656ba8, ports d02e28a2, docs 374e00b; test-game Map0086 is hers.
+
+### 2026-12-13, Calandria: measured: map 45's palettes, the tint, and the ports' losses
+
+From the-advocate a6656ba8 and ports d02e28a2, with the converter
+printing each map's sprite palettes where its pictures fail for want of
+them (a throwaway `eprintln!`, not committed).
+
+#### Map 45's seven character palettes
+
+The battle animation's box takes the eighth. Free entries of the fifteen,
+and the colour nearest to the "REC"'s (128, 0, 0) —(16, 0, 0) at 15 bits—,
+measured as the most any channel differs (`far` in `pictures.rs`):
+
+| palette | free | nearest to (16, 0, 0) | distance |
+|---|---|---|---|
+| 0, the leaders' | 0 | (7, 7, 7) | 9 |
+| 1 | 0 | (8, 8, 8) | 8 |
+| 2 | 0 | (15, 5, 1) | 5 |
+| 3 | 0 | (12, 2, 1) | 4 |
+| 4 | 1 | (10, 6, 1) | 6 |
+| 5 | 13 | (31, 0, 0) | 15 |
+| 6 | 12 | (6, 6, 7) | 10 |
+
+So no palette holds the red within `NEAR` (2): it goes in a free entry
+of 4, 5 or 6, as long as that one is not the Director's, which event 1
+flashes six times (`FlashSprite` on event 2).
+
+#### What else map 45 does, which decides how
+
+Event 1's scene ends with `TintScreen (40, 40, 30, 70)`: dark and
+desaturated, while the "REC" blinks over it. RM2k 2000 does not tone a
+picture with the screen (easyrpg's `ShowParams::flags` for 2000 are
+`1 | 32 | 64`, no `affected_by_tint`), so the "REC" stays (128, 0, 0)
+there. A character's palette is tinted with the screen —`apply_tint`—, so
+a picture that only moved its colours into one would come out (41, 5, 5)
+or so, almost unseen. **The lent entries have to be written untinted over
+the tint**, as the timer's digits already are (`upload_timer_pal`):
+`pic_lent_raw`, from `apply_tint_b`, writes them from ROM into
+`cgram_shadow` after the tint, which also lets a `FlashScreen` flash them
+as RM2k flashes a picture. Hence only free entries, never one a character
+uses even of the same colour: written untinted, the character would lose
+its tint there.
+
+The "REC" is shown at zoom 50, transparency 0: it is not mixed, so a
+character's palette under 4 draws it as RM2k does.
+
+#### Across the ports
+
+64 "need N more" warnings in the ten `release` logs: Vampires Dawn 36,
+The Way 7, Zounds 6, Sunset Over Imdahl 5, El Dorado 4, A Blurred Line 3
+(maps 32 twice, 45, 207), Desert Nightmare, Dooms 2 and Frozen World one
+each, The Book of Three none. Most of Vampires Dawn's are the five
+`Valnar` portraits on maps whose seventh palette has 12 free entries. How
+many come back is what the build says with the lending in: it is
+counted there, on the branch's build, below.
