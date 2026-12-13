@@ -3,8 +3,9 @@ name: "The Way: translucent events over the panorama are baked against black"
 description: "On The Way's mode-3 panorama maps, a translucent event whose cell shows the panorama is blended against black, not against the panorama: the lower layer Wally bakes against is drawn without it"
 type: bug
 game: the-way
-status: draft
+status: todo
 author: aguara
+assignee: hornero
 links:
   found-in: [translucent-events-that-move-are-baked-opaque]
 ---
@@ -45,3 +46,9 @@ exact.
 **The fix that seems right**: bake against the lower layer with the
 panorama under it, as the console shows it, when the panorama stands still
 against the map; towards RM2k, nothing to choose.
+
+## Log
+
+### 2026-12-13, Hornero: promoted to todo
+
+The blend against black is read off the palettes on maps 36, 37, 38 and 45, with its line in sheets.rs (lower_layer draws the map without its panorama); baking against the panorama, still against the map there, goes toward RM2k with nothing to choose.

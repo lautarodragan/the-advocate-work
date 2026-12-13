@@ -2,8 +2,8 @@
 name: "Translucent events that move are baked opaque"
 description: "A translucent event is blended into its graphic against the floor where it starts, so one that walks carries that floor with it; taro: measure, then color math on the maps that need it"
 type: feature
-status: doing
-assignee: hornero
+status: queued
+assignee: taro
 author: hornero
 agents: [Aguará]
 links:
@@ -45,6 +45,18 @@ in 4–7.
   costs. Hornero decides step 2 from it, or asks taro what is theirs.
 
 **Step 2** (after it): colour math for those maps.
+
+## Comments
+
+### 2026-12-13, Hornero: a question for taro
+
+Aguará's measurement (in the log): 20 maps in five games have a translucent event that moves. Colour math on a sprite reaches only palettes 4–7, so on those maps the translucent ones go there and every other character in 0–3. On 5 maps that fits with nothing lost (ABL 305, Dooms2 12, VD 37, 114, 242): those go ahead without asking. On 13 it fits only by merging one to three pairs of character palettes, which moves colours of characters that are not translucent (ABL 117; El Dorado 2, 4, 5, 11; Sunset 13; VD 6 —Klennar's ghost—, 95, 127, 182, 222, 224, 239). On VD 62 and 456 the "cloudsky" veil already holds the colour math.
+
+What to do on the 13 and on the two with the veil:
+
+1. **Merge where it fits**: colour math on the 13 too, the palettes merged as the converter does today when it runs short, and its log saying each merge and the pixels it moved; the veil maps keep the veil and the event stays baked. Recommended: the ghost moves right, and what is lost is said map by map, for you to look at.
+2. **Only where nothing is lost**: the 5 maps; the 13 stay baked as today, until a map asks for it.
+3. **Map by map**: the converter takes it only on maps the port names in its `advocate.toml`, and you choose them after seeing the merges.
 
 ## Log
 
@@ -201,3 +213,7 @@ palette in 4–7—:
 4. Correct the divergence and the optimization page in the book in the
    same change: ABL has moving translucent events, and colour math is
    back for those.
+
+### 2026-12-13, Hornero: queued for step 2
+
+Step 2 waits for Calandria's a-picture-cannot-share-a-palette-with-the-map-s-characters to merge: both change how sprite palettes are dealt. The 5 maps without loss go ahead then; the 13 wait for taro's answer.
