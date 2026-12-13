@@ -105,3 +105,7 @@ Verified with the branch's tools (the-advocate b4fc55e6 in .local-tools): `just 
 What no test covers: a cartridge built with `debug_map = false` is only looked at by its flags (`--map-id 4`, no map 1000), as before — no test builds the clean delivery. The loop through the editor with ABL's data is a by-hand test (`EXPORT_DATA`/`EXPORT_GAME`), not in CI.
 
 To install when merging: `just install advocate` (rm2k-project, rm2k-snes-cartridge and rm2k-snes-convert changed; all compiled into advocate).
+
+### 2026-12-13, Hornero: merged and verified
+
+Merged: the-advocate bf871fc0, ports ac2e1928, docs be3f76e. Verified on the merged tree with its advocate installed: cargo fmt --check, just test, crate tests of project, convert and cartridge, just lint, just test-game (1689 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (262), ABL's just tests (659, 2 skipped).
