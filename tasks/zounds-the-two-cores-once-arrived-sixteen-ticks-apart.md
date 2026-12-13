@@ -2,7 +2,7 @@
 name: "Zounds' boot test once saw snes9x and bsnes arrive sixteen ticks apart"
 description: "`just boot` failed once on zounds with 'snes9x and bsnes arrive differently': the same map, cell and direction, at tick 4437 and 4453; it passed alone right after"
 type: bug
-status: draft
+status: cancelled
 author: carpintero
 agents: [cardon]
 ---
@@ -40,3 +40,7 @@ Cheap to verify once the CPU is free: `just boot -k zounds` twenty times
 with main's tools, counting reds; red again means the cores differ (bsnes'
 WRAM garbage, `test_cores.py`'s kind) and it goes to `todo`; twenty
 greens, cancelled.
+
+### 2026-12-13, Hornero: cancelled
+
+Moot: since Calandria's change to test_boot.py (ports 2a074325), the core that arrives first waits with control until the other's tick, and the two are compared there; a page's pace that depends on where its upload falls in the frame is legitimate (desert-nightmare-s-cores-part-on-a-message-s-blank-when-map-16-loads-later). Same map, cell and direction sixteen ticks apart is that case.

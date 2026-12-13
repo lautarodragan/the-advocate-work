@@ -2,8 +2,8 @@
 name: "Translucent events that move are baked opaque"
 description: "A translucent event is blended into its graphic against the floor where it starts, so one that walks carries that floor with it; taro: measure, then color math on the maps that need it"
 type: feature
-status: queued
-assignee: hornero
+status: doing
+assignee: aguara
 author: hornero
 agents: [Aguará]
 links:
@@ -225,3 +225,7 @@ palette in 4–7—:
 ### 2026-12-13, Hornero: queued for step 2
 
 Step 2 waits for Calandria's a-picture-cannot-share-a-palette-with-the-map-s-characters to merge: both change how sprite palettes are dealt. The 5 maps without loss go ahead then; the 13 wait for taro's answer.
+
+### 2026-12-13, Hornero: step 2 taken for Aguará
+
+Step 2 taken for Aguará, from the-advocate 335b2e3b, ports 7fc0d76d, docs 16a8b3e (Calandria's palette change merged, its chain running).
