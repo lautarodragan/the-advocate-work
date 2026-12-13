@@ -369,8 +369,9 @@ here rather than mounted from the host. Besides the four repos:
                    unzipped, for Wine; `zounds/`, the clone of taro's
                    repository that is Zounds' `GAME_DIR`
     ~/assets/      `rtp.zip`, Don Miguel's RTP —`rtp/` unzipped—;
-                   `rtpe/`, the extended RTP; `soundfonts/`; `msu/`, the
-                   replacements for the MSU-1 tracks; `easyrpg-rtp.zip`,
+                   `rtpe/`, the extended RTP; `soundfonts/`; `msu/`,
+                   `Gaden.mp3`, a rip no port reads since 2026-12-12;
+                   `easyrpg-rtp.zip`,
                    EasyRPG's free RTP (CC BY 4.0), with `easyrpg-rtp/`
                    unzipped —RM2k's English RTP's names—
     ~/ref/         what was cloned to read or build from: liblcf,
@@ -379,12 +380,14 @@ here rather than mounted from the host. Besides the four repos:
     ~/wine/        the original ABL running with Wine: `~/wine/abl/LEEME.txt`
     ~/scratch/     the temporary files, each agent in `<name>/`
 
-**The games and the RTP are in the ports repo, and are not touched**:
-each port's `<port>.zip` in its directory and `rtp.zip` at the root,
-which `GAME_DIR` and `RTP_DIR` point to unless they are set (taro's,
-2026-12-12: a clone builds, and a CI could; the repo is private, which is
-what allows it). The same bytes as `~/juegos` and `~/assets`, which stay
-for Wine. Zounds is the exception, a clone of its own repository. A change to a game is edited in its port's `data/` —maps, database,
+**The games, the RTP and the SoundFont are in the ports repo, and are
+not touched**: each port's `<port>.zip` in its directory, and `rtp.zip`
+and `microsoft-gs-wavetable.sf2` at the root, which `GAME_DIR`, `RTP_DIR`
+and `SOUNDFONT` point to unless they are set (taro's, 2026-12-12: a clone
+builds, and a CI could; the repo is private, which is what allows it).
+The same bytes as `~/juegos` and `~/assets`, which stay for Wine and for
+the-advocate's crate tests. No port replaces a song's MSU-1 track with a
+recording: every track is rendered from its MIDI (taro's, 2026-12-12). Zounds is the exception, a clone of its own repository. A change to a game is edited in its port's `data/` —maps, database,
 images— and committed, its why in that `data/README.md`; `just dump`
 brings the game back and `git diff` shows the port's edits (taro's,
 2026-12-12: no patches beside it, no transformations in the `.toml`). A copy retouched to measure something is unzipped
@@ -392,11 +395,11 @@ into `~/scratch/<name>/` and passed in `GAME_DIR`; neither the `.zip`
 in the ports nor `~/juegos` is ever edited. What taro wants looked at they leave in `/shared`.
 
 **The tools know no value of this machine**: they reach `~` and `/shared`
-through flags —`--game-dir`, `--rtp-dir`, `--soundfont`, `--replacements`,
-`--shared`, `--cache`—, set by `machine.just`, at the root of the ports,
-which each game's `justfile` imports and which exports `SOUNDFONT`,
-`SHARED` and `CACHE` with this machine's values, and `RTP_DIR` with the
-repo's `rtp.zip`; each game adds its `GAME_DIR`, its `.zip` beside it
+through flags —`--game-dir`, `--rtp-dir`, `--soundfont`, `--shared`,
+`--cache`—, set by `machine.just`, at the root of the ports, which each
+game's `justfile` imports and which exports `SHARED` and `CACHE` with
+this machine's values, and `RTP_DIR` and `SOUNDFONT` with the repo's
+`rtp.zip` and SoundFont; each game adds its `GAME_DIR`, its `.zip` beside it
 —Zounds', from `GAMES`—. If the environment changes, it changes there.
 
 **`liblcf`, in `~/ref`, is where Ditto's schema comes from** —and with it
