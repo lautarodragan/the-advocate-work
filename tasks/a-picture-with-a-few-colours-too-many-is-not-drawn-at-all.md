@@ -2,8 +2,7 @@
 name: "A picture with a few colours too many is not drawn at all"
 description: "When a map's sprite palettes leave a picture one palette short, Wally drops the picture whole instead of giving up a few of its colours: Vampires Dawn's map 88 runs 46 seconds of fading red words over a screen with nothing on it"
 type: bug
-status: draft
-assignee: taro
+status: todo
 author: hornero
 agents: [Hornero]
 links:
@@ -74,4 +73,16 @@ I recommend **1**, with a cap measured on the ports. It is the one that
 reaches map 88. Before choosing the cap, it would show the merged
 portraits side by side with the originals.
 
+### 2026-12-13, taro: 1
+
+> Vamos con la 1.
+
+### 2026-12-13, Hornero: noted
+
+Option 1, fewer colours, with a cap measured on the ports. In todo until it is launched.
+
 ## Log
+
+### 2026-12-13, hornero: To todo
+
+promoted by Hornero: taro chose 1 (fewer colours, with a measured cap).
