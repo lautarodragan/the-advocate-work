@@ -157,3 +157,7 @@ wrote is now only Ditto's corpus tests', by hand.
 ### 2026-12-12, Mulita: to install when merging
 
 For the three import tasks, when merging `mulita-import`: `just install advocate`, from the-advocate; nothing else reaches a binary. Ports and docs branches are also `mulita-import`.
+
+### 2026-12-12, Hornero: merged and verified
+
+Merged: the-advocate a6656ba8, ports 6afb7b34, docs 8375821. Verified on the merged tree with its advocate installed: cargo fmt --check, just test, crate tests of ditto, project and advocate, just lint, just test-game (1689 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (262), ABL's just tests (659, 2 skipped).
