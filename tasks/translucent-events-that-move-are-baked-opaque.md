@@ -2,10 +2,12 @@
 name: "Translucent events that move are baked opaque"
 description: "A translucent event is blended into its graphic against the floor where it starts, so one that walks carries that floor with it; taro: measure, then color math on the maps that need it"
 type: feature
-status: doing
-assignee: aguara
+status: queued
+assignee: hornero
 author: hornero
 agents: [Aguará]
+links:
+  found: [the-way-translucent-events-over-the-panorama-are-baked-against-black]
 ---
 
 Vampires Dawn's map 6, "Klennar", event 121 at (18, 24): page 1 is
@@ -44,8 +46,182 @@ in 4–7.
 
 **Step 2** (after it): colour math for those maps.
 
+## Comments
+
+### 2026-12-13, Hornero: a question for taro
+
+Aguará's measurement (in the log): 20 maps in five games have a translucent event that moves. Colour math on a sprite reaches only palettes 4–7, so on those maps the translucent ones go there and every other character in 0–3. On 5 maps that fits with nothing lost (ABL 305, Dooms2 12, VD 37, 114, 242): those go ahead without asking. On 13 it fits only by merging one to three pairs of character palettes, which moves colours of characters that are not translucent (ABL 117; El Dorado 2, 4, 5, 11; Sunset 13; VD 6 —Klennar's ghost—, 95, 127, 182, 222, 224, 239). On VD 62 and 456 the "cloudsky" veil already holds the colour math.
+
+What to do on the 13 and on the two with the veil:
+
+1. **Merge where it fits**: colour math on the 13 too, the palettes merged as the converter does today when it runs short, and its log saying each merge and the pixels it moved; the veil maps keep the veil and the event stays baked. Recommended: the ghost moves right, and what is lost is said map by map, for you to look at.
+2. **Only where nothing is lost**: the 5 maps; the 13 stay baked as today, until a map asks for it.
+3. **Map by map**: the converter takes it only on maps the port names in its `advocate.toml`, and you choose them after seeing the merges.
+
+### 2026-12-13, taro: an answer: (1)
+
+> (1)
+
+### 2026-12-13, Hornero: answer to taro
+
+Option 1, then: colour math on the 20 maps, the 13 merging palettes with the converter's log saying each merge; VD 62 and 456 keep their veil and the event stays baked. Step 2 still waits for Calandria's palette change to merge.
+
 ## Log
 
 ### 2026-12-13, Hornero: opened and taken for Aguará
 
 Taken for Aguará, step 1 (the measurement) only; from the-advocate a6656ba8, ports d02e28a2.
+
+### 2026-12-13, Aguará: step 1, the measurement: 20 maps, 5 fit as they are
+
+Measured on the-advocate `a6656ba8` and the ports `d02e28a2`, read only:
+each port's `data/`, the `build/release/converter.log` of the 2026-12-12
+builds, and the Wally answers those builds left in the conversion cache
+(`map.json`: which palette each graphic got). The throwaway scripts are in
+`~/scratch/aguara/translucent/scripts/`. Nothing was built.
+
+#### What was looked for
+
+Across the ten ports, 1,991 translucent pages on 202 maps. A page counts
+when its baked blend goes wrong: it walks (`move_type`, a route of its own
+with steps or jumps), a `MoveEvent` steps it, `ChangeEventLocation` or
+`TradeEventLocations` moves it to another cell, or what is behind it
+moves —an animated tile under its cell or the one above it, or a
+panorama that moves against the map—. Left out, with why:
+
+* **A moving event behind or under it** (about 100 pages, most of them
+  Vampires Dawn's map 95 water and Sunset's above-the-hero ones): colour
+  math mixes an object with the background layers only, never with
+  another object, so the hero or an event behind is hidden by the
+  translucent one just as it is baked. Colour math does not help there.
+* **`FlashSprite` alone** (Dooms 2, map 12 event 7, map 20 event 3): the
+  flash goes over the baked colours, still drawn in place.
+* **Only a route's 40/41** (Vampires Dawn's lights on 4, 27 and 142;
+  Sunset's portal on 15): it does not move them; it is
+  [A route's transparency is all or nothing](https://github.com/lautarodragan/the-advocate-docs/blob/main/src/divergences/a-routes-transparency-is-all-or-nothing.md).
+* **The Way's common events 21, 29, 37–47 and 74**, which move "event 3"
+  and "event 23" of whatever map: they are called on maps 12, 16, 25, 38
+  and 46, where those events are not translucent.
+* **Panoramas that stand still against the map**: Sunset's and Desert
+  Nightmare's painted ones, The Way's eleven of the map's own size. There
+  the bake would be exact; on The Way it is against black instead, a
+  separate bug, draft
+  [`the-way-translucent-events-over-the-panorama-are-baked-against-black`](the-way-translucent-events-over-the-panorama-are-baked-against-black.md).
+* A page whose other page is the one moved is counted: which page is up
+  when the `MoveEvent` runs was not followed.
+
+#### The table
+
+Per map: the pages that need colour math; how many sprite palettes the
+map uses (of 8, or 7 with the battle animation's box); the palettes of
+the pages that need it (**M**) and how many palettes hold something else
+—the hero, opaque characters, still baked ones, actors, route graphics—
+without an M graphic (**R**, which has to fit 0–3); the extras; and the
+other colour math the map has.
+
+| map | pages that need it, why | palettes | M | R | extras | other colour math |
+|---|---|---|---|---|---|---|
+| ABL 117 | 23 `emily`, a `MoveEvent` steps it | 7 | 5 | 5 | rain lent 6 | none |
+| ABL 305 | 1 `Future1` (below), 2 `BLAgents`, `MoveEvent` | 5 | 1, 2 | 2 | rain lent 4 | none |
+| Dooms 2, 12 | 3 `dying`/`chara6gold`, `MoveEvent` (and flashes) | 7 | 1 | 4 | box 7 | none |
+| El Dorado 2 | 3 `Tiere`, `MoveEvent` and `ChangeEventLocation`, over water; 24, `ChangeEventLocation` | 7 | 1, 2 | 5 | box 7, timer lent 1 | pictures not drawn |
+| El Dorado 4 | 38 `Tiere`, `ChangeEventLocation` | 8 | 4 | 7 | timer lent 7; no box: no room | pictures not drawn |
+| El Dorado 5 | 10, 11, 22, 23 `Tiere` 5, own route on page 2, over animated water (2000, 2400), 40/41 | 7 | 4, 6 | 5 | box 7, timer lent 5 | pictures not drawn |
+| El Dorado 11 | 27 `Gold`, `ChangeEventLocation` (pages 2–4) | 7 | 5 | 6 | box 7 | pictures not drawn |
+| Sunset 13 | 20, 22 `ImdahlCharacters1` 5, own route | 7 | 6 | 6 | box 7, rain lent 1 | panorama painted; the WinterMist veil already left out |
+| VD 6 and 239 | 121 `Extra2` 2, walks toward the hero (taro's report); 36 `Extra2`, `MoveEvent` | 7 | 4, 5 / 3, 5 | 5 | box 7, rain lent | pictures not drawn |
+| VD 62 and 456 | 2 `Extra2` (page 2 of 5), `MoveEvent` | 4 / 5 (from the log) | no answer cached | – | box 4 / 5 | **veil** "cloudsky" in BG2 at half |
+| VD 95 | fish 233–235 `fishes2`, random walk; 242, 248, `MoveEvent` | 8 | 2–6 | 3 | rain lent 7; no box: no room | none (the decorative water is dithered) |
+| VD 114 | 2, 21 `modified2`, `MoveEvent` | 5 | 1 | 3 | rain lent 4 | none |
+| VD 182 | 97 `Extra2`, `MoveEvent` | 7 | 3 | 5 | box 7 | pictures not drawn |
+| VD 242 | 6 `Asgarposen` (page 2), `MoveEvent` and flash, over a panorama that moves (mode 3, 640x480 on 1600x1600) | 6 | 3 | 4 | box 6, rain lent 5 | panorama in mode 3 |
+| VD 37 | 5, 6 `Torch`, still, over animated tile 3046 | 7 | 4 | 6 (4 if its other still torches go to 4–7 too) | rain lent 5 | none |
+| VD 127, 222, 224 | 12 `Torch`, still, over animated tile 3146 | 8 / 7 / 7 | 7 / 6 / 6 | 7 / 6 / 6 | box 7 on 222, 224 | none |
+
+R counts what is in those palettes today, packed together with the M
+graphics where they share one; unbaked, an M graphic is one graphic per
+CharSet instead of one per cell, so M can only shrink. 20 maps in five
+games; Book of Three, Desert Nightmare, Frozen World and Zounds have none,
+and The Way none once its common events are read.
+
+**ABL has them**, against what the divergence says ("In this game there
+are none"): on 305 a `MoveEvent` steps both translucent events, and on 117
+Emily's.
+
+#### Which fit as they are
+
+* **Fit with nothing lost (5)**: ABL 305, Dooms 2 12, VD 114, VD 242, and
+  VD 37 if all its torches go to 4–7 (R is then 0–3). VD 62 and 456 fit
+  by their count (no answer cached to split it), but have the veil,
+  below.
+* **R is 5 (7 maps)**: ABL 117, El Dorado 2 and 5, VD 6, 239, 182, and
+  VD 95 (R 3, but five palettes mix M with the rest; it needs repacking,
+  likely fits). One pair of palettes joined.
+* **R is 6 or 7 (6 maps)**: El Dorado 4 and 11, Sunset 13, VD 127, 222,
+  224. Two or three pairs joined.
+
+#### The collisions, and what each costs
+
+The colour math sprites need is **already in the runtime**: a translucent
+picture (`pic_blend` in `picture.s`) and the hero's feet in a bush
+(`bush_blend` in `terrain_steps.s`) both set `CGWSEL=$02`, `CGADSUB=$50`
+(add, halved, on the objects) and `TS=$03` (the map's two layers), on
+every vblank of the map. A translucent event wants exactly that, so it is
+one more reason to set it, in the same place: no new register mode.
+
+* **Every object in palettes 4–7 is mixed while it is on.** That is the
+  palette split itself, the table above. Costs colours on the 13 maps where
+  R is over 4: the converter's existing join —"the pair of theirs that
+  loses least becomes one"— on the opaque side, logged with what it lost.
+* **The battle animation's box**: its palette is the next free one,
+  usually 7 or 6, in 4–7, so an animation on those maps would show at
+  half. Cheapest: no colour math while an animation plays (a check in
+  the same vblank routine); or the box in 0–3, one more opaque palette. On
+  13 of the 20 maps.
+* **The veil** (`veil.s`) takes the colour math with its own `TM`/`TS`/
+  `CGADSUB`, and `pic_blend` yields to it already. VD 62 and 456: there
+  the event can only stay baked, or the veil goes. Two maps, both the same
+  scene.
+* **Pictures and the bush**: same mode, they mix together. They compete
+  for 4–7: the pictures take palettes from the top, and `bush_slot` looks
+  for a free one in 4–7 past the timer, the rain and the gold window. Where
+  these maps have pictures, they are not drawn today anyway.
+* **The BG3 shades** (`SHADE_MATH`, add halved on BG1, BG2 and the
+  backdrop with BG3 on the subscreen): a different mode, but none of the
+  20 maps has shades.
+* **Panoramas**: in mode 3 the panorama is BG2 (`pano.s`), which
+  `TS=$03` puts on the subscreen, so VD 242's moving panorama shows through the
+  event right —better than any bake—. `pano_mode3` turns the math off for
+  screens over the map and the next vblank puts it back.
+* **The battle fade and the game over** turn it off and reset it: they
+  are screens of their own.
+* **What colour math cannot do, here as baked**: the hero or an event
+  behind does not show through; and it is 50 %, where RM2k is 160/255:
+  the moving event is a little fainter than RM2k's, the still ones stay
+  exact baked.
+
+#### Recommendation for step 2
+
+Colour math only for the pages that need it, decided by the converter
+per map; every other translucent page stays baked —exact, and costs no
+palette in 4–7—:
+
+1. The converter marks the pages of the table and leaves them unbaked, in
+   palettes 4–7, the rest in 0–3; the map gets a flag the runtime reads in
+   `pic_blend`'s fallback, beside `bush_blend`, to set the same three
+   registers while one of them is drawn. No colour math while a battle
+   animation plays.
+2. **First the five maps that fit with nothing lost** (ABL 305, Dooms 2 12,
+   VD 114, VD 242, and VD 37 with all its torches), plus VD 6/239 if
+   taro's ghost is the point: that one needs one join.
+3. **Ask taro** about the 13 where the opaque side needs one to three
+   joins —the converter's log says the colours and pixels each one costs;
+   step 2 can print them before deciding— and about VD 62/456, where the
+   veil wins.
+4. Correct the divergence and the optimization page in the book in the
+   same change: ABL has moving translucent events, and colour math is
+   back for those.
+
+### 2026-12-13, Hornero: queued for step 2
+
+Step 2 waits for Calandria's a-picture-cannot-share-a-palette-with-the-map-s-characters to merge: both change how sprite palettes are dealt. The 5 maps without loss go ahead then; the 13 wait for taro's answer.
