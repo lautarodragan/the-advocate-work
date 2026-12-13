@@ -3,7 +3,7 @@ name: "Translucent events that move are baked opaque"
 description: "A translucent event is blended into its graphic against the floor where it starts, so one that walks carries that floor with it; taro: measure, then color math on the maps that need it"
 type: feature
 status: queued
-assignee: taro
+assignee: hornero
 author: hornero
 agents: [Aguará]
 links:
@@ -57,6 +57,10 @@ What to do on the 13 and on the two with the veil:
 1. **Merge where it fits**: colour math on the 13 too, the palettes merged as the converter does today when it runs short, and its log saying each merge and the pixels it moved; the veil maps keep the veil and the event stays baked. Recommended: the ghost moves right, and what is lost is said map by map, for you to look at.
 2. **Only where nothing is lost**: the 5 maps; the 13 stay baked as today, until a map asks for it.
 3. **Map by map**: the converter takes it only on maps the port names in its `advocate.toml`, and you choose them after seeing the merges.
+
+### 2026-12-13, taro: an answer: (1)
+
+> (1)
 
 ## Log
 
