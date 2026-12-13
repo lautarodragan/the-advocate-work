@@ -6,6 +6,8 @@ status: testing
 assignee: taro
 author: hornero
 agents: [Hurón]
+links:
+  relates: [the-debug-screen-shows-the-hero-s-position]
 ---
 
 taro, on 2026-12-13:
