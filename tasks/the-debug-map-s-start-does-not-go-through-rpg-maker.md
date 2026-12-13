@@ -57,6 +57,14 @@ What to do with the debug map's `start` on the way through RPG Maker:
 Recommendation: 1. It is one line in one map, export already warns, and
 the other two cost a written reason or a principle for it.
 
+### 2026-12-12, taro: a comment
+
+> rm2k already have a “starting position”. are we using out own not to touch the game’s own, so the release build stays the same? if so, I’m inclined to use a new field in advocate.toml as suggested (b), which, at build time, simply moves the regular starting position.
+>
+> We shouldn’t store anything special anywhere else for this. 
+>
+> For now, we can ignore it. We can figure out how to handle advocate export for debug and release builds differently, in the future.
+
 ## Log
 
 ### 2026-12-12, Mulita: opened
