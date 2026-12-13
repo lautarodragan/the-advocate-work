@@ -73,3 +73,7 @@ the test game is 100 cells wide), and the seeks' time on the FX Pak or in
 Mednafen, which no test measures.
 
 To install when merging: `advocate`. No change in the ports.
+
+### 2026-12-13, Hornero: Merged and verified
+
+Merged into main with the others (dc713653) and verified on the merged tree: fmt, `just test`, crate tests (convert, wally, events), lint, `just test-game`, the ports' `just build` and `just boot`, ABL's `just tests`: all green. Delivered to /shared/builds/.

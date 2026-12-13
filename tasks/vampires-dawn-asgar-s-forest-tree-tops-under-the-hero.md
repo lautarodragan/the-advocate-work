@@ -162,3 +162,7 @@ tightest bank the same.
 ### 2026-12-13, Aguará: verified
 
 On `aguara-forest` (the-advocate `3f1dbde1`, the ports `7d717e32` with its tools): `cargo fmt --all --check`, `just test` (31 passed), `just test-game` (1700 passed, 53 skipped, 1 xfailed), `just lint`, the ports' `just build` and `just boot` (264 passed), ABL's `just tests` (659 passed, 2 skipped), all green. `abl.sfc` byte for byte the same as main's but for the build id. No test of the suite looks at map 91 or 166: what the fix changes there is seen only in the captures and Wally's test.
+
+### 2026-12-13, Hornero: Merged and verified
+
+Merged into main with the others (dc713653) and verified on the merged tree: fmt, `just test`, crate tests (convert, wally, events), lint, `just test-game`, the ports' `just build` and `just boot`, ABL's `just tests`: all green. Delivered to /shared/builds/.

@@ -104,3 +104,7 @@ Then main merged into `cardon-morning` (2b81a0b2: Aguará's leaves above the her
 **What no suite runs**: the level question on an actor with no experience slot (the high byte's starting level): every actor of the test game has one. Vampires Dawn's morning scene itself is not a test of the ports' suite: it was run with the scratch script, both paths, snes9x and bsnes for the wolves.
 
 To install when merging: `advocate` (the events compiler and the runtime).
+
+### 2026-12-13, Hornero: Merged and verified
+
+Merged into main with the others (dc713653) and verified on the merged tree: fmt, `just test`, crate tests (convert, wally, events), lint, `just test-game`, the ports' `just build` and `just boot`, ABL's `just tests`: all green. Delivered to /shared/builds/.
