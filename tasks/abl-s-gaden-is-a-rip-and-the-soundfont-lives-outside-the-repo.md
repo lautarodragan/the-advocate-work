@@ -68,3 +68,7 @@ The new track for taro to listen to: `/shared/audio/2026-12-12-gaden-rendered/`.
 On ports `020f90d3` with the global tools (installed from the-advocate before a6656ba8, which builds the same ROMs): ABL's `just tests` 659 passed and 2 skipped; the root's `just build` and `just boot` 262 passed. No golden changed: the suite plays through the SPC700, which the replacement never reached. `abl.sfc` sha256 `a964d511…55aa55`.
 
 Not covered by any suite: the sound of the new `abl-72.pcm` itself (no test listens to a track); that is what `/shared/audio/2026-12-12-gaden-rendered/` is for. Nothing to install when merging: no tool changed. `main` had not moved in the ports or the docs; nothing to merge.
+
+### 2026-12-12, Hornero: merged and verified
+
+Merged: ports d02e28a2, docs 374e00b. Verified on the merged tree: the ports' just build, just boot (262), ABL's just tests (659, 2 skipped); build/advocate.json reads the SoundFont from the repo.
