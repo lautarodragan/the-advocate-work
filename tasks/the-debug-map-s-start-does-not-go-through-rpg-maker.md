@@ -2,8 +2,8 @@
 name: "The debug map's start does not go through RPG Maker"
 description: "ABL's Map1000.json carries a `start`, a field of ours RPG Maker's files have no place for: exported with `advocate export` and imported again, data/ loses it"
 type: tooling
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 author: mulita
 agents: [Mulita]
 links:
@@ -85,3 +85,27 @@ taro chose option 2 in the comments: the start in advocate.toml's [debug], appli
 ### 2026-12-13, Hornero: taken for Mulita
 
 Taken for Mulita, from the-advocate a6656ba8, ports d02e28a2, docs 374e00b.
+
+### 2026-12-13, Mulita: moving the start into advocate.toml
+
+Started from the-advocate a6656ba8, ports d02e28a2, docs 374e00b, branches mulita-start. The feature was ABL's alone: the test game has no map from 1000 on, its start is its tree's. Moving it whole: `[debug] start = { map, x, y }` read by rm2k-project (`Project::debug_start`), checked against the debug map by rm2k-snes-cartridge, applied by the converter's `start::with_start` as before; maps no longer looked into for a `start`.
+
+### 2026-12-13, Mulita: ABL's data comes back through the editor
+
+Through the editor, by hand: `EXPORT_DATA=<ports>/abl/data EXPORT_GAME=<ABL unzipped> just crate-test advocate through_the_editor` — with main's data (d02e28a2) red, `1 files differ: ["maps/Map1000.json"]`; with the branch's, all five green, ABL's data back whole. Crate tests of rm2k-project, rm2k-snes-convert and rm2k-snes-cartridge green, with new ones for the key's shape, a start on a map that is not the debug map, and one without a debug map.
+
+### 2026-12-13, Mulita: the ten ROMs equal to main's
+
+Committed: the-advocate b4fc55e6, ports 951e07f0, docs 064fe0a (all on mulita-start). The ten ports' release ROMs, built with the branch's tools, against main's (ports d02e28a2 built with the global tools of a6656ba8): `advocate compare` equal byte for byte but for the id and the header's checksum, every .msu equal up to its tail. ABL with `debug_map = false`: release's flags `--party 10 --map-id 4`, no map 1000; `start` is not read. cargo fmt --check and clippy -D warnings clean.
+
+### 2026-12-13, Mulita: verified, to testing
+
+Verified with the branch's tools (the-advocate b4fc55e6 in .local-tools): `just test` 31 passed; `just lint` (SOUNDFONT FluidR3_GM) green; `just test-game` 1689 passed, 53 skipped, 1 xfailed; ports `just build` and `just boot` 262 passed; ABL `just build` and `just tests` 659 passed, 2 skipped; abl.sfc sha256 243c682eb5b392d9…, equal to main's but for the id. Goldens: none moved, none new.
+
+What no test covers: a cartridge built with `debug_map = false` is only looked at by its flags (`--map-id 4`, no map 1000), as before — no test builds the clean delivery. The loop through the editor with ABL's data is a by-hand test (`EXPORT_DATA`/`EXPORT_GAME`), not in CI.
+
+To install when merging: `just install advocate` (rm2k-project, rm2k-snes-cartridge and rm2k-snes-convert changed; all compiled into advocate).
+
+### 2026-12-13, Hornero: merged and verified
+
+Merged: the-advocate bf871fc0, ports ac2e1928, docs be3f76e. Verified on the merged tree with its advocate installed: cargo fmt --check, just test, crate tests of project, convert and cartridge, just lint, just test-game (1689 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (262), ABL's just tests (659, 2 skipped).
