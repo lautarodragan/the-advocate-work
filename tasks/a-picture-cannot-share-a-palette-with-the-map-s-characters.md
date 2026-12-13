@@ -105,3 +105,50 @@ each, The Book of Three none. Most of Vampires Dawn's are the five
 `Valnar` portraits on maps whose seventh palette has 12 free entries. How
 many come back is what the build says with the lending in: it is
 counted there, on the branch's build, below.
+
+### 2026-12-13, Calandria: implemented: free entries of a character's palette, untinted
+
+On the-advocate `calandria-palettes`: 5d073e44 the tools and the
+runtime, 268a9521 the test game's map 86, c92f3d87 its golden, dfdd2ad9
+`test_no_game_names` letting it name People3. Docs: de4e06f.
+
+**How.** Wally puts a picture palette's colours in the free entries of
+one character palette (`lend_pictures` in `sprites/extras.rs`), only
+when the characters and the box leave the pictures too few whole ones,
+so no map that drew its pictures changes. Not lent: a number the map
+tones or draws half transparent (the scan writes the latter down now,
+`translucent`), a palette a tile of it shares with another (`lend_of`
+in the converter), the leaders' palettes, and any palette a
+`FlashSprite` or `ShowBattleAnimation` can flash (`flashed_palettes`).
+The runtime: `PIC_LENT` ($40) in the entry's palette byte keeps
+`pic_slot_palette` from writing over the character's palette, and
+`pic_lent_raw` (FAR4), at the end of `apply_tint_b`, writes the lent
+entries untinted from ROM, by a per-map mask in `pic_lent_table`, as
+`upload_timer_pal` does the timer. All of it under `.ifdef
+pic_lent_table`.
+
+**Measured.** ABL's map 45: "ABLrec" in palette 5's free entries, five
+colours, blinking (captures in `/shared/captures/2026-12-13-abl-rec/`).
+The test game's monitor (map 86): a red tally light stays (25,0,0) over
+`TintScreen (40,40,30,70)` while the pinwheel sharing its palette goes
+dark; with the tools from before, 0 red pixels. The same capture on
+snes9x and bsnes. The gallery's "REC" was not used there: scaled to the
+screen its blends make fifteen colours, more than any character palette
+leaves free.
+
+**Across the ports** (`advocate compare` of the ten `release` ROMs
+against `a6656ba8`/`d02e28a2`): eight equal byte for byte but for the
+id. A Blurred Line changes: map 45, and the runtime the table brings in.
+Desert Nightmare changes: its map cursor, "Kartencursor", is drawn now
+on maps 16, 44 and 180, where the map and a common event both show it
+and the converter said "the common events' pictures aren't drawn here".
+"Need N more" warnings: 64 before, 63 after (ABL's 45). The rest stay
+because the free entries are too few for the picture's colours (Vampires
+Dawn's portraits: 15 colours, 12 free), or the open palette is a flashed
+character's, or the picture is translucent (ABL's 207), or the map has
+eight character palettes and no box (ABL's 32, the hover tram, which the
+port draws into the map anyway).
+
+**Room.** Bank 1 has 1 byte left in the test game's `lint` cartridge
+(every flag), with the `PIC_LENT` check: `pic_lent_raw` went to FAR4 for
+that. ABL's `release`: bank 1, 666 B.
