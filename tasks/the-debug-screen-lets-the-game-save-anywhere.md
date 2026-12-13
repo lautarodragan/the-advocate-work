@@ -27,6 +27,20 @@ of a running event has to load back into the same event.
 
 Like the rest of the debug screen, it yields ROM room to the game.
 
+## Comments
+
+### 2026-12-13, taro: the shape
+
+> Ah, lo que yo tenía en mente es simplemente un toggle del save, pero seguir teniendo que usar el save normal, desde el menú.
+>
+> Es mucho más simple, pero, ahora que lo pienso, no sirve para juegos con menú custom, así que tu idea está mejor.
+>
+> Yo evitaría preocuparme por casos complejos y artificiales, aunque el rpg maker ya permite guardar en medio de un evento, y de hecho tuvimos que resolverlo para Vampires Dawn, así que tal vez no sea tan problemático.
+
+### 2026-12-13, Hornero: noted
+
+Taken as: the debug screen opens the save screen itself, so it works with custom menus, and also lifts the save ban. Saving inside an event reuses what Vampires Dawn already needed (RM2k's OpenSaveMenu from an event); no special effort goes into contrived cases.
+
 ## Log
 
 ### 2026-12-13, hornero: Queued
