@@ -2,10 +2,10 @@
 name: "Vampires Dawn: the morning scene in Valnar's room does not start"
 description: "An event on map 88 teleports to map 87 and goes on running there until it turns on switch 127; the AutoStart page that switch opens on map 87, event 27, never runs, and the hero walks free"
 type: bug
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Cardón]
-assignee: cardon
+assignee: taro
 ---
 
 Reported by taro on 2026-12-13, playing Vampires Dawn on the build
@@ -89,3 +89,18 @@ Vampires Dawn has 84 pages where this question was the only culprit; with the fi
 * taro's `.srm` (copied to the scratch): it holds **one** save, in the first slot's place ("File 1", Valnar L 1), and it loads on map 7, not in Valnar's room, with switches 121 to 127 off; slot 2 shows empty. From it, `go_to_map(88)` and the balcony path: the scene runs and ends (128 on) with that save's Valnar too.
 
 Captures: `/shared/captures/2026-12-13-valnar-morning-runs/`.
+
+### 2026-12-13, Cardón: Verified, and main merged
+
+On `cardon-morning` at 8e60bee9 (before merging main), with `.local-tools` from that worktree:
+
+* `cargo fmt --all --check`: clean. `just lint` (with `SOUNDFONT=…/FluidR3_GM.sf2`): exit 0, clippy and Goombario over every test-game cartridge.
+* `just test-game`: 1704 passed, 53 skipped, 1 xfailed (46 min).
+* Ports: `just build` (every game builds; Vampires Dawn still 0 free data banks, bank 1 with 39 B left) and `just boot`: 264 passed.
+* ABL's `just tests` with these tools on the PATH: 659 passed, 2 skipped; `abl.sfc` md5 3e28285bd63127c98aa2b6913a2c8f72.
+
+Then main merged into `cardon-morning` (2b81a0b2: Aguará's leaves above the hero, Wally only, no overlap), reinstalled, the test game rebuilt and `test_carried_autostart.py`, `test_refresh_with_autostart.py` and `test_conditional.py` run again: 10 passed. The ports' branch `cardon-morning` has no commits.
+
+**What no suite runs**: the level question on an actor with no experience slot (the high byte's starting level): every actor of the test game has one. Vampires Dawn's morning scene itself is not a test of the ports' suite: it was run with the scratch script, both paths, snes9x and bsnes for the wolves.
+
+To install when merging: `advocate` (the events compiler and the runtime).
