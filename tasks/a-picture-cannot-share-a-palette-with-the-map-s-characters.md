@@ -178,3 +178,16 @@ has the trace; it is what is left to decide before merging.
 To install: `advocate`. To look at: `/shared/captures/2026-12-13-abl-rec/`
 (map 45 with the "REC", and the arrival golden before and after). Not
 seen by eye: Desert Nightmare's cursor on maps 16, 44 and 180.
+
+### 2026-12-13, Calandria: Desert Nightmare's boot green; main merged again
+
+The draft `desert-nightmare-s-cores-part-on-a-message-s-blank-when-map-16-loads-later`
+is done: timing at the vblank-room gate, not WRAM garbage nor the
+runtime's fault, and `test_boot` now compares both cores on the same
+tick (ports 2a074325). `just boot`: 262 passed.
+
+Main merged again (the-advocate 6e06633f, the hub's Map0001.json
+regenerated; ports bdabd4d8; docs 583ee0b). On it, with `advocate`
+reinstalled: `cargo test -p rm2k-snes-events`, the test game's
+`picture_lent`, `party_state` and `test_hub`, and `just boot -k desert`
+(45 passed), green.
