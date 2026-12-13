@@ -79,3 +79,7 @@ On the merged branches (the-advocate `cardon-grab` 0d5f7141 over main bf871fc0, 
 Not covered: map 63's autostart, the other page slot 5 brought in, is not played by any test; its compiled bytes are the party form, which the unit test checks. Nor is what the scene looks or sounds like —its six effects left out of map 61's ARAM, the bite's animation—: that is for taro to play.
 
 To install when merging: `advocate` (the events compiler).
+
+### 2026-12-13, Hornero: merged and verified
+
+Merged: the-advocate bcd8f97a, ports 5339e343. Verified on the merged tree with its advocate installed: cargo fmt --check, just test, just crate-test events, just lint, just test-game (1692 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (264, the new Grab test among them), ABL's just tests (659, 2 skipped).
