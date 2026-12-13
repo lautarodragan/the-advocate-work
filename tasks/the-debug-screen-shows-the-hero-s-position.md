@@ -7,7 +7,7 @@ author: hornero
 agents: [Hornero, Hurón]
 assignee: taro
 links:
-  relates: [the-debug-screen-s-l-and-r-step-ten-ranges-not-a-section]
+  relates: [the-debug-screen-s-l-and-r-step-ten-ranges-not-a-section, the-debug-screen-lets-the-game-save-anywhere]
 ---
 
 Asked by taro on 2026-12-13:
