@@ -48,3 +48,13 @@ the carried event ends, as RM2k does, and check map 87 in Vampires Dawn.
 ### 2026-12-13, hornero: Taken for Cardón
 
 Taken for Cardón, from the-advocate eabf6343, ports 7d717e32, docs 14ec302. Test-game map for it: Map0090.
+
+### 2026-12-13, hornero: taro came by the escape branch
+
+> Yo elegí la otra opción — escapar. Fui al bosque, me encontraron los lobos, y aparecí nuevamente en el castillo.
+
+So the path was map 91 (Asgars Wald), events 27 and 29 to 33, page 1: collision pages on switch 126. Each one does Teleport to map 87 (3, 6), Wait 30, TintScreen, ControlSwitches 127 ON, end. It is the same shape as map 88: a carried event turns on map 87's AutoStart switch after the teleport. Cardón was told.
+
+### 2026-12-13, hornero: taro's save
+
+taro's save (slot 2, at the save stone in map 87, before the balcony) is in /shared/captures/2026-12-13-valnar-morning/, with its README. Cardón was told.
