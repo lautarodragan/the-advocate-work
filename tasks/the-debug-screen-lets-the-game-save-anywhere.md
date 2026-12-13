@@ -41,6 +41,14 @@ Like the rest of the debug screen, it yields ROM room to the game.
 
 Taken as: the debug screen opens the save screen itself, so it works with custom menus, and also lifts the save ban. Saving inside an event reuses what Vampires Dawn already needed (RM2k's OpenSaveMenu from an event); no special effort goes into contrived cases.
 
+### 2026-12-13, taro: what not to spend on
+
+> Para aclarar a qué me refiero con no invertir esfuerzo en casos rebuscados: no me preocupa que un feature del debug menu pueda romper el juego. No quiero que ocurra por bug, pero si garantizar que el debug menu nunca te pueda dejar en un estado inválido cuesta complejidad o código de runtime que compite con cosas del release build, entonces no lo vale. Si yo o alguien guarda en un momento que normalmente sería imposible, entonces yo ya espero estar tomando ese riesgo.
+
+### 2026-12-13, Hornero: noted
+
+So: no guards against a save the game would not allow leaving an invalid state. Correct when it works, no extra runtime or complexity to make every moment safe; whoever uses it takes the risk. A bug in what it does is still a bug.
+
 ## Log
 
 ### 2026-12-13, hornero: Queued
