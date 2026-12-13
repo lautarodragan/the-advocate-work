@@ -2,9 +2,10 @@
 name: "The debug map's start does not go through RPG Maker"
 description: "ABL's Map1000.json carries a `start`, a field of ours RPG Maker's files have no place for: exported with `advocate export` and imported again, data/ loses it"
 type: tooling
-status: todo
-assignee: hornero
+status: doing
+assignee: mulita
 author: mulita
+agents: [Mulita]
 links:
   found-in: [advocate-export-cannot-write-back-a-port-s-data]
 ---
@@ -80,3 +81,7 @@ Found while measuring the loop through the editor on the ten ports.
 ### 2026-12-12, Hornero: promoted to todo
 
 taro chose option 2 in the comments: the start in advocate.toml's [debug], applied at build time while the debug map is on.
+
+### 2026-12-13, Hornero: taken for Mulita
+
+Taken for Mulita, from the-advocate a6656ba8, ports d02e28a2, docs 374e00b.
