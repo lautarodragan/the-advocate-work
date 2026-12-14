@@ -2,8 +2,7 @@
 name: "`window_ids` is called by nobody"
 description: "rm2k-snes-events' `windows::window_ids` says the converter asks it to size the window slots, but nothing calls it: the converter counts them in `scan::window_slots`"
 type: refactor
-status: draft
-assignee: hornero
+status: todo
 author: calandria
 agents: [Calandria]
 links:
@@ -35,3 +34,7 @@ it may have had a caller that went.
 Found while fixing
 [`the-test-game-s-big-pictures-break-with-three-more-variables`](the-test-game-s-big-pictures-break-with-three-more-variables.md).
 Not fixed there: it changes nothing a ROM does.
+
+### 2026-12-14, Hornero: Promoted to todo
+
+Promoted by Hornero: dead code whose doc says otherwise; removing it (or wiring it where its doc says) changes nothing seen, and the task says what to do.
