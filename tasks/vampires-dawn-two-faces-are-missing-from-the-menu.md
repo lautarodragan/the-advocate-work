@@ -255,3 +255,7 @@ Way 19, Vampires Dawn 10, Zounds 18. Each is 15 B under the earlier
 measurement, which was taken before main was merged: 8 are the stack's
 (the RAM area is `$1F00 - STACK`); the other 7 were not separated, and
 came either with main or with this branch's merge of it.
+
+### 2026-12-14, Hornero: Merged and verified
+
+Merged as the-advocate 03be4d07, ports 53a045ae, with the stack at 136. Chain on the merged tree green: fmt, `just test` 31, crate tests (convert, wally, events), lint, test game 1721 passed, ports build and boot 265, ABL 659 (stack's `items` included). Delivered.
