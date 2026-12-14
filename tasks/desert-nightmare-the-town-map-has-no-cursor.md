@@ -3,7 +3,7 @@ name: "Desert Nightmare: the town map has no cursor"
 description: "The custom menu's town map (common event 14, Menü 5 aktiv) shows Karte1 but never the Kartencursor that marks where the hero is, not even on the streets its table lists"
 type: bug
 status: doing
-assignee: taro
+assignee: calandria
 author: hornero
 agents: [Hornero, Calandria]
 links:
@@ -45,6 +45,18 @@ The cursor is shown, but under the town map: the map is a big picture, and while
 
 I recommend **2**, done in two commits: 1 alone first, which is mechanical and helps three games, then the 768 path for the town maps. It is the only one that draws the cursor without touching the maps' looks, and its cost is runtime nobody pays unless a picture is shown over a big one.
 
+### 2026-12-14, taro: an answer: (2)
+
+> Dale, lanzalo.
+>
+> Para las notas de Zounds la solución es el sistema de ventanas custom, de una u otra. El level up de VD y los menús de TW aún no los vi, así que no sé en qué caso caen.
+
+(In chat, after option 2 was explained: the sprites kept under big pictures of up to 768 tiles, loaded after the object tiles.)
+
+### 2026-12-14, Hornero: noted
+
+Option 2, then, in two commits: first the sprites kept under any big picture of up to 512 tiles, alone; then up to 768, loading the big picture from `$1000` and the small pictures over it. Zounds' notes go by the custom window system ([`a-window-system-for-rm`](a-window-system-for-rm.md)), not this; VD's level-up and The Way's menus, over 768, are left as they are until taro sees them. Launched Calandria.
+
 ## Log
 
 ### 2026-12-14, Hornero: Opened and taken by Calandria
@@ -74,3 +86,7 @@ So the fix is a choice of mechanism and its cost, not a bug: a question for taro
 ### 2026-12-14, Calandria: The book's Known issues line
 
 the-advocate-docs, branch `calandria-cursor`, 912f06b: the Known issues line of Desert Nightmare says the mark is missing on every map, under the town map, linking this task and the divergence. No branch in the-advocate or the ports: nothing to change there until taro chooses. The worktrees were removed.
+
+### 2026-12-14, Hornero: Taken by Calandria
+
+Launched Calandria on option 2 from the-advocate 52e16ee9, ports c4eff242.
