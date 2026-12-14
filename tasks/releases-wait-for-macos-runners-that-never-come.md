@@ -2,10 +2,10 @@
 name: "Releases wait for macOS runners that never come"
 description: "Three releases in a row (03be4d07, 944a23f3, 8f60d94b) were not published: GitHub never handed their macOS builds a runner, the jobs were cancelled, and the publish step needs every build"
 type: bug
-status: queued
+status: testing
 author: hornero
 agents: [Hornero]
-assignee: hornero
+assignee: taro
 ---
 
 Seen by Hornero on 2026-12-14, woken by the inbox watch's "CI red" three
@@ -42,8 +42,16 @@ and a release with fewer binaries is better than none.
 
 > (2)
 
+### 2026-12-14, Hornero: Done
+
+Done: the release publishes with the Linux archives, and names any missing macOS one in its notes. Commit be7177dc.
+
 ## Log
 
 ### 2026-12-14, Hornero: Again on bc6599ec
 
 Fourth: bc6599ec (run 49372545347), the x86_64 macOS build passed this time and the aarch64 one was cancelled the same way.
+
+### 2026-12-14, Hornero: Publish without macOS
+
+Done as taro's 2: publish now runs when both Linux archives are uploaded, whatever happened to macOS. Any missing macOS archive is named in the release notes and as a warning. A broken Linux build still leaves only a draft. Pushed as be7177dc in the-advocate. It is verified when its own release run publishes, which is what to look at.
