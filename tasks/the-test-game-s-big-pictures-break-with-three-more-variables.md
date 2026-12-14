@@ -2,9 +2,12 @@
 name: "The test game's big pictures break with three more variables"
 description: "Three new variables in the test game, on a map release does not carry, turn its big-picture tests red: a big picture's palette is left pending and never taken down. It reproduces with main's tools; the cause is not found"
 type: bug
-status: draft
+status: doing
 author: aguara
-agents: [Aguará]
+agents: [Aguará, Calandria]
+assignee: calandria
+links:
+  blocks: [zounds-the-notebook-is-a-window-of-our-own]
 ---
 
 Seen by Aguará on 2026-12-14, adding the study, map 100, to the test game
@@ -61,3 +64,7 @@ can each be green alone and red merged.
 Found while adding the study to the test game. Its tests stay red on
 `aguara-notebook` until this is fixed, or until the study takes
 variables the game already has, which would hide this bug.
+
+### 2026-12-14, Hornero: Promoted and taken by Calandria
+
+Promoted by Hornero: reproduced by Aguará with main's tools, a bug with no choice in its fix. Launched Calandria, whose big-picture work (sprites kept under them, their banks re-uploaded) is the nearest code, from the-advocate 8f60d94b.
