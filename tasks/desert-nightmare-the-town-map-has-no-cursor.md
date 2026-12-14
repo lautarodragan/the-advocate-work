@@ -2,13 +2,12 @@
 name: "Desert Nightmare: the town map has no cursor"
 description: "The custom menu's town map (common event 14, Menü 5 aktiv) shows Karte1 but never the Kartencursor that marks where the hero is, not even on the streets its table lists"
 type: bug
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Calandria]
 links:
-  relates: [a-picture-cannot-share-a-palette-with-the-map-s-characters]
-  blocks: [desert-nightmare-the-map-cursor-is-shared-on-ten-maps]
+  relates: [a-picture-cannot-share-a-palette-with-the-map-s-characters, desert-nightmare-the-map-cursor-is-shared-on-ten-maps]
 ---
 
 Reported by taro on 2026-12-14, playing the build of the-advocate
@@ -90,3 +89,34 @@ the-advocate-docs, branch `calandria-cursor`, 912f06b: the Known issues line of 
 ### 2026-12-14, Hornero: Taken by Calandria
 
 Launched Calandria on option 2 from the-advocate 52e16ee9, ports c4eff242.
+
+### 2026-12-14, Calandria: Started option 2
+
+From the-advocate 52e16ee9 and ports c4eff242, branches `calandria-big-sprites` in the-advocate, the ports and the book.
+
+**What limited it, by `git blame`**: `keep_objects` in rm2k-snes-convert's `pictures.rs` and `BIG_KEEPS` in the runtime are mine, 66d602ec (2026-10-20). The panorama was not a technical requirement of keeping the sprites: it was the one case asked for then, Zounds' skill screen. What the runtime needs of a layer that keeps them is only that its tiles leave the sprite bank alone —from word $2000, 512 tiles at most— and that it has no mode 7 texture, which takes VRAM's lower half (the emission already refuses that). What the panorama rule did hide, and a general rule must not: the small pictures RM2k draws **under** the big one's number were drawn over it, which the commit's message already admitted for map 190. So the first commit also gives each small picture's entry its RM2k number, and the runtime draws over a big picture only the higher ones.
+
+Test-game cases (no new map needed: tester cases on the meadow): `small-over-big` —`Digit1` as 1, `Curtain` as 2, `Digit2` as 3— and `small-over-big-768` —a new `Picture/Chart.png`, parchment noise over a flat tan, with `Digit2` over it—, in `tests/test_small_over_big.py`. Both red with the tools of 52e16ee9, on both cores: no digit over the curtain, none over the chart.
+
+### 2026-12-14, Calandria: Done on calandria-big-sprites: the cursor on 89 of 115 maps
+
+Corrections to the entry above: the case `small-over-big` ended up as `Digit1` as 1, `Curtain` as 2 and `Digit3` as 3, at the places the case `pictures` shows them (the meadow's sprite palettes take no more); and its red was shown on main 3ed06671, after that rework. The 768 case's red with the final `Chart.png` was shown later, below.
+
+**The three commits in the-advocate**, branch `calandria-big-sprites`:
+
+* a125fa81 + golden 5119b158: every layer of up to 512 tiles without a texture keeps the small pictures (from $2000). Each small picture's entry carries its RM2k number (byte 14) and `pic_covered` hides those at or under the layer's; a layer over a panorama, `BIG_LOWER_SEEN`, still shows them, which Zounds' skill list needs. Only a layer over a panorama stays still in `big_slide` now (the cable car's golden caught it).
+* e6e92872 + golden 0559f19b: 513 to 768 tiles, `BIG_LOW`, from $1000. `big_move_pictures` moves the 256 tiles from the map's first picture's (rounded to a row of 16) down to object tile 0 through LZ2_BUFFER, and `pic_moved` / `pic_fits` draw them BIG_SHIFT lower and leave out what was not moved. Red on main with the final chart: no 2 over it.
+* c5d8f16c: after a layer that took the bank, one that keeps it uploads the map's sprite bank again, `big_reload_sprites`. **This is what DN needed**: the menu shows the town maps over its burning face, `Introauswahl`, a layer of more than 768 tiles; with only the first two commits `BIG_SPRITES` was LOST and the town map drew nothing. Test-game case `small-over-big-after` (`Picture/Parchment.png`, 897 tiles, then the chart): red with e6e92872, green after.
+
+**Bank 1** (`advocate.json` of every cartridge, before → after): 9 B less on each, the calls into FAR4. The test game's lint 49 → 40, test-msu 231 → 190 (41 of them Aguará's tint, merged from main), Vampires Dawn 87 → 78, ABL 714 → 705, the rest 738–893 → 729–884. No move to FAR needed.
+
+**DN**: the cursor now shows on the 89 maps of the 115 common 14 marks where it is the map's own picture: the bar's street (map 3), room 26 (the warehouse, at the console's (145, 72)), the motel inside (16, by the converter log; not played: the harness gets no control there). Not on 26 others, maps 2 (the motel's street, where taro looked) and 4 among them: there the cursor is the common events' set, which does not fit beside the map's own pictures. That is the draft desert-nightmare-the-map-cursor-is-shared-on-ten-maps, unblocked now.
+
+Ports `calandria-big-sprites`: cfdfface, a test from the bar's street on both cores; da762bfc, the goldens: `desert-nightmare-menu-map-dusty-creek` with the cursor (9 pixels), and the new `-bar`. Book `calandria-big-sprites` 69a716a: `internals/vram.md`, the divergence, DN's Known issues line.
+
+**Big pictures past 768 that still hide them**, from every game's converter log: Vampires Dawn 3 (781, 928, 897), The Way 1 (897), DN 2 (926, 861, the burning face among them), Book of Three 1, Dooms 2 2, Frozen World 1, ABL 4 (897 each). Zounds' notes are 681 and 767: they keep them now. Kept: ABL 11, Sunset 14, DN 54, Zounds 7, The Way 9, Book of Three 6, Frozen World 3, Dooms 2 2, El Dorado 2. Every port's golden but DN's map stayed the same.
+
+Run, with the branch's tools: the test game whole on the final tree (1718 passed, both cores) and `just lint`; `just crate-test` of mapdata and convert; `just lint-runtime`; the ports' `just build` and their whole suite, boot included (264 passed); ABL's `just tests` (659 passed; `abl.sfc` sha256 5fcd0143…8757). Captures in `/shared/captures/2026-12-14-sprites-under-big-pictures/`.
+
+Not covered by any test: a small picture past the 256 moved (none in the test game; DN's own maps keep their cursor within them); the common events' set under a layer after it was uploaded again (not drawn until the map comes back, by `picc_base`).
+Nor seen in any golden: A Blurred Line's tutorial cursor over `AG717Tutorial1`, Sunset's menu over `GrayScreen`, DN's map 151, Zounds' notes, which now keep their small pictures too; for taro to look at when playing.
