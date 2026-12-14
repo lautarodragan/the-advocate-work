@@ -120,3 +120,7 @@ Run, with the branch's tools: the test game whole on the final tree (1718 passed
 
 Not covered by any test: a small picture past the 256 moved (none in the test game; DN's own maps keep their cursor within them); the common events' set under a layer after it was uploaded again (not drawn until the map comes back, by `picc_base`).
 Nor seen in any golden: A Blurred Line's tutorial cursor over `AG717Tutorial1`, Sunset's menu over `GrayScreen`, DN's map 151, Zounds' notes, which now keep their small pictures too; for taro to look at when playing.
+
+### 2026-12-14, Hornero: Merged and verified
+
+Merged as the-advocate 8533cbe1, ports 9fda0c69; main was in the branches and the merged trees are theirs byte for byte (checked), so Calandria's run stands: test game 1718 passed, lint, ports build and boot 264, ABL 659. Looked at DN's town map from the bar's street with the cursor. Delivered.
