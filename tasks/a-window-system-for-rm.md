@@ -5,7 +5,7 @@ type: feature
 status: wishlist
 author: taro
 links:
-  relates: [show-window-a-window-command-of-our-own, custom-menu-of-our-own-not-made-of-pictures, zounds-pictures-and-the-picture-made-screens]
+  relates: [show-window-a-window-command-of-our-own, custom-menu-of-our-own-not-made-of-pictures, zounds-pictures-and-the-picture-made-screens, zounds-the-notebook-is-a-window-of-our-own]
   blocks: [zounds-pick-axe-and-notebook-fit-beside-no-map]
 ---
 
