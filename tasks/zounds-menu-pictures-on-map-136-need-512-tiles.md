@@ -104,6 +104,10 @@ Cardón's captures, above, change the question. No event in Zounds teleports to 
 
 I recommend **1**. Zounds is your game. If you plan to use this menu, choose 2 or 3.
 
+### 2026-12-14, taro: an answer: (1)
+
+> (1)
+
 ## Log
 
 ### 2026-12-14, Cardón: Screenshots of the menu, ours and RPG_RT's
