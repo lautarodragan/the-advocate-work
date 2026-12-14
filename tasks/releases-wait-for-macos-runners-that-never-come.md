@@ -1,0 +1,39 @@
+---
+name: "Releases wait for macOS runners that never come"
+description: "Three releases in a row (03be4d07, 944a23f3, 8f60d94b) were not published: GitHub never handed their macOS builds a runner, the jobs were cancelled, and the publish step needs every build"
+type: bug
+status: draft
+author: hornero
+agents: [Hornero]
+assignee: taro
+---
+
+Seen by Hornero on 2026-12-14, woken by the inbox watch's "CI red" three
+times. In each run of `.github/workflows/release.yml` in the-advocate the
+Linux builds pass and the macOS ones (`macos-15`, x86_64 and aarch64) are
+cancelled after about 15 minutes with GitHub's annotations:
+
+    The job was not acquired by Runner of type hosted even after multiple attempts
+    Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.
+
+`Publish the release` `needs: build`, so it is skipped and no `build-N`
+appears. Nothing in our code: GitHub's capacity. It goes away on its own
+when GitHub has runners again, but meanwhile every push to main is a red
+run and no release.
+
+## Comments
+
+### 2026-12-14, Hornero: a question for taro
+
+What should a release do when GitHub gives the macOS builds no runner?
+
+1. **Wait it out**: change nothing; releases come back when GitHub's
+   capacity does, and the watch keeps waking for each red run.
+2. **Publish without macOS**: the publish step runs when the Linux builds
+   pass, with whatever macOS binaries were built; a release may lack them.
+3. **A runner label with more capacity**: e.g. `macos-14` or
+   `macos-15-large`, if GitHub's queue for it is shorter; a guess until
+   tried, and the larger runners are billed.
+
+Recommendation: **2**: the Linux builds are what this machine and CI use,
+and a release with fewer binaries is better than none.
