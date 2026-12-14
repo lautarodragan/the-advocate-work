@@ -2,7 +2,7 @@
 name: "Zounds has no far RAM for ShowWindow"
 description: "The first ShowWindow in Zounds, its notebook, overflows FARRAM by 179 bytes: ShowWindow takes about 2 KB of far RAM, almost all SW_MAP, and Zounds has 1,903 left"
 type: bug
-status: draft
+status: todo
 author: aguara
 assignee: taro
 agents: [Aguará]
@@ -75,6 +75,10 @@ never had one. Where should the 2 KB come from?
 
 I recommend 1: the cost is paid once, for every game, and it is the
 only one that leaves Zounds room for its next window.
+
+### 2026-12-14, taro: an answer: (1)
+
+> (1)
 
 ## Log
 
