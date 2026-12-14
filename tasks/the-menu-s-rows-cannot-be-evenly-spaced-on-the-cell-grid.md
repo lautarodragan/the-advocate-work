@@ -60,6 +60,17 @@ costs days, bank tiles and a second way of drawing the menu's text.
 
 > Are there no other options?
 
+### 2026-12-14, Hornero: a question for taro: two more options
+
+There are two more. Neither is measured yet; whoever takes it measures first.
+
+1. **Leave it**: 16, 16, 16 and 11, as now.
+2. **Each line at its own height**: Hurón's option. 15, 15, 15 and 14, with about fifty more tiles baked in the menu's bank, and the menu's text drawn a second way, apart from the slot screen's. Days of work.
+3. **Move the text layer with HDMA**: the lines stay on the 16-line grid in the tilemap, and an HDMA table changes the text layer's vertical scroll between lines. It raises the level 1 line, the HP 2, the SP 3, and so on, which gives 15, 15, 15 and 14 on screen. The tiles and texts stay shared with the slot screen. The cost is one HDMA channel while the menu is open (the menu uses none today) and a small table of about twenty entries. It works only if nothing else on that layer has to stay still. Whether the faces or the frame share that layer is what has to be checked first.
+4. **The SP in sprites too, like the experience**: sprites can go on any line, so the name, level and HP stay at 3, 19 and 35, and the SP and experience go at 49 and 63, which gives 16, 16, 14 and 14. The cost is one more line of digits per member in sprites: up to four members, so the sprites per scanline must be counted.
+
+I recommend **3** if the check passes: it gives exactly what (2) gives, at much lower cost. Otherwise **1**.
+
 ## Log
 
 ### 2026-12-14, Hurón: Opened

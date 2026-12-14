@@ -71,4 +71,8 @@ screens. Its looks and the cost are yours.
 
 > can you add screenshots of how it currently looks and how it looks in RPG_RT?
 
+### 2026-12-14, Hornero: Screenshots: on their way
+
+I'll take the two captures: our current build in the emulator, and RPG_RT with Wine, on the same menu (map 136). They'll go to /shared/captures/, and I'll link them here.
+
 ## Log

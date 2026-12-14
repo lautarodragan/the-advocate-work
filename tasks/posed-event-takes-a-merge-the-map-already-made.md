@@ -2,8 +2,8 @@
 name: "A still event drawn into the background takes a colour merge the map already made"
 description: "The colour check of baked_events compares which colours merge, not whose pixels: a pose whose colour is already a victim of the map's merges comes out a shade off. Seen on A Blurred Line's map 3, mode 1"
 type: bug
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 author: aguara
 agents: [Aguará]
 links:
@@ -73,3 +73,9 @@ known.
 ### 2026-12-14, taro: an answer: (c)
 
 > (c)
+
+## Log
+
+### 2026-12-14, Hornero: To todo: measure first, taro's (c)
+
+taro chose (c). The task is now to measure (b) over the ports: count how many posed events would go back to sprites if a pose with a pixel of an already merged colour were refused. Then bring the number back to taro to decide.

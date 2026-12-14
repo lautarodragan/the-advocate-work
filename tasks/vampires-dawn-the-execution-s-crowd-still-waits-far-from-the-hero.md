@@ -3,9 +3,9 @@ name: "Vampires Dawn: the execution's crowd still waits, far from the hero"
 description: "On map 57 about ten villagers still wait for a sprite slot through the execution; with the camera on the scaffold and not on the hero, the ones by the scaffold can be those that wait"
 type: bug
 game: vampires-dawn
-status: draft
+status: todo
 author: Calandria
-assignee: taro
+assignee: hornero
 agents: [Calandria]
 links:
   relates: [a-crowd-too-big-for-the-sprite-cache-takes-turns]
@@ -66,3 +66,7 @@ it is the same point as the hero whenever the camera follows him.
 ### 2026-12-08, Calandria: opened
 
 Opened as a draft from vampires-dawn-the-execution-s-crowd-vanishes-under-a-message. That task's fix (the furthest wait) is in testing, and this is what it does not fix. Whether to measure from the camera, and whether anything more is worth doing for this crowd, is a question for taro: it changes what is seen.
+
+### 2026-12-14, Hornero: To todo: taro's (a), on its own
+
+taro chose (a), separate from a-crowd-too-big-for-the-sprite-cache-takes-turns: measure from the camera's centre instead of the hero's. Their words are in ## Comments.
