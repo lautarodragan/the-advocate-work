@@ -2,10 +2,10 @@
 name: "The debug screen lets the game save anywhere"
 description: "A toggle on the debug screen that opens saving at any place and moment, as if the game allowed it, so taro can hand over a .srm from right before a bug even where the game forbids saving"
 type: feature
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Hurón]
-assignee: huron
+assignee: taro
 links:
   relates: [the-debug-screen-shows-the-hero-s-position]
 ---
@@ -95,3 +95,67 @@ What it is, measured against the code:
 
 The test game's map 54 gets an invisible Hourglass at (9, 9): forbids
 saving, waits five seconds, turns switch 1995 on.
+
+### 2026-12-13, Hurón: Built, tested, the goldens looked at
+
+the-advocate `huron-save-anywhere`, three commits on dc713653:
+
+* `1c285216`: the state page's tables (bits and names) leave bank 1 for
+  FAR4, with the code that reads them. The test game's `lint` cartridge had
+  **one byte** left in bank 1, and the new row's name did not link there.
+  Verified alone: `test_debug_screen.py` whole, 21 passed.
+* `8bb18c5c`: `Save now`. Both new tests shown red first (without the
+  hourglass; and with `dbg_save` forced down the no-page path, the in-page
+  one fails: "30 ticks and still not the page going on").
+* `cae6e406`: the goldens. The six state-page ones differ only in the new
+  row and `D[0001-0006]`, 597 pixels each; two new ones, the slot screen
+  opened from the screen and the map back after saving. Side by side in
+  `/shared/captures/2026-12-13-debug-screen-save-now/`.
+
+#### The ROM it costs, measured with `just space` on the test game
+
+| cartridge | bank 0 | bank 1 | FAR4 | RAM |
+|---|---|---|---|---|
+| `debug`, base → after | 2713 → 2713 | 723 → 771 | 20299 → 20168 | none |
+| `lint`, base → after | 1835 → 1835 | 1 → 49 | 14780 → 14649 | none |
+| `release` (no screen) | unchanged | unchanged | unchanged | none |
+
+So: 83 bytes of FAR4 for the feature, 48 more moved there from bank 1,
+which every game with the screen gets back. The tightest FAR4 among the
+ports' last builds is Vampires Dawn's, 14738 bytes free. The `.msu` gains
+the new row's letters in the state's block.
+
+#### What was run
+
+* `just crate-test screens` and `just crate-test mapdata`: green.
+* The test game, whole, on my tools: 1694 passed; the 12 red were
+  `test_msu_versions.py`, `test_music_package.py` and one
+  `test_screen_letters.py`, all from building with the Microsoft GS
+  SoundFont: rebuilt with `FluidR3_GM.sf2`, as CI does, the 12 pass.
+
+#### Not covered
+
+* A save from a parallel page's moment or from a common event called by
+  the foreground page is not tested on its own; the call stack goes with
+  the save as for `OpenSaveMenu`.
+* A game with its own menu is not played here: the row never goes
+  through the pause menu, which is the reason it works there, but no test
+  opens it in a custom-menu game.
+
+### 2026-12-13, Hurón: ABL's suite green; to testing
+
+A Blurred Line's suite on my tools (ports `huron-save-anywhere` at
+7d717e32, no changes there): 659 passed, 2 skipped. `abl.sfc`
+sha256 `c4318ec3b5011842…`; its bank 1 666 → 714 bytes free, FAR4
+20141 → 20010.
+
+Branches: the-advocate `huron-save-anywhere` (`1c285216`, `8bb18c5c`,
+`cae6e406`), the-advocate-docs `huron-save-anywhere` (`8400ee0`, main
+merged). The ports are untouched. To install when merging: `advocate`
+(the screens and mapdata crates change). The test game is to be built
+with `FluidR3_GM.sf2`, as CI does, or `test_music_package.py` and
+`test_msu_versions.py` go red for reasons outside this.
+
+To try it: START on the map, left to the last page, A, down to `0006:
+Save now`, A; pick a slot. Inside a scene, START works while no box is
+up.
