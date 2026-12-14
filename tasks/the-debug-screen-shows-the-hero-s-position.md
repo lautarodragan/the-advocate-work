@@ -2,7 +2,7 @@
 name: "The debug screen shows the hero's position"
 description: "Beside the map's number and name, the debug screen's state page shows the hero's X and Y on the map, so a bug report can name the cell"
 type: feature
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Hurón]
 assignee: taro

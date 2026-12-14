@@ -2,7 +2,7 @@
 name: "The debug screen's state page drops its row numbers"
 description: "The state page lists its rows as 0001: Tint … 0006: Save now and its range as D[0001-0006], numbers that are no id of anything; it shows the names alone, and the range becomes a word"
 type: feature
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Hurón]

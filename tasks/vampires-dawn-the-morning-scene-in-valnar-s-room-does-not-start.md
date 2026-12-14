@@ -2,7 +2,7 @@
 name: "Vampires Dawn: the morning scene in Valnar's room does not start"
 description: "An event on map 88 teleports to map 87 and goes on running there until it turns on switch 127; the AutoStart page that switch opens on map 87, event 27, never runs, and the hero walks free"
 type: bug
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Cardón]
 assignee: taro

@@ -2,7 +2,7 @@
 name: "The debug screen's L and R step ten ranges, not a section"
 description: "On the debug screen's ranges L and R do nothing; taro: they jump to the next section —the switches' first page, the variables' first page, the Tint, Timer, Weather… pages—"
 type: feature
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hurón]

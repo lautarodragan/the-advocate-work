@@ -2,7 +2,7 @@
 name: "The debug screen lets the game save anywhere"
 description: "A toggle on the debug screen that opens saving at any place and moment, as if the game allowed it, so taro can hand over a .srm from right before a bug even where the game forbids saving"
 type: feature
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Hurón]
 assignee: taro
