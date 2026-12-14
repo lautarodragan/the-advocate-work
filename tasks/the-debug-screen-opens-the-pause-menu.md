@@ -2,7 +2,7 @@
 name: "The debug screen opens the pause menu"
 description: "A row on the debug screen's state page that leaves it straight into RM2k's pause menu, like Save now does the save screen, even in games whose own menu replaces it or forbids it"
 type: feature
-status: doing
+status: testing
 assignee: taro
 author: hornero
 agents: [Hornero, Cardón]
@@ -77,3 +77,76 @@ From the-advocate 03be4d07 and ports 53a045ae, branches `cardon-debug-menu`.
   loaded save, but its row is reserved—, the map and the hero's cell. A
   seventh state row does not fit. So the row's place is a choice for taro:
   see the comment.
+
+### 2026-12-14, Cardón: Built as option 1: the actions on the left; tested
+
+the-advocate `cardon-debug-menu`: `c6184cfa` (the code and the tests),
+`94e071e6` (the goldens). Ports `cardon-debug-menu`: `eeb01eb5`. Book
+`cardon-debug-menu`: `3a3a382`.
+
+* **`Open menu`** —`STATE_ACTIONS` in rm2k-snes-screens, "The actions" in
+  `runtime/debug_switches.s`—: A on it leaves the screen with a request in
+  `dbg_off` ($20, next to `Save now`'s $40); `dbg_keys`, after
+  `big_back_far` has brought the map back, calls `dbg_menu`, which calls
+  `menu_screen` as B's path does, without reading `ChangeMainMenuAccess`
+  nor whether a page runs. It is easyrpg's `Scene_Debug` `Open Menu`
+  (`DoOpenMenu`). **The menu's own code is not touched**: no line of
+  `menu.s`, `slots.s` or `custom_menu.s`.
+* **Both actions in the ranges' window**, under `State` (my recommendation in
+  the question; another answer is a small change on top). On the state
+  page the three ranges show the same five rows, and share one block, so
+  moving among them reads nothing from the `.msu`. `Save now` is now one
+  press from `State` instead of six.
+
+#### What it costs, measured with `space.json` on the test game
+
+| cartridge | bank 0 | bank 1 | FAR2 | FAR3 | FAR4 | RAM |
+|---|---|---|---|---|---|---|
+| `debug`, base → after | 2656 → 2656 | 739 → 739 | unchanged | unchanged | 19726 → 19666 | none |
+| `lint`, base → after | 1778 → 1778 | 40 → 40 | unchanged | unchanged | 14207 → 14147 | none |
+| `release` (no screen) | `advocate compare`: equal but for the id | | | | | |
+
+60 bytes of FAR4, only with `[debug] debug_screen`; the `.msu` gains the
+letters of `Open menu`.
+
+#### What was run, on my tools
+
+* Red first, on the base build (global tools at 03be4d07): the three new
+  cases fail —the page has no actions—.
+* `just crate-test screens`, `just crate-test mapdata`, `just test`,
+  `just lint` (with `FluidR3_GM.sf2`): green.
+* The test game whole: 1724 passed, 54 skipped, 1 xfailed.
+* Ports `just boot` (builds every game): 265 passed.
+* New cases in `test_debug_screen.py`: `Open menu` at the camp whose night
+  watch closed the menu (B stays closed there; the menu opens; B closes it
+  and the ban is still the game's), on snes9x and bsnes; and inside the
+  hourglass's page, where the page goes on after the menu closes.
+* The six state-page goldens change only in the left window and the lost
+  list row (1088 pixels each); one new golden, the menu at the camp.
+
+Captures: `/shared/captures/2026-12-14-debug-menu/` —The Frozen World and
+The Way, the state page, the menu opened and the map back; the test game's
+goldens before and after—.
+
+#### Not covered
+
+* No test opens the menu from a game with its own menu in the suite: The
+  Frozen World and The Way were only captured by a throwaway script.
+* Using an item, a skill or changing equipment from a menu opened while a
+  page runs is not tested: no guard, the user's risk (taro's).
+
+### 2026-12-14, Cardón: ABL's suite green; to testing
+
+A Blurred Line's suite on my tools (ports `cardon-debug-menu` at
+`eeb01eb5`): 659 passed, 2 skipped. `abl.sfc` sha256 `c00adfac5f48f0a5…`.
+
+`main` of the three code repos had not moved from 03be4d07, 53a045ae and
+3f73a9a, so there was nothing to merge there. To install when merging:
+`advocate` (the screens and mapdata crates change). Build the test game
+with `FluidR3_GM.sf2`, as CI does.
+
+taro's question about where `Open menu` goes is open in the comments; the
+branch carries option 1.
+
+To try it: START on the map, left to the last page, down to `Open menu`,
+A.
