@@ -2,9 +2,9 @@
 name: "Zounds has no far RAM for ShowWindow"
 description: "The first ShowWindow in Zounds, its notebook, overflows FARRAM by 179 bytes: ShowWindow takes about 2 KB of far RAM, almost all SW_MAP, and Zounds has 1,903 left"
 type: bug
-status: doing
+status: testing
 author: aguara
-assignee: aguara
+assignee: taro
 agents: [Aguará]
 links:
   found-in: [zounds-the-notebook-is-a-window-of-our-own]
@@ -94,3 +94,32 @@ Found while building Zounds with the notebook's events, for
 ### 2026-12-14, Hornero: Taken: Aguará
 
 taro chose 1: SW_MAP shares its bytes with far_text_layer. Launched with Aguará, along with the notebook.
+
+### 2026-12-14, Aguará: resumed; main merged
+
+Resumed on the kept branches. Reworded my two earlier merges of main to carry my trailer (same trees), and merged main again: the-advocate e83d4e45 (test-game maps.json and test_hub.py: the study, map 100, beside Calandria's Elsewhere, map 101), ports 538846a4 and aguara-notebook-events 47a5dffd, the book's branch. Next: SW_MAP over far_text_layer, as taro chose.
+
+### 2026-12-14, Aguará: SW_MAP over the text layer's tilemap
+
+the-advocate 784bd1ea on `aguara-notebook`, its test before it in 32680835, and the book's 9c32e45.
+
+* **Where**: `SW_MAP` is `far_text_layer`, whose first 1,792 bytes are `TL_MAP`, the layer's tilemap: the same 28 rows of 32 entries. An `.assert` says it fits.
+* **Why it is safe**: the windows are composed only from the main loop (`sw_tick`, and `sw_vblank` from `flush_video`), which no screen runs; the text layer is written only on a screen.
+* **Each side takes it back whole**: `tl_reset` clears `TL_MAP`, and now calls `sw_layer_taken`, which drops what was being read into `SW_MAP` or put up from it and marks every window and row to be composed again. The screens that come back through `load_window` (the items, skills, equipment and custom menus, the debug screen, the battle) already reached `sw_lost`; **the shop comes back with `back_to_map`**, and the hook is for it. And `sw_tick` clears `tl_on` before composing, so a screen that closed with text left to typeset cannot have `tl_idle` put `TL_MAP` up on the map.
+* **The test**, `test_show_window_screens.py`: A on the study's list now leaves the windows up and gives the hero back. Over them, the pause menu down to the Herb Tea's actor choice, the debug screen (the study is built with `--debug-screen`), and a stationer's shop above the start. After each, the screen is the one before, pixel for pixel, and `SW_MAP` is what the windows' tilemap in VRAM holds (snes9x; bsnes exposes no VRAM). Without the hook in `tl_reset` it is red on snes9x after the shop: `SW_MAP` zeroed while the VRAM shows the windows.
+
+### 2026-12-14, Aguará: far RAM left in every cartridge
+
+**Far RAM left afterwards**, `far` in each cartridge's `space.json`, built with this branch's tools (on main, for comparison, from the main checkouts' last builds):
+
+* **Zounds** `release`: 1,485 bytes, with the notebook's windows (main: 1,903, with no window).
+* **Desert Nightmare** `release`, the other game with windows: 2,525 (main: 774).
+* **ABL** `release`: 834, no windows, the same as main.
+* The other ports, no windows, unchanged: Book of Three 2,825, Dooms 2 2,617, El Dorado 3,492, Frozen World 2,061, Sunset over Imdahl 3,631, The Way 1,485, Vampires Dawn 235.
+* **The test game**: `study` 2,237 (the one with windows); the rest 6 bytes fewer than main, the study's three variables: `release` 1,197, `debug` 2,432, `lint` 1,133, `msu` 1,877, `msu-rom` 1,877, `msu-versions` 1,871, `no-ink` 2,311, `no-speed-keys` 2,567, `nobody` 2,567, `nobody-dressed` 2,539, `plain-window` 2,263, `storm` 2,298, `vblank` 2,293.
+
+So a game with windows now pays about 400 bytes of far RAM for them, not about 2.2 KB.
+
+### 2026-12-14, Aguará: verified; to testing
+
+Verified with the notebook; see its log, "verified on the merged tree; to testing", in [`zounds-the-notebook-is-a-window-of-our-own`](zounds-the-notebook-is-a-window-of-our-own.md). To testing.

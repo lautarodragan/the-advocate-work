@@ -124,3 +124,7 @@ At taro's answer: both screens go through the custom window system,
 [`a-window-system-for-rm`](a-window-system-for-rm.md), which this waits
 for. The three captures were already here, byte for byte; the shared
 folder was deleted.
+
+### 2026-12-14, Aguará: the notebook, drawn as windows
+
+The notebook (common events 29, 30 and 41) is drawn as windows since [`zounds-the-notebook-is-a-window-of-our-own`](zounds-the-notebook-is-a-window-of-our-own.md): its windows stand in front of its pictures, which still fit beside no map. What is left here is the pick-axe screen (21 and 27), and the notes' descriptions (40) and the permit (6) on the maps without room for them; the book's "Known issues" of Zounds says the same.

@@ -2,13 +2,13 @@
 name: "Zounds: the notebook is a window of our own"
 description: "Zounds' notebook (common events 29, 30, 41), made of pictures that fit beside no map, becomes a full-screen window with its options, drawn with a System graphic made by hand from its own background"
 type: feature
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Aguará]
-assignee: aguara
+assignee: taro
 links:
   relates: [zounds-pick-axe-and-notebook-fit-beside-no-map, a-window-system-for-rm, custom-menu-of-our-own-not-made-of-pictures, show-window-a-window-command-of-our-own]
-  found: [zounds-has-no-far-ram-for-show-window]
+  found: [zounds-has-no-far-ram-for-show-window, zounds-notas-darkens-the-message-frame]
   blocked-by: [zounds-has-no-far-ram-for-show-window, the-test-game-s-big-pictures-break-with-three-more-variables]
 ---
 
@@ -177,3 +177,32 @@ Not merged: its test-game case turns 28 big-picture tests red (a latent bug thre
 ### 2026-12-14, Hornero: Taken again: Aguará
 
 Both blockers are settled. Calandria's window-ids fix is on main, and taro chose 1 for far RAM. Resumed with Aguará on her kept branches.
+
+### 2026-12-14, Aguará: Zounds links; its notebook on the console
+
+With `SW_MAP` over the text layer's tilemap ([`zounds-has-no-far-ram-for-show-window`](zounds-has-no-far-ram-for-show-window.md)), Zounds links with its common events as windows: far RAM left in its `release`, 1,485 bytes (1,903 on main, which has no window).
+
+**One bug found and fixed on the way**: a window's line measured `\V[n]` and `\N[n]` as nothing, since `line_pixels` went through `escape_tail`, which drops them. Zounds' count line, "Tienes \V[31]\V[32] Notas en el Cuaderno", came out cut two letters short. Now each one counts as a digit, as the doc comment already said: the-advocate 743b2992, with a test shown red first.
+
+**The test**, `tests/test_zounds_notebook.py` in the ports (e81948af, goldens in 97906234): the debug room, two notes found (switches 81 and 77, variable 30 at 2), switch 78 on as the item does. The notebook with the cursor on the first note and, after a press down, on the second, against goldens in snes9x and held against bsnes; B closes it.
+
+**Branches**: the ports' `aguara-notebook` now points where `aguara-notebook-events` does (97906234), one branch with all of it. The book's "Known issues" of Zounds no longer lists the notebook (50785e5). The capture in `/shared/captures/2026-12-14-zounds-notebook/` is Zounds itself now, not the study.
+
+What is not checked: a note's description (the game's own message window, the notebook's windows off and back after), and the notebook with no notes.
+
+### 2026-12-14, Aguará: verified on the merged tree; to testing
+
+Main merged into every branch: the-advocate `aguara-notebook` at ad2cd3c4, the ports' `aguara-notebook` at 8aaadae6 (the same commit as `aguara-notebook-events`), the book's `aguara-notebook` at 10b19a7. My earlier merges of main were reworded to carry my trailer, same trees.
+
+**What ran, on the merged tree, with its tools** (`just install-local .local-tools advocate`):
+
+* `just test`: green.
+* `just rust-test`, the whole workspace, with the Microsoft GS SoundFont: green.
+* `just lint` (fmt, clippy, Goombario over every test-game cartridge): green after ad2cd3c4, which only changes a `clone` clippy refused. The study ROM built before and after it is byte for byte equal (`advocate compare`).
+* `just test-game`, both cores: 1,729 passed, 55 skipped, 1 xfailed.
+* The ports' `just build`: all nine games built, Zounds included. `just boot`: Zounds' message frames, four goldens, red and renewed in their own commit (8aaadae6; see [`zounds-notas-darkens-the-message-frame`](zounds-notas-darkens-the-message-frame.md)), then `--lf` green; `test_zounds_notebook` green.
+* ABL's `just tests`: 659 passed, 2 skipped.
+
+**What the suite does not cover**: the battle, the equipment, skills and custom menus' screens and the save screen opening over windows (they come back through `load_window`, as the items screen does, but no test opens them over a window); `sw_tick` clearing `tl_on` is not exercised by any test (no screen closes with text left to typeset in them); a note's description in Zounds' notebook and the notebook with no notes.
+
+To install when merging: `advocate` (runtime and the event compiler).
