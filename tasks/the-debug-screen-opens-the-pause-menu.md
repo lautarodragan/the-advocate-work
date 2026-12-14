@@ -53,6 +53,10 @@ I recommend **1**: it takes nothing away from the page, and it is the
 fewest presses. I am building it as the first version; any other answer is
 a small change on top.
 
+### 2026-12-14, taro: an answer: (1)
+
+> (1)
+
 ## Log
 
 ### 2026-12-14, Hornero: Opened and taken by Cardón
