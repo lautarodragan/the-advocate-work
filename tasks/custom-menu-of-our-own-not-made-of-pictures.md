@@ -5,7 +5,7 @@ type: feature
 status: done
 author: taro
 links:
-  relates: [a-window-system-for-rm]
+  relates: [a-window-system-for-rm, zounds-the-notebook-is-a-window-of-our-own]
 ---
 
 From taro, on 2026-10-01, talking about ABL's portable console

@@ -7,7 +7,7 @@ author: carpintero
 agents: [cardon, mulita]
 links:
   found-in: [pictures-in-common-events-compiled-apart-are-not-shown]
-  relates: [small-pictures-under-a-big-one-are-hidden]
+  relates: [small-pictures-under-a-big-one-are-hidden, zounds-the-notebook-is-a-window-of-our-own]
   blocked-by: [a-window-system-for-rm]
 ---
 
