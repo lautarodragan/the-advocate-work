@@ -2,9 +2,10 @@
 name: "The debug screen lets the game save anywhere"
 description: "A toggle on the debug screen that opens saving at any place and moment, as if the game allowed it, so taro can hand over a .srm from right before a bug even where the game forbids saving"
 type: feature
-status: queued
+status: doing
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Hurón]
+assignee: huron
 links:
   relates: [the-debug-screen-shows-the-hero-s-position]
 ---
@@ -55,3 +56,7 @@ So: no guards against a save the game would not allow leaving an invalid state. 
 
 Waits for Hurón's `the-debug-screen-shows-the-hero-s-position`, which
 touches the same screen.
+
+### 2026-12-13, Hornero: Taken by Hurón
+
+Hurón's hero-position merge landed (the-advocate dc713653), so the screen is free. Launched Hurón from the-advocate dc713653 and ports 7d717e32.
