@@ -57,6 +57,10 @@ a small change on top.
 
 > (1)
 
+### 2026-12-14, Hornero: noted
+
+Option 1 is what was built and delivered: the actions on the left, under `State`. Nothing to change.
+
 ## Log
 
 ### 2026-12-14, Hornero: Opened and taken by Cardón
