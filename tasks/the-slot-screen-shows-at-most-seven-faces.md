@@ -5,7 +5,6 @@ type: bug
 status: draft
 author: huron
 agents: [Hurón]
-assignee: taro
 links:
   found-in: [vampires-dawn-two-faces-are-missing-from-the-menu]
 ---
@@ -59,3 +58,13 @@ faces: in VD that needs saves made while a summon is in the party.
 
 Recommendation: **3** for now. It needs an unusual set of saves to show,
 and 1 is the real fix if taro ever sees it.
+
+### 2026-12-14, taro: an answer: (3)
+
+> dejemos como deuda lo de las 7 caras, que es un poco edge case.
+
+(In chat.)
+
+### 2026-12-14, Hornero: noted
+
+Option 3: known debt. The converter keeps warning `slot-faces-short`; a line in Vampires Dawn's and Dooms 2's Known issues, which Hurón adds with the faces' merge. Stays a draft, with nobody on it.

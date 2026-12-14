@@ -5,7 +5,7 @@ type: bug
 status: doing
 author: hornero
 agents: [Hornero, Calandria, Hurón]
-assignee: taro
+assignee: huron
 links:
   found: [the-slot-screen-shows-at-most-seven-faces]
 ---
@@ -91,6 +91,16 @@ did not hit it.
 
 My recommendation is 1, with 8 bytes: it buys the margin the test asks for
 at the smallest cost, and the threshold moves to 68.
+
+### 2026-12-14, taro: an answer: (1)
+
+> Vamos con tu recomendación para los 64/65/128 bytes, subir el stack, y dejemos como deuda lo de las 7 caras, que es un poco edge case.
+
+(In chat.)
+
+### 2026-12-14, Hornero: noted
+
+Option 1: `STACK` 8 bytes more, the threshold to 68. Hurón adds it on his branch; then the merge and the chain.
 
 ## Log
 
