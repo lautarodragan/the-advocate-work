@@ -60,3 +60,38 @@ touches the same screen.
 ### 2026-12-13, Hornero: Taken by Hurón
 
 Hurón's hero-position merge landed (the-advocate dc713653), so the screen is free. Launched Hurón from the-advocate dc713653 and ports 7d717e32.
+
+### 2026-12-13, Hurón: The shape: a Save now row on the state's page
+
+From the-advocate dc713653 and ports 7d717e32, branches `huron-save-anywhere`.
+
+What it is, measured against the code:
+
+* **One row, `Save now`, on the state's page**, after the two counts
+  (row 6; the page had one free row above the build's). A on it leaves the
+  screen as B does, and `dbg_keys`, with the screen closed and before the
+  map comes back, opens the slot screen in save mode through `save_menu`
+  —the same routine `OpenSaveMenu` uses—. It does not read `FAR_ACCESS`,
+  so it saves where the game forbids it, and works the same in a game with
+  its own menu: it never goes through the pause menu.
+* **The ban is not rewritten**: the save carries the game's
+  `ChangeSaveAccess` as it was. A second row that clears the ban, so the
+  game's own Save works, would need a row the page does not have, and
+  `Save now` already saves wherever the ban is; it also changes the
+  game's state rather than reading it. Left out on purpose; said here in
+  case taro wants it anyway.
+* **Inside a page**: the screen already opens over a running page (not
+  over a box). `save_menu` with Y on `ev_cur` copies the foreground page
+  into the `FG_` slots exactly as `OpenSaveMenu` does for Vampires Dawn,
+  and loading goes on with the command after. A `Wait` in progress loses
+  its frames left (`fg_resume` zeroes `ev_waiting`). With no page,
+  `save_menu` from after its copy, so the save says "none". No guard for
+  moments RM2k would not allow (taro's).
+* It is easyrpg's debug scene's `Save` (`Scene_Debug` pops to the map and
+  pushes `Scene_Save`); RPG_RT 2000's F9 has none.
+* ROM: only with `[debug] debug_screen` —FAR4 code, a name in FAR, its
+  letters in the `.msu`'s state block—; nothing in bank 0 and nothing in a
+  cartridge without the screen.
+
+The test game's map 54 gets an invisible Hourglass at (9, 9): forbids
+saving, waits five seconds, turns switch 1995 on.
