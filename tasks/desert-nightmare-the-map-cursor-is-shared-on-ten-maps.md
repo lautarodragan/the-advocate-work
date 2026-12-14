@@ -5,10 +5,10 @@ type: bug
 status: todo
 author: carpintero
 game: desert-nightmare
-agents: [Carpintero, Chajá]
+agents: [Carpintero, Chajá, Calandria]
 links:
   found-in: [desert-nightmare-the-cartridge-has-no-room-left]
-  relates: [a-common-event-is-copied-only-if-its-copy-draws]
+  relates: [a-common-event-is-copied-only-if-its-copy-draws, desert-nightmare-the-town-map-has-no-cursor]
 ---
 
 **Since** [`a-common-event-is-copied-only-if-its-copy-draws`](a-common-event-is-copied-only-if-its-copy-draws.md)
@@ -41,3 +41,15 @@ console (the port's "Known issues").
 **To reproduce**: the converter log's line above, and byte 5 of each
 8-byte entry of `picture_common_maps` (its address in the `.sym`) in the
 built ROM.
+
+## Log
+
+### 2026-12-14, Hornero: Blocked by the town map's cursor
+
+Its cursor would not show even if it fit: the town map is a big picture that hides the objects. Blocked by desert-nightmare-the-town-map-has-no-cursor.
+
+### 2026-12-14, Calandria: Unblocked: what is left after the town map keeps its cursor
+
+No longer blocked: on calandria-big-sprites (the-advocate c5d8f16c) the town maps keep the small pictures over them, and the menu's map shows the cursor where it is the map's own picture: on 89 of the 115 maps common 14 marks (measured from the DN converter log at those tools, and played on map 3 and room 26).
+
+What is left of this draft, by the same log: 26 maps common 14 marks draw no cursor, 2, 4, 14, 18, 20, 28, 39, 43, 48, 59, 60, 61, 62, 66, 71, 86, 102, 103, 105, 111, 136, 137, 138, 143, 146, 153. On most of them the log says "the common events' pictures "Kartencursor" aren't drawn here: the map has no room for them besides its own"; maps 2 and 4 have no line about it at all, so there it must be the shared set, which does not fit. Map 2, the motel's street, is where taro looked for it. It stays in `todo`: what is wrong is clear (RM2k draws it); how to make room —the cursor alone in its own set, one tile, instead of with the two 320x84 textbox pictures; or the copy kept over the map's own pictures— is a choice of cost, not looked at here.
