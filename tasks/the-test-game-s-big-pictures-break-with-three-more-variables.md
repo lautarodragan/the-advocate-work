@@ -157,3 +157,7 @@ For Aguará's study: with this, `release` carries none of the study's
 windows and its big pictures run; the study's cartridge numbers its own.
 Map 101's `.tiles` says it carries "the game's only `@window`", which
 stops being true when the study lands.
+
+### 2026-12-14, Hornero: Merged and verified
+
+Merged with main, then `just install advocate` and the full chain on the merged tree: fmt, `just test`, the convert/wally/events crate tests, lint, `just test-game` on both cores, the ports' build and boot, and ABL's suite. All green (CHAIN-OK). Pushed.
