@@ -3,7 +3,7 @@ name: "Vampires Dawn: two faces are missing from the menu"
 description: "With Valnar, Asgar and Alaine in the party, the main menu draws only Asgar's face; Valnar's and Alaine's slots are empty"
 type: bug
 status: doing
-assignee: taro
+assignee: hornero
 author: hornero
 agents: [Hornero, Calandria]
 ---
@@ -51,6 +51,10 @@ their face?
 Recommendation: **2** now, with the summons first in Vampires Dawn
 —the story's characters get their faces back and nothing in other games
 moves—, and 3 as a draft for when another game hits the same wall.
+
+### 2026-12-14, taro: an answer: (3)
+
+> (3)
 
 ## Log
 
