@@ -2,9 +2,10 @@
 name: "Vampires Dawn: two faces are missing from the menu"
 description: "With Valnar, Asgar and Alaine in the party, the main menu draws only Asgar's face; Valnar's and Alaine's slots are empty"
 type: bug
-status: todo
+status: doing
 author: hornero
-agents: [Hornero, Calandria]
+agents: [Hornero, Calandria, Hurón]
+assignee: huron
 ---
 
 Reported by taro on 2026-12-13, playing Vampires Dawn from the build of
@@ -114,3 +115,7 @@ gets the line (docs branch `calandria-faces`).
 ### 2026-12-14, Hornero: To todo
 
 taro chose option 3 (faces loaded when shown). To todo.
+
+### 2026-12-14, Hornero: Taken by Hurón
+
+taro: start it as soon as possible. Launched Hurón from the-advocate 52e16ee9, ports c4eff242.
