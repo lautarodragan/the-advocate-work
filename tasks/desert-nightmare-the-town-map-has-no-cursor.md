@@ -3,7 +3,7 @@ name: "Desert Nightmare: the town map has no cursor"
 description: "The custom menu's town map (common event 14, Menü 5 aktiv) shows Karte1 but never the Kartencursor that marks where the hero is, not even on the streets its table lists"
 type: bug
 status: doing
-assignee: calandria
+assignee: taro
 author: hornero
 agents: [Hornero, Calandria]
 links:
@@ -32,8 +32,45 @@ branch, a picture positioned by variables, the picture's palette or
 priority over picture 17—, `git blame` first; fix it with a case in the
 test game.
 
+## Comments
+
+### 2026-12-14, Calandria: a question for taro
+
+The cursor is shown, but under the town map: the map is a big picture, and while a big picture is up the console turns the sprites off and loads its tiles over theirs. That is a divergence written down since October ("What large pictures do not model": the small pictures are not seen while a big one is up), except over a map's panorama, with 512 tiles or fewer —Zounds' skill screen—. `Karte1` takes 705 tiles; the four town maps, between about 660 and 740. So there is no bug to fix, only a gap to fill, and the way to fill it has a cost. It also bites other games: A Blurred Line's tutorial (`SkillSelect`, 331 tiles), Sunset's menu, Desert Nightmare's map 151, and, past any of these options, Vampires Dawn's level-up screen, The Way's menus and Zounds' notes (full-screen photos of 832 to 896 tiles). The log above has the measurements.
+
+1. **Up to 512 tiles**: every big picture of 512 tiles or fewer keeps the sprites, not only one over a panorama: a rule in the converter, the runtime as it is. Draws A Blurred Line's tutorial cursor, Sunset's menu and map 151 here, but not the town map's cursor.
+2. **Up to 768, the small ones uploaded again**: 1, and a big picture of 513 to 768 tiles is loaded from VRAM word `$1000`, leaving the first 256 sprite tiles alone; a small picture shown over it is uploaded there from the cartridge, as the common events' pictures are, and drawn with the characters still hidden. Draws the cursor on all four town maps. Costs runtime in bank 1 —an estimate of 150 to 300 bytes; Desert Nightmare has 749 left, and the tightest cartridge decides— and a test-game case for each of the two.
+3. **The town maps in 512 tiles**: 1, and Adeleine draws the four maps in 512 tiles: `Karte1` loses about 190 of its 705, each replaced by the closest one —the parchment's grain, maybe a letter of a label—. A matter of looks, to be seen.
+4. **Leave it**: no cursor on any map; the Known issues line says so, and this task is closed.
+
+I recommend **2**, done in two commits: 1 alone first, which is mechanical and helps three games, then the 768 path for the town maps. It is the only one that draws the cursor without touching the maps' looks, and its cost is runtime nobody pays unless a picture is shown over a big one.
+
 ## Log
 
 ### 2026-12-14, Hornero: Opened and taken by Calandria
 
 Opened from taro's report; launched Calandria from the-advocate 52e16ee9, ports c4eff242.
+
+### 2026-12-14, Calandria: Started
+
+From the-advocate 52e16ee9 and ports c4eff242, branches `calandria-cursor`. First reading: the golden `desert-nightmare-menu-map-dusty-creek` of `test_desert_nightmare_menu.py`, taken on map 26 —which common 14's table covers with its "21 to 28" range, (182, 78)— has no cursor either: the bug was baked into that golden when it was born (2026-11-20).
+
+### 2026-12-14, Calandria: The link that breaks: a big picture hides the sprites
+
+Played on the build of the-advocate 52e16ee9 / ports c4eff242 with a throwaway pytest probe on the harness, in snes9x: the bulb picked up, the menu opened in the warehouse's room 4 (map 26, which the table's "21 to 28" range covers), the variables of the notes and maps filled as `test_desert_nightmare_menu.py` does, Maps, A.
+
+**Every link of the chain up to the picture works**: variable 19 = 26 (the map id), 23 = 182 and 24 = 78 (the table's entry), and slot 0 holds `Kartencursor` (image 0, the copy's own picture) placed by variables (`PIC_BY_VARIABLE`), its corner set. Nothing in the event compiler or in `pic_show` is wrong.
+
+**What hides it is the big picture under it**: `Karte1` (picture 17) is 320x240 and goes to BG1 as a big picture (`BIG_FLAGS` = `BIG_ON`). `big_load` in `runtime/big_picture.s` loads its tiles from VRAM word 0 —over the whole sprite bank— and turns the sprites off (`TM` = `$03`), unless the layer `BIG_KEEPS`, which `keep_objects` in rm2k-snes-convert's `pictures.rs` gives only to a layer drawn over a map's still panorama with 512 tiles or fewer (Zounds' skill screen, 2026-10-20, task `small-pictures-under-a-big-one-are-hidden`). That is on purpose and written down as a divergence: the book's `divergences/what-large-pictures-do-not-model.md`, "The map is not visible while it is there: not its layers, not the characters, not the timer, not the small pictures"; the research `2026-10-16-more-pictures-at-once.md` weighed it as its option 4, "Expensive". So there is no broken line to `git blame`: a gap by design. The converter's "Kartencursor" on every map is true —it is in the maps' tables and it is shown— but never seen under the map.
+
+Hence on map 2 and everywhere else: no cursor. The golden `desert-nightmare-menu-map-dusty-creek` (map 26) was born without it on 2026-11-20 and defends its absence. The book's Known issues line ("on some maps ... has no room for it") undersells it: it is every map.
+
+**What room there is, measured**: `Karte1` as built names 705 distinct BG1 tiles (read from VRAM's tilemap at `$4000` with it up). Counted on the files —distinct 8x8 cells with flips, of the 256x224 the screen shows, before Adeleine merges any— `Karte1` 740, `Karte2` 675, `Karte3` 694, `Karte4` 662: all past the 512 `BIG_KEEPS` leaves room for, all under 768, the most BG1 holds from word `$1000` up to the tilemap at `$4000`, which would leave words 0 to `$0FFF` —object tiles 0 to 255— alone.
+
+**Who else it bites**, scanned on the ports' `data/` (a small picture shown under a higher number than a big one still up, in the same command list): Desert Nightmare's common 14 and map 151 (`Frau` over `Schwarz`, a one-tile black); Vampires Dawn's map 94, the level-up screen, 63 pages of icons over `Levelhinter`; The Way's commons 170, 189, 212 and 214 and map 47 (cursors and numbers over its menu screens); Zounds' common 29 (its notes); Sunset's common 5 (its menu over `GrayScreen`, one tile); A Blurred Line's common 39 (`SkillSelect` over `AG717Tutorial1`, 331 tiles). By the same count `Levelhinter` and The Way's four screens are 896 tiles —full photos— and `Zounds_Notas_Fondo` 832: past 768 too.
+
+So the fix is a choice of mechanism and its cost, not a bug: a question for taro in the comments. Nothing committed in the-advocate or the ports.
+
+### 2026-12-14, Calandria: The book's Known issues line
+
+the-advocate-docs, branch `calandria-cursor`, 912f06b: the Known issues line of Desert Nightmare says the mark is missing on every map, under the town map, linking this task and the divergence. No branch in the-advocate or the ports: nothing to change there until taro chooses. The worktrees were removed.
