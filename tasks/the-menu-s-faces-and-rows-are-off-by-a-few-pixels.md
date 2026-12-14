@@ -2,10 +2,10 @@
 name: "The menu's faces and rows are off by a few pixels"
 description: "In the pause menu's party list the face sits a pixel off the selection box, and the HP, MP and EXP rows are spaced unevenly: wide between H and B, almost nothing between B and EP"
 type: bug
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Hurón]
-assignee: huron
+assignee: taro
 links:
   relates: [vampires-dawn-two-faces-are-missing-from-the-menu]
   found: [the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid]
@@ -70,3 +70,31 @@ next row's name starts at 75. Evenly the five would go every 14.75 lines,
 off the cells. Kept, with the why on `MENU_EXP_Y`, and what it would take
 is a draft with a question for taro:
 [`the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid`](the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid.md).
+
+### 2026-12-14, Hurón: To testing
+
+Branches `huron-menu-align`: the-advocate d2cb42da (3e2c6b58 the bar,
+d2cb42da the test game's goldens), the ports 7630ea1a (Zounds' two
+actor-choice goldens), the book 821fc25 (the two party-panel divergences).
+`main` merged into each; none had moved.
+
+**Verified**, with this branch's `advocate` (`.local-tools`): `just
+crate-test screens`; the test game whole (SOUNDFONT FluidR3_GM), red only
+in 26 goldens that differ in the bar's top five lines and nowhere else,
+bsnes equal to snes9x in each, then `--lf` green; ABL's `just tests`, 659
+passed, 2 skipped, no golden of its shows a party bar (`abl.sfc` sha256
+4490a716…); the ports' `just build` and `just boot`, red only in Zounds'
+`zounds-item-target` and `-used` —the bar, and three lines of its gradient
+middle since it is a line taller—, then `--lf` green.
+
+**Captures**: `/shared/captures/2026-12-14-menu-alignment/`, with Vampires
+Dawn's menu with Valnar, Asgar and Alaine, before and after, the bar on
+each.
+
+**Not covered**: no Vampires Dawn golden of its menu (the captures were
+taken for this); Zounds' actor-choice test runs on snes9x only.
+
+**Cost**: none in ROM or RAM; the bar's cell rows are the same on both
+screens.
+
+To install when merging: `advocate`.
