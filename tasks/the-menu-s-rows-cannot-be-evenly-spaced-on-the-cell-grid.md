@@ -56,6 +56,10 @@ stops sharing its texts with the slot screen and the actor choice.
 I recommend **1**: the difference is five lines on one gap, and option 2
 costs days, bank tiles and a second way of drawing the menu's text.
 
+### 2026-12-14, taro: a comment
+
+> Are there no other options?
+
 ## Log
 
 ### 2026-12-14, Hurón: Opened

@@ -69,3 +69,7 @@ grey and the check only compares which colours merge.
 the background" says a switch that changes its colours is not the same
 switch, so (b) is the rule as written, but its cost in sprites is not
 known.
+
+### 2026-12-14, taro: an answer: (c)
+
+> (c)

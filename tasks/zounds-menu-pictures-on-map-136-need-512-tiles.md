@@ -67,4 +67,8 @@ the console; (c) leave it, the menu shown ten frames without its pictures.
 a patch is cheaper than a new rule; (a) if another game has picture-made
 screens. Its looks and the cost are yours.
 
+### 2026-12-14, taro: a comment
+
+> can you add screenshots of how it currently looks and how it looks in RPG_RT?
+
 ## Log

@@ -66,3 +66,7 @@ down), and a one-frame press could be lost in them.
 **Recommendation**: (b), or a `wishlist`: it is invisible, rare, and
 every fixed attempt made something visible worse. Unless a lost press is
 something you have felt while playing.
+
+### 2026-12-14, taro: an answer: (b)
+
+> (b)

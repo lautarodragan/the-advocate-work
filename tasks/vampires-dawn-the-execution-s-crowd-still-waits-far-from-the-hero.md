@@ -57,6 +57,10 @@ waits while one by the houses (event 83, 8 cells) is drawn.
 Recommendation: (a) inside (c). The camera's centre is what is seen, and
 it is the same point as the hero whenever the camera follows him.
 
+### 2026-12-14, taro: a comment
+
+> let’s do (a), separate from the other task. this one seems like an obvious improvement — the other, I’m still not completely sure.
+
 ## Log
 
 ### 2026-12-08, Calandria: opened
