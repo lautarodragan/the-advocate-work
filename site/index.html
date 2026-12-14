@@ -289,14 +289,15 @@
      - Safari on iOS zooms into a field whose text is under 16px when it
        takes focus, and does not zoom back, so the fields are 16px there
        (taro's, 2026-12-14).
-     - An open task's header does not stick: on a short screen it covered
-       half of what was being read, the comment box included (taro's,
-       2026-12-14). On a desktop it still sticks. */
+     - An open task's header sticks without its description: on a short
+       screen the grey text covered half of what was being read, the
+       comment box included (taro's, 2026-12-14). The script moves it out
+       of the summary, to the top of the body, while the task is open; on
+       a desktop it stays in the header and sticks with it. */
   @media (hover: none) and (pointer: coarse) {
     .write select, .write input, .write textarea, #key input, #search { font-size: 16px; }
-    details.task[open] > summary { position: static; }
-    details.task > summary.stuck { box-shadow: none; }
   }
+  details.task > .desc { padding: 0 .9rem .4rem; margin-top: 0; }
 </style>
 </head>
 <body>
@@ -579,6 +580,21 @@
     for (const e of entries)
       e.target.classList.toggle('stuck', e.intersectionRatio < 1 && e.boundingClientRect.top < 0);
   }, {threshold: [1]});
+  // On a phone an open task's description leaves the sticky header for
+  // the top of its body, and goes back when the task closes: see the
+  // stylesheet's last rule.
+  const phone = window.matchMedia?.('(hover: none) and (pointer: coarse)');
+  document.addEventListener('toggle', e => {
+    if (!phone?.matches || !e.target.matches?.('details.task')) return;
+    const s = e.target.querySelector(':scope > summary');
+    if (e.target.open) {
+      const d = s.querySelector('.desc');
+      if (d) s.after(d);
+    } else {
+      const d = e.target.querySelector(':scope > .desc');
+      if (d) s.append(d);
+    }
+  }, true);
   document.addEventListener('toggle', e => {
     if (!stuck || !e.target.matches?.('details.task')) return;
     const s = e.target.querySelector(':scope > summary');
