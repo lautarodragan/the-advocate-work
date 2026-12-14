@@ -2,8 +2,7 @@
 name: "Vampires Dawn: two faces are missing from the menu"
 description: "With Valnar, Asgar and Alaine in the party, the main menu draws only Asgar's face; Valnar's and Alaine's slots are empty"
 type: bug
-status: doing
-assignee: hornero
+status: todo
 author: hornero
 agents: [Hornero, Calandria]
 ---
@@ -56,6 +55,10 @@ moves—, and 3 as a draft for when another game hits the same wall.
 
 > (3)
 
+### 2026-12-14, Hornero: noted
+
+Option 3, then: only the faces on screen go to VRAM, so no face is left out. The menu and the slot screen load each face when it is shown (`menu.s`, `slots.s` in the-advocate) instead of keeping one per possible member in the shared 448-tile bank; it costs ROM and some time when they open, which the agent measures. The rule that drops the last actors' faces goes with it. Moved to todo; launched when taro asks.
+
 ## Log
 
 ### 2026-12-13, Hornero: Opened and taken by Calandria
@@ -107,3 +110,7 @@ the alternates of the character choice, as the rule intended.
 What to do is a choice of what is lost, so it goes to taro as a question;
 nothing in the tools was changed. The book's Vampires Dawn "Known issues"
 gets the line (docs branch `calandria-faces`).
+
+### 2026-12-14, Hornero: To todo
+
+taro chose option 3 (faces loaded when shown). To todo.
