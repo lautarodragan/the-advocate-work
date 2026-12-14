@@ -159,3 +159,7 @@ with `FluidR3_GM.sf2`, as CI does, or `test_music_package.py` and
 To try it: START on the map, left to the last page, A, down to `0006:
 Save now`, A; pick a slot. Inside a scene, START works while no box is
 up.
+
+### 2026-12-13, Hornero: Merged and verified
+
+Merged with the-advocate 291930a2, ports c4eff242. Chain on the merged tree: fmt, `just test`, crate tests, lint, `just test-game` green; the ports' `just boot` went red in `test_debug_screen_room.py`, which still asserted five state rows (the ports were not on Hurón's branch, so it never ran there): fixed in ports c4eff242, then `just boot` 264 passed and ABL's `just tests` 659 passed. Delivered to /shared/builds/.
