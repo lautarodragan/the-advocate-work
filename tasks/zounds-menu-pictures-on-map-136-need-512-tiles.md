@@ -94,6 +94,16 @@ Things these captures turned up:
 
 The frame-by-frame sequences of both, and how they were taken, are in /shared/captures/2026-12-14-zounds-menu/.
 
+### 2026-12-14, Hornero: a question for taro: the menu nobody reaches
+
+Cardón's captures, above, change the question. No event in Zounds teleports to map 136, so the player never sees this menu. In RPG_RT it waits for a key, then fails with "a map that does not exist" because nobody saved a location to return to. So it looks like an unfinished menu the game left behind. The real game doesn't open it.
+
+1. **Close it**: cancelled, because nobody reaches the screen. If a later version of Zounds links it, it comes back with that version.
+2. **Keep it as a wishlist**: for the day a game draws a screen out of pictures this way, with Calandria's rule (a) from the first question.
+3. **Fix it anyway**: the old options (a) or (b), for a screen nobody sees today.
+
+I recommend **1**. Zounds is your game. If you plan to use this menu, choose 2 or 3.
+
 ## Log
 
 ### 2026-12-14, Cardón: Screenshots of the menu, ours and RPG_RT's
