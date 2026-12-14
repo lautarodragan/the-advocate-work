@@ -1,0 +1,37 @@
+---
+name: "`window_ids` is called by nobody"
+description: "rm2k-snes-events' `windows::window_ids` says the converter asks it to size the window slots, but nothing calls it: the converter counts them in `scan::window_slots`"
+type: refactor
+status: draft
+assignee: hornero
+author: calandria
+agents: [Calandria]
+links:
+  found-in: [the-test-game-s-big-pictures-break-with-three-more-variables]
+---
+
+Seen by Calandria on 2026-12-14, in the-advocate at f33a1862, while
+looking for every place that decides a cartridge's window slots.
+
+`pub fn window_ids` in `rm2k-snes/events/src/windows.rs` —"the ids of
+every `@window` in these pages, lowest first: the slots the runtime keeps.
+The converter asks it to size them"— has no caller in the workspace nor in
+the harness (`grep -rn window_ids` finds only its definition). The
+converter counts the slots itself, in `scan::window_slots` in
+rm2k-snes-convert, with its own walk of the directives, so there are two
+walks that have to agree with the compiler's `Registry` and one of them is
+dead. Since 2026-12-14 the registry is the cartridge's maps and the common
+events —`Game::windows_over`—, which is what `scan::window_slots` counts
+too.
+
+What to do: delete it, or make `scan::window_slots` call it so that the
+directive's parsing is walked in one place. `git log -S window_ids` first:
+it may have had a caller that went.
+
+## Log
+
+### 2026-12-14, Calandria: opened
+
+Found while fixing
+[`the-test-game-s-big-pictures-break-with-three-more-variables`](the-test-game-s-big-pictures-break-with-three-more-variables.md).
+Not fixed there: it changes nothing a ROM does.
