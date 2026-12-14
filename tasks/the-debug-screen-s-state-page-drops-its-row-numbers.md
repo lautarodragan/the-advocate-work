@@ -76,3 +76,7 @@ test`, `just lint-rust`, `just test-game` whole with FluidR3_GM (1706 passed, 53
 xfailed), the ports' `just boot` (264 passed, every game built) and ABL's `just tests` (659
 passed, 2 skipped). The `Save now` row's action and the counts' A are not reached differently by
 this change: only the drawing moved. To install when merging: `advocate`.
+
+### 2026-12-14, Hornero: Merged and verified
+
+Merged as the-advocate 52e16ee9; main had not moved, so the merged tree is the branch's tree byte for byte (checked), and Hurón's run on it stands: `just test`, lint-rust, crate tests, `just test-game` 1706 passed, ports `just boot` 264, ABL 659. Goldens looked at in /shared/captures/2026-12-13-debug-screen-state-names/. Delivered.
