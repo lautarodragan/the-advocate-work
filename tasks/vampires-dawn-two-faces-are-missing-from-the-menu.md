@@ -2,10 +2,10 @@
 name: "Vampires Dawn: two faces are missing from the menu"
 description: "With Valnar, Asgar and Alaine in the party, the main menu draws only Asgar's face; Valnar's and Alaine's slots are empty"
 type: bug
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Calandria, Hurón]
-assignee: huron
+assignee: taro
 links:
   found: [the-slot-screen-shows-at-most-seven-faces]
 ---
@@ -239,3 +239,19 @@ Actors 18 to 27 of the test game were chosen as the next free ones without
 being handed out.
 
 Captures, before and after: `/shared/captures/2026-12-14-menu-faces/`.
+
+### 2026-12-14, Hurón: taro's answers applied; to testing
+
+With taro's answers: `STACK` is 136 bytes, 8 more (the-advocate
+`huron-faces`, "The stack gets 136 bytes"), and `test_stack.py`'s
+threshold stays `STACK // 2`, now 68. ABL's `just tests` on it: 659
+passed, `items` included. The slot screen's seven faces are known debt:
+one line in Vampires Dawn's and Dooms 2's "Known issues", linking
+[`the-slot-screen-shows-at-most-seven-faces`](the-slot-screen-shows-at-most-seven-faces.md).
+
+BSS left after it, `just space`: ABL 21 B, Book of Three 21, Desert
+Nightmare 20, Dooms 2 21, El Dorado 21, Frozen World 21, Sunset 19, The
+Way 19, Vampires Dawn 10, Zounds 18. Each is 15 B under the earlier
+measurement, which was taken before main was merged: 8 are the stack's
+(the RAM area is `$1F00 - STACK`); the other 7 were not separated, and
+came either with main or with this branch's merge of it.
