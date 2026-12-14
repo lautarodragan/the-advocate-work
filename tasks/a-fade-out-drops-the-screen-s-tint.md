@@ -104,3 +104,7 @@ What ran, with the branch's `advocate` (`.local-tools`):
 
 `abl.sfc` of the branch: sha256 59d03c82ec173b38…. To install when
 merging: `advocate`. The ports branch had no commits and is gone.
+
+### 2026-12-14, Hornero: Merged and verified
+
+Merged as the-advocate 3ed06671; main had not moved, so the merged tree is the branch's byte for byte (checked) and Aguará's run stands: test game 1712 passed, ABL 659, ports boot 264. Captures looked at. Delivered.
