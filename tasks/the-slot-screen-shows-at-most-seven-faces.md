@@ -1,0 +1,37 @@
+---
+name: "The slot screen shows at most seven faces"
+description: "The four saves the slot screen shows can carry twelve faces, but it has a face slot per BG2 palette it has free —seven at most, fewer when its text leaves less room—, so in a game with more different faces than slots a save's face past them is drawn blank"
+type: bug
+status: draft
+author: huron
+agents: [Hurón]
+links:
+  found-in: [vampires-dawn-two-faces-are-missing-from-the-menu]
+---
+
+Found by Hurón on 2026-12-14, in the-advocate's branch `huron-faces` (from
+52e16ee9), which made the faces go up to VRAM when a screen shows them
+([`vampires-dawn-two-faces-are-missing-from-the-menu`](vampires-dawn-two-faces-are-missing-from-the-menu.md)).
+
+**What is seen**: the slot screen draws the faces of the four saves it
+shows, up to three each. Each different face takes a **face slot**: 36
+tiles at the top of the menu bank and a BG2 palette of its own. The bank
+has eight palettes and the text takes two, so there are seven slots at
+most, and fewer when the slot screen's text and names leave less room
+(the converter's log says how many: "face slots: 4 on the menu and K on
+the slot screen, for N different faces"). A face past the last slot is
+drawn blank; the converter warns with the degradation `slot-faces-short`
+whenever a game has more different faces than slots.
+
+On 2026-12-14 the games that warn are Vampires Dawn and Dooms 2 (7 slots
+for 10 different faces each) and the test game's `release` (6 for 12).
+In Vampires Dawn the faces past seven are mostly summons (Skeleton, Demon,
+Golem) that join for a few seconds, so four saves with eight different
+faces need saves made at odd moments. Dooms 2 was not looked at.
+
+**How to see it**: the test game's `faces-saved` case saves three parties
+with six different faces; a fourth save with two more different faces
+(any of actors 18–27) would leave the last ones blank on `release`.
+
+Nothing is decided: whether it is worth more slots —BG2 palettes per row
+by HDMA, or the slot screen's text in fewer tiles— is the open question.
