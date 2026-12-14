@@ -9,6 +9,7 @@ agents: [Carpintero, Chajá]
 links:
   found-in: [desert-nightmare-the-cartridge-has-no-room-left]
   relates: [a-common-event-is-copied-only-if-its-copy-draws]
+  blocked-by: [desert-nightmare-the-town-map-has-no-cursor]
 ---
 
 **Since** [`a-common-event-is-copied-only-if-its-copy-draws`](a-common-event-is-copied-only-if-its-copy-draws.md)
@@ -41,3 +42,9 @@ console (the port's "Known issues").
 **To reproduce**: the converter log's line above, and byte 5 of each
 8-byte entry of `picture_common_maps` (its address in the `.sym`) in the
 built ROM.
+
+## Log
+
+### 2026-12-14, Hornero: Blocked by the town map's cursor
+
+Its cursor would not show even if it fit: the town map is a big picture that hides the objects. Blocked by desert-nightmare-the-town-map-has-no-cursor.
