@@ -81,3 +81,7 @@ Frozen World: actor 11, 13 different `TFWFaces`; Vampires Dawn: actor 11, `Vampi
 - No game is played to one of its `ChangeActorFace` pages: Frozen World's capture writes the byte by hand, and Vampires Dawn's and Dooms 2's are only seen compiled, with their tables in the ROM.
 - A `ChangeActorFace` with an empty FaceSet —the actor left without a face— compiles and gives $FF, but no case runs it.
 - A `ChangeActorFace` on a troop page is still left out, as before: it is not among the troop's commands, and no game has one there.
+
+### 2026-12-14, Hornero: Merged and verified
+
+Merged as the-advocate 8f60d94b, after Cardón's Open menu. Chain on the merged tree green: fmt, `just test`, crate tests, lint, test game 1725 passed, ports build and boot 265, ABL 659. Delivered.
