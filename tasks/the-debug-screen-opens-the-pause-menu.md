@@ -150,3 +150,7 @@ branch carries option 1.
 
 To try it: START on the map, left to the last page, down to `Open menu`,
 A.
+
+### 2026-12-14, Hornero: Merged and verified
+
+Merged as the-advocate 944a23f3, ports f91add46; main had not moved, so the merged trees are the branches' byte for byte (checked) and Cardón's run stands: test game 1724, ports boot 265, ABL 659. Looked at The Frozen World's state page and its pause menu opened from it. Delivered with option 1 as the first version; taro's question stays open.
