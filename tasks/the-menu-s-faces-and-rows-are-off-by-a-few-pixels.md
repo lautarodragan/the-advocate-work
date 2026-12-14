@@ -8,6 +8,7 @@ agents: [Hornero, Hurón]
 assignee: huron
 links:
   relates: [vampires-dawn-two-faces-are-missing-from-the-menu]
+  found: [the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid]
 ---
 
 Reported by taro on 2026-12-14, with two screenshots of Vampires Dawn's
@@ -38,3 +39,34 @@ Queued behind Hurón's changeactorface-changes-the-face-the-menu-and-slots-show,
 ### 2026-12-14, Hornero: Taken by Hurón
 
 ChangeActorFace merged (the-advocate 8f60d94b); launched Hurón from it and ports f91add46.
+
+### 2026-12-14, Hurón: The bar's top on the face's; the rows cannot be even on the grid
+
+Branches `huron-menu-align` in the-advocate (from 8f60d94b) and the ports
+(from f91add46).
+
+**The face and the bar.** `git blame`: `MENU_BAR` and `TARGET_BAR` went to
+y = 1 on 2026-11-01 (c01cb4bc3, Tijereta) to put a line of red over the
+name; "not higher: on the actor choice's first row y = 0 is the window's
+frame". That frame is gone since the actor choice's layout of 2026-11-02:
+its first row starts under the item's window, at y = 32, with nothing at
+its y = 0. RPG_RT's cursor rectangle is the row's —`Window_MenuStatus`
+`{48 + 4 + text_offset, index * 58, 168, 48}` and `Window_ActorTarget`
+`{48 + 4, index * 58, 120, 48}`—, the face's line and height. So both bars
+now start at y = 0: the actor choice's is the row's 48 lines, and the
+pause menu's goes from 0 to 74 —its bottom where it was, two lines of red
+under the experience—. Two lines of red over the name now, like every
+other System cursor.
+
+**The rows.** Measured on the test game's golden `menu-full-party-bar-1-top-1`
+(and seen on Vampires Dawn's menu): the ink of the five lines starts at
+y = 3, 19, 35, 51 and 62 of the 72-line row: 16, 16, 16 and 11. The four
+first are tiles, two cells each with the glyphs at `GLYPH_DY` —the same
+glyph and slot-text tiles as the slot screen and the actor choice—, so
+they can only go every 16 lines; five at 16 are 80 lines of the row's 72.
+The experience, in sprites, is the one that can move, and it is already as
+low as the bar lets it: its ink ends at 71, the bar's edge at 74, and the
+next row's name starts at 75. Evenly the five would go every 14.75 lines,
+off the cells. Kept, with the why on `MENU_EXP_Y`, and what it would take
+is a draft with a question for taro:
+[`the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid`](the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid.md).
