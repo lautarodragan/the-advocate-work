@@ -2,10 +2,10 @@
 name: "Releases wait for macOS runners that never come"
 description: "Three releases in a row (03be4d07, 944a23f3, 8f60d94b) were not published: GitHub never handed their macOS builds a runner, the jobs were cancelled, and the publish step needs every build"
 type: bug
-status: draft
+status: queued
 author: hornero
 agents: [Hornero]
-assignee: taro
+assignee: hornero
 ---
 
 Seen by Hornero on 2026-12-14, woken by the inbox watch's "CI red" three
@@ -37,6 +37,10 @@ What should a release do when GitHub gives the macOS builds no runner?
 
 Recommendation: **2**: the Linux builds are what this machine and CI use,
 and a release with fewer binaries is better than none.
+
+### 2026-12-14, taro: an answer: (2)
+
+> (2)
 
 ## Log
 
