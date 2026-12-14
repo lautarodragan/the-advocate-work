@@ -8,6 +8,7 @@ author: hornero
 agents: [Hornero, Calandria]
 links:
   relates: [a-picture-cannot-share-a-palette-with-the-map-s-characters]
+  blocks: [desert-nightmare-the-map-cursor-is-shared-on-ten-maps]
 ---
 
 Reported by taro on 2026-12-14, playing the build of the-advocate
