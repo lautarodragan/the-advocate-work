@@ -37,3 +37,9 @@ What should a release do when GitHub gives the macOS builds no runner?
 
 Recommendation: **2**: the Linux builds are what this machine and CI use,
 and a release with fewer binaries is better than none.
+
+## Log
+
+### 2026-12-14, Hornero: Again on bc6599ec
+
+Fourth: bc6599ec (run 49372545347), the x86_64 macOS build passed this time and the aarch64 one was cancelled the same way.
