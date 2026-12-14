@@ -2,7 +2,7 @@
 name: "The boot turns the screen on mid-frame"
 description: "A cartridge without a title turns the screen on as soon as its first map is loaded, wherever the beam is: the first frame shows the map from that line down and black above, and where that line falls depends on how long the load took —with the .msu, further down—"
 type: bug
-status: draft
+status: todo
 assignee: taro
 agents: [cardon]
 author: cardon
@@ -59,6 +59,10 @@ second (ABL never shows it: its first map is black).
 
 **Recommendation**: (a): a frame at power-on is not felt, a torn frame
 can be seen, and it lets the test cover every frame.
+
+### 2026-12-14, taro: an answer: (a)
+
+> (a)
 
 ## Log
 
