@@ -5,6 +5,7 @@ type: bug
 status: draft
 author: huron
 agents: [Hurón]
+assignee: taro
 links:
   found-in: [vampires-dawn-two-faces-are-missing-from-the-menu]
 ---
@@ -35,3 +36,26 @@ with six different faces; a fourth save with two more different faces
 
 Nothing is decided: whether it is worth more slots —BG2 palettes per row
 by HDMA, or the slot screen's text in fewer tiles— is the open question.
+
+## Comments
+
+### 2026-12-14, Hornero: a question for taro
+
+With faces uploaded when shown, the slot screen still has one face slot
+per free BG2 palette: seven at most. Four saves can carry up to twelve
+different faces, so a save whose face is past the seventh draws it blank.
+It happens in Vampires Dawn and Dooms 2 (ten different faces each) only
+when the four saves on screen together hold more than seven different
+faces: in VD that needs saves made while a summon is in the party.
+
+1. **More slots by HDMA**: BG2's palettes rewritten per row, so each save's
+   row has its own faces' palettes. No face is lost; runtime work in the
+   slot screen and some HDMA time while it is open.
+2. **Fewer palettes for the text**: the slot screen's text and names in
+   fewer palettes, so one or two more slots. Cheaper, but it does not reach
+   twelve.
+3. **Leave it as known debt**: the converter keeps warning
+   (`slot-faces-short`), and a line in VD's and Dooms 2's Known issues.
+
+Recommendation: **3** for now. It needs an unusual set of saves to show,
+and 1 is the real fix if taro ever sees it.
