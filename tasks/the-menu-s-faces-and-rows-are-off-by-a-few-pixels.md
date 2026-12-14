@@ -2,9 +2,10 @@
 name: "The menu's faces and rows are off by a few pixels"
 description: "In the pause menu's party list the face sits a pixel off the selection box, and the HP, MP and EXP rows are spaced unevenly: wide between H and B, almost nothing between B and EP"
 type: bug
-status: queued
+status: doing
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Hurón]
+assignee: huron
 links:
   relates: [vampires-dawn-two-faces-are-missing-from-the-menu]
 ---
@@ -33,3 +34,7 @@ Every game's menu changes, so every menu golden moves, in its own commit.
 ### 2026-12-14, Hornero: Queued
 
 Queued behind Hurón's changeactorface-changes-the-face-the-menu-and-slots-show, which touches the same menu code.
+
+### 2026-12-14, Hornero: Taken by Hurón
+
+ChangeActorFace merged (the-advocate 8f60d94b); launched Hurón from it and ports f91add46.
