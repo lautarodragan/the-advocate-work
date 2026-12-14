@@ -8,7 +8,7 @@ agents: [Hornero, Calandria, Hurón]
 assignee: taro
 links:
   found: [the-slot-screen-shows-at-most-seven-faces]
-  relates: [changeactorface-changes-the-face-the-menu-and-slots-show]
+  relates: [changeactorface-changes-the-face-the-menu-and-slots-show, the-menu-s-faces-and-rows-are-off-by-a-few-pixels]
 ---
 
 Reported by taro on 2026-12-13, playing Vampires Dawn from the build of
@@ -102,6 +102,16 @@ at the smallest cost, and the threshold moves to 68.
 ### 2026-12-14, Hornero: noted
 
 Option 1: `STACK` 8 bytes more, the threshold to 68. Hurón adds it on his branch; then the merge and the chain.
+
+### 2026-12-14, taro: VD's faces work
+
+> ahora puedo confirmar que las caras en VD andan bien. No lo probé en ABL ni Dooms 2 — no tengo forma fácil de llegar rápidamente a probar eso, en este momento, pero asumamos que anda bien. Si veo algún error, levantaré un ticket de bug y ya.
+
+(In chat.)
+
+### 2026-12-14, Hornero: noted
+
+Noted: confirmed in Vampires Dawn; ABL and Dooms 2 assumed good until a bug says otherwise. Closing is yours from the page.
 
 ## Log
 

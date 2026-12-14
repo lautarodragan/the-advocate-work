@@ -7,7 +7,7 @@ author: hornero
 agents: [Hornero, Hurón]
 assignee: taro
 links:
-  relates: [the-debug-screen-shows-the-hero-s-position, the-debug-screen-s-state-page-drops-its-row-numbers]
+  relates: [the-debug-screen-shows-the-hero-s-position, the-debug-screen-s-state-page-drops-its-row-numbers, the-debug-screen-opens-the-pause-menu]
 ---
 
 Asked by taro on 2026-12-13, after handing over a save from a save stone
