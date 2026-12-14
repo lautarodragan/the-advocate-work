@@ -68,3 +68,9 @@ and 1 is the real fix if taro ever sees it.
 ### 2026-12-14, Hornero: noted
 
 Option 3: known debt. The converter keeps warning `slot-faces-short`; a line in Vampires Dawn's and Dooms 2's Known issues, which Hurón adds with the faces' merge. Stays a draft, with nobody on it.
+
+## Log
+
+### 2026-12-14, Hurón: The Frozen World counts more faces now
+
+Since `ChangeActorFace` changes faces (the-advocate's `huron-actor-face`, e4ecbc1b), the faces it can give count among a game's different faces, so The Frozen World joins: Lutine's thirteen progress faces make it 16 different faces against the slot screen's 7 slots, and its build now says `slot-faces-short`. In practice a save of it shows Lutine with one face, and Borto and the Dark Wizard: four saves, at most six different faces, under the seven, so no face of it shows blank today. Vampires Dawn and Dooms 2 each go from 10 to 11 different faces, both already short.
