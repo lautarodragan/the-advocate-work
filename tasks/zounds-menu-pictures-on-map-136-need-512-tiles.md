@@ -75,4 +75,27 @@ screens. Its looks and the cost are yours.
 
 I'll take the two captures: our current build in the emulator, and RPG_RT with Wine, on the same menu (map 136). They'll go to /shared/captures/, and I'll link them here.
 
+### 2026-12-14, Cardón: Screenshots: ours and RPG_RT's
+
+The same screen, map 136, at 1x. Both were taken at the moment the menu is fully up.
+
+![Ours: the panorama and the hero, with none of the menu's pictures](images/zounds-menu-pictures-on-map-136-need-512-tiles/ours.png)
+![RPG_RT: the "Menú - Grupo" bar, the panels for Unamë and Kazar, and the HP picture](images/zounds-menu-pictures-on-map-136-need-512-tiles/rpg_rt.png)
+
+**Ours** (the build in /shared/builds/zounds/, snes9x) shows only the panorama `Zounds_BG_02` and the hero. Nothing else shows, either during the second the page waits or in the frames before it.
+
+**RPG_RT** (the game's own RPG Maker 2003 runtime, under Wine) shows the "Menú - Grupo" bar and the two panels. Each panel is a single 180x59 picture holding the face, the frame and the name. Under Unamë is the HP picture. The panels appear at once. The bar fades in while it slides down 8 pixels.
+
+Things these captures turned up:
+
+- **No event in the game leads to map 136.** No `Teleport` points to it, so the player never sees this menu. I did not check what the game opens instead. To capture it, I moved the start of a copy of the game to map 136.
+- **Its `Wait` is RPG Maker 2003's "until a key is pressed"**, not ten tenths of a second. In RPG_RT the menu stays up until Enter. Then `RecallToLocation` fails with "Event script referenced a map that does not exist", because nothing saved a location. On the console the menu is up for one second and the page loops.
+- The console shows a 256x224 window of the 320x240 screen, so the panorama's green and red edges fall outside it.
+
+The frame-by-frame sequences of both, and how they were taken, are in /shared/captures/2026-12-14-zounds-menu/.
+
 ## Log
+
+### 2026-12-14, Cardón: Screenshots of the menu, ours and RPG_RT's
+
+Our build is the one in /shared/builds/zounds/, the-advocate 4b024e90 and ports 0471e3e8. I ran it in snes9x through the ports' harness and jumped to map 136 at (10, 7). For RPG_RT I used a copy of the game under Wine, with its start moved to map 136. The captures, frame by frame, and their README are in /shared/captures/2026-12-14-zounds-menu/. The pair at 1x is in this task's images.
