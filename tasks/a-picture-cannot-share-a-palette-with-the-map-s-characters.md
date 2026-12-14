@@ -8,7 +8,7 @@ author: hornero
 agents: [Calandria]
 links:
   found: [desert-nightmare-s-cores-part-on-a-message-s-blank-when-map-16-loads-later]
-  relates: [a-picture-with-a-few-colours-too-many-is-not-drawn-at-all]
+  relates: [a-picture-with-a-few-colours-too-many-is-not-drawn-at-all, desert-nightmare-the-town-map-has-no-cursor]
 ---
 
 ABL's map 45, "Security Footage", has a parallel page (event 10 at (0, 1))
