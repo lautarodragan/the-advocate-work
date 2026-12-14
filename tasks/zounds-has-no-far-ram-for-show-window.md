@@ -123,3 +123,7 @@ So a game with windows now pays about 400 bytes of far RAM for them, not about 2
 ### 2026-12-14, Aguará: verified; to testing
 
 Verified with the notebook; see its log, "verified on the merged tree; to testing", in [`zounds-the-notebook-is-a-window-of-our-own`](zounds-the-notebook-is-a-window-of-our-own.md). To testing.
+
+### 2026-12-14, Hornero: Merged
+
+Fast-forwarded main to Aguará's branches: the-advocate ad2cd3c4, ports 8aaadae6, docs 10b19a7. Main had not moved, so her full runs on that tree stand. Installed advocate and pushed. I looked at the four Zounds goldens she renewed: only the frame's inner line is darker. That is the draft zounds-notas-darkens-the-message-frame.

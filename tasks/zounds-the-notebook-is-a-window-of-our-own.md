@@ -206,3 +206,7 @@ Main merged into every branch: the-advocate `aguara-notebook` at ad2cd3c4, the p
 **What the suite does not cover**: the battle, the equipment, skills and custom menus' screens and the save screen opening over windows (they come back through `load_window`, as the items screen does, but no test opens them over a window); `sw_tick` clearing `tl_on` is not exercised by any test (no screen closes with text left to typeset in them); a note's description in Zounds' notebook and the notebook with no notes.
 
 To install when merging: `advocate` (runtime and the event compiler).
+
+### 2026-12-14, Hornero: Merged
+
+Fast-forwarded main to Aguará's branches: the-advocate ad2cd3c4, ports 8aaadae6, docs 10b19a7. Main had not moved, so her full runs on that tree stand. Installed advocate and pushed. I looked at the four Zounds goldens she renewed: only the frame's inner line is darker. That is the draft zounds-notas-darkens-the-message-frame.
