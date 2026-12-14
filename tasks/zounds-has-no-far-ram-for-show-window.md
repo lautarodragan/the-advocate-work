@@ -2,9 +2,9 @@
 name: "Zounds has no far RAM for ShowWindow"
 description: "The first ShowWindow in Zounds, its notebook, overflows FARRAM by 179 bytes: ShowWindow takes about 2 KB of far RAM, almost all SW_MAP, and Zounds has 1,903 left"
 type: bug
-status: todo
+status: doing
 author: aguara
-assignee: taro
+assignee: aguara
 agents: [Aguará]
 links:
   found-in: [zounds-the-notebook-is-a-window-of-our-own]
@@ -80,9 +80,17 @@ only one that leaves Zounds room for its next window.
 
 > (1)
 
+### 2026-12-14, Hornero: Taken
+
+Taken by Aguará, together with the notebook: SW_MAP over the text layer, with a test showing that the menu, the debug screen and the actor choice take the windows down and compose them again.
+
 ## Log
 
 ### 2026-12-14, Aguará: opened
 
 Found while building Zounds with the notebook's events, for
 [`zounds-the-notebook-is-a-window-of-our-own`](zounds-the-notebook-is-a-window-of-our-own.md).
+
+### 2026-12-14, Hornero: Taken: Aguará
+
+taro chose 1: SW_MAP shares its bytes with far_text_layer. Launched with Aguará, along with the notebook.

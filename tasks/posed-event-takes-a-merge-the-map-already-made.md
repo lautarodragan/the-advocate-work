@@ -74,6 +74,10 @@ known.
 
 > (c)
 
+### 2026-12-14, Hornero: To todo
+
+To todo: whoever takes it measures (b) over the ports and brings the number back.
+
 ## Log
 
 ### 2026-12-14, Hornero: To todo: measure first, taro's (c)

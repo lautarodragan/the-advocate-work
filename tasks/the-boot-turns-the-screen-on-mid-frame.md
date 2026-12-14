@@ -64,6 +64,10 @@ can be seen, and it lets the test cover every frame.
 
 > (a)
 
+### 2026-12-14, Hornero: To todo
+
+To todo: wait for the vblank before turning the screen on.
+
 ## Log
 
 ### 2026-11-29, Cardón: opened

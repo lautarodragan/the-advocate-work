@@ -2,9 +2,10 @@
 name: "Zounds: the notebook is a window of our own"
 description: "Zounds' notebook (common events 29, 30, 41), made of pictures that fit beside no map, becomes a full-screen window with its options, drawn with a System graphic made by hand from its own background"
 type: feature
-status: queued
+status: doing
 author: hornero
 agents: [Hornero, Aguará]
+assignee: aguara
 links:
   relates: [zounds-pick-axe-and-notebook-fit-beside-no-map, a-window-system-for-rm, custom-menu-of-our-own-not-made-of-pictures, show-window-a-window-command-of-our-own]
   found: [zounds-has-no-far-ram-for-show-window]
@@ -172,3 +173,7 @@ Merged main into every branch: the-advocate 8f60d94b, ports f91add46, and the bo
 ### 2026-12-14, Hornero: Queued behind two blockers
 
 Not merged: its test-game case turns 28 big-picture tests red (a latent bug three more variables uncover, the-test-game-s-big-pictures-break-with-three-more-variables), and Zounds' common events as windows do not link for want of far RAM (zounds-has-no-far-ram-for-show-window, taro's question). Branches kept: aguara-notebook in the-advocate, ports and docs, aguara-notebook-events in ports. Queued until both are settled.
+
+### 2026-12-14, Hornero: Taken again: Aguará
+
+Both blockers are settled. Calandria's window-ids fix is on main, and taro chose 1 for far RAM. Resumed with Aguará on her kept branches.

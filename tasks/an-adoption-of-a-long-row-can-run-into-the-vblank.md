@@ -71,6 +71,10 @@ something you have felt while playing.
 
 > (b)
 
+### 2026-12-14, Hornero: Closed
+
+Closed as cancelled, with the measurements kept here.
+
 ## Log
 
 ### 2026-12-14, Hornero: Closed: taro chose (b)

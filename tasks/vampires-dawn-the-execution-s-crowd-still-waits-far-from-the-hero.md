@@ -61,6 +61,10 @@ it is the same point as the hero whenever the camera follows him.
 
 > let’s do (a), separate from the other task. this one seems like an obvious improvement — the other, I’m still not completely sure.
 
+### 2026-12-14, Hornero: To todo
+
+To todo, on its own: measure from the camera's centre.
+
 ## Log
 
 ### 2026-12-08, Calandria: opened

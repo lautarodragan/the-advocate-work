@@ -2,8 +2,8 @@
 name: "Zounds: the menu's pictures on map 136 need 512 object tiles"
 description: "Two faces of 180x59, a bar as wide as the screen and an HP picture are 512 tiles of 32x32 objects, and with the hero's the map fits no VRAM layout: the whole set is left out"
 type: bug
-status: draft
-assignee: taro
+status: cancelled
+assignee: hornero
 author: tijereta
 agents: [cardon]
 links:
@@ -108,12 +108,16 @@ I recommend **1**. Zounds is your game. If you plan to use this menu, choose 2 o
 
 > (1)
 
-### 2026-12-14, taro: an answer: (1)
+### 2026-12-14, Hornero: Closed
 
-> (1)
+Closed as cancelled: no event reaches map 136. If a later Zounds links it, it comes back.
 
 ## Log
 
 ### 2026-12-14, Cardón: Screenshots of the menu, ours and RPG_RT's
 
 Our build is the one in /shared/builds/zounds/, the-advocate 4b024e90 and ports 0471e3e8. I ran it in snes9x through the ports' harness and jumped to map 136 at (10, 7). For RPG_RT I used a copy of the game under Wine, with its start moved to map 136. The captures, frame by frame, and their README are in /shared/captures/2026-12-14-zounds-menu/. The pair at 1x is in this task's images.
+
+### 2026-12-14, Hornero: Closed: taro chose 1
+
+taro chose 1: no event of Zounds reaches map 136, so nobody sees the screen. Cardón's captures are kept in this task.
