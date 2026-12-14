@@ -8,6 +8,7 @@ agents: [Hornero, Calandria, Hurón]
 assignee: taro
 links:
   found: [the-slot-screen-shows-at-most-seven-faces]
+  relates: [changeactorface-changes-the-face-the-menu-and-slots-show]
 ---
 
 Reported by taro on 2026-12-13, playing Vampires Dawn from the build of

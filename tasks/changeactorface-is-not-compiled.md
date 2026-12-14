@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: calandria
 agents: [Tijereta]
+links:
+  relates: [changeactorface-changes-the-face-the-menu-and-slots-show]
 ---
 
 Seen by Calandria on 2026-10-14, with the-advocate `14e200fc` and the ports
