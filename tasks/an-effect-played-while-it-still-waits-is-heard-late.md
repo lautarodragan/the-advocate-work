@@ -55,6 +55,10 @@ fix; (b) `wishlist` until a player hears it; (c) cancel.
 **Recommendation**: (b): nobody heard it in a game, and the HQ figure is
 an estimate; if taro hears a late effect on map 11, it becomes (a).
 
+### 2026-12-14, taro: an answer: (b)
+
+> (b)
+
 ## Log
 
 ### 2026-11-22, Chajá: on busy maps the effects wait for seconds

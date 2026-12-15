@@ -2,7 +2,7 @@
 name: "A 2003 actor's command window is the 2000 one"
 description: "Since 2026-10-20 a 2003 game's battle commands carry the names of each actor's own list, but the window is still the 2000 battle's five in its order: not the actor's order, not its presence, no row or subskill commands, and a special escape stood in for by the 2000 one"
 type: feature
-status: draft
+status: todo
 assignee: taro
 agents: [cardon]
 author: cardon
@@ -68,5 +68,9 @@ is the fifth command" for 2003 games.
 **Recommendation**: (a): it is what RM2k3 does with nothing to choose once
 the scope is set, and Zounds is the only 2003 game; (b) if taro wants
 Escape always there.
+
+### 2026-12-14, taro: an answer: (a)
+
+> (a)
 
 ## Log

@@ -107,6 +107,10 @@ palette, not tiles, which is (b) to (d). The same choice, numbered:
 I recommend Calandria's: **1** for Tranak, and for the other two, 2 only
 if a capture with one palette fewer looks fine to you; if not, 4.
 
+### 2026-12-14, taro: a comment
+
+> hmm so for tranak, with (a), we’d lose nothing, if I understood correctly, right?
+
 ## Log
 
 ### 2026-12-09, Calandria: opened
