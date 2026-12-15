@@ -589,7 +589,10 @@
   // On a phone an open task's description leaves the sticky header for
   // the top of its body, and goes back when the task closes: see the
   // stylesheet's last rule.
-  const phone = window.matchMedia?.('(hover: none) and (pointer: coarse)');
+  // `?phone` in the address forces it on a desktop, to debug the phone's
+  // path in a desktop browser's inspector (taro's Safari, 2026-12-15).
+  const phone = new URLSearchParams(location.search).has('phone')
+    ? {matches: true} : window.matchMedia?.('(hover: none) and (pointer: coarse)');
   document.addEventListener('toggle', e => {
     if (!phone?.matches || !e.target.matches?.('details.task')) return;
     const s = e.target.querySelector(':scope > summary');
