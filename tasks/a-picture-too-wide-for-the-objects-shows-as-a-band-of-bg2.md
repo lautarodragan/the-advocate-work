@@ -86,6 +86,10 @@ says, the cut stays.
 
 > (a)
 
+### 2026-12-15, Hornero: Already so
+
+(a) is what is built: the cut stays, and nothing changes. Close it when the titles look right to you in play.
+
 ## Log
 
 ### 2026-12-08, Hornero: taken for Calandria

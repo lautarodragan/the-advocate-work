@@ -84,6 +84,10 @@ What to decide: whether `data/` writes enums by name.
 
 > (a)
 
+### 2026-12-15, Hornero: Already so
+
+(a) is what Hurón already did on 2026-12-09: data/ writes enums by name, byte for byte the same ROMs. Nothing left to do; close it when you've looked.
+
 ## Log
 
 ### 2026-12-09, Hornero: opened

@@ -132,6 +132,10 @@ show if the author had written it. Once you pick one, it is a short task.
 
 > (a)
 
+### 2026-12-15, Hornero: Already so
+
+(a) is what Hurón already did on 2026-11-27: the messages are written in Spanish in Zounds' repository, and dumped. Nothing left to do; close it when you've seen them in a battle.
+
 ## Log
 
 ### 2026-11-22, Hurón: seen on the screen
