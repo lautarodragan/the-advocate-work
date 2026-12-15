@@ -2,8 +2,9 @@
 name: "mapdata's Bank::All is only read from its own fixtures"
 description: "`request::Bank` keeps an `All` variant, a bank without its fourth field, that the converter never builds: only mapdata's test fixture has three-element banks"
 type: refactor
-status: todo
+status: queued
 author: aguara
+assignee: hornero
 links:
   found-in: [mapinfo-carries-wally-s-answer-as-json-between-two-types]
 ---
@@ -33,3 +34,7 @@ rm2k-snes-mapdata` would check it.
 ### 2026-12-05, Hornero: promoted to todo
 
 Code debt: a variant only its fixtures use; the fixtures move to what the converter sends.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

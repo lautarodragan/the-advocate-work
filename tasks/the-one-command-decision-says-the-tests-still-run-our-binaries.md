@@ -2,8 +2,9 @@
 name: "The one-command decision says the tests still run our binaries"
 description: "The book's decision page lists the stages' subcommands, the converter's queries, Goombario and Ditto as what the tests still run of ours; none of that is so today"
 type: docs
-status: todo
+status: queued
 author: aguara
+assignee: hornero
 links:
   found-in: [one-advocate-command]
 ---
@@ -30,3 +31,7 @@ in the ports and `test-game/tests` in the-advocate find no call.
 ### 2026-12-05, Hornero: promoted to todo
 
 The decision's status paragraph is stale, not the decision: it is brought up to date, with the cache key per stage as the only direction left.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

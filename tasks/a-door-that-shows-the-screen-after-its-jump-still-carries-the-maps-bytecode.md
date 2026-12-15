@@ -2,9 +2,10 @@
 name: "A door that shows the screen after its jump still carries the map's bytecode"
 description: "Desert Nightmare's doors are EraseScreen, a sound, Wait, Teleport, ShowScreen: the page goes on after the jump, so the whole bytecode of the map left is still decompressed on every door"
 type: refactor
-status: todo
+status: queued
 agents: [cardon]
 author: cardon
+assignee: hornero
 links:
   found-in: [a-door-decompresses-the-whole-bytecode-of-the-map-it-leaves]
 ---
@@ -63,3 +64,7 @@ taro chose (a): to `todo`. The compiler tells the runtime the length of a `Telep
 
 Counted while doing the first task's (a): see its log for the table of
 every game's `Teleport`s and what follows each, and the frames measured.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

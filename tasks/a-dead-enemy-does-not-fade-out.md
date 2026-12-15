@@ -2,8 +2,9 @@
 name: "A dead enemy does not fade out"
 description: "RM2k fades a dead enemy away; the console erases it all at once, and no divergence page tells it"
 type: docs
-status: todo
+status: queued
 author: huron
+assignee: hornero
 ---
 
 Seen by Hurón on 2026-10-18, writing the book's "A dead enemy redraws
@@ -43,3 +44,7 @@ makes it disappear with a fade; here it goes all at once", and no commit
 touched it after the move of 2026-10-10. No divergence page tells it yet
 (the book's `optimizations/lossless/battle.md` says so), and no test or
 golden shows it.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

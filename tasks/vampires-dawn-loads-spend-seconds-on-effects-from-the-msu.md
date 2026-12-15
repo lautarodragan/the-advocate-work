@@ -2,7 +2,7 @@
 name: "Vampires Dawn's loads spend seconds on effects from the .msu"
 description: "A door in Vampires Dawn adds 78 frames to the fade on average, up to 215: most of it uploading sound effects read from the .msu, which go up whole and do not fit in the fade's frozen ticks"
 type: refactor
-status: todo
+status: queued
 assignee: hornero
 author: cardon
 agents: [cardon]
@@ -123,3 +123,7 @@ fewer bytes, and the fade has a fixed number of black ticks.
 ### 2026-12-11, hornero: taro chose; to todo
 
 taro's answer is in the comments.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

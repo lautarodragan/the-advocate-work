@@ -2,9 +2,10 @@
 name: "A refresh costs frames on maps of many pages"
 description: "Choosing the active pages still walks every page of the map at ~1.85 lines each: a switch that flips on The Frozen World's maps 2 and 3 (~420 pages) costs ~3 frames"
 type: refactor
-status: todo
+status: queued
 agents: [cardon]
 author: aguara
+assignee: hornero
 links:
   found-in: [frozen-world-the-battle-maps-lag]
   relates: [abl-lazer-teeth-s-rock-lags, a-common-event-s-variable-write-refreshes-pages-no-one-looks-at, a-refresh-hides-again-rows-that-are-already-hidden, walkers-without-a-slot-ask-for-one-on-every-refresh, a-refresh-of-many-events-split-across-ticks]
@@ -84,3 +85,7 @@ and
 [`walkers-without-a-slot-ask-for-one-on-every-refresh`](walkers-without-a-slot-ask-for-one-on-every-refresh.md),
 and what asks for the refresh every frame there to
 [`a-common-event-s-variable-write-refreshes-pages-no-one-looks-at`](a-common-event-s-variable-write-refreshes-pages-no-one-looks-at.md).
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

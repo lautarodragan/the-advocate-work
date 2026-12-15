@@ -2,8 +2,9 @@
 name: "The book still points at the tasks' old folders"
 description: "Two current pages of the book send the reader to tasks/todo/ and tasks/wishlist/, folders that no longer exist: the state lives in each task's status"
 type: docs
-status: todo
+status: queued
 author: aguara
+assignee: hornero
 links:
   found-in: [tests-without-the-stages-subcommands]
 ---
@@ -28,3 +29,7 @@ old folders, but they are snapshots and stay.
 ### 2026-12-05, Hornero: promoted to todo
 
 Broken pointers in the book; nothing to choose.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

@@ -2,8 +2,9 @@
 name: "The converter's stages page gives the old ladder for a map's pictures"
 description: "The book's `internals/the-converters-stages.md` says a map with pictures drops its still animations and then its pictures before trying turns or a slot cache; since the-advocate `7441553b` Wally tries the slots that lose nothing, and then the masks, first"
 type: docs
-status: todo
+status: queued
 author: huron
+assignee: hornero
 links:
   found-in: [the-converter-s-stages-and-what-each-spends]
 ---
@@ -38,3 +39,7 @@ The page is in `internals/`, which has to be current.
 ### 2026-12-06, Hornero: promoted to todo
 
 An internals page out of date with the code since 7441553b; it holds back closing the-converter-s-stages-and-what-each-spends.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

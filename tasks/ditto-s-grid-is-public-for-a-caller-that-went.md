@@ -2,8 +2,9 @@
 name: "Ditto's dump::grid is public for a caller that went"
 description: "dump::grid was made public for rm2k-sketch to write .tiles; sketch went, and its only caller is the dump itself"
 type: refactor
-status: todo
+status: queued
 author: aguara
+assignee: hornero
 links:
   found-in: [rm2k-sketch-becomes-a-library]
 ---
@@ -27,3 +28,7 @@ it goes back to private, or its comment names the next caller —perhaps
 ### 2026-12-05, Hornero: promoted to todo
 
 Code debt: a pub left for a caller that is gone.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

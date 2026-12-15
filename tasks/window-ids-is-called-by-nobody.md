@@ -2,9 +2,10 @@
 name: "`window_ids` is called by nobody"
 description: "rm2k-snes-events' `windows::window_ids` says the converter asks it to size the window slots, but nothing calls it: the converter counts them in `scan::window_slots`"
 type: refactor
-status: todo
+status: queued
 author: calandria
 agents: [Calandria]
+assignee: hornero
 links:
   found-in: [the-test-game-s-big-pictures-break-with-three-more-variables]
 ---
@@ -38,3 +39,7 @@ Not fixed there: it changes nothing a ROM does.
 ### 2026-12-14, Hornero: Promoted to todo
 
 Promoted by Hornero: dead code whose doc says otherwise; removing it (or wiring it where its doc says) changes nothing seen, and the task says what to do.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

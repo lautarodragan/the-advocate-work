@@ -3,9 +3,10 @@ name: "Tests that still expect the encounters' dice"
 description: "The test game's field battle is frozen on the step our generator gives, and ABL's random battles reach their troop with a seed written in the harness: a change of the encounters' generator turns them red with nothing wrong, as the encounter rate test did"
 type: refactor
 game: [test-game, abl]
-status: todo
+status: queued
 author: mulita
 agents: [Mulita]
+assignee: hornero
 links:
   found-in: [the-encounter-rate-test-expects-our-own-dice]
 ---
@@ -40,3 +41,7 @@ xorshift triple— and run both.
 ### 2026-12-04, Hornero: promoted to `todo`
 
 Promoted by Hornero: verified in Mulita's report (the field battle on step 8, ABL's `SEED_OF_*`); the fix is taro's decision for the battle tests, 2 (a) of `battle-tests-without-simulate`, applied to what is left; tests only.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

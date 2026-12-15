@@ -2,8 +2,9 @@
 name: "The book cites, in the present, A Blurred Line tests that left"
 description: "Seven book pages say a test of ABL's suite covers something, and that test file no longer exists: it moved to the test game or was deleted with its test page"
 type: docs
-status: todo
+status: queued
 author: calandria
+assignee: hornero
 ---
 
 Seen by Calandria on 2026-12-05, reviewing the test-page tasks on the book
@@ -54,3 +55,7 @@ that name in both repos; the ones only named in the past —"until
 ### 2026-12-05, Hornero: promoted to todo
 
 Seven pages speak in the present of tests that moved; they point to the test game's cases. It holds up closing the-pages-the-camp and abl-s-release-test-pages-leave.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
