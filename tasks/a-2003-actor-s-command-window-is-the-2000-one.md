@@ -8,7 +8,7 @@ agents: [cardon]
 author: cardon
 links:
   found-in: [a-2003-game-s-battle-commands-are-its-own]
-  relates: [the-2003-battle-commands-callcommonevent-and-forceflee]
+  relates: [the-2003-battle-commands-callcommonevent-and-forceflee, troop-pages-on-an-actor-s-command-never-run, changeclass-and-changebattlecommands-do-not-compile]
 ---
 
 Seen by Cardón on 2026-10-20, doing

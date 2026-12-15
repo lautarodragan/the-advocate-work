@@ -1,0 +1,28 @@
+---
+name: "A branch on the decision key does not compile"
+description: "ConditionalBranch type 8 —was this event started by the decision key— keeps 382 map pages of Alter Aila out, each by itself alone; Zounds has 7"
+type: feature
+game: alter-aila
+status: draft
+author: calandria
+links:
+  found-in: [alter-aila-what-it-takes-to-port]
+---
+
+Seen by Calandria on 2026-12-15, measuring Alter Aila
+([`alter-aila-what-it-takes-to-port`](alter-aila-what-it-takes-to-port.md)),
+with the-advocate `dc2d6352` plus `8b76e509` of the branch
+`calandria-alter-aila`, and the ports `814eebb4`.
+
+**What happens**: `ConditionalBranch` with type 8 asks whether the
+running event was started by the decision key —easyrpg's
+`CommandConditionalBranch`, "Key decision initiated this event",
+`frame.triggered_by_decision_key`—. It is RM2k's, not 2003's, and the
+compiler does not compile it: in Alter Aila's `culprits.json` it is
+**382 map pages, and in every one it is the only culprit**, always as
+`[8, 0, 0, 0, 0, 1]` (with an else). It is the most common reason a map
+page of the game is left out. The Zounds study counted 7.
+
+**To reproduce**: build the survey's project and read `culprits.json`
+beside the ROM, or `~/scratch/calandria/alter-aila/scripts/culprit_families.py`
+over it.
