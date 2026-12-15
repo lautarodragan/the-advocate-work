@@ -43,3 +43,9 @@ with a page that moves a missing id, red; then `just culprits` in
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Cardón: Fixed: the route is skipped and noted
+
+In the-advocate's `cardon-fixes`, "A MoveEvent on an event the map does not have is skipped". easyrpg's `CommandMoveEvent` asks `GetCharacter`, which gives null for an id the map does not have, and the command does nothing. Now the command compiles to nothing with a loss, "move-skipped", and the page compiles. "This event" after a jump to another map, and an event on a map the compiler does not know, are skipped the same way. A vehicle still does not compile; an event that exists past the console's RAM keeps what it did.
+
+Test: `a_move_event_on_an_event_the_map_does_not_have_is_skipped`, red before.

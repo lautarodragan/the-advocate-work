@@ -47,3 +47,9 @@ Promoted by Hornero: counted in Ib with its maps and pages, what RM2k does and t
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Cardón: Done: OP_SWITCH_RANGE and OP_VAR_RANGE
+
+In the-advocate's `cardon-fixes`, "A range of switches or variables is one opcode however long". `OP_SWITCH_RANGE` (0x61 on the branch) loops over `set_switch` (`Game_Switches::SetRange`); `OP_VAR_RANGE` (0x62) is the last slot and an `OP_VAR`'s operands, and `op_var_range` runs `var_one` —`op_var`'s body, now a subroutine— once per slot, so the operand is worked out again per variable as `Game_Variables::WriteRange` does (a random per variable, a variable inside the range read anew past itself, `WriteRangeVariable`). A range's slots are consecutive, which the compiler checks. A range of one is still `OP_SWITCH`/`OP_VAR`; every other range of switches is now six bytes. A toggled range is still unrolled, up to 64.
+
+Tests: `a_range_is_one_opcode_however_long`; the test game's `variables-ranges`, with switches 1941-1950 —the switches handed out, 2171-2180, are past the switch table's 2048— and variables 2173-2176.

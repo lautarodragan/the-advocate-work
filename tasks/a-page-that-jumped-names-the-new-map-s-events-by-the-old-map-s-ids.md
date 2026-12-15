@@ -53,3 +53,9 @@ destination's table) and changes no game that compiles today, by
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Cardón: Fixed with the Longing Ribbon's task: same root
+
+The same root as [`a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left`](a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left.md): fixed for both in one commit of the-advocate's `cardon-fixes`, "An event named after a jump is the destination's". That task's log says what changed.
+
+The test game's case is the one this draft gave, as `ids-after-a-jump`: the meadow's case jumps to the workshop and names the Mover itself, and calls the Director's page 2. `variables-cells` keeps going through the Director, and its docstring no longer says the case cannot name the Mover.

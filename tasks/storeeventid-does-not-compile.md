@@ -46,3 +46,11 @@ Promoted by Hornero: counted in Ib with its maps and pages, what RM2k does and t
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Cardón: Done: OP_EVENT_AT
+
+In the-advocate's `cardon-fixes`, "StoreEventID compiles". `OP_EVENT_AT` (0x64 on the branch) carries `OP_TERRAIN`'s operands, then the map's events' ids by index, which the compiler knows (`MapEvents::ids`, the destination's after a jump); `op_event_at` walks `ev_pos_buf` from the last event to the first, as `Game_Map::GetEventAt` does, erased or not, and writes the id it finds, 0 for nobody. Both cell modes (`ValueOrVariable`). Without a map (a common event's shared body) or on a map the compiler does not know, it does not compile.
+
+Not looked at: the twins, the events past the console's RAM; a line in the book's "Events that do not fit in the RAM" says so (branch `cardon-fixes` of the-advocate-docs).
+
+Tests: `store_event_id_carries_the_map_s_ids_by_index`; the test game's `store-event-id`, which jumps to the workshop and asks for the Still, the Mover, an empty cell and, by variables, the Twin; red with the tools before the series. Ib's five pages not measured: the port is on the ports' `cardon-ib`, not merged.

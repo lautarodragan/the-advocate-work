@@ -68,3 +68,13 @@ Promoted by Hornero: counted over the whole game with its maps and pages, it is 
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Cardón: Fixed: ids after a jump are the destination's
+
+Same root as [`a-page-that-jumped-names-the-new-map-s-events-by-the-old-map-s-ids`](a-page-that-jumped-names-the-new-map-s-events-by-the-old-map-s-ids.md), and fixed for both in one commit of the-advocate's `cardon-fixes`, "An event named after a jump is the destination's".
+
+`MapEvents::after_jump` now takes the destination and swaps in its events, from an `Atlas` of every map of the cartridge as the console loads it, which `prepare` builds for the scan, the compilation and the culprits. RM2k looks every event up on the map it is on (easyrpg's `Game_Interpreter::GetCharacter` → `Game_Map::GetEvent`; `CommandCallEvent` the same). "This event" after the jump is nobody (`Game_Interpreter_Map::OnMapChange` zeroes the frames' event ids); on a map the compiler cannot know (a `RecallToLocation` from variables) no id names anybody. A parallel page keeps its own map's ids, since it does not run on the other side. The landings follow a map event's page called after a jump on the destination too.
+
+Not changed: a `Teleport` inside a branch still counts for every command after it, and a call after a jump is still pasted, not an `OP_CALL_PAGE`.
+
+Tests: `an_event_named_after_a_jump_is_the_destination_s` and the call and landings tests, seen red with the old lookup; the test game's `ids-after-a-jump` (variables 2171-2172), which jumps to the workshop, walks and reads the Mover and calls the Director's page 2.

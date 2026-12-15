@@ -56,3 +56,11 @@ Promoted by Hornero: counted over the whole game with its maps and pages, it is 
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Cardón: Done: OP_VAR_AT and class 2, with a number-to-slot search
+
+In the-advocate's `cardon-fixes`, "ControlVars into and from the variable another one points to". The converter writes `var_numbers` (the numbers with a slot, in order) and `var_number_slots`; `var_slot_of`, far code beside `var_arith`, finds a number's slot by a binary search. `OP_VAR_AT` (0x63 on the branch) is an `OP_VAR` whose slot is the pointer's: `op_var_at` looks the number up and runs `var_one` on that slot. Operand class 2 is `a`'s slot, as class 1's, and `var_one` looks the number up before reading. The write asks for the refresh if any variable is looked at; `note_constant` forgets every constant after one. A range read through a pointer works too (`OP_VAR_RANGE` runs `var_one`).
+
+**The limit**: a number no page of the game names has no slot, so a write to it is lost and a read gives 0, where RM2k keeps every variable. New divergence in the book, "A variable no page names is not kept" (branch `cardon-fixes` of the-advocate-docs). The blocks a game walks with a pointer are almost always named somewhere else; whether The Longing Ribbon's are is not measured here (its port is not merged).
+
+Tests: `a_variable_another_one_points_to_is_written_and_read`; the test game's `variables-pointed` (variables 2177-2180), red with the tools before the series.

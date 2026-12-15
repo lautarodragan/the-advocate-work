@@ -57,3 +57,11 @@ Promoted by Hornero: verified with the test game's troop 11; compiling a six-par
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Cardón: Fixed: six compile when the operand reads only the sixth
+
+In the-advocate's `cardon-fixes`, "A ControlVars with six parameters compiles when its operand reads six". easyrpg's `CommandControlVariables` reads `parameters[6]` only for random, item, actor and character; a constant, a variable or "other" with six now compile as with seven (the seventh read as 0), and the variable sweep and `note_constant` look at them too, or the variable would have no slot. An operand that needs the seventh still does not compile.
+
+The other half of the question —naming a page left out in the build's output, not only in `culprits.json`— is not done here.
+
+Tests: `a_control_vars_with_six_parameters_compiles_if_its_operand_reads_one`, seen red with the old check; the test game's troop 11 has its first page's `ControlVars` back at six parameters, which `test_troop.py` runs in battle.
