@@ -2,8 +2,10 @@
 name: "Rain set only by a common event carries no drops"
 description: "scan::has_rain looks at the maps' pages and the test pages but not at the common events, unlike has_sandstorm, so a game whose only rain comes from a common event would build without the drops and its rain would not be drawn"
 type: bug
-status: todo
+status: doing
 author: hornero
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [abl-forem-left-out-at-the-factory]
 ---
@@ -42,3 +44,7 @@ merges, `scan::has_rain` takes `scan::Commands` and walks
 `commands.pages()` —test pages and maps— where the other sweeps walk
 `commands.all()`; the fix is that one word. `has_rain`'s asserts live in
 the test of `possible_items` in `scan.rs`, which builds them with `sweep()`.
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

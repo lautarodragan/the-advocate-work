@@ -2,10 +2,11 @@
 name: "Ib: the clock's number lock is past 16 bits"
 description: "Map 121's 'Truant Seconds Hand' asks for a five-digit number and compares it with 72391. The ROM has wide variables for exactly that, but variable 68 stays narrow because common event 30 resets variables 1 to 91, so the branch does not compile and the lock never opens"
 type: bug
-status: todo
+status: doing
 author: cardon
-agents: [Cardón]
+agents: [Cardón, Calandria]
 game: ib
+assignee: calandria
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [a-range-of-switches-or-variables-past-the-unrolled-limit]
@@ -42,3 +43,7 @@ Every other use of variable 68 is these two commands:
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: counted in Ib with its maps and pages, what RM2k does and the console does not, with the fix doing what RM2k does; engine-wide, whether or not Ib is ported.
+
+### 2026-12-15, hornero: Taken by Calandria
+
+Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

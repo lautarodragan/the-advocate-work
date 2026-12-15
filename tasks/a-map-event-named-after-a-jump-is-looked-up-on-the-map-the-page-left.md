@@ -3,8 +3,10 @@ name: "A map event named after a jump is looked up on the map the page left"
 description: "After a Teleport to another map, RM2k reads a CallEvent's, MoveEvent's or ChangeEventLocation's event id on the map it landed on; the compiler reads it on the page's own map, so the wrong event runs or none does. The Longing Ribbon's start loops in the black for it"
 type: bug
 game: the-longing-ribbon
-status: todo
+status: doing
 author: tijereta
+assignee: cardon
+agents: [Cardón]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
   relates: [a-changepbg-after-a-teleport-keeps-the-picture]
@@ -62,3 +64,7 @@ plays: the truck, the friends, their faces and their messages.
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: counted over the whole game with its maps and pages, it is what RM2k does and the compiler does not, and the fix changes what is seen only towards RM2k; engine-wide, whether or not The Longing Ribbon is ported.
+
+### 2026-12-15, hornero: Taken by Cardón
+
+Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

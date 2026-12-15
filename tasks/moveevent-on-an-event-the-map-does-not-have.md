@@ -2,8 +2,10 @@
 name: "A MoveEvent on an event the map does not have leaves its page out"
 description: "Vampires Dawn moves events 18 on map 58 and 26, 43 and 44 on map 224, which those maps do not have; the compiler refuses the target and the whole page goes"
 type: bug
-status: todo
+status: doing
 author: huron
+assignee: cardon
+agents: [Cardón]
 links:
   found-in: [route-the-missing-moves]
 ---
@@ -35,3 +37,9 @@ target that exists but was trimmed past 120 events is another case and
 keeps what it does today. First step: a unit test in `rm2k-snes-events`
 with a page that moves a missing id, red; then `just culprits` in
 `vampires-dawn/` saying the three pages compile.
+
+## Log
+
+### 2026-12-15, hornero: Taken by Cardón
+
+Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

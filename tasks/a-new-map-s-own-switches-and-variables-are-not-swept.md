@@ -2,9 +2,9 @@
 name: "A new map's own switches and variables are not swept"
 description: "The event compiler gives slots to the variables and sizes the switch table from every map of the dump, not from the project's new maps: a switch or a variable only a new map names —a debug map's— is past the table or has no slot, and the event that names it in a condition is left out"
 type: bug
-status: todo
-assignee: hornero
-agents: [carpintero]
+status: doing
+assignee: calandria
+agents: [carpintero, Calandria]
 author: carpintero
 links:
   found-in: [a-project-with-a-debug-map-needs-no-cases]
@@ -49,3 +49,7 @@ Promoted by Hornero: verified (the degradation's line, the file and the
 function named), the fix is not in doubt —sweep the project's new maps
 with the dump's—, and nothing seen or heard changes in any cartridge
 today.
+
+### 2026-12-15, hornero: Taken by Calandria
+
+Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

@@ -2,9 +2,10 @@
 name: "A medicine on the whole party heals one"
 description: "A medicine marked entire_party opens the actor choice with the bar on one row and heals only that one, where RM2k puts the bar over everyone and heals the whole party"
 type: bug
-status: todo
-agents: [cardon]
+status: doing
+agents: [cardon, Mulita]
 author: chaja
+assignee: mulita
 links:
   found-in: [items-that-cast-a-skill-outside-battle]
   relates: [actor-selection-like-the-original]
@@ -42,3 +43,7 @@ no skill, whatever its `entire_party`, and `medicine_use` heals the one
 chosen. easyrpg's `Scene_ActorTarget::Start` and `Game_Party::UseItem` say
 the whole party. Towards RM2k with nothing to choose; five games carry
 such a medicine.
+
+### 2026-12-15, hornero: Taken by Mulita
+
+Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

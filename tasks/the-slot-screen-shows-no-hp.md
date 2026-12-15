@@ -2,9 +2,10 @@
 name: "The slot screen shows no HP"
 description: "Every save's row shows the level and not the leader's hit points, which RPG_RT writes after it: \"L 1\" where the original says \"L 1  HP 40\""
 type: bug
-status: todo
+status: doing
 author: huron
-agents: [Hurón, cardon]
+agents: [Hurón, cardon, Mulita]
+assignee: mulita
 ---
 
 Seen by Hurón on 2026-10-20, with the-advocate `07b002f5` (branch
@@ -35,3 +36,7 @@ on the left". It changes what is seen towards RM2k with nothing to choose
 —`Window_SaveFile::Refresh` says where and in which colour— and the row
 has the room since `huron-slot-names`. The save's header needs the
 leader's HP; breaking saves is no problem.
+
+### 2026-12-15, hornero: Taken by Mulita
+
+Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

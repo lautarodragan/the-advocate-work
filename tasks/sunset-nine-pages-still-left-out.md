@@ -2,8 +2,10 @@
 name: "Sunset over Imdahl: pages still left out"
 description: "`just culprits` still leaves out map pages of Sunset —nine after GateStreet's fixes, four on 2026-10-20—; one is the autostart of the ruined plains, on the story's way, which would stop the game the way GateStreet's man and the statue did"
 type: bug
-status: todo
+status: doing
 author: tijereta
+assignee: calandria
+agents: [Calandria]
 links:
   relates: [route-switch-commands-leave-the-page-out]
 ---
@@ -68,3 +70,7 @@ The boxes of maps 29 and 39 compile: they were refused for a `…` and an
 `ChangeSpriteAssociation` compiles too; which change did it was not traced.
 So of the two autostarts only map 35's is left, and the first step is
 now its two range commands.
+
+### 2026-12-15, hornero: Taken by Calandria
+
+Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

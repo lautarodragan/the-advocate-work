@@ -3,8 +3,10 @@ name: "A troop's experience past sixteen bits stops the converter"
 description: "Alter Aila's late troops give up to 300,000 experience and two bosses have 99,999 HP; the ROM adds a troop's experience and gold in sixteen bits and refuses the game"
 type: feature
 game: alter-aila
-status: todo
+status: doing
 author: calandria
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
   relates: [an-enemy-with-32-bit-numbers-breaks-the-assembler, a-2003-actor-is-capped-at-level-50]
@@ -38,3 +40,7 @@ enemy's experience and gold to 65,535 over its biggest troop, and HP to
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.
+
+### 2026-12-15, hornero: Taken by Tijereta
+
+Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

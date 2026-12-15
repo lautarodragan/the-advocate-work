@@ -2,8 +2,10 @@
 name: "An enemy with 32-bit numbers breaks the assembler"
 description: "Zounds' debug troop has 99,999 HP and gives 9,999,999 experience: the converter refuses the experience with a message but writes the HP into a .word and ca65 fails with a range error on mapdata.inc"
 type: bug
-status: todo
+status: doing
 author: aguara
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [port-zounds-an-rpg-maker-2003-game]
   relates: [a-troop-s-experience-past-sixteen-bits-stops-the-converter]
@@ -41,3 +43,9 @@ with its name, as experience is; the agent picks one answer for all, the
 precedent leaning to the clamp. A test with a 99,999-HP enemy. **First
 step**: list the tables `emit.rs` writes from the database and which of
 them check their width.
+
+## Log
+
+### 2026-12-15, hornero: Taken by Tijereta
+
+Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

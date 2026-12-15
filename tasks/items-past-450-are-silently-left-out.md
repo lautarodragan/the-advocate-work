@@ -2,9 +2,10 @@
 name: "Items past 450 are silently left out"
 description: "ITEMS_N is ABL's database size, fixed in the tools: a game with more items loses the ones past 450 without a warning, and Frozen World has 500"
 type: bug
-status: todo
+status: doing
 author: chaja
-agents: [Chajá]
+agents: [Chajá, Calandria]
+assignee: calandria
 links:
   found-in: [the-item-index-in-16-bits]
   relates: [let-the-linker-place-the-far-ram-map]
@@ -55,3 +56,7 @@ the inventory is `far_items: .res ITEMS_N` in `runtime/far_ram_game.s` and
 `FAR_ITEM_LIST` a `.res` of its own in `runtime/items.s`, so raising
 `ITEMS_N` —or sizing it by the game— moves nothing by hand: what limits it
 is the `FARBSS` pool, and `just space` says how much is left.
+
+### 2026-12-15, hornero: Taken by Calandria
+
+Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

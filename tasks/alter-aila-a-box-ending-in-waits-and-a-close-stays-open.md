@@ -3,8 +3,10 @@ name: "Alter Aila: a box ending in waits and a close stays open"
 description: "In the prologue's ability introductions on map 259, a box whose last line ends in `\\|\\|\\|\\|\\^` stops typing before its last letters and never closes, in snes9x and bsnes alike: the event waits forever"
 type: bug
 game: alter-aila
-status: todo
+status: doing
 author: calandria
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
 ---
@@ -45,3 +47,7 @@ the flags after 2,000 ticks.
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

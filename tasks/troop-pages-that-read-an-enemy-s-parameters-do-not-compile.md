@@ -3,8 +3,10 @@ name: "Troop pages that read an enemy's parameters do not compile"
 description: "ControlVars with an enemy's HP, MP or stats as the operand, and the battle branches on whom a monster targets or which command an actor used, keep out some 760 of Alter Aila's troop pages, beside their trigger"
 type: feature
 game: alter-aila
-status: todo
+status: doing
 author: calandria
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
   relates: [troop-pages-on-an-actor-s-command-never-run]
@@ -43,3 +45,7 @@ or `~/scratch/calandria/alter-aila/scripts/culprit_families.py` over it.
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.
+
+### 2026-12-15, hornero: Taken by Tijereta
+
+Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

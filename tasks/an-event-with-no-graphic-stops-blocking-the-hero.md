@@ -2,10 +2,11 @@
 name: "An event with no graphic on the hero's layer stops blocking the hero"
 description: "On the test game's meadow, a graphic-less event on the hero's layer stops the hero right after the boot, and lets them walk through it once the game has idled thirty ticks"
 type: bug
-status: todo
-agents: [cardon]
+status: doing
+agents: [cardon, Hurón]
 author: tijereta
 game: test-game
+assignee: huron
 links:
   found-in: [the-test-game-playable-by-hand]
 ---
@@ -47,3 +48,7 @@ choose. No commit on the-advocate's `main` since `a0e3c1b9` mentions it
 (searched the log for blocking and graphic). The task is finding which
 tick drops the event from what blocks; it needs a case in the test game,
 whose tile is impassable since `a0e3c1b9`.
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

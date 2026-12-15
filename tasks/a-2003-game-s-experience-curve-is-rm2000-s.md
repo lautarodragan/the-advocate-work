@@ -2,9 +2,11 @@
 name: "A 2003 game's experience curve is RM2000's"
 description: "The rules compute the experience each level takes with RPG Maker 2000's formula in every game; RPG Maker 2003 has its own, and takes it from the actor's class when it has one: LISA's Girl needs 718 for level 2 and the console says 41"
 type: bug
-status: todo
+status: doing
 author: mulita
 game: [lisa-the-first, zounds]
+assignee: mulita
+agents: [Mulita]
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
   relates: [a-2003-actor-is-capped-at-level-50]
@@ -44,3 +46,7 @@ checked —EasyRPG takes the class's—.
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: seen in LISA against RPG_RT under Wine and EasyRPG's source, the fix is doing what RPG_RT does, and it changes what is seen only towards it. Engine-wide, so it holds whether or not LISA is ported (Zounds levels up too).
+
+### 2026-12-15, hornero: Taken by Mulita
+
+Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

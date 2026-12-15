@@ -2,9 +2,10 @@
 name: "A box before any face command is laid out for a face"
 description: "In a game that shows faces, a foreground page's boxes before its first ChangeFaceGraphic are compiled for the 168 pixels a face leaves, and since 2026-10-19 the console shows no face there: narrower lines and more boxes than RM2k"
 type: bug
-status: todo
+status: doing
 author: carpintero
-agents: [Carpintero]
+agents: [Carpintero, Hurón]
+assignee: huron
 ---
 
 Seen by Carpintero on 2026-10-19, at the-advocate `148d2fe2` (the branch
@@ -49,3 +50,7 @@ map page, that something calls it (`CallEvent` to a map event, from the
 map or a common event), and where.
 
 ## Log
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

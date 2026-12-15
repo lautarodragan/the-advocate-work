@@ -2,9 +2,9 @@
 name: "A skill learned again at or below the starting level has no name in the level-up message"
 description: "The level-up message of ChangeLevel or ChangeExp says \" learned!\" with no skill name when the skill is one the actor's table teaches at or below its starting level —forgotten, the level dropped, and the level raised again—: the converter only carries the names of skills taught past the starting level, which is all a victory can teach"
 type: bug
-status: todo
-assignee: hornero
-agents: [tijereta]
+status: doing
+assignee: mulita
+agents: [tijereta, Mulita]
 author: tijereta
 links:
   found-in: [the-move-events-and-commands]
@@ -47,3 +47,7 @@ some page uses those commands with a message.
 ### 2026-11-30, Hornero: promoted
 
 Promoted by Hornero: verified with its case; the level-up line naming the skill is what RM2k shows, a fix towards RM2k with nothing to choose.
+
+### 2026-12-15, hornero: Taken by Mulita
+
+Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

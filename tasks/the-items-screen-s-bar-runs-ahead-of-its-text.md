@@ -2,9 +2,10 @@
 name: "The items screen's bar runs ahead of its text"
 description: "Moving the cursor on the items screen, the bar is on the new item two frames before the description and the list say so; the equipment screen had the same and was fixed"
 type: bug
-status: todo
+status: doing
 author: calandria
-agents: [Calandria, cardon]
+agents: [Calandria, cardon, Mulita]
+assignee: mulita
 links:
   found-in: [abl-the-equip-screen-s-cursor-runs-ahead-of-its-lists]
   relates: [abl-a-shop-s-screens-show-half-composed-frames, the-skills-screen-s-and-a-custom-menu-s-bar-may-run-ahead-of-their-text]
@@ -53,3 +54,7 @@ still so at the-advocate `8b069fc2`: `tl_settled` is called only in
 doubt —the bar waits for `tl_settled`, as `8b9eb121` did for the equipment
 and `1e9244e6` for the shop— and what changes on screen is three to five
 half-composed frames going away.
+
+### 2026-12-15, hornero: Taken by Mulita
+
+Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

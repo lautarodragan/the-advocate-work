@@ -2,10 +2,11 @@
 name: "A range of switches or variables past the unrolled limit"
 description: "ControlSwitches over a range compiles as one OP_SWITCH per switch, up to MAX_RANGE, and ControlVars over a range does not compile at all. Ib's 'Inherited Reset', which its endings call, sets switches 1-465 and 473-720 off and variables 1-91 and 93-100 to 0, and is left out"
 type: feature
-status: todo
+status: doing
 author: cardon
 agents: [Cardón]
 game: ib
+assignee: cardon
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [ib-the-clock-s-number-lock-is-past-16-bits]
@@ -42,3 +43,7 @@ It also keeps Ib's number lock narrow:
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: counted in Ib with its maps and pages, what RM2k does and the console does not, with the fix doing what RM2k does; engine-wide, whether or not Ib is ported.
+
+### 2026-12-15, hornero: Taken by Cardón
+
+Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

@@ -2,9 +2,10 @@
 name: "A troop page's box drops its icons"
 description: "A box a troop page shows draws no ExFont icon, as it draws no Latin-1 letter: the battle composes it with the text screens' glyphs, and the event compiler writes it without letters"
 type: feature
-status: todo
+status: doing
 author: huron
-agents: [Hurón, cardon]
+agents: [Hurón, cardon, Tijereta]
+assignee: tijereta
 links:
   found-in: [rm2k-s-exfont-icons-in-names-and-texts]
 ---
@@ -48,3 +49,7 @@ before the screens decide the list— is easier once the stages are
 functions in one process
 ([`the-stages-speak-json-nobody-types`](the-stages-speak-json-nobody-types.md)),
 so it relates to it.
+
+### 2026-12-15, hornero: Taken by Tijereta
+
+Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

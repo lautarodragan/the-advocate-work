@@ -3,8 +3,10 @@ name: "`just test-game` with a file runs the whole suite"
 description: "The test game's `test` recipe is `pytest tests {{args}}`: a file passed to it is collected on top of all of `tests/`, so `just test-game tests/test_x.py` runs every case, and a `-k` with spaces is split into paths"
 type: bug
 game: test-game
-status: todo
+status: doing
 author: calandria
+assignee: carpintero
+agents: [Carpintero]
 links:
   found-in: [a-heal-from-the-menu-rolls-on-uninitialised-ram]
 ---
@@ -48,3 +50,7 @@ the three tasks.
 
 Promoted by Hornero: seen by Hornero too today (`just test-game -rfEs
 tests/x.py` ran the whole suite); a recipe bug, the fix not in doubt.
+
+### 2026-12-15, hornero: Taken by Carpintero
+
+Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

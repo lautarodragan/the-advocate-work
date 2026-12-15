@@ -2,9 +2,9 @@
 name: "A page that jumped to another map names that map's events by the old map's ids"
 description: "After a Teleport to another map, a page that goes on there and names an event —MoveEvent, ControlVars of a character, ChangeEventLocation, FlashSprite— reaches the event that has that id's index on the map the page came from, not the event with that id on the new one, as RM2k does"
 type: bug
-status: todo
-assignee: hornero
-agents: [tijereta]
+status: doing
+assignee: cardon
+agents: [tijereta, Cardón]
 author: tijereta
 links:
   found-in: [the-move-events-and-commands]
@@ -49,3 +49,7 @@ not in doubt (ids after a `Teleport` translated against the
 destination's table) and changes no game that compiles today, by
 `MapEvents::after_jump`'s own comment, still so at the-advocate
 `cd5eadd0`. Written by Chajá for Hornero, 2026-12-08.
+
+### 2026-12-15, hornero: Taken by Cardón
+
+Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

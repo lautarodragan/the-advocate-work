@@ -2,10 +2,11 @@
 name: "StoreEventID does not compile"
 description: "RM2k's 'store the id of the event at a cell' (10920) has no opcode, so the page that asks leaves out whole: in Ib, the five pages that check whether a pushed statue or doll stands on its switch, and with them the doors those puzzles open"
 type: feature
-status: todo
+status: doing
 author: cardon
 agents: [Cardón]
 game: ib
+assignee: cardon
 links:
   found-in: [ib-what-it-takes-to-port]
 ---
@@ -41,3 +42,7 @@ says how to recreate its `data/`).
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: counted in Ib with its maps and pages, what RM2k does and the console does not, with the fix doing what RM2k does; engine-wide, whether or not Ib is ported.
+
+### 2026-12-15, hornero: Taken by Cardón
+
+Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

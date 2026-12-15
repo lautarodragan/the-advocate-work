@@ -2,9 +2,11 @@
 name: "A 2003 game's main menu shows RM2000's commands"
 description: "RPG Maker 2003 lets a game choose its menu's commands (System.menu_commands); the console's menu shows RM2000's five whatever the game chose: LISA's is Item and Quit, and ours offers Skill, Equip and Save too"
 type: bug
-status: todo
+status: doing
 author: mulita
 game: [lisa-the-first, zounds]
+assignee: mulita
+agents: [Mulita]
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
   relates: [ditto-does-not-read-the-2003-fields]
@@ -37,3 +39,7 @@ menu does not follow either.
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: seen in LISA against RPG_RT under Wine and EasyRPG's source, the fix is doing what RPG_RT does, and it changes what is seen only towards it. Engine-wide, so it holds whether or not LISA is ported (Zounds levels up too).
+
+### 2026-12-15, hornero: Taken by Mulita
+
+Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
