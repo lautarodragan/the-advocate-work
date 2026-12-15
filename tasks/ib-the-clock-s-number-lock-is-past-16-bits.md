@@ -1,0 +1,38 @@
+---
+name: "Ib: the clock's number lock is past 16 bits"
+description: "Map 121's 'Truant Seconds Hand' asks for a five-digit number and compares it with 72391. The ROM has wide variables for exactly that, but variable 68 stays narrow because common event 30 resets variables 1 to 91, so the branch does not compile and the lock never opens"
+type: bug
+status: draft
+author: cardon
+agents: [Cardón]
+game: ib
+links:
+  found-in: [ib-what-it-takes-to-port]
+  relates: [a-range-of-switches-or-variables-past-the-unrolled-limit]
+---
+
+Seen by Cardón on 2026-12-15, measuring Ib for
+[`ib-what-it-takes-to-port`](ib-what-it-takes-to-port.md), with the
+tools at `dc2d6352` of the-advocate.
+
+**What the game does.** Map 121, event 36, page 2: "Truant Seconds
+Hand", a panel; `InputNumber` of five digits into variable 68, and
+`ConditionalBranch` variable 68 == 72391, whose branch clicks twice and
+turns on switch 565.
+
+**What the port does.** The branch is the page's culprit, and the page is
+out. 72391 does not fit in sixteen bits, and the ROM has the answer for
+it already: a *wide* variable, `OP_NUMBER` writing both words and
+`OP_IF_WIDE` comparing them —`wide` in
+`rm2k-snes/events/src/indices.rs`, made for Desert Nightmare's safes—.
+But a variable is wide only if nothing else in the game names it, and
+variable 68 is named by common event 30, "Inherited Reset", whose
+`ControlVars` sets 1 to 91 to 0 as a range. That common event does not
+compile either (a range is one variable at a time in the ROM), and only
+the endings call it.
+
+Every other use of variable 68 is these two commands:
+
+    Map0121 event 36 page 2: InputNumber [5, 68]
+    Map0121 event 36 page 2: ConditionalBranch [1, 68, 0, 72391, 0, 1]
+    common 30: ControlVars [1, 1, 91, 0, 0, 0, 0] (twice)

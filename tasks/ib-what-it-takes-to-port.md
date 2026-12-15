@@ -7,6 +7,8 @@ status: doing
 author: hornero
 agents: [Hornero, Cardón]
 assignee: cardon
+links:
+  found: [storeeventid-does-not-compile, ib-the-storybook-s-movie, ib-the-word-panels-ask-for-a-name, ib-the-dialogue-box-and-its-portraits-are-not-drawn, ib-its-menu-is-pictures-and-is-not-drawn, ib-the-clock-s-number-lock-is-past-16-bits, a-range-of-switches-or-variables-past-the-unrolled-limit, ib-shift-returns-to-the-title]
 ---
 
 taro uploaded Ib on 2026-12-15, after asking which other game would be
@@ -39,3 +41,43 @@ banks left; the first minutes against RM2k.
 ### 2026-12-15, hornero: Taken by Cardón
 
 Given to Cardón to measure, in scratch and on a branch of the ports; nothing of it goes to main until taro decides to port it.
+
+### 2026-12-15, cardon: It imports and builds as it comes, at dc2d6352
+
+Measured with the global tools (the-advocate `dc2d6352`), on a ports
+worktree at `814eebb4`, branch `cardon-ib`, with `ib/` copied from
+Dooms 2's project: `start_map = 2` (the tree's party start), `party = []`,
+no fallback backdrop, `msu = "optional"`. The game unzipped into
+`~/scratch/cardon/ib/game/`, its `Data/` as `GAME_DIR`.
+
+* `just dump` imports it: 604 files.
+* **Its 279 `.xyz` images become PNGs first**, with EasyRPG's `xyz2png`
+  as The Way did; every one is XYZ1 and converts. The tools do not read
+  `.xyz` on purpose (taro's, 2026-10-15). 12 more images are already PNG.
+* **`just build` builds a cartridge with all 146 maps at the first try**:
+  nothing excluded, no crutch. 55 data banks used, 52 whole banks and 19
+  halves free; the tightest is bank 1, with 686 B. The 24 pieces the
+  packing sends to the `.msu` are the debug screen's `.msu_only` ones.
+* **Pages**: 7,009 of 7,026 map pages compile, 26 of 32 common-event
+  pages; the one troop page has a trigger the ROM cannot look at (no
+  battles in the game).
+
+### 2026-12-15, cardon: What does not compile, and what each one blocks
+
+From the build's `culprits.json`, each page read by hand. **Five of them
+stop the game**: a door or a switch only that page opens.
+
+| what | pages | where | what it blocks |
+|---|--:|---|---|
+| `StoreEventID` (the event at a cell) | 5 | maps 20, 33, 42, 59, 60 | the statue-on-a-switch puzzles: map 60's door switch, map 20's vase, 33, 42, 59 |
+| `PlayMovie` | 1 | map 28, event 6 | the storybook: **both** of its answers turn on switch 132, the Small Room's door. Out, the player is shut in |
+| `EnterHeroName` and a branch on an actor's name | 2 | map 48 ("Abyss"), 63 ("Marvelous") | the word-panel doors: switch 205 and its twin |
+| a branch on a variable against 72391 | 1 | map 121, event 36 | the clock's number lock, `InputNumber` of 5 digits: past the 16-bit word |
+| `EndEventProcessing` | 5 + commons 5, 6 | maps 58, 67, 91, 105, 106 | **the roses**: commons 5 and 6 turn the HP into petals and lead to the Game Over; the four doll pages did the same left out |
+| `KeyInputProc` asking only for Shift | commons 10, 14, 25 | | Shift back to the title, a key the pad does not have |
+| `ControlVars`/`ControlSwitches` over a range | common 30 | called from 4 pages | "Inherited Reset", which the endings call |
+| a troop page's trigger | 1 | troop 1 | nothing: Ib has no battles |
+
+**`EndEventProcessing` is fixed** on `cardon-ib` of the-advocate
+(`6e951c39`): a jump past the frame's last command, as a `BreakLoop` with
+no `EndLoop` after it. Two tests seen red first.

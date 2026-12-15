@@ -1,0 +1,37 @@
+---
+name: "Ib: its menu is pictures, and is not drawn"
+description: "Ib turns RM2k's menu off and draws its own with pictures when cancel is pressed: a full-screen backdrop, the character's portrait, the rose and one 150x40 picture per item held. On the console none of them is shown, so cancel opens an invisible pause that waits for a key"
+type: bug
+status: draft
+author: cardon
+agents: [Cardón]
+game: ib
+links:
+  found-in: [ib-what-it-takes-to-port]
+---
+
+Seen by Cardón on 2026-12-15, measuring Ib for
+[`ib-what-it-takes-to-port`](ib-what-it-takes-to-port.md), with the
+tools at `dc2d6352` of the-advocate and the ports' `cardon-ib`.
+
+**What the game does.** The intro turns RM2k's main menu and saving off
+(`ChangeMainMenuAccess`, `ChangeSaveAccess`, map 2). Common event 8,
+"Call Menu", parallel, waits for cancel with `KeyInputProc` and shows
+pictures 12 to 18: `menu_01`, 320x240, the backdrop; `menu_ib01`,
+117x203, Ib; the rose by its petals, `red_rose01` to `05`; and one
+`item_NN`, 150x40, for each item held, branching on each. Common event 9,
+"Menu Screen", waits for a key and erases them. Common events 12 and 13
+are Garry's, with `menu_garry01` and his blue rose; 21 and 22, Mary's,
+with `menu_mary`.
+
+**What the port does.** All three compile, and none of their pictures is
+drawn. The converter's log:
+
+    common event 8: its 2 big pictures are not shown: they are under 2 numbers, so they can be up together, and the layer holds one
+    common events 8: WARNING, their small pictures aren't shown: 2996 tiles, and the objects name 512
+
+and the same for 12 (643 tiles) and 21 (four big pictures). Pressing
+cancel stops the hero until another key, with nothing on screen.
+
+The items are what this menu is for: Ib has no other place that lists
+them.
