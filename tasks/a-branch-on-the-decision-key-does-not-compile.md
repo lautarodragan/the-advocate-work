@@ -3,7 +3,7 @@ name: "A branch on the decision key does not compile"
 description: "ConditionalBranch type 8 —was this event started by the decision key— keeps 382 map pages of Alter Aila out, each by itself alone; Zounds has 7"
 type: feature
 game: alter-aila
-status: draft
+status: todo
 author: calandria
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -26,3 +26,9 @@ page of the game is left out. The Zounds study counted 7.
 **To reproduce**: build the survey's project and read `culprits.json`
 beside the ROM, or `~/scratch/calandria/alter-aila/scripts/culprit_families.py`
 over it.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.

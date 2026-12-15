@@ -30,3 +30,9 @@ variables 1 to 100 to zero; twelve `ChangeClass`, RPG Maker 2003's; and two
 
 **To reproduce**: build the survey's project and start a New Game; or
 read map 1 in `culprits.json`.
+
+## Log
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: it matters only if Alter Aila is ported (the start page is the range and ChangeClass drafts, already in todo, plus the game itself), or it needs a design against the hardware's limits; it waits for taro's decision to port the game.

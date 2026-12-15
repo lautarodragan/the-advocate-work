@@ -27,3 +27,9 @@ and six "Image" enemies. Of the eight, one is a blank.
 **To reproduce**: the survey's project; the crutch that got past it gave
 enemy 1 no battler in the worktree's `data/db/enemies.json`, which the
 converter accepted.
+
+## Log
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: it matters only if Alter Aila is ported (the start page is the range and ChangeClass drafts, already in todo, plus the game itself), or it needs a design against the hardware's limits; it waits for taro's decision to port the game.

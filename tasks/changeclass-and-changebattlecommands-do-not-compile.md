@@ -3,7 +3,7 @@ name: "ChangeClass and ChangeBattleCommands do not compile"
 description: "RPG Maker 2003's two commands that change an actor's class and battle commands: Alter Aila runs 283 and 108 of them, from map 1's start page and eleven common events, and every page with one is left out"
 type: feature
 game: alter-aila
-status: draft
+status: todo
 author: calandria
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -33,3 +33,9 @@ battle, so how far these go depends on
 [`a-2003-actor-s-command-window-is-the-2000-one`](a-2003-actor-s-command-window-is-the-2000-one.md).
 
 **To reproduce**: build the survey's project and read `culprits.json`.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.

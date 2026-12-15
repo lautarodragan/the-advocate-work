@@ -3,7 +3,7 @@ name: "A troop's experience past sixteen bits stops the converter"
 description: "Alter Aila's late troops give up to 300,000 experience and two bosses have 99,999 HP; the ROM adds a troop's experience and gold in sixteen bits and refuses the game"
 type: feature
 game: alter-aila
-status: draft
+status: todo
 author: calandria
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -32,3 +32,9 @@ which the engine caps at 50.
 (`~/scratch/calandria/alter-aila/scripts/cap_numbers.py`, which cuts each
 enemy's experience and gold to 65,535 over its biggest troop, and HP to
 65,535, in the worktree's `data/` only).
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.

@@ -3,7 +3,7 @@ name: "Alter Aila: a box ending in waits and a close stays open"
 description: "In the prologue's ability introductions on map 259, a box whose last line ends in `\\|\\|\\|\\|\\^` stops typing before its last letters and never closes, in snes9x and bsnes alike: the event waits forever"
 type: bug
 game: alter-aila
-status: draft
+status: todo
 author: calandria
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -39,3 +39,9 @@ A every 16 ticks from the title on, at Indigo's, the first.
 `~/scratch/calandria/alter-aila/scripts/probe.py <ports>/tests 2000 out.png`
 (`CORE=1` for bsnes): it taps A every 16 ticks from the title and prints
 the flags after 2,000 ticks.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.

@@ -3,7 +3,7 @@ name: "An actor past 655 HP stops the converter"
 description: "The ROM's healing multiplies a rate by the maximum HP in sixteen bits, so the converter refuses any actor over 655 HP; Alter Aila's twelve start between 458 and 3,377 and reach 9,639, RPG Maker 2003's range"
 type: feature
 game: alter-aila
-status: draft
+status: todo
 author: calandria
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -28,3 +28,9 @@ at levels 10 to 40 with 458 to 3,377 HP, and their curves reach 3,782 to
 
 **To reproduce**: the survey's project; the crutch that got past it cut
 every `maxhp` entry of `data/db/actors.json` to 655, in the worktree only.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.

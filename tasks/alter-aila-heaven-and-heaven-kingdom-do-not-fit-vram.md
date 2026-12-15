@@ -31,3 +31,9 @@ cartridge; the survey left them out.
 
 **To reproduce**: `just build` in the survey's project, without them in
 `[maps] excluded`; the stop is the converter log's last line.
+
+## Log
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: it matters only if Alter Aila is ported (the start page is the range and ChangeClass drafts, already in todo, plus the game itself), or it needs a design against the hardware's limits; it waits for taro's decision to port the game.

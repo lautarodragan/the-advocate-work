@@ -3,7 +3,7 @@ name: "A System font row with colours one step apart stops the converter"
 description: "Alter Aila's two Systems have font rows whose pixels differ by one 15-bit step —(159,159,158) beside (160,158,160)—, invisible; `ink_colors` asks for a single colour per row and stops the whole game"
 type: bug
 game: alter-aila
-status: draft
+status: todo
 author: calandria
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -31,3 +31,9 @@ a project with a neutral `advocate.toml` and `just build`. In the survey a
 crutch got past it: each row of each font colour took its most common
 palette index (`~/scratch/calandria/alter-aila/scripts/flatten_ink.py`, 62
 pixels per System).
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.

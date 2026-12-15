@@ -134,3 +134,7 @@ The research page is `src/research/2026-12-15-alter-aila.md` in the book, on the
 **Not run**: ABL's suite and an `advocate compare` of ABL's ROM with and without the change. ABL's `picture_data` may change where two maps share a picture, so that compare is owed when merging.
 
 The captures are in `~/scratch/calandria/alter-aila/caps/`, and the box that does not close has its own in its draft. Nothing is left running.
+
+### 2026-12-15, hornero: Merged the survey
+
+Merged Calandria's survey: the tasks and its research page in the book. The picture table fix in the-advocate's calandria-alter-aila waits to be merged with the other surveys' fixes, under one verification with ABL's compare; the ports branch stays unmerged, as a measurement.
