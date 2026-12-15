@@ -1,0 +1,57 @@
+---
+name: "A map event named after a jump is looked up on the map the page left"
+description: "After a Teleport to another map, RM2k reads a CallEvent's, MoveEvent's or ChangeEventLocation's event id on the map it landed on; the compiler reads it on the page's own map, so the wrong event runs or none does. The Longing Ribbon's start loops in the black for it"
+type: bug
+game: the-longing-ribbon
+status: draft
+author: tijereta
+links:
+  found-in: [the-longing-ribbon-what-it-takes-to-port]
+---
+
+Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
+the-advocate `dc2d6352` (plus its branch `tijereta-ribbon`, a fix to
+Wally that has nothing to do with this) and the ports `814eebb4` (branch
+`tijereta-ribbon`, not merged: the game is not in the repo).
+
+**What is seen**: after New Game the screen stays black, in snes9x and
+bsnes alike, and the game goes round maps 14, 21, 1, 14, 21… forever. In
+RPG_RT the dark foyer comes up with "GAMMA TEST / You ought to be able to
+see this screen", then a sepia room where three people talk, then the
+road where the player first walks.
+
+![The original under Wine, left, and the cartridge, right, at the same moment](images/a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left/gamma-test-original-and-cartridge.png)
+
+**Why**: the start map, 43, has a single autostart page that jumps and,
+after each jump, calls the scene's event on the map it landed on:
+`Teleport` 14 and `CallEvent` map event 61 page 1; `Teleport` 21 and
+event 15 page 3; `Teleport` 1 and event 1; `Teleport` 17 and event 1. In
+RPG_RT a map event is found by id on the current map. The compiler looks
+it up on the page's own map —`CallEvent` with `p[0] == 1` takes
+`map_events.pages(p[1])` in `compile.rs`; `MapEvents::after_jump` in
+`pages.rs` says so on purpose: "an event named by id after the jump is
+translated against this map and not against the destination. No page of
+the game that compiles today does it"—. Map 43 has no event 61 nor 15, so
+those calls compile to nothing, silently: no `ShowScreen`, no tint back,
+no message. It does have an event 1 —the start page itself—, so the call
+after the jump to map 1 pastes the start page again, and the round starts
+over.
+
+**How much of the game does it**: 118 map-event `CallEvent`s after a jump
+to another map, in 97 pages on 46 maps —73 would run the page map's
+event, 45 nothing—; counting `MoveEvent`, `ChangeEventLocation`,
+`ShowBattleAnimation`, `FlashSprite` and `TradeEventLocations` that name
+an event by id after such a jump, 360 commands in 134 pages on 57 maps.
+It is Gibmaker's way of making every scene: a door's page fades out,
+jumps, and turns the people on the other side. The `MoveEvent`s whose id
+is not on the page's map do not compile, and are most of `culprits`'
+"MoveEvent of another event" (29 pages, 10 maps); the ones whose id is
+there move the wrong event.
+
+**To reproduce**: `the-longing-ribbon/` on the ports' `tijereta-ribbon`,
+with `GAME_DIR` at the game unzipped, `just build`, and play from New
+Game. The count is `calls_after_jump.py` and `ids_after_jump.py` in
+`~/scratch/tijereta/ribbon/scripts/`, over `data/`. Jumping straight to
+the road in a scratch copy of `data/` —map 43's page reduced to its last
+`Teleport`, and the road's `CrashInit` made autostart— the road scene
+plays: the truck, the friends, their faces and their messages.
