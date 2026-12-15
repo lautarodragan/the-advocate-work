@@ -47,3 +47,7 @@ tick—; the capture stays in `test-game/tests/snapshots/golden/`.
 ### 2026-12-15, carpintero: written
 
 Found in the series' final test-game run; not fixed, outside the series.
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: seen once in a full run and not reproduced alone; it waits for a second sighting (relates to the bsnes one-frame reds of ABL's test_cores).
