@@ -268,8 +268,7 @@ say the first merges' 87dbea02 / d4f2c8aa):
   once `61d74741` was in. The run before it had that one red.
 - The ports' `just boot`, which builds every game first: 268 passed.
 - ABL's `just tests`: 659 passed, 2 skipped. `abl.sfc` sha256
-  `fba9ffc0a04b9d0f…`, build 87dbea02 / d4f2c8aa, byte for byte the
-  release of 057ef0c1's tools but for the id.
+  `fba9ffc0a04b9d0f…`, build 87dbea02 / d4f2c8aa.
 
 The last `main` (7e063e35, 9950dc48) only changes comments and a help
 text in the tools. In the ports it changes Vampires Dawn's map 91
