@@ -2,10 +2,10 @@
 name: "Vampires Dawn: the tree tops in Asgar's forest are drawn under the hero"
 description: "On map 91, Asgars Wald, the tops of the trees are drawn under the hero where RM2k draws them over him, as if they had been baked into the layer below"
 type: bug
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Aguará]
-assignee: hornero
+assignee: taro
 links:
   relates: [decorations-above-the-hero-as-masks-behind-bg1]
 ---
@@ -174,3 +174,7 @@ On `aguara-forest` (the-advocate `3f1dbde1`, the ports `7d717e32` with its tools
 ### 2026-12-13, Hornero: Merged and verified
 
 Merged into main with the others (dc713653) and verified on the merged tree: fmt, `just test`, crate tests (convert, wally, events), lint, `just test-game`, the ports' `just build` and `just boot`, ABL's `just tests`: all green. Delivered to /shared/builds/.
+
+### 2026-12-15, Hornero: Option 1 done
+
+Taro's option 1: map 91 added to veil_over_mode1 (ports 3169a69c). VD builds, with 74 B left in bank 1, its tightest bank; the ports' just boot passes 267 tests. Delivered to /shared/builds/vampires-dawn/.
