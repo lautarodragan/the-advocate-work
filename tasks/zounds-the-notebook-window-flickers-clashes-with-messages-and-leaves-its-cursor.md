@@ -50,11 +50,11 @@ The runs of identical frames in `runs.txt` measure it: e.g. 33055–33066,
 
 ## Comments
 
-### 2026-12-15, taro: a comment
+### 2026-12-15, Hornero: Back to Aguará
+
+taro, in the chat, playing the delivery:
 
 > la del cuaderno de zounds mejoró mucho pero sigue teniendo algún comportamiento extraño (la ventana del ShowMessage es translúcida, y el que el selector se vea duplicado por unos cuadros sí molesta)
-
-### 2026-12-15, Hornero: Back to Aguará
 
 Back to Aguará: the doubled cursor goes, and the message box over the notebook must be opaque. That box is the draft zounds-a-notes-description-box-hides-its-text-on-some-maps, which is folded into this.
 
