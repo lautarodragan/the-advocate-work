@@ -8,7 +8,7 @@ author: hornero
 agents: [Hornero, Mulita]
 assignee: mulita
 links:
-  relates: [ib-what-it-takes-to-port]
+  relates: [ib-what-it-takes-to-port, alter-aila-what-it-takes-to-port]
 ---
 
 taro uploaded LISA: The First on 2026-12-15, after Ib and Unterwegs in
