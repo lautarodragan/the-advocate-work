@@ -8,6 +8,7 @@ assignee: aguara
 agents: [Aguará]
 links:
   found-in: [zounds-the-notebook-is-a-window-of-our-own]
+  found: [zounds-a-notes-description-box-hides-its-text-on-some-maps]
 ---
 
 Reported by taro on 2026-12-15, playing the delivery of
@@ -74,3 +75,13 @@ Worktrees from the-advocate 057ef0c1, the ports 8aaadae6 and the book 10b19a7, b
 The leftovers: the-advocate's efb8bff7. An ErasePicture in a common event's body now also erases that number in every other set that shows it, with OP_PICTURE_ERASE_SET (0x60): 39 and 28 show nothing, so they had no set and their erases compiled to nothing. Its test is the ports' 9fa0adaf, red before (slot 14 up after B).
 
 The blue System: the ports' f0b14564, in the data. Common event 40 now switches right around its messages. From the last box's A to the notebook back took 112 frames before, 28 of them blue, and takes 47 now; RPG_RT waits 48 there. Its test is the ports' 8eaaf114, red before (frame 18, System 0).
+
+### 2026-12-15, Aguará: The cursor's lag, and issue 2 to a draft
+
+The lag: the-advocate's a0e4df2f. A list's cursor move used to compose the whole text again, then read and put the screen. Now, when the screen already shows the list's text, `sw_cursor_fast` composes only the line the cursor goes to, then the one it left, straight into their tiles. Down from the first note: 13 frames to the new cursor before (6 of them with no cursor), 8 now (4 with both lines lit). Still after 12 frames instead of 24. Up: 5 frames, as before; still after 10 instead of 21. In the test game's study, from a one-frame press: 15 frames before, 2 now. test_show_window_list asserts it, and is red without the change.
+
+What is left of the lag is not ShowWindow's. After the press, a composed line waits 2 to 4 vblanks before it goes up: `sw_vblank` comes after `SW_LINE_LATEST`. Erasing every picture does not change that. Its cause was not found.
+
+Issue 2, the box over the text: not reproduced in the debug room, in snes9x or in bsnes. The letters stay above picture 10 there. In taro's report, on map 47, they do not. It is now the draft zounds-a-notes-description-box-hides-its-text-on-some-maps, with what was tried, and a line in Zounds' known issues in the book (docs eabb545). The 8 frames of no box at the start are the set's tiles going up when shown, the same as before. RPG_RT also types while the box fades in.
+
+Captures: /shared/captures/2026-12-15-zounds-notebook-window/.
