@@ -3,8 +3,8 @@ name: "Tranak's title is still not shown"
 description: "Tranak's title tiles land past BG2's reach in its +above layout; placed first in the sprite bank they fit. Shannar and the ice forest went to their own task"
 type: bug
 game: vampires-dawn
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 author: calandria
 agents: [Calandria]
 links:
@@ -269,7 +269,7 @@ At the-advocate adb7fc1d (main at a0e4df2f), with the ports at d4f2c8aa:
 The last `main` (7e063e35, 9950dc48) only changes comments and a help
 text in the tools. In the ports it changes Vampires Dawn's map 91
 (`veil_over_mode1`). After that merge, `just boot -k vampires` ran again
-on the merged ports.
+on the merged ports: 48 passed.
 
 What no test covers: the shared-slots round of `first_if_unreached`. No
 map takes it today: Tranak is the cache's and the gate is plain. A band
