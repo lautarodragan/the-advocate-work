@@ -2,9 +2,9 @@
 name: "The book cites, in the present, A Blurred Line tests that left"
 description: "Seven book pages say a test of ABL's suite covers something, and that test file no longer exists: it moved to the test game or was deleted with its test page"
 type: docs
-status: doing
+status: testing
 author: calandria
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 ---
 
@@ -64,3 +64,15 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Tijereta
 
 The documentation batch, with Tijereta.
+
+### 2026-12-15, Tijereta: Six pages point at what covers them today
+
+The book's `ee2c0dc`, on `tijereta-docs-batch`. Each file checked by name against both repos (the-advocate `a0e4df2f`, the ports `3169a69c`), and each ABL file named in the past with the day its commit in the ports removed it:
+
+- `what-special-items-from-the-menu-do-not-model.md`: the caster is told apart by the test game's `test_the_caster_is_the_highest_level_who_may_use_it`, over the Still Draught, whose heal has no variance; `test_menu_special_items.py` left on 2026-11-30 (`00068439`).
+- `what-the-inn-s-gold-window-does-not-model.md`: the test game's `test_inn.py` covers the greeting with the gold window, the window after a battle and the three prices; ABL's two files left on 2026-11-30 (`5a1ff028`).
+- `the-eight-frames-of-a-message-closing.md`: **no test covers the A that closes a message today**, as `wait_button`'s comment in the runtime already says; `test_stones.py` went in `8594bfe1`. Searched for: `wait_button`, "the A that closes" and "consum" in the test game's and ABL's tests; the hits (`test_boxes_in_a_row.py`, `test_chained_boxes.py`) are about the next box, not about the event in front.
+- `what-walking-by-a-movement-type-does-not-model.md`: **the pacers' walk and their stop while a page runs are covered by no test today** (`test_walkers.py` went in `8594bfe1`); the page now says so, and names the test game's `test_flight.py` for the slots of the walkers in sight. The test game's `test_walkers.py` is about turning to talk, not about walking by a type.
+- `internals/events.md` and ABL's camera decision: the test game's `test_jumps.py` and `test_camera.py` (`abad94c6`, 2026-11-22).
+
+The seventh line, `internals/the-msu-file.md`'s debug screen tests, had already been fixed: it names the test game's `test_debug_screen.py`. Relative links of the touched pages checked with a script, and `mdbook build` passes.

@@ -2,9 +2,9 @@
 name: "ABL: two comments cite tests that moved to the test game"
 description: "test_scenes_golden.py's docstring says the talk family is in tests/rpgmaker/test_talk_golden.py, and test_debug_map.py sends to test_map_permissions.py: both files left ABL on 2026-11-30 for the test game"
 type: docs
-status: doing
+status: testing
 author: calandria
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 ---
 
@@ -36,3 +36,16 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Tijereta
 
 The documentation batch, with Tijereta.
+
+### 2026-12-15, Tijereta: The two comments and four more of the same kind
+
+The ports' `tijereta-docs-batch`, from `3169a69c`, three commits, comments and one dead constant:
+
+- `14d10bab`: the two the task names —`test_scenes_golden.py`'s talk family, now the test game's `test_nested_calls.py` and `test_tramway.py` (`b907b37f`); `test_debug_map.py`'s `test_map_permissions.py`, now the test game's (`2ccf9505`)— and two more the same search found: `test_title_golden.py` sent to `test_battle_golden.py` for its harness (gone in `4750981a`), now `power_on` and `run_hardware` in `harness/suite.py`; `test_cores.py`'s twin of `test_number.py` is the test game's `test_input_number.py` (`5a1ff028`).
+- `b9984a40`: `harness/battle.py`'s `ARDEN = 15` and its comment, which sent the reader to `test_experience_drawing.py` (gone in `2a051939`); nothing imports `battle.ARDEN` —the playthroughs take `stretch_sorbe`'s—.
+
+The search: every `test_*.py` named in `abl/tests` and the ports' `tests/`, against the `.py` files of both repos. The rest it finds name their files in the past ("until 2026-…"), or are examples (`test_foo.py`).
+
+- `9950dc48`: the ports' root `tests/test_walkers.py` said ABL's `tests/abl/test_walkers.py` "walks" the pacers; it went in `8594bfe1`, now said in the past.
+
+Verified: ABL's `just tests` in this worktree of the ports, with the global tools (nothing of the-advocate reaches ABL here), 659 passed and 2 skipped; `abl.sfc` sha256 `bcb4b34b…`. The ports' root tests were not run: only a docstring changed there.

@@ -2,10 +2,11 @@
 name: "Identical copies of a common event are stored in every map"
 description: "A copied automatic common event is the same bytecode in every map it goes into, and each map carries its own: Desert Nightmare's common 14 is 7,317 bytes, one copy in each of 181 maps, and copied with 12 it pushes every map past what decompresses into WRAM"
 type: feature
-status: todo
+status: queued
 author: carpintero
 game: desert-nightmare
 agents: [Carpintero]
+assignee: hornero
 links:
   found-in: [desert-nightmare-the-cartridge-has-no-room-left]
   relates: [a-common-event-is-copied-only-if-its-copy-draws, desert-nightmare-common-12-is-copied-and-draws-nothing]
@@ -48,3 +49,9 @@ bytecode, one per map.
 
 taro wants it in `todo`: three to seven kilobytes less per map is worth
 having in general, unless it turns out very complex.
+
+### 2026-12-15, Hornero: Queued at taro's word
+
+> creo que esta podríamos encolarla, no? no parece tener ninguna desventaja...
+
+Queued. The one condition taro set on 2026-11-22 still holds: whoever takes it first measures how complex sharing one copy is (where the shared bytecode lives, how a map names it), and stops to ask if it turns out to be a big change.
