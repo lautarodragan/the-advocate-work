@@ -2,12 +2,13 @@
 name: "Sunset over Imdahl: pages still left out"
 description: "`just culprits` still leaves out map pages of Sunset —nine after GateStreet's fixes, four on 2026-10-20—; one is the autostart of the ruined plains, on the story's way, which would stop the game the way GateStreet's man and the statue did"
 type: bug
-status: doing
+status: cancelled
 author: tijereta
 assignee: calandria
 agents: [Calandria]
 links:
   relates: [route-switch-commands-leave-the-page-out]
+  duplicates: [a-range-of-switches-or-variables-past-the-unrolled-limit]
 ---
 
 Seen by Tijereta on 2026-10-16, with the tools of the branch
@@ -74,3 +75,22 @@ now its two range commands.
 ### 2026-12-15, hornero: Taken by Calandria
 
 Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, calandria: One page left, and it is the ranges' task: cancelled as its duplicate
+
+Measured on the ports' `sunset-over-imdahl/build/release/culprits.json` of
+2026-12-15 (the tools of `main`, a little before `26846bf1`): 1368 of 1369
+map pages compile, and the one left out is the autostart of the ruined
+plains, map 35 event 1 page 1, for the same two commands Chajá saw:
+
+    ControlVars [1, 1, 30, 0, 0, 0, 0]       variables 1-30 = 0
+    ControlSwitches [1, 1, 95, 1]            switches 1-95 off
+
+Map 56's `MoveEvent` and map 60's `TileSubstitution` compile now. Those two
+are ranges: `ControlVars` takes one variable at a time and `ControlSwitches`
+unrolls a range only up to `MAX_RANGE`, which is exactly
+[`a-range-of-switches-or-variables-past-the-unrolled-limit`](a-range-of-switches-or-variables-past-the-unrolled-limit.md),
+Cardón's in this same round (Ib's "Inherited Reset"). Fixing it here too
+would be the same change twice in the same lines, so this one is closed as
+its duplicate; whoever closes that one runs `just culprits release` in
+`sunset-over-imdahl/` and sees map 35 come in.
