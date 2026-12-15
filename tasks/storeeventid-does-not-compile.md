@@ -2,7 +2,7 @@
 name: "StoreEventID does not compile"
 description: "RM2k's 'store the id of the event at a cell' (10920) has no opcode, so the page that asks leaves out whole: in Ib, the five pages that check whether a pushed statue or doll stands on its switch, and with them the doors those puzzles open"
 type: feature
-status: draft
+status: todo
 author: cardon
 agents: [Cardón]
 game: ib
@@ -35,3 +35,9 @@ question about the terrain (`STORE_TERRAIN_ID` in the compiler).
 How to see it: `just culprits` in `ib/` of the ports' `cardon-ib` branch,
 with `GAME_DIR` at the game's `Data/` unzipped (the branch's `ib/README.md`
 says how to recreate its `data/`).
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted in Ib with its maps and pages, what RM2k does and the console does not, with the fix doing what RM2k does; engine-wide, whether or not Ib is ported.

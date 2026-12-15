@@ -36,3 +36,9 @@ The name screen is the wishlist's
 2026-10-11 and left there because it blocked no game: Dooms 2 used it
 once. Ib needs it twice, plus the branch on what was typed; the word
 compared is not a hero's name the player sees anywhere else.
+
+## Log
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: big work that only pays if Ib is ported (a name entry screen, or pictures drawn over a transparent window); it waits for taro's decision to port it.

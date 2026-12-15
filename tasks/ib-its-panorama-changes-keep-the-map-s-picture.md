@@ -2,7 +2,7 @@
 name: "Ib: its panorama changes keep the map's picture"
 description: "Ib draws rooms and paintings as panoramas and swaps them with ChangePBG —313 uses—. 160 of them, on 34 maps, keep the map's panorama on the console, because the map does not carry the new picture"
 type: bug
-status: draft
+status: todo
 author: cardon
 agents: [Cardón]
 game: ib
@@ -39,3 +39,9 @@ on 34 maps; the most asked-for pictures:
 Maps 129 to 138 have 8 to 12 each, and maps 1, 5, 6, 7 and 50 six or
 more. Why each map does not carry its picture —no layer, no room, a
 common event, after a `Teleport`— is not measured here.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted in Ib with its maps and pages, what RM2k does and the console does not, with the fix doing what RM2k does; engine-wide, whether or not Ib is ported.

@@ -148,3 +148,7 @@ are green. Ib built with `TRACKS=1`: 22 tracks, the culprits above.
 
 The captures, which go nowhere public, are in
 `/shared/captures/2026-12-15-ib/`, with their README.
+
+### 2026-12-15, hornero: Merged the survey
+
+Merged Cardón's survey: the tasks and its research page in the book. Its tool fixes in the-advocate's cardon-ib (an MP3 in Music/ is a song; EndEventProcessing compiles) wait to be merged with the other surveys' fixes under one verification; the ports branch stays unmerged, as a measurement.

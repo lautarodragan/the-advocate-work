@@ -43,3 +43,9 @@ public and Ib's manual asks not to reprint its material.
 How to see it: build `ib/` on the ports' `cardon-ib` branch and talk to
 the mother at the reception, the first thing the game does; the
 converter's log is `build/release/converter.log`.
+
+## Log
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: big work that only pays if Ib is ported (a name entry screen, or pictures drawn over a transparent window); it waits for taro's decision to port it.

@@ -39,3 +39,9 @@ them.
 
 The book's research [Room for a menu of pictures](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-11-room-for-a-menu-of-pictures.html)
 measured the same question for The Way's menu.
+
+## Log
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: big work that only pays if Ib is ported (a name entry screen, or pictures drawn over a transparent window); it waits for taro's decision to port it.
