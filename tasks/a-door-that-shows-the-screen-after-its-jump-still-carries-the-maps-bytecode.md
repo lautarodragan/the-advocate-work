@@ -8,6 +8,7 @@ author: cardon
 assignee: huron
 links:
   found-in: [a-door-decompresses-the-whole-bytecode-of-the-map-it-leaves]
+  found: [desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen]
 ---
 
 Seen by Cardón on 2026-11-28, with the-advocate `cardon-doors` (`7a4faa29`,
