@@ -240,19 +240,23 @@ Branches, each with `main` merged:
 
 - the-advocate `calandria-tranak-title` (main at 7e063e35 merged): the
   change (`edccf96b`, `77df6eb2`), the gate (`1615fed0`, its golden
-  `efa1d1f9`, README `8ef87b57`), and `87dbea02`:
+  `efa1d1f9`, README `8ef87b57`), and `61d74741`:
   `test_the_guide_goes_to_every_map` counted only the maps under `below`,
   and was red with the gate in `added`.
 - the ports `calandria-tranak-title` (main at 9950dc48 merged): the test
   of Tranak's title and its golden.
 - the-advocate-docs `calandria-tranak-title` (main at b395617 merged):
-  `internals/vram.md` and Vampires Dawn's "Known issues".
+  `internals/vram.md` and Vampires Dawn's "Known issues" (`a8ab01c`), and
+  `the-converters-stages.md`'s ladder (`3733ee2`), which main had just
+  rewritten.
 
 **To install when merging: `just install advocate`.**
 
 #### What was run, with `.local-tools` (advocate) of the merged tree
 
-At the-advocate adb7fc1d (main at a0e4df2f), with the ports at d4f2c8aa:
+At the-advocate 89bbab12 (main at a0e4df2f), with the ports at 8920f739
+(the merges were made again with the trailer, same trees: the ROMs still
+say the first merges' 87dbea02 / d4f2c8aa):
 
 - `just test`: 31 passed.
 - `just rust-test`, with `SOUNDFONT` the Microsoft GS one: every crate
@@ -261,10 +265,11 @@ At the-advocate adb7fc1d (main at a0e4df2f), with the ports at d4f2c8aa:
   which reads that SoundFont's numbers: my environment, not the change.
 - `just lint`: green.
 - `just test-game` on both cores: 1733 passed, 55 skipped, 1 xfailed,
-  once `87dbea02` was in. The run before it had that one red.
+  once `61d74741` was in. The run before it had that one red.
 - The ports' `just boot`, which builds every game first: 268 passed.
 - ABL's `just tests`: 659 passed, 2 skipped. `abl.sfc` sha256
-  `fba9ffc0a04b9d0f…`, build 87dbea02 / d4f2c8aa.
+  `fba9ffc0a04b9d0f…`, build 87dbea02 / d4f2c8aa, byte for byte the
+  release of 057ef0c1's tools but for the id.
 
 The last `main` (7e063e35, 9950dc48) only changes comments and a help
 text in the tools. In the ports it changes Vampires Dawn's map 91
