@@ -167,3 +167,31 @@ How it goes, in Wally:
   reaches, or with no bands, converts as before.
 - A map with only a title past the reach used to stop the conversion in
   `band_words`; it goes through the same path.
+
+### 2026-12-15, Calandria: the change and its test
+
+the-advocate `calandria-tranak-title`:
+
+- `edccf96b`, Wally and the converter: `pictures_first`, `slot_block`,
+  `first_if_unreached`, the request's `picture.bands`. Unit tests:
+  `the_slots_past_the_first_row_go_after_the_rows_kept` and
+  `first_the_pictures_go_at_the_second_row`.
+- `1615fed0`, the test game's gate, map 110 (handed out by Hornero), in
+  `added` because it is past `below`: ten guards under the showcase's
+  forty upper tiles, 150 tiles above the hero, so "+above", and the
+  pageant's banner. `tests/test_gate.py`.
+- `efa1d1f9`, its golden `gate-banner`: the banner first, at tile 64, over
+  the guards; snes9x and bsnes equal at 15 bits.
+
+**Red before**: with the tools of 057ef0c1 the test game does not build,
+"map 110: a band's tile 256 of the sprite bank is past BG2's reach in
+layout WINDOW_ABOVE" (the banner at 192, after eleven blocks). With the
+change: "the pictures "Banner", 84 objects in 82 tiles from 64", the bank
+316 tiles of the 384 "+above" has, and `pytest tests -k "gate or Gate or
+pageant or band or procession"` green, 61 passed, both cores. `lint` keeps
+bank 1's 36 B with and without the map.
+
+the-advocate-docs `calandria-tranak-title`, `a8ab01c`: `internals/vram.md`
+says the pictures go first when a band would end past the reach, and
+Tranak's line in Vampires Dawn's "Known issues" goes; Shannar's and the
+ice forest's points to their own task.
