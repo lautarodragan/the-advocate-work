@@ -9,6 +9,7 @@ assignee: taro
 links:
   relates: [abl-test-cores-big-picture-return-red-once-in-a-full-run, the-test-games-ci-job-went-red-once]
   duplicated-by: [abl-test-cores-big-picture-return-red-once-in-a-full-run]
+  found: [the-message-arrow-came-up-a-frame-off-in-bsnes-once]
 ---
 
 Seen by Carpintero on 2026-10-17, in a full run of ABL's suite on the

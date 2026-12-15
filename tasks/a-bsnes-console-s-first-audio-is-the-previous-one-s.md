@@ -9,6 +9,7 @@ agents: [Carpintero]
 links:
   found-in: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]
   relates: [the-kiosk-s-route-effect-test-is-flaky-in-bsnes]
+  found: [the-test-game-s-bsnes-sram-skips-give-a-reason-that-no-longer-holds]
 ---
 
 Seen by Tijereta on 2026-12-05, doing
