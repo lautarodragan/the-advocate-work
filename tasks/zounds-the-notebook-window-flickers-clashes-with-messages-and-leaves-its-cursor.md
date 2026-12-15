@@ -2,12 +2,13 @@
 name: "Zounds: the notebook window flickers, clashes with messages and leaves its cursor"
 description: "The notebook as ShowWindow: blue System frames on opening and closing, a ShowMessage over it drawn without its box or half-transparent, the selection rectangle and sometimes the text left on the map after closing, and the whole menu feels laggy"
 type: bug
-status: doing
+status: testing
 author: taro
-assignee: aguara
+assignee: taro
 agents: [Aguará]
 links:
   found-in: [zounds-the-notebook-is-a-window-of-our-own]
+  found: [zounds-a-notes-description-box-hides-its-text-on-some-maps]
 ---
 
 Reported by taro on 2026-12-15, playing the delivery of
@@ -52,3 +53,48 @@ The runs of identical frames in `runs.txt` measure it: e.g. 33055–33066,
 ### 2026-12-15, Hornero: Opened
 
 From taro's report and captures in /shared/bug-reports-etc/zounds/. Taken for Aguará, who wrote the notebook window.
+
+### 2026-12-15, Aguará: reproduced; what each of the four is
+
+Worktrees from the-advocate 057ef0c1, the ports 8aaadae6 and the book 10b19a7, branches `aguara-notebook-window`. Reproduced in snes9x with a scratch script that plays the notebook frame by frame from the debug room —five notes, open, down, up, read the first note, close— and keeps each distinct frame and the windows' state. Everything taro reported shows up there.
+
+#### What each issue is
+
+1. **The blue frames are my events' order**, not the windows' engine. Common event 40 switches to `Zounds_System` before the note's description and back to `Zounds_Notas` after it, around a `MovePicture` that waits. A System change makes the windows draw themselves again (`sw_lost`), so for those waits the notebook is up in the System in use: 8 frames before the message and 28 after it, in my run.
+2. **A message over the notebook.** The windows go off while a box is up, as every `ShowWindow` in stage one. The description is a transparent message (`MessageOptions [1, …]`) over `Zounds_Dialogue_4`, picture 10, faded in over 0.8 s without a wait. The text without a box is RPG_RT's own first frames: the box is that picture, and it shows late because its common set's tiles go up only when it is shown. **The picture over the text** is a known divergence, "They go above the message window" in the book's `what-pictures-as-sprites-do-not-model.md`: an opaque window masks the objects under it, a transparent one does not, so a picture at priority 3 covers the letters once its fade makes it opaque.
+3. **The leftovers are the game's pictures, not the window's cursor.** The selector rectangle is `Zounds_Notes_Selector`, picture 15, and the text is the notes, 31-35, and the count's digits, 20-21. Since 2026-12-14 the notebook's common sets fit beside many maps: the converter now says that 30 and 41 fit on 56 of 189 maps, and 40 and 42 on 108. So these pictures are drawn under the windows, which mask them. Common event 39 erases them and 28 erases the digits. **Both bodies show nothing, so they are in no set, and the event compiler compiled their erases to nothing.** That is a compiler bug, against RM2k, and it would hit any game. **The pattern taro could not find:** the selector stays after you move the cursor, because 42 shows it again in 40's set. The notes and digits stay when you close without moving, on a map where 41's set fits. Moving the cursor shows a picture of the other set, which takes the first set's pictures down.
+4. **Lag**, measured in snes9x on the debug room, frames from the press to the screen:
+   * open: 24 to the first windows, 100 to the list (RPG_RT: 48, the game's own wait);
+   * a cursor move: 13 frames, and for 6 of them no line has the cursor: the list's text has no free run of tiles to be composed into off the screen, so it is composed over itself one line at a time;
+   * A on a note to the box: 50 (RPG_RT: 30, the game's 0.5 s wait);
+   * the last box's A to the notebook back in its System: 124 (RPG_RT: 48);
+   * B to the map: 48, the game's own wait.
+
+### 2026-12-15, Aguará: Leftovers and the blue System fixed
+
+The leftovers: the-advocate's efb8bff7. An ErasePicture in a common event's body now also erases that number in every other set that shows it, with OP_PICTURE_ERASE_SET (0x60): 39 and 28 show nothing, so they had no set and their erases compiled to nothing. Its test is the ports' 9fa0adaf, red before (slot 14 up after B).
+
+The blue System: the ports' f0b14564, in the data. Common event 40 now switches right around its messages. From the last box's A to the notebook back took 112 frames before, 28 of them blue, and takes 47 now; RPG_RT waits 48 there. Its test is the ports' 8eaaf114, red before (frame 18, System 0).
+
+### 2026-12-15, Aguará: The cursor's lag, and issue 2 to a draft
+
+The lag: the-advocate's a0e4df2f. A list's cursor move used to compose the whole text again, then read and put the screen. Now, when the screen already shows the list's text, `sw_cursor_fast` composes only the line the cursor goes to, then the one it left, straight into their tiles. Down from the first note: 13 frames to the new cursor before (6 of them with no cursor), 8 now (4 with both lines lit). Still after 12 frames instead of 24. Up: 5 frames, as before; still after 10 instead of 21. In the test game's study, from a one-frame press: 15 frames before, 2 now. test_show_window_list asserts it, and is red without the change.
+
+What is left of the lag is not ShowWindow's. After the press, a composed line waits 2 to 4 vblanks before it goes up: `sw_vblank` comes after `SW_LINE_LATEST`. Erasing every picture does not change that. Its cause was not found.
+
+Issue 2, the box over the text: not reproduced in the debug room, in snes9x or in bsnes. The letters stay above picture 10 there. In taro's report, on map 47, they do not. It is now the draft zounds-a-notes-description-box-hides-its-text-on-some-maps, with what was tried, and a line in Zounds' known issues in the book (docs eabb545). The 8 frames of no box at the start are the set's tiles going up when shown, the same as before. RPG_RT also types while the box fades in.
+
+Captures: /shared/captures/2026-12-15-zounds-notebook-window/.
+
+### 2026-12-15, Aguará: Verified, to testing
+
+Run on the branches (main has not moved in the three repos since 057ef0c1, 8aaadae6 and 10b19a7), with the branch's tools from `just install-local .local-tools advocate`:
+
+* the-advocate: `just test` 31 passed; `just lint` green; `just test-game` on both cores, 1729 passed, 55 skipped, 1 xfailed.
+* `cargo test --workspace --no-fail-fast`, with the Microsoft GS SoundFont: everything green except fxpak's pty tests in parallel. That is the known flake fxpak-s-pty-tests-can-find-their-port-taken; they pass serially, 13 of 13, and fxpak is not touched here.
+* the ports: `just build`; `just boot`, 267 passed; ABL's `just tests`, 659 passed and 2 skipped. abl.sfc's advocate fingerprint is 51f1e28831fa0fbc (sha256 8112c7c5d2d95d01…).
+* Zounds' test_zounds_notebook, 2 passed.
+
+What no test covers: a cursor move while its two lines are being composed (holding the pad), checked by hand in the study; a list whose text is not in the screen's tiles; a MovePicture of another set's number; and the description box on map 47, now the draft zounds-a-notes-description-box-hides-its-text-on-some-maps.
+
+For taro to look at: for the few frames the old line takes, both lines show the cursor. Before, moving down showed no cursor at all for 6 frames.
