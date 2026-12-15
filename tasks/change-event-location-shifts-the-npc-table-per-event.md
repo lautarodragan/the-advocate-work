@@ -89,3 +89,24 @@ is mostly the rows that have to move: every row between where the cone
 was and (54,82) moves once, which is the floor of keeping a sorted table.
 The throw's busiest tick is no longer this one but the hero's step
 (`move_hero`, ~210 lines), which this task does not touch.
+
+### 2026-12-15, Calandria: a sprite lost on the way, the case that would have caught it, and the room
+
+The first version of the settle handed the slide up the wrong end of a
+run: ABL's suite caught it in `opening-1330`, a tank missing and another
+event's row written twice, which the throw's check above never went
+through. Fixed, and the test game has the case that sees it:
+`place-crowd`, on the yard (`test_routes.py`), which plants six events
+three times in a frame each, crossing up and down the table and stacked
+in a column, and reads the table every tick —sorted and each event
+once—. With the bug put back it goes red at tick 60. It does not reach
+the settle that `LATE_MAX` waiting rows force, nor `fit_npc` settling
+with rows waiting: no case plants sixteen events in a frame, or plants
+while another walks across rows.
+
+What it costs, against 80dda272, with `build_oam`'s commits in, on
+every cartridge of the ports: bank 0 9-13 B, bank 1 nothing, `FAR4` 949 B,
+far RAM 14 B (Vampires Dawn: 221 B left). No data bank moved. The test
+game's tightest banks did not move either.
+
+ABL's suite on the branch: 659 passed, 2 skipped.

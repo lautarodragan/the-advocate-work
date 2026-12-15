@@ -2,10 +2,10 @@
 name: "A refresh costs frames on maps of many pages"
 description: "Choosing the active pages still walks every page of the map at ~1.85 lines each: a switch that flips on The Frozen World's maps 2 and 3 (~420 pages) costs ~3 frames"
 type: refactor
-status: doing
+status: todo
 agents: [cardon, Calandria]
 author: aguara
-assignee: calandria
+assignee: taro
 links:
   found-in: [frozen-world-the-battle-maps-lag]
   relates: [abl-lazer-teeth-s-rock-lags, a-common-event-s-variable-write-refreshes-pages-no-one-looks-at, a-refresh-hides-again-rows-that-are-already-hidden, walkers-without-a-slot-ask-for-one-on-every-refresh, a-refresh-of-many-events-split-across-ticks]
@@ -59,6 +59,26 @@ space` on all games: a hitch on every switch flip is felt while playing.
 
 taro took the recommendation: to `todo`. Its first step is the design of the per-switch and per-variable table, with its ROM measured with `just space` on every game, before any code. Not started.
 
+### 2026-12-15, Calandria: a question for taro
+
+The table is designed and measured (the log's last entry): it costs only
+data-bank room, no game loses a bank, and Vampires Dawn, whose cartridge is
+full, makes room by moving nine pieces (24 KB) more into the .msu it
+already requires. With it, a switch flip on The Frozen World's maps 2 and 3
+should go from ~3 frames to less than one. The runtime half is not written.
+
+**To decide**: on which maps the table goes.
+
+1. **Every map**: one path for all of them; the costs above.
+2. **Maps of 100 pages or more**: at most a third of the room (Vampires
+   Dawn ~12.8 KB, The Frozen World ~4.6 KB, ABL ~2 KB); a map without it
+   keeps today's full walk on every refresh.
+3. **None**: the table is not worth its room; the task is closed.
+
+**Recommendation**: 1. The room is there in every game, the .msu is
+Vampires Dawn's anyway, and a single path is what the suite already
+covers; small maps gain little, but they lose nothing.
+
 ## Log
 
 ### 2026-11-17, Aguará: seen again
@@ -93,3 +113,78 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Calandria
 
 Taken for Calandria.
+
+### 2026-12-15, Calandria: the design, and what the table costs on every game
+
+The first step taro asked for: the design, and the table's ROM measured
+on every game before any runtime code. The converter half is written and
+built on every port —branch `calandria-frame-costs-edit` of the-advocate,
+`watch_bytes` in `rm2k-snes/mapdata/src/record.rs`, not merged: a table
+nothing reads is ROM for nothing—.
+
+**The table**, one per map, behind the twins in its `ev_pos` (the map's
+record has no free pointer): the switches the refresh's pages look at,
+ascending; the variable slots, ascending; for each one, the list of the
+events whose pages name it; and for each of those events, its first page
+and how many it has. Only the pages the refresh looks at count —events
+whose +13 has bit 5, 6 or 7, those with a route, a graphic that follows
+the page or an autostart/parallel—, the same set `pick_with_filter`
+walks; the timer's slot is left out.
+
+**What the runtime would do with it**:
+
+1. `set_switch` and `var_settle` look the switch or slot up in the map's
+   table (a binary search, ~10 steps at most) and mark its events dirty in
+   a bitmap of `EV_MAX` bits (15 B of far RAM). One that no page the
+   refresh looks at names asks for no refresh at all.
+2. The refresh, when only those asked for it, re-picks only the dirty
+   events, each from its first page for its count —the body of
+   `pick_with_filter`, entered per event—, and `apply_pages` applies only
+   those; the parallel list is rebuilt from `pick_by_ev`, which already has
+   every event's page, without reading pages. The short pass inside a
+   command, `pick_autostart`, the same.
+3. Everything else keeps the full refresh: the party, items, the timer,
+   an erase, entering the map, `npc_poses_forget`, a battle's skills —
+   what sets `refresh` today without going through a switch or a
+   variable—.
+
+**What it would save**, counted from each game's `data/` (every event a
+key names, so an upper bound): a switch flip on The Frozen World's map 2
+re-picks at most 55 of its 425 pages (the median key, 24); map 3, 24 of
+413; map 1, 29 of 165; Vampires Dawn's map 28, at most 36 of 385 (median
+2); ABL's map 11, at most 8 of 103. With `pick_pages` at ~1.8 lines a
+page, map 2's ~770 lines become ~100 at worst, and `apply_pages`' walk of
+every event goes too: the ~3 frames a flip become less than one.
+
+**What the table costs**, measured with each game's `just build` and
+`just space` against the same tree without it (the-advocate `81c7bf02`,
+ports `8cbbbdba`): it is all data, so no code bank and no RAM moves; what
+goes is room in the data banks.
+
+    game                 gaps lost    free banks   what else
+    ABL                    14,464 B   0 -> 0       43,662 B of gaps left
+    Book of Three           3,396 B   68
+    Desert Nightmare        9,955 B   27
+    Dooms2                  1,800 B   73
+    El Dorado               2,580 B   93
+    The Frozen World       11,289 B   49
+    Sunset over Imdahl      3,281 B   35
+    The Way                 2,760 B   65           1,490 B of gaps left
+    Vampires Dawn             319 B   0 -> 0       9 pieces, 23,893 B, pushed
+                                                   from the cartridge to the .msu
+    Zounds                  6,021 B   50
+
+No game loses a bank. Vampires Dawn, whose cartridge is full, makes room
+by sending nine more pieces to the .msu, which it already requires.
+
+**Where it breaks**: a switch that many events' pages name —a map's
+"intro done"— dirties them all, and that refresh costs what it costs
+today, plus the lookup. And the table only helps the refreshes a switch or
+a variable asks for; the party's, an item's, the timer's and a map's
+first stay whole.
+
+Counted from `data/`, the table could be kept to the maps that need it:
+for maps of 100 pages or more it would be, at most, ABL 2.0 KB, The
+Frozen World 4.6 KB, Vampires Dawn 12.8 KB, Zounds 3.5 KB, The Way 1.9 KB,
+Desert Nightmare 1.8 KB, and nothing in Dooms2 and Sunset; at 200 pages,
+Vampires Dawn 2.9 KB. A map without it would keep today's whole walk.
