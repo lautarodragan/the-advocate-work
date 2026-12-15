@@ -68,3 +68,9 @@ Worktrees from the-advocate 057ef0c1, the ports 8aaadae6 and the book 10b19a7, b
    * A on a note to the box: 50 (RPG_RT: 30, the game's 0.5 s wait);
    * the last box's A to the notebook back in its System: 124 (RPG_RT: 48);
    * B to the map: 48, the game's own wait.
+
+### 2026-12-15, Aguará: Leftovers and the blue System fixed
+
+The leftovers: the-advocate's efb8bff7. An ErasePicture in a common event's body now also erases that number in every other set that shows it, with OP_PICTURE_ERASE_SET (0x60): 39 and 28 show nothing, so they had no set and their erases compiled to nothing. Its test is the ports' 9fa0adaf, red before (slot 14 up after B).
+
+The blue System: the ports' f0b14564, in the data. Common event 40 now switches right around its messages. From the last box's A to the notebook back took 112 frames before, 28 of them blue, and takes 47 now; RPG_RT waits 48 there. Its test is the ports' 8eaaf114, red before (frame 18, System 0).
