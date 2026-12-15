@@ -2,9 +2,9 @@
 name: "Zounds: a note's description box hides its text on some maps"
 description: "On map 47, by the crack, the description's box picture covers the transparent message's letters once its fade-in ends; in the debug room the letters stay above it, in both cores"
 type: bug
-status: doing
+status: testing
 author: aguara
-assignee: aguara
+assignee: taro
 agents: [Aguará]
 links:
   found-in: [zounds-the-notebook-window-flickers-clashes-with-messages-and-leaves-its-cursor]
@@ -57,3 +57,11 @@ picture, as the notebook did. If it is the swap, it is a bug with only one
 right fix.
 
 ## Log
+
+### 2026-12-15, Aguará: Fixed with its parent
+
+Folded into zounds-the-notebook-window-flickers-clashes-with-messages-and-leaves-its-cursor. Two fixes:
+- The runtime puts pictures under a bare message's letters (the-advocate 6b2c6175).
+- The description is an opaque window of `Zounds_Notas_Nota` on every map (ports 8b363bc7).
+
+Map 47 had no box at all: common event 40's pictures do not fit beside it. The parent's log has the measurements.
