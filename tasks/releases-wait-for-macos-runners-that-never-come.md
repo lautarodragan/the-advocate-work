@@ -59,3 +59,9 @@ Done as taro's 2: publish now runs when both Linux archives are uploaded, whatev
 ### 2026-12-14, Hornero: Published without macOS: build-269
 
 Verified on its own run, 49408011446: both macOS builds were cancelled again, Publish ran, and build-269 came out with the two Linux archives. The run still shows red, because GitHub counts the cancelled macOS jobs as a failure, so the watch still wakes for each one. That noise is all that is left.
+
+### 2026-12-14, Hornero: macOS in its own optional workflow
+
+> respecto a los releases de mac: hagamos lo que sugerís,  que sean opcionales y no bloqueen el build
+
+Done: macOS now builds in its own workflow, release-macos.yml, after the release is published, and the inbox watch ignores its runs. Release runs are red no more for want of a macOS runner. It is verified when the next release is green and build-N comes out.
