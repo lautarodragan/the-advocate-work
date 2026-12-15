@@ -4,6 +4,8 @@ description: "RPG Maker 2003's actors go to level 99 by default and the rules cl
 type: feature
 status: wishlist
 author: aguara
+links:
+  relates: [a-2003-game-s-experience-curve-is-rm2000-s, a-troop-s-experience-past-sixteen-bits-stops-the-converter]
 ---
 
 Seen by Aguará on 2026-10-15, while making Ditto read RPG Maker 2003

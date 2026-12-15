@@ -2,9 +2,10 @@
 name: "The skills command does not ask for a condition that stops acting"
 description: "The pause menu's Skills refuses only an actor at 0 HP; RM2k's CanAct also refuses one holding a condition whose restriction is 'does nothing', which the party can hold on the map since 2026-11-01"
 type: bug
-status: todo
+status: doing
 author: chaja
-agents: [cardon]
+agents: [cardon, Tijereta]
+assignee: tijereta
 links:
   found-in: [items-that-cast-a-skill-outside-battle]
   relates: [the-partys-conditions]
@@ -40,3 +41,7 @@ no states"), while `ic_can_act` in `runtime/item_skills.s` (line 146)
 already asks `Game_Battler::CanAct` with the conditions. A bug against
 RM2k with the fix in the tree: the menu asks `ic_can_act`. Read, not run:
 the task's first step is the case that shows the buzzer.
+
+### 2026-12-15, hornero: Taken by Tijereta
+
+Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

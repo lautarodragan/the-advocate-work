@@ -2,9 +2,9 @@
 name: "ABL's suite is not green without the debug map"
 description: "advocate.toml says the suite does not depend on [debug] debug_map, but with it off two tests fail, on main too: the opening playthrough's golden was taken through the room's door, and map 1000's versioned patch is left over"
 type: bug
-status: todo
-assignee: hornero
-agents: [carpintero]
+status: doing
+assignee: carpintero
+agents: [carpintero, Carpintero]
 author: carpintero
 links:
   found-in: [a-project-with-a-debug-map-needs-no-cases]
@@ -35,6 +35,8 @@ opening's golden needs one per path, or one path for both, and the patch
 check has to know the room may be out), or only with it, and the comment
 says so.
 
+## Log
+
 ### 2026-12-02, Hornero: taro's answer, to todo
 
 taro, the same day:
@@ -46,3 +48,7 @@ to say so where it is read —`advocate.toml`'s comment on `debug_map`,
 which says the opposite today— and to make the harness refuse to run
 with `debug_map = false` with a message that says why, instead of two
 tests going red for reasons that look like bugs.
+
+### 2026-12-15, hornero: Taken by Carpintero
+
+Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

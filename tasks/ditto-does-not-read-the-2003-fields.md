@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: aguara
 agents: [Aguará]
+links:
+  relates: [a-2003-game-s-main-menu-shows-rm2000-s-commands]
 ---
 
 Seen by Aguará on 2026-10-15, in the study

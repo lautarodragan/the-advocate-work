@@ -1,0 +1,40 @@
+---
+name: "A branch on the decision key does not compile"
+description: "ConditionalBranch type 8 —was this event started by the decision key— keeps 382 map pages of Alter Aila out, each by itself alone; Zounds has 7"
+type: feature
+game: alter-aila
+status: doing
+author: calandria
+assignee: calandria
+agents: [Calandria]
+links:
+  found-in: [alter-aila-what-it-takes-to-port]
+---
+
+Seen by Calandria on 2026-12-15, measuring Alter Aila
+([`alter-aila-what-it-takes-to-port`](alter-aila-what-it-takes-to-port.md)),
+with the-advocate `dc2d6352` plus `8b76e509` of the branch
+`calandria-alter-aila`, and the ports `814eebb4`.
+
+**What happens**: `ConditionalBranch` with type 8 asks whether the
+running event was started by the decision key —easyrpg's
+`CommandConditionalBranch`, "Key decision initiated this event",
+`frame.triggered_by_decision_key`—. It is RM2k's, not 2003's, and the
+compiler does not compile it: in Alter Aila's `culprits.json` it is
+**382 map pages, and in every one it is the only culprit**, always as
+`[8, 0, 0, 0, 0, 1]` (with an else). It is the most common reason a map
+page of the game is left out. The Zounds study counted 7.
+
+**To reproduce**: build the survey's project and read `culprits.json`
+beside the ROM, or `~/scratch/calandria/alter-aila/scripts/culprit_families.py`
+over it.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.
+
+### 2026-12-15, hornero: Taken by Calandria
+
+Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

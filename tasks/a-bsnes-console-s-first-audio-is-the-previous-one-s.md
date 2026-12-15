@@ -2,8 +2,10 @@
 name: "A bsnes console's first audio is the previous one's"
 description: "The first chunk of audio a bsnes console hands the harness carries up to 799 frames of the previous console's last samples: bsnes-libretro's static audio buffer is not emptied by a load"
 type: bug
-status: todo
+status: doing
 author: tijereta
+assignee: carpintero
+agents: [Carpintero]
 links:
   found-in: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]
   relates: [the-kiosk-s-route-effect-test-is-flaky-in-bsnes]
@@ -38,3 +40,7 @@ sample that sounds since 2026-11-30, so it does not see it.
 ### 2026-12-05, Hornero: promoted to todo
 
 Measured (up to 799 frames); a harness bug with a clear fix: the first chunk after a load is dropped or the buffer emptied.
+
+### 2026-12-15, hornero: Taken by Carpintero
+
+Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

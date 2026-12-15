@@ -2,13 +2,13 @@
 name: "A 2003 actor's command window is the 2000 one"
 description: "Since 2026-10-20 a 2003 game's battle commands carry the names of each actor's own list, but the window is still the 2000 battle's five in its order: not the actor's order, not its presence, no row or subskill commands, and a special escape stood in for by the 2000 one"
 type: feature
-status: todo
-assignee: hornero
-agents: [cardon]
+status: doing
+assignee: mulita
+agents: [cardon, Mulita]
 author: cardon
 links:
   found-in: [a-2003-game-s-battle-commands-are-its-own]
-  relates: [the-2003-battle-commands-callcommonevent-and-forceflee]
+  relates: [the-2003-battle-commands-callcommonevent-and-forceflee, troop-pages-on-an-actor-s-command-never-run, changeclass-and-changebattlecommands-do-not-compile]
 ---
 
 Seen by Cardón on 2026-10-20, doing
@@ -78,3 +78,7 @@ Escape always there.
 To todo, as (a): the window follows each actor's list, and the special command runs only its troop pages.
 
 ## Log
+
+### 2026-12-15, hornero: Taken by Mulita
+
+Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

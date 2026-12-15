@@ -3,9 +3,10 @@ name: "fxpak's pty tests share ptsname's buffer"
 description: "openpt() in snes/fxpak/tests/pty.rs names each fake FX Pak with ptsname, whose buffer is static: tests running in parallel threads can read each other's name and open the same pty, which the tool then refuses as another client's"
 type: bug
 game: advocate
-status: todo
-agents: [cardon]
+status: doing
+agents: [cardon, Carpintero]
 author: carpintero
+assignee: carpintero
 links:
   relates: [fxpak-s-pty-tests-fail-under-load]
   found-in: [the-stages-speak-json-nobody-types]
@@ -54,3 +55,7 @@ tests under load after the fix: if the "no response to Ls in 2s" of
 [`fxpak-s-pty-tests-fail-under-load`](fxpak-s-pty-tests-fail-under-load.md),
 which was closed into this one, is still there, the fake's 2 s timeout
 widens too.
+
+### 2026-12-15, hornero: Taken by Carpintero
+
+Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

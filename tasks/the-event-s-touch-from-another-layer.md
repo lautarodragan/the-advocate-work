@@ -3,8 +3,10 @@ name: "The event's touch from another layer does not fire"
 description: "A trigger-2 page on a layer other than the hero's fires when the hero steps onto it, but not when the event steps onto the hero, nor while he stands on it: Zounds' Kuak-Man (map 178), whose birds on the layer above chase the hero, never catches him; 44 such pages in Vampires Dawn, 1 in Desert Nightmare"
 type: bug
 game: zounds
-status: todo
+status: doing
 author: aguara
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [abl-the-agents-on-the-road-to-paradise-do-not-come]
   relates: [zounds-kuak-man-loses-its-coins]
@@ -63,3 +65,7 @@ erases the bird; in RM2k a bird reaching a standing hero fires it, on the
 console never. Today only one of the four survives the 120-event cap
 ([`zounds-kuak-man-loses-its-coins`](zounds-kuak-man-loses-its-coins.md)).
 The condition to leave the wishlist —a scene seen stuck— is met: to todo.
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

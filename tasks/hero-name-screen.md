@@ -5,6 +5,8 @@ type: feature
 status: wishlist
 author: taro
 agents: [Hornero]
+links:
+  relates: [ib-the-word-panels-ask-for-a-name]
 ---
 
 taro, on 2026-10-11: to the wishlist, it doesn't block any game as a whole.

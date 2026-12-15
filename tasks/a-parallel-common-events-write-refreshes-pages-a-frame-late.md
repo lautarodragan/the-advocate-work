@@ -2,8 +2,10 @@
 name: "A parallel common event's write refreshes the pages a frame late"
 description: "What a parallel common event writes changes the active pages only on the next frame, after the autostart pages were already looked at; in RM2k it is refreshed before the map's events look"
 type: bug
-status: todo
+status: doing
 author: calandria
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [zounds-entering-map-88-loops-on-a-teleport]
   relates: [a-common-event-s-variable-write-refreshes-pages-no-one-looks-at]
@@ -48,3 +50,7 @@ starts it —and one that turns it off, which does not start once more—.
 on the frames where nothing changed (it has to cost nothing there).
 
 ## Log
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

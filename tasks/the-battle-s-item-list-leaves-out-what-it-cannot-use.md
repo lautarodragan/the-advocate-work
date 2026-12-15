@@ -2,9 +2,10 @@
 name: "The battle's item list leaves out what it cannot use"
 description: "RM2k's battle lists every item the party holds and greys out the ones it cannot use there; the port's lists only the ones it can use, so the test game's Way Home and any key item or equipment are missing from it"
 type: bug
-status: todo
+status: doing
 author: hornero
-agents: [cardon]
+agents: [cardon, Tijereta]
+assignee: tijereta
 ---
 
 Seen by Tijereta on 2026-11-22, reconciling the test game's Latin-1 cases
@@ -35,3 +36,7 @@ Still so at the-advocate `8b069fc2`: `item_usable_in_battle` in
 "RM2k lists the rest too". Towards RM2k (easyrpg's `CheckInclude`/
 `CheckEnable`): every held item, the unusable ones grey. Worth a look at
 RPG_RT under Wine first, since only easyrpg was read.
+
+### 2026-12-15, hornero: Taken by Tijereta
+
+Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

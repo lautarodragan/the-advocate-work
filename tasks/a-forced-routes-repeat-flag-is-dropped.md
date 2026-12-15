@@ -2,8 +2,10 @@
 name: "A forced route's repeat flag is dropped"
 description: "A MoveEvent with 'repeat' set runs its route once: OP_ROUTE has no bit for it and the compiler only reads the flag to check the frequency"
 type: bug
-status: todo
+status: doing
 author: cardon
+assignee: calandria
+agents: [Calandria]
 ---
 
 Seen by Cardón on 2026-10-14 (`what-the-compiler-ignores-silently.md`),
@@ -46,3 +48,7 @@ runs once —`OP_ROUTE` has no repeat bit—, but it is no longer silent:
 since `3a954b30` (2026-10-15) `compile_route` notes it as the loss
 `route-repeat-dropped`, which the converter writes to `degradations.json`
 next to the ROM. That is now the way to see it, instead of `events.json`.
+
+### 2026-12-15, hornero: Taken by Calandria
+
+Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

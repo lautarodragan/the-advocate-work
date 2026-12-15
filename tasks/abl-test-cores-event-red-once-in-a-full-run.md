@@ -2,9 +2,10 @@
 name: "ABL's test_cores test_event went red once in a full run"
 description: "bsnes drew an empty message box over the event case and snes9x did not; alone the test passes"
 type: bug
-status: todo
-agents: [cardon]
+status: doing
+agents: [cardon, Carpintero]
 author: carpintero
+assignee: carpintero
 links:
   relates: [abl-test-cores-big-picture-return-red-once-in-a-full-run, the-test-games-ci-job-went-red-once]
   duplicated-by: [abl-test-cores-big-picture-return-red-once-in-a-full-run]
@@ -51,3 +52,7 @@ piece snes9x did not. A red in `test_cores.py` is what AGENTS.md says it
 means: the ROM reads memory nobody wrote; a bug, nothing to choose. Not
 seen in a task since 2026-10-19, so the first step is to make it reproduce
 —several bsnes power-ons of those two cases— and then find the read.
+
+### 2026-12-15, hornero: Taken by Carpintero
+
+Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
