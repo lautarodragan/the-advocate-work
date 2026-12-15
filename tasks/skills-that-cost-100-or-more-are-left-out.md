@@ -4,7 +4,7 @@ description: "Vampires Dawn's Apocalypse (100) and Vampire Healing (120) are not
 type: bug
 status: doing
 author: mulita
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 ---
 
@@ -38,8 +38,37 @@ battle offers and charges. First step: measure whether the two lists have
 room for a third digit in their cost column or the name has to give it, and
 whether anything in the runtime holds the cost in a byte.
 
+## Comments
+
+### 2026-12-15, Calandria: a question for taro
+
+Measured at the-advocate `26846bf1`: the runtime holds a skill's cost in a
+byte (`skill_sp` in `rm2k-snes/mapdata/src/emit.rs`), so Vampires Dawn's
+100 and 120 fit as they are; what keeps them out is the list. The battle's
+skill list writes the cost in **two** cells, on purpose —"Two digits and
+not three, which is what lets the two columns fit in the window",
+`BA_SKILL_COST_COL` in `rm2k-snes/battle/src/screen.rs`—, and so does the
+skills screen (`SK_COST_DIGITS` in `rm2k-snes/screens/src/layout.rs`).
+RPG_RT writes three (`{:3d}` in easyrpg's `Window_Skill::DrawItem`). A third
+digit has to come out of the name's cells, which changes how every list
+looks, so it is yours:
+
+1. **Three digits where needed**: only a cartridge whose game teaches a skill of 100 SP or more gets the third digit, and its skill names one cell shorter in both lists; every other game's lists stay as they are. Vampires Dawn's Apocalypse and Vampire Healing come in.
+2. **Three digits always**: as RPG_RT, in every game: each skill name one cell shorter in the battle's list and the skills screen, in every port.
+3. **Leave them out**: as today, but named in `degradations.json` so the port's page can say which skills are missing.
+
+My recommendation is 1: it brings the two skills in and leaves every other game's lists alone.
+
 ## Log
 
 ### 2026-12-15, hornero: Taken by Calandria
 
 Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, calandria: Measured: a judgement call, a question for taro
+
+The cost travels in a byte (`skill_sp`), so 100 and 120 fit; what stops
+them is that both lists write the cost in two cells by design, and a third
+digit takes a cell from every skill name. That changes what is seen, so it
+went to taro as a question in the comments, with the options. Nothing was
+changed in the code.
