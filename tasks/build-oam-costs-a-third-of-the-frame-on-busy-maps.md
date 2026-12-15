@@ -2,10 +2,10 @@
 name: "build_oam costs a third of the frame on busy maps"
 description: "With some thirty events on screen —ABL's map 11, the cones of light— building the OAM takes 83-93 of the frame's 262 lines, and whatever else the map does lands on a frame with ~60 lines spare"
 type: refactor
-status: doing
+status: testing
 agents: [cardon, Calandria]
 author: aguara
-assignee: calandria
+assignee: taro
 links:
   found-in: [abl-lazer-teeth-s-rock-lags]
 ---
@@ -106,3 +106,14 @@ lines on every frame. Going further means not walking the rows the camera
 cannot reach —the table is sorted by layer and Y, so each layer's rows
 below and above the screen are runs that could be skipped— which is a
 different walk, not a cheaper one.
+
+### 2026-12-15, Calandria: verified on the merged tree, to testing
+
+On the branch merged with main (the-advocate `e12b0b6b`, ports
+`96d8a542`), with the branch's tools: `just test` 31 passed, `just lint`
+green, `just test-game` 1737 passed, 55 skipped, 1 xfailed on both cores,
+the ports' `just build` and `just boot` (269 passed), ABL's `just tests`
+659 passed, 2 skipped. No Rust touched, so no crate tests. The merge of
+main left the meadow's generated `Map0001.json` matching neither
+`hub.toml` —both sides added a tester case—: written again by
+`tests/hub.py`, in its own commit.

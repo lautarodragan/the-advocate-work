@@ -2,10 +2,10 @@
 name: "ChangeEventLocation shifts the NPC table once per event"
 description: "Each ChangeEventLocation of an event with a graphic re-sorts its row with an mvp of the rows it passes: a page that sends eleven events away costs ~600 of the frame's 262 lines, two frames lost"
 type: refactor
-status: doing
+status: testing
 agents: [cardon, Calandria]
 author: aguara
-assignee: calandria
+assignee: taro
 links:
   found-in: [abl-lazer-teeth-s-rock-lags]
 ---
@@ -110,3 +110,14 @@ far RAM 14 B (Vampires Dawn: 221 B left). No data bank moved. The test
 game's tightest banks did not move either.
 
 ABL's suite on the branch: 659 passed, 2 skipped.
+
+### 2026-12-15, Calandria: verified on the merged tree, to testing
+
+On the branch merged with main (the-advocate `e12b0b6b`, ports
+`96d8a542`), with the branch's tools: `just test` 31 passed, `just lint`
+green, `just test-game` 1737 passed, 55 skipped, 1 xfailed on both cores,
+the ports' `just build` and `just boot` (269 passed), ABL's `just tests`
+659 passed, 2 skipped. No Rust touched, so no crate tests. The merge of
+main left the meadow's generated `Map0001.json` matching neither
+`hub.toml` —both sides added a tester case—: written again by
+`tests/hub.py`, in its own commit.
