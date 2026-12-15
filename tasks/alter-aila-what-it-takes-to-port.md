@@ -9,7 +9,7 @@ agents: [Hornero, Calandria]
 assignee: calandria
 links:
   relates: [lisa-the-first-what-it-takes-to-port]
-  found: [a-system-font-row-with-colours-one-step-apart-stops-the-converter, a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette, alter-aila-heaven-and-heaven-kingdom-do-not-fit-vram, troop-pages-on-an-actor-s-command-never-run]
+  found: [a-system-font-row-with-colours-one-step-apart-stops-the-converter, a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette, alter-aila-heaven-and-heaven-kingdom-do-not-fit-vram, troop-pages-on-an-actor-s-command-never-run, a-troop-s-experience-past-sixteen-bits-stops-the-converter]
 ---
 
 taro uploaded Alter Aila on 2026-12-15, after Ib, Unterwegs in Düsterburg
@@ -82,3 +82,9 @@ Read from `db/battlecommands.json`, `actors.json`, `classes.json` and `troops.js
 4. **The menu's text**: "the text of the slots and the menu uses 19 colours and 4bpp fits 15". The font colours are 12-row gradients with up to 9 distinct colours each —white has 9, the system blue 8—. Crutch: each odd row takes the colour of the row above (`scripts/pair_ink.py`).
 5. **`[battle] fallback_backdrop`**: Book of Three's `plains4` is not the game's; set to `BG-AvalonLeftPath`, the battle test's.
 6. **The pictures' table**: "rm2k-snes-mapdata: map 173: the pictures' table passes 64 KB". Not a map's fault: every message of the game is a transparent window over two pictures, `MsgBoxFrame` and `MsgBoxBack` (plus `Pic-Msg<colour>` portraits), on almost every map, and `picture_tables` writes each map's objects and colours again. Being looked at in the tools: see the next entry.
+
+### 2026-12-15, calandria: The pictures' table, fixed in the tools; then the 16-bit troops
+
+**The pictures' table** (stop 6 above) is fixed on the-advocate branch `calandria-alter-aila`, `8b76e509` "The pictures' table writes the same objects and colours once": `picture_entry` in `rm2k-snes/mapdata/src/emit.rs` looks the bytes of a picture's objects and of its sixteen colours up in the whole table before writing them, and points the entry at the earlier copy. The console reads them only through the entry's two offsets. The new test, `the_same_picture_on_two_maps_is_in_the_table_once` in `rm2k-snes/mapdata/tests/pictures.rs`, was seen red before the fix (the second map's objects at 83, the first's at 20); `cargo test -p rm2k-snes-mapdata` green. Installed with `just install-local .local-tools advocate` in `~/scratch/calandria/alter-aila/the-advocate`; with it the build gets past every map's pictures.
+
+7. **Troop 176**: "troop 176 gives 125000 experience and the ROM adds it in sixteen bits". 14 enemies give more experience than a troop can add (up to 300,000, "Shadow Ultima") and 2 have 99,999 HP ("Ultima Weapon", "Kugar (Angel)"). Crutch, in the worktree's `data/db/enemies.json` only: each enemy's experience and gold cut to 65,535 over the most members of any troop it is in, and HP to 65,535 (`scripts/cap_numbers.py`).

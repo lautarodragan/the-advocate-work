@@ -6,6 +6,7 @@ status: todo
 author: aguara
 links:
   found-in: [port-zounds-an-rpg-maker-2003-game]
+  relates: [a-troop-s-experience-past-sixteen-bits-stops-the-converter]
 ---
 
 Seen by Aguará on 2026-10-15, in the study
