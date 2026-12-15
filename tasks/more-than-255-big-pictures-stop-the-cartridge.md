@@ -36,3 +36,9 @@ warning; the maps' own stop the build.
 **Reproduce**: the project on the ports' branch `aguara-seraphic-blue`,
 with the switches past 2047 renumbered in `data/` as the survey's task
 says and `[maps] excluded = [710]`.
+
+## Log
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: a limit of the cartridge's tables (WRAM, a byte's reach), which taro asked to leave aside for now (2026-12-15); only Seraphic Blue needs it so far.

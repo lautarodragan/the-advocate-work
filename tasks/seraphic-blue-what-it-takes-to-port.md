@@ -194,3 +194,7 @@ Drafts of this survey:
 [`seraphic-blue-s-messages-pass-the-512-kb-op-message-reaches`](seraphic-blue-s-messages-pass-the-512-kb-op-message-reaches.md)
 (question for taro). The Japanese database terms are the port's edit in
 `data/`, no draft. Nothing left running; Wine and Xvfb closed.
+
+### 2026-12-15, hornero: Merged the survey
+
+Merged Aguará's survey: the tasks and its research page in the book. Its two tool fixes in the-advocate's aguara-seraphic-blue (the timer and weather walk, the sub-pixel picture) wait to be merged with the next batch under one verification; the ports branch stays unmerged, as a measurement.

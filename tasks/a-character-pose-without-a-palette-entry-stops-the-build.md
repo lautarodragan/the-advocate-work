@@ -44,3 +44,7 @@ all blank still draws the others") fixes a stop with this same message
 for The Longing Ribbon. Not verified on map 710: the survey's builds were
 on `dc2d6352`. Building Seraphic Blue with main's tools tells; if it
 builds, this is a duplicate of that change.
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: probably fixed by Tijereta's e56a5da9 (a character whose poses are all blank still draws the others), now on main; to be checked by rebuilding map 710 before closing it.
