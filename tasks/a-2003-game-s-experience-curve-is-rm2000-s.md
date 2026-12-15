@@ -50,3 +50,23 @@ Promoted by Hornero: seen in LISA against RPG_RT under Wine and EasyRPG's source
 ### 2026-12-15, hornero: Taken by Mulita
 
 Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, mulita: The 2003 sum, from the class
+
+the-advocate `22398a6f` on `mulita-fixes` (from `26846bf1`): `rm2k_rules::actor`
+computes over a `Curve` —formula, base, inflation, correction, max level—,
+and the battle stage's `Game` reads `classes` and `System.ldb_id` to build
+each actor's: easyrpg's `Game_Actor::CalculateExp`, RM2000's formula or
+2003's integer sum. With the **actor's** numbers: easyrpg takes the
+class's only when the save's `class_id` is above 0, and it starts at -1
+—only `ChangeClass` sets it—, so the class in the database does not count
+at boot (`Game::class_curve` is there for when ChangeClass lands).
+
+The rules' new test asks Girl's numbers (1, 677, 40 → 718 for level 2),
+seen red with RM2000's formula (41). A 2000 game reads no classes and
+goes through the same arm as before.
+
+Not done here: the 2003 level cap and experience cap
+([`a-2003-actor-is-capped-at-level-50`](a-2003-actor-is-capped-at-level-50.md)),
+and a class changed while playing, which is
+[`changeclass-and-changebattlecommands-do-not-compile`](changeclass-and-changebattlecommands-do-not-compile.md).

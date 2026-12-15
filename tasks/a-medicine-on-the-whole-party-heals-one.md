@@ -9,6 +9,7 @@ assignee: mulita
 links:
   found-in: [items-that-cast-a-skill-outside-battle]
   relates: [actor-selection-like-the-original]
+  found: [a-party-medicine-in-battle-heals-one]
 ---
 
 Seen by Chajá on 2026-11-01, doing
@@ -47,3 +48,35 @@ such a medicine.
 ### 2026-12-15, hornero: Taken by Mulita
 
 Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, mulita: Everyone healed, one spent
+
+the-advocate `c936ff4c` and goldens `97a4808d`, on `mulita-fixes` (from
+`26846bf1`).
+
+What RPG_RT does, from easyrpg:
+
+- `Scene_ActorTarget::Start` puts the bar over the whole party,
+  `SetIndex(-100)`.
+- A calls `Game_Party::UseItem` with no target. It uses the item on every
+  member and calls `ConsumeItemUse` once, if it did anything.
+
+What changed:
+
+- `item_medicine` carries `entire_party` as `MED_PARTY` (`$04`, which is
+  also `BA_SCOPE_PARTY`).
+- `target_scope` gives such a medicine the party scope.
+- `medicine_use` loops `medicine_one`, the old body, over the party with
+  `MED_KEEP` set, then spends one if any member was helped. It moved to
+  FAR4, because bank 1 is short.
+
+Test: `test_a_stew_heals_the_whole_party_and_is_spent_once`, on case
+`party-medicine`, with a new item, 309, the Camp Stew. Kael and Mira are
+25 HP down and Tobb is whole. It was red with the tools from before: no
+golden, and the bar was on one row. Now it is green on snes9x and bsnes.
+The goldens `stew-choice` and `stew-choice-healed` are in
+`/shared/captures/2026-12-15-mulita-fixes/`.
+
+The battle's side is not done: its Item command still asks for one actor.
+That is the draft
+[`a-party-medicine-in-battle-heals-one`](a-party-medicine-in-battle-heals-one.md).

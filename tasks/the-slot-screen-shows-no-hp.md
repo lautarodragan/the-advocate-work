@@ -40,3 +40,32 @@ leader's HP; breaking saves is no problem.
 ### 2026-12-15, hornero: Taken by Mulita
 
 Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, mulita: The term and the saved HP, after the level
+
+the-advocate `14c0d08b` and goldens `6e09c7a1`, on `mulita-fixes` (from
+`26846bf1`).
+
+What RPG_RT does, from easyrpg's `Window_SaveFile::Refresh`: it writes
+`hp_short`, padded to two letters, at x 46 of the contents in system
+colour 1, then `hero_hp` as `%3d` (or `%4d` in 2003).
+
+What changed:
+
+- The screens stage bakes the term into the taken slot's row, as it does
+  the level term.
+- `slot_hp_text`, in FAR4, reads the leader's HP from the slot's SRAM at
+  `SAVE_HP`. That is the save's sum cut where `FAR_HP` lands, and
+  `SAVE_BYTES` goes on from it.
+- The HP is written as three right-aligned digits, one glyph per cell
+  like the level.
+
+Limits:
+
+- A 2003 game shows three digits capped at 999, because a fourth does
+  not fit before the faces.
+- The test's Kael has his HP whole, so no test tells the saved HP from
+  the maximum.
+
+Six slot goldens moved. They are side by side, before and after, in
+`/shared/captures/2026-12-15-mulita-fixes/`.
