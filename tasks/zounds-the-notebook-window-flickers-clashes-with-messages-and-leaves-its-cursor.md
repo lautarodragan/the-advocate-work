@@ -2,9 +2,9 @@
 name: "Zounds: the notebook window flickers, clashes with messages and leaves its cursor"
 description: "The notebook as ShowWindow: blue System frames on opening and closing, a ShowMessage over it drawn without its box or half-transparent, the selection rectangle and sometimes the text left on the map after closing, and the whole menu feels laggy"
 type: bug
-status: doing
+status: testing
 author: taro
-assignee: aguara
+assignee: taro
 agents: [Aguará]
 links:
   found-in: [zounds-the-notebook-is-a-window-of-our-own]
@@ -57,6 +57,16 @@ taro, in the chat, playing the delivery:
 > la del cuaderno de zounds mejoró mucho pero sigue teniendo algún comportamiento extraño (la ventana del ShowMessage es translúcida, y el que el selector se vea duplicado por unos cuadros sí molesta)
 
 Back to Aguará: the doubled cursor goes, and the message box over the notebook must be opaque. That box is the draft zounds-a-notes-description-box-hides-its-text-on-some-maps, which is folded into this.
+
+### 2026-12-15, Aguará: A question for taro
+
+A note's description is now an opaque message window with a System cut from the game's box picture. It looks the same on every map, while the picture itself fits beside only 108 of the 189 maps, not by the crack. Compared with RPG_RT, it changes two things:
+- The box no longer fades in. The window opens like any other message, and the faded picture under it is hidden on the window's lines.
+- The box's gradient is reduced to five bands. The captures are in /shared/captures/2026-12-15-zounds-notebook-window-2/description/.
+
+1. **Keep the window**: as it is now. Recommended: it is opaque and the same wherever the note is read.
+2. **More tones**: the same window, with the gradient in more bands. It costs some of the System's colours, which are shared with the text.
+3. **Picture where it fits**: the game's box picture with its fade on the 108 maps where it fits, and the window only on the others. The same note would look different depending on the map.
 
 ## Log
 
@@ -116,3 +126,48 @@ Fast-forwarded main to Aguará's branches: the-advocate a0e4df2f, ports 8eaaf114
 ### 2026-12-15, Hornero: Back to doing
 
 taro, playing the delivery: much better, but the ShowMessage's window over the notebook is translucent, and the doubled cursor for a few frames does bother. Back to Aguará, with zounds-a-notes-description-box-hides-its-text-on-some-maps folded in.
+
+### 2026-12-15, Aguará: Second round: the plan for the cursor
+
+Worktrees from the-advocate a0e4df2f, the ports 3169a69c and the book eabb545, branches `aguara-notebook-window-2`. The plan for the doubled cursor: the two lines of a move go up in the same vblank. The first one composed waits in a far-RAM copy of `text_buf` until the second is composed, and the vblank DMAs both. Each lone line already takes "under seven" lines of vblank. test_show_window_list now asserts that no frame shows the cursor on both lines or on neither.
+
+### 2026-12-15, Aguará: The cursor: two lines in one vblank
+
+the-advocate 54353938. The first of the cursor's two lines waits, copied into the text layer's RAM past its tilemap (`SW_HOLD`), and both go up in the vblank where the second is ready. If they don't fit together for four vblanks, the held line goes up alone.
+
+Measured in snes9x in Zounds' notebook, five notes, from a one-frame press:
+- Down from the first note: the cursor moves on frame 9. Before, it was on both lines from frame 8 to frame 12.
+- Up: it moves on frame 10.
+
+Red before the change: test_show_window_list's new assertion, on both cores ("both lines lit", frame 0).
+
+### 2026-12-15, Aguará: The description's window: why translucent, and the fix
+
+Reproduced on map 47, by the crack, where the notes are found. Common event 40's small pictures —the box `Zounds_Dialogue_4` and the selector's six— fit beside 108 of the 189 maps, and map 47 is not one of them. There the description was the transparent message's letters straight over the map, with no box: the "translucent" window. Without the selector, the box alone fits on 140 maps, still not map 47.
+
+Where the box fits, it covered the letters once opaque. Fixed in the runtime, the-advocate 6b2c6175: under a message without its window, the pictures' objects on its lines go under its letters. Test: the test game's case `message-over-a-picture`, red before the change on both cores.
+
+On every map, the ports' 8b363bc7 (golden in 831d27ce): each description is an opaque window (`MessageOptions [0, 2, 0, 0]`) of `Zounds_Notas_Nota`, a System cut from the box, with the box picture kept under it as the game shows it. Test: `test_a_notes_description_is_an_opaque_box_on_any_map` compares the window's lines on maps 1000 and 47. It was red with the game's data. The book's known issue is gone (docs 1e0e4dc).
+
+Captures: /shared/captures/2026-12-15-zounds-notebook-window-2/.
+
+### 2026-12-15, Aguará: Verified on the merged tree, to testing
+
+Branches `aguara-notebook-window-2`, with main merged in: the-advocate 080b38a1, ports 96d8a542, docs 57ac6e8. Run with `just install-local .local-tools advocate`:
+
+- `just test`: 31 passed.
+- `just rust-test --no-fail-fast`, with SOUNDFONT set to the Microsoft GS one: green.
+- `just lint`: green.
+- `just test-game`, both cores: 1735 passed, 55 skipped, 1 xfailed.
+- The ports' `just build`: all nine games built. `just boot`: 269 passed.
+- `test_zounds_notebook.py`: 3 passed.
+- ABL's `just tests`: 659 passed, 2 skipped. abl.sfc sha256 d1601c87….
+
+No test covers:
+- the held line going up alone after four vblanks;
+- moving the cursor again before its pair goes up (holding the pad);
+- a picture half over a bare window's lines, on a mode 1 map or under a big picture.
+
+### 2026-12-15, Hornero: Merged and verified
+
+Merged with Carpintero's refactor batch in between: the-advocate cdd69a50, ports 96d8a542, docs 57ac6e8. The full chain on the merged tree was green (CHAIN-OK): just test, the crate tests, lint, the test game on both cores, the ports' build and boot, and ABL's suite. Pushed.
