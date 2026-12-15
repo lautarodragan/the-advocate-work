@@ -2,9 +2,10 @@
 name: "The book cites, in the present, A Blurred Line tests that left"
 description: "Seven book pages say a test of ABL's suite covers something, and that test file no longer exists: it moved to the test game or was deleted with its test page"
 type: docs
-status: queued
+status: doing
 author: calandria
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 ---
 
 Seen by Calandria on 2026-12-05, reviewing the test-page tasks on the book
@@ -59,3 +60,7 @@ Seven pages speak in the present of tests that moved; they point to the test gam
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+The documentation batch, with Tijereta.

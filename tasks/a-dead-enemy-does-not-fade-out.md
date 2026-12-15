@@ -2,9 +2,10 @@
 name: "A dead enemy does not fade out"
 description: "RM2k fades a dead enemy away; the console erases it all at once, and no divergence page tells it"
 type: docs
-status: queued
+status: doing
 author: huron
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 ---
 
 Seen by Hurón on 2026-10-18, writing the book's "A dead enemy redraws
@@ -48,3 +49,7 @@ golden shows it.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+The documentation batch, with Tijereta.

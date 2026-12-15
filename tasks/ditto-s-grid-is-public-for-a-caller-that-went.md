@@ -2,9 +2,10 @@
 name: "Ditto's dump::grid is public for a caller that went"
 description: "dump::grid was made public for rm2k-sketch to write .tiles; sketch went, and its only caller is the dump itself"
 type: refactor
-status: queued
+status: doing
 author: aguara
-assignee: hornero
+assignee: carpintero
+agents: [Carpintero]
 links:
   found-in: [rm2k-sketch-becomes-a-library]
 ---
@@ -32,3 +33,7 @@ Code debt: a pub left for a caller that is gone.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+The small converter refactors batch, with Carpintero.

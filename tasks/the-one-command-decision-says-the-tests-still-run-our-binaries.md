@@ -2,9 +2,10 @@
 name: "The one-command decision says the tests still run our binaries"
 description: "The book's decision page lists the stages' subcommands, the converter's queries, Goombario and Ditto as what the tests still run of ours; none of that is so today"
 type: docs
-status: queued
+status: doing
 author: aguara
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [one-advocate-command]
 ---
@@ -35,3 +36,7 @@ The decision's status paragraph is stale, not the decision: it is brought up to 
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+The documentation batch, with Tijereta.

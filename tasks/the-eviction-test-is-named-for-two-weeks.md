@@ -3,9 +3,10 @@ name: "The eviction test is named for two weeks"
 description: "`a_sweep_takes_what_nobody_used_in_two_weeks`, in rm2k-project's tests/eviction.rs, keeps the name from before taro set UNUSED_FOR to four days"
 type: refactor
 game: advocate
-status: queued
+status: doing
 author: carpintero
-assignee: hornero
+assignee: carpintero
+agents: [Carpintero]
 links:
   found-in: [the-shared-conversion-cache-grows-without-bound]
 ---
@@ -32,3 +33,7 @@ A test's name against its constant; nothing to choose.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+The small converter refactors batch, with Carpintero.

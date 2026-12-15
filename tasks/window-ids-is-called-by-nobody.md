@@ -2,10 +2,10 @@
 name: "`window_ids` is called by nobody"
 description: "rm2k-snes-events' `windows::window_ids` says the converter asks it to size the window slots, but nothing calls it: the converter counts them in `scan::window_slots`"
 type: refactor
-status: queued
+status: doing
 author: calandria
-agents: [Calandria]
-assignee: hornero
+agents: [Calandria, Carpintero]
+assignee: carpintero
 links:
   found-in: [the-test-game-s-big-pictures-break-with-three-more-variables]
 ---
@@ -43,3 +43,7 @@ Promoted by Hornero: dead code whose doc says otherwise; removing it (or wiring 
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+The small converter refactors batch, with Carpintero.

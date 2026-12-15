@@ -2,9 +2,10 @@
 name: "ABL: two comments cite tests that moved to the test game"
 description: "test_scenes_golden.py's docstring says the talk family is in tests/rpgmaker/test_talk_golden.py, and test_debug_map.py sends to test_map_permissions.py: both files left ABL on 2026-11-30 for the test game"
 type: docs
-status: queued
+status: doing
 author: calandria
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 ---
 
 Seen reading the ports at `31bc8e74` while reviewing the B twins
@@ -31,3 +32,7 @@ Stale comments; nothing to choose.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+The documentation batch, with Tijereta.

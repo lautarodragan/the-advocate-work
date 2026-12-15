@@ -2,9 +2,10 @@
 name: "Comments, and a string every build writes, still name the stages' gone subcommands"
 description: "A handful of comments in mapdata and the converter, and the degradations JSON's about text, point at rm2k-snes-… subcommands in the present tense, though they went between 2026-11-25 and 2026-11-27"
 type: docs
-status: queued
+status: doing
 author: aguara
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [tests-without-the-stages-subcommands]
   relates: [the-advocate-still-speaks-of-the-stages-binaries]
@@ -48,3 +49,7 @@ Carpintero, reviewing that task, found more of the same, all from October: `runt
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+The documentation batch, with Tijereta.

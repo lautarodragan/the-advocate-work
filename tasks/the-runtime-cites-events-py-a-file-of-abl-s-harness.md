@@ -3,9 +3,10 @@ name: "The runtime cites events.py, a file of ABL's harness"
 description: "Some thirty comments in the-advocate's runtime/, the emission's header and the audio's emit.rs send the reader to `X in events.py` for a why: that file is `abl/tests/harness/events.py` in the private ports, and four of the names cited are not in it any more"
 type: docs
 game: advocate
-status: queued
+status: doing
 author: carpintero
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [the-python-s-last-traces-in-the-tools]
   relates: [names-still-in-spanish-in-the-code]
@@ -45,3 +46,7 @@ A public repo citing a private file, four of the names gone: the citations point
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+The documentation batch, with Tijereta.

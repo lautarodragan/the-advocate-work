@@ -3,10 +3,10 @@ name: "Six sweeps in scan.rs are one with another predicate"
 description: "has_rain, has_sandstorm, teleports_with_a_facing, transparent_messages, types_a_colour and window_slots each walk the maps, the common events and the test pages with their own copy of the loop, and convert.rs passes them the same three arguments six times"
 type: refactor
 game: advocate
-status: queued
+status: doing
 author: calandria
-agents: [cardon]
-assignee: hornero
+agents: [cardon, Carpintero]
+assignee: carpintero
 links:
   found-in: [where-mapdata-and-convert-could-be-shorter]
 ---
@@ -68,3 +68,7 @@ events stays out of it, as the draft says (that one would be a question).
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+The small converter refactors batch, with Carpintero.

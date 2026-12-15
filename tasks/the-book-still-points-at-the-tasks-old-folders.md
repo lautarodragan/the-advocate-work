@@ -2,9 +2,10 @@
 name: "The book still points at the tasks' old folders"
 description: "Two current pages of the book send the reader to tasks/todo/ and tasks/wishlist/, folders that no longer exist: the state lives in each task's status"
 type: docs
-status: queued
+status: doing
 author: aguara
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [tests-without-the-stages-subcommands]
 ---
@@ -33,3 +34,7 @@ Broken pointers in the book; nothing to choose.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+The documentation batch, with Tijereta.

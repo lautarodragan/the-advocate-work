@@ -2,9 +2,10 @@
 name: "The requests still document and accept requests older than the binary"
 description: "mapdata's and Wally's requests keep serde defaults and an alias for a request from before a date, though the converter builds them from the same binary's types and no older request can arrive"
 type: refactor
-status: queued
+status: doing
 author: aguara
-assignee: hornero
+assignee: carpintero
+agents: [Carpintero]
 links:
   found-in: [the-emission-keeps-fallbacks-for-answers-older-than-its-fixtures]
 ---
@@ -42,3 +43,7 @@ Code debt: the emission's answer already dropped these fallbacks; the requests f
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+The small converter refactors batch, with Carpintero.
