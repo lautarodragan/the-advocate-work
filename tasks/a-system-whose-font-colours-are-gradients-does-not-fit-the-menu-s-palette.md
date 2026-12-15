@@ -8,7 +8,7 @@ author: calandria
 assignee: taro
 links:
   found-in: [alter-aila-what-it-takes-to-port]
-  relates: [a-system-font-row-with-colours-one-step-apart-stops-the-converter]
+  relates: [a-system-font-row-with-colours-one-step-apart-stops-the-converter, seraphic-blue-what-it-takes-to-port]
 ---
 
 Seen by Calandria on 2026-12-15, measuring Alter Aila
@@ -46,3 +46,16 @@ Which colours of the font's gradient are lost changes every text on screen, so i
 3. **Wait**: keep it a draft until you decide to port Alter Aila; no other game has hit it.
 
 My recommendation: 3, and 1 if the game gets ported.
+
+## Log
+
+### 2026-12-15, Aguará: Seraphic Blue stops here too
+
+Seraphic Blue
+([`seraphic-blue-what-it-takes-to-port`](seraphic-blue-what-it-takes-to-port.md)),
+once six stops before it were crutched, stops the same way:
+
+    rm2k-snes-screens: the text of the slots and the menu uses 22 colours and 4bpp fits 15
+
+with `dc2d6352` plus the survey's branch. Not looked into further: it is
+this task's question, with a second game asking it.
