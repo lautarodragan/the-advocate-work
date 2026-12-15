@@ -3,10 +3,10 @@ name: "Six sweeps in scan.rs are one with another predicate"
 description: "has_rain, has_sandstorm, teleports_with_a_facing, transparent_messages, types_a_colour and window_slots each walk the maps, the common events and the test pages with their own copy of the loop, and convert.rs passes them the same three arguments six times"
 type: refactor
 game: advocate
-status: doing
+status: testing
 author: calandria
 agents: [cardon, Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   found-in: [where-mapdata-and-convert-could-be-shorter]
 ---
@@ -94,3 +94,30 @@ both ways. `just crate-test convert` green, clippy clean.
 Whether rain should look at the common events is
 [`rain-set-only-by-a-common-event-carries-no-drops`](rain-set-only-by-a-common-event-carries-no-drops.md),
 `todo`: after this change its fix is `pages()` to `all()` in `has_rain`.
+
+### 2026-12-15, Carpintero: Verified, and what to install
+
+Branch `carpintero-refactor-batch` of the-advocate, from `a0e4df2f`, one
+commit per task (`ecc28b50` grid, `a1d3753b` eviction, `7257de1a`
+window_ids, `a6b3b3b2` cgram_word, `cf9da931` Bank, `83eeeeeb` requests,
+`ed102964` scan, `290c8780` flags), then `5a5111b4` (request.rs's three
+comments, for Tijereta's task) and main merged twice (`c0089953`,
+`80dda272`), without conflicts. Nothing in the ports.
+
+**No ROM changes, commit by commit**: `advocate compare` over the 15
+ROMs —the test game's 14 cartridges and ABL's `release`, with their
+`.msu`—, each built with `advocate` installed from that commit, against
+the previous one's: `window_ids` (which carries grid and eviction, no
+compiled code changed in those two), `cgram_word`, `Bank`, the requests,
+`scan` and the flags, each "15 ROMs compared, 0 differ", and the last
+against the start, `a0e4df2f`, too.
+
+**On the merged tree** (`80dda272`, ports `8cbbbdba`), with its
+`advocate`: `just test` 31 passed; `just crate-test` of ditto, project,
+events, screens, mapdata, wally, convert and battle, all green; `just
+lint` green (rustfmt, clippy, Goombario over every cartridge);
+`just test-game` 1733 passed, 55 skipped, 1 xfailed (both cores); the
+ports' `just boot`, which builds the nine games, 268 passed; ABL's `just
+tests` 659 passed, 2 skipped.
+
+**To install when merging: `advocate`.** Nothing seen or heard changes.

@@ -2,9 +2,9 @@
 name: "Ditto's dump::grid is public for a caller that went"
 description: "dump::grid was made public for rm2k-sketch to write .tiles; sketch went, and its only caller is the dump itself"
 type: refactor
-status: doing
+status: testing
 author: aguara
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 links:
   found-in: [rm2k-sketch-becomes-a-library]
@@ -47,3 +47,30 @@ for rm2k-sketch; its one caller left is `split_map`, beside it.
 and writes no `.tiles` today, so the comment does not move to it: `grid` is
 private again and its comment says only what it writes. A new caller opens
 it with its reason. `just crate-test ditto` green.
+
+### 2026-12-15, Carpintero: Verified, and what to install
+
+Branch `carpintero-refactor-batch` of the-advocate, from `a0e4df2f`, one
+commit per task (`ecc28b50` grid, `a1d3753b` eviction, `7257de1a`
+window_ids, `a6b3b3b2` cgram_word, `cf9da931` Bank, `83eeeeeb` requests,
+`ed102964` scan, `290c8780` flags), then `5a5111b4` (request.rs's three
+comments, for Tijereta's task) and main merged twice (`c0089953`,
+`80dda272`), without conflicts. Nothing in the ports.
+
+**No ROM changes, commit by commit**: `advocate compare` over the 15
+ROMs —the test game's 14 cartridges and ABL's `release`, with their
+`.msu`—, each built with `advocate` installed from that commit, against
+the previous one's: `window_ids` (which carries grid and eviction, no
+compiled code changed in those two), `cgram_word`, `Bank`, the requests,
+`scan` and the flags, each "15 ROMs compared, 0 differ", and the last
+against the start, `a0e4df2f`, too.
+
+**On the merged tree** (`80dda272`, ports `8cbbbdba`), with its
+`advocate`: `just test` 31 passed; `just crate-test` of ditto, project,
+events, screens, mapdata, wally, convert and battle, all green; `just
+lint` green (rustfmt, clippy, Goombario over every cartridge);
+`just test-game` 1733 passed, 55 skipped, 1 xfailed (both cores); the
+ports' `just boot`, which builds the nine games, 268 passed; ABL's `just
+tests` 659 passed, 2 skipped.
+
+**To install when merging: `advocate`.** Nothing seen or heard changes.

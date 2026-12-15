@@ -2,9 +2,9 @@
 name: "The requests still document and accept requests older than the binary"
 description: "mapdata's and Wally's requests keep serde defaults and an alias for a request from before a date, though the converter builds them from the same binary's types and no older request can arrive"
 type: refactor
-status: doing
+status: testing
 author: aguara
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 links:
   found-in: [the-emission-keeps-fallbacks-for-answers-older-than-its-fixtures]
@@ -64,3 +64,30 @@ with "Absent, none." (`vblank_probe`, `transparent_messages`,
 two alone would mean fixture edits for a convention the struct keeps
 everywhere else. Same for the palettes' default of one. `just crate-test
 wally` and `mapdata` green.
+
+### 2026-12-15, Carpintero: Verified, and what to install
+
+Branch `carpintero-refactor-batch` of the-advocate, from `a0e4df2f`, one
+commit per task (`ecc28b50` grid, `a1d3753b` eviction, `7257de1a`
+window_ids, `a6b3b3b2` cgram_word, `cf9da931` Bank, `83eeeeeb` requests,
+`ed102964` scan, `290c8780` flags), then `5a5111b4` (request.rs's three
+comments, for Tijereta's task) and main merged twice (`c0089953`,
+`80dda272`), without conflicts. Nothing in the ports.
+
+**No ROM changes, commit by commit**: `advocate compare` over the 15
+ROMs —the test game's 14 cartridges and ABL's `release`, with their
+`.msu`—, each built with `advocate` installed from that commit, against
+the previous one's: `window_ids` (which carries grid and eviction, no
+compiled code changed in those two), `cgram_word`, `Bank`, the requests,
+`scan` and the flags, each "15 ROMs compared, 0 differ", and the last
+against the start, `a0e4df2f`, too.
+
+**On the merged tree** (`80dda272`, ports `8cbbbdba`), with its
+`advocate`: `just test` 31 passed; `just crate-test` of ditto, project,
+events, screens, mapdata, wally, convert and battle, all green; `just
+lint` green (rustfmt, clippy, Goombario over every cartridge);
+`just test-game` 1733 passed, 55 skipped, 1 xfailed (both cores); the
+ports' `just boot`, which builds the nine games, 268 passed; ABL's `just
+tests` 659 passed, 2 skipped.
+
+**To install when merging: `advocate`.** Nothing seen or heard changes.
