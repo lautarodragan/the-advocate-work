@@ -2,7 +2,7 @@
 name: "The Way: the hero is not drawn on E1Map1"
 description: "On map 13, where the player first walks, Rhue is a few dark dots instead of himself: a parallel page changes the hero's graphic from an empty CharSet slot to WayRhue, and the port draws the new one wrong"
 type: bug
-status: testing
+status: done
 author: tijereta
 assignee: taro
 agents: [Tijereta]

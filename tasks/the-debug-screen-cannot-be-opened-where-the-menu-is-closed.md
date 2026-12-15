@@ -2,7 +2,7 @@
 name: "The debug screen cannot be opened where the menu is closed"
 description: "The debug screen is the pause menu's last row, so a game that disables the menu, or replaces it with its own, leaves no way to open it"
 type: feature
-status: testing
+status: done
 author: hornero
 assignee: taro
 agents: [Carpintero]
