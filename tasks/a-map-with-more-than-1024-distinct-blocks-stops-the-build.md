@@ -39,3 +39,9 @@ pieces against a power of two.
 **To reproduce**: `the-longing-ribbon/` on the ports' `tijereta-ribbon`,
 with `GAME_DIR` at the game unzipped; take 12 and 77 out of `excluded`
 and `just build`.
+
+## Log
+
+### 2026-12-15, hornero: Left as a draft
+
+Left as a draft by Hornero: 1024 is how many tiles a background's tilemap can name, so going past it is a design (tiles streamed per region, or the map split) with a cost to weigh, and only The Longing Ribbon needs it so far. It waits for taro's decision to port that game.

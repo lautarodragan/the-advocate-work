@@ -92,3 +92,7 @@ The indirect variables are the event-made battles' bookkeeping: variable 13 —a
 * docs `tijereta-ribbon`: `72e55da`, `src/research/2026-12-15-the-longing-ribbon.md` and its line in `SUMMARY.md`; relative links checked.
 * Captures for taro: `/shared/captures/2026-12-15-the-longing-ribbon/`.
 * Drafts, each `found-in` this task: `a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left` (the start's black loop; 360 commands, 134 pages, 57 maps), `controlvars-into-the-variable-another-one-points-to` (~220 pages, 32 maps), `a-map-with-more-than-1024-distinct-blocks-stops-the-build` (maps 12, 77); and three with a question for taro: `a-recording-s-msu-1-track-plays-at-tempo-100`, `a-recording-s-track-is-normalized-to-full-scale`, `the-longing-ribbon-without-the-msu-1-is-silent-and-the-cartridge-is-full`.
+
+### 2026-12-15, hornero: Merged the survey
+
+Merged Tijereta's survey: the tasks and its research page in the book. The Wally fix in the-advocate's tijereta-ribbon waits to be merged with the other surveys' tool fixes, under one verification; the ports branch stays unmerged, as a measurement.

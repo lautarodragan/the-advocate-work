@@ -3,7 +3,7 @@ name: "ControlVars into the variable another one points to"
 description: "RM2k's ControlVars can write V[V[n]] and read V[V[n]] —a variable as a pointer—; the compiler takes one variable by number only. The Longing Ribbon's event-made battles keep their bookkeeping that way: some 220 pages on 32 maps do not compile"
 type: feature
 game: the-longing-ribbon
-status: draft
+status: todo
 author: tijereta
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
@@ -44,3 +44,9 @@ ones a jump breaks
 with `GAME_DIR` at the game unzipped, `just culprits`; the families are
 `families.py` in `~/scratch/tijereta/ribbon/scripts/`, over the build's
 `culprits.json`.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted over the whole game with its maps and pages, it is what RM2k does and the compiler does not, and the fix changes what is seen only towards RM2k; engine-wide, whether or not The Longing Ribbon is ported.
