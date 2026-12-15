@@ -2,8 +2,8 @@
 name: "An effect played while it still waits for its upload is heard late"
 description: "Since a teleport's sound effects go up after the fade, one played before its turn goes up in the tick that plays it: the picture freezes while it does, and with the .msu it was heard some thirteen frames after the ROM started it"
 type: bug
-status: draft
-assignee: taro
+status: wishlist
+assignee: hornero
 agents: [cardon]
 author: chaja
 links:
@@ -59,6 +59,10 @@ an estimate; if taro hears a late effect on map 11, it becomes (a).
 
 > (b)
 
+### 2026-12-14, Hornero: To wishlist
+
+To wishlist. If you hear a late effect in a game, it comes back as (a).
+
 ## Log
 
 ### 2026-11-22, Chajá: on busy maps the effects wait for seconds
@@ -73,3 +77,7 @@ waiting —likely `Glass` and `Dark1`, 21.6 and 20.2 KB in the `.msu`—;
 without the `.msu`, 249 ticks. No gameplay tick got longer, and on these
 doors no page played an effect in that window, but the HQ's puzzle plays
 those from action pages: at ~1 frame a KB, up to ~21 frames late.
+
+### 2026-12-14, Hornero: To wishlist: taro's (b)
+
+taro chose (b): it waits until a player hears it.

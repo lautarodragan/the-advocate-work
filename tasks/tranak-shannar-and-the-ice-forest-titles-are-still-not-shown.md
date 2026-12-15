@@ -111,6 +111,20 @@ if a capture with one palette fewer looks fine to you; if not, 4.
 
 > hmm so for tranak, with (a), we’d lose nothing, if I understood correctly, right?
 
+### 2026-12-14, Hornero: a question for taro: yes, Tranak loses nothing
+
+Yes. With 1, Tranak loses nothing: the characters move to other tiles in the same bank, sprites reach every tile, and the ROM does not grow. The only thing that changes is that the title shows up. The cost is the converter work in Wally.
+
+The options are still the same:
+
+1. **Tranak: the title first in the sprite bank**: nothing is lost.
+2. **Shannar and the ice forest: a background palette kept for the title**: the map has one palette fewer.
+3. **The title's colours in a palette the map already has**: the title changes colour.
+4. **The name in a custom font**: the art is lost.
+5. **Leave them out.**
+
+I recommend 1 for Tranak. Shannar and the ice forest can wait for a separate answer.
+
 ## Log
 
 ### 2026-12-09, Calandria: opened
