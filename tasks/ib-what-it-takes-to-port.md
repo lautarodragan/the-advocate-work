@@ -8,7 +8,7 @@ author: hornero
 agents: [Hornero, Cardón]
 assignee: cardon
 links:
-  found: [storeeventid-does-not-compile, ib-the-storybook-s-movie, ib-the-word-panels-ask-for-a-name, ib-the-dialogue-box-and-its-portraits-are-not-drawn, ib-its-menu-is-pictures-and-is-not-drawn, ib-the-clock-s-number-lock-is-past-16-bits, a-range-of-switches-or-variables-past-the-unrolled-limit, ib-shift-returns-to-the-title]
+  found: [storeeventid-does-not-compile, ib-the-storybook-s-movie, ib-the-word-panels-ask-for-a-name, ib-the-dialogue-box-and-its-portraits-are-not-drawn, ib-its-menu-is-pictures-and-is-not-drawn, ib-the-clock-s-number-lock-is-past-16-bits, a-range-of-switches-or-variables-past-the-unrolled-limit, ib-shift-returns-to-the-title, ib-its-panorama-changes-keep-the-map-s-picture]
 ---
 
 taro uploaded Ib on 2026-12-15, after asking which other game would be
@@ -81,3 +81,37 @@ stop the game**: a door or a switch only that page opens.
 **`EndEventProcessing` is fixed** on `cardon-ib` of the-advocate
 (`6e951c39`): a jump past the frame's last command, as a `BreakLoop` with
 no `EndLoop` after it. Two tests seen red first.
+
+### 2026-12-15, cardon: The MP3s are MSU-1 tracks; the first minute against RM2k
+
+**Its music is MP3s in `Music/`**, which RPG Maker 2000 VALUE!'s RPG_RT
+plays: 20 MP3s, two WAVs and one MIDI (`puppet`), 23 songs. The tools
+looked for `.mid` and `.wav` only, so 20 songs had no file: no track,
+silent with the `.msu` too. **Fixed** on `cardon-ib` of the-advocate
+(`20044e2f`): `.mp3` after the two, as EasyRPG does; the track is
+decoded with `ffmpeg`, as a WAV song's already was, and loops at 0. No
+other port has an `.mp3` in `Music/`. Test seen red first.
+
+Built with that branch's tools (`install-local advocate`) and
+`TRACKS=1`: 22 tracks —all but `footsteps`, which nothing plays—, 301 MB
+of PCM. Without the `.msu` the game is silent but for `puppet`. With
+both fixes the pages are 7,014 of 7,026 on the maps, 28 of 32 common;
+the parallel common events that run are 7, the roses among them, and the
+only ones out are the three that wait for Shift.
+
+**The first minute**, the original under Wine —Ib's own `RPG_RT.exe`
+runs in the ABL prefix (a copy) once its MP3s are WAVs: Wine says "Not
+implemented" to an MP3— against the cartridge in snes9x, side by side in
+`/shared/captures/2026-12-15-ib/`:
+
+* the title is the same, the version line included;
+* the intro's text over black, map 2, is the same, line by line;
+* the gallery fades in the same;
+* **every line of dialogue differs**: in the original the map stays,
+  with the `waku` frame and the speaker's portrait at the bottom; on the
+  console the map goes black and the text is in the System's window,
+  indented for a face that is not there;
+* control comes on map 1 at the reception, as in the original.
+
+B, which opens Ib's own menu of pictures, takes control with nothing
+drawn; a second B gives it back.

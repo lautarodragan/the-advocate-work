@@ -20,7 +20,7 @@ message window transparent and shows picture 10, `waku`, a frame for a
 portrait and a box at the bottom of the screen; `waku2` is the four-line
 one, common event 1. Then the page shows picture 11, the speaker's
 portrait —`icon_g*` Garry, `icon_m*` Mary, `icon_ib*` Ib and the others,
-88 pictures in all—, the message, and common event 3, "Window Erase",
+49 portraits in all—, the message, and common event 3, "Window Erase",
 takes both away. It is 2,459 `ShowPicture`s on the maps and most of them
 are portraits; the map stays on screen behind.
 

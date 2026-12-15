@@ -1,6 +1,6 @@
 ---
 name: "Ib: its menu is pictures, and is not drawn"
-description: "Ib turns RM2k's menu off and draws its own with pictures when cancel is pressed: a full-screen backdrop, the character's portrait, the rose and one 150x40 picture per item held. On the console none of them is shown, so cancel opens an invisible pause that waits for a key"
+description: "Ib turns RM2k's menu off and draws its own with pictures when cancel is pressed: a full-screen backdrop, the character's portrait, the rose and one 150x40 picture per item held. On the console none of them is shown, so cancel opens an invisible pause until cancel again"
 type: bug
 status: draft
 author: cardon
@@ -30,8 +30,12 @@ drawn. The converter's log:
     common event 8: its 2 big pictures are not shown: they are under 2 numbers, so they can be up together, and the layer holds one
     common events 8: WARNING, their small pictures aren't shown: 2996 tiles, and the objects name 512
 
-and the same for 12 (643 tiles) and 21 (four big pictures). Pressing
-cancel stops the hero until another key, with nothing on screen.
+and the same for 12 (643 tiles) and 21 (four big pictures). Played in snes9x on map 1:
+B takes the control away with nothing on screen, A does nothing, and a
+second B gives it back.
 
 The items are what this menu is for: Ib has no other place that lists
 them.
+
+The book's research [Room for a menu of pictures](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-11-room-for-a-menu-of-pictures.html)
+measured the same question for The Way's menu.
