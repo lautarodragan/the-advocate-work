@@ -1,6 +1,6 @@
 ---
 name: "ChangeClass and ChangeBattleCommands do not compile"
-description: "RPG Maker 2003's two commands that change an actor's class and battle commands: Alter Aila runs 283 and 108 of them, from map 1's start page and the nine \"Weapon Check\" common events, and every page with one is left out"
+description: "RPG Maker 2003's two commands that change an actor's class and battle commands: Alter Aila runs 283 and 108 of them, from map 1's start page and eleven common events, and every page with one is left out"
 type: feature
 game: alter-aila
 status: draft
@@ -22,10 +22,11 @@ one is left out whole. Zounds never used them.
 **In Alter Aila a class is a weapon**: 90 classes named per colour and
 gun —"Rifle", "Machine Gun", "EX Shotgun"…—, each with its battle
 commands. Common events 79–87, "<colour> Weapon Check", look at what the
-actor has equipped and run `ChangeClass` (283 uses in all, 249 of them in
-common events) and `ChangeBattleCommands` (108, all there); map 1's start page
-runs twelve more `ChangeClass`. In `culprits.json` they keep 9 common
-events and 12 map pages out, the start page among them
+actor has equipped and run `ChangeClass` (249 of the 283 uses) and
+`ChangeBattleCommands` (94 of the 108; the other 14 in common events 29
+and 30, "… Change Commands"); the other 34 `ChangeClass` are on maps,
+twelve of them in map 1's start page. In `culprits.json` they keep 11
+common events and 12 map pages out, the start page among them
 ([`alter-aila-the-start-page-does-not-compile`](alter-aila-the-start-page-does-not-compile.md)).
 What a class changes —its parameter curves, its commands— reaches the
 battle, so how far these go depends on

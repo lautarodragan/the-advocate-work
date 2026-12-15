@@ -3,10 +3,10 @@ name: "Alter Aila: what it takes to port"
 description: "taro left Alter Aila (RPG Maker 2003, English) to see what porting it would take: does it import and build, what does it use that the engine lacks —RM2003's battles and its patched RPG_RT—, how much room it needs"
 type: research
 game: alter-aila
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Calandria]
-assignee: calandria
+assignee: taro
 links:
   relates: [lisa-the-first-what-it-takes-to-port]
   found: [a-system-font-row-with-colours-one-step-apart-stops-the-converter, a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette, alter-aila-heaven-and-heaven-kingdom-do-not-fit-vram, troop-pages-on-an-actor-s-command-never-run, a-troop-s-experience-past-sixteen-bits-stops-the-converter, an-actor-past-655-hp-stops-the-converter, a-troop-with-eight-battlers-stops-the-converter, alter-aila-a-box-ending-in-waits-and-a-close-stays-open, alter-aila-the-message-frame-is-missing-on-97-maps, a-branch-on-the-decision-key-does-not-compile, alter-aila-the-start-page-does-not-compile, changeclass-and-changebattlecommands-do-not-compile, troop-pages-that-read-an-enemy-s-parameters-do-not-compile]
@@ -114,3 +114,23 @@ Then **it builds**: `release`, 8 MB, with the local `advocate` of `8b76e509`, ma
 * RPG_RT: New Data goes through map 1's set-up into the arena (map 14 → 258): Kugar's speech in the game's own picture frame with his portrait, the team's chat, each actor's ability card, then control and the tutorial corridor (map 259 → 260) and the city. The cartridge: **a black map 1**, control at tick 29, nothing else.
 * With a second cartridge, `prologue` (map 14, party 1–3), the arena plays: Kugar's and Green's boxes in the picture frame, faces, the `\c` colours of the names, like RPG_RT; the leader is invisible (its graphic comes from the set-up page) and the TV picture is missing. On map 259 a box ending in `\|\|\|\|\^` stops typing and never closes, in snes9x and bsnes (draft `alter-aila-a-box-ending-in-waits-and-a-close-stays-open`).
 * RPG_RT's battle (`BattleTest`, troop 3): side view, the twelve battlers, faces and gauges in the status row, each actor's own command (Indigo: Attack, SiphonShot, Inventory). Not reached on the cartridge.
+
+### 2026-12-15, calandria: Done: the book's page, the branches, what was run
+
+The research page is `src/research/2026-12-15-alter-aila.md` in the book, on the branch `calandria-alter-aila` (`bdd5fbd`), with its line in `SUMMARY.md` after LISA's. Its relative links and the task links were checked.
+
+**Branches** (none pushed; `main` merged in each):
+
+* the-advocate `calandria-alter-aila`: `8b76e509`, "The pictures' table writes the same objects and colours once". It is a general fix: `picture_entry` writes each run of objects and colours once for the whole table. To merge it, reinstall `advocate`.
+* ports `calandria-alter-aila`: `6a46c293`, `alter-aila/` with its `advocate.toml`, `justfile` and a case. It has two cartridges, `release` and `prologue`. `data/` is left out by its `.gitignore` because it carries the crutches.
+* docs `calandria-alter-aila`: `bdd5fbd`.
+
+**What was run with the branch's tools** (`just install-local .local-tools advocate`):
+
+* `cargo test -p rm2k-snes-mapdata`, with the new test seen red before the fix.
+* `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`: 1742 passed, 55 skipped, 1 xfailed, while Cardón's suite was running too.
+* The build, `just space` and the boot of both cartridges in snes9x, and of `prologue` in bsnes.
+
+**Not run**: ABL's suite and an `advocate compare` of ABL's ROM with and without the change. ABL's `picture_data` may change where two maps share a picture, so that compare is owed when merging.
+
+The captures are in `~/scratch/calandria/alter-aila/caps/`, and the box that does not close has its own in its draft. Nothing is left running.
