@@ -47,3 +47,16 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Carpintero
 
 The small converter refactors batch, with Carpintero.
+
+### 2026-12-15, Carpintero: Deleted, not wired
+
+`git log -S 'window_ids('` finds only `99d1c195`, the commit that wrote it:
+it never had a caller; `scan::window_slots` came the same day. Calandria's
+`8558e037` touched `Game::windows_over`, not this, and nothing on `main`
+since touches it.
+
+Deleted rather than wired into `scan::window_slots`, because wiring is not
+the same answer: `window_ids` walks `directives()` page by page and returns
+the error of a directive written wrong, which `window_slots` ignores on
+purpose ("a directive written wrong is the compiler's to stop on"). Only
+the dead copy goes. `just crate-test events` green.

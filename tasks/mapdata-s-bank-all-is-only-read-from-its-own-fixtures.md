@@ -43,3 +43,13 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Carpintero
 
 The small converter refactors batch, with Carpintero.
+
+### 2026-12-15, Carpintero: Bank is one tuple struct of four
+
+`Bank::All` came in `1b24c6c2`, beside `Shows`, to keep the request of
+before readable. `Bank` is now `struct Bank(String, i64, Vec<u8>, Vec<i64>)`:
+the converter always sent `Some`, so the `Option` and its "null, all twelve"
+went too. `tests/maps.json`'s four banks carry `[0..11]` now, what they
+meant; `poses.rs`'s helper sets the fourth in place. The JSON a bank
+serializes to is the same as `Shows(.., Some(v))` gave. `just crate-test
+mapdata` and `convert` green.

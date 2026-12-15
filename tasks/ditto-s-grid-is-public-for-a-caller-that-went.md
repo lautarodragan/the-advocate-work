@@ -37,3 +37,13 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Carpintero
 
 The small converter refactors batch, with Carpintero.
+
+### 2026-12-15, Carpintero: dump::grid back to private
+
+On branch `carpintero-refactor-batch` of the-advocate, from `a0e4df2f`.
+`git log -S 'pub fn grid'` gives only `0bd8167f`, the commit that opened it
+for rm2k-sketch; its one caller left is `split_map`, beside it.
+[`advocate-reset-autotiles`](advocate-reset-autotiles.md) is still `todo`
+and writes no `.tiles` today, so the comment does not move to it: `grid` is
+private again and its comment says only what it writes. A new caller opens
+it with its reason. `just crate-test ditto` green.

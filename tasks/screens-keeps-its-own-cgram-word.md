@@ -42,3 +42,11 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Carpintero
 
 The small converter refactors batch, with Carpintero.
+
+### 2026-12-15, Carpintero: screens' cgram_word wraps Voodoo's
+
+`message_window::cgram_word` stays as the two-line wrapper mapdata's
+already is (array to tuple), so its four callers in screens do not change.
+`git blame`: the hand-written body was from 2026-09-30, before screens
+depended on Voodoo. Same shifts, no mask in either. `just crate-test
+screens` green.

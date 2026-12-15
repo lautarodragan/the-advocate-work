@@ -47,3 +47,20 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Carpintero
 
 The small converter refactors batch, with Carpintero.
+
+### 2026-12-15, Carpintero: The alias goes; the defaults stay
+
+Wally's `Picture::palettes` loses `alias = "slots"` and the date (it came
+through `f6208d13`). No fixture or test sends a picture's `slots`.
+
+mapdata's `teleport_facing` and `faces` lose "absent in a request from
+before …" and say "Absent, none.", what their siblings say, but **keep
+their `#[serde(default)]`**: the task said both fixtures carry `faces`, and
+they do not —the `faces` in `emit-bare.json` and `emit-whole.json` is
+`screens.slots.faces`, not the top-level one—, and neither carries
+`teleport_facing`. The other late fields of `Emit` keep the same default
+with "Absent, none." (`vblank_probe`, `transparent_messages`,
+`window_slots`, `window_lists`, `window_pattern`), so removing it from these
+two alone would mean fixture edits for a convention the struct keeps
+everywhere else. Same for the palettes' default of one. `just crate-test
+wally` and `mapdata` green.

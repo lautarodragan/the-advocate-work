@@ -45,3 +45,22 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Carpintero
 
 The small converter refactors batch, with Carpintero.
+
+### 2026-12-15, Carpintero: The three flags go, and what only they reached
+
+No `advocate.toml`, recipe, test or harness of either repo passes any of
+the three (grep over both, and over the book, whose one mention is a
+divergence speaking in the past). No tools test was written for
+`--test-events-max`, so it goes too. With each flag goes what only it
+reached:
+
+* `--text-padding`: `Emit::text_padding` and the emission's dead texts;
+  the emit fixtures' `text_padding` (0 and 2) went, and the 2 fed no
+  assertion.
+* `--test-encounters`: the battle `Request`'s `encounter_steps` and
+  `Encounters::of`'s `steps`, and their one test,
+  `the_steps_a_test_cartridge_forces_turn_a_map_on`.
+* `--test-events-max`: `Game::trim` and `CommonPages::decide` read `EV_MAX`
+  instead of taking it.
+
+`just crate-test battle`, `mapdata` and `convert` green, clippy clean.

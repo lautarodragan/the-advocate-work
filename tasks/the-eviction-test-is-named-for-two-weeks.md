@@ -37,3 +37,10 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Carpintero
 
 The small converter refactors batch, with Carpintero.
+
+### 2026-12-15, Carpintero: Renamed to four days
+
+`a_sweep_takes_what_nobody_used_in_four_days`, on branch
+`carpintero-refactor-batch` of the-advocate. Nothing else named the old
+name (`rg two_weeks` over the workspace, the book and the tasks). `just
+crate-test project --test eviction` green.

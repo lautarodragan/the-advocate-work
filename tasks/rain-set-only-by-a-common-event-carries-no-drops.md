@@ -33,3 +33,12 @@ the nine games' ROMs checked byte for byte: any that moves was hit.
 Promoted by Hornero: verified by reading the call and its signature
 against `has_sandstorm`'s; the fix is not in doubt (what RM2k draws), and
 the task says what to do.
+
+### 2026-12-15, Carpintero: Where the fix lands after the sweeps' refactor
+
+Not fixed, only a pointer: once
+[`six-sweeps-in-scan-rs-are-one-with-another-predicate`](six-sweeps-in-scan-rs-are-one-with-another-predicate.md)
+merges, `scan::has_rain` takes `scan::Commands` and walks
+`commands.pages()` —test pages and maps— where the other sweeps walk
+`commands.all()`; the fix is that one word. `has_rain`'s asserts live in
+the test of `possible_items` in `scan.rs`, which builds them with `sweep()`.

@@ -72,3 +72,25 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Carpintero
 
 The small converter refactors batch, with Carpintero.
+
+### 2026-12-15, Carpintero: One Commands, eight sweeps over it
+
+There are eight now, not six: `window_lists` and `others_dressed` have the
+same loop. `scan::Commands { maps, common_events, extra }`, `Copy`, built
+once in `convert.rs` beside `every_refs`; `all()`, a private `pages()`
+(test pages and maps) and `without_maps()`. Each sweep takes `Commands` and
+keeps its doc comment.
+
+Mechanical, as the task asked: `has_rain` still skips the common events
+(`pages()`, `git blame`: so since `97827508`); whether it should is not
+decided here. The second `has_sandstorm([] …)` is
+`has_sandstorm(everything.without_maps())`. The walk's order changes (test
+pages, maps, common events), which `any()` and the sets do not see. The
+tests got a `sweep()` helper, and the sandstorm's test asks `without_maps`
+both ways. `just crate-test convert` green, clippy clean.
+
+### 2026-12-15, Carpintero: Rain and the common events already have their task
+
+Whether rain should look at the common events is
+[`rain-set-only-by-a-common-event-carries-no-drops`](rain-set-only-by-a-common-event-carries-no-drops.md),
+`todo`: after this change its fix is `pages()` to `all()` in `has_rain`.
