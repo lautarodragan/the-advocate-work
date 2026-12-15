@@ -36,9 +36,11 @@ for dir in . ../the-advocate ../the-advocate-ports ../the-advocate-docs; do
 done
 
 # The finished runs of main, one per line: id, conclusion, workflow, sha.
+# The-advocate's "Release macOS" is left out: its builds are optional and
+# GitHub often gives them no runner (taro's, 2026-12-14).
 finished_runs() {
   curl -fsS "https://api.github.com/repos/$1/actions/runs?branch=main&status=completed&per_page=20" 2>/dev/null \
-    | jq -r '.workflow_runs[] | "\(.id) \(.conclusion) \(.name) \(.head_sha[0:8]) \(.html_url)"' 2>/dev/null
+    | jq -r '.workflow_runs[] | select(.name != "Release macOS") | "\(.id) \(.conclusion) \(.name) \(.head_sha[0:8]) \(.html_url)"' 2>/dev/null
 }
 
 # WATCH_STATE names another file and WATCH_INTERVAL shortens the rounds:
