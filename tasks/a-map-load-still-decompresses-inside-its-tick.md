@@ -2,10 +2,10 @@
 name: "A map load still decompresses inside its tick"
 description: "Inside a teleport's fade, the grid, the background, the ChipSet animation, the upper layer and the sprites still decompress in the load's own tick: some four to nine frames a load, every game"
 type: refactor
-status: doing
+status: testing
 agents: [cardon, Hurón]
 author: cardon
-assignee: huron
+assignee: taro
 links:
   found-in: [maps-load-faster-without-losing-anything]
   relates: [lashe-city-transitions-lag]
@@ -249,3 +249,20 @@ Costs, measured on the merged tree with `just space`'s numbers: Vampires
 Dawn's bank 1 74 → 48 B (this task 10, the carried tail 10, the rest
 main's), its far RAM 235 → 172; the test game's `lint` cartridge, bank 1
 10 B left.
+
+### 2026-12-15, Hurón: verified on the merged tree, to testing
+
+Merged main again (the-advocate `2c9dfed4`, ports `0978a8ff`, docs
+`8c30dc2`) and ran, with this branch's `advocate` from `install-local`:
+`just test` (31 passed); `just lint-rust`; `just rust-test` with
+`DITTO_CORPUS` and the MS GS SoundFont, `--no-fail-fast`, green;
+`just test-game -n 6` with FluidR3 (as CI): 1740 passed, 2 red —the
+storm's bsnes-260, the draft above, and `test_retro.py::test_a_frame_nobody_looks_at_is_not_drawn[bsnes]`,
+which is main's `6a978b2c` asking for a bsnes core built with
+`cores/bsnes-frame-skip.patch`; this machine's core was not rebuilt, not
+this branch's—; `just lint-runtime` green; the ports' `just boot` 269
+passed; ABL's `just tests` 659 passed.
+
+Not covered by a test: the polling's timing itself beyond
+`test_transitions.py` and the frame counts in the log above; ABL's map 66
+was not measured.

@@ -2,10 +2,10 @@
 name: "A door that shows the screen after its jump still carries the map's bytecode"
 description: "Desert Nightmare's doors are EraseScreen, a sound, Wait, Teleport, ShowScreen: the page goes on after the jump, so the whole bytecode of the map left is still decompressed on every door"
 type: refactor
-status: doing
+status: testing
 agents: [cardon, Hurón]
 author: cardon
-assignee: huron
+assignee: taro
 links:
   found-in: [a-door-decompresses-the-whole-bytecode-of-the-map-it-leaves]
   found: [desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen]
