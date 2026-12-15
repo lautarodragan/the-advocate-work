@@ -195,3 +195,41 @@ the-advocate-docs `calandria-tranak-title`, `a8ab01c`: `internals/vram.md`
 says the pictures go first when a band would end past the reach, and
 Tranak's line in Vampires Dawn's "Known issues" goes; Shannar's and the
 ice forest's points to their own task.
+
+### 2026-12-15, Calandria: Tranak's title shows: the cache too, and what changes in each port
+
+The first round did not reach Tranak: its title alone fits only with a
+cache of 9 slots for its 16 characters (`slots_with_pictures`), not
+plain, and the cache put it at 192. the-advocate `77df6eb2`:
+`first_if_unreached` converts again in the mode the map fit in —plain,
+shared or cached—, and takes it only if it still is what the caller took
+(fits; slots shared; cached with nobody waiting). Tranak now: "the
+pictures "Tranak", 110 objects in 110 tiles from 64, first in the bank",
+a cache of 9 for up to 4 on screen, the battle box at 320 as before, 384
+of 384.
+
+#### What changes in each port
+
+`advocate compare` of every port's `release`, the tools of 057ef0c1
+(global) against those of 77df6eb2 (`.local-tools`), the ports at
+8aaadae6:
+
+- ABL, Book of Three, Desert Nightmare, Dooms2, El Dorado, Frozen World,
+  Sunset over Imdahl, The Way, Zounds: equal byte for byte but for the id,
+  the `.msu` too.
+- Vampires Dawn: differs. Its `converter.log`, without the timings,
+  differs only in map 126's lines, the title in and the `Valnar` pictures
+  out, and in what follows from it: the poses kept (8 fewer of 7704),
+  `map_code` +0.1 KB, the degradations (3 fewer). No other map's Wally
+  answer changed. Bank 1 keeps 74 B either way.
+
+#### Tests
+
+- the ports `calandria-tranak-title`, `9544f468` and `3de82e5a`:
+  `tests/test_vampires_dawn_tranak_title.py` and its golden
+  `vampires-dawn-tranak-title`. It goes in by the world map's door
+  (30, 59) and checks the band up on both cores. **Red with 057ef0c1's
+  tools** ("Tranak's title never came up"), green with 77df6eb2's. It
+  covers the cache path, which the test game's gate (plain) does not.
+- Captures: `/shared/captures/2026-12-15-tranak-title/`. Before and
+  after, both cores equal at 15 bits, and the gate's golden.
