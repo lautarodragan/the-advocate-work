@@ -87,6 +87,10 @@ be listed with it.
 
 > (1)
 
+### 2026-12-15, Hornero: On it
+
+Doing it as option 1: map 91 added to veil_over_mode1 in Vampires Dawn's advocate.toml. Building and booting now.
+
 ## Log
 
 ### 2026-12-13, hornero: Taken for Aguará
