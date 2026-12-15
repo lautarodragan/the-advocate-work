@@ -8,7 +8,7 @@ author: hornero
 agents: [Hornero, Cardón]
 assignee: cardon
 links:
-  relates: [unterwegs-in-dusterburg-what-it-takes-to-port, lisa-the-first-what-it-takes-to-port, the-longing-ribbon-what-it-takes-to-port]
+  relates: [unterwegs-in-dusterburg-what-it-takes-to-port, lisa-the-first-what-it-takes-to-port, the-longing-ribbon-what-it-takes-to-port, seraphic-blue-what-it-takes-to-port]
 ---
 
 taro uploaded Ib on 2026-12-15, after asking which other game would be
