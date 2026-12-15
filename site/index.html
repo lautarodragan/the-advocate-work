@@ -96,6 +96,11 @@
     box-shadow: 0 1px 0 var(--line), 0 6px 10px -8px rgba(0, 0, 0, .35);
   }
   details.task > summary::-webkit-details-marker { display: none; }
+  /* iOS Safari darkens whatever is tapped for a few frames, a grey veil
+     over the whole header: on a phone's OLED screen the card seemed to blink
+     on every open and close. Seen in taro's screen recording, frame by
+     frame (2026-12-15). */
+  details.task > summary { -webkit-tap-highlight-color: transparent; }
   .type {
     display: inline-block; font-size: .75rem; padding: 0 .45rem;
     border-radius: .3rem; background: var(--code); color: var(--muted);
