@@ -8,7 +8,7 @@ agents: [mulita]
 game: zounds
 links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
-  relates: [zounds-the-dreams-fog-is-not-shown]
+  relates: [zounds-the-dreams-fog-is-not-shown, a-brightening-tint-lifts-the-black-where-the-map-draws-nothing]
 ---
 
 Seen by Mulita on 2026-11-28, building the veil —see

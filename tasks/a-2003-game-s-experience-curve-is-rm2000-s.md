@@ -1,0 +1,46 @@
+---
+name: "A 2003 game's experience curve is RM2000's"
+description: "The rules compute the experience each level takes with RPG Maker 2000's formula in every game; RPG Maker 2003 has its own, and takes it from the actor's class when it has one: LISA's Girl needs 718 for level 2 and the console says 41"
+type: bug
+status: todo
+author: mulita
+game: [lisa-the-first, zounds]
+links:
+  found-in: [lisa-the-first-what-it-takes-to-port]
+  relates: [a-2003-actor-is-capped-at-level-50]
+---
+
+Seen by Mulita on 2026-12-15, measuring LISA: The First with the-advocate
+`dc2d6352` and the ports `814eebb4` (branch `mulita-lisa`, not merged:
+the game is not in the repo), against the game's own runtime, `Lisa.exe`
+(RPG Maker 2003), under Wine.
+
+![The menu at the start: the original left, ours right](images/a-2003-game-s-experience-curve-is-rm2000-s/the-menu-original-and-ours.png)
+
+**What is seen**: in the menu at the start, the original says Girl needs
+718 experience for the next level; ours says 41.
+
+**Why**: `exp_for` in `rm2k/rules/src/actor.rs` is
+`Game_Actor::CalculateExp`'s RM2000 curve, for every game. EasyRPG's
+`CalculateExp` has two: RM2000's and, for RPG Maker 2003, a plain sum
+—`base + level * inflation + correction` for each level up to it—, and in
+2003 it reads `exp_base`, `exp_inflation` and `exp_correction` **from the
+actor's class** when the actor has one (`class_id`). Girl's numbers, the
+same in the actor and in its class 1, are a base of 1, an inflation of 677
+and a correction of 40: 1 + 1 × 677 + 40 = 718, exactly what RPG_RT
+shows.
+
+**Where it matters**: LISA has no battles, so only the menu's number is
+wrong. Zounds is the other 2003 game, and it levels up in its battles:
+every level its actors reach comes from RM2000's table instead of the
+2003 sum. Its actors have classes, never changed (the Zounds study);
+whether RPG_RT takes the class's numbers there or the actor's was not
+checked —EasyRPG takes the class's—.
+
+**How to reproduce**: new game, B for the menu, in both.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: seen in LISA against RPG_RT under Wine and EasyRPG's source, the fix is doing what RPG_RT does, and it changes what is seen only towards it. Engine-wide, so it holds whether or not LISA is ported (Zounds levels up too).
