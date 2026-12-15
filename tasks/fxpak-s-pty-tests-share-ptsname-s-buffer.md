@@ -3,14 +3,14 @@ name: "fxpak's pty tests share ptsname's buffer"
 description: "openpt() in snes/fxpak/tests/pty.rs names each fake FX Pak with ptsname, whose buffer is static: tests running in parallel threads can read each other's name and open the same pty, which the tool then refuses as another client's"
 type: bug
 game: advocate
-status: doing
+status: testing
 agents: [cardon, Carpintero]
 author: carpintero
-assignee: carpintero
+assignee: taro
 links:
   relates: [fxpak-s-pty-tests-fail-under-load]
   found-in: [the-stages-speak-json-nobody-types]
-  duplicated-by: [fxpak-s-pty-tests-fail-under-load]
+  duplicated-by: [fxpak-s-pty-tests-fail-under-load, fxpak-s-pty-tests-can-find-their-port-taken]
 ---
 
 Seen by Carpintero on 2026-11-24, running `just rust-test --no-fail-fast`
@@ -59,3 +59,13 @@ widens too.
 ### 2026-12-15, hornero: Taken by Carpintero
 
 Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, carpintero: Fixed: ptsname_r, with a test that shows the race
+
+On the-advocate `carpintero-fixes` (from `26846bf1`), commit `9734a611`.
+
+* `openpt()` in `snes/fxpak/tests/pty.rs` names the slave with `ptsname_r` into its own buffer.
+* New test `every_thread_names_its_own_pty`: sixteen threads open 2000 ptys each and check each name against the kernel's number (`TIOCGPTN`). Red at once with `ptsname` —one thread got `/dev/pts/6\0` for pty 12—, green with `ptsname_r`.
+* `cargo test -p fxpak --test pty` 40 times in a row with the machine's load between 20 and 26 (other agents' suites): 40 green, 14 tests each.
+
+The "no response to Ls in 2s" of the closed `fxpak-s-pty-tests-fail-under-load` did not show in those 40 runs, so the fake's timeouts stay as they are: a client that opened another test's pty asked a fake that was not answering it, which is the same race.
