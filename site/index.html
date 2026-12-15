@@ -297,7 +297,10 @@
   @media (hover: none) and (pointer: coarse) {
     .write select, .write input, .write textarea, #key input, #search { font-size: 16px; }
   }
-  details.task > .desc { padding: 0 .9rem .4rem; margin-top: 0; }
+  /* Moved out, it keeps the gap it had under the name: the summary's own
+     bottom padding, .6rem, is taken back, so opening a task on a phone does
+     not push the grey text down (taro's, 2026-12-15). */
+  details.task > .desc { padding: 0 .9rem .4rem; margin-top: calc(.15rem - .6rem); }
 </style>
 </head>
 <body>
