@@ -3,9 +3,9 @@ name: "The battle model is played only by its own tests"
 description: "With the battle's JSON questions gone, rm2k-snes-battle's simulate.rs —the battle played with the console's rules, some 2,700 lines— and field.rs are reached only by the crate's tests; only the constants screen.rs reads are the converter's"
 type: refactor
 game: advocate
-status: queued
-assignee: hornero
-agents: [calandria]
+status: doing
+assignee: tijereta
+agents: [calandria, Tijereta]
 author: calandria
 links:
   found-in: [what-the-three-gone-binaries-asked-only-their-tests-ask]
@@ -77,3 +77,7 @@ for byte equal to `main`'s. Written by Chajá for Hornero, 2026-12-08.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+Taken for Tijereta.

@@ -2,10 +2,10 @@
 name: "A missing external dependency fails its test"
 description: "A test whose external dependency is not found —SOUNDFONT, DITTO_CORPUS, SuperFamiconv, ca65 and ld65— passes or skips today with a message nobody reads; taro's direction is that it fails, loudly, saying what is missing and how to give it, so nobody has to remember or document which test needs what"
 type: refactor
-status: queued
+status: doing
 author: taro
-agents: [Hornero]
-assignee: hornero
+agents: [Hornero, Carpintero]
+assignee: carpintero
 links:
   relates: [superfamiconv-as-an-oracle-for-palette-packing, advocate-guides-its-user-through-what-it-needs]
 ---
@@ -46,3 +46,7 @@ summary cannot tell it from a test that ran.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+Taken for Carpintero.

@@ -3,10 +3,10 @@ name: "Tests that still expect the encounters' dice"
 description: "The test game's field battle is frozen on the step our generator gives, and ABL's random battles reach their troop with a seed written in the harness: a change of the encounters' generator turns them red with nothing wrong, as the encounter rate test did"
 type: refactor
 game: [test-game, abl]
-status: queued
+status: doing
 author: mulita
-agents: [Mulita]
-assignee: hornero
+agents: [Mulita, Carpintero]
+assignee: carpintero
 links:
   found-in: [the-encounter-rate-test-expects-our-own-dice]
 ---
@@ -45,3 +45,7 @@ Promoted by Hornero: verified in Mulita's report (the field battle on step 8, AB
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+Taken for Carpintero.

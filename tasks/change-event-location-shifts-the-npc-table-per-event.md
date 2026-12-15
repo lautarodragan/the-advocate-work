@@ -2,10 +2,10 @@
 name: "ChangeEventLocation shifts the NPC table once per event"
 description: "Each ChangeEventLocation of an event with a graphic re-sorts its row with an mvp of the rows it passes: a page that sends eleven events away costs ~600 of the frame's 262 lines, two frames lost"
 type: refactor
-status: queued
-agents: [cardon]
+status: doing
+agents: [cardon, Calandria]
 author: aguara
-assignee: hornero
+assignee: calandria
 links:
   found-in: [abl-lazer-teeth-s-rock-lags]
 ---
@@ -47,3 +47,7 @@ measures.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Calandria
+
+Taken for Calandria.

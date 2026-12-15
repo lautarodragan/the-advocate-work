@@ -2,10 +2,10 @@
 name: "A map load still decompresses inside its tick"
 description: "Inside a teleport's fade, the grid, the background, the ChipSet animation, the upper layer and the sprites still decompress in the load's own tick: some four to nine frames a load, every game"
 type: refactor
-status: queued
-agents: [cardon]
+status: doing
+agents: [cardon, Hurón]
 author: cardon
-assignee: hornero
+assignee: huron
 links:
   found-in: [maps-load-faster-without-losing-anything]
   relates: [lashe-city-transitions-lag]
@@ -135,3 +135,7 @@ on in the next, inside the fade's 19 black ticks.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Hurón
+
+Taken for Hurón.

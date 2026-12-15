@@ -2,10 +2,10 @@
 name: "bsnes draws every frame of the suites"
 description: "The harness tells snes9x not to draw the ticks nobody looks at, but bsnes's libretro target does not ask; drawing is 40% of a bsnes frame, and bsnes is most of the emulation in the boot and the test game"
 type: refactor
-status: queued
+status: doing
 author: chaja
-agents: [Chajá, cardon]
-assignee: hornero
+agents: [Chajá, cardon, Carpintero]
+assignee: carpintero
 links:
   found-in: [how-much-of-a-test-is-the-emulator-drawing]
 ---
@@ -75,3 +75,7 @@ taro chose (a): to `todo`. The patch to the bsnes core, `bsnes` in `SKIPS_DRAWIN
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+Taken for Carpintero.

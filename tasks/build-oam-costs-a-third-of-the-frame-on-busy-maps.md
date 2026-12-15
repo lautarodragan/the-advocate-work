@@ -2,10 +2,10 @@
 name: "build_oam costs a third of the frame on busy maps"
 description: "With some thirty events on screen —ABL's map 11, the cones of light— building the OAM takes 83-93 of the frame's 262 lines, and whatever else the map does lands on a frame with ~60 lines spare"
 type: refactor
-status: queued
-agents: [cardon]
+status: doing
+agents: [cardon, Calandria]
 author: aguara
-assignee: hornero
+assignee: calandria
 links:
   found-in: [abl-lazer-teeth-s-rock-lags]
 ---
@@ -44,3 +44,7 @@ cut it.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Calandria
+
+Taken for Calandria.
