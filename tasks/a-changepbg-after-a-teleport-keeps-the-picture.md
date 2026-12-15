@@ -7,6 +7,7 @@ author: aguara
 agents: [Aguará]
 links:
   found-in: [what-is-missing-from-the-panoramas]
+  relates: [a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left]
 ---
 
 Seen by Aguará on 2026-10-19, carrying the pictures a map's `ChangePBG`s

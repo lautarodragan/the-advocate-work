@@ -7,6 +7,7 @@ status: draft
 author: tijereta
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
+  relates: [a-changepbg-after-a-teleport-keeps-the-picture]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
