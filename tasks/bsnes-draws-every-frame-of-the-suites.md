@@ -116,3 +116,7 @@ On the merged tree, with the patched core in `BSNES_CORE`: the test game on both
     install -m 644 ~/scratch/carpintero/suites/cores-local/bsnes_libretro.so /usr/lib/libretro/bsnes_libretro.so
 
 or built again by the harness README's steps (`git am` of both patches at `BSNES_COMMIT`, `make`). Until it is installed, the test game's `test_a_frame_nobody_looks_at_is_not_drawn[bsnes]` is red on purpose, and everything else runs as before. The audited core (`AUDIT_CORE`, ABL's `just audit-core`) does not change. No binary of ours changes.
+
+### 2026-12-15, hornero: Merged and verified
+
+Merged into main with Calandria's, Carpintero's and Tijereta's batches together (the-advocate 6abd879c, ports f11ed804, docs 905b17b) and verified on the merged tree: just test, lint, rust tests with DITTO_CORPUS, the test game on both cores with the frame-skip bsnes (1740 passed), the ports' boot (269 passed) and ABL's suite (659 passed). The patched bsnes is now the machine's global core.

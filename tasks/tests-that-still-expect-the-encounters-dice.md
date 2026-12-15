@@ -69,3 +69,7 @@ the-advocate `980f859a` and the ports `1fedb6be`, on `carpintero-suites`, merged
 On the merged tree, with our generator: the test game whole, both cores, and ABL's `just tests`, green (numbers in [`a-missing-external-dependency-fails-its-test`](a-missing-external-dependency-fails-its-test.md)). No golden changed.
 
 What it does not cover: `seed_of` tries up to 200 seeds, the longest list here being sixteen troops; a generator that never gives a troop of the list in 200 rolls would be red saying which troops it gave instead.
+
+### 2026-12-15, hornero: Merged and verified
+
+Merged into main with Calandria's, Carpintero's and Tijereta's batches together (the-advocate 6abd879c, ports f11ed804, docs 905b17b) and verified on the merged tree: just test, lint, rust tests with DITTO_CORPUS, the test game on both cores with the frame-skip bsnes (1740 passed), the ports' boot (269 passed) and ABL's suite (659 passed). The patched bsnes is now the machine's global core.

@@ -121,3 +121,7 @@ the ports' `just build` and `just boot` (269 passed), ABL's `just tests`
 main left the meadow's generated `Map0001.json` matching neither
 `hub.toml` —both sides added a tester case—: written again by
 `tests/hub.py`, in its own commit.
+
+### 2026-12-15, hornero: Merged and verified
+
+Merged into main with Calandria's, Carpintero's and Tijereta's batches together (the-advocate 6abd879c, ports f11ed804, docs 905b17b) and verified on the merged tree: just test, lint, rust tests with DITTO_CORPUS, the test game on both cores with the frame-skip bsnes (1740 passed), the ports' boot (269 passed) and ABL's suite (659 passed). The patched bsnes is now the machine's global core.

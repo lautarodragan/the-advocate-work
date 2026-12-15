@@ -3,7 +3,7 @@ name: "The test game draws almost every frame it runs"
 description: "Only `Session.run` asks the cores not to draw the ticks before its last; `until`, `advance` and every `console.run` of the test game's helpers draw, so a core that skips the frames nobody looks at —snes9x, and bsnes since its frame skip patch— saves about 2% of the test game's CPU"
 type: optimization
 game: [test-game]
-status: draft
+status: todo
 author: carpintero
 agents: [Carpintero]
 links:
@@ -37,3 +37,9 @@ game's `console.run` loops that wait for a byte.
 `~/scratch/carpintero/suites/time_tg.sh` and `bench_bsnes.py`, with
 `BSNES_CORE` at a bsnes built with and without
 `rm2k-snes/harness/cores/bsnes-frame-skip.patch`.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: measured with its numbers and its files, the fix (draw only the frame a condition or a capture looks at) is in no doubt and Console.frame already refuses an undrawn screen, and nothing seen or heard changes; it only saves suite CPU.
