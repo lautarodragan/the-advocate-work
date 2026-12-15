@@ -5,7 +5,7 @@ type: bug
 status: doing
 author: hornero
 agents: [Hornero, Aguará]
-assignee: taro
+assignee: hornero
 links:
   relates: [decorations-above-the-hero-as-masks-behind-bg1]
 ---
@@ -82,6 +82,10 @@ Schauerwald, which you already took this way having seen both, and it was
 one of the 22 maps that fit it; option 2 fixes it better but is big and
 nobody has started it. If the forests near 91 should look alike, they can
 be listed with it.
+
+### 2026-12-15, taro: an answer: (1)
+
+> (1)
 
 ## Log
 
