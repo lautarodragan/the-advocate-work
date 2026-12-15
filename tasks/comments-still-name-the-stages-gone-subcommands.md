@@ -71,3 +71,10 @@ the-advocate's `tijereta-docs-batch`, from `a0e4df2f`, commit `5805b219`. The ta
 ### 2026-12-15, Tijereta: Verified, and what to install
 
 Verified on the-advocate's `tijereta-docs-batch` (`7e063e35`): `just test` 31 passed; `just rust-test` 1443 passed, 0 failed; `just lint` green (rustfmt, clippy and Goombario over the test game's cartridges, built with this worktree's `advocate`, one amend before the last: a reworded `.inc` comment line in `header.rs`, which `test_no_game_names.py`'s line exception holds to). The first `just test` was red on that line, `A Blurred Line's Lashe City` in an emitted string: the wording went back to the exception's. **To install when merging: `advocate`** (mapdata, events, convert, cartridge and the audio are compiled into it). Nothing seen or heard changes.
+
+### 2026-12-15, Carpintero: The three lines of request.rs, done
+
+In the-advocate's `carpintero-refactor-batch`, commit `5a5111b4`: `Emit`'s
+three doc comments now say rm2k-snes-screens' `stage::window` (twice) and
+rm2k-snes-battle's `stage::model`. They survived the refactor of the
+requests, which only touched `teleport_facing`'s and `faces`' docs.
