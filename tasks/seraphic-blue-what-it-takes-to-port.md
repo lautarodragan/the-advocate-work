@@ -9,7 +9,7 @@ agents: [Hornero, Aguará]
 assignee: aguara
 links:
   relates: [ib-what-it-takes-to-port]
-  found: [a-game-that-names-switches-past-2047-is-refused, a-character-pose-without-a-palette-entry-stops-the-build, more-than-255-big-pictures-stop-the-cartridge]
+  found: [a-game-that-names-switches-past-2047-is-refused, a-character-pose-without-a-palette-entry-stops-the-build, more-than-255-big-pictures-stop-the-cartridge, seraphic-blue-s-messages-pass-the-512-kb-op-message-reaches]
 ---
 
 taro uploaded Seraphic Blue on 2026-12-15, after Ib, Unterwegs in

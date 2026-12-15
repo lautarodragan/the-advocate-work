@@ -22,10 +22,11 @@ and the cartridge is not built.
 "Vis" scenes framed by black bars, 320x160 battle backdrops and ability
 animations, 320x240 screens—. Counted from the maps' own pages
 (`ShowPicture` whose file is past 256x128 on the console), **492 distinct
-big pictures on 212 maps**; leaving out the 26 maps that bring it to 217
-(2 —the battle—, 4, 8, 16, 56, 72, 82, 91, 115, 216, 258, 295, 305, 351,
-498, 541, 551, 635, 637, 638, 701, 708, 748, 762, 799, 827) lets the
-build go on.
+big files on 212 maps**; but the cartridge's layer is a file *where it
+is drawn* —its centre, its zoom, the panorama under it—, and counted as
+`pictures::number_big` counts them **they are 1,047**, four times the
+byte (a build with that stop turned into a count). Leaving out the 26
+maps that bring the files to 217 is not enough: the build stops the same.
 
 **Where it stops**: `convert.rs` in rm2k-snes-convert, after
 `pictures::number_big`: `BIG_IMAGES`, a byte, names the cartridge's big
