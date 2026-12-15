@@ -143,3 +143,7 @@ carrying anything (129: 48 → 44, 261: 18 → 13, 289: 32 → 24).
 Verified with the loads' task on the merged tree; what was run, in its
 log. `7ab99168` clears `TAIL_LEN` and `TAIL_PENDING` at boot, which
 `tail_put` reads on the first load.
+
+### 2026-12-15, hornero: Merged and verified
+
+Merged into main and pushed (the-advocate dc2d6352, ports 814eebb4, docs fa480c1). The loads' merge with the three batches went through the whole chain (just test, lint, rust tests, the test game on both cores with the patched bsnes, the ports' boot, ABL's suite): green but for the storm at stall 260, which Hurón's dc2d6352 fixed on top with main unmoved and its own full run green (test game 1742 passed, boot 269, ABL 659).

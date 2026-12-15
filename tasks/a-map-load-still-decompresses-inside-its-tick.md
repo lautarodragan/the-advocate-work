@@ -266,3 +266,7 @@ passed; ABL's `just tests` 659 passed.
 Not covered by a test: the polling's timing itself beyond
 `test_transitions.py` and the frame counts in the log above; ABL's map 66
 was not measured.
+
+### 2026-12-15, hornero: Merged and verified
+
+Merged into main and pushed (the-advocate dc2d6352, ports 814eebb4, docs fa480c1). The loads' merge with the three batches went through the whole chain (just test, lint, rust tests, the test game on both cores with the patched bsnes, the ports' boot, ABL's suite): green but for the storm at stall 260, which Hurón's dc2d6352 fixed on top with main unmoved and its own full run green (test game 1742 passed, boot 269, ABL 659).

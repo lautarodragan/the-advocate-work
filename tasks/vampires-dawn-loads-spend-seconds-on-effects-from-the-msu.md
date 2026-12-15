@@ -182,3 +182,7 @@ samples, some 21, the grid— against 19 black ticks, then the load's tail
 drawing the map (some 12) and the package's settle. On 225: 31 and 13
 frames on the two last black ticks. (b) and (d) were about effects, so
 they no longer answer this; the question goes to taro with that number.
+
+### 2026-12-15, hornero: Merged and verified
+
+Merged into main and pushed (the-advocate dc2d6352, ports 814eebb4, docs fa480c1). The loads' merge with the three batches went through the whole chain (just test, lint, rust tests, the test game on both cores with the patched bsnes, the ports' boot, ABL's suite): green but for the storm at stall 260, which Hurón's dc2d6352 fixed on top with main unmoved and its own full run green (test game 1742 passed, boot 269, ABL 659).

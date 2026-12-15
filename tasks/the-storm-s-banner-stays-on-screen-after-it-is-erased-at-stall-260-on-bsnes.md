@@ -10,6 +10,7 @@ agents: [Hurón]
 links:
   found-in: [a-map-load-still-decompresses-inside-its-tick]
   relates: [the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then]
+  found: [a-band-leaving-late-after-a-full-vblank-on-two-more-paths]
 ---
 
 Seen by Hurón on 2026-12-15, verifying the merged tree of
@@ -97,3 +98,11 @@ cores: 1742 passed, 55 skipped, 1 xfailed, none red; `just lint` green
 `just test` 31 passed; the ports' `just boot` 269 passed; ABL's `just
 tests` 659 passed. No golden moved. The ports need no branch: nothing
 of theirs changed.
+
+### 2026-12-15, hornero: Merged and verified
+
+Merged into main and pushed (the-advocate dc2d6352, ports 814eebb4, docs fa480c1). The loads' merge with the three batches went through the whole chain (just test, lint, rust tests, the test game on both cores with the patched bsnes, the ports' boot, ABL's suite): green but for the storm at stall 260, which Hurón's dc2d6352 fixed on top with main unmoved and its own full run green (test game 1742 passed, boot 269, ABL 659).
+
+### 2026-12-15, hornero: What is left
+
+Left a draft for the two paths Hurón named as still uncovered: a-band-leaving-late-after-a-full-vblank-on-two-more-paths.
