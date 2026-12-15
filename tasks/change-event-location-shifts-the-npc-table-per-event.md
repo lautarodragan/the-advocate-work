@@ -51,3 +51,41 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Calandria
 
 Taken for Calandria.
+
+### 2026-12-15, Calandria: the planted rows wait and are settled together: the tick 708 lines to ~350
+
+Measured with Mesen2's line profiler on ABL's map 11, the stone thrown
+up from (15,48) at `Light4` —the page that sends its cone's ten events and
+itself to (54,82)—, with `build_oam`'s task already in (branch
+`calandria-frame-costs` of the-advocate):
+
+    the tick of the eleven ChangeEventLocation    lines
+    before                                         708   fit_far 432 (13 calls), event_npc 160 (12)
+    after                                         ~350   npc_settle ~150 (1), op_place 62 (11), npc_late_mark 38 (12)
+    frames lost in the throw                    4 -> 3
+
+What changed:
+
+1. `plant_event` no longer fits the row: it marks it as waiting
+   (`npc_late_mark`, a list of up to sixteen offsets), and `npc_settle`
+   puts them all in their place before anyone reads the order: at the
+   start of `build_oam`, and in `fit_npc`, which settles them together
+   with the row it is fitting. The position goes to the row at once, as
+   before. The order is unique —key, X, id—, so the rows end exactly where
+   one `fit_far` per event left them: a check that reads `npc_buf` after
+   every frame of the throw finds it sorted on all of them.
+2. Settling moves each row once: the waiting ones are copied behind the
+   table's last row, sorted, each one's place found in one pass down the
+   table, and the runs of rows between those places slide with one
+   `mvn`/`mvp` each. It all lives in `npc_buf` itself —the table's room for
+   `NPC_MAX` rows, which no map fills—: far RAM gets only seven words.
+   A map whose rows leave no room behind them fits each row at once, as
+   before.
+3. `event_npc` —which every `ChangeEventLocation` of an event with no slot
+   asks— compares eight rows a pass: 160 lines to about 70.
+
+**Where it breaks**: the settle is now the tick's biggest piece, and it
+is mostly the rows that have to move: every row between where the cone
+was and (54,82) moves once, which is the floor of keeping a sorted table.
+The throw's busiest tick is no longer this one but the hero's step
+(`move_hero`, ~210 lines), which this task does not touch.
