@@ -2,9 +2,10 @@
 name: "An automatic common event's sound effect plays only where the map carries it"
 description: "The shared body of an automatic common event without pictures is compiled without a map, and its PlaySounds go into no audio package; parallel ones got theirs on 2026-10-20"
 type: bug
-status: todo
-agents: [cardon]
+status: doing
+agents: [cardon, Hurón]
 author: mulita
+assignee: huron
 ---
 
 Seen by Mulita on 2026-10-20, reading the event compiler at the-advocate
@@ -49,3 +50,7 @@ go into packages only for parallel ones
 one already taken for parallel ones on 2026-10-20 (`commons::turned_on`,
 `Songs::loose`); the ARAM it costs is measured per game in the task, as
 then. If a game's music has to move for it, that game is asked.
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

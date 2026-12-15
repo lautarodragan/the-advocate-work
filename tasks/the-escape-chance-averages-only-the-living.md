@@ -3,9 +3,10 @@ name: "The escape chance averages only the living"
 description: "The console's ba_average, which InitEscapeChance's two averages come from, counts only the living of each side; easyrpg's GetAverageAgility counts every battler, the fallen too"
 type: bug
 game: advocate
-status: todo
+status: doing
 agents: [Tijereta]
 author: tijereta
+assignee: tijereta
 links:
   found-in: [the-battle-model-is-played-only-by-its-tests]
 ---
@@ -48,3 +49,7 @@ only by `ba_flee_chance`.
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: read with its file and routine on both sides (ba_average against easyrpg's GetAverageAgility), a bug against what RM2k does by our reference for the battle, and the fix changes the odds only towards RM2k.
+
+### 2026-12-15, hornero: Taken by Tijereta
+
+Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

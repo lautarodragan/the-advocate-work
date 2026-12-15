@@ -2,10 +2,10 @@
 name: "A call counts as erasing a group's member"
 description: "`group.rs` in Wally refuses as a group member every still event whose page has a CallEvent, as if any call could erase it; a-call-counts-as-erasing-a-still-event fixed the same rule for the events drawn one by one"
 type: feature
-status: todo
-assignee: hornero
+status: doing
+assignee: tijereta
 author: carpintero
-agents: [Carpintero]
+agents: [Carpintero, Tijereta]
 links:
   found-in: [a-call-counts-as-erasing-a-still-event]
 ---
@@ -41,3 +41,7 @@ The same rule a-call-counts-as-erasing-a-still-event already fixed for single ev
 Promoted to `todo` on 2026-12-05 with nothing to choose, but its
 `assignee` stayed taro, so it read as waiting on them. It waits for an
 agent. Written by Chajá for Hornero, 2026-12-08.
+
+### 2026-12-15, hornero: Taken by Tijereta
+
+Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

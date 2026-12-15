@@ -1,0 +1,58 @@
+---
+name: "ControlVars into the variable another one points to"
+description: "RM2k's ControlVars can write V[V[n]] and read V[V[n]] —a variable as a pointer—; the compiler takes one variable by number only. The Longing Ribbon's event-made battles keep their bookkeeping that way: some 220 pages on 32 maps do not compile"
+type: feature
+game: the-longing-ribbon
+status: doing
+author: tijereta
+assignee: cardon
+agents: [Cardón]
+links:
+  found-in: [the-longing-ribbon-what-it-takes-to-port]
+---
+
+Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
+the-advocate `dc2d6352` and the ports `814eebb4` (branch
+`tijereta-ribbon`, not merged: the game is not in the repo).
+
+RM2k's `ControlVars` chooses what it writes three ways —one variable, a
+range, or **the variable whose number another one holds**, `V[V[n]]`— and
+reads its operand from, among others, `V[V[n]]` too (operand kind 2).
+The compiler takes the first only: `q(0) != 0` is `cannot()` in the
+`CONTROL_VARS` arm of `compile.rs`, which says "ranges and indirect are
+used by no page of the game". Variables live in slots, packed, so the
+number is not the place (`variables` in `indices.rs`): an indirect write
+needs the console to turn a number into a slot.
+
+**What The Longing Ribbon does with it**: its battles are made of events,
+and variable 13 —15 and 16 too— is a pointer into a block of variables,
+one per monster or per square: used as the target's pointer 491 times
+and as the operand's 98, in the whole game. `just culprits`, by family:
+
+| family | uses | pages | maps |
+|---|--:|--:|--:|
+| `V[V[n]]` = this event's X, and = its Y | 378 | 189 | 32 |
+| `V[V[n]]` = a constant, a variable, a random number | 113 | 24 | 7 |
+| a variable = `V[V[n]]` | 98 | 10 | 7 |
+| a range of variables | 1 | 1 | — |
+
+The 189 are every monster's "where am I" page, the same two commands; the
+others are the battle's common machinery on maps 38, 45, 80, 83, 84, 90
+and 93. That is the most pages that do not compile in the game, after the
+ones a jump breaks
+([`a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left`](a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left.md)).
+
+**To reproduce**: `the-longing-ribbon/` on the ports' `tijereta-ribbon`,
+with `GAME_DIR` at the game unzipped, `just culprits`; the families are
+`families.py` in `~/scratch/tijereta/ribbon/scripts/`, over the build's
+`culprits.json`.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: counted over the whole game with its maps and pages, it is what RM2k does and the compiler does not, and the fix changes what is seen only towards RM2k; engine-wide, whether or not The Longing Ribbon is ported.
+
+### 2026-12-15, hornero: Taken by Cardón
+
+Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

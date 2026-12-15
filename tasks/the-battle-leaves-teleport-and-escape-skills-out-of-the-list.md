@@ -2,9 +2,10 @@
 name: "The battle leaves teleport and escape skills out of the list"
 description: "RM2k 2000 lists every skill an actor knows in battle, a teleport or escape one grey; this battle leaves them out, so Zounds' Teleport is not in its party's battle list"
 type: bug
-status: todo
+status: doing
 author: cardon
-agents: [Cardón]
+agents: [Cardón, Tijereta]
+assignee: tijereta
 links:
   found-in: [battle-offers-skills-that-are-only-for-the-map]
 ---
@@ -47,3 +48,7 @@ Still so at the-advocate `8b069fc2`: `skill_usable` in
 `usable_in_battle` (104) already answers no for both. Towards RM2k with
 nothing to choose: carry them, greyed, as the draft says; the model tests'
 hashes move, said there.
+
+### 2026-12-15, hornero: Taken by Tijereta
+
+Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

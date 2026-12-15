@@ -2,10 +2,10 @@
 name: "The timer's reach does not look at switches"
 description: "timer_reach walks each page in order without its branches or page conditions, so it errs both ways: ABL needs timer_never_runs_in = [66] and timer_stays_in = [108] by hand, the latter leaves Paradise's houses without the timer during the quarry job, and the code's comment says it can only err one way"
 type: feature
-status: todo
-assignee: hornero
+status: doing
+assignee: huron
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Hurón]
 links:
   relates: [abl-the-quarry-timer-does-not-fit-on-108, abl-manage-quarry-timer-jumps-to-a-map-not-carried]
 ---
@@ -79,3 +79,7 @@ Noted: (2), the approximation that looks at switches, within your limits —no O
 - 2026-12-06, Hornero: opened as a draft at taro's request, after taro
   asked whether static analysis still cannot tell that the timer never
   reaches 66, and saw the same applies to 108.
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

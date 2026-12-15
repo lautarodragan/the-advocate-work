@@ -2,8 +2,10 @@
 name: "Skills that cost 100 SP or more are left out"
 description: "Vampires Dawn's Apocalypse (100) and Vampire Healing (120) are not in the cartridge: the battle's list writes two digits, so the stage leaves out any skill over 99"
 type: bug
-status: todo
+status: doing
 author: mulita
+assignee: calandria
+agents: [Calandria]
 ---
 
 Seen by Mulita on 2026-10-12, **reading the data and the code**, with the-advocate
@@ -35,3 +37,9 @@ three digits, and a test game case with a skill of 100 SP or more that the
 battle offers and charges. First step: measure whether the two lists have
 room for a third digit in their cost column or the name has to give it, and
 whether anything in the runtime holds the cost in a byte.
+
+## Log
+
+### 2026-12-15, hornero: Taken by Calandria
+
+Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

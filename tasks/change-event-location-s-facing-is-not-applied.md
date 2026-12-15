@@ -2,9 +2,10 @@
 name: "ChangeEventLocation's facing is not applied"
 description: "RPG Maker 2003's ChangeEventLocation says which way the event faces where it is placed; the console keeps the facing it had"
 type: bug
-status: todo
+status: doing
 author: mulita
-agents: [Mulita, cardon]
+agents: [Mulita, cardon, Hurón]
+assignee: huron
 links:
   found-in: [a-teleport-s-facing-is-not-applied]
 ---
@@ -37,3 +38,7 @@ RM2k3 touches the direction"). The same 2003 parameter of `Teleport` was
 done the same way in `ac0b848b` ("A Teleport's facing turns the hero, in a
 cartridge that asks for one"), so the fix is not in doubt: towards RPG_RT,
 nothing to choose, four uses in Zounds named above.
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

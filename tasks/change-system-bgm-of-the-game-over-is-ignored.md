@@ -2,8 +2,10 @@
 name: "ChangeSystemBGM of the Game Over is ignored"
 description: "Dooms 2 gives the Game Over screen another song once; the port keeps the database's"
 type: bug
-status: todo
+status: doing
 author: carpintero
+assignee: huron
+agents: [Hurón]
 ---
 
 Seen by Carpintero on 2026-10-19, counting `ChangeSystemBGM` over the nine
@@ -40,3 +42,7 @@ whether that song's samples can go up there as the battle's extra one
 does.
 
 ## Log
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

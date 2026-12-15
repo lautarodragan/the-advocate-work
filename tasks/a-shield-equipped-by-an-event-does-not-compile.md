@@ -2,9 +2,9 @@
 name: "A shield equipped by an event does not compile"
 description: "ChangeEquipment that puts on a shield, or a weapon on an actor with two weapons, is left out by the event compiler, because what RM2k's two-handed business does depends on what the actor holds, which only the ROM knows"
 type: bug
-status: todo
-assignee: hornero
-agents: [mulita]
+status: doing
+assignee: mulita
+agents: [mulita, Mulita]
 author: hornero
 links:
   found-in: [the-hover-tram-scene-played-by-its-script]
@@ -36,3 +36,7 @@ two-handed weapon and over a one-handed one.
 From Mulita's report. Promoted by Hornero: verified (the compiler's own
 comment and the door that needed it), a bug against what RM2k does with
 nothing to choose, and the task says what to do.
+
+### 2026-12-15, hornero: Taken by Mulita
+
+Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

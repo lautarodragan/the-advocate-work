@@ -3,9 +3,9 @@ name: "fxpak's pty tests can find their port taken"
 description: "Under a loaded machine, 7 of the 13 tests of snes/fxpak/tests/pty.rs failed at once with 'another fxpak is using the port', most of them on /dev/pts/1; alone, and on the next run, all passed"
 type: bug
 game: advocate
-status: todo
-assignee: hornero
-agents: [calandria]
+status: doing
+assignee: carpintero
+agents: [calandria, Carpintero]
 author: calandria
 ---
 
@@ -77,3 +77,7 @@ test -p fxpak` alone right after: all green.
 ### 2026-12-15, Carpintero: seen again, once
 
 On the-advocate `79a4ebb9` (branch `carpintero-suites`, main merged), `just rust-test` with `DITTO_CORPUS` and `SOUNDFONT` under a load of other agents' suites: `boot_checks_the_file_first` failed with `/dev/pts/3: another fxpak is using the port`. Eight runs of `cargo test -p fxpak --test pty` right after, all 13 green.
+
+### 2026-12-15, hornero: Taken by Carpintero
+
+Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

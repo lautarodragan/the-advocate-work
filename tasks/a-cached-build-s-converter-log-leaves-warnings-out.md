@@ -2,9 +2,9 @@
 name: "A cached build's converter log leaves warnings out"
 description: "The same game built from the shared cache and with `CACHE=` empty writes different `converter.log`s: the cached one lacks the per-map warnings of the stages whose answer came from the cache —Vampires Dawn's 693 \"event left out\" lines among them—"
 type: bug
-status: todo
-assignee: hornero
-agents: [Aguará]
+status: doing
+assignee: carpintero
+agents: [Aguará, Carpintero]
 author: aguara
 links:
   found-in: [vampires-dawn-asgar-is-not-drawn]
@@ -48,3 +48,7 @@ raindrops lent a palette, a hero flash shared with an NPC— and
 `CACHE=` empty on current main and diff the two `converter.log`s and
 `degradations.json`s; if nothing differs, close it. Written by Chajá for
 Hornero, 2026-12-08.
+
+### 2026-12-15, hornero: Taken by Carpintero
+
+Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

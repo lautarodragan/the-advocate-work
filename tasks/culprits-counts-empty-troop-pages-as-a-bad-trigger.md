@@ -2,8 +2,10 @@
 name: "Culprits counts empty troop pages as a bad trigger"
 description: "A troop page with no condition and no command is counted under 'a trigger the ROM cannot look at', which says The Frozen World compiles 0 of 80 troop pages and The Book of Three leaves out 95 for a trigger; nothing is lost, an RM2k page without a condition never runs"
 type: bug
-status: todo
+status: doing
 author: calandria
+assignee: carpintero
+agents: [Carpintero]
 ---
 
 Seen by Calandria on 2026-10-14, with the-advocate `14e200fc` and the ports
@@ -47,3 +49,7 @@ unit test in `culprits.rs` holds it. **First step**: tell `trigger()`'s
 check El Dorado.
 
 ## Log
+
+### 2026-12-15, hornero: Taken by Carpintero
+
+Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

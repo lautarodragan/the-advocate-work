@@ -2,9 +2,10 @@
 name: "A page change restarts a route with the same commands"
 description: "When an event changes page and both pages' own routes have the same length and command codes, RM2k keeps the route's place; the ROM starts it over from the first command"
 type: bug
-status: todo
+status: doing
 author: calandria
-agents: [Calandria, cardon]
+agents: [Calandria, cardon, Hurón]
+assignee: huron
 links:
   found-in: [abl-the-chase-follows-the-row-talan-is-on]
 ---
@@ -46,3 +47,7 @@ whatever the routes. easyrpg's `Game_Event::RefreshPage` keeps the index
 when both routes have the same length and command codes, and says RPG_RT
 does it. A bug against RM2k with nothing to choose; ABL's map 37 event 18
 is the one case found.
+
+### 2026-12-15, hornero: Taken by Hurón
+
+Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.

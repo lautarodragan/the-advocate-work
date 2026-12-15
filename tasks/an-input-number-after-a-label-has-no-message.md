@@ -2,9 +2,10 @@
 name: "An InputNumber after a label has no message to go into"
 description: "Zounds' dice man (map 156, event 26) asks for the die's number with a ShowMessage, a Label and then the InputNumber: the label sits between them, so the number is a window of its own, which the ROM does not draw, and the page stays out"
 type: bug
-status: todo
-agents: [cardon]
+status: doing
+agents: [cardon, Calandria]
 author: calandria
+assignee: calandria
 links:
   found-in: [zounds-mining-and-the-jail-do-not-compile]
 ---
@@ -40,3 +41,7 @@ the box right before it (`group_boxes` windows), so a `Label` in between
 leaves it a window with no text. The fix is what RPG_RT does (labels are
 transparent to `CommandShowMessage`, and a number reached alone opens a
 textless box); nothing to choose, and Zounds' map 156 event 26 shows it.
+
+### 2026-12-15, hornero: Taken by Calandria
+
+Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
