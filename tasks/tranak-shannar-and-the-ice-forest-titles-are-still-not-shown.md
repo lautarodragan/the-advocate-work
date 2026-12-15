@@ -146,3 +146,24 @@ Narrowed to Tranak (map 126) at taro's request, and queued. Shannar and the ice 
 ### 2026-12-15, Hornero: Taken: Calandria
 
 Launched with Calandria, who found it.
+
+### 2026-12-15, Calandria: started: the pictures first in Wally
+
+From the-advocate 057ef0c1 and the ports 8aaadae6, on branches
+`calandria-tranak-title` in both.
+
+How it goes, in Wally:
+
+- `MapRequest::pictures_first`, set by the conversion: the bank's slots
+  past the first row of blocks move down by the rows the pictures take
+  (`slot_block` in `sprites/character.rs`), and the pictures go at tile
+  64, the second row. The first row's four blocks stay the characters', the
+  hero's block 0 among them: a picture whose 32x32 objects are numbered
+  from a row of blocks needs the base at a row's start, so "right after the
+  hero's block" is the next row, with blocks 1 to 3 still the characters'.
+- Tried only when the map fits a layout with its pictures and some are
+  bands (`bands`, new in the request's `picture`, from the converter) that
+  end past BG2's reach (`first_if_unreached`). A map whose bands BG2
+  reaches, or with no bands, converts as before.
+- A map with only a title past the reach used to stop the conversion in
+  `band_words`; it goes through the same path.
