@@ -2,9 +2,9 @@
 name: "The book still points at the tasks' old folders"
 description: "Two current pages of the book send the reader to tasks/todo/ and tasks/wishlist/, folders that no longer exist: the state lives in each task's status"
 type: docs
-status: doing
+status: testing
 author: aguara
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [tests-without-the-stages-subcommands]
@@ -38,3 +38,7 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Tijereta
 
 The documentation batch, with Tijereta.
+
+### 2026-12-15, Tijereta: The two pages point at the tasks' status
+
+Two pages fixed in the book, on branch `tijereta-docs-batch` (from `eabb545`), commit `fd88cd5`: `src/ports/abl/README.md` and `src/divergences/README.md` now link the [tasks folder](https://github.com/lautarodragan/the-advocate-work/tree/main/tasks) and name the status to filter by (`todo`, `wishlist`). `grep -rn 'tasks/todo\|tasks/wishlist' src` outside `research/` finds nothing more; the research pages and the dated progress page are snapshots and stay.
