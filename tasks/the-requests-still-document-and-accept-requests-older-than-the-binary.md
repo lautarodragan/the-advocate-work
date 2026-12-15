@@ -2,8 +2,10 @@
 name: "The requests still document and accept requests older than the binary"
 description: "mapdata's and Wally's requests keep serde defaults and an alias for a request from before a date, though the converter builds them from the same binary's types and no older request can arrive"
 type: refactor
-status: todo
+status: doing
 author: aguara
+assignee: carpintero
+agents: [Carpintero]
 links:
   found-in: [the-emission-keeps-fallbacks-for-answers-older-than-its-fixtures]
 ---
@@ -37,3 +39,11 @@ Nothing seen changes; every port's ROM byte for byte is the check.
 ### 2026-12-05, Hornero: promoted to todo
 
 Code debt: the emission's answer already dropped these fallbacks; the requests follow the same rule.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+The small converter refactors batch, with Carpintero.

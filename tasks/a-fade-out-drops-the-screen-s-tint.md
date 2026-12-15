@@ -2,7 +2,7 @@
 name: "A fade out drops the screen's tint"
 description: "While the screen is tinted, a fade to black loses the tint a few frames before it is black: the last frames fade the untinted colours, a visible jump; seen on ABL's map 45, not that scene's alone, and not new"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Aguará]

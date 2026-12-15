@@ -2,8 +2,10 @@
 name: "The converter's stages page gives the old ladder for a map's pictures"
 description: "The book's `internals/the-converters-stages.md` says a map with pictures drops its still animations and then its pictures before trying turns or a slot cache; since the-advocate `7441553b` Wally tries the slots that lose nothing, and then the masks, first"
 type: docs
-status: todo
+status: testing
 author: huron
+assignee: taro
+agents: [Tijereta]
 links:
   found-in: [the-converter-s-stages-and-what-each-spends]
 ---
@@ -38,3 +40,15 @@ The page is in `internals/`, which has to be current.
 ### 2026-12-06, Hornero: promoted to todo
 
 An internals page out of date with the code since 7441553b; it holds back closing the-converter-s-stages-and-what-each-spends.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+The documentation batch, with Tijereta.
+
+### 2026-12-15, Tijereta: Step 2 of the ladder, as convert_fitting_as_asked does it
+
+The book's `2c2aaf7`, read against `convert_fitting_as_asked` and `convert_fitting` in `rm2k-snes/wally/src/map.rs` at the-advocate `a0e4df2f`. With pictures, in order: `slots_with_pictures` (turns, or a cache nobody waits in), kept only if `no_bigger`; without masks (`masks-for-pictures`); `fewer_still_animations`; the pictures beside the fusion the map takes anyway; the titles alone; without the pictures, the map then going down the rest of the ladder. Dated with `7441553b` (2026-12-04) and `c4fde28e` (2026-12-05). The join of two characters' palettes for the pictures (`convert_fitting`, `JOIN_FOR_PICTURES_PERCENT`, `palette-shared`) was on no line of the page: it goes with the comparisons of the whole map around the ladder.

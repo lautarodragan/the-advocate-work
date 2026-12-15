@@ -2,8 +2,10 @@
 name: "Three converter flags no cartridge passes"
 description: "--text-padding, --test-encounters and --test-events-max were test-special's, test-encounter-every-step's and test-twins'/test-exits'; since those cartridges went no cartridge, test or recipe passes them, and the code behind them runs in nothing"
 type: refactor
-status: todo
+status: doing
 author: calandria
+assignee: carpintero
+agents: [Carpintero]
 ---
 
 Seen by Calandria on 2026-12-05, reviewing
@@ -35,3 +37,11 @@ over both repos.
 ### 2026-12-05, Hornero: promoted to todo
 
 The move already decided --text-padding and --test-encounters go; --test-events-max goes too unless a tools test is written that passes it: a flag nothing passes is a path no test executes.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Carpintero
+
+The small converter refactors batch, with Carpintero.

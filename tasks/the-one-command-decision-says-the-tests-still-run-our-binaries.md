@@ -2,8 +2,10 @@
 name: "The one-command decision says the tests still run our binaries"
 description: "The book's decision page lists the stages' subcommands, the converter's queries, Goombario and Ditto as what the tests still run of ours; none of that is so today"
 type: docs
-status: todo
+status: testing
 author: aguara
+assignee: taro
+agents: [Tijereta]
 links:
   found-in: [one-advocate-command]
 ---
@@ -30,3 +32,15 @@ in the ports and `test-game/tests` in the-advocate find no call.
 ### 2026-12-05, Hornero: promoted to todo
 
 The decision's status paragraph is stale, not the decision: it is brought up to date, with the cache key per stage as the only direction left.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-15, Hornero: Taken for Tijereta
+
+The documentation batch, with Tijereta.
+
+### 2026-12-15, Tijereta: The decision's state paragraph brought up to date
+
+The book's `4ea2fd7`. Checked at the-advocate `a0e4df2f` and the ports `3169a69c`: the binaries with a `main.rs` are `advocate`, `goombario` and `fxpak` (and Ditto's `xtask`, a dev helper, not installed); the-advocate's `justfile` says so since 2026-11-28. No test of the test game, of ABL or of the ports' root starts one of them: `subprocess` there runs `ca65`, `ld65`, `ffmpeg`, `just` and a Python of their own. Goombario runs from `just lint-runtime` (the test game's `lint` recipe). Of the six tasks the paragraph lists, five are `done`; [`a-stage-s-cache-key-once-it-is-a-library`](a-stage-s-cache-key-once-it-is-a-library.md) is `todo`, and the paragraph now says the cache key is the one direction left. The decision itself is unchanged.

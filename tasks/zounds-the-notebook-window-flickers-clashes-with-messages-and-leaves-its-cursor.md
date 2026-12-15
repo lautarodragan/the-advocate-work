@@ -2,13 +2,13 @@
 name: "Zounds: the notebook window flickers, clashes with messages and leaves its cursor"
 description: "The notebook as ShowWindow: blue System frames on opening and closing, a ShowMessage over it drawn without its box or half-transparent, the selection rectangle and sometimes the text left on the map after closing, and the whole menu feels laggy"
 type: bug
-status: testing
+status: doing
 author: taro
-assignee: taro
+assignee: aguara
 agents: [Aguará]
 links:
   found-in: [zounds-the-notebook-is-a-window-of-our-own]
-  found: [zounds-a-notes-description-box-hides-its-text-on-some-maps]
+  found: [zounds-a-notes-description-box-hides-its-text-on-some-maps, a-composed-window-line-waits-two-to-four-vblanks-to-go-up]
 ---
 
 Reported by taro on 2026-12-15, playing the delivery of
@@ -47,6 +47,16 @@ pattern.
 
 The runs of identical frames in `runs.txt` measure it: e.g. 33055–33066,
 12 frames; 33091–33148, 58.
+
+## Comments
+
+### 2026-12-15, Hornero: Back to Aguará
+
+taro, in the chat, playing the delivery:
+
+> la del cuaderno de zounds mejoró mucho pero sigue teniendo algún comportamiento extraño (la ventana del ShowMessage es translúcida, y el que el selector se vea duplicado por unos cuadros sí molesta)
+
+Back to Aguará: the doubled cursor goes, and the message box over the notebook must be opaque. That box is the draft zounds-a-notes-description-box-hides-its-text-on-some-maps, which is folded into this.
 
 ## Log
 
@@ -98,3 +108,11 @@ Run on the branches (main has not moved in the three repos since 057ef0c1, 8aaad
 What no test covers: a cursor move while its two lines are being composed (holding the pad), checked by hand in the study; a list whose text is not in the screen's tiles; a MovePicture of another set's number; and the description box on map 47, now the draft zounds-a-notes-description-box-hides-its-text-on-some-maps.
 
 For taro to look at: for the few frames the old line takes, both lines show the cursor. Before, moving down showed no cursor at all for 6 frames.
+
+### 2026-12-15, Hornero: Merged
+
+Fast-forwarded main to Aguará's branches: the-advocate a0e4df2f, ports 8eaaf114, docs eabb545. Main had not moved, so her runs on that tree stand. Installed advocate and pushed. The remaining 2–4 vblank wait is now the draft a-composed-window-line-waits-two-to-four-vblanks-to-go-up.
+
+### 2026-12-15, Hornero: Back to doing
+
+taro, playing the delivery: much better, but the ShowMessage's window over the notebook is translucent, and the doubled cursor for a few frames does bother. Back to Aguará, with zounds-a-notes-description-box-hides-its-text-on-some-maps folded in.

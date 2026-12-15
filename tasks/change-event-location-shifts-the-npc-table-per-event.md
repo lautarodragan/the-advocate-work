@@ -2,9 +2,10 @@
 name: "ChangeEventLocation shifts the NPC table once per event"
 description: "Each ChangeEventLocation of an event with a graphic re-sorts its row with an mvp of the rows it passes: a page that sends eleven events away costs ~600 of the frame's 262 lines, two frames lost"
 type: refactor
-status: todo
+status: queued
 agents: [cardon]
 author: aguara
+assignee: hornero
 links:
   found-in: [abl-lazer-teeth-s-rock-lags]
 ---
@@ -42,3 +43,7 @@ Measured (380-600 lines on the tick that breaks `Light4`), and
 nothing seen changes but frames not lost. Which of the two ways (one shift
 per run, or a sorted index) is a technical choice the task makes and
 measures.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

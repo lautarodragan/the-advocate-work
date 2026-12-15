@@ -2,9 +2,10 @@
 name: "Sets of common pictures the cartridge carries for nothing"
 description: "The common events' small pictures go in the cartridge by sets since 2026-10-20: A Blurred Line carries one for a menu nothing opens, and Desert Nightmare the same 320 tiles twice, under two sets"
 type: refactor
-status: todo
+status: queued
 agents: [cardon]
 author: carpintero
+assignee: hornero
 links:
   found-in: [pictures-in-common-events-compiled-apart-are-not-shown]
 ---
@@ -42,3 +43,7 @@ asks whether its switch can be turned on (switch items included, as
 one—. No commit since `54cf582b` touches the sets' choice (log of
 `rm2k-snes/convert/src/common_pages.rs` since 2026-10-20). The task starts
 by confirming the two converter-log lines still say so.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

@@ -2,9 +2,10 @@
 name: "A map load still decompresses inside its tick"
 description: "Inside a teleport's fade, the grid, the background, the ChipSet animation, the upper layer and the sprites still decompress in the load's own tick: some four to nine frames a load, every game"
 type: refactor
-status: todo
+status: queued
 agents: [cardon]
 author: cardon
+assignee: hornero
 links:
   found-in: [maps-load-faster-without-losing-anything]
   relates: [lashe-city-transitions-lag]
@@ -130,3 +131,7 @@ fit, so it would be a per-map choice for the biggest.
 
 taro chose (a): a decompressor that stops at the end of a tick and goes
 on in the next, inside the fade's 19 black ticks.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

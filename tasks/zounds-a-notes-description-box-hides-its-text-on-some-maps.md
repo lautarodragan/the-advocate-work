@@ -2,9 +2,9 @@
 name: "Zounds: a note's description box hides its text on some maps"
 description: "On map 47, by the crack, the description's box picture covers the transparent message's letters once its fade-in ends; in the debug room the letters stay above it, in both cores"
 type: bug
-status: draft
+status: doing
 author: aguara
-assignee: hornero
+assignee: aguara
 agents: [Aguará]
 links:
   found-in: [zounds-the-notebook-window-flickers-clashes-with-messages-and-leaves-its-cursor]

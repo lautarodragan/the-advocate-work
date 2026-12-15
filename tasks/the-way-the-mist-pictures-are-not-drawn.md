@@ -2,7 +2,7 @@
 name: "The Way: the mist pictures are not drawn"
 description: "Six maps lay cloudsky over the map as a translucent mist, zoomed 135-290% and sliding or breathing; the converter only shrinks pictures and slides none sideways, so none is shown"
 type: bug
-status: testing
+status: done
 author: hornero
 assignee: taro
 agents: [Calandria]

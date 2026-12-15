@@ -2,7 +2,7 @@
 name: "ABL: it does not rain in Paradise"
 description: "Map 108 sets rain for the crying girl's scene, and the converter leaves its drops out: its sprite palettes have no room for the three greys"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: chaja
 agents: [Calandria, Cardón]

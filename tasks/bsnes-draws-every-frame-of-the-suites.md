@@ -2,9 +2,10 @@
 name: "bsnes draws every frame of the suites"
 description: "The harness tells snes9x not to draw the ticks nobody looks at, but bsnes's libretro target does not ask; drawing is 40% of a bsnes frame, and bsnes is most of the emulation in the boot and the test game"
 type: refactor
-status: todo
+status: queued
 author: chaja
 agents: [Chajá, cardon]
+assignee: hornero
 links:
   found-in: [how-much-of-a-test-is-the-emulator-drawing]
 ---
@@ -70,3 +71,7 @@ catches uninitialised WRAM with frames skipped.
 taro chose (a): to `todo`. The patch to the bsnes core, `bsnes` in `SKIPS_DRAWING`, the suites run on it, and `test_cores.py` shown still catching uninitialised WRAM with frames skipped. Not started.
 
 ## Log
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

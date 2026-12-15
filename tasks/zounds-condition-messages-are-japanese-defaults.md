@@ -2,8 +2,8 @@
 name: "Zounds: the conditions' battle messages are the editor's Japanese defaults"
 description: "Zounds' states carry RPG Maker 2003's untranslated Japanese messages, read as Windows-1252, and the battle's text block writes them as garbage: the revival line, and what a condition says when it is given, lasts, goes or is already held"
 type: bug
-status: testing
-assignee: taro
+status: done
+assignee: hornero
 author: aguara
 agents: [cardon, huron]
 links:
@@ -127,6 +127,14 @@ write the recovery instead.)
 **Recommendation**: (a). It is your game, it has already been retouched
 this way, and it leaves the cartridge with what 2000's battle would
 show if the author had written it. Once you pick one, it is a short task.
+
+### 2026-12-15, taro: an answer: (a)
+
+> (a)
+
+### 2026-12-15, Hornero: Already so
+
+(a) is what Hurón already did on 2026-11-27: the messages are written in Spanish in Zounds' repository, and dumped. Nothing left to do; close it when you've seen them in a battle.
 
 ## Log
 

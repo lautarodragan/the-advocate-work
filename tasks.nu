@@ -968,10 +968,7 @@ def filters_html [states: list, default: string] {
 # The toggle that shows only the tasks waiting for taro —the filled
 # bubble's—, in any state; its count is theirs over every task.
 def waiting_html [tasks: list] {
-  let n = $tasks | where { |t|
-    let c = $t.body | comments_of
-    $c.count > 0 and ($t.assignee | normalize) == "taro" and $c.last != "taro" and $t.status not-in [testing done cancelled]
-  } | length
+  let n = $tasks | where { |t| waits_for_taro $t ($t.body | comments_of) } | length
   $"<nav class=\"filters\" id=\"waiting-row\" aria-label=\"Waiting for you\"><button type=\"button\" id=\"waiting\" aria-pressed=\"false\"><span class=\"talk waiting\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\"><path d=\"M3 2.5h10a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 13 11.5H7.5L4.5 14v-2.5H3A1.5 1.5 0 0 1 1.5 10V4A1.5 1.5 0 0 1 3 2.5z\"/></svg></span>waiting for you<span class=\"count\">($n)</span></button></nav>"
 }
 
@@ -1028,16 +1025,26 @@ def render_body [] {
 def comments_of [] {
   let lines = $in | lines
   let at = $lines | enumerate | where item == "## Comments" | get -o 0.index
-  if $at == null { return {count: 0, last: ""} }
+  if $at == null { return {count: 0, last: "", asks: false} }
   let heads = $lines | skip ($at + 1) | take while { $in != "## Log" }
-    | parse --regex '^### \d{4}-\d{2}-\d{2}, (?<who>[^:]+):'
-  {count: ($heads | length), last: ($heads | get -o who | default [] | last | default "" | normalize)}
+    | parse --regex '^### \d{4}-\d{2}-\d{2}, (?<who>[^:]+):(?<title>.*)'
+  let last = $heads | last | default {who: "", title: ""}
+  {count: ($heads | length), last: ($last.who | normalize), asks: ($last.title | str contains "question for taro")}
+}
+
+# Whether it is taro's turn on a task: the last comment is someone
+# else's and the task is theirs and open. A task in `testing` is taro's to
+# play, not to answer —unless its last comment is still a question for
+# them (taro's, 2026-12-15)—.
+def waits_for_taro [t: record, c: record] {
+  $c.count > 0 and ($t.assignee | normalize) == "taro" and $c.last != "taro" and ($t.status not-in [testing done cancelled] or ($t.status == "testing" and $c.asks))
 }
 
 # The comments' mark on a task's summary, after its pills: a speech
 # bubble, drawn in the pills' line and colour, filled in the accent when
 # it is taro's turn —the last comment is someone else's, the task is
-# theirs and not yet to test, `testing`, or closed—. A word or a number said too much there (taro,
+# theirs and not closed, nor in `testing` unless that last comment is a
+# question for them—. A word or a number said too much there (taro,
 # 2026-11-27).
 def talk_html [c: record, waiting: bool] {
   if $c.count == 0 { return "" }
@@ -1142,7 +1149,7 @@ def task_html [index: record, shown: bool] {
   # is read; cmark-gfm escapes the `<` of what the task writes, so this
   # only guards.
   let comments = $t.body | comments_of
-  let waiting = $comments.count > 0 and ($t.assignee | normalize) == "taro" and $comments.last != "taro" and $t.status not-in [testing done cancelled]
+  let waiting = waits_for_taro $t $comments
   let talk = talk_html $comments $waiting
   let body = $t.body | body_html ($t.links | links_html $index)
     | str replace --all --regex '(?i)<(/?script)' '&lt;$1'

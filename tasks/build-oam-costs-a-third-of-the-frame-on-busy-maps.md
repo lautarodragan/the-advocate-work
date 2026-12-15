@@ -2,9 +2,10 @@
 name: "build_oam costs a third of the frame on busy maps"
 description: "With some thirty events on screen —ABL's map 11, the cones of light— building the OAM takes 83-93 of the frame's 262 lines, and whatever else the map does lands on a frame with ~60 lines spare"
 type: refactor
-status: todo
+status: queued
 agents: [cardon]
 author: aguara
+assignee: hornero
 links:
   found-in: [abl-lazer-teeth-s-rock-lags]
 ---
@@ -39,3 +40,7 @@ It is the lag taro played in
 this left over; making it cheaper changes nothing seen but frames not
 lost, towards RM2k. The task: measure a visible row's cost inside, then
 cut it.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.

@@ -2,8 +2,8 @@
 name: "data/ names its enums again"
 description: "The resolved view writes every enum as the number the binary stores, so a page's trigger reads 4 and a command 11110 in every port's data/; Ditto already has the names, and the reason for dropping them is gone"
 type: improvement
-status: testing
-assignee: taro
+status: done
+assignee: ho
 author: hornero
 agents: [Hornero, Hurón]
 ---
@@ -79,6 +79,14 @@ What to decide: whether `data/` writes enums by name.
 * (c) Leave `data/` as it is and add a lookup —`advocate codes`, or a page
   in the book with the tables—. Nothing to migrate; still not greppable by
   name.
+
+### 2026-12-15, taro: an answer: (a)
+
+> (a)
+
+### 2026-12-15, Hornero: Already so
+
+(a) is what Hurón already did on 2026-12-09: data/ writes enums by name, byte for byte the same ROMs. Nothing left to do; close it when you've looked.
 
 ## Log
 

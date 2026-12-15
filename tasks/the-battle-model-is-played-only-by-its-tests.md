@@ -3,7 +3,7 @@ name: "The battle model is played only by its own tests"
 description: "With the battle's JSON questions gone, rm2k-snes-battle's simulate.rs —the battle played with the console's rules, some 2,700 lines— and field.rs are reached only by the crate's tests; only the constants screen.rs reads are the converter's"
 type: refactor
 game: advocate
-status: todo
+status: queued
 assignee: hornero
 agents: [calandria]
 author: calandria
@@ -73,3 +73,7 @@ and the tests that also cover the converter's `attributes.rs` and
 `states.rs` retargeted, not dropped. Its net, as for that deletion: no
 dead-code warnings, the-advocate's suites, and every port's ROMs byte
 for byte equal to `main`'s. Written by Chajá for Hornero, 2026-12-08.
+
+### 2026-12-15, Hornero: Queued
+
+taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
