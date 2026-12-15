@@ -280,3 +280,7 @@ map takes it today: Tranak is the cache's and the gate is plain. A band
 past the reach that comes out of another round (fewer still animations,
 the masks, the battle box dropped) still stops the conversion, as before.
 No map does that today either.
+
+### 2026-12-15, Hornero: Merged
+
+Fast-forwarded main to Calandria's branches (the-advocate 4ff8a587, ports 8cbbbdba, docs 3733ee2). Main was already merged into them, and her suites ran on that tree. Installed advocate, pushed, and delivered.
