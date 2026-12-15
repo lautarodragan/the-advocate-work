@@ -2,13 +2,14 @@
 name: "A map load still decompresses inside its tick"
 description: "Inside a teleport's fade, the grid, the background, the ChipSet animation, the upper layer and the sprites still decompress in the load's own tick: some four to nine frames a load, every game"
 type: refactor
-status: doing
+status: testing
 agents: [cardon, Hurón]
 author: cardon
-assignee: huron
+assignee: taro
 links:
   found-in: [maps-load-faster-without-losing-anything]
   relates: [lashe-city-transitions-lag]
+  found: [the-storm-s-banner-stays-on-screen-after-it-is-erased-at-stall-260-on-bsnes, desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen]
 ---
 
 Seen by Cardón on 2026-10-18, measuring
@@ -139,3 +140,129 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Hurón
 
 Taken for Hurón.
+
+### 2026-12-15, Hurón: started
+
+Starting points: the-advocate `80dda272`, the ports `8cbbbdba`, the book
+`3733ee2`; branches `huron-loads` in the three, worktrees in
+`~/scratch/huron/loads/`.
+
+The measure, rewritten after Cardón's (his scripts are gone): every map of
+a game reached with a door fade from the one before it in the cartridge's
+order, requested as `go_to_map` does, counting hardware frames one at a time
+from the request to the frame `fade` goes back to zero; what is kept is
+**frames minus ticks**, what every tick that lasted more than a frame added.
+In snes9x, without MSU-1 tracks, Vampires Dawn with its `.msu`.
+
+First thing seen, at `80dda272`: after Desert Nightmare's boot a teleport's
+fade lasts 25 ticks, not 68 —its show transition is the cut, so the fade
+ends on the load's tick and there are no black ticks after the load to put
+anything in—. Its real doors are `EraseScreen`, `Wait`, `Teleport`,
+`ShowScreen`: the jump with the screen erased also ends on the load's tick.
+So for Desert Nightmare this task gains nothing by construction; what it
+spends there is the other two tasks' (the carried bytecode).
+
+### 2026-12-15, Hurón: first measure
+
+Measured before, at `80dda272` (snes9x, frames minus ticks per load, every
+map from the one before it in the cartridge's order):
+
+* Desert Nightmare, 189 loads: mean 19.9, max 30 (map 48). Every load 25
+  ticks: nothing black after the load. Its real doors (`doors.py`, 55 plain
+  doors walked into, `EraseScreen` … `Teleport` … `ShowScreen`): mean 21.3,
+  max 28 (map 114).
+* Vampires Dawn, 438 loads: mean 21.0, max 62 (map 225; 169 and 249 61).
+  Almost all of it in the load tick: 17.4 frames a load on average.
+
+With the decompressor polling (commit `a8926ca2` in the-advocate, branch
+`huron-loads`), Vampires Dawn: mean 15.9, max 59. The load tick went to
+2.8, but on the slowest maps one tick still lasted 20 to 33 frames. A
+profile of 224→225 on Mesen2's core (`~/scratch/huron/loads/loadprof.py`,
+profiler.py's analyser over the frames of one load) says what was left
+unpolled: the streams that travel in the `.msu` (`lz2_msu_7e`/`7f`, some
+17 frames, a decompressor of their own) and the song's samples, which
+`song_ensure` uploads whole inside the load (some 21 frames). Both get
+polled next.
+
+### 2026-12-15, Hurón: the rest polled, and measured
+
+`a50938b9`, on `huron-loads`: the `.msu` streams get polling copies of
+their two bodies (in FAR4, chosen there, so bank 1 pays 4 bytes for the
+choice instead of the 14 it paid before), and the song's samples poll
+between two blocks (`load_poll_if`, from `upload_one`).
+
+**Vampires Dawn, same method** (438 loads, snes9x with its `.msu`):
+
+| | mean | max |
+|---|---|---|
+| `80dda272` | 21.0 | 62 (map 225) |
+| `a8926ca2`, the decompressor polls | 15.9 | 59 |
+| `a50938b9`, the `.msu` and the song too | 11.9 | 58 |
+
+The load's own tick is down from 17.4 frames a load to 1.8. **Where it
+breaks now**: on the slowest maps the load is longer than the black. Map
+225's (Mesen2, `loadprof.py`) is some 49 frames —the sprites' streams from
+the `.msu`, the song's samples, some 21 of them, the grid— against 19
+black ticks; once those are spent the rest runs uncounted on the last
+black tick, then the load's tail (`tail_pump`, some 12 frames drawing the
+map's columns) and the package's settle. On 225 that leaves 31 + 13
+frames on the two last black ticks. The mean is made of: the last black
+tick 3.4 a load, its next 3.2, the tick the fade is requested on 2.7 —what
+the load before left to `package_finish`, once the fade had ended, which
+this measure charges to the next load—, the load's tick 1.8.
+
+Nothing shown changes but the length: the ticks counted are black, the
+animations' clock does not move with them, and the harness counts one
+tick a frame (`load_poll_end`).
+
+Desert Nightmare does not move with this, as said: no black after its
+loads. Draft for that:
+[`desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen`](desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen.md).
+
+### 2026-12-15, Hurón: verifying the merged tree
+
+Three more commits, found verifying: `7ab99168` clears `LOAD_POLL`,
+`LOAD_COUNTS`, `TAIL_LEN` and `TAIL_PENDING` at boot —far RAM starts with
+garbage on the console and in bsnes, and `lz2_decompress` reads
+`LOAD_POLL` on every stream—; `969649d4` moves `load_poll` after the bodies
+that call it, because ABL's `test_jumps_between_banks.py` took the bodies'
+`lda a:0, x` for a call to it when it sat at the start of `FAR4` (it costs
+nothing at run time; the reason is on the routine); `9d2c079d`: the test
+game's `test_transitions.py` asked the cut's load to end on the jump's next
+tick, and with the load's frames counted as black ticks it ends some ticks
+later: it now asks where the load starts, which is what it meant.
+
+One golden moved, in the ports (`4d616125`): Zounds' ExFont box, taken a
+fixed 240 frames after the title, catches the box's waiting arrow in the
+other half of its blink, because the case's teleport ends sooner; side by
+side in `/shared/captures/2026-12-15-loads/`.
+
+A red left as a draft:
+[`the-storm-s-banner-stays-on-screen-after-it-is-erased-at-stall-260-on-bsnes`](the-storm-s-banner-stays-on-screen-after-it-is-erased-at-stall-260-on-bsnes.md).
+With the polling, `test_storm.py`'s stall 260 on bsnes is red on every
+run; with the polling off by hand it is green, and with the polling on and
+a `Wait` of 1, 2 or 3 before the case's jump it is green too: one
+alignment of the arrival against the stalled vblanks, the family of
+`the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then`.
+
+Costs, measured on the merged tree with `just space`'s numbers: Vampires
+Dawn's bank 1 74 → 48 B (this task 10, the carried tail 10, the rest
+main's), its far RAM 235 → 172; the test game's `lint` cartridge, bank 1
+10 B left.
+
+### 2026-12-15, Hurón: verified on the merged tree, to testing
+
+Merged main again (the-advocate `2c9dfed4`, ports `0978a8ff`, docs
+`8c30dc2`) and ran, with this branch's `advocate` from `install-local`:
+`just test` (31 passed); `just lint-rust`; `just rust-test` with
+`DITTO_CORPUS` and the MS GS SoundFont, `--no-fail-fast`, green;
+`just test-game -n 6` with FluidR3 (as CI): 1740 passed, 2 red —the
+storm's bsnes-260, the draft above, and `test_retro.py::test_a_frame_nobody_looks_at_is_not_drawn[bsnes]`,
+which is main's `6a978b2c` asking for a bsnes core built with
+`cores/bsnes-frame-skip.patch`; this machine's core was not rebuilt, not
+this branch's—; `just lint-runtime` green; the ports' `just boot` 269
+passed; ABL's `just tests` 659 passed.
+
+Not covered by a test: the polling's timing itself beyond
+`test_transitions.py` and the frame counts in the log above; ABL's map 66
+was not measured.

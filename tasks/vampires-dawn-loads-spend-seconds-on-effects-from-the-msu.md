@@ -2,8 +2,8 @@
 name: "Vampires Dawn's loads spend seconds on effects from the .msu"
 description: "A door in Vampires Dawn adds 78 frames to the fade on average, up to 215: most of it uploading sound effects read from the .msu, which go up whole and do not fit in the fade's frozen ticks"
 type: refactor
-status: doing
-assignee: huron
+status: testing
+assignee: taro
 author: cardon
 agents: [cardon, Hurón]
 links:
@@ -109,6 +109,30 @@ of frames it leaves.
 
 (a): upload the `.msu`'s effects in blocks over the fade's ticks, as the ROM's go up. It goes to `todo`. Once it is done, the frames it leaves on the slowest maps are measured. If many are left, (b) or (d) comes back to you with that number.
 
+### 2026-12-15, Hurón: a question for taro
+
+**What to decide**: what to do with what is left of Vampires Dawn's
+loads, now that (a) is done. The `.msu`'s sound effects already go up block
+by block and a door's wait past the fade, so they no longer lengthen a
+load. With the load's frames counted as the fade's black ticks (the other
+task), a door adds **11.9 frames on average to RM2k's fade, up to 58** (map
+225); it was 21.0 and 62 when this was taken. What is left on the slowest
+maps is the load itself, longer than the 19 black ticks: the sprites'
+streams from the `.msu`, the song's samples (some 21 frames on map 225,
+which is
+[`the-song-a-map-turns-on-goes-up-inside-the-load`](the-song-a-map-turns-on-goes-up-inside-the-load.md)),
+and the load's tail drawing the map.
+
+**Options**:
+
+1. **Leave it**: close this task; what is left of the song is decided in
+   its own draft.
+2. **Lazy effects anyway**: (b) as it was asked, each effect the first time
+   it plays, heard late. It would not shorten a load now: the effects are
+   no longer in it.
+
+**Recommendation**: 1. The number left is the load's, not the effects'.
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked
@@ -131,3 +155,30 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Hurón
 
 Taken for Hurón.
+
+### 2026-12-15, Hurón: measured: the effects are no longer what is left
+
+Measured from the-advocate `80dda272` (the ports `8cbbbdba`), snes9x with
+the game's `.msu`, every map reached by a door fade from the one before
+it, frames minus ticks (`~/scratch/huron/loads/measure.py`): **mean 21.0,
+max 62** (map 225; 169 and 249 61), against Cardón's 78.5 and 215.
+
+**(a) was already there when this was taken.** Since this task was
+written, `se_msu_chunk` (`runtime/msu_effects.s`) uploads the `.msu`'s
+sound effects block by block from the timed pump, the way the ROM's go,
+and a teleport's effects wait past the fade (`upload_placed`, `PKG_LAZY`);
+`whole_ones` now takes only the music's samples that go whole. In a
+Mesen2 profile of 224→225 (`loadprof.py`, profiler.py's analyser over the
+frames of one load) the effects go up in `se_msu_chunk` inside the pump's
+idle end, spread over the fade, and do not lengthen a tick.
+
+What lengthened the loads was the load itself, and that is the other
+task's: with
+[`a-map-load-still-decompresses-inside-its-tick`](a-map-load-still-decompresses-inside-its-tick.md)
+(`a8926ca2`, `a50938b9` on `huron-loads`) the mean is **11.9, max 58**.
+**What is left on the slowest maps is not effects**: map 225's load is
+some 49 frames —the sprites' streams read from the `.msu`, the song's
+samples, some 21, the grid— against 19 black ticks, then the load's tail
+drawing the map (some 12) and the package's settle. On 225: 31 and 13
+frames on the two last black ticks. (b) and (d) were about effects, so
+they no longer answer this; the question goes to taro with that number.

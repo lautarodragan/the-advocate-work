@@ -2,12 +2,13 @@
 name: "A door that shows the screen after its jump still carries the map's bytecode"
 description: "Desert Nightmare's doors are EraseScreen, a sound, Wait, Teleport, ShowScreen: the page goes on after the jump, so the whole bytecode of the map left is still decompressed on every door"
 type: refactor
-status: doing
+status: testing
 agents: [cardon, Hurón]
 author: cardon
-assignee: huron
+assignee: taro
 links:
   found-in: [a-door-decompresses-the-whole-bytecode-of-the-map-it-leaves]
+  found: [desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen]
 ---
 
 Seen by Cardón on 2026-11-28, with the-advocate `cardon-doors` (`7a4faa29`,
@@ -72,3 +73,73 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-15, Hornero: Taken for Hurón
 
 Taken for Hurón.
+
+### 2026-12-15, Hurón: done, and measured
+
+Done in the-advocate `2fe65e74`, branch `huron-loads` (on top of the
+loads' polling, `a8926ca2` and `a50938b9`). `OP_TELEPORT` and
+`OP_TELEPORT_FACING` carry a last operand, the tail: the bytes after the
+jump up to and with the page's `OP_DONE`, when they are a straight run of
+opcodes that read nothing of the page but their own operands (switches,
+variables, waits, tints, flashes, shakes, routes, boxes, sounds, music,
+pictures, transitions, the screen, panoramas, weather, `CallEvent`…), at
+most `TAIL_MAX`; 0 otherwise (`teleport_tails` in rm2k-snes-events).
+`op_teleport` notes it; `code_carry_before` copies those bytes aside if
+the foreground page is still the one noted and at the bottom of the call
+stack (`tail_take`); `code_carry_after` puts them back where the whole
+stream would have landed and skips the decompression (`tail_put`).
+`CARRY_MAP` keeps its meaning: the menu, a battle, a loaded save or a
+panorama swap decompress the whole stream again, the same bytes in the
+same places.
+
+Costs: bank 0 4 bytes (the `jsl` in `op_teleport`), bank 1 10, far RAM 55
+(the buffer, 48), a byte more per `Teleport`.
+
+**Measured, Desert Nightmare's real doors** (`doors.py`: 55 plain doors
+walked into, frames minus ticks from the first step to control on the
+other map, snes9x): before mean 21.3, max 28 (map 114's door 3); after mean
+20.5, max 27. The tail is carried —after each door `TAIL_BUF` holds
+`ShowScreen` and `OP_DONE`—, so what this task removes is real but small:
+the map's bytecode was about one frame of those doors. **Where Desert
+Nightmare's doors break**: the load itself, with the screen erased, which
+is mostly the grid, the panorama and the sprites (a Mesen2 profile of a
+load: 12.7 frames, 12 of them `lz2_grid` and `pano_unpack`). With the
+screen erased by the event there are no black ticks after the load to put
+them in, so the other task's polling does not reach them either. That is
+the draft
+[`desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen`](desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen.md).
+
+Tests: the compiler's `a_jump_s_tail_is_the_straight_run_that_ends_its_page`
+(a door's tail, two jumps, a run too long, one that fits) and the
+converter's `the_carried_tail_s_cap_is_the_runtime_s` (seen red: it read
+the comment with the number); in the test game, `test_carried_tail.py`,
+the parlour's porter, whose page jumps and then calls a common: on the back
+room its `Teleport` is not in `CODE_CARRY`, and the page still goes on.
+
+### 2026-12-15, Hurón: A Blurred Line's doors
+
+**A Blurred Line**, the same `doors.py` over 66 plain doors of its
+`release` (snes9x, without tracks), before with the loads' polling alone
+(`a8926ca2`) and after with this task on top (`2fe65e74`, which also has
+`a50938b9`, the song's samples polled): mean 10.4 → 9.9, max 59 → 59 (map
+69's door 2, which carries nothing). Only three of those doors go on after
+their jump, all with a `TintScreen`:
+
+| door | before | after |
+|---|---|---|
+| map 154, event 1 (`Teleport`, `TintScreen`) | 28 | 22 |
+| map 156, event 1 (`Teleport`, `TintScreen`) | 28 | 19 |
+| map 278, event 7 (`TintScreen`, `Teleport`, `TintScreen`) | 1 | 1 |
+
+The first two carried ABL's bytecode whole, and now carry the tint and
+its wait (`TAIL_BUF` holds `OP_TINT` and what follows it); the third's
+load already fit in the fade's black. The `PlayBGM` door, map 121's event
+7, carries nothing —its `PlayBGM` is before the jump—: its 54 → 51 is the
+song polled, not this task, and so are the doors that moved without
+carrying anything (129: 48 → 44, 261: 18 → 13, 289: 32 → 24).
+
+### 2026-12-15, Hurón: to testing
+
+Verified with the loads' task on the merged tree; what was run, in its
+log. `7ab99168` clears `TAIL_LEN` and `TAIL_PENDING` at boot, which
+`tail_put` reads on the first load.
