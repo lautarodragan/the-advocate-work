@@ -3,9 +3,9 @@ name: "The storm's banner stays on screen after it is erased, at stall 260 on bs
 description: "test_storm.py's stall 260 on bsnes: with one arrival timing the banner and its colours stay drawn after BAND_KIND goes to none, for good; red on every run with the loads' polling, green with a Wait before the case's jump"
 type: bug
 game: test-game
-status: doing
+status: testing
 author: huron
-assignee: huron
+assignee: taro
 agents: [Hurón]
 links:
   found-in: [a-map-load-still-decompresses-inside-its-tick]
@@ -52,3 +52,48 @@ Promoted by Hornero: reproduced on every run with its case and its stall, bsnes-
 ### 2026-12-15, hornero: Taken by Hurón
 
 Given to Hurón, who found it, on top of the-advocate's local main (huron-loads merged with the three batches, aea9b284): the merged tree's chain is green but for this case. Its fix is what lets huron-loads be pushed.
+
+### 2026-12-15, Hurón: the cause, and the fix on huron-storm
+
+**The cause.** Not memory read before written: red with `bsnes_entropy`
+at None too. With a box up, the band's leaving happens in
+`band_with_window`, which `flush_video` runs after the arrow and the box's
+typing. With the vblank filled to line 260 that point falls on line 1 or
+2 every frame (a temporary probe of `vblank_probe` at the gate, not
+committed), so the window's tables, built again only "while the vblank
+lasts, or the next one", were never built (`BAND_MSG` stuck at 1 from the
+erase on), and `band_hide`'s write of palette 0 and the ink landed on the
+screen's lines, which bsnes does not take: the banner stayed, and the
+box's text in the band's ink. The loads' polling only moved the arrival;
+before it the erase came on a frame that still fit.
+
+**The fix** (the-advocate `dc2d6352`, branch `huron-storm` from main
+`aea9b284`): `band_msg_tables`, from `flush_video` first thing with a
+window up, does the band's hide (`BP_HIDE`: palette 0, channel 5 given
+back) and the tables' rebuild there, where a window's opening asks for its
+own. With the rebuild alone the banner went and the ink stayed wrong (108
+pixels of text); both are needed. 4 bytes in bank 0 (the `jsl`), the
+rest in `FAR4`.
+
+**Not covered**: a band taken off by a pick or by a window it cannot
+share (`lose` in `band_with_window`) still leaves late, and
+`band_vblank`'s tables with no box have the same "next one"; no test
+fills a vblank for those.
+
+**The older task**
+([`the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then`](the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then.md)),
+stall 258: not the same cause. That one was channel 5's address
+rewritten across the HDMA's line-0 read while the band was up, fixed by
+Tijereta in `face_channel`; this one is the band leaving. Its stalls (258
+and the rest) stay green with this fix: `test_storm.py -k bsnes` 10 runs
+in a row, 50 of 50.
+
+### 2026-12-15, Hurón: verified, to testing
+
+On `huron-storm` at `dc2d6352` (main `aea9b284` has not moved), with its
+`advocate` from `install-local`: `just test-game -n 6` with FluidR3, both
+cores: 1742 passed, 55 skipped, 1 xfailed, none red; `just lint` green
+(the `lint` cartridge's bank 1 still 10 B: this touches bank 0 and FAR4);
+`just test` 31 passed; the ports' `just boot` 269 passed; ABL's `just
+tests` 659 passed. No golden moved. The ports need no branch: nothing
+of theirs changed.
