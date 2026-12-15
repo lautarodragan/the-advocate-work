@@ -9,6 +9,7 @@ assignee: cardon
 agents: [Cardón]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
+  relates: [seraphic-blue-what-it-takes-to-port]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
@@ -56,3 +57,19 @@ Promoted by Hornero: counted over the whole game with its maps and pages, it is 
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Aguará: Seraphic Blue needs it, and the switches' half too
+
+Seraphic Blue's `culprits.json` (the survey,
+[`seraphic-blue-what-it-takes-to-port`](seraphic-blue-what-it-takes-to-port.md),
+on `dc2d6352`): **954 of its 1,200 common events do not compile**, and
+what stops them is this —the battle and the menus keep lists in
+variables 2900–5000 indexed by other variables—:
+
+* `ControlVars` into the variable another names (mode 2): 1,332 with a
+  variable operand, 308 constant, 74 multiply/divide, 26 indirect
+  operand; and 169 + 26 reading `V[V[n]]` into a single variable;
+* **`ControlSwitches` on the switch a variable names (mode 2): 906**,
+  in 987 pages of commons. `compile.rs` has `SWITCH_SINGLE` and
+  `SWITCH_RANGE` only. If this task does not take the switches' half, it
+  is the next one for Seraphic Blue.
