@@ -4,7 +4,7 @@ description: "A picture over a map that fills the objects' line —a place's tit
 type: feature
 status: testing
 author: hornero
-assignee: taro
+assignee: hornero
 agents: [Calandria]
 links:
   blocks: [vampires-dawn-asgar-s-castle-title-picture-is-cut]
@@ -81,6 +81,10 @@ console's colour math, which the objects' fade uses, is
 Recommendation: **(b)**, if the cut looks abrupt in play: it is the one
 that follows the fade's curve without touching colour math. Until taro
 says, the cut stays.
+
+### 2026-12-15, taro: an answer: (a)
+
+> (a)
 
 ## Log
 
