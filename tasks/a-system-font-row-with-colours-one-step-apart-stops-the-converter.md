@@ -1,0 +1,33 @@
+---
+name: "A System font row with colours one step apart stops the converter"
+description: "Alter Aila's two Systems have font rows whose pixels differ by one 15-bit step —(159,159,158) beside (160,158,160)—, invisible; `ink_colors` asks for a single colour per row and stops the whole game"
+type: bug
+game: alter-aila
+status: draft
+author: calandria
+links:
+  found-in: [alter-aila-what-it-takes-to-port]
+  relates: [a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette]
+---
+
+Seen by Calandria on 2026-12-15, measuring Alter Aila
+([`alter-aila-what-it-takes-to-port`](alter-aila-what-it-takes-to-port.md)),
+with the-advocate `dc2d6352` and the ports `814eebb4`.
+
+**What happens**: `advocate build` stops at the System, before any map, with
+
+    rm2k-snes-screens: row 6 of System colour 0 has 3 distinct colours; the cartridge paints a row with a single one
+
+`ink_colors` in `rm2k-snes/screens/src/items.rs` takes each row of a font
+colour's 16x16 cell as one colour, because the cartridge paints a row with
+one index. Alter Aila's `System01` and `System01(2)` —it switches between
+them 662 times— break that in colours 0, 8 and 11 by a hair: colour 0's
+row 10 of the cell is (159,159,158) eight times, (160,158,160) four and
+(158,160,160) four; rows of 8 and 11 mix (88,87,88) with (91,91,91). At 15
+bits that is one step, not something anyone sees; RPG_RT draws it as is.
+
+**To reproduce**: import the game (`~/juegos/alter-aila.rar`, unpacked) into
+a project with a neutral `advocate.toml` and `just build`. In the survey a
+crutch got past it: each row of each font colour took its most common
+palette index (`~/scratch/calandria/alter-aila/scripts/flatten_ink.py`, 62
+pixels per System).

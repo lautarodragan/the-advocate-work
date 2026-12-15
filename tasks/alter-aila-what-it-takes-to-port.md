@@ -9,6 +9,7 @@ agents: [Hornero, Calandria]
 assignee: calandria
 links:
   relates: [lisa-the-first-what-it-takes-to-port]
+  found: [a-system-font-row-with-colours-one-step-apart-stops-the-converter, a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette, alter-aila-heaven-and-heaven-kingdom-do-not-fit-vram, troop-pages-on-an-actor-s-command-never-run]
 ---
 
 taro uploaded Alter Aila on 2026-12-15, after Ib, Unterwegs in Düsterburg
@@ -70,3 +71,14 @@ Read from `db/battlecommands.json`, `actors.json`, `classes.json` and `troops.js
 * **Numbers**: 30 enemies over 9,999 HP or 16-bit experience, up to 99,999 HP and 300,000 experience; levels 1–99 (`final_level` 99), starting at 10–40.
 
 **What the engine's battle does with it** (the-advocate `dc2d6352`, `trigger` in `rm2k-snes/events/src/troops.rs`): a page conditioned on `command_actor` "never runs here, and is left out" —the 2000 battle has no actor commands—, so **the 1,418 ability pages are all lost, and with them every actor's ability**; the command window is the 2000 battle's five with the 2003 names by type, so the attack-type abilities fall back to a plain attack and the special ones are not offered. The engine fights in turns, front view, so the side-view battlers and the ATB go. The rest of the troop pages (turn, HP, switch) are 2000 conditions the engine looks at, and their commands are the next question: how many compile is the build's `culprits.json`.
+
+### 2026-12-15, calandria: What stops the build, in order
+
+`just build` in `alter-aila/` of the ports worktree, with the-advocate `dc2d6352` installed globally; each stop left out or crutched in a copy and built again (`scripts/exclude_loop.py`, the stops in `stops.txt`, both in `~/scratch/calandria/alter-aila/`). About 6 to 9 minutes a build. Every crutch is in the scratch copy of the game and in the worktree's `data/`, never in the `.rar`:
+
+1. **Map 226 "Heaven"** (280x200 cells, a panorama): "this map can't carry a message window: it spends 859 background tiles, 795 sprite tiles and 222 upper tiles". Left out.
+2. **Map 228**: "there is no layout for a panorama in mode 1 that holds 245 background tiles, 252 sprite tiles, 272 upper tiles and 750 panorama tiles". Left out. Every other map converts alone.
+3. **The System's ink**: "row 6 of System colour 0 has 3 distinct colours; the cartridge paints a row with a single one". `System01` and `System01(2)` (the game switches between them 662 times) have font rows with colours one 15-bit step apart —(159,159,158) beside (160,158,160)—, invisible, in colours 0, 8 and 11. Crutch: each row takes its most common index (`scripts/flatten_ink.py`, 62 pixels a System).
+4. **The menu's text**: "the text of the slots and the menu uses 19 colours and 4bpp fits 15". The font colours are 12-row gradients with up to 9 distinct colours each —white has 9, the system blue 8—. Crutch: each odd row takes the colour of the row above (`scripts/pair_ink.py`).
+5. **`[battle] fallback_backdrop`**: Book of Three's `plains4` is not the game's; set to `BG-AvalonLeftPath`, the battle test's.
+6. **The pictures' table**: "rm2k-snes-mapdata: map 173: the pictures' table passes 64 KB". Not a map's fault: every message of the game is a transparent window over two pictures, `MsgBoxFrame` and `MsgBoxBack` (plus `Pic-Msg<colour>` portraits), on almost every map, and `picture_tables` writes each map's objects and colours again. Being looked at in the tools: see the next entry.
