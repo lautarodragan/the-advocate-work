@@ -151,3 +151,7 @@ The troop pages' "trigger the ROM cannot look at" is already
   build` clean.
 
 Nothing to install when merging.
+
+### 2026-12-15, hornero: Merged the survey
+
+Merged Mulita's survey: the tasks and its research page in the book (docs). The ports branch mulita-lisa stays unmerged, as a measurement: lisa-the-first/ would make just boot ask for a game the repo does not have until taro decides to port it.

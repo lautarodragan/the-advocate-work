@@ -2,7 +2,7 @@
 name: "A brightening tint lifts the black where the map draws nothing"
 description: "A TintScreen that raises a channel above 100 also tints the console's backdrop, so the black around a room turns that colour, where RPG_RT leaves it black: LISA: The First's first room sits in navy instead of black"
 type: bug
-status: draft
+status: todo
 author: mulita
 game: lisa-the-first
 links:
@@ -39,3 +39,9 @@ ports with `GAME_DIR` at the game unpacked (`~/juegos/lisa.rar`), new game
 from the title, and a capture once the player has control (tick 30 of the
 boot test's clock); the original, `Lisa.exe NormalPlay ShowTitle Window`
 under Wine, new game.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: seen in LISA against RPG_RT under Wine and EasyRPG's source, the fix is doing what RPG_RT does, and it changes what is seen only towards it. Engine-wide, so it holds whether or not LISA is ported (Zounds levels up too).

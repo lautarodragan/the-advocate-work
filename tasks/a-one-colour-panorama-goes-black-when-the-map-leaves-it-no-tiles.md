@@ -2,7 +2,7 @@
 name: "A one-colour panorama goes black when the map leaves it no tiles"
 description: "A panorama of a single flat colour is dropped to black when the map's own tiles leave no room in VRAM, though it needs no tile at all: LISA: The First's map 32, Bile, loses its red sky"
 type: bug
-status: draft
+status: todo
 author: mulita
 game: lisa-the-first
 links:
@@ -37,3 +37,9 @@ one each).
 ports with `GAME_DIR` at the game unpacked (`~/juegos/lisa.rar`), and the
 lines above in `build/release/converter.log`; the capture, a jump to map
 32 at (1, 58).
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: seen in LISA against RPG_RT under Wine and EasyRPG's source, the fix is doing what RPG_RT does, and it changes what is seen only towards it. Engine-wide, so it holds whether or not LISA is ported (Zounds levels up too).
