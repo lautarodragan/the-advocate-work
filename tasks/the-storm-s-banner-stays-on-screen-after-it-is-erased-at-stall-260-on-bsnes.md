@@ -51,4 +51,4 @@ Promoted by Hornero: reproduced on every run with its case and its stall, bsnes-
 
 ### 2026-12-15, hornero: Taken by Hurón
 
-Given to Hurón, who found it, on top of the-advocate's local main (huron-loads merged with the three batches, 41fa…): the merged tree's chain is green but for this case. Its fix is what lets huron-loads be pushed.
+Given to Hurón, who found it, on top of the-advocate's local main (huron-loads merged with the three batches, aea9b284): the merged tree's chain is green but for this case. Its fix is what lets huron-loads be pushed.
