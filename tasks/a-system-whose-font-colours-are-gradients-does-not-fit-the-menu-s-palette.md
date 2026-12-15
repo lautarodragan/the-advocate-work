@@ -5,6 +5,7 @@ type: bug
 game: alter-aila
 status: draft
 author: calandria
+assignee: taro
 links:
   found-in: [alter-aila-what-it-takes-to-port]
   relates: [a-system-font-row-with-colours-one-step-apart-stops-the-converter]
@@ -33,3 +34,15 @@ gave each odd row of every font colour the colour of the row above
 half the steps, which nobody has looked at on a screen.
 
 **To reproduce**: as the other draft, with its crutch applied.
+
+## Comments
+
+### 2026-12-15, calandria: a question for taro
+
+Which colours of the font's gradient are lost changes every text on screen, so it is yours:
+
+1. **Adeleine chooses**: the stage that already decides the maps' colours picks, per game, which steps of the font's gradients merge until the menu fits, and leaves the choice as an image in `build/<cartridge>/adeleine/` to look at.
+2. **Halve the steps**: what the survey's crutch did, each odd row takes the row above; simple and the same for every game, but nobody has looked at it on a screen.
+3. **Wait**: keep it a draft until you decide to port Alter Aila; no other game has hit it.
+
+My recommendation: 3, and 1 if the game gets ported.

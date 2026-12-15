@@ -8,7 +8,7 @@ author: calandria
 assignee: taro
 links:
   found-in: [alter-aila-what-it-takes-to-port]
-  relates: [a-2003-actor-s-command-window-is-the-2000-one]
+  relates: [a-2003-actor-s-command-window-is-the-2000-one, troop-pages-that-read-an-enemy-s-parameters-do-not-compile]
 ---
 
 Seen by Calandria on 2026-12-15, measuring Alter Aila
