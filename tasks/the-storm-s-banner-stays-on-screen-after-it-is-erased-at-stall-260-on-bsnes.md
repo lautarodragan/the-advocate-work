@@ -3,7 +3,7 @@ name: "The storm's banner stays on screen after it is erased, at stall 260 on bs
 description: "test_storm.py's stall 260 on bsnes: with one arrival timing the banner and its colours stay drawn after BAND_KIND goes to none, for good; red on every run with the loads' polling, green with a Wait before the case's jump"
 type: bug
 game: test-game
-status: draft
+status: todo
 author: huron
 links:
   found-in: [a-map-load-still-decompresses-inside-its-tick]
@@ -40,3 +40,9 @@ so likely memory read before it is written.
 
 **To reproduce**: `just test-game -k "test_storm and bsnes-260"` on
 `huron-loads`.
+
+## Log
+
+### 2026-12-15, hornero: Promoted to todo
+
+Promoted by Hornero: reproduced on every run with its case and its stall, bsnes-only so most likely memory read before it is written, and the fix is the banner going away as RM2k does; nothing to choose. It blocks pushing huron-loads: that branch turns it red in CI.

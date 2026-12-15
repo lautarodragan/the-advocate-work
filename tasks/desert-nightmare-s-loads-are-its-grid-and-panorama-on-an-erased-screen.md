@@ -5,6 +5,7 @@ type: refactor
 game: desert-nightmare
 status: draft
 author: huron
+assignee: taro
 links:
   found-in: [a-door-that-shows-the-screen-after-its-jump-still-carries-the-maps-bytecode, a-map-load-still-decompresses-inside-its-tick]
 ---
@@ -34,3 +35,14 @@ streams, the panorama's tiles, the sprites.
 `~/scratch/huron/loads/doors.py` (or any plain door of the game), counting
 hardware frames from the first step into the door to control on the other
 map, minus the ticks.
+
+## Comments
+
+### 2026-12-15, hornero: a question for taro
+
+Hurón's measurement leaves Desert Nightmare's doors with about 20 frames (a third of a second) of black more than RM2k, and none of it can hide in a fade: its doors erase the screen themselves. What is left is the load's own speed, mostly the grid's stream and the panorama's tiles (12 of 12.7 frames of a load).
+
+1. **Speed up the load**: a task to make the grid's stream and the panorama's unpacking faster, measured on DN's doors. It helps every game, but it is work on the decompressors with no promise of how much it gains.
+2. **Leave it as it is**: close this draft; a third of a second of black at a door that is already black.
+
+I recommend 2 for now: it is felt little, and the decompressors have more pressing uses for an agent's time; it can come back if playing DN makes the doors feel slow.
