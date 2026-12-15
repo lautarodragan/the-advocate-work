@@ -2,7 +2,7 @@
 name: "Zounds: the notebook is a window of our own"
 description: "Zounds' notebook (common events 29, 30, 41), made of pictures that fit beside no map, becomes a full-screen window with its options, drawn with a System graphic made by hand from its own background"
 type: feature
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Aguará]
 assignee: taro

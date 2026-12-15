@@ -2,7 +2,7 @@
 name: "A picture too wide for the objects shows as a band of BG2"
 description: "A picture over a map that fills the objects' line —a place's title, Vampires Dawn's ASGAR'S CASTLE— is drawn as a band of BG2 switched by HDMA, as the message window is, and the converter decides per picture which way each one goes"
 type: feature
-status: testing
+status: done
 author: hornero
 assignee: hornero
 agents: [Calandria]
