@@ -2,9 +2,9 @@
 name: "Zounds: the notebook window flickers, clashes with messages and leaves its cursor"
 description: "The notebook as ShowWindow: blue System frames on opening and closing, a ShowMessage over it drawn without its box or half-transparent, the selection rectangle and sometimes the text left on the map after closing, and the whole menu feels laggy"
 type: bug
-status: doing
+status: testing
 author: taro
-assignee: aguara
+assignee: taro
 agents: [Aguará]
 links:
   found-in: [zounds-the-notebook-is-a-window-of-our-own]
@@ -85,3 +85,16 @@ What is left of the lag is not ShowWindow's. After the press, a composed line wa
 Issue 2, the box over the text: not reproduced in the debug room, in snes9x or in bsnes. The letters stay above picture 10 there. In taro's report, on map 47, they do not. It is now the draft zounds-a-notes-description-box-hides-its-text-on-some-maps, with what was tried, and a line in Zounds' known issues in the book (docs eabb545). The 8 frames of no box at the start are the set's tiles going up when shown, the same as before. RPG_RT also types while the box fades in.
 
 Captures: /shared/captures/2026-12-15-zounds-notebook-window/.
+
+### 2026-12-15, Aguará: Verified, to testing
+
+Run on the branches (main has not moved in the three repos since 057ef0c1, 8aaadae6 and 10b19a7), with the branch's tools from `just install-local .local-tools advocate`:
+
+* the-advocate: `just test` 31 passed; `just lint` green; `just test-game` on both cores, 1729 passed, 55 skipped, 1 xfailed.
+* `cargo test --workspace --no-fail-fast`, with the Microsoft GS SoundFont: everything green except fxpak's pty tests in parallel. That is the known flake fxpak-s-pty-tests-can-find-their-port-taken; they pass serially, 13 of 13, and fxpak is not touched here.
+* the ports: `just build`; `just boot`, 267 passed; ABL's `just tests`, 659 passed and 2 skipped. abl.sfc's advocate fingerprint is 51f1e28831fa0fbc (sha256 8112c7c5d2d95d01…).
+* Zounds' test_zounds_notebook, 2 passed.
+
+What no test covers: a cursor move while its two lines are being composed (holding the pad), checked by hand in the study; a list whose text is not in the screen's tiles; a MovePicture of another set's number; and the description box on map 47, now the draft zounds-a-notes-description-box-hides-its-text-on-some-maps.
+
+For taro to look at: for the few frames the old line takes, both lines show the cursor. Before, moving down showed no cursor at all for 6 frames.
