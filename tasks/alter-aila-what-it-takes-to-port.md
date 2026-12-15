@@ -37,3 +37,36 @@ the other RM2003 game measured today.
 ### 2026-12-15, hornero: Taken by Calandria
 
 Given to Calandria to measure, in scratch and on a branch of the ports; nothing of it goes to main until taro decides to port it. Cardón (Ib), Chajá (Düsterburg) and Mulita (LISA) measure at the same time.
+
+### 2026-12-15, calandria: The patched RPG_RT.exe is only a new boot logo
+
+Read from the two executables in `~/scratch/calandria/alter-aila/game/`, unpacked from the `.rar`:
+
+* Both are RPG Maker 2003's runtime, `FileVersion 1.0.6.0` in their version resource. The sections are the same size and **the code, the data, the imports and the relocations are byte for byte equal**: of the 36,901 bytes that differ, 36,895 are in `.rsrc` and 6 in the PE header (the resource directory's size and the checksum).
+* In `.rsrc` a single resource differs: `XYZ/LOGO1`, the 320x240 picture RPG_RT shows before the title, 14,946 bytes in the `.bak` and 15,364 in the patched one. Decoded (XYZ, 256 colours), both are a "Warning" disclaimer by the author, Ming Hin Tam: the `.bak`'s says "9TH LIFE is copyrighted 2006", his earlier game; the patched one, "ALTER A.I.L.A. is copyrighted 2007". The rest of the text is the same. Both, side by side, in `~/scratch/calandria/alter-aila/exe/logos.png`.
+* So it is **no known patch** —not DynRPG, not the Ineluki key or MP3 patches, not a version update, not a custom battle system—: a resource editor swapped the splash screen. Nothing in the events uses it, and no event command or file of the game depends on the executable. The EXFONT resource is the same in both.
+
+What the port would do with it: nothing, or show the disclaimer as an image before the title; the tools do not read executables.
+
+### 2026-12-15, calandria: What there is: a census of the data
+
+Imported with `advocate import` (the-advocate `dc2d6352` installed globally) into `alter-aila/data/` of the ports worktree `~/scratch/calandria/alter-aila/ports` (branch `calandria-alter-aila`, from `814eebb4`): 1,245 files, without an error. The images are all PNG —no XYZ—, so nothing had to be converted to read it. `ldb_id` 2003; `FullPackageFlag=1`: it ships everything and asks for no RTP. The script that counts is `~/scratch/calandria/alter-aila/scripts/census.py`; its output, `census.txt` beside it.
+
+* **302 maps**, all in the tree; the start is map 1 "Start", an autostart page that sets up the twelve colour-named actors and the chapter state, then teleports to the prologue. 45 actors (12 playable, the rest save-file "chapter" slots and monsters' names), 90 classes, 210 enemies (127 used), 180 troops (109 with members), 92 common events with code.
+* **220,606 commands** in 6,375 pages with code: 4,515 map pages, 92 common events, **1,768 troop pages**. The troops are most of the game's code: 51,099 of its 55,150 `ControlVars`, all 21,267 `ConditionalBranch_B`, 9,084 `ChangeCondition`, 6,744 `ChangeSP`, 6,092 `ChangeMonsterHP`, 7,377 `ShowBattleAnimation_B`, 2,114 `CallCommonEvent`.
+* **RPG Maker 2003-only commands**: `CallCommonEvent` 2,114 (all in troops; 1,637 to common 14 "After Command Check"), `ChangeClass` 283 (common events 80–87 "<colour> Weapon Check": a class is a weapon), `ChangeBattleCommands` 108 (the same common events). No `ForceFlee`, `EnableCombo`, `ToggleAtbMode`, `OpenLoadMenu` or `ExitGame`.
+* **Messages**: 17,016 lines, 10,112 with an escape: `\c` 15,703, `\v` 4,929, `\.` 4,170, `\s` 3,688, `\<`/`\>` 3,651 each, `\n` 3,154, `\|` 1,396, `\^` 139. `ChangeFaceGraphic` 1,693.
+* **Map battles are events**: 1,276 `EnemyEncounter`, with `VictoryHandler` 1,135, `EscapeHandler` 1,118, `DefeatHandler` 23; 1,230 `EraseEvent`; `EraseScreen` 1,558 and `ShowScreen` 1,193; 1,170 `ShowPicture`; 662 `ChangeSystemGraphics` between `System01` and `System01(2)`.
+
+### 2026-12-15, calandria: The battle is a battle system of its own, written in troop pages
+
+Read from `db/battlecommands.json`, `actors.json`, `classes.json` and `troops.json` (scripts `actors.py`, `battle.py` and `troop.py` in `~/scratch/calandria/alter-aila/scripts/`), and seen in RPG_RT 1.06 under Wine with `RPG_RT.exe BattleTest ShowTitle Window 3 0 0 1` (troop 3, three Drones): captures `bt-*.png` and `sheet-bt*.png` in `~/scratch/calandria/alter-aila/caps/`.
+
+* **The layout**: ATB with gauges (`battle_type: gauge`), side view, small command window, automatic placement. Each of the twelve actors has a battler animation set of its own (the side-view sprites in `Battle2/` and the battler sets) and its face in the status window, beside two gauges per actor.
+* **Each actor has one command of its own**: Attack, *<its ability>*, Inventory, Guard, Escape —Blue "Analyze", Green "First Aid", Indigo "SiphonShot", Yellow "Sharpshot", Violet "Trick Shot", Red "Exploder", Orange "Hijack", White "Disablize", Black "P.Kinesis", Gray "HealFactor", Silver "P.K Synth.", Gold "Charge Up"—. Seven of them are of type `attack`, five `special`, one `subskill` (P.Kinesis, with 4 skills per Black class). 19 named commands in all.
+* **What each ability does is not in the database: it is a troop page.** 1,418 of the 1,839 troop pages (77%) are conditioned on `command_actor` —an actor used a command—, and every one of the 109 troops with members carries the same 13 of them, one per actor and ability (`(actor, command)` = (1,5) Analyze, (2,6) First Aid, … (12,17) and (12,18)), copied 109 times. Each page reads the target's numbers into variables, branches on them, shows the analysis or the heal, `ChangeMonsterHP` and `ChangeCondition` by formula, and calls common event 14 "After Command Check". 225 more pages are on turns —an MP regeneration on every turn, a "dodge" flash—, 69 on an enemy's HP, 42 on a switch, 71 without a condition.
+* **Every troop has a placeholder enemy** first: enemy 1, nameless, `Monst-Blank`, 10 HP, no actions; the real enemies come in hidden and are shown by `ShowHiddenMonster` (744).
+* **Classes are weapons**: 90 classes named after weapons per colour ("Rifle", "EX Shotgun"…), and the "<colour> Weapon Check" common events swap class and battle commands (`ChangeClass` 283, `ChangeBattleCommands` 108) by what is equipped.
+* **Numbers**: 30 enemies over 9,999 HP or 16-bit experience, up to 99,999 HP and 300,000 experience; levels 1–99 (`final_level` 99), starting at 10–40.
+
+**What the engine's battle does with it** (the-advocate `dc2d6352`, `trigger` in `rm2k-snes/events/src/troops.rs`): a page conditioned on `command_actor` "never runs here, and is left out" —the 2000 battle has no actor commands—, so **the 1,418 ability pages are all lost, and with them every actor's ability**; the command window is the 2000 battle's five with the 2003 names by type, so the attack-type abilities fall back to a plain attack and the special ones are not offered. The engine fights in turns, front view, so the side-view battlers and the ATB go. The rest of the troop pages (turn, HP, switch) are 2000 conditions the engine looks at, and their commands are the next question: how many compile is the build's `culprits.json`.
