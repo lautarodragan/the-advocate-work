@@ -1,14 +1,15 @@
 ---
-name: "Tranak's, Shannar's and the ice forest's titles are still not shown"
-description: "After the titles went in alone and borrowed the cache's slots, three of Vampires Dawn's titles still stay out: Tranak's tiles land past BG2's reach, Shannar and the ice forest have no background palette left for a band"
+name: "Tranak's title is still not shown"
+description: "Tranak's title tiles land past BG2's reach in its +above layout; placed first in the sprite bank they fit. Shannar and the ice forest went to their own task"
 type: bug
 game: vampires-dawn
-status: draft
-assignee: taro
+status: doing
+assignee: calandria
 author: calandria
 agents: [Calandria]
 links:
   found-in: [a-title-the-vram-cannot-hold-is-not-drawn]
+  relates: [vampires-dawn-shannar-s-and-the-ice-forest-s-titles-have-no-palette]
 ---
 
 Found by Calandria on 2026-12-09, doing
@@ -125,9 +126,23 @@ The options are still the same:
 
 I recommend 1 for Tranak. Shannar and the ice forest can wait for a separate answer.
 
+### 2026-12-15, Hornero: Queued: Tranak alone
+
+> Genial! Encolemos lo de tranak entonces.  Los otros dos mapas los dejamos en otra tarea, porque ninguna opción es buena. Tenemos que analizar alternativas. Pero son soluciones distintas de una u otra, así que podemos separarlas.
+
+Queued for Tranak alone, option 1: Wally places the title first in the sprite bank, right after the hero's block. Shannar and the ice forest are in vampires-dawn-shannar-s-and-the-ice-forest-s-titles-have-no-palette.
+
 ## Log
 
 ### 2026-12-09, Calandria: opened
 
 Split from the titles' task after its fix: what it measured and why each
 stays out is above.
+
+### 2026-12-15, Hornero: Narrowed to Tranak, queued
+
+Narrowed to Tranak (map 126) at taro's request, and queued. Shannar and the ice forest were split into vampires-dawn-shannar-s-and-the-ice-forest-s-titles-have-no-palette.
+
+### 2026-12-15, Hornero: Taken: Calandria
+
+Launched with Calandria, who found it.
