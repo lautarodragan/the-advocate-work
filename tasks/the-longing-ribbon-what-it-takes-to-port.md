@@ -3,10 +3,10 @@ name: "The Longing Ribbon: what it takes to port"
 description: "taro left The Longing Ribbon (Gibmaker, RPG Maker 2000, English) to see what porting it would take: does it import and build, what does it use that the engine lacks, how much room it needs, and what its all-WAV music asks for"
 type: research
 game: the-longing-ribbon
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   relates: [ib-what-it-takes-to-port]
   found: [a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left, controlvars-into-the-variable-another-one-points-to, a-map-with-more-than-1024-distinct-blocks-stops-the-build, a-recording-s-msu-1-track-plays-at-tempo-100, a-recording-s-track-is-normalized-to-full-scale, the-longing-ribbon-without-the-msu-1-is-silent-and-the-cartridge-is-full]
@@ -77,3 +77,18 @@ The original runs under Wine with the game's own `RPG_RT.exe` and `Harmony.dll`,
 The indirect variables are the event-made battles' bookkeeping: variable 13 —and 15, 16— is a pointer, written 427 times as a target and read 75 times as an operand. `ControlVars` compiles one variable by number only: `q(0) != 0` is `cannot()` (`compile.rs`, "ranges and indirect are used by no page of the game").
 
 **Why the start is black and loops.** The start map, 43, has one autostart page that jumps from map to map and, after each jump, calls the scene's event on the map it landed on —`Teleport 14` then `CallEvent` map event 61, `Teleport 21` then event 15 page 3, `Teleport 1` then event 1, `Teleport 17` then event 1—. The compiler resolves a map event's call **on the page's own map**, as `MapEvents::after_jump` says it does on purpose ("No page of the game that compiles today does it"): event 61 and 15 are not on map 43, so nothing runs —no `ShowScreen`, no tint back, no GAMMA TEST, no sepia scene—, and event 1 *is*, map 43's own page, which is pasted in and starts the round over. In snes9x and bsnes alike the screen stays black and the game goes 14, 21, 1, 14… forever. In the whole game: **118 map-event calls after a jump to another map, in 97 pages on 46 maps** (73 run the wrong page, 45 none); with `MoveEvent`, `ChangeEventLocation` and the rest that name an event by id after such a jump, 360 commands in 134 pages on 57 maps.
+
+### 2026-12-15, tijereta: The music, the play, and the write-up
+
+**Corrections to the first entry**: 14 of the 32 songs are ambience, not 13; and 65 of the 165 `PlayBGM`s ask for a tempo other than 100, not about 50 (9 are `(OFF)`).
+
+**The music.** A WAV song is an empty stream for the SPC700 (`song::read` takes MIDIs only) and an MSU-1 track decoded by `ffmpeg`, looping at 0 (`tracks.rs`). **Without the `.msu` the game has no music**; its 163 sound effects play. `TRACKS=1 just build` made the 32 tracks: **138.8 MB**. Two things they do against RM2k: they play at tempo 100 whatever the `PlayBGM` asks —RM2k resamples a WAV, as EasyRPG's decoder's `SetPitch` does; 30 pairs of song and tempo over 22 songs, 123.5 MB more as their own tracks—; and they are normalized to a peak of 0.97 like a MIDI render, so `SEwind` comes out ×22.09, `SEdream3` ×4.49, `Crawford1` ×3.06. The 11 ambience loops of 8 s or less would fit the SPC700 as looping samples at 6 kHz (3.4 KB a second); the 18 songs and three longer loops would not.
+
+**The play.** The original under Wine (game's own `RPG_RT.exe` and `Harmony.dll`, a copy of the prefix, its own Xvfb), Return every 2 s: the title; the foyer's GAMMA TEST; the sepia room (map 21); the credits over a red car on a road (map 1); the road at night (map 17), the truck, the friends' faces and messages. The cartridge, snes9x and bsnes: the title the same, then black, looping 14 → 21 → 1. On a scratch copy of `data/` (`skip_intro.py`: map 43 jumps straight to the road, `CrashInit` autostart; dumped again afterwards) the road scene plays as in the original to the end of its first page, faces and box at the top included; its two pictures are not drawn for lack of sprite palettes.
+
+**Delivered**:
+* the-advocate `tijereta-ribbon`: `e56a5da9`, "A character whose poses are all blank still draws the others" (rebased onto `dc2d6352` from `e2ee4731`, dropping Chajá's `2f9a7afb`, which was picked only to count the stopping maps). `just crate-test wally` green, the new test seen red first. Not run: the test game nor ABL's suite —the change reaches only the case that used to stop the build—. To install when merging: `advocate`.
+* ports `tijereta-ribbon`: `e905f836`, the measuring project; not to be merged as it is.
+* docs `tijereta-ribbon`: `72e55da`, `src/research/2026-12-15-the-longing-ribbon.md` and its line in `SUMMARY.md`; relative links checked.
+* Captures for taro: `/shared/captures/2026-12-15-the-longing-ribbon/`.
+* Drafts, each `found-in` this task: `a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left` (the start's black loop; 360 commands, 134 pages, 57 maps), `controlvars-into-the-variable-another-one-points-to` (~220 pages, 32 maps), `a-map-with-more-than-1024-distinct-blocks-stops-the-build` (maps 12, 77); and three with a question for taro: `a-recording-s-msu-1-track-plays-at-tempo-100`, `a-recording-s-track-is-normalized-to-full-scale`, `the-longing-ribbon-without-the-msu-1-is-silent-and-the-cartridge-is-full`.

@@ -15,7 +15,7 @@ the-advocate `dc2d6352` (plus `tijereta-ribbon`) and the ports `814eebb4`
 (branch `tijereta-ribbon`, not merged: the game is not in the repo).
 
 **The music.** Its 32 songs are WAVs, none a MIDI: 786.6 s in all, loops
-of 0.6 to 79 s at 11 to 24 kHz, most 8-bit; 13 are ambience. The SPC700
+of 0.6 to 79 s at 11 to 24 kHz, most 8-bit; 14 are ambience. The SPC700
 plays MIDIs only, so **without the `.msu` the game has no music at all**
 —every song is an empty stream—; its 163 sound effects play. With the
 `.msu` the 32 songs are tracks, 138.8 MB (`TRACKS=1 just build`). One
@@ -36,7 +36,7 @@ sample to the SPC700: at 6 kHz in BRR, the floor the sound effects play
 at, a second is 3.4 KB, so `SEtruck` (0.6 s), `SErain2` (2.4 s),
 `SEearthquake`, `SEwind`, `SErain`, `SEinsiderain`, `SEswamp`, `SEclock`
 and `SEbats`/`SEdream1`/`SEkaos` (7 to 8 s, 24 to 27 KB) would fit a
-package. The 19 songs of 11 to 79 s would not.
+package. The 18 songs, 8 to 79 s, and the three longer loops would not.
 
 ## Comments
 

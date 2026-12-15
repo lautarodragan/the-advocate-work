@@ -23,7 +23,7 @@ track is 44.1 kHz and plays at that, so **a recording's track always
 plays at tempo 100**. `tracks.rs` builds one track per song, and the
 level the `PlayBGM` asks for reaches only the track's volume.
 
-**What The Longing Ribbon asks for**: its music is all WAVs, and 50 of
+**What The Longing Ribbon asks for**: its music is all WAVs, and 65 of
 its 165 `PlayBGM`s ask for another tempo: 30 pairs of song and tempo
 over 22 of its 32 songs. Most are its ambience loops played as music
 —`SEdream1` at 50, 60, 70 and 80; `SEkaos` at 50 and 80; `SEtruck`,

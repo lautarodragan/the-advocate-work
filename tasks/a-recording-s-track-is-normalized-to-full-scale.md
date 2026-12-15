@@ -22,7 +22,7 @@ audio file —a replacement, or a song that in the game is a WAV— goes
 through the same `track(&samples, loop_point, PEAK)`. RM2k plays a WAV at
 the level it was recorded, times the `PlayBGM`'s volume.
 
-The Longing Ribbon's 32 songs are all WAVs, and 13 are ambience —wind,
+The Longing Ribbon's 32 songs are all WAVs, and 14 are ambience —wind,
 rain, a clock, a pulse— recorded quiet on purpose. The build's lines say
 how much each was raised: **`SEwind` ×22.09** (some 27 dB), `SEdream3`
 ×4.49, `Crawford1` ×3.06, `SEinsiderain` ×2.59, `SEhowl` ×2.29, `SEswamp`
