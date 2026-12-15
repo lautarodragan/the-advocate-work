@@ -3,10 +3,10 @@ name: "Ib: what it takes to port"
 description: "taro left Ib v1.07 (kouri, vgperson's English translation, RPG Maker 2000 VALUE!) to see what porting it would take: does it import and build, what does it use that the engine lacks, how much room it needs, and what its MP3 music, its .avi and its pictures ask for"
 type: research
 game: ib
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Cardón]
-assignee: cardon
+assignee: taro
 links:
   found: [storeeventid-does-not-compile, ib-the-storybook-s-movie, ib-the-word-panels-ask-for-a-name, ib-the-dialogue-box-and-its-portraits-are-not-drawn, ib-its-menu-is-pictures-and-is-not-drawn, ib-the-clock-s-number-lock-is-past-16-bits, a-range-of-switches-or-variables-past-the-unrolled-limit, ib-shift-returns-to-the-title, ib-its-panorama-changes-keep-the-map-s-picture]
   relates: [unterwegs-in-dusterburg-what-it-takes-to-port, lisa-the-first-what-it-takes-to-port, the-longing-ribbon-what-it-takes-to-port]
@@ -116,3 +116,35 @@ implemented" to an MP3— against the cartridge in snes9x, side by side in
 
 B, which opens Ib's own menu of pictures, takes control with nothing
 drawn; a second B gives it back.
+
+### 2026-12-15, cardon: Done: the branches, and what was run
+
+**Not merged anywhere; nothing pushed.** The branches, all `cardon-ib`:
+
+* the-advocate, from `dc2d6352`: `20044e2f` (an MP3 in `Music/` is a
+  song, and its MSU-1 track comes from it) and `6e951c39`
+  (`EndEventProcessing` compiles). Both general, both with tests seen red
+  first. **Merging them reaches `advocate`**: `just install advocate`.
+  Nothing else in the ports moves, since no other port has an MP3 in
+  `Music/`, but `EndEventProcessing` pages of other games now compile:
+  their culprit tables shrink.
+* the ports, from `814eebb4`: `d694fdd2`, `ib/` without the game, to
+  remake the measurement. Not meant to be merged: taro has not decided
+  to port Ib, and the zip stays out of the repo.
+* the book: `bfe28c0`, the research page
+  `research/2026-12-15-ib.md`, its line in `SUMMARY.md` and in the
+  research index; `main` merged in after (`6d57481`), LISA's line beside
+  Ib's. Relative links checked, `mdbook build` clean.
+
+**What was run**, with the branch's tools (`install-local advocate`):
+`just crate-test events` and `rm2k-snes-audio`'s with `SOUNDFONT`; the
+root's `just test`, 31 passed; the test game, in two runs because the
+first hit its time limit with the machine loaded by three other surveys:
+the first 57% green, and the rest —from `test_msu_versions.py` on—
+643 passed, 30 skipped. The first run's two red files,
+`test_msu_versions.py` and `test_music_package.py`, were the SoundFont:
+it was run with Microsoft GS, and CI's is FluidR3_GM; with that one both
+are green. Ib built with `TRACKS=1`: 22 tracks, the culprits above.
+
+The captures, which go nowhere public, are in
+`/shared/captures/2026-12-15-ib/`, with their README.
