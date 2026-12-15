@@ -6,7 +6,6 @@ status: doing
 author: taro
 assignee: aguara
 agents: [Aguará]
-links: {}
 links:
   found-in: [zounds-the-notebook-is-a-window-of-our-own]
 ---
