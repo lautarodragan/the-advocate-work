@@ -167,3 +167,7 @@ No test covers:
 - the held line going up alone after four vblanks;
 - moving the cursor again before its pair goes up (holding the pad);
 - a picture half over a bare window's lines, on a mode 1 map or under a big picture.
+
+### 2026-12-15, Hornero: Merged and verified
+
+Merged with Carpintero's refactor batch in between: the-advocate cdd69a50, ports 96d8a542, docs 57ac6e8. The full chain on the merged tree was green (CHAIN-OK): just test, the crate tests, lint, the test game on both cores, the ports' build and boot, and ABL's suite. Pushed.
