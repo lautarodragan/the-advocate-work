@@ -233,3 +233,46 @@ of 384.
   covers the cache path, which the test game's gate (plain) does not.
 - Captures: `/shared/captures/2026-12-15-tranak-title/`. Before and
   after, both cores equal at 15 bits, and the gate's golden.
+
+### 2026-12-15, Calandria: verified on the merged tree, to testing
+
+Branches, each with `main` merged:
+
+- the-advocate `calandria-tranak-title` (main at 7e063e35 merged): the
+  change (`edccf96b`, `77df6eb2`), the gate (`1615fed0`, its golden
+  `efa1d1f9`, README `8ef87b57`), and `87dbea02`:
+  `test_the_guide_goes_to_every_map` counted only the maps under `below`,
+  and was red with the gate in `added`.
+- the ports `calandria-tranak-title` (main at 9950dc48 merged): the test
+  of Tranak's title and its golden.
+- the-advocate-docs `calandria-tranak-title` (main at b395617 merged):
+  `internals/vram.md` and Vampires Dawn's "Known issues".
+
+**To install when merging: `just install advocate`.**
+
+#### What was run, with `.local-tools` (advocate) of the merged tree
+
+At the-advocate adb7fc1d (main at a0e4df2f), with the ports at d4f2c8aa:
+
+- `just test`: 31 passed.
+- `just rust-test`, with `SOUNDFONT` the Microsoft GS one: every crate
+  green (131 test binaries, none red). A first run with FluidR3 in
+  `SOUNDFONT` failed `the_synth_bass_releases_as_the_soundfont_says`,
+  which reads that SoundFont's numbers: my environment, not the change.
+- `just lint`: green.
+- `just test-game` on both cores: 1733 passed, 55 skipped, 1 xfailed,
+  once `87dbea02` was in. The run before it had that one red.
+- The ports' `just boot`, which builds every game first: 268 passed.
+- ABL's `just tests`: 659 passed, 2 skipped. `abl.sfc` sha256
+  `fba9ffc0a04b9d0f…`, build 87dbea02 / d4f2c8aa.
+
+The last `main` (7e063e35, 9950dc48) only changes comments and a help
+text in the tools. In the ports it changes Vampires Dawn's map 91
+(`veil_over_mode1`). After that merge, `just boot -k vampires` ran again
+on the merged ports.
+
+What no test covers: the shared-slots round of `first_if_unreached`. No
+map takes it today: Tranak is the cache's and the gate is plain. A band
+past the reach that comes out of another round (fewer still animations,
+the masks, the battle box dropped) still stops the conversion, as before.
+No map does that today either.
