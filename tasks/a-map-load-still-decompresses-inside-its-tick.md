@@ -9,6 +9,7 @@ assignee: huron
 links:
   found-in: [maps-load-faster-without-losing-anything]
   relates: [lashe-city-transitions-lag]
+  found: [the-storm-s-banner-stays-on-screen-after-it-is-erased-at-stall-260-on-bsnes, desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen]
 ---
 
 Seen by Cardón on 2026-10-18, measuring
@@ -217,3 +218,34 @@ tick a frame (`load_poll_end`).
 Desert Nightmare does not move with this, as said: no black after its
 loads. Draft for that:
 [`desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen`](desert-nightmare-s-loads-are-its-grid-and-panorama-on-an-erased-screen.md).
+
+### 2026-12-15, Hurón: verifying the merged tree
+
+Three more commits, found verifying: `7ab99168` clears `LOAD_POLL`,
+`LOAD_COUNTS`, `TAIL_LEN` and `TAIL_PENDING` at boot —far RAM starts with
+garbage on the console and in bsnes, and `lz2_decompress` reads
+`LOAD_POLL` on every stream—; `969649d4` moves `load_poll` after the bodies
+that call it, because ABL's `test_jumps_between_banks.py` took the bodies'
+`lda a:0, x` for a call to it when it sat at the start of `FAR4` (it costs
+nothing at run time; the reason is on the routine); `9d2c079d`: the test
+game's `test_transitions.py` asked the cut's load to end on the jump's next
+tick, and with the load's frames counted as black ticks it ends some ticks
+later: it now asks where the load starts, which is what it meant.
+
+One golden moved, in the ports (`4d616125`): Zounds' ExFont box, taken a
+fixed 240 frames after the title, catches the box's waiting arrow in the
+other half of its blink, because the case's teleport ends sooner; side by
+side in `/shared/captures/2026-12-15-loads/`.
+
+A red left as a draft:
+[`the-storm-s-banner-stays-on-screen-after-it-is-erased-at-stall-260-on-bsnes`](the-storm-s-banner-stays-on-screen-after-it-is-erased-at-stall-260-on-bsnes.md).
+With the polling, `test_storm.py`'s stall 260 on bsnes is red on every
+run; with the polling off by hand it is green, and with the polling on and
+a `Wait` of 1, 2 or 3 before the case's jump it is green too: one
+alignment of the arrival against the stalled vblanks, the family of
+`the-storm-s-banner-is-wrong-on-one-frame-in-bsnes-now-and-then`.
+
+Costs, measured on the merged tree with `just space`'s numbers: Vampires
+Dawn's bank 1 74 → 48 B (this task 10, the carried tail 10, the rest
+main's), its far RAM 235 → 172; the test game's `lint` cartridge, bank 1
+10 B left.

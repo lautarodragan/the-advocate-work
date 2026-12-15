@@ -6,7 +6,7 @@ game: desert-nightmare
 status: draft
 author: huron
 links:
-  found-in: [a-door-that-shows-the-screen-after-its-jump-still-carries-the-maps-bytecode]
+  found-in: [a-door-that-shows-the-screen-after-its-jump-still-carries-the-maps-bytecode, a-map-load-still-decompresses-inside-its-tick]
 ---
 
 Seen by Hurón on 2026-12-15, measuring

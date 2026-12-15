@@ -137,3 +137,9 @@ load already fit in the fade's black. The `PlayBGM` door, map 121's event
 7, carries nothing —its `PlayBGM` is before the jump—: its 54 → 51 is the
 song polled, not this task, and so are the doors that moved without
 carrying anything (129: 48 → 44, 261: 18 → 13, 289: 32 → 24).
+
+### 2026-12-15, Hurón: to testing
+
+Verified with the loads' task on the merged tree; what was run, in its
+log. `7ab99168` clears `TAIL_LEN` and `TAIL_PENDING` at boot, which
+`tail_put` reads on the first load.

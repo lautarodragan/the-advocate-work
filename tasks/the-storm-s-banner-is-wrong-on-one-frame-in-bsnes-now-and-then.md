@@ -8,6 +8,7 @@ assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-debug-screen-cannot-be-opened-where-the-menu-is-closed]
+  relates: [the-storm-s-banner-stays-on-screen-after-it-is-erased-at-stall-260-on-bsnes]
 ---
 
 Found by Hornero on 2026-12-11, verifying the merge of
