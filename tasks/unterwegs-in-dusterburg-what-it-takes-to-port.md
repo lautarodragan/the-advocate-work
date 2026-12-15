@@ -9,7 +9,7 @@ agents: [Hornero, Chajá]
 assignee: chaja
 links:
   relates: [ib-what-it-takes-to-port]
-  found: [unterwegs-in-dusterburg-a-map-past-1024-background-tiles-stops-the-build, unterwegs-in-dusterburg-a-pose-s-colour-without-a-palette-entry]
+  found: [unterwegs-in-dusterburg-a-map-past-1024-background-tiles-stops-the-build, unterwegs-in-dusterburg-a-pose-s-colour-without-a-palette-entry, unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram, unterwegs-in-dusterburg-more-than-255-big-pictures, unterwegs-in-dusterburg-a-band-past-bg2-s-reach-on-map-56, unterwegs-in-dusterburg-a-map-that-substitutes-more-than-16-blocks, unterwegs-in-dusterburg-the-debug-screen-s-windows-do-not-fit, unterwegs-in-dusterburg-a-band-of-more-than-255-cells-stops-the-build, unterwegs-in-dusterburg-the-message-window-is-two-pictures]
 ---
 
 taro uploaded Unterwegs in Düsterburg on 2026-12-15, after Ib, to be looked
@@ -62,3 +62,22 @@ With every Wally stop named (the-advocate `46928dec`), the first full sweep says
 Excluded, the build goes on to the next stage and stops on **map 2, Krötenwald**, the forest beside where the player first walks (map 1, Die Ostmark): `this map can't carry a message window: it spends 596 background tiles, 862 sprite tiles and 149 upper tiles`. With `baked_events` and `decorative_events` on —what ABL and Vampires Dawn use, and what 45 maps past the 120 events ask for— it is 625, 734 and 161, and still stops. That stage went map by map and stopped at the first; it keeps going now too (`0bf2118c`), so the next build names them all.
 
 The intro, traced by its teleports: 41 (Intro) to 6, 16, 17 and the castle scenes; the player first walks on 1 (Die Ostmark), whose neighbours are 2, 4 (Gasthaus) and 7 (Dankwarts Hof).
+
+### 2026-12-15, Chajá: The stops after the VRAM ones, one per build
+
+The next build named fifteen maps that stop for VRAM (draft [`unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram`](unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram.md)), 2 and 4 beside the first map and 17 in the intro among them. Excluded, the stops come one at a time, each a build of five to fifteen minutes with the machine shared:
+
+* map 56, Schlucht: `a band's tile 256 of the sprite bank is past BG2's reach in layout WINDOW_ABOVE` (draft [`unterwegs-in-dusterburg-a-band-past-bg2-s-reach-on-map-56`](unterwegs-in-dusterburg-a-band-past-bg2-s-reach-on-map-56.md));
+* the whole game: `the maps show more big pictures than the 255 the cartridge's table names`; a throwaway count gives some 440 over 141 maps. Nine cutscene maps out —353, 351, 350, 255, 325, 354, 202, 289, 208— and it goes through (draft [`unterwegs-in-dusterburg-more-than-255-big-pictures`](unterwegs-in-dusterburg-more-than-255-big-pictures.md));
+* maps 36, 157 (and 35 by a count of the data): more than `SUB_MAX`'s 16 substituted blocks (draft [`unterwegs-in-dusterburg-a-map-that-substitutes-more-than-16-blocks`](unterwegs-in-dusterburg-a-map-that-substitutes-more-than-16-blocks.md));
+* the debug screen, which The Way's toml had on: `the debug screen's windows take 390 tiles and BG2 names 256` (draft [`unterwegs-in-dusterburg-the-debug-screen-s-windows-do-not-fit`](unterwegs-in-dusterburg-the-debug-screen-s-windows-do-not-fit.md)); off for the rest of the survey;
+* `Backdrop/duesterburg1.xyz: not a PNG`: 25 backdrops are `.xyz`, which the tools do not read on purpose. Converted in the branch's `data/` with EasyRPG's `xyz2png`, as The Way's port did; 4-gang and xelram-villa already carry a PNG, which RPG_RT reads first, and keep it.
+
+On the way the converter also warns: troop 99 has 10 members and a battle holds 8; backdrop `battlelair` is neither in the game nor in the RTP; common events 6 and 13 do not compile.
+
+### 2026-12-15, Chajá: The window pictures, and a stale HP check
+
+* `map 14: too many objects`, and 22, and thirteen more by the converter's log, and 190: the game's window pictures, `xrahmen` and `xfarbe`, go as a band of BG2 of 392 to 430 cells, and a picture's entry counts its objects in a byte (draft [`unterwegs-in-dusterburg-a-band-of-more-than-255-cells-stops-the-build`](unterwegs-in-dusterburg-a-band-of-more-than-255-cells-stops-the-build.md)). On some 280 other maps the same pictures, shown by common events, are not drawn at all: no VRAM layout fits them.
+* `actor 7 has 757 HP and the ROM's healing computation is sized for 655`: a whole-game stop, and a stale one —both of the ROM's healings stopped overflowing, the battle's on 2026-10-04 (`ea6a6bc1`)—. Fixed on the-advocate's `chaja-uid`, `5d96b882`, with `just crate-test mapdata`; it changes no ROM that built.
+
+On the way, `culprits.json` from the build that stopped at map 14 (all maps converted): 28,519 of 29,005 map pages compile and 121 stop whole; 200 of 866 troop pages, of which 1,348 `ChangeFaceGraphic` in battle are the culprit of most; 109 of 115 common event pages.
