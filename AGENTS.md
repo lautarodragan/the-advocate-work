@@ -210,11 +210,15 @@ compiled into `advocate`. **They are consumed from the PATH, not from
 `target/`**: `just install` installs them, and **no script or test of a
 game calls `cargo`**. `CARGO_ROOT` says where; by default `/usr/local`.
 
-Their tests do not depend on a game. What needs one is skipped with a
-message without its variable: Ditto's corpus in `DITTO_CORPUS`, the real
-SoundFont of `rm2k-snes-audio` in `SOUNDFONT`, `ca65` and `ld65` on the PATH
-for Goombario. Here: `SOUNDFONT="$HOME/assets/soundfonts/Microsoft GS
-Wavetable Synth.sf2" just crate-test rm2k-snes-audio`.
+Their tests do not depend on a game. **A test whose external dependency is
+missing fails, saying what is missing and how to give it** —not a skip,
+which the summary does not tell from a pass (taro's, 2026-12-05)—: Ditto's
+corpus in `DITTO_CORPUS`, the real SoundFont of `rm2k-snes-audio` in
+`SOUNDFONT`, `ca65` and `ld65` on the PATH for Goombario, `superfamiconv`
+for Adeleine, and the libretro cores for the games' tests. CI gives each
+one or leaves its tests out **by name** in its workflow, with why. Here:
+`DITTO_CORPUS=$HOME/juegos/abl-rm SOUNDFONT="$HOME/assets/soundfonts/Microsoft
+GS Wavetable Synth.sf2" just rust-test`.
 
 ### `snes/voodoo/` does not decide colours, and that is not to be fixed
 

@@ -73,3 +73,7 @@ fxpak` alone, right after, passed all of `pty.rs`.
 `nothing_is_written_outside_advocate` and `poke_writes_only_the_roms_copy`
 red in the workspace's `cargo test` beside the test game's suite; `cargo
 test -p fxpak` alone right after: all green.
+
+### 2026-12-15, Carpintero: seen again, once
+
+On the-advocate `79a4ebb9` (branch `carpintero-suites`, main merged), `just rust-test` with `DITTO_CORPUS` and `SOUNDFONT` under a load of other agents' suites: `boot_checks_the_file_first` failed with `/dev/pts/3: another fxpak is using the port`. Eight runs of `cargo test -p fxpak --test pty` right after, all 13 green.
