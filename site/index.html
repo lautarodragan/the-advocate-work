@@ -297,6 +297,9 @@
   @media (hover: none) and (pointer: coarse) {
     .write select, .write input, .write textarea, #key input, #search { font-size: 16px; }
   }
+  /* Closing a task is a view transition only to paint its changes at once
+     (the script's `closeTask`): no fade, no movement. */
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
   /* Moved out, it keeps the gap it had under the name: the summary's own
      bottom padding, .6rem, is taken back, so opening a task on a phone does
      not push the grey text down (taro's, 2026-12-15). */
@@ -618,10 +621,35 @@
       paint(found, q);
     }
   }, true);
-  // The close button at a task's end folds it.
+  // Closing a task is done here, in one step, and not left to the browser:
+  // its `toggle` comes a frame after the closed task is painted, so the
+  // description's move back into the header and the scroll to it painted a
+  // frame late, and the task flickered (taro's, 2026-12-15). Here the three
+  // changes happen before any paint, inside a view transition with no
+  // animation —see the stylesheet— so the old frame stays up until the new
+  // one is whole. The `toggle` handlers below still run, and find nothing
+  // left to do. The close button at a task's end, and a tap on an open
+  // task's header, close it this way.
+  function closeTask(t) {
+    const step = () => {
+      t.open = false;
+      const s = t.querySelector(':scope > summary');
+      const d = t.querySelector(':scope > .desc');
+      if (d) s.append(d);
+      if (t.getBoundingClientRect().top < 0) t.scrollIntoView();
+    };
+    if (document.startViewTransition) document.startViewTransition(step);
+    else step();
+  }
   document.addEventListener('click', e => {
     const b = e.target.closest('button.fold');
-    if (b) b.closest('details.task').open = false;
+    const s = !b && e.target.closest('details.task[open] > summary');
+    // A link or a button inside the header keeps doing its own thing.
+    if (s && e.target.closest('a, button, select, input, textarea')) return;
+    const t = b ? b.closest('details.task') : s && s.parentElement;
+    if (!t) return;
+    e.preventDefault();
+    closeTask(t);
   });
   // However a task closes —its close button, or a tap on its stuck header
   // (taro's, 2026-12-14)—, its summary comes back into view if closing
