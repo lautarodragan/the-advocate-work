@@ -55,3 +55,14 @@ Still so at the-advocate `8f290c39`, and said again in "What was left" of
 later, or uploading it while the old map fades, changes when it is heard
 or risks the door's sound effect, so it is not lossless. It needs a
 decision on which of the two losses is acceptable, if any.
+
+### 2026-12-15, Hurón: partly in the black now
+
+Since the-advocate `a50938b9` (branch `huron-loads`, for
+[`a-map-load-still-decompresses-inside-its-tick`](a-map-load-still-decompresses-inside-its-tick.md)),
+the song's samples, still uploaded inside the load, count each frame they
+take as one of the fade's black ticks while there are any left
+(`load_poll_if` from `upload_one`): a song that fits in the black after
+the rest of the load no longer adds to it. What is still added is what does
+not fit: on Vampires Dawn's map 225 the song is some 21 frames of a
+49-frame load, against 19 black ticks. Not measured on ABL's map 66.
