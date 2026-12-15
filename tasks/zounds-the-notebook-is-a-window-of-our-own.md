@@ -8,7 +8,7 @@ agents: [Hornero, Aguará]
 assignee: taro
 links:
   relates: [zounds-pick-axe-and-notebook-fit-beside-no-map, a-window-system-for-rm, custom-menu-of-our-own-not-made-of-pictures, show-window-a-window-command-of-our-own]
-  found: [zounds-has-no-far-ram-for-show-window, zounds-notas-darkens-the-message-frame]
+  found: [zounds-has-no-far-ram-for-show-window, zounds-notas-darkens-the-message-frame, zounds-the-notebook-window-flickers-clashes-with-messages-and-leaves-its-cursor]
   blocked-by: [zounds-has-no-far-ram-for-show-window, the-test-game-s-big-pictures-break-with-three-more-variables]
 ---
 
