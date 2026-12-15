@@ -9,6 +9,7 @@ agents: [Hornero, Cardón]
 assignee: cardon
 links:
   found: [storeeventid-does-not-compile, ib-the-storybook-s-movie, ib-the-word-panels-ask-for-a-name, ib-the-dialogue-box-and-its-portraits-are-not-drawn, ib-its-menu-is-pictures-and-is-not-drawn, ib-the-clock-s-number-lock-is-past-16-bits, a-range-of-switches-or-variables-past-the-unrolled-limit, ib-shift-returns-to-the-title, ib-its-panorama-changes-keep-the-map-s-picture]
+  relates: [unterwegs-in-dusterburg-what-it-takes-to-port, lisa-the-first-what-it-takes-to-port, the-longing-ribbon-what-it-takes-to-port]
 ---
 
 taro uploaded Ib on 2026-12-15, after asking which other game would be
