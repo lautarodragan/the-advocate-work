@@ -8,7 +8,7 @@ author: chaja
 agents: [Chajá]
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
-  relates: [desert-nightmare-own-message-frame, alter-aila-the-message-frame-is-missing-on-97-maps, ib-the-dialogue-box-and-its-portraits-are-not-drawn]
+  relates: [desert-nightmare-own-message-frame, alter-aila-the-message-frame-is-missing-on-97-maps, ib-the-dialogue-box-and-its-portraits-are-not-drawn, a-message-s-pictures-drawn-over-the-map]
 ---
 
 Found by Chajá on 2026-12-15 measuring what porting Unterwegs in Düsterburg
