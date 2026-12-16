@@ -1,0 +1,55 @@
+---
+name: "Variables a pointer reaches can be named in the project file"
+description: "Since V[V[n]] compiles, a variable that only pointers reach has no slot: what is written is lost, and a read gives 0. A game's advocate.toml should be able to name the ranges to keep, and advocate should find the likely ones with a bounded pass over every command and suggest them"
+type: feature
+status: todo
+author: taro
+agents: [Hornero]
+links:
+  relates: [controlvars-into-the-variable-another-one-points-to]
+---
+
+**What happens today**: the cartridge keeps only the variables some page
+names by number. Since Cardón's
+[`controlvars-into-the-variable-another-one-points-to`](controlvars-into-the-variable-another-one-points-to.md),
+a `ControlVars` writes and reads `V[V[n]]`, and `var_slot_of` (in
+`runtime/variable_arithmetic.s`) turns the number into a slot when the page
+runs. **A number that no page names has no slot**, so a write to it is lost
+and a read gives 0, and nothing warns at build time. The book records this
+as the divergence "A variable no page names is not kept"
+(`src/divergences/a-variable-no-page-names-is-not-kept.md`). Aguará's
+survey says Seraphic Blue keeps lists in variables 2900–5000 indexed by
+other variables, so it is exposed.
+
+**What taro proposed** (2026-12-16) has two parts:
+
+1. **An override in the game's `advocate.toml`.** It lists the variables
+   or ranges to keep even if no page names them, and each one gets its
+   slot like a named variable. It is cheap, and each one costs 2 B of far
+   RAM and save.
+2. **Advocate suggests the override.** It makes two or three passes over
+   every command of the game, with no recursion. For each pointer variable
+   `n`, it bounds the values `n` can hold from what sets it: constants,
+   ranges, and sums with constants. When a value cannot be resolved locally
+   in O(1), it assumes a high one. The build then warns: "V[n] can reach
+   2900–5000, which no page names: keep them with …".
+
+**Done when**:
+- The override exists and its range is kept, in RAM and in the save.
+- The build warns with the suggestion when the analysis finds a range a
+  pointer reaches that is not kept.
+- The divergence in the book says how to avoid it.
+- There is a test-game case where a variable is written and read only
+  through a pointer, which is red without the override.
+- What the analysis suggests for Seraphic Blue and The Longing Ribbon is
+  measured and written down.
+
+## Log
+
+### 2026-12-16, Hornero: Opened from taro's proposal
+
+taro, in chat, after Cardón's report on the `V[V[n]]` limit:
+
+> Supongo que V[V[n]] no es un problema que se pueda resolver estáticamente. Se me ocurre la posibilidad de tener un override en el .toml para estos casos... no es ideal, pero es barato, y eventualmente advocate podría analizar estáticamente la posibilidad de que sea necesario, y sugerirlo. Podríamos buscar cotas inferiores en dos o tres pasadas iterando por todos los comandos del juego, sin hacer nada recursivo, asumiendo valores altos para V[n] si no se pueden resolver localmente en O(1)
+
+It goes to todo and is not launched: Cardón's branch has to be merged and pushed first, since it brings `var_slot_of`.

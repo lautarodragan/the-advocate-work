@@ -9,7 +9,7 @@ assignee: taro
 agents: [Cardón]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
-  relates: [seraphic-blue-what-it-takes-to-port]
+  relates: [seraphic-blue-what-it-takes-to-port, variables-a-pointer-reaches-can-be-named-in-the-project-file]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
