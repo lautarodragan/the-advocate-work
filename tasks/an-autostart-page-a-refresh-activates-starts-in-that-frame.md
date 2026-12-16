@@ -2,7 +2,7 @@
 name: "An autostart page a refresh activates starts in that frame"
 description: "The refresh marks an autostart page the moment it becomes active, so one activated by another page's last command starts in that page's frame, before a parallel common event of the next frame can turn it off; RPG_RT marks it on the next frame's CheckEventAutostart. Taking the mark out broke ten of Desert Nightmare's tests"
 type: bug
-status: draft
+status: todo
 author: huron
 agents: [Hurón]
 links:
@@ -42,3 +42,7 @@ was the only one —likely a frame where `map_events` is not reached, such
 as a map's arrival or a page's end—.
 
 ## Log
+
+### 2026-12-16, Hornero: Promoted to todo
+
+Reproduced on the test game's map 147 with a strict xfail. It is a bug against RPG_RT's CheckEventAutostart, and the fix only moves the console towards RM2k. What it takes is in the task: Desert Nightmare's ten boot tests depend on the mark, so the fix has to keep them green.
