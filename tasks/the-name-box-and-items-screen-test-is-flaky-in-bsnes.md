@@ -2,12 +2,13 @@
 name: "The name box and items screen test is flaky in bsnes"
 description: "test_screen_letters.py::test_a_name_in_a_box_and_the_items_screen[bsnes] went red in two full test-game runs on 2026-12-16 —the screen after differed from the one before— and passes alone; bsnes starts WRAM with garbage, so it may be the ROM reading memory it never set"
 type: bug
-status: draft
+status: cancelled
 author: hornero
 agents: [Hornero]
 game: test-game
 links:
   relates: [the-screen-letters-battle-missed-its-commands-once-in-bsnes]
+  duplicates: [screen-letters-name-catches-the-message-arrow-on-bsnes]
 ---
 
 Seen by Hornero on 2026-12-16, in the verification chain of Carpintero's
@@ -31,3 +32,7 @@ is the same file and core, a different case.
 running the case alone.
 
 ## Log
+
+### 2026-12-16, Hornero: Closed as a duplicate
+
+Tijereta's draft is about the same case, and it found what differs: the capture carries the message window's 'more' arrow. That draft stays.

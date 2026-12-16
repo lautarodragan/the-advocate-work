@@ -2,7 +2,7 @@
 name: "The battle greys switch items and medicines RM2k lets use"
 description: "Since the battle's item list carries every held item, a switch item marked usable in battle and a medicine that heals nothing are listed grey, while RPG_RT lets both be chosen and spent"
 type: bug
-status: draft
+status: todo
 author: tijereta
 agents: [Tijereta]
 links:
@@ -32,3 +32,7 @@ spend it—, and letting the empty medicine be chosen and spent with its
 line. No test game case holds either yet.
 
 ## Log
+
+### 2026-12-16, Hornero: Promoted to todo
+
+A bug against RPG_RT, which lets both be used. The fix only moves the console towards RM2k.

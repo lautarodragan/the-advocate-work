@@ -2,11 +2,12 @@
 name: "screen-letters-name catches the message's arrow on bsnes"
 description: "The test game's test_a_name_in_a_box_and_the_items_screen fails on bsnes now and then: the capture has the message window's 'more' arrow, which the golden does not"
 type: test
-status: draft
+status: todo
 author: tijereta
 agents: [Tijereta]
 links:
   found-in: [the-battle-s-item-list-leaves-out-what-it-cannot-use]
+  duplicated-by: [the-name-box-and-items-screen-test-is-flaky-in-bsnes]
 ---
 
 Seen by Tijereta on 2026-12-16, running the battle series' targeted tests
@@ -24,3 +25,7 @@ before it is written (AGENTS.md: bsnes starts WRAM with garbage), or the
 capture landing on the arrow's blink by timing. Not bisected further.
 
 ## Log
+
+### 2026-12-16, Hornero: Promoted to todo
+
+Reproduced: it failed in two full test-game runs of 2026-12-16 (Cardón's and Hornero's merge chain) and in Tijereta's, and passes alone. A flaky test is fixed without asking.
