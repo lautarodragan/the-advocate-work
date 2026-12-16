@@ -8,7 +8,7 @@ author: hornero
 agents: [Hornero, Mulita]
 assignee: taro
 links:
-  relates: [ib-what-it-takes-to-port, alter-aila-what-it-takes-to-port]
+  relates: [ib-what-it-takes-to-port, alter-aila-what-it-takes-to-port, ib-and-lisa-the-first-become-ports]
   found: [a-brightening-tint-lifts-the-black-where-the-map-draws-nothing, a-one-colour-panorama-goes-black-when-the-map-leaves-it-no-tiles, a-2003-game-s-experience-curve-is-rm2000-s, a-2003-game-s-main-menu-shows-rm2000-s-commands, lisa-the-first-its-music-is-recordings-only]
 ---
 
