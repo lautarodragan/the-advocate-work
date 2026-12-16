@@ -2,8 +2,8 @@
 name: "A ControlVars with six parameters leaves its page out"
 description: "The event compiler refuses a ControlVars with fewer than seven parameters, and the page that holds it is left out with only a count in the converter's log: EasyRPG runs a constant one with six"
 type: bug
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 agents: [chaja, Cardón]
 author: chaja
 links:
@@ -65,3 +65,15 @@ In the-advocate's `cardon-fixes`, "A ControlVars with six parameters compiles wh
 The other half of the question —naming a page left out in the build's output, not only in `culprits.json`— is not done here.
 
 Tests: `a_control_vars_with_six_parameters_compiles_if_its_operand_reads_one`, seen red with the old check; the test game's troop 11 has its first page's `ControlVars` back at six parameters, which `test_troop.py` runs in battle.
+
+### 2026-12-16, Cardón: Verified on the merged tree; to testing
+
+The-advocate's `cardon-fixes` at f6221d49 (main baf36e61 merged in), with its tools installed locally, run one suite at a time:
+
+* `just test`, `just lint` (rustfmt, clippy, Goombario over every cartridge of the test game) and the event compiler's, mapdata's and bytecode's crate tests: green.
+* `just test-game`, both cores: green but for `test_retro.py`'s two bsnes audio tests, which need a bsnes core built with `bsnes-audio-queue.patch` (merged into main with Carpintero's series) and fail on this machine's core whatever the branch. `test_screen_letters`'s bsnes case went red once in a parallel run and passes alone.
+* ABL's `just build` and `just tests`: green.
+* The ports, built one game at a time, and `just boot`: green with the ports' `cardon-fixes` (abeff60b), which starts Vampires Dawn's flying-head case with switch 17 on, since map 58's autostart now compiles and runs as in RM2k.
+* Vampires Dawn's `culprits.json` against main's: 18,559 map pages compile instead of 18,556 (the ControlSwitches range, a ControlVars and the seven MoveEvents), and none is lost.
+
+The new runtime code (`op_var_range`, `op_switch_range`, `op_var_at`, `var_slot_of`, `op_event_at`) runs in the test game's cases on both cores. What no test covers: a twin's cell in `StoreEventID`, a pointer into a variable no page names, a toggled range past 64, a `Teleport` inside a branch, and The Longing Ribbon and Ib, which are not ported here.
