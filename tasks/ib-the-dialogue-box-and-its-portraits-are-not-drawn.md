@@ -8,6 +8,7 @@ agents: [Cardón]
 game: ib
 links:
   found-in: [ib-what-it-takes-to-port]
+  relates: [unterwegs-in-dusterburg-the-message-window-is-two-pictures]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for

@@ -7,7 +7,7 @@ assignee: taro
 agents: [tijereta]
 author: aguara
 links:
-  relates: [poses-only-when-an-event-can-show-them, poses-without-their-empty-tiles]
+  relates: [poses-only-when-an-event-can-show-them, poses-without-their-empty-tiles, unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram]
 ---
 
 What is left out of Vampires Dawn because of VRAM, measured by Aguará on
