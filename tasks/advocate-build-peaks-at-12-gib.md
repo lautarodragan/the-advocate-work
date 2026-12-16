@@ -6,7 +6,7 @@ status: todo
 author: hornero
 agents: [Hornero]
 links:
-  relates: [wally-converts-the-same-background-again]
+  relates: [wally-converts-the-same-background-again, the-ports-build-with-tracks-passes-the-container-s-thread-limit-and-hangs]
 ---
 
 On 2026-12-15 at 19:21 the machine ran out of RAM (62 GiB plus 4 GiB of
