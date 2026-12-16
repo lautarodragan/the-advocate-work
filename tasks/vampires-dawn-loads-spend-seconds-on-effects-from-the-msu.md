@@ -2,8 +2,7 @@
 name: "Vampires Dawn's loads spend seconds on effects from the .msu"
 description: "A door in Vampires Dawn adds 78 frames to the fade on average, up to 215: most of it uploading sound effects read from the .msu, which go up whole and do not fit in the fade's frozen ticks"
 type: refactor
-status: testing
-assignee: taro
+status: done
 author: cardon
 agents: [cardon, Hurón]
 links:
@@ -136,6 +135,10 @@ and the load's tail drawing the map.
 ### 2026-12-16, taro: an answer: (1)
 
 > (1)
+
+### 2026-12-16, Hornero: (1), closed
+
+Left as it is, and this task is done. What is left of the song's part is in `the-song-a-map-turns-on-goes-up-inside-the-load`.
 
 ## Log
 

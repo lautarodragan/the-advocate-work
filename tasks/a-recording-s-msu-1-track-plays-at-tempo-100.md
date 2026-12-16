@@ -57,3 +57,53 @@ card, not ROM.
 ### 2026-12-16, taro: a comment
 
 > Can you measure "a track per tempo" for ABL, TFW, BoT, DN and VD, too? How many are we missing today in those games, and how much more would the tracks weigh?
+
+### 2026-12-16, Hornero: a question for taro: the same choice, measured on every port
+
+Measured on 2026-12-16 over each port's `data/`: every `PlayBGM`,
+`ChangeSystemBGM`, map song and system song that names a song with a track.
+
+**It is wider than this task said: it is not only recordings.** With the
+MSU-1 the ROM ignores the tempo for every track, MIDI renders too
+(`runtime/bgm_level.s`). Without it, the SPC700 does follow a MIDI's.
+
+"Missing" is how many pairs of song and tempo, other than 100, the game
+asks for and does not get. "Net" takes away the tracks at 100 that no
+command asks for, which would no longer be made.
+
+| game | missing | songs | commands | tracks now | added | net |
+|---|---|---|---|---|---|---|
+| ABL | 5 | 4 | 14 of 795 | 2,537 MB | 63.5 MB | -5.7 MB |
+| The Frozen World | 0 | 0 | 0 of 47 | 991 MB | 0 | 0 |
+| Book of Three | 0 | 0 | 0 of 124 | 1,014 MB | 0 | 0 |
+| Desert Nightmare | 2 | 2 | 2 of 67 | 266 MB | 14.9 MB | -1.5 MB |
+| Vampires Dawn | 14 | 5 | 79 of 776 | 2,614 MB | 324.5 MB | +241.3 MB |
+| LISA | 23 | 13 | 106 of 145 | 207 MB | 241.2 MB | +234.1 MB |
+| Ib | 9 | 7 | 23 of 157 | 315 MB | 115.7 MB | +107.6 MB |
+| Sunset Over Imdahl | 8 | 3 | 12 of 43 | 261 MB | 98.6 MB | +97.8 MB |
+| The Way | 5 | 3 | 7 of 51 | 373 MB | 11.5 MB | +3.3 MB |
+| Dooms 2 | 2 | 2 | 2 of 159 | 1,510 MB | 67.2 MB | -33.6 MB |
+| Zounds | 2 | 2 | 2 of 139 | 878 MB | 18.3 MB | -9.2 MB |
+| El Dorado | 1 | 1 | 1 of 13 | 111 MB | 23.2 MB | +23.2 MB |
+
+What stands out:
+- **ABL's title** asks for tempo 130 and plays at 100 with the MSU-1.
+- **Vampires Dawn**: 188 MB of its 324 are one song, `mw-battle`, at nine
+  tempos from 60 to 150. The other five are `Level04` at 110 and 120,
+  `Forest-02` at 120, `Town1` and `Blue Velvet` at 110.
+- **LISA** is the one it changes most: 106 of its 145 commands, its title
+  at 80 among them.
+
+The weights are estimates: each track's size today by 100 / tempo. The
+commands are counted in the data, whether or not the cartridge carries
+their map or page.
+
+1. **A track per tempo**: each song is built at the tempos the game asks
+   for, a MIDI rendered faster or slower at the same pitch, and a
+   recording resampled, as RM2k does.
+2. **At 100, as today**: a divergence written in the book.
+
+I recommend **1**, for both. Most ports weigh about the same as today,
+and it is the card's room, not the ROM's. Not measured: what the larger
+table of track numbers costs in ROM; it should be little, 71 pairs over
+the twelve games and 23 in the one with most.

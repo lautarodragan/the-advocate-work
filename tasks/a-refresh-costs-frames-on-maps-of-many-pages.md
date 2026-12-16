@@ -5,7 +5,6 @@ type: refactor
 status: todo
 agents: [cardon, Calandria]
 author: aguara
-assignee: taro
 links:
   found-in: [frozen-world-the-battle-maps-lag]
   relates: [abl-lazer-teeth-s-rock-lags, a-common-event-s-variable-write-refreshes-pages-no-one-looks-at, a-refresh-hides-again-rows-that-are-already-hidden, walkers-without-a-slot-ask-for-one-on-every-refresh, a-refresh-of-many-events-split-across-ticks]
@@ -82,6 +81,10 @@ covers; small maps gain little, but they lose nothing.
 ### 2026-12-16, taro: an answer: (1)
 
 > (1)
+
+### 2026-12-16, Hornero: (1), every map
+
+The table goes on every map. It stays in `todo` with nobody on it; what is left is the runtime half and the converter's table, as the log's design has them. Not started.
 
 ## Log
 

@@ -72,6 +72,10 @@ A note's description is now an opaque message window with a System cut from the 
 
 > (1)
 
+### 2026-12-16, Hornero: (1), the window stays
+
+The description's window stays as it is. The task remains in testing for the other half of what you reported, the cursor that showed twice for some frames: it is done when you see it gone.
+
 ## Log
 
 ### 2026-12-15, Hornero: Opened

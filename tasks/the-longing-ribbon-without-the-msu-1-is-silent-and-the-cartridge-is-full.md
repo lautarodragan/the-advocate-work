@@ -5,7 +5,6 @@ type: feature
 game: the-longing-ribbon
 status: draft
 author: tijereta
-assignee: taro
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
 ---
@@ -62,3 +61,7 @@ out.
 ### 2026-12-16, taro: an answer: (1)
 
 > (1)
+
+### 2026-12-16, Hornero: (1), for when it is ported
+
+The MSU-1 is required if The Longing Ribbon becomes a port. It is not one yet, so there is nothing to change today: this stays a draft, decided, and waits for that.
