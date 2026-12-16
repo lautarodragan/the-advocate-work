@@ -58,3 +58,62 @@ taro, in chat, on Ib's portraits:
 taro, in chat:
 
 > hmm hagamos ambas, en paralelo, ahora: la medición, sin tocar código, y el cambio de en /data, solo para el Map0001, así puedo darme una idea de cómo queda. ambas son buenas soluciones para tener en varios juegos.
+
+### 2026-12-16, Cardón: The four games' message pictures
+
+Measured at the-advocate `c4dc5f6c` (tools as installed) and the ports
+`6582378a`, from each game's dump: Ib's and Desert Nightmare's `data/`,
+Unterwegs in Düsterburg (UiD) dumped from Chajá's retouched copy,
+Alter Aila (AA) from Calandria's crutched copy, each with the survey's
+`advocate.toml` from the branches `chaja-uid` and `calandria-alter-aila`.
+Throwaway scripts in `~/scratch/cardon/msgpics/`: `scan.py` (which
+pictures come before a message, and the maps that reach them, a page's
+own or through a `CallEvent`), `imginfo.py` and `nineslice.py`.
+
+#### The pictures that frame a message
+
+| game | frame | its fill | portrait | maps that show them |
+|---|---|---|---|---|
+| Ib | `waku`, `waku2`, `waku3`: 320x80, box from x 80, 15 colours at 15 bits, a clean 9-slice (2–3 distinct columns along each edge), black inside | the frame's own black | `icon_*`: 46 used of 49, 72x71, opaque, 135–233 colours at 15 bits (256 in the file); at (40, 200), left of the box | 86 of 146 maps; 2,235 `ShowPicture`s of a portrait, all but 4 right before a message; up to 19 distinct portraits on one map, 6 the median |
+| UiD | `xrahmen` (and `-klein`, `-schmal`): 320x80, a gold bevelled frame, 93 colours at 15 bits, not a clean 9-slice (24 distinct columns on the top edge: a light gradient) | `xfarbe`: a dark green texture, 10 colours at 15 bits, shown at 25% transparency | none: faces, `ChangeFaceGraphic`, 19,110 of them | 307 of 356 maps, all through common events 34–41 |
+| Desert Nightmare | `TextboxRahmen`, 320x84, 17 colours | `TextboxInnen`, black, 6 colours | none: faces | **already the window**: Hurón's port edit of 2026-11-21 (task `desert-nightmare-own-message-frame`) |
+| AA | `MsgBoxFrame`, 305x75, 23 colours, two compartments —a face box and the text box—, so not a 9-slice; `…Double` for two speakers | `MsgBoxBack`, scan lines, 2 colours, at 30% transparency | `Pic-Msg*`: 24 used of 47, **48x48**, 8–29 colours, at (280, 200), right of the box | frame on 176 of 302 maps (78 from their own pages); portraits on 126 maps, 705 `ShowPicture`s, up to 13 distinct on one map, 2 the median |
+
+UiD, DN and AA fade the frame in and out with `MovePicture` (0.2–0.3 s);
+Ib shows and erases it at once. AA's and UiD's fills stay translucent.
+
+On the console a screen picture is scaled to four fifths across and
+fourteen fifteenths down (`Screens::place` in rm2k-snes-images): Ib's
+portrait lands as **57x66** at (3, 154), AA's as **39x45** at (204, 164).
+Cut as the converter cuts pictures (32x32 objects, a sparse block as
+8x8 ones; `as_cells` in rm2k-snes-convert's `pictures.rs`), Ib's is four
+32x32 objects and eight 8x8 ones, **72 tiles**, 80 rounded to the bank's
+rows; AA's two 32x32 and six 8x8, **38 tiles**, 48 rounded.
+
+### 2026-12-16, Cardón: A portrait at 15, 30 and 45 colours
+
+Side by side in `/shared/captures/2026-12-16-message-pictures/`
+(`ib-portraits.png`, `aa-portraits.png`, and the README says each
+column). Adeleine unchanged, driven from a throwaway crate with a path
+dependency on `snes/adeleine` (`~/scratch/cardon/msgpics/quant/`), on the
+portrait scaled to the console's size and taken to 15 bits.
+
+* **15 colours the way the converter reduces a picture today**
+  (`keep_most_used`: black and the 14 most used) **is not good enough**:
+  Mary's blue eyes and Ib's red ones go —too few pixels to be among the
+  most used— and the skin flattens into one colour.
+* **15 colours with `merge_least_visible`** —what the backdrops and the
+  battlers already use— keeps the eyes and the skin's shading: a little
+  coarser than the original, recognisably the same. One sprite palette.
+* **30, one palette of 15 per 8x8 tile** (`reduce_colors`, two palettes):
+  hard to tell from the original at the console's size. 45 adds little
+  over 30.
+* **30 and 45, one palette per 32x32 block**: close to the 8x8 ones; a
+  block that holds both eyes and hair has to share, and Mary's eyes go a
+  shade greyer.
+
+So the portrait needs **one sprite palette** if the converter reduces it
+with `merge_least_visible` instead of `keep_most_used`, and two for a
+look close to the original. Alter Aila's portraits have 8 to 29 colours
+in the file, so 30 is lossless before the scaling; at 15 with
+`merge_least_visible` they lose almost nothing.
