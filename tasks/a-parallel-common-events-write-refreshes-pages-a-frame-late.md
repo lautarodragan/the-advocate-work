@@ -80,3 +80,7 @@ count seen on its frame) was already right, and stays as the guard.
 ### 2026-12-16, Hurón: The refresh's mark comes back
 
 Half of it back (`huron-fixes`, 1fbb1692): the refresh marks a newly active autostart page again. Without that mark ten of Desert Nightmare's boot tests went red, measured with main's tools (green but for one, `test_the_load_screen_from_the_title_draws_its_cursor`) and with the series' tools with and without the mark (all 37 green with it). What stays is the refresh after the parallel common events: the Echo copies Tally's first count. The Candle's half of the test is a strict `xfail`, and what remains goes to the draft `an-autostart-page-a-refresh-activates-starts-in-that-frame`.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Hurón's series is merged into main: the-advocate 8562ddcd, ports 7f375839. Verified on the merged tree, with Hurón's and Cardón's series together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1775 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). At the merge, Cardón's four opcodes moved up one, to 0x62-0x65, after Mulita's OP_EQUIP_HANDS.

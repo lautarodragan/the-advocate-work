@@ -60,3 +60,7 @@ RPG_RT, so a common event's rain is every map's.
 Test: `rain_only_a_common_event_sets_is_rain` in rm2k-snes-convert, red
 before the change. The ports' ROMs: built with this branch for `just
 boot`; which ones change, only those whose common events set rain.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Hurón's series is merged into main: the-advocate 8562ddcd, ports 7f375839. Verified on the merged tree, with Hurón's and Cardón's series together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1775 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). At the merge, Cardón's four opcodes moved up one, to 0x62-0x65, after Mulita's OP_EQUIP_HANDS.

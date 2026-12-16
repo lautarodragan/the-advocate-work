@@ -94,3 +94,7 @@ The new runtime code (`op_var_range`, `op_switch_range`, `op_var_at`, `var_slot_
 ### 2026-12-16, Cardón: What the fix moved elsewhere
 
 Fixing this made "this event" nobody after a jump, and 29 FlashSprites of Vampires Dawn that used to compile onto the wrong event left 7 pages out; the flash is now skipped as RM2k skips it, in [`moveevent-on-an-event-the-map-does-not-have`](moveevent-on-an-event-the-map-does-not-have.md)'s log. And Vampires Dawn's map 58 intro, which now runs, moved the ports' flying-head case, started now with switch 17 on (ports `cardon-fixes`, abeff60b).
+
+### 2026-12-16, Hornero: Merged and verified
+
+Cardón's series is merged into main: the-advocate 8562ddcd, ports 7f375839. Verified on the merged tree, with Hurón's and Cardón's series together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1775 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). At the merge, Cardón's four opcodes moved up one, to 0x62-0x65, after Mulita's OP_EQUIP_HANDS.
