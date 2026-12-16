@@ -9,7 +9,7 @@ author: carpintero
 agents: [Carpintero, Cardón]
 links:
   found-in: [where-a-cold-build-spends-its-time]
-  relates: [a-chipset-that-draws-alike-is-converted-whole, what-is-left-of-a-background-s-conversion]
+  relates: [a-chipset-that-draws-alike-is-converted-whole, what-is-left-of-a-background-s-conversion, advocate-build-peaks-at-12-gib]
 ---
 
 Measured by Carpintero on 2026-12-04, doing
