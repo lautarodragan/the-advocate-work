@@ -79,6 +79,10 @@ should go from ~3 frames to less than one. The runtime half is not written.
 Vampires Dawn's anyway, and a single path is what the suite already
 covers; small maps gain little, but they lose nothing.
 
+### 2026-12-16, taro: an answer: (1)
+
+> (1)
+
 ## Log
 
 ### 2026-11-17, Aguará: seen again

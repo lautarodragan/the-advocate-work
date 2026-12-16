@@ -53,3 +53,7 @@ A recording played at another tempo: what should its track do?
 I recommend **1**: in this game the tempo is part of the sound design —the
 same rain or pulse slowed into a dream—, and the cost is disk on the
 card, not ROM.
+
+### 2026-12-16, taro: a comment
+
+> Can you measure "a track per tempo" for ABL, TFW, BoT, DN and VD, too? How many are we missing today in those games, and how much more would the tracks weigh?

@@ -68,6 +68,10 @@ A note's description is now an opaque message window with a System cut from the 
 2. **More tones**: the same window, with the gradient in more bands. It costs some of the System's colours, which are shared with the text.
 3. **Picture where it fits**: the game's box picture with its fade on the 108 maps where it fits, and the window only on the others. The same note would look different depending on the map.
 
+### 2026-12-16, taro: an answer: (1)
+
+> (1)
+
 ## Log
 
 ### 2026-12-15, Hornero: Opened

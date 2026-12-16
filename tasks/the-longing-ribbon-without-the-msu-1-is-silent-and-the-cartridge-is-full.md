@@ -58,3 +58,7 @@ If The Longing Ribbon is ported, what does it need besides the ROM?
 I recommend **1**: the music is recordings no MIDI would stand in for,
 and the cartridge is already full with two maps and the battles still
 out.
+
+### 2026-12-16, taro: an answer: (1)
+
+> (1)

@@ -47,3 +47,7 @@ A track made from a recording: at what level?
 I recommend **1**: the game's author mixed these by hand, and a recording
 has nothing in common with fluidsynth's low render, which is what the
 normalization was for.
+
+### 2026-12-16, taro: an answer: (1)
+
+> (1)

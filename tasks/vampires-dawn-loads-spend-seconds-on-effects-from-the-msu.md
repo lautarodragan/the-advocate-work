@@ -133,6 +133,10 @@ and the load's tail drawing the map.
 
 **Recommendation**: 1. The number left is the load's, not the effects'.
 
+### 2026-12-16, taro: an answer: (1)
+
+> (1)
+
 ## Log
 
 ### 2026-10-20, Tijereta: checked

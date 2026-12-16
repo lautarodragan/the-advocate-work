@@ -56,3 +56,7 @@ If LISA is ported, what does it sound like without the MSU-1?
 I recommend **1**: the music is the game's own recordings, a sax and
 noise loops that no MIDI would stand in for, and option 3 is someone's
 work for every song.
+
+### 2026-12-16, taro: an answer: (1)
+
+> (1)
