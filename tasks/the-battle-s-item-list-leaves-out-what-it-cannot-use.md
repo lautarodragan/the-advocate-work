@@ -2,10 +2,9 @@
 name: "The battle's item list leaves out what it cannot use"
 description: "RM2k's battle lists every item the party holds and greys out the ones it cannot use there; the port's lists only the ones it can use, so the test game's Way Home and any key item or equipment are missing from it"
 type: bug
-status: testing
+status: done
 author: hornero
 agents: [cardon, Tijereta]
-assignee: taro
 links:
   found: [the-battle-greys-switch-items-and-medicines-rm2k-lets-use, screen-letters-name-catches-the-message-arrow-on-bsnes]
 ---
@@ -89,3 +88,9 @@ one needing `AUDIT_CORE` passed when given it—.
 ### 2026-12-16, Hornero: Merged and verified
 
 Tijereta's series is merged into main: the-advocate c4dc5f6c, ports 9d9d0ccd. Verified on the merged tree, with Tijereta's, Calandria's and Chajá's branches together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1804 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed).
+
+### 2026-12-16, Hornero: Done: taro saw it working
+
+taro played ABL's build of 2026-12-16 (the-advocate c4dc5f6c) and confirmed it in chat:
+
+> Nice. Excepto lo de las cajas antes de primer face, pude ver todo andando bien en ABL
