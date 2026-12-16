@@ -2,10 +2,11 @@
 name: "A tint asked for again every frame costs three frames"
 description: "LISA: The First's map 1 has a parallel page whose only command is TintScreen (60, 60, 130, 120) with no wait, so it asks for the same tint on every tick; the console rebuilds every palette each time, and the room runs at 4 frames a tick, 15 fps, where RM2k does nothing"
 type: bug
-status: todo
+status: doing
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Hurón]
 game: lisa-the-first
+assignee: huron
 links:
   relates: [a-brightening-tint-lifts-the-black-where-the-map-draws-nothing]
 ---
@@ -39,3 +40,11 @@ the original is black, which is
 with this tint's blue at 130.
 
 ## Log
+
+### 2026-12-16, Hornero: Taken for Hurón
+
+taro, in chat:
+
+> Es cierto! Apagar el Tint con el debug menu remueve el lag completamente.
+>
+> Lanzá a-tint-asked-for-again-every-frame-costs-three-frames solo, que seguro tiene un arreglo trivial.
