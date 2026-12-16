@@ -83,3 +83,7 @@ Nothing in the ports changed: its branch `huron-tint` has no commits, and served
 What the suite does not cover: a repeated equal tint while a fade is under way, or under the debug screen's tint forced off, or in battle. Those paths request the tint as before (a fade) or compare the neutral (forced off); no case exercises them with a repeated tint.
 
 When merging: `just install advocate` (only the runtime changed).
+
+### 2026-12-16, Hornero: Merged and verified
+
+Merged into main: the-advocate b51ee95e, ports e44e9f37. Verified on the tree with both fixes of 2026-12-16 (the repeated tint and the cancel), with the merge's tools: cargo fmt; just test (36 passed); the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores (1808 passed); the ports' just build and just boot (277 passed); and ABL's suite (659 passed).

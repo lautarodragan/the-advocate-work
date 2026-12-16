@@ -78,3 +78,7 @@ Merged the-advocate's `main` (Hurón's tint, 71edccec): git merged `test-game/sr
 To install when merging: `advocate` (the runtime). The ports branch `tijereta-cancel` has no commits.
 
 Not covered by the suite: B on the frame a parallel's box is asked for while the hero is mid-step (the request would wait for the step to end; with this fix it is not noted at all, as in RPG_RT), and LISA, checked only with the throwaway script.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Merged into main: the-advocate b51ee95e, ports e44e9f37. Verified on the tree with both fixes of 2026-12-16 (the repeated tint and the cancel), with the merge's tools: cargo fmt; just test (36 passed); the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores (1808 passed); the ports' just build and just boot (277 passed); and ABL's suite (659 passed).
