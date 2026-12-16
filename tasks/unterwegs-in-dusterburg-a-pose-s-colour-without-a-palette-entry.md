@@ -3,7 +3,7 @@ name: "Unterwegs in Düsterburg: a pose's colour without a palette entry stops t
 description: "On maps 246 (Zanns Zimmer) and 266 (Mutter mit Kind) Wally stops with \"colour [r, g, b] of pose N has no palette entry\": a character's pose has a colour the palette built for it never mapped"
 type: bug
 game: unterwegs-in-dusterburg
-status: draft
+status: cancelled
 author: chaja
 agents: [Chajá]
 links:
@@ -38,3 +38,9 @@ unpacked; take 246 and 266 out of `excluded` and `just build`.
 **What is right**: whatever pose the map can show has its colours in its
 palette, nearest if they do not fit, as RM2k draws every pixel. A bug, with
 nothing to choose.
+
+## Log
+
+### 2026-12-16, Chajá: Fixed by e56a5da9
+
+With the-advocate's `main` merged into `chaja-uid` (`e53e40b6`, which carries Tijereta's `e56a5da9`, "A character whose poses are all blank still draws the others"), maps 246 and 266 go through Wally: the build put them in and stopped later, at the audio. The same cause as The Longing Ribbon's invisible switches; closed by that fix.

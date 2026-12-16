@@ -3,13 +3,13 @@ name: "Unterwegs in Düsterburg: what it takes to port"
 description: "taro left Unterwegs in Düsterburg 1.3 in English (Grandy; Aranael's fan translation, RPG Maker 2000) to see what porting it would take: does it import and build, what does it use that the engine lacks, how much room it needs"
 type: research
 game: unterwegs-in-dusterburg
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Chajá]
-assignee: chaja
+assignee: taro
 links:
   relates: [ib-what-it-takes-to-port]
-  found: [unterwegs-in-dusterburg-a-map-past-1024-background-tiles-stops-the-build, unterwegs-in-dusterburg-a-pose-s-colour-without-a-palette-entry, unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram, unterwegs-in-dusterburg-more-than-255-big-pictures, unterwegs-in-dusterburg-a-band-past-bg2-s-reach-on-map-56, unterwegs-in-dusterburg-a-map-that-substitutes-more-than-16-blocks, unterwegs-in-dusterburg-the-debug-screen-s-windows-do-not-fit, unterwegs-in-dusterburg-a-band-of-more-than-255-cells-stops-the-build, unterwegs-in-dusterburg-the-message-window-is-two-pictures, unterwegs-in-dusterburg-the-music-s-sounds-pass-one-bank, unterwegs-in-dusterburg-change-face-graphic-in-troop-pages, unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge, unterwegs-in-dusterburg-the-first-question-shows-other-text-and-loops]
+  found: [unterwegs-in-dusterburg-a-map-past-1024-background-tiles-stops-the-build, unterwegs-in-dusterburg-a-pose-s-colour-without-a-palette-entry, unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram, unterwegs-in-dusterburg-more-than-255-big-pictures, unterwegs-in-dusterburg-a-band-past-bg2-s-reach-on-map-56, unterwegs-in-dusterburg-a-map-that-substitutes-more-than-16-blocks, unterwegs-in-dusterburg-the-debug-screen-s-windows-do-not-fit, unterwegs-in-dusterburg-a-band-of-more-than-255-cells-stops-the-build, unterwegs-in-dusterburg-the-message-window-is-two-pictures, unterwegs-in-dusterburg-the-music-s-sounds-pass-one-bank, unterwegs-in-dusterburg-change-face-graphic-in-troop-pages, unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge, unterwegs-in-dusterburg-the-first-question-shows-other-text-and-loops, unterwegs-in-dusterburg-the-msu-sound-effect-tables-pass-a-bank]
 ---
 
 taro uploaded Unterwegs in Düsterburg on 2026-12-15, after Ib, to be looked
@@ -91,3 +91,13 @@ With 308 of 356 maps (48 left out), `just space`: 126 of 126 data banks, none fr
 **It does not play past its first question** (draft [`unterwegs-in-dusterburg-the-first-question-shows-other-text-and-loops`](unterwegs-in-dusterburg-the-first-question-shows-other-text-and-loops.md)): snes9x, the ports' harness, A every 8 ticks for 30,000 ticks and then by hand every 60. The options of "Movement Speed" show pieces of other messages, A never moves the page, and the question opens again on map 41. Captures in `~/scratch/chaja/uid/caps/play-snes9x/` and `caps/q1/`.
 
 `culprits.json` of the build: maps 28,519 of 29,005 pages compile; troops 200 of 866, `ChangeFaceGraphic` the culprit on 570 (draft [`unterwegs-in-dusterburg-change-face-graphic-in-troop-pages`](unterwegs-in-dusterburg-change-face-graphic-in-troop-pages.md)); commons 109 of 115. And the game's dialogue box is two pictures from common events 34-41, 3,909 calls, not drawn on about 280 maps (draft [`unterwegs-in-dusterburg-the-message-window-is-two-pictures`](unterwegs-in-dusterburg-the-message-window-is-two-pictures.md)).
+
+### 2026-12-16, Chajá: Main merged, the branch verified, the book's page
+
+The host ran out of RAM on 2026-12-15 and killed the first run of the test game and a build; both were run again, one at a time.
+
+With the-advocate's local `main` (`051ba587`) merged into `chaja-uid`, `e53e40b6`, and installed locally: `just crate-test mapdata` and `events` green; `just test` 36 passed; `just test-game -n 4` (SOUNDFONT FluidR3_GM) 1,773 passed, 2 failed, both in `test_retro.py` —`test_bsnes_skipping_leaves_the_same_console` and `test_a_bsnes_console_hears_only_its_own_audio`, which came with main that day (`5ebb168f`, `6a978b2c`) and ask for a bsnes core with `bsnes-audio-queue.patch`; the installed core is from 2026-12-15 09:19—. ABL's suite was not run: the switch table's new `compar_table` entry is covered by the test game alone.
+
+With that main, maps 246 and 266 go through Wally (Tijereta's `e56a5da9`): their draft closed. And the build stops earlier than before, at `the .msu sound effect tables go over a bank: 94546 B`, with 246 and 266 in or out (draft [`unterwegs-in-dusterburg-the-msu-sound-effect-tables-pass-a-bank`](unterwegs-in-dusterburg-the-msu-sound-effect-tables-pass-a-bank.md)); not bisected. The room and the first minutes were measured with `bf44ca63`.
+
+The book's page, `src/research/2026-12-15-unterwegs-in-dusterburg.md` on the docs' `chaja-uid` (`f4130a1`). The ports' project on the ports' `chaja-uid` (`29ed2de4`, main merged in `c85f8ca7`), without `data/` and with no default `GAME_DIR`: its README says how to remake both, the retouched songs included. Nothing left running.
