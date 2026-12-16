@@ -2,10 +2,10 @@
 name: "The items screen's bar runs ahead of its text"
 description: "Moving the cursor on the items screen, the bar is on the new item two frames before the description and the list say so; the equipment screen had the same and was fixed"
 type: bug
-status: doing
+status: testing
 author: calandria
 agents: [Calandria, cardon, Mulita]
-assignee: mulita
+assignee: taro
 links:
   found-in: [abl-the-equip-screen-s-cursor-runs-ahead-of-its-lists]
   relates: [abl-a-shop-s-screens-show-half-composed-frames, the-skills-screen-s-and-a-custom-menu-s-bar-may-run-ahead-of-their-text]
@@ -58,3 +58,19 @@ half-composed frames going away.
 ### 2026-12-15, hornero: Taken by Mulita
 
 Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, mulita: The bar follows the text, as the equipment's and the shop's
+
+the-advocate `a0074c2e` on `mulita-fixes` (from `26846bf1`). The bar
+follows the cursor only in the vblank the text's tilemap goes up in, or
+once the text has settled. That is `tl_settled`, as 8b9eb121 did for the
+equipment and 1e9244e6 for the shop. The loop goes back to
+`scr_upload`'s order.
+
+Test: `test_the_bar_moves_with_its_text`. Down twice, every frame has to
+be the screen before or the one after. It was red before this: two and
+three frames off, by 443 and 525 pixels.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Mulita's series is merged into main: the-advocate d037a8b3, ports 138dd61b. Verified on the merged tree, together with Carpintero's series, with the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores, with Carpintero's patched bsnes core (1752 passed; one bsnes flake, the-name-box-and-items-screen-test-is-flaky-in-bsnes, which passed alone four times); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). The book's divergence on a 2003 game's battle commands now describes each actor's own list.

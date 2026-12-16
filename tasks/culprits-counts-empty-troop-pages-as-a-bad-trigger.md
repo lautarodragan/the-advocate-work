@@ -2,9 +2,9 @@
 name: "Culprits counts empty troop pages as a bad trigger"
 description: "A troop page with no condition and no command is counted under 'a trigger the ROM cannot look at', which says The Frozen World compiles 0 of 80 troop pages and The Book of Three leaves out 95 for a trigger; nothing is lost, an RM2k page without a condition never runs"
 type: bug
-status: doing
+status: testing
 author: calandria
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -53,3 +53,14 @@ check El Dorado.
 ### 2026-12-15, hornero: Taken by Carpintero
 
 Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, carpintero: Fixed: a never_run total, apart from the refusals
+
+the-advocate `carpintero-fixes` `591d23fb`, ports `494bae37` (`culprits.py`), book `e6d14d7`.
+
+* `troops::never_runs(page)`: none of the ten condition flags set, 2003's included, as `AreConditionsMet` in easyrpg-player asks ("Pages without trigger are never run"). Such a page is not chased; `report` counts it under a new `never_run` total and leaves it out of `commands` and `pages`. A page on a 2003 condition alone is still a refusal: in a 2003 game it runs.
+* Test in `rm2k-snes/events/tests/culprits.rs` over the small game's troop 1 (one empty page, one on the fatigue): red before (`bad_trigger` 2, no `never_run`), green after (1 and 1).
+* Measured with `just culprits`: El Dorado and The Frozen World, troops "80 pages, 0 compile, 0 with a trigger the ROM cannot look at, 0 stop at the page as a whole, 80 never run". El Dorado is the same case: all 80 are default pages. The Book of Three was not built; its dump has 95 pages with no condition and no command, which is what the report counted under the bad trigger before.
+* Book: El Dorado's and The Frozen World's pages say what the 0 of 80 is, and the progress page marks cause 13 fixed.
+
+The other games' dumps, for whoever reads a report: Vampires Dawn 336 of 362 troop pages are such pages, Desert Nightmare 100 of 100, Dooms 2 78 of 82, Zounds 28 of 105, The Way 12 of 60, Sunset 1 of 1.

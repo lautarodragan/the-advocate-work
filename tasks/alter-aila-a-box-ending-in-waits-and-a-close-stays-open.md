@@ -3,9 +3,8 @@ name: "Alter Aila: a box ending in waits and a close stays open"
 description: "In the prologue's ability introductions on map 259, a box whose last line ends in `\\|\\|\\|\\|\\^` stops typing before its last letters and never closes, in snes9x and bsnes alike: the event waits forever"
 type: bug
 game: alter-aila
-status: doing
+status: cancelled
 author: calandria
-assignee: huron
 agents: [Hurón]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -51,3 +50,23 @@ Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT
 ### 2026-12-15, hornero: Taken by Hurón
 
 Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Hurón: Not a hang: four one-second waits
+
+Not reproduced with the-advocate 26846bf1 (main's tools) nor with
+`huron-fixes`, on a copy of Calandria's `prologue` cartridge: the box does
+not hang, it waits. `\|` is RPG_RT's one-second wait, 61 frames
+(`Window_Message`, easyrpg-player), not a quarter second (that is `\.`),
+so `\|\|\|\|\^` holds the full box 244 ticks before it closes, and the
+probe's `after 40 … after 160` ended inside that wait. Measured, A every 16
+ticks from the title, snes9x and bsnes: Indigo's box typed in full,
+period included, at tick 1920, `FAR_MSG_PAUSE` 244 counting down, closed at
+2164; the next boxes open and close on their own up to tick 9000 (opened at
+2199, 2847, 3402, 3647, 4196, 5400; closed at 2753, 3367, 3553, 4161,
+5185, 5457), the same with both tools.
+
+The missing period of the task's capture was not seen; it may have been
+the survey's earlier tools (dc2d6352 plus 8b76e509), which 26846bf1's
+merge of `calandria-alter-aila` replaced. Nothing to fix: cancelled. A
+test-game case of three such boxes (a lectern) passed on both tools and
+was dropped from the series.

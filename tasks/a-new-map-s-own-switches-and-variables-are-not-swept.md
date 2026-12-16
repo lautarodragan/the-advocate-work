@@ -2,7 +2,7 @@
 name: "A new map's own switches and variables are not swept"
 description: "The event compiler gives slots to the variables and sizes the switch table from every map of the dump, not from the project's new maps: a switch or a variable only a new map names —a debug map's— is past the table or has no slot, and the event that names it in a condition is left out"
 type: bug
-status: doing
+status: cancelled
 assignee: calandria
 agents: [carpintero, Calandria]
 author: carpintero
@@ -53,3 +53,22 @@ today.
 ### 2026-12-15, hornero: Taken by Calandria
 
 Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, calandria: Already swept since the debug map lives in data/: cancelled
+
+Measured at the-advocate `26846bf1`: the project's new maps are no longer
+in `patches/manual/maps/` but in the port's `data/maps/`, the dump itself,
+since `78d989fa` ("The debug map and its start are read from data/",
+2026-12-12) and `8dbd8c3a` ("The tools stop reading a port's
+patches/manual/"). `Game::from_dump` lists `dump.map_files()`, so the debug
+map —ABL's `Map1000.json`, the only new map a project may have— is one
+more map of `game.map_ids`, and `every_map` sweeps it with the game's: its
+switches size `switch_top` and its variables get slots.
+
+To keep it so, a test in the events crate's small game,
+`a_new_maps_own_switch_and_variable_are_swept` in
+`rm2k-snes/events/tests/small_game.rs`: the small game copied with a map
+1000 that turns switch 1500 on and sets variable 4321; the scan says 1500
+is the table's top and 4321 has a slot. It passes on `26846bf1`, so it was
+not seen red: it guards, it does not show a fix. Branch `calandria-fixes`
+of the-advocate. Nothing else to do, so cancelled.

@@ -74,3 +74,7 @@ ports' `just boot`, which builds the nine games, 268 passed; ABL's `just
 tests` 659 passed, 2 skipped.
 
 **To install when merging: `advocate`.** Nothing seen or heard changes.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Carpintero's series is merged into main: the-advocate d037a8b3, ports 138dd61b. Verified on the merged tree with the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores, run with Carpintero's patched bsnes core (1752 passed; one bsnes flake, the-name-box-and-items-screen-test-is-flaky-in-bsnes, which passed alone four times); the ports' just build and just boot (269 passed); and ABL's suite (659 passed).

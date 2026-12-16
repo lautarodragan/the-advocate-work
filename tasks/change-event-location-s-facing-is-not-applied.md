@@ -2,10 +2,10 @@
 name: "ChangeEventLocation's facing is not applied"
 description: "RPG Maker 2003's ChangeEventLocation says which way the event faces where it is placed; the console keeps the facing it had"
 type: bug
-status: doing
+status: testing
 author: mulita
 agents: [Mulita, cardon, Hurón]
-assignee: huron
+assignee: taro
 links:
   found-in: [a-teleport-s-facing-is-not-applied]
 ---
@@ -42,3 +42,20 @@ nothing to choose, four uses in Zounds named above.
 ### 2026-12-15, hornero: Taken by Hurón
 
 Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Hurón: The facing goes as a forced route of one turn
+
+Branch `huron-fixes` of the-advocate. RPG_RT's `CommandChangeEventLocation`
+(easyrpg-player's `game_interpreter.cpp`, "RPG2k3 feature") applies the
+fifth parameter only with the cell constant, after `MoveTo`:
+`SetDirection` and `UpdateFacing`. The compiler now follows the
+`OP_PLACE` with a forced route of the one `face_*` command (`OP_ROUTE`,
+no new opcode) when the parameter is 1 to 4; with the cell in variables
+it emits nothing more, as RPG_RT. Where it differs from RPG_RT, said in
+the comment in `compile.rs`: the turn shows when the route runs, the next
+frame; it replaces a forced route the event was walking; and its own
+route starts over after it.
+
+Test: `change_event_location_s_facing_turns_the_event_with_a_route` in
+rm2k-snes-events, red before the change. **No ROM test**: what Zounds'
+four cases look like is seen by no test, only the bytecode.

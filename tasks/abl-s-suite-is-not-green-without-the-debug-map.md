@@ -2,8 +2,8 @@
 name: "ABL's suite is not green without the debug map"
 description: "advocate.toml says the suite does not depend on [debug] debug_map, but with it off two tests fail, on main too: the opening playthrough's golden was taken through the room's door, and map 1000's versioned patch is left over"
 type: bug
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 agents: [carpintero, Carpintero]
 author: carpintero
 links:
@@ -52,3 +52,13 @@ tests going red for reasons that look like bugs.
 ### 2026-12-15, hornero: Taken by Carpintero
 
 Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, carpintero: Done: the suite refuses without the room, and says so
+
+Ports `carpintero-fixes`, commit `ea04fea0`, as taro answered on 2026-12-02.
+
+* `tests/conftest.py`: `pytest_sessionstart` exits with a usage error when `release` is built without the debug map, naming `[debug] debug_map = true` and taro's answer. Seen: with `debug_map = false`, `just tests tests/tooling/test_justfile.py` builds and exits 4 with that message.
+* `advocate.toml`'s comment on `debug_map` says the suite needs it (it said the opposite).
+* Gone, since they only ran without the map: the `skipif`s of `test_debug_map.py` and `test_hover_tram_scene.py`, the opening playthrough's path from map 4, and `test_video.py`'s condition on the debug-map request.
+
+Not a test of its own: the only way to see it is building the clean delivery, which the suite does not do.

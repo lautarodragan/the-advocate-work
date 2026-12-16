@@ -2,8 +2,8 @@
 name: "A skill learned again at or below the starting level has no name in the level-up message"
 description: "The level-up message of ChangeLevel or ChangeExp says \" learned!\" with no skill name when the skill is one the actor's table teaches at or below its starting level —forgotten, the level dropped, and the level raised again—: the converter only carries the names of skills taught past the starting level, which is all a victory can teach"
 type: bug
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 agents: [tijereta, Mulita]
 author: tijereta
 links:
@@ -51,3 +51,23 @@ Promoted by Hornero: verified with its case; the level-up line naming the skill 
 ### 2026-12-15, hornero: Taken by Mulita
 
 Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, mulita: Every skill learned past level 1 carries its name
+
+the-advocate `a92241dc` on `mulita-fixes` (from `26846bf1`).
+
+easyrpg's `ChangeLevel` calls `LearnLevelSkills(old + 1, new)`, and that
+names every skill it learns, including one forgotten on the way down. The
+battle model's `taught` held only the skills past the starting level. It
+now holds every skill learned at level 2 or above. The victory's line
+check keeps the old set, as `taught_in_victory`.
+
+Test: `test_a_skill_learned_again_below_the_start_is_named`, on case
+`level-relearned`, which ends as the other experience cases do,
+setting variable 2311 to 9. Kael forgets Weaken, drops to level 1
+and climbs two levels. It was red before this, with
+`['Kael  3 reached!', ' learned!']`.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Mulita's series is merged into main: the-advocate d037a8b3, ports 138dd61b. Verified on the merged tree, together with Carpintero's series, with the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores, with Carpintero's patched bsnes core (1752 passed; one bsnes flake, the-name-box-and-items-screen-test-is-flaky-in-bsnes, which passed alone four times); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). The book's divergence on a 2003 game's battle commands now describes each actor's own list.

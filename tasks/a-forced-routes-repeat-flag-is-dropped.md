@@ -2,9 +2,9 @@
 name: "A forced route's repeat flag is dropped"
 description: "A MoveEvent with 'repeat' set runs its route once: OP_ROUTE has no bit for it and the compiler only reads the flag to check the frequency"
 type: bug
-status: doing
+status: testing
 author: cardon
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 ---
 
@@ -52,3 +52,29 @@ next to the ROM. That is now the way to see it, instead of `events.json`.
 ### 2026-12-15, hornero: Taken by Calandria
 
 Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-16, calandria: Done: a repeating route walks lap after lap
+
+Branch `calandria-fixes` of the-advocate, commit "A forced route's
+"repeat" walks it lap after lap". The compiler puts "repeat" in the top
+bit of `OP_ROUTE`'s frequency (`ROUTE_REPEATS` in the bytecode crate) and
+the loss `route-repeat-dropped` is gone. The runtime wraps an event's or
+the hero's forced route at its end, once a frame, as easyrpg-player's
+`Game_Character::UpdateMoveRoute`; `ProceedWithMovement` waits only for
+the first lap (`Game_Map::IsAnyMovePending` asks `!IsMoveRouteFinished()`),
+and `HaltAllMovement` or another route stops it.
+
+Test game: map 133 "Laps", `tests/test_route_repeat.py` (an event's route
+and the hero's, both cores), seen red with the tools of the start commit
+and green with the branch's; a unit test for the bit.
+
+Not covered by any test: a repeating route on a vehicle, and one whose
+event changes page while it walks. ABL's six repeating routes (its cars,
+`this`, on parallel pages) now repeat: ABL's suite ran with the branch's
+tools (see 659 passed).
+
+Verified on the branch merged with local main (`d037a8b3`), with its
+tools: `just test`, `just lint`, the crate tests of bytecode, events,
+battle, mapdata and convert, `just test-game` (both cores, FluidR3, the
+patched bsnes core), ABL's `just tests` and the ports' `just boot`, all
+green. No golden moved.

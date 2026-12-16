@@ -3,9 +3,9 @@ name: "A map event named after a jump is looked up on the map the page left"
 description: "After a Teleport to another map, RM2k reads a CallEvent's, MoveEvent's or ChangeEventLocation's event id on the map it landed on; the compiler reads it on the page's own map, so the wrong event runs or none does. The Longing Ribbon's start loops in the black for it"
 type: bug
 game: the-longing-ribbon
-status: doing
+status: testing
 author: tijereta
-assignee: cardon
+assignee: taro
 agents: [Cardón]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
@@ -68,3 +68,29 @@ Promoted by Hornero: counted over the whole game with its maps and pages, it is 
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Cardón: Fixed: ids after a jump are the destination's
+
+Same root as [`a-page-that-jumped-names-the-new-map-s-events-by-the-old-map-s-ids`](a-page-that-jumped-names-the-new-map-s-events-by-the-old-map-s-ids.md), and fixed for both in one commit of the-advocate's `cardon-fixes`, "An event named after a jump is the destination's".
+
+`MapEvents::after_jump` now takes the destination and swaps in its events, from an `Atlas` of every map of the cartridge as the console loads it, which `prepare` builds for the scan, the compilation and the culprits. RM2k looks every event up on the map it is on (easyrpg's `Game_Interpreter::GetCharacter` → `Game_Map::GetEvent`; `CommandCallEvent` the same). "This event" after the jump is nobody (`Game_Interpreter_Map::OnMapChange` zeroes the frames' event ids); on a map the compiler cannot know (a `RecallToLocation` from variables) no id names anybody. A parallel page keeps its own map's ids, since it does not run on the other side. The landings follow a map event's page called after a jump on the destination too.
+
+Not changed: a `Teleport` inside a branch still counts for every command after it, and a call after a jump is still pasted, not an `OP_CALL_PAGE`.
+
+Tests: `an_event_named_after_a_jump_is_the_destination_s` and the call and landings tests, seen red with the old lookup; the test game's `ids-after-a-jump` (variables 2171-2172), which jumps to the workshop, walks and reads the Mover and calls the Director's page 2.
+
+### 2026-12-16, Cardón: Verified on the merged tree; to testing
+
+The-advocate's `cardon-fixes` at f6221d49 (main baf36e61 merged in), with its tools installed locally, run one suite at a time:
+
+* `just test`, `just lint` (rustfmt, clippy, Goombario over every cartridge of the test game) and the event compiler's, mapdata's and bytecode's crate tests: green.
+* `just test-game`, both cores: green but for `test_retro.py`'s two bsnes audio tests, which need a bsnes core built with `bsnes-audio-queue.patch` (merged into main with Carpintero's series) and fail on this machine's core whatever the branch. `test_screen_letters`'s bsnes case went red once in a parallel run and passes alone.
+* ABL's `just build` and `just tests`: green.
+* The ports, built one game at a time, and `just boot`: green with the ports' `cardon-fixes` (abeff60b), which starts Vampires Dawn's flying-head case with switch 17 on, since map 58's autostart now compiles and runs as in RM2k.
+* Vampires Dawn's `culprits.json` against main's: 18,559 map pages compile instead of 18,556 (the ControlSwitches range, a ControlVars and the seven MoveEvents), and none is lost.
+
+The new runtime code (`op_var_range`, `op_switch_range`, `op_var_at`, `var_slot_of`, `op_event_at`) runs in the test game's cases on both cores. What no test covers: a twin's cell in `StoreEventID`, a pointer into a variable no page names, a toggled range past 64, a `Teleport` inside a branch, and The Longing Ribbon and Ib, which are not ported here.
+
+### 2026-12-16, Cardón: What the fix moved elsewhere
+
+Fixing this made "this event" nobody after a jump, and 29 FlashSprites of Vampires Dawn that used to compile onto the wrong event left 7 pages out; the flash is now skipped as RM2k skips it, in [`moveevent-on-an-event-the-map-does-not-have`](moveevent-on-an-event-the-map-does-not-have.md)'s log. And Vampires Dawn's map 58 intro, which now runs, moved the ports' flying-head case, started now with switch 17 on (ports `cardon-fixes`, abeff60b).

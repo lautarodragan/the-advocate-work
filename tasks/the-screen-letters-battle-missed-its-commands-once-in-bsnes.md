@@ -5,6 +5,8 @@ type: bug
 game: advocate
 status: draft
 author: hornero
+links:
+  relates: [the-name-box-and-items-screen-test-is-flaky-in-bsnes]
 ---
 
 Seen by Hornero on 2026-11-28, verifying the-advocate `bb4c4a4c` (the

@@ -2,10 +2,10 @@
 name: "A page change restarts a route with the same commands"
 description: "When an event changes page and both pages' own routes have the same length and command codes, RM2k keeps the route's place; the ROM starts it over from the first command"
 type: bug
-status: doing
+status: testing
 author: calandria
 agents: [Calandria, cardon, Hurón]
-assignee: huron
+assignee: taro
 links:
   found-in: [abl-the-chase-follows-the-row-talan-is-on]
 ---
@@ -51,3 +51,22 @@ is the one case found.
 ### 2026-12-15, hornero: Taken by Hurón
 
 Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Hurón: The route's place carries over between pages of one family
+
+Branch `huron-fixes` of the-advocate, from 26846bf1.
+
+The converter numbers the pages of an event whose own routes have the same
+RM2k codes —`families` in `rm2k-snes/events/src/route.rs`, easyrpg's
+`CompareMoveRouteCommandCodes`— and writes the number at the page's +2,
+which held the page's number and which the console never read. The
+runtime's `apply_pages` asks `route_keep_note` (FAR4) before
+`load_page_into_slot` starts the route over, and `route_keep_apply` puts
+the index and the wait back after it. Only while the page's own route is
+the one walking: under a forced route the ROM keeps no page index.
+
+Test: the test game's relay, map 146 (`tests/test_route_kept.py`): the
+Keeper's second page has the same codes and walks on; the Starter's has a
+`face_right` more and starts over. Red with the tools of 26846bf1: the
+Keeper started over after four steps. Switch 2021 —2211 to 2220 are past
+the ROM's table of 2048—.

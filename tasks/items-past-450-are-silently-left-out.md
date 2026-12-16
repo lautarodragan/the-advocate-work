@@ -2,10 +2,10 @@
 name: "Items past 450 are silently left out"
 description: "ITEMS_N is ABL's database size, fixed in the tools: a game with more items loses the ones past 450 without a warning, and Frozen World has 500"
 type: bug
-status: doing
+status: testing
 author: chaja
 agents: [Chajá, Calandria]
-assignee: calandria
+assignee: taro
 links:
   found-in: [the-item-index-in-16-bits]
   relates: [let-the-linker-place-the-far-ram-map]
@@ -60,3 +60,36 @@ is the `FARBSS` pool, and `just space` says how much is left.
 ### 2026-12-15, hornero: Taken by Calandria
 
 Taken by Calandria, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-16, calandria: Done: the inventory is as long as the database
+
+Branch `calandria-fixes` of the-advocate, commit "The inventory is as long
+as the game's database". `ITEMS_N` is no longer 451 for every game: both
+the event compiler (`Game::items_n`) and the cartridge's header ask
+`inventory_len` in rm2k-snes-battle, the database's last item plus 0, as
+RPG_RT's `Game_Party::AddItem` takes any item of the database. The scan no
+longer filters past 450. The save's signature carries the size.
+
+Measured on the ports' data (`814eebb4`): Frozen World's database goes to
+500, and its items 451-500 are all unnamed and named by no page, shop or
+drop, so nothing it shows changes; they are in its cartridge now. ABL
+stays 451; a game with fewer items spends fewer bytes.
+
+Tests: `inventory_len`'s own, and the scan's, which asserted 451 was left
+out (seen red with 451 expected in). The events crate's small game gets
+three items. Ports: the comment of `ITEMS_N` in ABL's harness, branch
+`calandria-fixes` of the ports.
+
+The shorter save the test game now has (310 items) exposed a race in
+loading from the title: `irq_music` could run the title's stream with the
+save's song and level between `load_game` and the title silencing its
+song, and the console hung (`test_the_level_travels_in_the_saved_game`,
+snes9x). Fixed in its own commit, "Loading from the title, no music IRQ
+until the title's song is off". And Zounds' debug-map test read 256 bytes
+as its inventory; it reads `ITEMS_N` now (ports, branch `calandria-fixes`).
+
+Verified on the branch merged with local main (`d037a8b3`), with its
+tools: `just test`, `just lint`, the crate tests of bytecode, events,
+battle, mapdata and convert, `just test-game` (both cores, FluidR3, the
+patched bsnes core), ABL's `just tests` and the ports' `just boot`, all
+green. No golden moved.

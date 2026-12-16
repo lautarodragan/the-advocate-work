@@ -2,9 +2,9 @@
 name: "Rain set only by a common event carries no drops"
 description: "scan::has_rain looks at the maps' pages and the test pages but not at the common events, unlike has_sandstorm, so a game whose only rain comes from a common event would build without the drops and its rain would not be drawn"
 type: bug
-status: doing
+status: testing
 author: hornero
-assignee: huron
+assignee: taro
 agents: [Hurón]
 links:
   found-in: [abl-forem-left-out-at-the-factory]
@@ -48,3 +48,15 @@ the test of `possible_items` in `scan.rs`, which builds them with `sweep()`.
 ### 2026-12-15, hornero: Taken by Hurón
 
 Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Hurón: A common event's rain counts
+
+Branch `huron-fixes` of the-advocate. `has_rain` in
+`rm2k-snes/convert/src/scan.rs` walked `pages()`, the maps' and the test
+pages' commands; it now walks `all()`, which adds the common events', as
+the sandstorm's check already did. The weather persists across maps in
+RPG_RT, so a common event's rain is every map's.
+
+Test: `rain_only_a_common_event_sets_is_rain` in rm2k-snes-convert, red
+before the change. The ports' ROMs: built with this branch for `just
+boot`; which ones change, only those whose common events set rain.

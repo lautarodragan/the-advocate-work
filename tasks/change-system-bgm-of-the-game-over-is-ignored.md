@@ -2,9 +2,9 @@
 name: "ChangeSystemBGM of the Game Over is ignored"
 description: "Dooms 2 gives the Game Over screen another song once; the port keeps the database's"
 type: bug
-status: doing
+status: testing
 author: carpintero
-assignee: huron
+assignee: taro
 agents: [Hurón]
 ---
 
@@ -46,3 +46,21 @@ does.
 ### 2026-12-15, hornero: Taken by Hurón
 
 Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Hurón: The Game Over's song is the third system slot
+
+Branch `huron-fixes` of the-advocate, commit "ChangeSystemBGM of the Game
+Over plays on its screen". Slot 6 is the ROM's third `SYS_SONGS` entry,
+which travels in the save (7 bytes more); its songs go apart in the
+screen's package, which uploads the one it plays alone with `PKG_EXTRA`,
+as the battle does a `ChangeSystemBGM`'s; `game_over_audio`, in FAR4, does
+it, so bank 1 keeps a `jsl` where it had the package and the song: **9
+bytes back in bank 1** on every cartridge of the test game.
+
+Tests: the tester's `game-over-song` in `test_game_over.py`, red with the
+global tools of main (silence); `change_system_bgm_of_the_game_over_is_the_third_slot`
+and `a_game_over_song_goes_apart_in_the_screens_package`. Slot 6 no longer
+reaches the `system-bgm-not-changed` loss, so Dooms 2's `degradations.json`
+should drop its one entry —read in the code, Dooms 2 not rebuilt—; its
+"Known issues" line in the book goes when this merges (the book is not in
+this branch).
