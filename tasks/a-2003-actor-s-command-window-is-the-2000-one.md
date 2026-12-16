@@ -129,3 +129,7 @@ runs a 2003 window.
 The book's divergence "A 2003 game's battle commands" still says the
 order and the presence are the console's. It has to be updated when this
 merges.
+
+### 2026-12-16, mulita: The ports' tests
+
+The ports' boot suite, built with these tools one game at a time, was red in Zounds' three battle tests and in Desert Nightmare's load screen. The Zounds tests navigated by the console's fixed command numbers; ports `e49230b0` makes them go by the rows of Zounds' lists (item at 2, Defender at 3). Goldens `e5e12da9` hold the two windows in each actor's order and Desert Nightmare's slot with its HP. All of them are in `/shared/captures/2026-12-15-mulita-fixes/`, and the boot suite is green after this.
