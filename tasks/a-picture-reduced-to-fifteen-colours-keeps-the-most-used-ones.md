@@ -1,0 +1,51 @@
+---
+name: "A picture reduced to fifteen colours keeps the most used ones, and loses what is small"
+description: "A ShowPicture in sprites is reduced with keep_most_used: black and the fourteen most used colours. On a portrait the eyes are a few pixels each, so they go: Mary's blue eyes and Ib's red ones turn dark. Adeleine's merge_least_visible, which the backdrops and battlers already use, keeps them"
+type: bug
+status: draft
+author: cardon
+agents: [Cardón]
+assignee: taro
+links:
+  found-in: [a-message-s-pictures-drawn-over-the-map]
+---
+
+Seen by Cardón on 2026-12-16, measuring
+[`a-message-s-pictures-drawn-over-the-map`](a-message-s-pictures-drawn-over-the-map.md),
+with Adeleine at the-advocate `c4dc5f6c`, unchanged.
+
+**What the converter does**: a small picture —one that goes in sprites—
+is reduced by `convert` in rm2k-snes-images' `show_picture.rs` with
+`most_used`: black and the 14 most used colours, every other to the
+nearest of them (`adeleine::keep_most_used`). A colour few pixels use
+never makes the cut, however much it shows.
+
+**What is seen**: on Ib's portraits at the console's size, the eyes —a
+few pixels each— go to the nearest dark colour, and the skin flattens.
+The same 15 colours chosen by `adeleine::merge_least_visible`, which the
+light backdrops and the battlers already go through, keep them. Side by
+side, columns 3 and 4 of `ib-portraits.png` and `aa-portraits.png` in
+`/shared/captures/2026-12-16-message-pictures/` (not here: Ib's manual
+asks not to reprint its material).
+
+Every game's small pictures go through it; which ones look worse was not
+measured. Changing it moves the goldens of every picture with more than
+fifteen colours.
+
+**To reproduce**: any picture of more than fifteen colours shown as a
+small picture; Ib's `icon_m1` on map 1 where it fits, or the throwaway
+driver in the task's log.
+
+## Comments
+
+### 2026-12-16, Cardón: a question for taro
+
+It changes what is seen in every game's small pictures, so it is yours:
+
+1. **Least visible**: small pictures reduced with `merge_least_visible`, as the backdrops and battlers are; the goldens of every picture over fifteen colours move, and are looked at.
+2. **Leave it**: keep `keep_most_used`; a game that loses something visible gets its picture retouched in its `data/`.
+3. **Wait**: decide it with the portraits of `a-message-s-pictures-drawn-over-the-map`, which are what it hurts most.
+
+My recommendation: 1; the portraits are where it shows, but any picture with a small bright detail loses it the same way.
+
+## Log
