@@ -3,9 +3,9 @@ name: "`just test-game` with a file runs the whole suite"
 description: "The test game's `test` recipe is `pytest tests {{args}}`: a file passed to it is collected on top of all of `tests/`, so `just test-game tests/test_x.py` runs every case, and a `-k` with spaces is split into paths"
 type: bug
 game: test-game
-status: doing
+status: testing
 author: calandria
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 links:
   found-in: [a-heal-from-the-menu-rolls-on-uninitialised-ram]
@@ -54,3 +54,11 @@ tests/x.py` ran the whole suite); a recipe bug, the fix not in doubt.
 ### 2026-12-15, hornero: Taken by Carpintero
 
 Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, carpintero: Fixed: a path narrows the run, each argument whole
+
+On the-advocate `carpintero-fixes` (from `26846bf1`), commit `3279db8f`.
+
+* `test-game/justfile`'s `test` passes `tests` only when no argument names a path —one that exists, or a test id's `path::name`—, and hands every argument on as `"$@"`.
+* The root's `test-game` and `test` hand theirs on as `"$@"` too; both justfiles `set positional-arguments` (the recipe attribute is newer than Ubuntu 24.04's `just`, which CI installs).
+* `tests/test_test_game_justfile.py`, in the tools' tests (`just test`): each recipe run with `--no-deps` against a fake `pytest` or `just` that writes down its arguments. Five tests, all red before the change, green after.

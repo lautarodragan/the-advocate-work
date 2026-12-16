@@ -3,10 +3,12 @@ name: "fxpak's pty tests can find their port taken"
 description: "Under a loaded machine, 7 of the 13 tests of snes/fxpak/tests/pty.rs failed at once with 'another fxpak is using the port', most of them on /dev/pts/1; alone, and on the next run, all passed"
 type: bug
 game: advocate
-status: doing
+status: cancelled
 assignee: carpintero
 agents: [calandria, Carpintero]
 author: calandria
+links:
+  duplicates: [fxpak-s-pty-tests-share-ptsname-s-buffer]
 ---
 
 Seen by Calandria on 2026-11-29, in the-advocate's `calandria-dead-code`
@@ -81,3 +83,7 @@ On the-advocate `79a4ebb9` (branch `carpintero-suites`, main merged), `just rust
 ### 2026-12-15, hornero: Taken by Carpintero
 
 Taken by Carpintero, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, carpintero: Closed: the same race as ptsname's buffer
+
+The port "taken" was another fake's: `openpt()` read the slave's name from `ptsname`'s static buffer, which parallel test threads overwrite, so two fakes shared a slave and the second client's `flock` found the first one's —six tests at once naming the same pty is the tell—. Fixed in [`fxpak-s-pty-tests-share-ptsname-s-buffer`](fxpak-s-pty-tests-share-ptsname-s-buffer.md) (the-advocate `9734a611`, branch `carpintero-fixes`), whose new test shows the race red with `ptsname`; 40 runs in a row under load after the fix, all green.
