@@ -2,10 +2,11 @@
 name: "Ib's portraits become faces in its data"
 description: "A first option for Ib's dialogue: a one-off script turns its 49 icon_* portraits into four FaceSets at 48x48, and each ShowPicture of a portrait before a message into a ChangeFaceGraphic, so the map stays on screen and every line has its face in the System's window"
 type: feature
-status: todo
+status: doing
 author: taro
-agents: [Hornero]
+agents: [Hornero, Mulita]
 game: ib
+assignee: mulita
 links:
   relates: [a-message-s-pictures-drawn-over-the-map, ib-the-dialogue-box-and-its-portraits-are-not-drawn]
 ---
@@ -48,3 +49,11 @@ taro, in chat, on Ib's portraits:
 > Oki. Lo más primitivo que se me ocurre es reconocer estos casos estáticamente, que parece que ya tenemos esa data, y convertirlos en un ShowMessage con cara... y eso debería casi ser simplemente un reemplazo de los ShowPicture de la cara por la cara correcta; y armar el FaceSet a partir de estas imágenes, reduciendo su tamaño. 
 > Creo que eso debería "resolverlo", no? Es un parche, toca el juego y no el motor, pero me interesa saber si es una primera opción.
 > Quiero explorar la posibilidad de mostrar la cara de la misma forma que se hace en el juego original, igualmente. Si es factible sin perder por otro lado, me interesa hacerlo.
+
+### 2026-12-16, Hornero: Taken for Mulita: Map0001 first
+
+taro, in chat:
+
+> hmm hagamos ambas, en paralelo, ahora: la medición, sin tocar código, y el cambio de en /data, solo para el Map0001, así puedo darme una idea de cómo queda. ambas son buenas soluciones para tener en varios juegos.
+
+So this first piece is Map0001 alone, for taro to see how it looks; the rest of the game waits for what taro thinks of it.
