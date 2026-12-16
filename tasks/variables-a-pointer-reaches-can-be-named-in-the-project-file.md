@@ -53,3 +53,15 @@ taro, in chat, after Cardón's report on the `V[V[n]]` limit:
 > Supongo que V[V[n]] no es un problema que se pueda resolver estáticamente. Se me ocurre la posibilidad de tener un override en el .toml para estos casos... no es ideal, pero es barato, y eventualmente advocate podría analizar estáticamente la posibilidad de que sea necesario, y sugerirlo. Podríamos buscar cotas inferiores en dos o tres pasadas iterando por todos los comandos del juego, sin hacer nada recursivo, asumiendo valores altos para V[n] si no se pueden resolver localmente en O(1)
 
 It goes to todo and is not launched: Cardón's branch has to be merged and pushed first, since it brings `var_slot_of`.
+
+### 2026-12-16, Hornero: Which bound
+
+taro asked in chat:
+
+> Por qué cota superior y no inferior? En mi mente, lo que busco es "esta variable puede valer, como mínimo, X". Asumo que no podemos buscar el máximo. Aunque tal vez es lo opuesto?
+
+Both bounds come out of the same pass. For each pointer it gives an interval `[lo, hi]` of the values it can take, and which end to trust depends on what it is used for:
+- **To keep variables**, take an over-approximation: a bound under the minimum and a bound over the maximum. That is what "assume a high value when it does not resolve in O(1)" gives. It never leaves out a variable that is reached, and at worst it keeps all of RM2k's 5000.
+- **To warn**, a lower bound of the maximum ("it reaches at least X") is sure, but alone it can fall short, and what falls short is lost without a word.
+
+The exact maximum depends on how the game is played, so it is not computed.
