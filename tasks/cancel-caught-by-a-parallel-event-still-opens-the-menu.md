@@ -2,11 +2,11 @@
 name: "Cancel caught by a parallel event still opens the menu"
 description: "When a parallel common event waits for cancel with KeyInputProc and answers with a message, RPG_RT shows only the message; the console opens the pause menu first and runs the message when it closes. LISA: The First's B asks 'Exit Game?' in the original, and opens the menu here"
 type: bug
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Tijereta]
 game: lisa-the-first
-assignee: tijereta
+assignee: taro
 ---
 
 Seen by taro on 2026-12-16 playing LISA's build: in the original, B asks
@@ -47,3 +47,34 @@ be red before the fix.
 taro, in chat:
 
 > Dale, lanzalo.
+
+### 2026-12-16, Tijereta: Where the menu slips through
+
+The press goes through `request_menu` (`runtime/menu.s`), which the main loop calls right after `move_hero`, and both after `map_events`, where the parallels run: so the order is already RPG_RT's, and the parallel does take the B and start its box on the same tick (`key_value` sees the edge, `msg_start` sets `msg_state` to 1).
+
+What lets the menu through is the guard: `request_menu` asks only `msg_open`, and a box is only `msg_open` once it is composed, some frames later. RPG_RT's `IsMessageActive` is already true for a pending message. The guard was written when only the foreground opened boxes (`git blame -C` gives the split of `main.s` and the translation, no reason to keep `msg_open` alone); the debug screen's and a parallel's `op_message` already ask `msg_open | msg_state`.
+
+Test game: common event 171 "Leave Question", parallel on switch 2077 (both picked by me as unused, not handed out), and the tester case `key-cancel-parallel` in "Hero and keys"; the test is `tests/test_key_cancel_parallel.py`.
+
+### 2026-12-16, Tijereta: The fix, and what was run
+
+the-advocate, branch `tijereta-cancel`: a6918fa5 (the test-game case, alone) and 4b200b74 (`request_menu` asks `msg_open | msg_state`). The order of the loop is not touched, so B with nothing waiting for it opens the menu on the same frame as before.
+
+Ran, with `.local-tools` of the branch:
+
+- `test_key_cancel_parallel.py` red on a6918fa5 on both cores ("B opened the pause menu over the parallel's box", variable 88 at 6), green on 4b200b74, with `test_pause_menu.py` and `test_key.py`.
+- `just test` and `just lint`: green.
+- `just test-game -n 4`: 11 red in `test_msu_versions.py` and `test_music_package.py` with `~/assets`'s Microsoft GS SoundFont, the same 11 on c4dc5f6c; with `FluidR3_GM.sf2`, the one CI gives, those two files and the new test are green. They measure how the packages fit, which depends on the SoundFont's samples.
+- LISA, rebuilt in the ports worktree with the local tools, `Session(case="nothing")` past the title, switch 36 on, on map 1 at (41, 24): B shows "Exit Game?" and `menu_open` stays 0, on snes9x and bsnes.
+
+Checked by hand: the debug screen (`dbg_keys`) already asks `msg_open | msg_state` and is on Start; a foreground page keeps `ev_active`, which `request_menu` already asks; there are no vehicles in the runtime. Ib's menu (common event 8) answers B with pictures, not a box, and Ib turns the menu off on Map0002 with `ChangeMainMenuAccess`, so this does not reach it.
+
+### 2026-12-16, Tijereta: ABL, and main merged
+
+ABL's `just tests` (PROCESSES=4, the branch's tools): 659 passed, 2 skipped; `abl.sfc` sha256 48b63bee3f3def56…
+
+Merged the-advocate's `main` (Hurón's tint, 71edccec): git merged `test-game/src/maps/Map0001.json` line by line, and `tests/hub.py` wrote it differently, so it is written again in its own commit (bb2e1580). On the merged tree, with FluidR3: `test_hub.py`, `test_key_cancel_parallel.py`, `test_tint.py` and `test_pause_menu.py` green.
+
+To install when merging: `advocate` (the runtime). The ports branch `tijereta-cancel` has no commits.
+
+Not covered by the suite: B on the frame a parallel's box is asked for while the hero is mid-step (the request would wait for the step to end; with this fix it is not noted at all, as in RPG_RT), and LISA, checked only with the throwaway script.
