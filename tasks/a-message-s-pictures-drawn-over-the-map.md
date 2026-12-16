@@ -5,9 +5,10 @@ type: feature
 status: doing
 author: taro
 agents: [Hornero, Cardón]
-assignee: cardon
+assignee: taro
 links:
   relates: [ib-s-portraits-become-faces-in-its-data, ib-the-dialogue-box-and-its-portraits-are-not-drawn, unterwegs-in-dusterburg-the-message-window-is-two-pictures]
+  found: [a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones]
 ---
 
 **Why**: taro wants to explore showing the portrait as the original does
@@ -43,6 +44,48 @@ drawn at all.
 
 Then a question for taro, with what each option keeps and loses.
 
+## Comments
+
+### 2026-12-16, Cardón: a question for taro
+
+Measured (the log above): **the frame can be the window on every map of
+the four games**, found by a rule in the converter that does not know the
+game and catches almost nothing else (Zounds' sign, which is the same
+thing). It costs a window switch (one vblank) when the box opens, and the
+fade-in; UiD's gold frame loses most of its 93 colours. **The portrait is
+the hard half**: as sprites, the size and place of the original, it fits
+**42 of Ib's 86 maps** with a palette of its own (**59** borrowing the
+characters' palettes) and **25 of Alter Aila's 61** (46). Ib's first map
+is among those where it does not fit. At 15 colours it looks right only
+with Adeleine's `merge_least_visible`, not with the reduction pictures
+get today (`/shared/captures/2026-12-16-message-pictures/`).
+
+What to do:
+
+1. **Frame and faces**: the converter turns the frame into the window and
+   each portrait into a face, in every game, with no edit to `data/`.
+   Every map; no VRAM, no sprite palette. Ib's portraits go from 57x66 to
+   48x48 inside the box —what Mulita's edit of Map0001 shows—; AA's are
+   48x48 already, but 1,812 of its messages show two faces at once, which
+   needs a second face palette by HDMA.
+2. **Frame and sprites**: the frame as the window, the portrait as sprites
+   past the bank, uploaded when shown, in its own palette. The original's
+   size and place, on 42 of Ib's maps and 25 of AA's; elsewhere no
+   portrait.
+3. **Frame and sprites, borrowing palettes by lines**: as 2, with the
+   portrait's colours written by HDMA on the window's lines only, where
+   the characters are already masked: 59 of Ib's maps and 46 of AA's;
+   one or two more HDMA channels, whose availability is not measured.
+   Elsewhere, a face (option 1) or no portrait.
+4. **Frame only**: the window from the frame now; the portraits stay as
+   Mulita's edit of `data/` does them, game by game.
+
+My recommendation: **1**. It is the only one that reaches every map, it
+keeps each game consistent from one map to the next, and both halves
+are machinery the engine already has —a window per System and a face in
+the window's cells—; what is lost is the portrait's size in Ib. The frame
+half is worth doing whatever is chosen for the portrait, and first.
+
 ## Log
 
 ### 2026-12-16, Hornero: Opened from taro's proposal
@@ -58,3 +101,306 @@ taro, in chat, on Ib's portraits:
 taro, in chat:
 
 > hmm hagamos ambas, en paralelo, ahora: la medición, sin tocar código, y el cambio de en /data, solo para el Map0001, así puedo darme una idea de cómo queda. ambas son buenas soluciones para tener en varios juegos.
+
+### 2026-12-16, Cardón: The four games' message pictures
+
+Measured at the-advocate `c4dc5f6c` (tools as installed) and the ports
+`6582378a`, from each game's dump: Ib's and Desert Nightmare's `data/`,
+Unterwegs in Düsterburg (UiD) dumped from Chajá's retouched copy,
+Alter Aila (AA) from Calandria's crutched copy, each with the survey's
+`advocate.toml` from the branches `chaja-uid` and `calandria-alter-aila`.
+Throwaway scripts in `~/scratch/cardon/msgpics/`: `scan.py` (which
+pictures come before a message, and the maps that reach them, a page's
+own or through a `CallEvent`), `imginfo.py` and `nineslice.py`.
+
+#### The pictures that frame a message
+
+| game | frame | its fill | portrait | maps that show them |
+|---|---|---|---|---|
+| Ib | `waku`, `waku2`, `waku3`: 320x80, box from x 80, 15 colours at 15 bits, a clean 9-slice (2–3 distinct columns along each edge), black inside | the frame's own black | `icon_*`: 46 used of 49, 72x71, opaque, 135–233 colours at 15 bits (256 in the file); at (40, 200), left of the box | 86 of 146 maps; 2,235 `ShowPicture`s of a portrait, all but 4 right before a message; up to 19 distinct portraits on one map, 6 the median |
+| UiD | `xrahmen` (and `-klein`, `-schmal`): 320x80, a gold bevelled frame, 93 colours at 15 bits, not a clean 9-slice (24 distinct columns on the top edge: a light gradient) | `xfarbe`: a dark green texture, 10 colours at 15 bits, shown at 25% transparency | none: faces, `ChangeFaceGraphic`, 19,110 of them | 307 of 356 maps, all through common events 34–41 |
+| Desert Nightmare | `TextboxRahmen`, 320x84, 17 colours | `TextboxInnen`, black, 6 colours | none: faces | **already the window**: Hurón's port edit of 2026-11-21 (task `desert-nightmare-own-message-frame`) |
+| AA | `MsgBoxFrame`, 305x75, 23 colours, two compartments —a face box and the text box—, so not a 9-slice; `…Double` for two speakers | `MsgBoxBack`, scan lines, 2 colours, at 30% transparency | `Pic-Msg*`: 22 used of 47 files, **48x48**, 8–29 colours, at (280, 200), right of the box | frame on 182 of 302 maps (79 from their own pages); portraits on 62 maps, 365 `ShowPicture`s, all but 2 right before a message, up to 9 distinct on one map, 2 the median |
+
+UiD, DN and AA fade the frame in and out with `MovePicture` (0.2–0.3 s);
+Ib shows and erases it at once. AA's and UiD's fills stay translucent.
+
+On the console a screen picture is scaled to four fifths across and
+fourteen fifteenths down (`Screens::place` in rm2k-snes-images): Ib's
+portrait lands as **57x66** at (3, 154), AA's as **39x45** at (204, 164).
+Cut as the converter cuts pictures (32x32 objects, a sparse block as
+8x8 ones; `as_cells` in rm2k-snes-convert's `pictures.rs`), Ib's is four
+32x32 objects and eight 8x8 ones, **72 tiles**, 80 rounded to the bank's
+rows; AA's two 32x32 and six 8x8, **38 tiles**, 48 rounded.
+
+### 2026-12-16, Cardón: A portrait at 15, 30 and 45 colours
+
+Side by side in `/shared/captures/2026-12-16-message-pictures/`
+(`ib-portraits.png`, `aa-portraits.png`, and the README says each
+column). Adeleine unchanged, driven from a throwaway crate with a path
+dependency on `snes/adeleine` (`~/scratch/cardon/msgpics/quant/`), on the
+portrait scaled to the console's size and taken to 15 bits.
+
+* **15 colours the way the converter reduces a picture today**
+  (`keep_most_used`: black and the 14 most used) **is not good enough**:
+  Mary's blue eyes and Ib's red ones go —too few pixels to be among the
+  most used— and the skin flattens into one colour.
+* **15 colours with `merge_least_visible`** —what the backdrops and the
+  battlers already use— keeps the eyes and the skin's shading: a little
+  coarser than the original, recognisably the same. One sprite palette.
+* **30, one palette of 15 per 8x8 tile** (`reduce_colors`, two palettes):
+  hard to tell from the original at the console's size. 45 adds little
+  over 30.
+* **30 and 45, one palette per 32x32 block**: close to the 8x8 ones; a
+  block that holds both eyes and hair has to share, and Mary's eyes go a
+  shade greyer.
+
+So the portrait needs **one sprite palette** if the converter reduces it
+with `merge_least_visible` instead of `keep_most_used`, and two for a
+look close to the original. Alter Aila's portraits have 8 to 29 colours
+in the file, so 30 is lossless before the scaling; at 15 with
+`merge_least_visible` they lose almost nothing.
+
+### 2026-12-16, Cardón: The frame: what the data says, a rule to find it, and the window it becomes
+
+#### What the data says, game by game
+
+All four do the same thing in different words: a common event sets
+`MessageOptions` to a transparent window at a position, shows one or two
+pictures there with the screen, and another common event —or the page—
+erases them after the `ShowMessage`:
+
+* Ib: common event 2 (and 1 for `waku2`): blank face `faceset`,
+  transparent at the bottom, picture 10 `waku` at (160, 200); the page
+  shows picture 11, the portrait, at (40, 200); common event 3 erases 10
+  and 11 and puts the window back.
+* UiD: common events 34, 35, 36 (top, middle, bottom), 38, 40, 41:
+  transparent, `xrahmen` (15) and `xfarbe` (14) at (160, 40 | 120 | 200),
+  faded in with `MovePicture`, `xfarbe` left at 25%.
+* DN, as the game has it: common event 2, transparent at the bottom,
+  `TextboxInnen` and `TextboxRahmen` at (160, 198), faded in 0.3 s; 3
+  fades them out and erases.
+* AA: common events 3 and 4: transparent at the bottom, `MsgBoxFrame` (45)
+  and `MsgBoxBack` (44) at (164, 200), faded, the back left at 30%; the
+  page shows picture 46, `Pic-Msg*`, at (280, 200).
+
+#### A rule that finds them without knowing the game
+
+Tried as `rule.py` in the scratch, on the dumps:
+
+1. the window is transparent: a `MessageOptions` with no background
+   earlier in the list, or in a common event the list called;
+2. a `ShowPicture` with the screen, a constant centre, at 100%;
+3. its drawn part —the bounding box of what is not its transparent
+   colour— placed on RM2k's 320x240 lies inside the rectangle the window
+   takes at that position, give or take 12 pixels;
+4. it covers at least 40% of that rectangle: **a frame**; less, and a
+   `ShowMessage` follows while it is up: **a portrait**.
+
+What it finds:
+
+| game | frames | portraits |
+|---|---|---|
+| Ib | `waku` (86 maps), `waku2` (14) | 45 of the 46 `icon_*`, and `waku3`, a narrower frame under the 40% |
+| UiD | the six `xrahmen`/`xfarbe`, and `xparadox`, `xgrau` (5 maps) | 5 one-map scene pictures (two talking mouths, a double face) |
+| DN, as the game has it | `TextboxInnen`, `TextboxRahmen` (158 maps) | — |
+| AA | `MsgBoxFrame`/`Back` (164), the `…Double` pair (62), `Intro06` (1) | the 22 `Pic-Msg*`, and 4 others |
+| the ten other games in the ports | Zounds' `sign` (12 maps), the same pattern | Sunset's `Credits2` (1 map) |
+
+So the pattern can be recognised from the data alone, with almost nothing
+caught by mistake; what it catches in the other games is the same thing
+(Zounds' sign is a frame for a message).
+
+#### How the frame would reach the window
+
+The window already comes from a picture: `convert_with` in
+rm2k-snes-screens' `message_window.rs` draws **the empty window as RM2k
+would**, 256x80, cuts it into cells, keeps the 240 of the text area as
+its background —composed under every line, so it can be anything, a
+texture or a divider included— and deduplicates the frame's cells into
+the **16 tiles** the bank leaves (`FRAME_TILES_MAX`), fusing the ones
+that do not fit (`frame_fused`). And the cartridge already carries one
+window per System it switches between (`WINDOW_SYSTEMS`,
+`runtime/window_system.s`), and `ChangeSystemGraphics` on a map only
+switches which.
+
+So a frame found by the rule would be **one more of those windows**,
+drawn from the frame and its fill one over the other instead of from a
+System, and the `ShowPicture` of the frame would compile to what
+`ChangeSystemGraphics` compiles to, with the `MessageOptions` it pairs
+with turned opaque; the erase, back to the window before. No VRAM, no
+palette, no runtime beyond what a System switch already does. What each
+game loses:
+
+* **Ib**: nothing in the frame —a clean 9-slice of 15 colours with a black
+  inside—, but the box spans the screen: the original's starts at x 80
+  and leaves the portrait over the map; the window's left part has to be
+  transparent there, and the map's upper layer is off the window's lines
+  wherever the window is (as for every window today).
+* **UiD**: the frame has 93 colours and the window's palette is shared
+  with the text, so it is drawn with a handful; its edges are a light
+  gradient that 16 tiles do not hold, so they repeat. The fill at 25% is
+  opaque, or half-mixed by the colour math.
+* **DN**: already done by hand, the same way, in its `data/`.
+* **AA**: the frame is two compartments; the divider and the face box
+  go in the text area's background, the outer ring in the 16 tiles. The
+  scan-line back at 30% is opaque or half-mixed.
+* Every one: the fade-in (0.2–0.3 s) is lost; the box is up at once.
+
+### 2026-12-16, Cardón: Where a portrait as sprites fits: Ib
+
+#### How it was measured
+
+What a map leaves is the converter's own answer: the `map_table` of the
+build's `mapdata.inc` —each map's layout (its VRAM bases), its
+`SPRITE_TILES` and its `SPRITE_CGRAM`, the palettes it uploads—, read by
+`room.py` in the scratch against the layouts of `vram.rs` in
+rm2k-snes-mapdata. Built from a copy of the game's `data/` **without the
+frame and the portraits** (`strip.py` takes out their 2,245
+`ShowPicture`s: the frame would be the window, and the portrait is no
+longer the map's), in my worktree of the ports, never committed: `just
+build` in `ib/`, 27 s.
+
+The portrait goes where a common events' set goes today (the book's
+`internals/vram.md`, "The common events' small pictures go up when
+shown"): **past the map's sprite bank and its message arrow, from the
+next row of blocks**, uploaded when shown. So it fits a map when its
+layout's sprite tiles reach that far, and its palettes are the ones the
+map does not upload. "Any layout" is the same against the six window
+layouts that hold the map's background and upper layer: what the
+converter could choose if it reserved the room.
+
+#### Ib: 86 maps show a portrait
+
+| slot | palettes | VRAM, today's layout | VRAM, any layout | palettes free | both |
+|---|---|---|---|---|---|
+| 80 tiles (one portrait, 57x66) | 1 (15 colours) | 59 | 62 | 47 | **42** |
+| 80 | 2 (30) | 59 | 62 | 33 | **33** |
+| 80 | 3 (45) | 59 | 62 | 27 | **27** |
+| 160 (two at once, or one while the next goes up) | 1 | 52 | 59 | 47 | 40 |
+| 48 (a 48x48 portrait) | 1 | 59 | 63 | 47 | 42 |
+
+Free sprite palettes on those 86 maps: none on 39, one on 14, two on 6,
+three or more on 27. Ib's maps are galleries: paintings and statues are
+events with a graphic, and on map 1 they take all eight palettes and
+lend each other nine.
+
+**With the characters' palettes borrowed** while the box is up, the
+palettes stop counting and VRAM decides: **59 maps** (62 with the
+layout chosen for it). The 27 where VRAM does not reach: 13 show a
+panorama, whose layouts give the sprites 384 tiles; 10 are galleries in
+`WINDOW_SPRITE` with 478 of its 512 tiles taken (maps 1, 4, 6, 8, 41
+among them —**map 1, the first, is one**—), and 4 more in other window
+layouts. On 9 of the 27 the bank is full because it is a cache of slots
+(maps 5, 53, 58, 67, 105, 106, 107, 131, 134), which would give up slots —events
+waiting for one— to make room.
+
+### 2026-12-16, Cardón: What it costs when a message opens and closes
+
+From the runtime at `c4dc5f6c`: `runtime/picture_common.s` (how a
+set goes up past the bank), `vblank.s` and `low_ram.s` (the poses'
+budget, `VQ_PER_FRAME` = 5 poses of 512 bytes), `window_system.s` (the
+switch between windows), `message_face.s` (a face's palette by HDMA) and
+`messages.s` (the mask that hides objects on the window's lines).
+
+#### The frame, as a window
+
+* **Opening**: the switch to the frame's window is what a
+  `ChangeSystemGraphics` costs today: its 256 tiles' palette and tiles,
+  some 550 bytes, and the tilemap's 1,280 —`window_swap_upload`, "about
+  one line of the window", one vblank—. **Closing**: the same back. A game
+  that wraps every message in the pair (all four) pays it twice a
+  message unless the switch back waits for the next opaque
+  `MessageOptions`, which RM2k's own state allows: then only when the
+  game leaves its frame.
+* Nothing is restored: no picture was up.
+
+#### The portrait, as sprites
+
+* **Opening**, Ib's 72 tiles (2,304 bytes) and AA's 38 (1,216): they go up
+  as a common set does, from `vram_drain`'s budget —four poses, 2 KB, a
+  vblank when nothing else waits; **none** while a window line uploads,
+  which takes the budget down to one pose and gives the set what is left
+  over it, nothing—. So Ib's portrait takes **2 vblanks** before the box's
+  first line, or waits behind its lines: the portrait appears 2 or 3
+  frames after the `ShowPicture`, as a common set's picture does today.
+  AA's, 1 vblank. Its palette, 32 bytes a palette, in the same vblank.
+* **Borrowing the characters' palettes**: written over theirs when the
+  portrait is shown, 32 to 96 bytes, and written back from `cgram_shadow`
+  when it is erased. A tint uploads the sprite palettes from the shadow
+  every frame it fades, so the portrait's would have to be written again
+  after it, as `pic_lent_raw` does for a picture lent into a character's
+  palette. What is seen: **every character drawn in a borrowed palette
+  is drawn in the portrait's colours while the box is up** —above the
+  window, since on its lines the objects are masked—.
+* **Borrowing by lines** would hide that: on the window's lines the
+  objects are already masked edge to edge (channel 3, `WOBJSEL`), so a
+  palette written by HDMA only there, as a face's is, recolours nothing
+  that shows. It costs the mask leaving the portrait's columns out —or
+  the portrait is masked too— and the HDMA its lines: Ib's portrait
+  starts 10 lines into the window, AA's 20, and one channel writes one
+  colour a line, so 15 colours need two channels for Ib and one for AA.
+  Which channels the map leaves free on top of 2, 3, 5 and 6 is not
+  measured here.
+* **Changing portrait between two messages** —Ib does it on most lines—
+  is a new upload: with one slot the old portrait has to go off until
+  the new one is up (a 2-frame gap), or a second slot (160 tiles for Ib:
+  52 of its 86 maps today) keeps one on screen while the other goes up.
+* **Closing**: the objects off, which is free; the borrowed palettes back.
+  No tiles to restore: the slot past the bank belongs to nobody else, but
+  for a common events' set, which goes in the same place and would have
+  to go up again after the box.
+* Objects on a line: Ib's portrait is two 32x32 objects wide, 8 of the
+  34 slivers a line; AA's, one 32x32 and one 8x8, 5.
+
+#### Neither: the portrait as a face, which the engine already draws
+
+A face (`ChangeFaceGraphic`) costs no VRAM and no sprite palette: its 36
+tiles are composed into the window's text cells, and its 15 colours
+written into BG palette 1 on the window's lines by HDMA. A portrait the
+rule finds could be turned into a face **by the converter**, in every
+game, which is Mulita's edit of Ib's `data/` done by the tools instead of
+by hand:
+
+* **Ib**: the portrait shrinks from 57x66 on the console to 48x48 —what
+  Mulita's edit does—; it sits inside the box, not beside it; 15 colours,
+  and `merge_least_visible` should be the reduction (today's faces use
+  the System's reduction, not checked here).
+* **AA**: its portraits are 48x48 at RM2k's **right face position**
+  (256, 176): they are right-hand faces already. But 1,812 of AA's 7,037
+  messages show a left face (`Faceset(MsgBox)`) and a portrait at once,
+  and the window has one face palette: the second needs a second HDMA
+  channel and palette 2 on the same lines.
+
+### 2026-12-16, Cardón: Where a portrait as sprites fits: Alter Aila, and the four together
+
+The same measurement on AA's release cartridge, built from the survey's
+project in my worktree of the ports (crutches as Calandria's survey
+took them, `MsgBox*` and `Pic-Msg*` taken out, `just build release`, 5
+minutes): AA shows a portrait on **62 maps**, 61 of them in the
+cartridge (228 is left out by the survey).
+
+| slot | palettes | VRAM, today's layout | VRAM, any layout | palettes free | both |
+|---|---|---|---|---|---|
+| 48 tiles (one portrait, 39x45) | 1 (15 colours, lossless for most) | 46 | 47 | 26 | **25** |
+| 48 | 2 | 46 | 47 | 21 | **21** |
+| 96 (two at once) | 1 | 45 | 47 | 26 | 24 |
+
+Free sprite palettes on those 61 maps: none on 35. **Borrowing** them,
+VRAM decides: **46 maps** (47). Of the 15 where VRAM does not reach, 6
+show a panorama and 9 have their bank filled to the layout's last tile
+(4 of them, 40, 121, 141 and 151, by a cache of slots).
+
+**UiD and Desert Nightmare show no portrait as a picture**: their
+speakers are faces (`ChangeFaceGraphic`: 19,110 in UiD, 2,062 in DN),
+which the console already draws. For them only the frame counts, and as
+the window it takes no VRAM and no palette on any map.
+
+#### The numbers, in one table
+
+| game | maps with the frame | as the window | maps with a portrait | sprites, own palettes, 15 colours | sprites, borrowed palettes | as a face |
+|---|---|---|---|---|---|---|
+| Ib | 86 | 86 | 86 | 42 | 59 (62) | 86, at 48x48 |
+| UiD | 307 | 307, 93 colours drawn with the window's few | — | — | — | — |
+| DN | 158 | done by hand | — | — | — | — |
+| AA | 182 | 182 | 61 | 25 | 46 (47) | 61, needing a second face palette on 1,812 messages |
