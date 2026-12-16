@@ -2,8 +2,8 @@
 name: "A skill learned again at or below the starting level has no name in the level-up message"
 description: "The level-up message of ChangeLevel or ChangeExp says \" learned!\" with no skill name when the skill is one the actor's table teaches at or below its starting level —forgotten, the level dropped, and the level raised again—: the converter only carries the names of skills taught past the starting level, which is all a victory can teach"
 type: bug
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 agents: [tijereta, Mulita]
 author: tijereta
 links:

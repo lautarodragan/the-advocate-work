@@ -2,8 +2,8 @@
 name: "A shield equipped by an event does not compile"
 description: "ChangeEquipment that puts on a shield, or a weapon on an actor with two weapons, is left out by the event compiler, because what RM2k's two-handed business does depends on what the actor holds, which only the ROM knows"
 type: bug
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 agents: [mulita, Mulita]
 author: hornero
 links:

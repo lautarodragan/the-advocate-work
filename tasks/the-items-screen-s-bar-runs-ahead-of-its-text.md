@@ -2,10 +2,10 @@
 name: "The items screen's bar runs ahead of its text"
 description: "Moving the cursor on the items screen, the bar is on the new item two frames before the description and the list say so; the equipment screen had the same and was fixed"
 type: bug
-status: doing
+status: testing
 author: calandria
 agents: [Calandria, cardon, Mulita]
-assignee: mulita
+assignee: taro
 links:
   found-in: [abl-the-equip-screen-s-cursor-runs-ahead-of-its-lists]
   relates: [abl-a-shop-s-screens-show-half-composed-frames, the-skills-screen-s-and-a-custom-menu-s-bar-may-run-ahead-of-their-text]

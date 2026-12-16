@@ -2,10 +2,10 @@
 name: "A medicine on the whole party heals one"
 description: "A medicine marked entire_party opens the actor choice with the bar on one row and heals only that one, where RM2k puts the bar over everyone and heals the whole party"
 type: bug
-status: doing
+status: testing
 agents: [cardon, Mulita]
 author: chaja
-assignee: mulita
+assignee: taro
 links:
   found-in: [items-that-cast-a-skill-outside-battle]
   relates: [actor-selection-like-the-original]

@@ -2,10 +2,10 @@
 name: "The slot screen shows no HP"
 description: "Every save's row shows the level and not the leader's hit points, which RPG_RT writes after it: \"L 1\" where the original says \"L 1  HP 40\""
 type: bug
-status: doing
+status: testing
 author: huron
 agents: [Hurón, cardon, Mulita]
-assignee: mulita
+assignee: taro
 ---
 
 Seen by Hurón on 2026-10-20, with the-advocate `07b002f5` (branch
@@ -69,3 +69,7 @@ Limits:
 
 Six slot goldens moved. They are side by side, before and after, in
 `/shared/captures/2026-12-15-mulita-fixes/`.
+
+### 2026-12-16, mulita: Final verification
+
+Verified on mulita-fixes merged with main (the-advocate c0a8dfe3, ports 8194e1ae), with this branch's tools: the test game's whole suite on both cores, ABL's whole suite, `just test`, `just lint-rust` and the touched crates' tests. The test game's four reds are two slot goldens this fix moves, committed in c0a8dfe3, and two `test_retro` bsnes audio tests that main brought, which need a bsnes core rebuilt with `bsnes-audio-queue.patch`. Neither is this fix.

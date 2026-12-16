@@ -2,10 +2,10 @@
 name: "A 2003 game's experience curve is RM2000's"
 description: "The rules compute the experience each level takes with RPG Maker 2000's formula in every game; RPG Maker 2003 has its own, and takes it from the actor's class when it has one: LISA's Girl needs 718 for level 2 and the console says 41"
 type: bug
-status: doing
+status: testing
 author: mulita
 game: [lisa-the-first, zounds]
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
