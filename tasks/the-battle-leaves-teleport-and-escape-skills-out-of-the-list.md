@@ -2,10 +2,10 @@
 name: "The battle leaves teleport and escape skills out of the list"
 description: "RM2k 2000 lists every skill an actor knows in battle, a teleport or escape one grey; this battle leaves them out, so Zounds' Teleport is not in its party's battle list"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón, Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [battle-offers-skills-that-are-only-for-the-map]
 ---
@@ -52,3 +52,33 @@ hashes move, said there.
 ### 2026-12-15, hornero: Taken by Tijereta
 
 Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Tijereta: skill_usable carries the four types
+
+`skill_usable` in `rm2k-snes/battle/src/rules.rs` takes RM2k 2000's four
+skill types —normal, teleport, escape, switch—, so the converter gives a
+teleport or escape skill a row and the battle lists it; `usable_in_battle`
+already answered no for both, so it is drawn grey and A on it stays.
+easyrpg's `Window_Skill::CheckInclude` (`src/window_skill.cpp`) returns true
+for every skill in a 2000 battle. The screens' `worst_page_pairs` filter,
+which repeated the rule by hand, takes the four too.
+
+The map's skills screen walks the same `skill_pair_k`, so a teleport or
+escape skill now shows there too, grey: `usable_on_the_map` in `rm2k/rules`
+answers no for both, as it did. Before, it was not in either list.
+
+Tests: `a_teleport_or_escape_skill_is_listed_and_never_usable_in_battle` in
+`rm2k-snes/battle/tests/map_only_skills.rs`, red before; and in the test
+game, two new skills —72 Homeward, teleport; 73 Bolt Hole, escape— that
+the arena's Herald teaches Kael next to Recall and Rally, with
+`test_recall_is_grey_and_a_does_not_choose_it` asking both grey in his
+battle list. Red before on both cores: "Homeward is not in the list once".
+
+### 2026-12-16, tijereta: Verified on the merged tree; to testing
+
+`tijereta-fixes` at `6174d23d`, with the-advocate's local main
+`051ba587` merged (`73e4f912`). Run with the branch's tools: `just test`,
+`just lint` (rustfmt, clippy, Goombario), the touched crates' tests, `just
+test-game` on both cores —1784 passed—, ABL's `just tests` —659 passed—,
+every port's `just build` one at a time and the ports' boot tests —269,
+one needing `AUDIT_CORE` passed when given it—.

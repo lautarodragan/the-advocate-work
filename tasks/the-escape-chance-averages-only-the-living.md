@@ -3,10 +3,10 @@ name: "The escape chance averages only the living"
 description: "The console's ba_average, which InitEscapeChance's two averages come from, counts only the living of each side; easyrpg's GetAverageAgility counts every battler, the fallen too"
 type: bug
 game: advocate
-status: doing
+status: testing
 agents: [Tijereta]
 author: tijereta
-assignee: tijereta
+assignee: taro
 links:
   found-in: [the-battle-model-is-played-only-by-its-tests]
 ---
@@ -53,3 +53,28 @@ Promoted by Hornero: read with its file and routine on both sides (ba_average ag
 ### 2026-12-15, hornero: Taken by Tijereta
 
 Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Tijereta: ba_average counts every battler
+
+`ba_average`, in `runtime/battle_loop.s` of the-advocate (branch
+`tijereta-fixes`, from `26846bf1`), now sums every battler of the side in
+one pass —the party's `BA_NACTORS`, the troop's `BA_KID`, the fallen and the
+hidden too—, as easyrpg's `Game_Party_Base::GetAverageAgility` sums
+`GetBattlers` (`src/game_party_base.cpp`, in `~/ref/easyrpg-player`; it
+does not ask `Exists()`). The second pass "everyone, if nobody is alive"
+went with it: there is only one pass.
+
+The test, `test_a_fallen_actor_counts_in_the_escape_chance` in
+`test-game/tests/test_battle.py`: Tobb at 0 HP written in far RAM before
+talking to the Sentry, and `BA_ESCAPE` against `rules.escape_chance` of the
+whole team. Red before the fix on both cores (64, the living's, against
+75).
+
+### 2026-12-16, tijereta: Verified on the merged tree; to testing
+
+`tijereta-fixes` at `6174d23d`, with the-advocate's local main
+`051ba587` merged (`73e4f912`). Run with the branch's tools: `just test`,
+`just lint` (rustfmt, clippy, Goombario), the touched crates' tests, `just
+test-game` on both cores —1784 passed—, ABL's `just tests` —659 passed—,
+every port's `just build` one at a time and the ports' boot tests —269,
+one needing `AUDIT_CORE` passed when given it—.

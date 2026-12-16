@@ -2,9 +2,9 @@
 name: "An enemy with 32-bit numbers breaks the assembler"
 description: "Zounds' debug troop has 99,999 HP and gives 9,999,999 experience: the converter refuses the experience with a message but writes the HP into a .word and ca65 fails with a range error on mapdata.inc"
 type: bug
-status: doing
+status: testing
 author: aguara
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [port-zounds-an-rpg-maker-2003-game]
@@ -49,3 +49,41 @@ them check their width.
 ### 2026-12-15, hornero: Taken by Tijereta
 
 Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-16, tijereta: Cut with a loss, and a backstop
+
+the-advocate `e10df307` on `tijereta-fixes`, one commit with
+[`a-troop-s-experience-past-sixteen-bits-stops-the-converter`](a-troop-s-experience-past-sixteen-bits-stops-the-converter.md).
+
+The tables `emit.rs` writes from the database and their widths: enemy
+HP, SP, attack, defense, agility, spirit (words; RM2k caps all but HP
+below 10,000), experience and gold (words, now 24 bits with `_hi`
+tables), an item's price (word). The answer chosen, the one the task
+leaned to: **cut, with a loss**. `rm2k_snes_battle::widths` cuts an
+enemy's HP to 65,535, its experience and gold to 2,097,151 (an eighth of
+24 bits, so a troop of eight still adds up) and an item's price to
+65,535, and the converter writes a `numbers-cut` line naming each enemy
+of a carried troop and each item. The battle's `Db`, the screens' `Game`
+and the converter all apply it, so model and ROM agree.
+
+And a backstop: `Inc` notes the first number a table cannot hold and the
+emission refuses it naming the table and the place, instead of a `ca65`
+range error on a line of mapdata.inc.
+
+Variable constants past 16 bits (Zounds' 500,000) are not this: the
+compiler already reports them as culprits.
+
+Tests: `widths`' `an_enemy_past_the_widths_is_cut_and_said` (Zounds'
+TESTER: 99,999 HP, 9,999,999 experience, 999,999 gold), `asm`'s
+`a_number_past_its_table_is_named`, and in the test game
+`test_the_colossus_hp_are_cut_and_the_build_says_it` and the Colossus'
+65,535 HP asked in the Bounty's battle.
+
+### 2026-12-16, tijereta: Verified on the merged tree; to testing
+
+`tijereta-fixes` at `6174d23d`, with the-advocate's local main
+`051ba587` merged (`73e4f912`). Run with the branch's tools: `just test`,
+`just lint` (rustfmt, clippy, Goombario), the touched crates' tests, `just
+test-game` on both cores —1784 passed—, ABL's `just tests` —659 passed—,
+every port's `just build` one at a time and the ports' boot tests —269,
+one needing `AUDIT_CORE` passed when given it—.

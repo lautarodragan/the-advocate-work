@@ -2,8 +2,8 @@
 name: "A call counts as erasing a group's member"
 description: "`group.rs` in Wally refuses as a group member every still event whose page has a CallEvent, as if any call could erase it; a-call-counts-as-erasing-a-still-event fixed the same rule for the events drawn one by one"
 type: feature
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 author: carpintero
 agents: [Carpintero, Tijereta]
 links:
@@ -45,3 +45,38 @@ agent. Written by Chajá for Hornero, 2026-12-08.
 ### 2026-12-15, hornero: Taken by Tijereta
 
 Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-16, tijereta: may_erase follows the call
+
+the-advocate `8ac10303` on `tijereta-fixes`. `candidate` in
+`rm2k-snes/wally/src/group.rs` now refuses a member only when its page
+can erase it —`may_erase`: an `EraseEvent` of its own or one `reached`
+through a call, or a call by a variable—, the rule `always_there` in
+`posed.rs` follows since 2026-12-04. Test:
+`a_call_keeps_a_member_out_only_if_what_it_reaches_erases`, red with the
+old rule.
+
+Measured in ABL's release (the ports at `814eebb4`, against the
+converter.log of ~/the-advocate-ports' last build): one line more, map 9's
+events 25 and 26 now form a group, which stays objects —"someone can
+stand behind what it draws"—, so nothing drawn changes there. The other
+ports were not measured: their builds were cut by the host's memory
+running out on 2026-12-15 and not run again, by the rule of one suite at a
+time.
+
+### 2026-12-16, tijereta: Measured on every port
+
+Built every port one at a time with the branch's tools, merged with
+the-advocate's local main `73e4f912` (the ports at `7f375839`), and
+compared each converter.log's group lines against
+~/the-advocate-ports' last build: only ABL's map 9 changes —its events 25
+and 26 now a group, which stays objects—; the other nine ports, none.
+
+### 2026-12-16, tijereta: Verified on the merged tree; to testing
+
+`tijereta-fixes` at `6174d23d`, with the-advocate's local main
+`051ba587` merged (`73e4f912`). Run with the branch's tools: `just test`,
+`just lint` (rustfmt, clippy, Goombario), the touched crates' tests, `just
+test-game` on both cores —1784 passed—, ABL's `just tests` —659 passed—,
+every port's `just build` one at a time and the ports' boot tests —269,
+one needing `AUDIT_CORE` passed when given it—.
