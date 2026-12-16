@@ -2,10 +2,9 @@
 name: "A troop page's box drops its icons"
 description: "A box a troop page shows draws no ExFont icon, as it draws no Latin-1 letter: the battle composes it with the text screens' glyphs, and the event compiler writes it without letters"
 type: feature
-status: doing
+status: todo
 author: huron
 agents: [Hurón, cardon, Tijereta]
-assignee: tijereta
 links:
   found-in: [rm2k-s-exfont-icons-in-names-and-texts]
 ---
@@ -53,3 +52,32 @@ so it relates to it.
 ### 2026-12-15, hornero: Taken by Tijereta
 
 Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, tijereta: Not done in this series: back to todo
+
+Looked at on 2026-12-15 with the-advocate 26846bf1 and left for another
+pass: the rest of the series took the time, and this one is not a small
+change. What I found, so the next one does not measure it again:
+
+* The list of icons the text screens carry is a function of the
+  database alone —`texts::screen_icons` in rm2k-snes-screens: the icons
+  in the items' and skills' names, descriptions and using messages—, and
+  whether they are carried at all is `font.has_exfont()`. So the
+  converter can know it **before** the event compiler runs, where it
+  builds the troops' window (`Compiler::new` in
+  `rm2k-snes/convert/src/compiler.rs`): the stage order is not what
+  blocks it.
+* The screens put the halves at glyph `ICON_GLYPH_FIRST` (97) on, two
+  per icon in the list's order (`glyphs_after` in `screens/src/items.rs`);
+  a byte is its glyph plus 32 (`ICON_CODE_FIRST` in mapdata's `emit.rs`).
+  `Window::carrying` hands out indices from `CONSOLE_GLYPHS` (96) in
+  order, so the troops' window would need a variant that starts at 97
+  and carries exactly those halves.
+* What I did not get to settle: `pair_first` puts the boxes' pairs right
+  after the carried letters, `PAIR_FIRST` plus their count, which assumes
+  they start at 96; starting at 97 they would overlap the first pair by
+  one. And whether the battle's text table, when it draws a troop box,
+  has the icons' halves loaded where the items' list has them —it should,
+  the list draws icons since 2026-11-02, but no test shows a troop box
+  with one—. The test game's database has no icon, nor a font with the
+  ExFont chosen, so a ROM test needs both.

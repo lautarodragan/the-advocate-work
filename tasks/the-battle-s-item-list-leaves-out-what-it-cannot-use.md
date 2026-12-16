@@ -2,10 +2,12 @@
 name: "The battle's item list leaves out what it cannot use"
 description: "RM2k's battle lists every item the party holds and greys out the ones it cannot use there; the port's lists only the ones it can use, so the test game's Way Home and any key item or equipment are missing from it"
 type: bug
-status: doing
+status: testing
 author: hornero
 agents: [cardon, Tijereta]
-assignee: tijereta
+assignee: taro
+links:
+  found: [the-battle-greys-switch-items-and-medicines-rm2k-lets-use, screen-letters-name-catches-the-message-arrow-on-bsnes]
 ---
 
 Seen by Tijereta on 2026-11-22, reconciling the test game's Latin-1 cases
@@ -40,3 +42,46 @@ RPG_RT under Wine first, since only easyrpg was read.
 ### 2026-12-15, hornero: Taken by Tijereta
 
 Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-16, tijereta: Every held item listed, the unusable grey
+
+the-advocate `07bb3af5` on `tijereta-fixes`. `ba_items_list`
+(runtime/battle_items.s) walks every held item, as RM2k 2000's
+`Window_Item::CheckInclude` does in battle (easyrpg's
+`src/window_item.cpp`), and marks with bit 15 of its word
+(`BA_ITEM_GREY`) the ones `item_battle` or the special item's
+`actor_set` refuse —`CheckEnable` with `IsItemUsable`—. The window draws
+them grey (`ba_item_window`), A on one leaves the list as it is
+(`i_check_a`), and the converter writes every item's battle description.
+The list holds `ITEM_LIST_MAX - 1`, no longer 64.
+
+Still greyer than RM2k: a switch item with `occasion_battle`, and a
+medicine that does nothing, which RM2k lets be used and the battle here
+cannot use; they are grey rather than missing.
+
+Test: `test_the_item_list_is_every_held_one` in
+`test-game/tests/test_battle_items.py`, red before on both cores (only
+the Potion listed); the item tests that walked by the old list's places
+walk by the whole one.
+
+### 2026-12-16, tijereta: Tests by number, and the goldens
+
+`b5db42e2`: the item tests that walked to a fixed place in the list ask
+it for the item's place —`held(number)` in `Fight.give_command`—, since a
+grey item ahead of it moves it. `0e873a60`: `battle-item` and
+`screen-letters-battle-items` recaptured, Way Home and the Gate Key grey;
+side by side in `/shared/captures/2026-12-15-tijereta-fixes/`.
+
+Found and left as drafts:
+[`the-battle-greys-switch-items-and-medicines-rm2k-lets-use`](the-battle-greys-switch-items-and-medicines-rm2k-lets-use.md),
+and, seen while running these tests,
+[`screen-letters-name-catches-the-message-arrow-on-bsnes`](screen-letters-name-catches-the-message-arrow-on-bsnes.md).
+
+### 2026-12-16, tijereta: Verified on the merged tree; to testing
+
+`tijereta-fixes` at `6174d23d`, with the-advocate's local main
+`051ba587` merged (`73e4f912`). Run with the branch's tools: `just test`,
+`just lint` (rustfmt, clippy, Goombario), the touched crates' tests, `just
+test-game` on both cores —1784 passed—, ABL's `just tests` —659 passed—,
+every port's `just build` one at a time and the ports' boot tests —269,
+one needing `AUDIT_CORE` passed when given it—.

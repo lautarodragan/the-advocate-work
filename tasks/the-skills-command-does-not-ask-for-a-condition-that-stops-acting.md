@@ -2,10 +2,10 @@
 name: "The skills command does not ask for a condition that stops acting"
 description: "The pause menu's Skills refuses only an actor at 0 HP; RM2k's CanAct also refuses one holding a condition whose restriction is 'does nothing', which the party can hold on the map since 2026-11-01"
 type: bug
-status: doing
+status: testing
 author: chaja
 agents: [cardon, Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [items-that-cast-a-skill-outside-battle]
   relates: [the-partys-conditions]
@@ -45,3 +45,24 @@ the task's first step is the case that shows the buzzer.
 ### 2026-12-15, hornero: Taken by Tijereta
 
 Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-16, tijereta: Skill asks ic_can_act
+
+the-advocate `26dfe666` on `tijereta-fixes`. `menu_choose`
+(runtime/menu_list.s) asked only for the HP before opening an actor's
+skills; it now asks `ic_can_act`, `Game_Battler::CanAct` —standing and
+holding no "does nothing" condition—, as `Scene_Menu` does
+(easyrpg's `src/scene_menu.cpp`, case Skill).
+
+Test: the case `party-turned-to-stone` (Kael with state 8, Stone, a
+persistent "does nothing" one) and `test_skill_is_refused_to_one_who_cannot_act`
+in `test-game/tests/test_party_conditions.py`: red before on both cores.
+
+### 2026-12-16, tijereta: Verified on the merged tree; to testing
+
+`tijereta-fixes` at `6174d23d`, with the-advocate's local main
+`051ba587` merged (`73e4f912`). Run with the branch's tools: `just test`,
+`just lint` (rustfmt, clippy, Goombario), the touched crates' tests, `just
+test-game` on both cores —1784 passed—, ABL's `just tests` —659 passed—,
+every port's `just build` one at a time and the ports' boot tests —269,
+one needing `AUDIT_CORE` passed when given it—.

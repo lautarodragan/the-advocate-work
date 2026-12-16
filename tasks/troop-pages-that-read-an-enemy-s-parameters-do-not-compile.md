@@ -3,13 +3,14 @@ name: "Troop pages that read an enemy's parameters do not compile"
 description: "ControlVars with an enemy's HP, MP or stats as the operand, and the battle branches on whom a monster targets or which command an actor used, keep out some 760 of Alter Aila's troop pages, beside their trigger"
 type: feature
 game: alter-aila
-status: doing
+status: testing
 author: calandria
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
   relates: [troop-pages-on-an-actor-s-command-never-run]
+  found: [the-2003-battle-branches-have-no-rom-test]
 ---
 
 Seen by Calandria on 2026-12-15, measuring Alter Aila
@@ -49,3 +50,49 @@ Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT
 ### 2026-12-15, hornero: Taken by Tijereta
 
 Taken by Tijereta, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-16, tijereta: The three compile, and run
+
+the-advocate `7904adf8` on `tijereta-fixes`, and its merge with main
+`d0ae8d87`.
+
+* `ControlVars` kind 8, `ControlVariables::Enemy`: `a` the place from 0,
+  `b` 0 HP, 1 SP, 2/3 maximums, 4–7 effective attack, defense, spirit,
+  agility; 0 where there is no enemy. `op_var` asks `enemy_stat`, new in
+  runtime/battle_events.s (`FAR4`), which reads the battle's combatants;
+  the boot zeroes `BA_KID` so a read before any battle gives 0.
+* `ConditionalBranch_B` 4 and 5 are RPG Maker 2003's
+  (`IsRPG2k3Commands`): a 2000 game compiles them to the jump to the
+  `else`, easyrpg's answer. A 2003 game gets `OP_IF` kinds
+  `COND_BATTLE_TARGET` (0x40) and `COND_BATTLE_COMMAND` (0x41); the
+  runtime keeps in `ba_acting` the actor, the chosen command's id and the
+  lone enemy target of each ally's action, as
+  `Scene_Battle_Rpg2k3::ProcessSceneActionBattle` tells the interpreter.
+  The id comes from a new `actor_command_id` table, by the action the
+  battle recorded: since main's own command lists (Mulita), the first
+  command of that kind in the actor's list —two rows of one kind, a skill
+  and a subskill command, answer the first one's id—.
+* `fit` keeps and renumbers the members the variable read and the target
+  branch name.
+
+No new opcode. Tests: the compiler's
+`control_vars_from_an_enemy_takes_every_stat` and
+`the_battle_branches_on_the_action_compile`; in the test game, the case
+`enemy-numbers` (troop 26, the Gauge) whose turn-0 page reads the Imp's
+eight numbers into variables 2191–2198 and an empty place into 2199,
+`test_a_troop_page_reads_an_enemy_s_numbers`. **No ROM test runs the two
+branches**: the test game is a 2000 game.
+
+### 2026-12-16, tijereta: Draft for the untested branches
+
+What no ROM test runs is left as
+[`the-2003-battle-branches-have-no-rom-test`](the-2003-battle-branches-have-no-rom-test.md).
+
+### 2026-12-16, tijereta: Verified on the merged tree; to testing
+
+`tijereta-fixes` at `6174d23d`, with the-advocate's local main
+`051ba587` merged (`73e4f912`). Run with the branch's tools: `just test`,
+`just lint` (rustfmt, clippy, Goombario), the touched crates' tests, `just
+test-game` on both cores —1784 passed—, ABL's `just tests` —659 passed—,
+every port's `just build` one at a time and the ports' boot tests —269,
+one needing `AUDIT_CORE` passed when given it—.
