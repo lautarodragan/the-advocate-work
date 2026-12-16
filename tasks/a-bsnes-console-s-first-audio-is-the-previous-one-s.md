@@ -57,3 +57,7 @@ Measured, the test game's `release`, a console that ran N frames and then a new 
 New test `test_a_bsnes_console_hears_only_its_own_audio` in `test-game/tests/test_retro.py`: red on the installed core (`{1: 3200, 2: 3200, 3: 3200, 7: 0}`), green on the patched one; `test_bsnes_skipping_leaves_the_same_console` compares the audio too now. The whole file green on a core built with the patch (`BSNES_CORE` pointing at it).
 
 **When merging**: rebuild `/usr/lib/libretro/bsnes_libretro.so` with the four patches —wram, frame-skip, audio-queue— as the harness README says, or the new test is red; and `just audit-core` in `abl/`. I built mine at `~/scratch/carpintero/fixes/cores/bsnes_libretro.so` (wram + frame-skip + audio-queue, at the pinned commit) and did not touch the global one.
+
+### 2026-12-16, Hornero: The global core rebuilt
+
+The patched core, built with bsnes-audio-queue.patch, is installed as this machine's global bsnes core, and `just audit-core` has rebuilt the audit core with the same patch. Both test_retro cases that asked for it pass with no BSNES_CORE override.
