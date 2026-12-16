@@ -2,10 +2,10 @@
 name: "An actor with no parameter curves boots at 0 HP"
 description: "The test game's Hero, whose database entry has no parameter curves, starts the game at 0 HP where his maximum is 1: `FullHeal` gives him 1, and the battle rules say 1, but the reset leaves 0, and a ChangeHP that is not lethal leaves him at 0 instead of RM2k's 1"
 type: bug
-status: doing
+status: testing
 agents: [tijereta, Mulita]
 author: tijereta
-assignee: mulita
+assignee: taro
 links:
   found-in: [the-move-events-and-commands]
   relates: [the-test-game-s-first-actors-have-no-stats]
@@ -66,3 +66,13 @@ Promoted by Hornero: reproduced by Mulita on the test game's Fen (actor 13, no c
 ### 2026-12-15, hornero: Taken by Mulita
 
 Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, mulita: Clamped to 1, as GetBaseMaxHp
+
+the-advocate `bdc6e306` on `mulita-fixes` (from `26846bf1`).
+`actor_hpmax` writes `max(1, maxhp)` for every actor the database has.
+That is easyrpg's `Game_Actor::GetBaseMaxHp` clamp.
+
+Test: `test_an_actor_without_curves_starts_with_one_hp`. Fen (13) and
+Nobody (14) boot with 1 HP. It was red before this, with
+`{13: 0, 14: 0}`.

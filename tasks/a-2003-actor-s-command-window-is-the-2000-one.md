@@ -2,8 +2,8 @@
 name: "A 2003 actor's command window is the 2000 one"
 description: "Since 2026-10-20 a 2003 game's battle commands carry the names of each actor's own list, but the window is still the 2000 battle's five in its order: not the actor's order, not its presence, no row or subskill commands, and a special escape stood in for by the 2000 one"
 type: feature
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 agents: [cardon, Mulita]
 author: cardon
 links:
@@ -82,3 +82,54 @@ To todo, as (a): the window follows each actor's list, and the special command r
 ### 2026-12-15, hornero: Taken by Mulita
 
 Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, mulita: The window is the actor's list, as taro's (a)
+
+the-advocate `b8ee0ce7` on `mulita-fixes` (from `26846bf1`).
+`rules::actor_commands` gives each row's command and name.
+
+- A 2000 game's rows are the console's five.
+- A 2003 game's rows are the actor's `battle_commands` in order, without
+  the row command (`0`) or the empty slots (`-1`). That is easyrpg's
+  `Game_Actor::GetBattleCommands`.
+
+The converter writes:
+
+- `actor_command_kind`, eight bytes per actor;
+- `actor_command_n`;
+- `actor_command_n_stuck`, the count in a battle that cannot be escaped
+  from. A 2000 game leaves its escape out there.
+
+In the battle, `BA_COMMAND` is still the cursor's row, and
+`ba_command_kind` turns it into the command. In a 2003 game, an escape in
+a battle that cannot be escaped from is grey and does nothing, as
+`SetBattleCommandsDisable` leaves it.
+
+Checked on Zounds' release, built with these tools. The window's rows now
+follow each actor's list:
+
+- Unamë and Kazar: attack, skill, item, defend, escape.
+- Bandurion: attack, skill, item, defend. He has no escape.
+
+**Two stand-ins**, said in `KIND_OF_TYPE`'s comment:
+
+- A **special** command (type 6), Zounds' Escapar, still escapes as the
+  console's escape did. RPG_RT's special command only runs the troop
+  pages conditioned on it, and the console runs none. That is
+  [`troop-pages-on-an-actor-s-command-never-run`](troop-pages-on-an-actor-s-command-never-run.md),
+  a draft waiting for taro. Doing nothing would leave Zounds unable to
+  flee, so the special half of (a) waits for that one.
+- A **subskill** command opens the whole skill list. No game carries one.
+
+Tests: `rm2k-snes/battle/tests/command_names.rs` gained two, for the 2000
+rows and a Zounds-like 2003 list, alongside the new function. The test
+game's battle tests, whose rows are the 2000 five, are green. No ROM test
+runs a 2003 window.
+
+The book's divergence "A 2003 game's battle commands" still says the
+order and the presence are the console's. It has to be updated when this
+merges.
+
+### 2026-12-16, mulita: The ports' tests
+
+The ports' boot suite, built with these tools one game at a time, was red in Zounds' three battle tests and in Desert Nightmare's load screen. The Zounds tests navigated by the console's fixed command numbers; ports `e49230b0` makes them go by the rows of Zounds' lists (item at 2, Defender at 3). Goldens `e5e12da9` hold the two windows in each actor's order and Desert Nightmare's slot with its HP. All of them are in `/shared/captures/2026-12-15-mulita-fixes/`, and the boot suite is green after this.

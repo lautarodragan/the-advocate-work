@@ -3,9 +3,9 @@ name: "ChangeClass and ChangeBattleCommands do not compile"
 description: "RPG Maker 2003's two commands that change an actor's class and battle commands: Alter Aila runs 283 and 108 of them, from map 1's start page and eleven common events, and every page with one is left out"
 type: feature
 game: alter-aila
-status: doing
+status: todo
 author: calandria
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -36,6 +36,44 @@ battle, so how far these go depends on
 
 **To reproduce**: build the survey's project and read `culprits.json`.
 
+## Comments
+
+### 2026-12-15, Mulita: a question for taro
+
+What RPG_RT does, from easyrpg (`Game_Interpreter::CommandChangeClass`
+and `Game_Actor::ChangeClass`): it takes the whole equipment off, drops
+the actor to level 1 and clears what materials added, sets the class,
+copies the class's `super_guard`, `lock_equipment`, `two_weapon`,
+`auto_battle`, battler animation and **battle commands**, rebuilds the
+experience curve with the class's numbers, applies one of four parameter
+modes (no change, halve, level 1, the level it had) and one of three
+skill modes (no change, replace, add), and puts the level back.
+`ChangeBattleCommands` adds or removes one command of the actor's list.
+
+What that asks of the console: the actor's class in the save, the
+parameter curves, experience numbers and skills of **every class** in
+ROM —about 1.2 KB of curves per class, so Alter Aila's 90 come to some
+two banks, of the hundred free—, every parameter read through the
+actor's class instead of the actor (`level_param` and its callers), and
+the battle commands as a list per actor in RAM, which is the window of
+[`a-2003-actor-s-command-window-is-the-2000-one`](a-2003-actor-s-command-window-is-the-2000-one.md)
+and does not exist yet. Alter Aila is the only game that uses either,
+and it is not being ported.
+
+**To decide**:
+
+1. **Whole**: both commands as RPG_RT does them, after the command window
+   follows each actor's list; some two banks for Alter Aila's classes.
+2. **Without the curves**: the level, the equipment, the commands and
+   the skills change; the parameters stay the actor's, a divergence of
+   its own.
+3. **Later**: until a game that uses them is ported; the pages that carry
+   them stay out, as `culprits.json` says.
+
+**Recommendation**: 3, and 1 when Alter Aila or another game asks for
+it: it is a large feature for a game nobody is porting, and the half of
+2 would leave a divergence to undo later.
+
 ## Log
 
 ### 2026-12-15, hornero: Promoted to todo
@@ -45,3 +83,7 @@ Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT
 ### 2026-12-15, hornero: Taken by Mulita
 
 Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, mulita: A question for taro, before doing it
+
+Stopped on it: a feature of some two banks of ROM for a game not being ported, and it needs the window of a-2003-actor-s-command-window-is-the-2000-one first. The question for taro is in the comments.

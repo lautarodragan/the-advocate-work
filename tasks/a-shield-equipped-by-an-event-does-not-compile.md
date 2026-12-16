@@ -2,8 +2,8 @@
 name: "A shield equipped by an event does not compile"
 description: "ChangeEquipment that puts on a shield, or a weapon on an actor with two weapons, is left out by the event compiler, because what RM2k's two-handed business does depends on what the actor holds, which only the ROM knows"
 type: bug
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 agents: [mulita, Mulita]
 author: hornero
 links:
@@ -40,3 +40,34 @@ nothing to choose, and the task says what to do.
 ### 2026-12-15, hornero: Taken by Mulita
 
 Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, mulita: OP_EQUIP_HANDS: the shield, and the two-handed weapon it takes off
+
+the-advocate `e0812171` on `mulita-fixes` (from `26846bf1`). There is a
+new opcode, `OP_EQUIP_HANDS` (0x61), and its body is `equipment_hands`,
+in FAR4.
+
+What RPG_RT does, from easyrpg's `CommandChangeEquipment` and
+`Game_Actor::ChangeEquipment`:
+
+- A shield on a `two_weapon` actor is skipped.
+- A weapon on such an actor goes to the second hand when the first holds
+  a weapon, the second is empty, and neither weapon is two-handed.
+- After the change, with both hands full and either item two-handed, the
+  other hand is emptied.
+
+The compiler emits the opcode for a shield, and for a weapon on a
+`two_weapon` actor.
+
+Test: `test_a_shield_takes_a_two_handed_weapon_off`, on case
+`shield-over-two-hands` (variables 2201–2206):
+
+- Wren with the Boar Spear and then the Pot Lid keeps the lid, and the
+  spear goes back to the inventory.
+- With the Hunting Knife, the lid comes off and goes back on beside it.
+
+It was red before this, because the page did not compile and never
+ended.
+
+No test runs the ROM's choice of the second hand: the test game has no
+`two_weapon` actor.
