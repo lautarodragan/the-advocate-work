@@ -1,0 +1,33 @@
+---
+name: "An MP3 song is not in the fingerprint of a game given as a directory"
+description: "GAME_EXTENSIONS, the extensions whose files go into a cartridge's fingerprint when GAME_DIR is a directory, lacks mp3 since MP3s in Music/ became songs: changing one does not make the cartridge stale"
+type: bug
+status: draft
+author: mulita
+links:
+  found-in: [lisa-the-first-what-it-takes-to-port]
+  relates: [ib-and-lisa-the-first-become-ports]
+---
+
+Seen by Mulita on 2026-12-15 measuring LISA: The First, and read again on
+2026-12-16 at the-advocate `c4dc5f6c`; written down while making Ib and
+LISA ports (`ib-and-lisa-the-first-become-ports`).
+
+**What is wrong**: `GAME_EXTENSIONS` in
+`rm2k-snes/cartridge/src/cartridges.rs` (line 77) is
+`["png", "bmp", "xyz", "mid", "wav"]`, and its comment says "the
+executable, the `.mp3` and the videos, never" are read, and that "a lookup
+that starts accepting another extension adds it here". Since Cardón's
+`20044e2f`, merged, an MP3 in `Music/` is a song and its MSU-1 track is
+decoded from it, so the lookup reads `.mp3` and the list was not touched.
+
+**What it does**: `Cartridges::game_files` puts into the fingerprint every
+file below `GAME_DIR` with one of those extensions. A game given as a
+directory —Zounds, or any copy a measurement points `GAME_DIR` at— whose
+MP3 changes keeps its cartridge "up to date", with the old track. A game
+given as a `.zip`, which is every port but Zounds, is fingerprinted by
+the whole `.zip` and is not reached; no port today has an MP3 and a
+directory at once.
+
+**The fix**: `mp3` in the list, its comment without "the `.mp3`", and a
+test that a changed MP3 makes the cartridge stale. It changes nothing seen or heard.
