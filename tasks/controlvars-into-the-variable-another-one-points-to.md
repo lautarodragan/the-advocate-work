@@ -3,9 +3,9 @@ name: "ControlVars into the variable another one points to"
 description: "RM2k's ControlVars can write V[V[n]] and read V[V[n]] —a variable as a pointer—; the compiler takes one variable by number only. The Longing Ribbon's event-made battles keep their bookkeeping that way: some 220 pages on 32 maps do not compile"
 type: feature
 game: the-longing-ribbon
-status: doing
+status: testing
 author: tijereta
-assignee: cardon
+assignee: taro
 agents: [Cardón]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
@@ -73,3 +73,23 @@ variables 2900–5000 indexed by other variables—:
   in 987 pages of commons. `compile.rs` has `SWITCH_SINGLE` and
   `SWITCH_RANGE` only. If this task does not take the switches' half, it
   is the next one for Seraphic Blue.
+
+### 2026-12-15, Cardón: Done: OP_VAR_AT and class 2, with a number-to-slot search
+
+In the-advocate's `cardon-fixes`, "ControlVars into and from the variable another one points to". The converter writes `var_numbers` (the numbers with a slot, in order) and `var_number_slots`; `var_slot_of`, far code beside `var_arith`, finds a number's slot by a binary search. `OP_VAR_AT` (0x63 on the branch) is an `OP_VAR` whose slot is the pointer's: `op_var_at` looks the number up and runs `var_one` on that slot. Operand class 2 is `a`'s slot, as class 1's, and `var_one` looks the number up before reading. The write asks for the refresh if any variable is looked at; `note_constant` forgets every constant after one. A range read through a pointer works too (`OP_VAR_RANGE` runs `var_one`).
+
+**The limit**: a number no page of the game names has no slot, so a write to it is lost and a read gives 0, where RM2k keeps every variable. New divergence in the book, "A variable no page names is not kept" (branch `cardon-fixes` of the-advocate-docs). The blocks a game walks with a pointer are almost always named somewhere else; whether The Longing Ribbon's are is not measured here (its port is not merged).
+
+Tests: `a_variable_another_one_points_to_is_written_and_read`; the test game's `variables-pointed` (variables 2177-2180), red with the tools before the series.
+
+### 2026-12-16, Cardón: Verified on the merged tree; to testing
+
+The-advocate's `cardon-fixes` at f6221d49 (main baf36e61 merged in), with its tools installed locally, run one suite at a time:
+
+* `just test`, `just lint` (rustfmt, clippy, Goombario over every cartridge of the test game) and the event compiler's, mapdata's and bytecode's crate tests: green.
+* `just test-game`, both cores: green but for `test_retro.py`'s two bsnes audio tests, which need a bsnes core built with `bsnes-audio-queue.patch` (merged into main with Carpintero's series) and fail on this machine's core whatever the branch. `test_screen_letters`'s bsnes case went red once in a parallel run and passes alone.
+* ABL's `just build` and `just tests`: green.
+* The ports, built one game at a time, and `just boot`: green with the ports' `cardon-fixes` (abeff60b), which starts Vampires Dawn's flying-head case with switch 17 on, since map 58's autostart now compiles and runs as in RM2k.
+* Vampires Dawn's `culprits.json` against main's: 18,559 map pages compile instead of 18,556 (the ControlSwitches range, a ControlVars and the seven MoveEvents), and none is lost.
+
+The new runtime code (`op_var_range`, `op_switch_range`, `op_var_at`, `var_slot_of`, `op_event_at`) runs in the test game's cases on both cores. What no test covers: a twin's cell in `StoreEventID`, a pointer into a variable no page names, a toggled range past 64, a `Teleport` inside a branch, and The Longing Ribbon and Ib, which are not ported here.

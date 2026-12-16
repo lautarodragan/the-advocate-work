@@ -2,8 +2,8 @@
 name: "A page that jumped to another map names that map's events by the old map's ids"
 description: "After a Teleport to another map, a page that goes on there and names an event —MoveEvent, ControlVars of a character, ChangeEventLocation, FlashSprite— reaches the event that has that id's index on the map the page came from, not the event with that id on the new one, as RM2k does"
 type: bug
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 agents: [tijereta, Cardón]
 author: tijereta
 links:
@@ -53,3 +53,21 @@ destination's table) and changes no game that compiles today, by
 ### 2026-12-15, hornero: Taken by Cardón
 
 Taken by Cardón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Cardón: Fixed with the Longing Ribbon's task: same root
+
+The same root as [`a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left`](a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left.md): fixed for both in one commit of the-advocate's `cardon-fixes`, "An event named after a jump is the destination's". That task's log says what changed.
+
+The test game's case is the one this draft gave, as `ids-after-a-jump`: the meadow's case jumps to the workshop and names the Mover itself, and calls the Director's page 2. `variables-cells` keeps going through the Director, and its docstring no longer says the case cannot name the Mover.
+
+### 2026-12-16, Cardón: Verified on the merged tree; to testing
+
+The-advocate's `cardon-fixes` at f6221d49 (main baf36e61 merged in), with its tools installed locally, run one suite at a time:
+
+* `just test`, `just lint` (rustfmt, clippy, Goombario over every cartridge of the test game) and the event compiler's, mapdata's and bytecode's crate tests: green.
+* `just test-game`, both cores: green but for `test_retro.py`'s two bsnes audio tests, which need a bsnes core built with `bsnes-audio-queue.patch` (merged into main with Carpintero's series) and fail on this machine's core whatever the branch. `test_screen_letters`'s bsnes case went red once in a parallel run and passes alone.
+* ABL's `just build` and `just tests`: green.
+* The ports, built one game at a time, and `just boot`: green with the ports' `cardon-fixes` (abeff60b), which starts Vampires Dawn's flying-head case with switch 17 on, since map 58's autostart now compiles and runs as in RM2k.
+* Vampires Dawn's `culprits.json` against main's: 18,559 map pages compile instead of 18,556 (the ControlSwitches range, a ControlVars and the seven MoveEvents), and none is lost.
+
+The new runtime code (`op_var_range`, `op_switch_range`, `op_var_at`, `var_slot_of`, `op_event_at`) runs in the test game's cases on both cores. What no test covers: a twin's cell in `StoreEventID`, a pointer into a variable no page names, a toggled range past 64, a `Teleport` inside a branch, and The Longing Ribbon and Ib, which are not ported here.
