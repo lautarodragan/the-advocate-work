@@ -78,3 +78,7 @@ tools: `just test`, `just lint`, the crate tests of bytecode, events,
 battle, mapdata and convert, `just test-game` (both cores, FluidR3, the
 patched bsnes core), ABL's `just tests` and the ports' `just boot`, all
 green. No golden moved.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Calandria's series is merged into main: the-advocate c4dc5f6c, ports 9d9d0ccd. Verified on the merged tree, with Tijereta's, Calandria's and Chajá's branches together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1804 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). Calandria's OP_IF_DECISION_KEY moved to 0x66 at the merge. Cardón's ranges are in main too now, so Ib's lock can be built whole.

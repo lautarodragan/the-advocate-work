@@ -101,3 +101,7 @@ With the-advocate's local `main` (`051ba587`) merged into `chaja-uid`, `e53e40b6
 With that main, maps 246 and 266 go through Wally (Tijereta's `e56a5da9`): their draft closed. And the build stops earlier than before, at `the .msu sound effect tables go over a bank: 94546 B`, with 246 and 266 in or out (draft [`unterwegs-in-dusterburg-the-msu-sound-effect-tables-pass-a-bank`](unterwegs-in-dusterburg-the-msu-sound-effect-tables-pass-a-bank.md)); not bisected. The room and the first minutes were measured with `bf44ca63`.
 
 The book's page, `src/research/2026-12-15-unterwegs-in-dusterburg.md` on the docs' `chaja-uid` (`f4130a1`). The ports' project on the ports' `chaja-uid` (`29ed2de4`, main merged in `c85f8ca7`), without `data/` and with no default `GAME_DIR`: its README says how to remake both, the retouched songs included. Nothing left running.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Chajá's four general fixes are merged into main: the-advocate c4dc5f6c. Verified on the merged tree, with Tijereta's, Calandria's and Chajá's branches together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1804 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). The book's research page is merged too. The ports' project stays on the ports' chaja-uid branch and is not merged, as the page says: the root's just build builds every directory with an advocate.toml, and this one does not build.

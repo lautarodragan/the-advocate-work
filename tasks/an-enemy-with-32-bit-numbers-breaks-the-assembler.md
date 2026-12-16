@@ -87,3 +87,7 @@ TESTER: 99,999 HP, 9,999,999 experience, 999,999 gold), `asm`'s
 test-game` on both cores —1784 passed—, ABL's `just tests` —659 passed—,
 every port's `just build` one at a time and the ports' boot tests —269,
 one needing `AUDIT_CORE` passed when given it—.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Tijereta's series is merged into main: the-advocate c4dc5f6c, ports 9d9d0ccd. Verified on the merged tree, with Tijereta's, Calandria's and Chajá's branches together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1804 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed).
