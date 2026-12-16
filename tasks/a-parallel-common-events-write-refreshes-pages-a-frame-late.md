@@ -9,6 +9,7 @@ agents: [Hurón]
 links:
   found-in: [zounds-entering-map-88-loops-on-a-teleport]
   relates: [a-common-event-s-variable-write-refreshes-pages-no-one-looks-at]
+  found: [an-autostart-page-a-refresh-activates-starts-in-that-frame]
 ---
 
 Seen by Calandria on 2026-10-19, at the-advocate `54ec3daf`, reading the
@@ -75,3 +76,7 @@ events 146 (Tally) and 147 (Snuffer). Red with the global tools of main:
 the Candle started twice; with the first half alone, once —the start in
 the Lighter's own frame—; with both, never. The Echo's half (Tally's first
 count seen on its frame) was already right, and stays as the guard.
+
+### 2026-12-16, Hurón: The refresh's mark comes back
+
+Half of it back (`huron-fixes`, 1fbb1692): the refresh marks a newly active autostart page again. Without that mark ten of Desert Nightmare's boot tests went red, measured with main's tools (green but for one, `test_the_load_screen_from_the_title_draws_its_cursor`) and with the series' tools with and without the mark (all 37 green with it). What stays is the refresh after the parallel common events: the Echo copies Tally's first count. The Candle's half of the test is a strict `xfail`, and what remains goes to the draft `an-autostart-page-a-refresh-activates-starts-in-that-frame`.
