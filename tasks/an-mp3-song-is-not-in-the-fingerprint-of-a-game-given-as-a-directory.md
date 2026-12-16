@@ -2,7 +2,7 @@
 name: "An MP3 song is not in the fingerprint of a game given as a directory"
 description: "GAME_EXTENSIONS, the extensions whose files go into a cartridge's fingerprint when GAME_DIR is a directory, lacks mp3 since MP3s in Music/ became songs: changing one does not make the cartridge stale"
 type: bug
-status: draft
+status: todo
 author: mulita
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
@@ -31,3 +31,9 @@ directory at once.
 
 **The fix**: `mp3` in the list, its comment without "the `.mp3`", and a
 test that a changed MP3 makes the cartridge stale. It changes nothing seen or heard.
+
+## Log
+
+### 2026-12-16, Hornero: Promoted to todo
+
+The build has to be redone when any of its inputs changes. The fix only adds an extension, and nothing that is seen or heard changes.

@@ -111,3 +111,7 @@ One new: `an-mp3-song-is-not-in-the-fingerprint-of-a-game-given-as-a-directory`,
 `GAME_EXTENSIONS` without `mp3`, which reaches no port today. Ib's music,
 silent without the `.msu` like LISA's, has no draft of its own; LISA's
 question (`lisa-the-first-its-music-is-recordings-only`) is the same one.
+
+### 2026-12-16, Hornero: Merged
+
+Merged into main: ports 6582378a, and the book. The ports' main had not moved since Mulita's branch merged it (9d9d0ccd), and no tool changed, so the merged tree is the one Mulita verified: every game built with its tracks one at a time, and PROCESSES=2 just boot (277 passed).
