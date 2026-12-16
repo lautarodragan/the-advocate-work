@@ -2,10 +2,10 @@
 name: "An automatic common event's sound effect plays only where the map carries it"
 description: "The shared body of an automatic common event without pictures is compiled without a map, and its PlaySounds go into no audio package; parallel ones got theirs on 2026-10-20"
 type: bug
-status: doing
+status: testing
 agents: [cardon, Hurón]
 author: mulita
-assignee: huron
+assignee: taro
 ---
 
 Seen by Mulita on 2026-10-20, reading the event compiler at the-advocate
@@ -54,3 +54,19 @@ then. If a game's music has to move for it, that game is asked.
 ### 2026-12-15, hornero: Taken by Hurón
 
 Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Hurón: The automatic ones' effects go where their switch can be on
+
+Branch `huron-fixes` of the-advocate, as the task proposed: what the
+parallel ones got on 2026-10-20. `commons::compile` collects each body's
+effects with `Songs::loose`, and for each automatic root unions its own
+with those of every body it calls, transitively, into `Shared::sounds`,
+`(switch, names)`; `compile_pass` asks `turned_on` for the automatic
+ones' switches too and notes those names in the packages of the maps
+where the switch can be on, last, as the parallel ones'.
+
+Test: `an_automatic_common_event_gives_back_its_effects_and_its_callees`
+in rm2k-snes-events (an automatic one with `Beep_3` that calls a body
+with `Button`), red before the change. **Not heard in a ROM**, and no
+test game case: what it costs in ARAM per game is what the ports' builds
+of this branch say; none failed to fit.

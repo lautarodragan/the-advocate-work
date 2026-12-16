@@ -2,10 +2,10 @@
 name: "A box before any face command is laid out for a face"
 description: "In a game that shows faces, a foreground page's boxes before its first ChangeFaceGraphic are compiled for the 168 pixels a face leaves, and since 2026-10-19 the console shows no face there: narrower lines and more boxes than RM2k"
 type: bug
-status: doing
+status: testing
 author: carpintero
 agents: [Carpintero, Hurón]
-assignee: huron
+assignee: taro
 ---
 
 Seen by Carpintero on 2026-10-19, at the-advocate `148d2fe2` (the branch
@@ -54,3 +54,25 @@ map or a common event), and where.
 ### 2026-12-15, hornero: Taken by Hurón
 
 Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Hurón: Pages the player starts and nothing calls compile with no face
+
+Branch `huron-fixes` of the-advocate, commit "A box before any face
+command of a page the player starts gets the whole line". The console
+clears the face when a foreground page starts and ends (`face_forget`,
+RPG_RT's `Push` and `OnFinishStackFrame`), so the pages the player starts
+and the autostart ones nothing calls —`faceless_pages`— now start
+compiling with no face, and their boxes before a `ChangeFaceGraphic` get
+the whole line. Called pages, parallel ones and common events keep the
+old guess; a call by variables keeps it for the whole map.
+
+Tests: `the_pages_the_player_starts_and_nothing_calls_start_faceless` and
+the faceless cases of `a_box_with_a_face_makes_room_for_it`, red before.
+What the ports' boxes look like after it is what their builds show: no
+golden of ABL nor of the test game looks at a box of such a page with a
+game that has faces, beyond what the suites said (see the series' last
+log entry).
+
+### 2026-12-16, Hurón: A golden moved
+
+The test game's `system-before` golden moved with it (the wardrobe, map 22: its first box gets the whole line, as the page writes it), in its own commit of `huron-fixes`; old, new and side by side in `/shared/captures/2026-12-15-huron-fixes/`.

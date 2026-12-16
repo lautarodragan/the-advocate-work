@@ -2,8 +2,8 @@
 name: "The timer's reach does not look at switches"
 description: "timer_reach walks each page in order without its branches or page conditions, so it errs both ways: ABL needs timer_never_runs_in = [66] and timer_stays_in = [108] by hand, the latter leaves Paradise's houses without the timer during the quarry job, and the code's comment says it can only err one way"
 type: feature
-status: doing
-assignee: huron
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Hurón]
 links:
@@ -74,6 +74,23 @@ Two options, in "What there is to decide" above: (1) only fix the comment, free;
 
 Noted: (2), the approximation that looks at switches, within your limits —no O(n²) walk and not much more machinery in `timer_reach`—; otherwise only the comment. The fallbacks in your order: `timer_stays_in` entries as start points of the walk, then the list in the toml. It stays in `todo` until you ask for an agent.
 
+### 2026-12-15, Hurón: a question for taro
+
+Looking at switches does not remove ABL's keys (the log has the numbers),
+so only the comment changed, as you said. What is left is your first
+fallback, measured: walking Paradise's (108) pages one step with the
+timer running gives the digits to 12 more maps —107, 109, 110, 112, 113,
+115, 116, 117, 119, 120, 126, 127—, the houses and a few cutscene
+destinations, a sprite palette each.
+
+1. **Only the comment**: as it is now; the digits do not show in
+   Paradise's houses during the quarry job.
+2. **One step from `timer_stays_in`**: those 12 maps get the digits;
+   whether ABL still fits is measured when it is done.
+
+Recommendation: 2, if the houses are where the job is played; 1 if
+nobody goes into them with the timer running.
+
 ## Log
 
 - 2026-12-06, Hornero: opened as a draft at taro's request, after taro
@@ -83,3 +100,34 @@ Noted: (2), the approximation that looks at switches, within your limits —no O
 ### 2026-12-15, hornero: Taken by Hurón
 
 Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Hurón: Switches measured: they do not mend it; only the comment
+
+Option 2 tried and measured, and it does not pass taro's bar: only the
+comment changes. Branch `huron-fixes` of the-advocate.
+
+**The measure**, over ABL's `data/` at the ports `814eebb4`, with a
+throwaway replay of `timer_reach`'s walk in Python
+(`~/scratch/huron/fixes/timerwalk2.py`), which gives 63 maps with ABL's
+two keys and 301 without (the converter says 64 and 283: it skips pages
+that do not compile). The approximation: a page walked with the timer
+already running carries it only if the switches its conditions ask for
+can be on while it runs —turned on by a command walked while running, or
+the conditions of the page where it starts—, a fixpoint over the same
+walk, linear in the pages per round. Result: **257 maps**, still with 66
+and 108, which it reaches by other doors (311 starts a timer whose
+chain reaches 66 through 312's event 81, on switch 846, which a page
+walked while running does turn on), and **without 44 of the 63** it does
+run in —maps 1 to 64—, whose pages ask for switches the story turned on
+long before the timer started. Both ways wrong, so not worth its
+machinery.
+
+Taro's first fallback, `timer_stays_in` entries as start points: walking
+108's pages one hop with the timer running adds 12 maps to the keyed 63
+—107, 109, 110, 112, 113, 115, 116, 117, 119, 120, 126, 127—, the houses
+and some cutscene destinations; more hops are the 283 again. Not done: it
+costs a sprite palette on maps that may not need it, so it is taro's to
+choose (question in the comments).
+
+**The comment** of `timer_reach` now says it fails both ways, and why
+looking at switches does not mend it, with this task named.

@@ -3,9 +3,9 @@ name: "The event's touch from another layer does not fire"
 description: "A trigger-2 page on a layer other than the hero's fires when the hero steps onto it, but not when the event steps onto the hero, nor while he stands on it: Zounds' Kuak-Man (map 178), whose birds on the layer above chase the hero, never catches him; 44 such pages in Vampires Dawn, 1 in Desert Nightmare"
 type: bug
 game: zounds
-status: doing
+status: testing
 author: aguara
-assignee: huron
+assignee: taro
 agents: [Hurón]
 links:
   found-in: [abl-the-agents-on-the-road-to-paradise-do-not-come]
@@ -69,3 +69,22 @@ The condition to leave the wishlist —a scene seen stuck— is met: to todo.
 ### 2026-12-15, hornero: Taken by Hurón
 
 Taken by Hurón, in a series of engine fixes taro asked for on 2026-12-15 (all the existing bugs and missing features of the engine, leaving the hardware limits aside for now), one after the other from the-advocate's local main 26846bf1.
+
+### 2026-12-15, Hurón: collision_here, on the idle path
+
+Branch `huron-fixes` of the-advocate, commit "The event's touch fires from
+another layer, as RPG_RT's". `collision_here` (FAR4), from the idle path
+of `events_tick`: every row on the hero's cell whose active page is the
+event's touch on another layer, and that stands between two steps, is
+queued —`CheckEventCollision` and the player's per-frame
+`CheckEventTriggerHere({collision})`—; not with a page running, the hero
+in a step or on a forced route. Only in a cartridge with such a page
+(`COLLISION_ELSEWHERE`, from the converter): 6 bytes of bank 0 there,
+none elsewhere; nothing in bank 1.
+
+Test: the aviary, map 149, `test_touch_from_another_layer.py`: a rug below
+the landing fires three times (once per page end), a bird above that flies
+onto the hero once. Red with the global tools of main: both zero.
+
+Not covered: the twins (never looked at: they do not walk), and Zounds'
+Kuak-Man itself, which is not in a test.
