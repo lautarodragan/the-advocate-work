@@ -121,3 +121,7 @@ in the environment and `test_the_faces_cells_go_up_inside_the_vblank`
 (Zounds) was red for that alone; with `AUDIT_CORE` as `machine.just`
 gives it, green. No golden moved. No test looks at map 1's dialogue: Ib's
 cases stop at the first map, 2.
+
+### 2026-12-16, Hornero: The converter will do it instead
+
+taro chose that advocate does this for every game with the pattern (a-message-s-pictures-drawn-over-the-map, option 1). So the rest of Ib's maps are not edited by hand, and Map0001's edit is undone when the converter does it.

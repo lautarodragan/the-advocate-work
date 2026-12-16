@@ -2,10 +2,9 @@
 name: "A message's pictures drawn over the map"
 description: "Ib, Unterwegs in Düsterburg, Desert Nightmare and Alter Aila frame their messages with pictures: a box and a portrait. To measure whether the engine can draw them as the original does: the frame as the message window's own graphic on BG2, and the portrait as sprites over the map while the message is up, borrowing sprite palettes"
 type: feature
-status: doing
+status: todo
 author: taro
 agents: [Hornero, Cardón]
-assignee: taro
 links:
   relates: [ib-s-portraits-become-faces-in-its-data, ib-the-dialogue-box-and-its-portraits-are-not-drawn, unterwegs-in-dusterburg-the-message-window-is-two-pictures]
   found: [a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones]
@@ -404,3 +403,34 @@ the window it takes no VRAM and no palette on any map.
 | UiD | 307 | 307, 93 colours drawn with the window's few | — | — | — | — |
 | DN | 158 | done by hand | — | — | — | — |
 | AA | 182 | 182 | 61 | 25 | 46 (47) | 61, needing a second face palette on 1,812 messages |
+
+### 2026-12-16, Hornero: taro chose option 1, applied by advocate and written in its log
+
+taro, in chat, asked what gave them pause about option 1:
+
+> Que lo haga el conversor. Temo que el análisis no sea lo suficientemente confiable para determinar en qué casos aplicarlo.
+>
+> Pero a nivel UX tiene sentido que la funcionalidad exista en el binario advocate... y que detecte y ofrezca aplicarlo.
+>
+> Listo, me decidí: que lo aplique advocate. Por ahora no hace falta que lo ofrezca, pero sí que lo deje en los logs. En el futuro evaluaremos el modo TUI.
+
+So: option 1, frame and faces. `advocate build` applies it where its rule
+finds the pattern, with no question asked, and its log says where: which
+picture became the window, which portraits became faces, on which maps,
+and what looked like the pattern and was left alone, with why. Offering
+it, in a TUI, is for later and not part of this.
+
+Because taro's worry is the rule's reliability, what it catches is looked
+at by eye before this is called done, on every port. Cardón's scratch
+rule already caught two things outside the four games: Zounds' `sign`,
+the same pattern, and a credits picture of Sunset, which is not.
+
+Hornero's addition, not taro's: a way to turn it off in a game's
+`advocate.toml`, for a wrong catch. To be dropped if it is not worth its
+complexity.
+
+The frame goes first, then the faces. Once Ib's come out of the
+converter, Mulita's edit of Map0001 in `ib/data/` is undone, so that the
+whole game goes the same way.
+
+To todo, not launched.
