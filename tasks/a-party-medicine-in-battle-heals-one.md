@@ -2,7 +2,7 @@
 name: "A party medicine in battle heals one"
 description: "An item with entire_party used from the battle's Item command asks for one actor and heals only that one; RM2k heals every member with one use, as the menu does since 2026-12-15"
 type: bug
-status: draft
+status: todo
 author: mulita
 agents: [Mulita]
 links:
@@ -31,3 +31,7 @@ member as `ProcessBattleActionParamEffects` shows them, and the item
 spent once. No ROM test covers the battle's side today.
 
 ## Log
+
+### 2026-12-16, Hornero: Promoted to todo
+
+A bug against RM2k (easyrpg's `Scene_Battle::ItemSelected`), located at `ba_item_use` in `runtime/battle_items.s`, with nothing to choose; it brings the battle to what the menu already does.

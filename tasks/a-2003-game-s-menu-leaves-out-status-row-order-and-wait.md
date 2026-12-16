@@ -6,6 +6,7 @@ status: draft
 author: mulita
 agents: [Mulita]
 game: [zounds]
+assignee: taro
 links:
   found-in: [a-2003-game-s-main-menu-shows-rm2000-s-commands]
 ---
@@ -31,5 +32,17 @@ so its menu shows four of those six, plus Quit.
   command with `terms.wait_on` or `terms.wait_off`.
 
 **To reproduce**: build Zounds and open the menu.
+
+## Comments
+
+### 2026-12-16, Hornero: a question for taro
+
+A 2003 game's menu now follows its list, but four of its commands have nothing behind them on the console. Zounds asks for Status and Wait. Each one is a new screen or setting, with its ROM cost. Row and Wait only mean something in the 2003 battle, which the console does not have.
+
+1. **Status only**: build a status screen, the one that has a use in any game. Row, Order and Wait stay out.
+2. **Status and Order**: the two that are screens and work with the 2000 battle.
+3. **Leave them out**: the menu shows only what it can do, and the book records it as a divergence.
+
+I recommend 3 for now. No port is blocked by this: Zounds plays without them, and a status screen belongs with the other 2003 battle features.
 
 ## Log
