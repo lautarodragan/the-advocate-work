@@ -8,6 +8,7 @@ author: calandria
 assignee: taro
 links:
   found-in: [alter-aila-what-it-takes-to-port]
+  relates: [unterwegs-in-dusterburg-the-message-window-is-two-pictures]
 ---
 
 Seen by Calandria on 2026-12-15, measuring Alter Aila

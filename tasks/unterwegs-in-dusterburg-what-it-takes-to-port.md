@@ -9,7 +9,7 @@ agents: [Hornero, Chajá]
 assignee: chaja
 links:
   relates: [ib-what-it-takes-to-port]
-  found: [unterwegs-in-dusterburg-a-map-past-1024-background-tiles-stops-the-build, unterwegs-in-dusterburg-a-pose-s-colour-without-a-palette-entry, unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram, unterwegs-in-dusterburg-more-than-255-big-pictures, unterwegs-in-dusterburg-a-band-past-bg2-s-reach-on-map-56, unterwegs-in-dusterburg-a-map-that-substitutes-more-than-16-blocks, unterwegs-in-dusterburg-the-debug-screen-s-windows-do-not-fit, unterwegs-in-dusterburg-a-band-of-more-than-255-cells-stops-the-build, unterwegs-in-dusterburg-the-message-window-is-two-pictures]
+  found: [unterwegs-in-dusterburg-a-map-past-1024-background-tiles-stops-the-build, unterwegs-in-dusterburg-a-pose-s-colour-without-a-palette-entry, unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram, unterwegs-in-dusterburg-more-than-255-big-pictures, unterwegs-in-dusterburg-a-band-past-bg2-s-reach-on-map-56, unterwegs-in-dusterburg-a-map-that-substitutes-more-than-16-blocks, unterwegs-in-dusterburg-the-debug-screen-s-windows-do-not-fit, unterwegs-in-dusterburg-a-band-of-more-than-255-cells-stops-the-build, unterwegs-in-dusterburg-the-message-window-is-two-pictures, unterwegs-in-dusterburg-the-music-s-sounds-pass-one-bank, unterwegs-in-dusterburg-change-face-graphic-in-troop-pages, unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge, unterwegs-in-dusterburg-the-first-question-shows-other-text-and-loops]
 ---
 
 taro uploaded Unterwegs in Düsterburg on 2026-12-15, after Ib, to be looked
@@ -81,3 +81,13 @@ On the way the converter also warns: troop 99 has 10 members and a battle holds 
 * `actor 7 has 757 HP and the ROM's healing computation is sized for 655`: a whole-game stop, and a stale one —both of the ROM's healings stopped overflowing, the battle's on 2026-10-04 (`ea6a6bc1`)—. Fixed on the-advocate's `chaja-uid`, `5d96b882`, with `just crate-test mapdata`; it changes no ROM that built.
 
 On the way, `culprits.json` from the build that stopped at map 14 (all maps converted): 28,519 of 29,005 map pages compile and 121 stop whole; 200 of 866 troop pages, of which 1,348 `ChangeFaceGraphic` in battle are the culprit of most; 109 of 115 common event pages.
+
+### 2026-12-15, Chajá: It builds with the MSU-1 required, and stops at its first question
+
+**It builds, with crutches.** After the HP fix the converter stopped at `the music's sounds go over one bank: 76884 B` (draft [`unterwegs-in-dusterburg-the-music-s-sounds-pass-one-bank`](unterwegs-in-dusterburg-the-music-s-sounds-pass-one-bank.md)): in a retouched copy of the game, `~/scratch/chaja/uid/game/uid-retouched`, the 23 MIDIs with the most distinct notes, none on the first maps, are `Inn1.mid` (18 left it at 65,724 B). Then the packing: `the data does not fit: a piece of 3337 bytes needs a new bank, and the 126 banks the cartridge has for data are taken` —the `.block`s add up to 14.8 MB— (draft [`unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge`](unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge.md), a question for taro). With `msu = "required"` the assembler stopped at `MSU_MISSING does not have a bit for every song`: 150 songs, 128 bits. Fixed on the-advocate's `chaja-uid`, `bf44ca63`, 256 bits.
+
+With 308 of 356 maps (48 left out), `just space`: 126 of 126 data banks, none free, 1,635 pieces and 8,369,497 B in the `.msu`; bank 0 2,091 B, bank 1 155 B (the tightest), BSS 17 B, texts 364,868 B of 524,288.
+
+**It does not play past its first question** (draft [`unterwegs-in-dusterburg-the-first-question-shows-other-text-and-loops`](unterwegs-in-dusterburg-the-first-question-shows-other-text-and-loops.md)): snes9x, the ports' harness, A every 8 ticks for 30,000 ticks and then by hand every 60. The options of "Movement Speed" show pieces of other messages, A never moves the page, and the question opens again on map 41. Captures in `~/scratch/chaja/uid/caps/play-snes9x/` and `caps/q1/`.
+
+`culprits.json` of the build: maps 28,519 of 29,005 pages compile; troops 200 of 866, `ChangeFaceGraphic` the culprit on 570 (draft [`unterwegs-in-dusterburg-change-face-graphic-in-troop-pages`](unterwegs-in-dusterburg-change-face-graphic-in-troop-pages.md)); commons 109 of 115. And the game's dialogue box is two pictures from common events 34-41, 3,909 calls, not drawn on about 280 maps (draft [`unterwegs-in-dusterburg-the-message-window-is-two-pictures`](unterwegs-in-dusterburg-the-message-window-is-two-pictures.md)).

@@ -8,7 +8,7 @@ author: chaja
 agents: [Chajá]
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
-  relates: [desert-nightmare-own-message-frame]
+  relates: [desert-nightmare-own-message-frame, alter-aila-the-message-frame-is-missing-on-97-maps, ib-the-dialogue-box-and-its-portraits-are-not-drawn]
 ---
 
 Found by Chajá on 2026-12-15 measuring what porting Unterwegs in Düsterburg
@@ -52,7 +52,8 @@ second way —the frame made the game's System, in the port's data—
 ([`desert-nightmare-own-message-frame`](desert-nightmare-own-message-frame.md)),
 and Alter Aila's, measured the same day as this
 ([`alter-aila-the-message-frame-is-missing-on-97-maps`](alter-aila-the-message-frame-is-missing-on-97-maps.md));
-Ib's dialogue frame is the same again. Three games of the last surveys
+Ib's dialogue frame is the same again
+([`ib-the-dialogue-box-and-its-portraits-are-not-drawn`](ib-the-dialogue-box-and-its-portraits-are-not-drawn.md)). Four games
 draw their box this way, which is a reason to look at the first way, in
 the engine, once.
 
