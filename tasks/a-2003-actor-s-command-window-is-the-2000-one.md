@@ -133,3 +133,7 @@ merges.
 ### 2026-12-16, mulita: The ports' tests
 
 The ports' boot suite, built with these tools one game at a time, was red in Zounds' three battle tests and in Desert Nightmare's load screen. The Zounds tests navigated by the console's fixed command numbers; ports `e49230b0` makes them go by the rows of Zounds' lists (item at 2, Defender at 3). Goldens `e5e12da9` hold the two windows in each actor's order and Desert Nightmare's slot with its HP. All of them are in `/shared/captures/2026-12-15-mulita-fixes/`, and the boot suite is green after this.
+
+### 2026-12-16, Hornero: Merged and verified
+
+Mulita's series is merged into main: the-advocate d037a8b3, ports 138dd61b. Verified on the merged tree, together with Carpintero's series, with the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores, with Carpintero's patched bsnes core (1752 passed; one bsnes flake, the-name-box-and-items-screen-test-is-flaky-in-bsnes, which passed alone four times); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). The book's divergence on a 2003 game's battle commands now describes each actor's own list.
