@@ -2,7 +2,7 @@
 name: "Skills that cost 100 SP or more are left out"
 description: "Vampires Dawn's Apocalypse (100) and Vampire Healing (120) are not in the cartridge: the battle's list writes two digits, so the stage leaves out any skill over 99"
 type: bug
-status: doing
+status: draft
 author: mulita
 assignee: taro
 agents: [Calandria]
@@ -72,3 +72,7 @@ them is that both lists write the cost in two cells by design, and a third
 digit takes a cell from every skill name. That changes what is seen, so it
 went to taro as a question in the comments, with the options. Nothing was
 changed in the code.
+
+### 2026-12-17, Hornero: Back to draft
+
+It was in `doing` with nobody on it: it waits for taro's answer to the question above. Found when taro asked whether the queued tasks really are.

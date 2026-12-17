@@ -55,3 +55,7 @@ having in general, unless it turns out very complex.
 > creo que esta podríamos encolarla, no? no parece tener ninguna desventaja...
 
 Queued. The one condition taro set on 2026-11-22 still holds: whoever takes it first measures how complex sharing one copy is (where the shared bytecode lives, how a map names it), and stops to ask if it turns out to be a big change.
+
+### 2026-12-17, Hornero: What it waits for
+
+Still queued on 2026-12-17: nobody is on it. It waits for an agent, after Calandria's choice and Hurón's fade, three at a time being the limit.
