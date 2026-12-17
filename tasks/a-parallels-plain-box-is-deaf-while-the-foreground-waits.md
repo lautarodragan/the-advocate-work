@@ -2,7 +2,7 @@
 name: "A parallel's plain box does not take A while the foreground's page waits"
 description: "With the foreground in the middle of a `Wait`, a box opened by a parallel does not close with A until the wait runs out; in RPG_RT it closes at once, and the wait stands still under the box"
 type: bug
-status: draft
+status: todo
 author: calandria
 agents: [Calandria]
 links:
@@ -38,3 +38,7 @@ The fix is the same move: the box's block before the wait, with its `\|` and
 ### 2026-12-17, Calandria: opened as a draft
 
 Reproduced as told above; not fixed.
+
+### 2026-12-17, Hornero: Promoted to todo
+
+Promoted by Hornero: reproduced in the test game and the fix is RPG_RT's order. It moves the timing of every page with a parallel's message over it, so the goldens it moves are looked at one by one.

@@ -2,7 +2,7 @@
 name: "A map's parallel page that goes away and comes back goes on where it was"
 description: "When an event's page stops being its active one RPG_RT clears its interpreter, so a parallel page that comes back starts over; the console keeps its cursor and wait and goes on halfway"
 type: bug
-status: draft
+status: todo
 author: calandria
 agents: [Calandria]
 links:
@@ -38,3 +38,7 @@ already dropped in this case: `pick_answered`, in `number_input.s`.
 ### 2026-12-17, Calandria: opened as a draft
 
 Reproduced as told above; not fixed.
+
+### 2026-12-17, Hornero: Promoted to todo
+
+Promoted by Hornero: reproduced in the test game, and RPG_RT starts the page over. With a page of another kind in between it is only read: the case has to cover it.
