@@ -3,10 +3,12 @@ name: "A map with more than 1024 distinct blocks stops the build"
 description: "Wally's block table holds 1024 blocks, and The Longing Ribbon's two wildernesses use 1133 and 1354: the converter stops on each, and the port has to leave them out"
 type: feature
 game: the-longing-ribbon
-status: draft
+status: queued
 author: tijereta
+assignee: hornero
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
+  blocks: [the-longing-ribbon-becomes-a-port]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
@@ -45,3 +47,7 @@ and `just build`.
 ### 2026-12-15, hornero: Left as a draft
 
 Left as a draft by Hornero: 1024 is how many tiles a background's tilemap can name, so going past it is a design (tiles streamed per region, or the map split) with a cost to weigh, and only The Longing Ribbon needs it so far. It waits for taro's decision to port that game.
+
+### 2026-12-17, Hornero: Queued with the port
+
+Promoted by Hornero: taro asked to port The Longing Ribbon, whose two wildernesses stop on it, and the limit is the table's, reproduced. Queued with the port.

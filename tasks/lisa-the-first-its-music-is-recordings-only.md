@@ -2,8 +2,10 @@
 name: "LISA: The First: its music is recordings only"
 description: "Every song LISA plays is an MP3 or a WAV, none a MIDI: without the MSU-1 the whole game is silent, and with it 13 of its 21 songs need the MP3 to be a song"
 type: feature
-status: todo
+status: doing
 author: mulita
+assignee: mulita
+agents: [Mulita]
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
 ---
@@ -63,3 +65,9 @@ work for every song.
 ### 2026-12-16, Hornero: (1), to todo
 
 The MSU-1 is required, as in Vampires Dawn. LISA is a port since 2026-12-16, so this is now a change to make: `msu = "required"` in its `advocate.toml`, its README and its page in the book. To `todo`, not started.
+
+## Log
+
+### 2026-12-17, Hornero: Queued by taro, and taken
+
+Checked: LISA's advocate.toml says nothing of msu, and Vampires Dawn's says required. Answered (1) by taro.

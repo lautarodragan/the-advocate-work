@@ -2,7 +2,8 @@
 name: "Ib: its menu is pictures, and is not drawn"
 description: "Ib turns RM2k's menu off and draws its own with pictures when cancel is pressed: a full-screen backdrop, the character's portrait, the rose and one 150x40 picture per item held. On the console none of them is shown, so cancel opens an invisible pause until cancel again"
 type: bug
-status: draft
+status: queued
+assignee: hornero
 author: cardon
 agents: [Cardón]
 game: ib
@@ -40,8 +41,24 @@ them.
 The book's research [Room for a menu of pictures](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-11-room-for-a-menu-of-pictures.html)
 measured the same question for The Way's menu.
 
+## Comments
+
+### 2026-12-17, taro: a comment
+
+> Let's tackle this task like this: implement whatever is reasonable that gets us closer to showing this screen completely and correctly; whatever turns out to be too complex, hacky or requires arbitrary decisions (regarding color loss, for example), gets researched instead, and new tasks are created as needed.
+
+### 2026-12-17, Hornero: that way
+
+Queued that way: whoever takes it implements what is reasonable and lossless, and leaves what is complex, hacky or asks for a decision —which colours to lose, above all— measured in tasks of their own. It starts by writing here which of the menu's pieces fall on each side.
+
 ## Log
 
 ### 2026-12-15, hornero: Left as a draft
 
 Left as a draft by Hornero: big work that only pays if Ib is ported (a name entry screen, or pictures drawn over a transparent window); it waits for taro's decision to port it.
+
+### 2026-12-17, Hornero: What is mechanical, and the rest researched
+
+> Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
+
+taro, 2026-12-17, in chat. It is what taro's comment here asks already.

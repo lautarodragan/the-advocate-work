@@ -2,13 +2,15 @@
 name: "Ib: the word panels ask for a name"
 description: "Two of Ib's locked doors are opened by typing a word into a panel, which the game does with EnterHeroName on a dummy actor and a branch on that actor's name: neither compiles, so both pages are out and both doors stay shut"
 type: feature
-status: draft
+status: queued
 author: cardon
 agents: [Cardón]
 game: ib
+assignee: hornero
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [hero-name-screen]
+  duplicated-by: [hero-name-screen]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for
@@ -37,8 +39,35 @@ The name screen is the wishlist's
 once. Ib needs it twice, plus the branch on what was typed; the word
 compared is not a hero's name the player sees anywhere else.
 
+## Comments
+
+### 2026-12-17, taro: a comment
+
+> I guess this one kinda duplicates the one marked as `relates`. Can you confirm that? If so, I'd cancel the old one, marked as duplicate of this one, and work on this one.
+
+### 2026-12-17, Hornero: confirmed, and the old one closed as a duplicate
+
+Confirmed, with one nuance: this one covers the old one whole and asks for
+a little more. Both need RM2k's name screen, which is all of
+`hero-name-screen`; this one needs also the branch on what was typed. So
+`hero-name-screen` is cancelled as a duplicate of this one. What it has that
+this one does not is the design talked over with taro —the cursor in
+objects, the System alone in BG1, the gradient through HDMA— and what RM2k's
+screen looks like: it stays there, linked, and whoever takes this one
+starts by reading it. Dooms 2's one use comes along for free.
+
+It was also step 6 of `cheaper-windows`, whose earlier steps the design
+leaned on. They are not done, so this starts by saying which of them it
+really needs.
+
 ## Log
 
 ### 2026-12-15, hornero: Left as a draft
 
 Left as a draft by Hornero: big work that only pays if Ib is ported (a name entry screen, or pictures drawn over a transparent window); it waits for taro's decision to port it.
+
+### 2026-12-17, Hornero: Research first
+
+> Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
+
+taro, 2026-12-17, in chat. So the screen's design is brought up to date, with its costs and what it needs of cheaper-windows, before any of it is written. The branch on an actor's name is mechanical and can go in.

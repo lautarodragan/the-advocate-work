@@ -3,9 +3,9 @@ name: "The hub's graphicless events wander"
 description: "Event pages of the test game that do not say how they move take RM2k's default, random, so the hub's chain, every-frame and jump-away events walk off their cells unseen; the camp's did the same and broke a save test"
 type: test
 game: test-game
-status: todo
-assignee: hornero
-agents: [calandria]
+status: doing
+assignee: mulita
+agents: [calandria, Mulita]
 author: calandria
 links:
   found-in: [the-move-menu-shop-title-and-saving]
@@ -45,3 +45,7 @@ the test game says how it moves, so the default does not come back.
 Promoted by Hornero: verified by Calandria with 1200 ticks on the hub, the fix
 (`stationary`) is not in doubt, and graphicless events change nothing that is
 seen.
+
+### 2026-12-17, Hornero: Queued by taro, and taken
+
+Checked on 2026-12-17: 372 of the test game's 1116 event pages do not say how they move, 312 of them on map 1, which tests/hub.py writes.
