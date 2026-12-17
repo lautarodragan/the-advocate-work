@@ -9,6 +9,7 @@ assignee: tijereta
 agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
+  found: [the-game-over-song-ignores-its-volume-tempo-and-fade-in]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
