@@ -5,7 +5,7 @@ type: feature
 status: todo
 author: taro
 links:
-  relates: [the-console-seen-and-driven-from-here]
+  relates: [the-console-seen-and-driven-from-here, exit-game-could-take-the-fx-pak-back-to-its-menu]
 ---
 
 taro, on 2026-12-05:
