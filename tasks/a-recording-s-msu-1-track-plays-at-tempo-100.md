@@ -268,34 +268,38 @@ warnings stand. The escape itself goes back to
 
 ## Log
 
-### 2026-12-17, Tijereta: a track per tempo, three at most: made, and what it weighs
+### 2026-12-17, Tijereta: a track at every tempo: made, and what it weighs
 
-Branches `tijereta-tempo` in the-advocate, the ports and the book.
+Branches `tijereta-tempo` in the-advocate, the ports and the book. First
+made with three at most, and then without the limit, as the last comments
+say; switching the track of a song that plays was written, and taken out.
 
-**The choice** is `tempos.rs`, in rm2k-snes-audio: of the tempos a song is
-asked for at, the three that leave those who ask closest, weighted by how
-many ask, and on a tie the slower ones. One that is asked at three or fewer
-gets those. A MIDI's tempo changes are scaled and a recording is resampled,
-as easyrpg-player's two decoders do. The ROM picks in `msu_track_pick`
-(`runtime/bgm_level.s`), when a song starts.
+Each song has a track at every tempo the game asks for (`tempos.rs`, in
+rm2k-snes-audio). A MIDI's tempo changes are scaled and a recording is
+resampled, as easyrpg-player's two decoders do. The ROM picks in
+`msu_track_pick` (`runtime/bgm_level.s`), when a song starts.
 
-Against the estimate of 2026-12-16, built in full with
-`TRACKS=1`, the cartridge and the delivered one:
+Built with `TRACKS=1`, against the delivered cartridge:
 
 | game | tracks before | after | difference |
 |---|---|---|---|
 | ABL | 106, 2,537.3 MB | 108, 2,531.6 MB | -5.7 MB |
-| Vampires Dawn | 105, 2,613.6 MB | 109, 2,704.8 MB | +91.2 MB |
-| LISA | 21, 206.8 MB | 36, 425.9 MB | +219.1 MB |
+| Vampires Dawn | 105, 2,613.6 MB | 116, 2,854.9 MB | +241.3 MB |
+| LISA | 21, 206.8 MB | 39, 441.0 MB | +234.2 MB |
 
 In ROM: 64 bytes of FAR3, 7 fewer of bank 0, and five bytes of data per
-track of each song that has more than one: 16 in ABL, 36 in Vampires Dawn,
-126 in LISA. No RAM.
+track of each song that has more than one, plus one: 16 in ABL, 71 in
+Vampires Dawn, 141 in LISA. No RAM.
 
-**Vampires Dawn's escape**, with a copy of `escape.py` on bsnes' log:
-`MW-Battle`'s tracks are at 80, 110 and 140. On map 176 it starts once, the
-one at 80, from the counter at 4 to 40; on 172, `Cemetary` and then the one
-at 140.
+**`advocate build`'s log** says what the tempos add, and warns of each song
+with more than three tracks (`MANY`): `MW-Battle` in Vampires Dawn, 10
+tracks, the other 9 add 187.7 MB; `TV`, 4, and `The Sireen's Call`, 5, in
+LISA. Only when it makes tracks: with `--without-tracks`, which is the
+ports' `just build` without `TRACKS=1`, there is nothing to weigh.
+
+**Vampires Dawn's escape**, with a copy of `escape.py` on bsnes' log, from
+the counter at 4: on map 176 one start, the track at 70, up to the
+explosion; on 172, `Cemetary` and then the one at 140.
 
 **The Game Over's song counts as asked for at 100**, because that is how
 the ROM plays it, whatever the database says:
