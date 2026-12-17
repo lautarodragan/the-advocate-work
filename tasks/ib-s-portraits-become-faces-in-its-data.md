@@ -2,11 +2,10 @@
 name: "Ib's portraits become faces in its data"
 description: "A first option for Ib's dialogue: a one-off script turns its 49 icon_* portraits into four FaceSets at 48x48, and each ShowPicture of a portrait before a message into a ChangeFaceGraphic, so the map stays on screen and every line has its face in the System's window"
 type: feature
-status: testing
+status: done
 author: taro
 agents: [Hornero, Mulita]
 game: ib
-assignee: taro
 links:
   relates: [a-message-s-pictures-drawn-over-the-map, ib-the-dialogue-box-and-its-portraits-are-not-drawn]
 ---
@@ -125,3 +124,9 @@ cases stop at the first map, 2.
 ### 2026-12-16, Hornero: The converter will do it instead
 
 taro chose that advocate does this for every game with the pattern (a-message-s-pictures-drawn-over-the-map, option 1). So the rest of Ib's maps are not edited by hand, and Map0001's edit is undone when the converter does it.
+
+### 2026-12-17, Hornero: Closed
+
+taro, in chat:
+
+> La posible de Ib está bien. Y el lag del tint dentro de la casa también está resuelto. Las otras: no les presté atención, pero si con las capturas que te pasé alcanza, podemos cerrarlas.
