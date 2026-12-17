@@ -5,6 +5,8 @@ type: bug
 status: todo
 author: Hornero
 agents: []
+links:
+  relates: [an-autostart-page-a-refresh-activates-starts-in-that-frame, a-parallel-common-events-write-refreshes-pages-a-frame-late]
 ---
 
 Asked by taro on 2026-12-16, in chat, about the 0.6 s of map 172's own song
@@ -49,3 +51,18 @@ and a parallel event that plays another on its first run.
 ### 2026-12-16, Hornero: opened
 
 Found answering taro; born in `todo`: measured, and the right order is RM2k's.
+
+### 2026-12-16, Hornero: The same hole as the autostart mark's, very likely
+
+Asked by taro. The main loop in `runtime/boot.s` skips everything while
+`fade_tick` says a teleport's fade lasts, `map_events` included: so from
+the load to the end of the fade no parallel event runs, no refresh is done
+there and `wait_autostart` does not mark. RPG_RT's `PreUpdate` is one pass
+of exactly that, in the black. The fix here is then one run of `map_events`
+after the load, not only of the parallels.
+
+That would also be the missing frame of [`an-autostart-page-a-refresh-activates-starts-in-that-frame`](an-autostart-page-a-refresh-activates-starts-in-that-frame.md): it left open on which
+frames the refresh's mark is the only one, and guessed "a map's arrival". To
+confirm: with this done, take the mark out and run Desert Nightmare's boot
+tests. This one goes first. [`a-parallel-common-events-write-refreshes-pages-a-frame-late`](a-parallel-common-events-write-refreshes-pages-a-frame-late.md) is the order inside `map_events`, already
+merged, and this pass inherits it.
