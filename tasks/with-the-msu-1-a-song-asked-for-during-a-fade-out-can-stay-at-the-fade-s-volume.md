@@ -2,11 +2,11 @@
 name: "With the MSU-1, a song asked for during a fade-out can stay at the fade's volume"
 description: "Between msu_start turning the new track on and music_start_level's sei, an irq_music applies the previous song's fade-out to the new track: it stays that quiet until the next song, or is cut if it was the fade's last frame"
 type: bug
-status: doing
+status: testing
 author: calandria
 agents: [Calandria]
 game: test-game
-assignee: calandria
+assignee: taro
 links:
   relates: [loading-a-save-can-hang-in-the-title-s-finished-song]
   found: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
@@ -96,3 +96,25 @@ Every start of a song goes through there, so the one place closes:
 
 Found on the way, a draft:
 `with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map`.
+
+### 2026-12-17, Calandria: Verified, ready to merge
+
+Both fixes together, on the-advocate's `calandria-races` (`c4547344`, from
+`e5461dfc`); the ports (`5721da40`) change nothing; the book has one line of
+`internals/audio.md`, `294a48d`. With its tools:
+
+* `just test`: 38 passed. `just lint`: green.
+* `just test-game` with FluidR3: 1972 passed, 7 skipped, 1 xfailed, the last
+  two as before.
+* `just build` of the eleven other ports without tracks, and `just boot`: 282
+  passed.
+* ABL's `just tests`: 660 passed, 2 skipped. No golden moved.
+
+**The bytes**, the same on ABL and the eleven ports: bank 0 gains 12 free,
+`$C1` (FAR3) 4 —Zounds goes from 21 to 25—, and FAR4 loses 19, where the
+tightest has 8,408 left.
+
+**Not verified**: nothing on the console, nor on Mednafen. The fade that ends
+inside the pass, for which `black_pass` masks the IRQ, has no test.
+
+To install when merging: `just install advocate`, for the runtime.
