@@ -3,10 +3,9 @@ name: "Ib: what it takes to port"
 description: "taro left Ib v1.07 (kouri, vgperson's English translation, RPG Maker 2000 VALUE!) to see what porting it would take: does it import and build, what does it use that the engine lacks, how much room it needs, and what its MP3 music, its .avi and its pictures ask for"
 type: research
 game: ib
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Cardón]
-assignee: taro
 links:
   found: [storeeventid-does-not-compile, ib-the-storybook-s-movie, ib-the-word-panels-ask-for-a-name, ib-the-dialogue-box-and-its-portraits-are-not-drawn, ib-its-menu-is-pictures-and-is-not-drawn, ib-the-clock-s-number-lock-is-past-16-bits, a-range-of-switches-or-variables-past-the-unrolled-limit, ib-shift-returns-to-the-title, ib-its-panorama-changes-keep-the-map-s-picture]
   relates: [unterwegs-in-dusterburg-what-it-takes-to-port, lisa-the-first-what-it-takes-to-port, the-longing-ribbon-what-it-takes-to-port, seraphic-blue-what-it-takes-to-port, ib-and-lisa-the-first-become-ports]
@@ -152,3 +151,11 @@ The captures, which go nowhere public, are in
 ### 2026-12-15, hornero: Merged the survey
 
 Merged Cardón's survey: the tasks and its research page in the book. Its tool fixes in the-advocate's cardon-ib (an MP3 in Music/ is a song; EndEventProcessing compiles) wait to be merged with the other surveys' fixes under one verification; the ports branch stays unmerged, as a measurement.
+
+### 2026-12-17, Hornero: Closed
+
+taro, in chat: 
+
+> creo que estas podemos cerrarlas, no?
+
+Both games are ports, built and delivered; what the surveys found missing has its own task, in their `found` links.

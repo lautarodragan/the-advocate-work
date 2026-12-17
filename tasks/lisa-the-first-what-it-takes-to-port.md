@@ -3,10 +3,9 @@ name: "LISA: The First: what it takes to port"
 description: "taro left LISA: The First (Dingaling, RPG Maker 2003, English) to see what porting it would take: does it import and build, what does it use that the engine lacks —RM2003's battles above all—, how much room it needs"
 type: research
 game: lisa-the-first
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Mulita]
-assignee: taro
 links:
   relates: [ib-what-it-takes-to-port, alter-aila-what-it-takes-to-port, ib-and-lisa-the-first-become-ports]
   found: [a-brightening-tint-lifts-the-black-where-the-map-draws-nothing, a-one-colour-panorama-goes-black-when-the-map-leaves-it-no-tiles, a-2003-game-s-experience-curve-is-rm2000-s, a-2003-game-s-main-menu-shows-rm2000-s-commands, lisa-the-first-its-music-is-recordings-only, an-mp3-song-is-not-in-the-fingerprint-of-a-game-given-as-a-directory]
@@ -155,3 +154,11 @@ Nothing to install when merging.
 ### 2026-12-15, hornero: Merged the survey
 
 Merged Mulita's survey: the tasks and its research page in the book (docs). The ports branch mulita-lisa stays unmerged, as a measurement: lisa-the-first/ would make just boot ask for a game the repo does not have until taro decides to port it.
+
+### 2026-12-17, Hornero: Closed
+
+taro, in chat: 
+
+> creo que estas podemos cerrarlas, no?
+
+Both games are ports, built and delivered; what the surveys found missing has its own task, in their `found` links.
