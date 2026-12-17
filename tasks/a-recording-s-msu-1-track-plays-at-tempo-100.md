@@ -324,3 +324,8 @@ To merge: `just install advocate`. Every track is rendered once more.
 
 For taro: the two titles before and after, in
 `/shared/audio/2026-12-16-tempo-tracks/`.
+
+### 2026-12-17, Tijereta: main merged, with the events' pass in the black, and verified again
+
+Hurón's pass in the black touches the same starts: the same runs on the
+merged tree, all green, and the escape again with the same tracks.
