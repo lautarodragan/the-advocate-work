@@ -2,9 +2,10 @@
 name: "Exit Game could take the FX Pak back to its menu"
 description: "The title's Exit Game ends in an stp and the console stays there until a reset. The FX Pak's firmware already has a command that goes back to its menu, but a game's write to it is ignored: a proposal for sd2snes to let a ROM ask for it"
 type: feature
-status: draft
+status: doing
 author: hornero
 agents: [Hornero]
+assignee: hornero
 links:
   relates: [the-fx-pak-reaches-the-container-without-recreating-it]
 ---
@@ -96,3 +97,7 @@ again by the same road.
 To build it: `arm-none-eabi-gcc`, not installed here (some 2 GB), and
 `fpga_mini.bi3`, which is not in the repo and would come from the official
 release. Nothing was downloaded or built.
+
+### 2026-12-17, Hornero: Taken: a test firmware
+
+taro said to go on with a test: the ARM compiler installed, the official release downloaded, and for them a modified firmware, a small ROM and the official files to go back.
