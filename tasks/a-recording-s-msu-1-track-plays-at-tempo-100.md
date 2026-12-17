@@ -9,6 +9,7 @@ assignee: tijereta
 agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
+  blocks: [vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
