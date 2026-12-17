@@ -2,11 +2,13 @@
 name: "An autostart page a refresh activates starts in that frame"
 description: "The refresh marks an autostart page the moment it becomes active, so one activated by another page's last command starts in that page's frame, before a parallel common event of the next frame can turn it off; RPG_RT marks it on the next frame's CheckEventAutostart. Taking the mark out broke ten of Desert Nightmare's tests"
 type: bug
-status: todo
+status: queued
 author: huron
 agents: [Hurón]
+assignee: huron
 links:
   found-in: [a-parallel-common-events-write-refreshes-pages-a-frame-late]
+  relates: [a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black]
 ---
 
 Seen by Hurón on 2026-12-15, fixing
@@ -46,3 +48,14 @@ as a map's arrival or a page's end—.
 ### 2026-12-16, Hornero: Promoted to todo
 
 Reproduced on the test game's map 147 with a strict xfail. It is a bug against RPG_RT's CheckEventAutostart, and the fix only moves the console towards RM2k. What it takes is in the task: Desert Nightmare's ten boot tests depend on the mark, so the fix has to keep them green.
+
+### 2026-12-16, Hornero: The missing frame is likely a map's arrival
+
+The loop skips `map_events`, and `wait_autostart` with it, for the whole of
+a teleport's fade (`runtime/boot.s`), where RPG_RT does one pass in the
+black. That is [`a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black`](a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black.md), which goes first; then the mark can be tried
+out again. By reading, not tested.
+
+### 2026-12-16, Hornero: Queued behind the pass in the black
+
+taro said to launch both, in order. This one waits for [`a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black`](a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black.md), which Hurón does first.

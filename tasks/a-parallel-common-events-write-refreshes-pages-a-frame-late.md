@@ -8,7 +8,7 @@ assignee: taro
 agents: [Hurón]
 links:
   found-in: [zounds-entering-map-88-loops-on-a-teleport]
-  relates: [a-common-event-s-variable-write-refreshes-pages-no-one-looks-at]
+  relates: [a-common-event-s-variable-write-refreshes-pages-no-one-looks-at, a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black]
   found: [an-autostart-page-a-refresh-activates-starts-in-that-frame]
 ---
 
