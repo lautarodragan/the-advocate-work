@@ -51,3 +51,18 @@ Chajá recommends 3: the port is not decided, and the other stops come first.
 ### 2026-12-17, taro: an answer: (1)
 
 > (1)
+
+### 2026-12-17, Hornero: a question for taro
+
+Decided: if it is ported, the MSU-1 is required. But this only means a
+change once Unterwegs in Düsterburg is a port, and the survey left 48 maps
+out, two of them beside where the player first walks, for nine stops that
+are still drafts: maps that do not fit in VRAM, more than 255 big pictures,
+the window drawn with two pictures, the music's sounds, and others. Is it to be
+ported now?
+
+1. **After The Longing Ribbon**: its stops go to the queue behind that port, one by one, each for every game; it becomes a port when the first maps are in.
+2. **Now, at the same time**: the same, starting at once, with an agent kept on it.
+3. **Only the decision**: the MSU-1 is settled, and this goes back to wait until you ask for the game.
+
+I recommend 1: it is the biggest game looked at, 356 maps, and its stops are work for weeks of the queue, while The Longing Ribbon is close.

@@ -40,3 +40,7 @@ culprits` in `unterwegs-in-dusterburg/`.
 ### 2026-12-17, taro: a comment
 
 > Implement if possible, document why we can't otherwise.
+
+### 2026-12-17, Hornero: that way
+
+Queued that way: it starts by looking at whether the battle's box has room for a face, in VRAM and in CGRAM, with the numbers here. If it does, it is done; if it does not, the why goes in the book's divergences. It reaches every game with a face in its troop pages, not only this one.

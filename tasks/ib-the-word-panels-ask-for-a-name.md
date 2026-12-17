@@ -6,9 +6,11 @@ status: queued
 author: cardon
 agents: [Cardón]
 game: ib
+assignee: hornero
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [hero-name-screen]
+  duplicated-by: [hero-name-screen]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for
@@ -42,6 +44,21 @@ compared is not a hero's name the player sees anywhere else.
 ### 2026-12-17, taro: a comment
 
 > I guess this one kinda duplicates the one marked as `relates`. Can you confirm that? If so, I'd cancel the old one, marked as duplicate of this one, and work on this one.
+
+### 2026-12-17, Hornero: confirmed, and the old one closed as a duplicate
+
+Confirmed, with one nuance: this one covers the old one whole and asks for
+a little more. Both need RM2k's name screen, which is all of
+`hero-name-screen`; this one needs also the branch on what was typed. So
+`hero-name-screen` is cancelled as a duplicate of this one. What it has that
+this one does not is the design talked over with taro —the cursor in
+objects, the System alone in BG1, the gradient through HDMA— and what RM2k's
+screen looks like: it stays there, linked, and whoever takes this one
+starts by reading it. Dooms 2's one use comes along for free.
+
+It was also step 6 of `cheaper-windows`, whose earlier steps the design
+leaned on. They are not done, so this starts by saying which of them it
+really needs.
 
 ## Log
 

@@ -47,6 +47,10 @@ measured the same question for The Way's menu.
 
 > Let's tackle this task like this: implement whatever is reasonable that gets us closer to showing this screen completely and correctly; whatever turns out to be too complex, hacky or requires arbitrary decisions (regarding color loss, for example), gets researched instead, and new tasks are created as needed.
 
+### 2026-12-17, Hornero: that way
+
+Queued that way: whoever takes it implements what is reasonable and lossless, and leaves what is complex, hacky or asks for a decision —which colours to lose, above all— measured in tasks of their own. It starts by writing here which of the menu's pieces fall on each side.
+
 ## Log
 
 ### 2026-12-15, hornero: Left as a draft
