@@ -112,3 +112,39 @@ branch before the threshold (3.2 GB live at the peak):
 main moved to 84ceecdd meanwhile (Hurón's tint): the comparisons from here
 on are between that and this branch with it merged, each built in a worktree
 of its own.
+
+### 2026-12-17, Carpintero: measured on every game, and the ROMs the same
+
+Between the-advocate 84ceecdd and the branch with it merged, each side's
+tools built in a worktree of its own, the ports at 04c7ab02: cold builds
+with `NO_CACHE=1`, one of mine at a time. **The machine was not alone**:
+other agents' suites and builds ran all along, load 10 to 70, so the wall
+time is noisy and the CPU says more. Peak, the highest of the runs; times,
+the median, before and after:
+
+| game | peak, GiB | wall, s | user + sys, s | runs each |
+|---|---|---|---|---:|
+| Vampires Dawn | 16.18 → **3.40** | 903 → 798 | 4,714 → 4,219 | 3 |
+| A Blurred Line | 3.53 → **0.98** | 262 → 265 | 2,172 → 2,159 | 3 |
+| The Way | 1.96 → **0.76** | 102 → 107 | 541 → 545 | 3 |
+| Sunset Over Imdahl | 0.87 → **0.59** | 86 → 88 | 892 → 906 | 3 |
+| El Dorado | 0.25 → **0.16** | 14 → 14 | 71 → 71 | 3 |
+| Lisa the First | 1.40 → **0.56** | 11 → 9 | 43 → 35 | 1 |
+| Zounds | 1.34 → **0.46** | 82 → 88 | 565 → 568 | 1 |
+| Desert Nightmare | 0.80 → **0.48** | 107 → 84 | 668 → 641 | 1 |
+| Ib | 0.79 → **0.57** | 86 → 85 | 758 → 753 | 1 |
+| The Frozen World | 0.69 → **0.44** | 126 → 139 | 731 → 747 | 1 |
+| The Book of Three | 0.65 → **0.28** | 79 → 92 | 647 → 660 | 1 |
+| Dooms2 | 0.38 → **0.19** | 124 → 117 | 1,047 → 1,065 | 1 |
+
+All twelve `.sfc` and `.msu` are byte for byte equal by `advocate compare`.
+
+The eleven ports but ABL add up to 25 GiB of peaks before and 8 after:
+the bound of a parallel cold build, which was not run.
+
+**What the threshold costs**: Sunset's system time goes from 2 to 10 s of
+CPU, about 1 % of its build; 4 and 16 MiB cost the same there, so it stays
+at 1.
+
+**Fewer maps at once**, measured with 8 cores instead of 16 on Vampires
+Dawn: 2.97 GiB against 3.40, in 960 s against 798. Not worth it.
