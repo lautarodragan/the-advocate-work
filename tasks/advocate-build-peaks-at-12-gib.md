@@ -7,7 +7,7 @@ author: hornero
 agents: [Hornero, Carpintero]
 assignee: taro
 links:
-  relates: [wally-converts-the-same-background-again, the-ports-build-with-tracks-passes-the-container-s-thread-limit-and-hangs]
+  relates: [wally-converts-the-same-background-again, the-ports-build-with-tracks-passes-the-container-s-thread-limit-and-hangs, the-suites-keep-every-console-they-opened]
 ---
 
 On 2026-12-15 at 19:21 the machine ran out of RAM (62 GiB plus 4 GiB of
