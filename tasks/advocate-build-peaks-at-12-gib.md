@@ -194,3 +194,7 @@ peaks, and the threshold's sweep, cut after its first round.
 the-advocate dfd5dfcb and the ports 5721da40: only tests, the harness and
 the bsnes core, no Rust and no `runtime/`. `just test` run on it; the rest
 of what is above is from the merge before.
+
+### 2026-12-17, Hornero: Merged
+
+Merged into main and pushed: the-advocate 42b91398, docs 5cc00675. The merged trees are the same as Carpintero's branches, so the runs of the report hold: every port's .sfc and .msu and the test game's cartridges equal to main's by advocate compare, just test, just lint, the crates' tests, the ports' just boot and ABL's suite. Not installed here yet: the machine is in use, and it goes in before the next build.
