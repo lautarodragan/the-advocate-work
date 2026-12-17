@@ -59,3 +59,7 @@ suites may not get slower.
 > Creés factible bajar la RAM de las test suites también?
 
 taro's question. Not started.
+
+### 2026-12-17, Hornero: The ports' boot suite
+
+The ports' just boot, eight workers, the ports built: 5.9 GB at its peak, 1 GB at the start and some 5 GB from the middle to the end; 282 passed in 4:01 with Calandria's suites beside. The same growth as ABL's. The test game's was not measured.
