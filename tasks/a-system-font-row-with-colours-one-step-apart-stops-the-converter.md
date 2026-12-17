@@ -43,3 +43,23 @@ Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT
 ### 2026-12-17, Hornero: Queued by taro, and taken
 
 Checked: ink_colors still asks for a single colour. No port of today stops there, so no ROM should change.
+
+### 2026-12-17, Mulita: The rule, and its test
+
+On the-advocate `mulita-three`, from `ab6edc01`: a row of a System font
+colour whose colours are **at most one 15-bit step apart in every channel**
+—from the row's least to its most, so a gradient of small steps does not
+pass— takes the most common one, the leftmost of those that tie. A row with
+a real difference stops the build with the same message as before.
+
+The message window's own `ink_colors` (`message_window.rs`) does not have
+the problem: since 2026-10-12 it takes the most common whatever the
+difference, and the conversion warns. Both now call the one function that
+chooses, `message_window::most_common`; its behaviour is the same.
+
+`rm2k-snes/screens/tests/ink_rows.rs` has Alter Aila's rows as they are in
+`System01`; red before, with the survey's message. By hand, over the game's
+real `System01` and `System01(2)`: the twenty colours of both pass. The
+whole game was not built: after this one it stops at
+[`a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette`](a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette.md),
+which is a draft of its own.

@@ -49,3 +49,16 @@ seen.
 ### 2026-12-17, Hornero: Queued by taro, and taken
 
 Checked on 2026-12-17: 372 of the test game's 1116 event pages do not say how they move, 312 of them on map 1, which tests/hub.py writes.
+
+### 2026-12-17, Mulita: Every page says how it moves, and a test asks for it
+
+The 372 pages looked at one by one: 303 are the Guide's, the Tester's and
+the Shelf's, written by `tests/hub.py`, which now writes the key; 69 by
+hand, 9 on map 1 and 60 on 24 other maps. None is there to walk —they are
+parallel and automatic pages with no graphic, second pages that switch
+something off, the crossing's two events on one cell, the theatre's
+Prompter, the Bird's page once it has flown—, so all are `stationary`. The
+ten pages that say `random` already said it.
+
+`tests/test_moves_said.py` reads `src/maps/`, runs no ROM, and is red for a
+page without the key: red before, with the 372.
