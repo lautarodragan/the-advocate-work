@@ -336,4 +336,4 @@ Merged into main: the-advocate 41949962, ports 04c7ab02, docs cb2d38e. Each merg
 
 ### 2026-12-17, Hornero: CI did not have ffmpeg
 
-CI went red on the merge: the new test of a recording's tempo needs ffmpeg, and the Rust job's runner had none. Nothing wrong in the tracks; the job installs it now, the-advocate 41949962.
+CI went red on the merge: the new test of a recording's tempo needs ffmpeg, and the Rust job's runner had none. Nothing wrong in the tracks; the job installs it now, the-advocate 6a77358b.
