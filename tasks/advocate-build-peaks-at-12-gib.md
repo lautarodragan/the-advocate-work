@@ -188,3 +188,9 @@ Not verified: a parallel build of the ports, whose bound is the sum of the
 peaks, and the threshold's sweep, cut after its first round.
 
 **To merge**: install `advocate`.
+
+### 2026-12-17, Carpintero: main merged once more
+
+the-advocate dfd5dfcb and the ports 5721da40: only tests, the harness and
+the bsnes core, no Rust and no `runtime/`. `just test` run on it; the rest
+of what is above is from the merge before.
