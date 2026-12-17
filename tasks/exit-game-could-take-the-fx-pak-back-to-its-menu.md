@@ -2,10 +2,10 @@
 name: "Exit Game could take the FX Pak back to its menu"
 description: "The title's Exit Game ends in an stp and the console stays there until a reset. The FX Pak's firmware already has a command that goes back to its menu, but a game's write to it is ignored: a proposal for sd2snes to let a ROM ask for it"
 type: feature
-status: doing
+status: testing
 author: hornero
 agents: [Hornero]
-assignee: hornero
+assignee: taro
 links:
   relates: [the-fx-pak-reaches-the-container-without-recreating-it]
 ---
@@ -101,3 +101,29 @@ release. Nothing was downloaded or built.
 ### 2026-12-17, Hornero: Taken: a test firmware
 
 taro said to go on with a test: the ARM compiler installed, the official release downloaded, and for them a modified firmware, a small ROM and the official files to go back.
+
+### 2026-12-17, Hornero: A test firmware, for taro
+
+In `/shared/captures/2026-12-17-fx-pak-exit-to-menu/`, with the steps in
+its README: the official 1.12.0, our firmware for both kinds of Pro, and
+three ROMs. **Not run on a console.**
+
+The change, on sd2snes `v1.12.0`, in `load_rom` of `src/memory.c`, as an
+`else` of the combo's block: 1 to `SNESCMD_MAP` for a ROM with "MENU" at
+`$FFB6`, the header's reserved bytes, and 0 for any other, since the FPGA
+keeps the last game's value. Only C; no FPGA core is touched. The mark is
+ours, to be agreed with sd2snes. The cores other than base and DSP do not
+have the register.
+
+The `fpga_mini` image the build asks for is not in the repo nor loose in
+the release: it was taken out of the official `firmware.im3` and
+`firmware.stm`, which carry the same one, packed.
+
+Checked: both firmwares build, with the size and CRC of their headers
+right, as in the official ones; the ROMs, in snes9x and bsnes, go blue, red
+at a button, stay stopped, and start again with a reset. An unmodified
+build differs from the official one, which some other compiler version
+made.
+
+For our ROMs, if it works: the mark in the header and the write before the
+`stp` of `exit_game`.
