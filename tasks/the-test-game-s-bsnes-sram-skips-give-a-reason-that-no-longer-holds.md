@@ -9,6 +9,7 @@ agents: [Carpintero, Mulita]
 assignee: mulita
 links:
   found-in: [a-bsnes-console-s-first-audio-is-the-previous-one-s]
+  found: [loading-a-save-can-hang-in-the-title-s-finished-song, the-bsnes-core-shows-no-vram-to-the-tests]
 ---
 
 Seen by Carpintero on 2026-12-15, on the-advocate `carpintero-fixes`
@@ -50,3 +51,15 @@ Promoted by Hornero: shown with the skip off (the cases that need no save pass o
 ### 2026-12-17, Hornero: Queued: fourth
 
 taro asked to queue it on 2026-12-17, the order left to Hornero. Only tests; it waits for the runtime's branches to be merged, whose suites it would change under them.
+
+### 2026-12-17, Mulita: bsnes exposes the SRAM, and the skips go
+
+On the-advocate `mulita-sram` (from `c2f4579f`), `7efcf055` the core and `3e56f75e` the tests; on the ports `mulita-sram` (from `cf9a7c40`).
+
+The SRAM is `SuperFamicom::cartridge.ram`: ten lines, with their comment, in `rm2k-snes/harness/cores/bsnes-sram.patch`. **Not inside `bsnes-wram.patch`**: there, the display audit's patch stops applying, and the WRAM's would stop being one that upstream could take. So it goes last, only in the plain core; the audited one is not touched nor rebuilt.
+
+28 `pytest.skip` in 18 files gave the SRAM as their reason and are gone, all of them, those that need no write too. Two limits to snes9x with the same reason went as well, in `test_debug_screen.py` and `test_pass_in_the_black.py`: they were not skips, so no summary counted them.
+
+First run on bsnes of the touched files: 193 passed, 1 failed, `test_the_level_travels_in_the_saved_game`. It is the ROM: [`loading-a-save-can-hang-in-the-title-s-finished-song`](loading-a-save-can-hang-in-the-title-s-finished-song.md), where the cause is. The case is an `xfail` on bsnes that names that draft.
+
+The ports: no skip of this kind. The comments that gave the reason are corrected, Desert Nightmare's load screen runs on both cores, and Vampires Dawn's `forget_saves` no longer swallows the error.
