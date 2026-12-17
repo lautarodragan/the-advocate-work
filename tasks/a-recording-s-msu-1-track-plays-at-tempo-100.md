@@ -218,3 +218,18 @@ change while they play:
 
 So Vampires Dawn's escape does not restart at each step, and when map 172 or
 a battle does restart the song, it comes back at a tempo near the one asked.
+
+### 2026-12-16, Hornero: the escape again: the 0.6 s is a bug of ours, and the battles stop the clock
+
+Answering taro's questions in chat:
+
+- **The 0.6 s of `Cemetary` on map 172 is the console's, not the game's.**
+  By easyrpg's code it is never heard. Its own task:
+  `a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black`.
+  The song does start again there in RM2k too, at 140.
+- **The battles play their own song**, `Fight` unless the player chose
+  another in the game's battle music menu (common event 28). Nothing on maps
+  172 to 176 changes it.
+- **The clock stops in a battle.** It is variable 98, counted by a parallel
+  event of each map, not a common one, and the map does not run during a
+  battle. Seen on the console: it stayed at 14 for some 1,250 frames of one.
