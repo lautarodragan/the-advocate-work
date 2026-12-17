@@ -203,3 +203,7 @@ The Way's wind and the song after it, LISA's `Fear` and Desert Nightmare's
 
 To merge: `just install advocate`. Every track is made once more, the MIDIs'
 too, since the key carries `tracks.rs`.
+
+### 2026-12-17, Hornero: Merged
+
+Merged into main and pushed: the-advocate eb11b58d, docs 6af2e1e4; nothing in the ports. On the merged tree: cargo fmt, just test, the rm2k-snes-audio crate's tests (with the real SoundFont), the cartridge and advocate ones, and just lint, all green. The test game was not run again: Tijereta compared the ports' ROMs and .msu before and after, equal but for the build's id.
