@@ -236,6 +236,36 @@ Answering taro's questions in chat:
   event of each map, not a common one, and the map does not run during a
   battle. Seen on the console: it stayed at 14 for some 1,250 frames of one.
 
+### 2026-12-17, Hornero: changed: every tempo gets its track, and advocate's log warns
+
+taro, in chat, after seeing what baking Vampires Dawn's escape would take:
+
+> Hmm bueno, entonces hagamos las 9 o 10 versiones que necesitamos y ya. Más simple. Si eso se vuelve un problema en algún momento, lo revisaremos. Que el log de advocate deje warnings/comentarios al respecto, igualmente: más de N versiones de un mismo tema, X mb consumidos por ello.
+
+So the rule above changes:
+
+- **No limit of three**: a song gets a track at every tempo the game asks for.
+- **A command that asks for the playing song at another tempo changes to
+  that tempo's track**, which starts from its beginning: the MSU-1 cannot
+  start one in the middle. With the same tempo the song goes on, as today.
+  This half is Hornero's reading: without it the escape's tracks would
+  hardly ever be heard.
+- **`advocate`'s log warns** of each song with more than three versions, with
+  its tempos and the MB its versions add, and gives the total. Three is
+  Hornero's number.
+
+### 2026-12-17, Hornero: a playing song does not change track after all
+
+taro, in chat, on a mock-up of the escape's song starting over at each step
+(`/shared/audio/2026-12-16-vampires-dawn-escape/3-mockup-starting-over-at-each-step.wav`):
+
+> hmm 3-mockup-starting-over-at-each-step es inescuchable...
+
+So that half is withdrawn: the tempo picks the track when a song starts, and
+a song already playing goes on. No limit on the versions and the log's
+warnings stand. The escape itself goes back to
+`vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1`.
+
 ## Log
 
 ### 2026-12-17, Tijereta: a track per tempo, three at most: made, and what it weighs
