@@ -122,3 +122,7 @@ After that only `main`'s CI commit for ffmpeg was merged. No golden moved.
 When merging: `just install advocate` (the converter writes the gray's tables). The same branch name in the-advocate, the ports —merges only— and the book.
 
 Found and not fixed: [`a-saturated-tint-in-battle-works-out-each-colour-with-the-multiplier`](a-saturated-tint-in-battle-works-out-each-colour-with-the-multiplier.md), a draft.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main: the-advocate 84ceecdd, docs 0711b72f; the ports have no change. Each merged tree is the same as Hurón's branch, which had main merged, so the runs of the report hold for it: just test, the mapdata crate's tests, just lint, just test-game with FluidR3 (1860 passed), the ports' just build and just boot (277 passed) and ABL's suite (660 passed). No golden moved.

@@ -3,9 +3,10 @@ name: "A recording's track is normalized to full scale"
 description: "Every MSU-1 track is brought to a peak of 0.97, a recording too: The Longing Ribbon's quiet ambience loops come out up to 22 times louder than the game recorded them, as loud as its songs"
 type: feature
 game: the-longing-ribbon
-status: queued
+status: doing
 author: tijereta
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
 ---

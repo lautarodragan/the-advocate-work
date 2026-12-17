@@ -2,9 +2,9 @@
 name: "apply_tint takes three to five frames on some of ABL's maps"
 description: "On 21 of ABL's maps one application of the screen tint costs 700 to 1300 lines of the line profiler, against 100 to 300 on the rest; a tint set at once loses three to five frames there, and a fade loses them on every step"
 type: bug
-status: todo
-assignee: hornero
-agents: [Calandria]
+status: testing
+assignee: taro
+agents: [Calandria, Hurón]
 author: calandria
 links:
   found-in: [tint-screen-snaps-instead-of-fading]
@@ -53,3 +53,7 @@ them. It waits for an agent. Written by Chajá for Hornero, 2026-12-08.
 The maps of the list are the ones whose own pages tint with a saturation that is not 100: `saturate_color` was the whole excess, and none of `pano_palette`, `veil3_raw`, `sand_tint` or `layer_text_tint` weighs (the last, some ten lines; the others, under one). The saturation goes in tables now, the-advocate's branch `huron-fade`: in the first 240 ticks of each map with its own pages, 87 goes from 330 frames to 240, 175 from 360 to 240, and so 88 to 91, 230 and 266; 209, 265 and 267 lose one frame, 229 six and 54 seven. The table is in the log of [`lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed`](lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed.md).
 
 Map 41 was not measured: its page takes the hero to map 40 at once. Its tint, (40, 40, 30, 70), is of the same kind. With that said, this can close with that branch's merge.
+
+### 2026-12-17, Hornero: Fixed by the merge of LISA's fade
+
+Merged with LISA's fade, the-advocate 84ceecdd: the cause was the saturation, and the maps measured run at a frame a tick or a few frames short of it. Map 41 was not measured.
