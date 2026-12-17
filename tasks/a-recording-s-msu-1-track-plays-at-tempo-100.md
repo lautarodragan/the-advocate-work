@@ -107,3 +107,43 @@ I recommend **1**, for both. Most ports weigh about the same as today,
 and it is the card's room, not the ROM's. Not measured: what the larger
 table of track numbers costs in ROM; it should be little, 71 pairs over
 the twelve games and 23 in the one with most.
+
+### 2026-12-16, Hornero: a question for taro: corrected, a song that speeds up while it plays
+
+taro, in chat, on Vampires Dawn's nine versions of one song:
+
+> Esto es una preocupación que tenía. No es el fin del mundo, pero me parece importante no tener arbitrariamente N versiones de la misma canción.
+>
+> Me sorprende que sea tan poco, por suerte. Pensé que habría más casos.
+>
+> Por qué necesitamos tantas versiones de este tema en particular en VD? Se usa en 9 tempos distintos, o es una simplificación de una especie de cambio de tempo continuo?
+
+It is a tempo ramp, in steps. Taking the magical key on map 176 starts
+`MW-Battle` at 60 ("A trap !!!!! RUN !!!!"), and a parallel page on each of
+maps 172 to 176 counts in variable 98, once every 4 s. Every 4 counts, about
+16 s, it asks for the same song 10 faster, 70 up to 150; at 40, about 160 s,
+everything blows up and it is Game Over.
+
+**This breaks my recommendation above.** RPG_RT does not restart a song
+that is already playing when only its tempo changes (easyrpg's
+`Game_System::BgmPlay`, `BGM_Pitch`). The MSU-1 starts a track from its
+beginning, so a track per tempo would restart the song at each of the nine
+steps. The same would happen on going between two maps that ask for one
+song at two tempos, as Vampires Dawn's `Level04` at 110 and 120 may.
+
+The SPC700 already does it right for a MIDI: the tempo changes and the song
+goes on. `MW-Battle` is a MIDI.
+
+1. **A track per tempo, and the SPC700 for what changes while playing**: a
+   MIDI whose tempo changes while it plays goes on the SPC700 even with the
+   MSU-1; every other song gets a track at each tempo asked for. In Vampires
+   Dawn, `MW-Battle` needs no track at all: some 137 MB added, not 324.5,
+   and about +34 MB net. That song sounds as it does without the MSU-1.
+2. **A track per tempo, always**: the song restarts at each step.
+3. **At 100, as today**: the escape does not speed up with the MSU-1.
+
+I recommend **1**. To check before any code: that the SPC700 can play one
+song while the MSU-1 is on, with its samples in the map's package, and how
+the converter tells a ramp from two unrelated uses. A recording whose tempo
+changes while it plays has no MIDI to fall back on; LISA's and Ib's are to
+be counted.
