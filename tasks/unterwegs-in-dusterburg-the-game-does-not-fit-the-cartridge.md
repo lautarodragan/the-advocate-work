@@ -3,7 +3,7 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With 308 of its 356 maps, the build asks for 14.8 MB of data and the cartridge's 126 banks hold 8.3: without MSU-1 it does not link, and with msu = \"required\" 8.4 MB go to the .msu and no bank is left"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: queued
 author: chaja
 agents: [Chajá]
 assignee: taro
@@ -47,3 +47,7 @@ What is left to decide is how the game is carried: with MSU-1 required, as Vampi
 3. **Wait**: decide when, and whether, the game is ported; nothing is lost meanwhile.
 
 Chajá recommends 3: the port is not decided, and the other stops come first.
+
+### 2026-12-17, taro: an answer: (1)
+
+> (1)

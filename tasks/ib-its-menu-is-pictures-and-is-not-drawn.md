@@ -2,7 +2,8 @@
 name: "Ib: its menu is pictures, and is not drawn"
 description: "Ib turns RM2k's menu off and draws its own with pictures when cancel is pressed: a full-screen backdrop, the character's portrait, the rose and one 150x40 picture per item held. On the console none of them is shown, so cancel opens an invisible pause until cancel again"
 type: bug
-status: draft
+status: queued
+assignee: hornero
 author: cardon
 agents: [Cardón]
 game: ib
@@ -39,6 +40,12 @@ them.
 
 The book's research [Room for a menu of pictures](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-11-room-for-a-menu-of-pictures.html)
 measured the same question for The Way's menu.
+
+## Comments
+
+### 2026-12-17, taro: a comment
+
+> Let's tackle this task like this: implement whatever is reasonable that gets us closer to showing this screen completely and correctly; whatever turns out to be too complex, hacky or requires arbitrary decisions (regarding color loss, for example), gets researched instead, and new tasks are created as needed.
 
 ## Log
 

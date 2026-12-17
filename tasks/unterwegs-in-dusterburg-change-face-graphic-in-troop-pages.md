@@ -3,7 +3,8 @@ name: "Unterwegs in Düsterburg: ChangeFaceGraphic leaves its troop pages out"
 description: "1,348 ChangeFaceGraphic in the game's troop pages, the battle's talk, leave 570 pages out —521 for that alone—: of the 866 troop pages, 200 compile"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: queued
+assignee: hornero
 author: chaja
 agents: [Chajá]
 links:
@@ -33,3 +34,9 @@ deciding first, if it has room for one.
 
 **How to reproduce**: the ports' `chaja-uid`, `just build` and `just
 culprits` in `unterwegs-in-dusterburg/`.
+
+## Comments
+
+### 2026-12-17, taro: a comment
+
+> Implement if possible, document why we can't otherwise.

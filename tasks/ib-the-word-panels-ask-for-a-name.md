@@ -2,7 +2,7 @@
 name: "Ib: the word panels ask for a name"
 description: "Two of Ib's locked doors are opened by typing a word into a panel, which the game does with EnterHeroName on a dummy actor and a branch on that actor's name: neither compiles, so both pages are out and both doors stay shut"
 type: feature
-status: draft
+status: queued
 author: cardon
 agents: [Cardón]
 game: ib
@@ -36,6 +36,12 @@ The name screen is the wishlist's
 2026-10-11 and left there because it blocked no game: Dooms 2 used it
 once. Ib needs it twice, plus the branch on what was typed; the word
 compared is not a hero's name the player sees anywhere else.
+
+## Comments
+
+### 2026-12-17, taro: a comment
+
+> I guess this one kinda duplicates the one marked as `relates`. Can you confirm that? If so, I'd cancel the old one, marked as duplicate of this one, and work on this one.
 
 ## Log
 
