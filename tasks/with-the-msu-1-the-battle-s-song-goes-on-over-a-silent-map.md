@@ -9,7 +9,7 @@ game: test-game
 assignee: calandria
 links:
   found-in: [with-the-msu-1-a-song-asked-for-during-a-fade-out-can-stay-at-the-fade-s-volume]
-  found: [a-song-faded-out-before-a-battle-does-not-come-back-after-it, memorizebgm-in-silence-keeps-the-last-song]
+  found: [a-song-faded-out-before-a-battle-does-not-come-back-after-it, memorizebgm-in-silence-keeps-the-last-song, without-the-msu-1-a-song-the-map-and-the-battle-share-starts-over]
 ---
 
 Found by Calandria on 2026-12-17, looking at what a battle does to a track,
@@ -69,14 +69,13 @@ track.
 
 RM2k by easyrpg-player's source, 0.8's `Game_System::BgmPlay`, `BgmStop`.
 "Before" is with the MSU-1; without it every row was right already, but the
-last two.
+last three.
 
 | Case | RM2k | MSU-1, before | Now, both | How it is known |
 |---|---|---|---|---|
 | Battle on a silent map: won, fled from, lost with a handler | silent again | the battle's goes on | silent | test |
 | Battle at `(OFF)`, over a map with a song | the map's stops, and comes back from its start | the map's goes on through it | as RM2k | test |
 | Victory at `(OFF)` | silent, then the map's | the battle's goes on | as RM2k | test |
-| Battle whose song is the map's | goes on | goes on | goes on with the MSU-1 | test |
 | Game Over turned `(OFF)` by a `ChangeSystemBGM` | silent | the song before goes on | silent | test |
 | Game Over `(OFF)` in the database | silent | silent: there it is an empty song, which starts | silent | test, after a battle |
 | `PlayBGM` of `(OFF)` | silent | silent: an empty song too | silent | played once, no test kept |
@@ -84,10 +83,7 @@ last two.
 | Inn: its song over, on a silent map | silent | silent: `inn_tick` stops the track itself | silent | read |
 | Song faded out before the battle | comes back | the battle's goes on | silent | played once; draft |
 | `MemorizeBGM` in silence, then played | silent | the last song plays | the same | played once; draft |
-
-Without the MSU-1 a battle whose song is the map's starts it over, on the way
-in and on the way back, since its samples are uploaded again: read, and as it
-was.
+| Battle whose song is the map's | goes on | goes on | goes on with the MSU-1; starts over without it | test; played once without it; draft |
 
 #### The tests
 
