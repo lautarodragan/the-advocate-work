@@ -2,10 +2,11 @@
 name: lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed
 description: "The door from LISA's map 2 to map 3 starts a tint fade of 5.3 s back to neutral, and while it lasts the map runs at some 1.55 frames a tick, 39 fps; then at 1"
 type: bug
-status: todo
+status: queued
 author: Hornero
 agents: []
 game: lisa-the-first
+assignee: hornero
 links:
   relates: [a-tint-asked-for-again-every-frame-costs-three-frames, apply-tint-takes-three-to-five-frames-on-some-abl-maps]
 ---
@@ -39,3 +40,7 @@ the tables only of the channels that changed, or fewer steps where the
 ### 2026-12-17, Hornero: opened
 
 Born in `todo`: measured.
+
+### 2026-12-17, Hornero: Queued
+
+taro said to launch it. It waits for one of the three agents running to finish: three at a time is the limit.
