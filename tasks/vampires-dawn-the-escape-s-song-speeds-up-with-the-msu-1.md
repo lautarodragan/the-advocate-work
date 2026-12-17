@@ -2,10 +2,9 @@
 name: vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1
 description: "Vampires Dawn's escape asks for one song ever faster, 60 to 150; with the MSU-1 it does not speed up. To be made in the port's data with tracks rendered for it, not in advocate"
 type: feature
-status: draft
+status: cancelled
 author: Hornero
 agents: []
-assignee: taro
 links:
   blocked-by: [a-recording-s-msu-1-track-plays-at-tempo-100]
 ---
@@ -77,6 +76,14 @@ In RM2k that is harmless, the song just goes on at its tempo. Here:
   its place.
 
 The recommendation stands: the second is the only one that recovers.
+
+### 2026-12-17, Hornero: closed: a whole track per tempo instead
+
+taro, in chat:
+
+> Hmm bueno, entonces hagamos las 9 o 10 versiones que necesitamos y ya. Más simple. Si eso se vuelve un problema en algún momento, lo revisaremos.
+
+`advocate` makes a track at each tempo, in `a-recording-s-msu-1-track-plays-at-tempo-100`, and the port changes nothing. What was found here serves if it comes back: the song starts over at each step, where RM2k goes on.
 
 ## Log
 

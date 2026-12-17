@@ -234,3 +234,21 @@ Answering taro's questions in chat:
 - **The clock stops in a battle.** It is variable 98, counted by a parallel
   event of each map, not a common one, and the map does not run during a
   battle. Seen on the console: it stayed at 14 for some 1,250 frames of one.
+
+### 2026-12-17, Hornero: changed: every tempo gets its track, and advocate's log warns
+
+taro, in chat, after seeing what baking Vampires Dawn's escape would take:
+
+> Hmm bueno, entonces hagamos las 9 o 10 versiones que necesitamos y ya. Más simple. Si eso se vuelve un problema en algún momento, lo revisaremos. Que el log de advocate deje warnings/comentarios al respecto, igualmente: más de N versiones de un mismo tema, X mb consumidos por ello.
+
+So the rule above changes:
+
+- **No limit of three**: a song gets a track at every tempo the game asks for.
+- **A command that asks for the playing song at another tempo changes to
+  that tempo's track**, which starts from its beginning: the MSU-1 cannot
+  start one in the middle. With the same tempo the song goes on, as today.
+  This half is Hornero's reading: without it the escape's tracks would
+  hardly ever be heard.
+- **`advocate`'s log warns** of each song with more than three versions, with
+  its tempos and the MB its versions add, and gives the total. Three is
+  Hornero's number.
