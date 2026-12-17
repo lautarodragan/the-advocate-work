@@ -147,3 +147,54 @@ song while the MSU-1 is on, with its samples in the map's package, and how
 the converter tells a ramp from two unrelated uses. A recording whose tempo
 changes while it plays has no MIDI to fall back on; LISA's and Ib's are to
 be counted.
+
+### 2026-12-16, Hornero: a question for taro: the escape played and recorded; one track is enough there
+
+taro, in chat, on the mix proposed above:
+
+> Dale, pero por ahora solo verifiquemos, investiguemos y midamos. Es una buena idea tener una pista así por midi, pero no resuelve todos los casos, y tal vez suene horrible o conflictúe con efectos de sonido. Una opción en este caso sería renderizar un solo tema que cambia de tempo, porque sabemos que cambia cada 16s, pero eso no lo podemos analizar estáticamente. Sin embargo, es fácil de analizar con IA, y debe ser un caso muy particular. No integraría algo tan específico a advocate, pero si simplemente ignoramos el parámetro de tempo con msu, todos los comandos reproducen el tema que ya suena, así que son ignorados; por ello, con simplemente tener el tema una sola vez debería alcanzar para este caso, sin cambiar código, no?
+
+**Yes: it is what the delivered cartridge already does.** Played on bsnes
+with the MSU-1's log, map 176, the counter from 4 to 40: one start of track
+76, and the eight `PlayBGM`s after it touch nothing but the level. A step is
+964 ticks, 16.1 s. It plays at 100 throughout; it does not speed up.
+
+**A single track that speeds up would not survive the way out.** It holds
+only while nothing else plays, and two things interrupt the song:
+
+- Map 172, the way out, has its own song. The door from 173 that jumps the
+  counter does it to 31, and on the console `Cemetary` then plays for about
+  0.6 s and `MW-Battle` starts again from its beginning, with the game
+  asking for 140. A ramp would start again from its slow part, at the climax.
+- There are random battles. One event sets the encounter steps to 0 in the
+  escape, every 5 s, and another puts them back to 30 every 0.2 s. By
+  reading, not played: the song starts again after a battle.
+
+**On the SPC700** the song does follow the tempo, but it does not fit in
+the ARAM beside the effects on these maps, so it goes up when asked for,
+with a pause. Both are recorded, for taro's ear:
+`/shared/audio/2026-12-16-vampires-dawn-escape/`.
+
+**Where else a song may change tempo while it plays**, by the commands of
+one map or of maps joined by a teleport; candidates, not played:
+
+- LISA: `The Sireen's Call` (100, 120) and `TV` (90, 100) on map 1;
+  `Remember` between maps 6 and 16. All MP3.
+- Ib: `asioto` (100, 110, 130) around map 1; `Ib_Uneasiness` (90, 100) on
+  map 73. Both MP3.
+- The Way: `WindSoft` between maps 29 and 21. A WAV.
+- Sunset Over Imdahl: `MilitaryDrumSolo` (80, 100) on map 46. A MIDI.
+
+Only Vampires Dawn's and Sunset's are MIDIs, so the SPC700 would serve two
+songs of the eight. ABL's, Desert Nightmare's, Zounds' and Dooms 2's other
+tempos are all fixed ones.
+
+**What is left to decide**: the tempos other than 100.
+
+1. **A track per fixed tempo**: and a single one for a song whose tempo
+   changes while it plays. ABL's title at 130, Vampires Dawn's `Level04`, `Forest-02`,
+   `Town1` and `Blue Velvet` as in RM2k; the escape stays as today.
+   Vampires Dawn adds some 137 MB, not 324.5.
+2. **At 100, as today**, for every song: nothing to make.
+
+I recommend **1**, without the SPC700 path: it would be code for two songs.
