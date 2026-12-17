@@ -235,3 +235,45 @@ Answering taro's questions in chat:
 - **The clock stops in a battle.** It is variable 98, counted by a parallel
   event of each map, not a common one, and the map does not run during a
   battle. Seen on the console: it stayed at 14 for some 1,250 frames of one.
+
+## Log
+
+### 2026-12-17, Tijereta: a track per tempo, three at most: made, and what it weighs
+
+Branches `tijereta-tempo` in the-advocate, the ports and the book.
+
+**The choice** is `tempos.rs`, in rm2k-snes-audio: of the tempos a song is
+asked for at, the three that leave those who ask closest, weighted by how
+many ask, and on a tie the slower ones. One that is asked at three or fewer
+gets those. A MIDI's tempo changes are scaled and a recording is resampled,
+as easyrpg-player's two decoders do. The ROM picks in `msu_track_pick`
+(`runtime/bgm_level.s`), when a song starts.
+
+Against the estimate of 2026-12-16, built in full with
+`TRACKS=1`, the cartridge and the delivered one:
+
+| game | tracks before | after | difference |
+|---|---|---|---|
+| ABL | 106, 2,537.3 MB | 108, 2,531.6 MB | -5.7 MB |
+| Vampires Dawn | 105, 2,613.6 MB | 109, 2,704.8 MB | +91.2 MB |
+| LISA | 21, 206.8 MB | 36, 425.9 MB | +219.1 MB |
+
+In ROM: 64 bytes of FAR3, 7 fewer of bank 0, and five bytes of data per
+track of each song that has more than one: 16 in ABL, 36 in Vampires Dawn,
+126 in LISA. No RAM.
+
+**Vampires Dawn's escape**, with a copy of `escape.py` on bsnes' log:
+`MW-Battle`'s tracks are at 80, 110 and 140. On map 176 it starts once, the
+one at 80, from the counter at 4 to 40; on 172, `Cemetary` and then the one
+at 140.
+
+**The Game Over's song counts as asked for at 100**, because that is how
+the ROM plays it, whatever the database says:
+[`the-game-over-song-ignores-its-volume-tempo-and-fade-in`](the-game-over-song-ignores-its-volume-tempo-and-fade-in.md).
+
+ABL's title and LISA's, before and after, in
+`/shared/audio/2026-12-16-tempo-tracks/`. Measured on the recordings, each
+"after" is its "before" at 1.3 and at 0.8 times the speed.
+
+`just deliver` already takes out of `/shared/builds/<game>/` the tracks the
+build no longer has; nothing was deleted there.
