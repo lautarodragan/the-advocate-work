@@ -8,7 +8,7 @@ author: hornero
 agents: [Hornero, Tijereta]
 assignee: taro
 links:
-  relates: [ib-what-it-takes-to-port]
+  relates: [ib-what-it-takes-to-port, the-longing-ribbon-becomes-a-port]
   found: [a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left, controlvars-into-the-variable-another-one-points-to, a-map-with-more-than-1024-distinct-blocks-stops-the-build, a-recording-s-msu-1-track-plays-at-tempo-100, a-recording-s-track-is-normalized-to-full-scale, the-longing-ribbon-without-the-msu-1-is-silent-and-the-cartridge-is-full]
 ---
 

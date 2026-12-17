@@ -2,11 +2,12 @@
 name: "The hero name screen"
 description: "EnterHeroName (10740) doesn't exist in the engine: only Dooms 2 uses it, once. Design discussed with taro: the cursor in objects, the BG1 background only from the System, the face outside BG1 and the gradient through HDMA"
 type: feature
-status: wishlist
+status: cancelled
 author: taro
 agents: [Hornero]
 links:
   relates: [ib-the-word-panels-ask-for-a-name]
+  duplicates: [ib-the-word-panels-ask-for-a-name]
 ---
 
 taro, on 2026-10-11: to the wishlist, it doesn't block any game as a whole.
@@ -53,3 +54,8 @@ window drawn by the runtime, on a screen that doesn't exist yet so nothing
 that works is touched. The setting, the gradient and the cursor in sprites
 come before it there.
 
+## Log
+
+### 2026-12-17, Hornero: Cancelled, a duplicate
+
+taro, 2026-12-17: cancelled as a duplicate of ib-the-word-panels-ask-for-a-name, which needs this whole screen. The design written here is still the one to start from.
