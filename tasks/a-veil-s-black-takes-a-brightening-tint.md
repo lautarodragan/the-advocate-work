@@ -9,7 +9,7 @@ game: zounds
 assignee: huron
 links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
-  relates: [zounds-the-dreams-fog-is-not-shown, a-brightening-tint-lifts-the-black-where-the-map-draws-nothing]
+  relates: [zounds-the-dreams-fog-is-not-shown, a-brightening-tint-lifts-the-black-where-the-map-draws-nothing, where-a-brightening-tint-still-reaches-the-clear-colour]
 ---
 
 Seen by Mulita on 2026-11-28, building the veil —see
@@ -57,4 +57,4 @@ The same cause as [`a-brightening-tint-lifts-the-black-where-the-map-draws-nothi
 
 The test, case `black-under-a-veil` on the reverie, map 191: red on both cores before. Where the map draws nothing the haze is the same pixels before the tint, under it and after the fade.
 
-Not in mode 1, where the map is in 4 bits: see the draft that comes out of it.
+Not in mode 1, where the map is in 4 bits: see [`where-a-brightening-tint-still-reaches-the-clear-colour`](where-a-brightening-tint-still-reaches-the-clear-colour.md).

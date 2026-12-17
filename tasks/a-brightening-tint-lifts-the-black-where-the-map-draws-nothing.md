@@ -10,6 +10,7 @@ agents: [Hurón]
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
   relates: [a-veil-s-black-takes-a-brightening-tint, a-tint-asked-for-again-every-frame-costs-three-frames]
+  found: [where-a-brightening-tint-still-reaches-the-clear-colour]
 ---
 
 Seen by Mulita on 2026-12-15, measuring LISA: The First with the-advocate
