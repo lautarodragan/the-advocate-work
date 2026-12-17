@@ -2,9 +2,10 @@
 name: "A cold `advocate build` peaks at 12.5 GiB"
 description: "Wally's memo of `layered` answers took the cold build from 9.3 GiB to 12.5 GiB at its peak; three builds and the suites of eight agents at once ran the machine out of memory on 2026-12-15. Bring the peak down without making the build slower"
 type: optimization
-status: todo
+status: queued
 author: hornero
 agents: [Hornero]
+assignee: hornero
 links:
   relates: [wally-converts-the-same-background-again, the-ports-build-with-tracks-passes-the-container-s-thread-limit-and-hangs]
 ---
@@ -38,3 +39,7 @@ byte equal.
 
 taro, 2026-12-16. Left in todo; nobody takes it until the running series
 finish (at most three agents at a time).
+
+### 2026-12-17, Hornero: Queued: first
+
+taro asked to queue it on 2026-12-17, the order left to Hornero. It goes first: it touches nothing the running branches do, and a smaller build lets more suites run at once. It waits for a free agent.

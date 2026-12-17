@@ -2,9 +2,10 @@
 name: "A brightening tint lifts the black where the map draws nothing"
 description: "A TintScreen that raises a channel above 100 also tints the console's backdrop, so the black around a room turns that colour, where RPG_RT leaves it black: LISA: The First's first room sits in navy instead of black"
 type: bug
-status: todo
+status: queued
 author: mulita
 game: lisa-the-first
+assignee: hornero
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
   relates: [a-veil-s-black-takes-a-brightening-tint, a-tint-asked-for-again-every-frame-costs-three-frames]
@@ -45,3 +46,7 @@ under Wine, new game.
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: seen in LISA against RPG_RT under Wine and EasyRPG's source, the fix is doing what RPG_RT does, and it changes what is seen only towards it. Engine-wide, so it holds whether or not LISA is ported (Zounds levels up too).
+
+### 2026-12-17, Hornero: Queued: third
+
+taro asked to queue it on 2026-12-17, the order left to Hornero. It waits for Hurón's fade (lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed) to be merged: the same tint.s. With a-veil-s-black-takes-a-brightening-tint, the same cause.

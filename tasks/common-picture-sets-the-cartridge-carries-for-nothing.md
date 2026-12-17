@@ -51,3 +51,7 @@ taro asked for every refactor and docs task needing no decision of theirs to be 
 ### 2026-12-17, Hornero: What it waits for
 
 Still queued on 2026-12-17: nobody is on it. It waits for an agent, after Calandria's choice and Hurón's fade, three at a time being the limit.
+
+### 2026-12-17, Hornero: Its place in the queue
+
+After the six taro queued on 2026-12-17.
