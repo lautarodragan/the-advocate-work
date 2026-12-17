@@ -50,14 +50,33 @@ taro, in chat:
    each step's `PlayBGM` starts the track that goes on from where the last
    one was. Starting at a step is the seek the MSU-1 lacks: after a battle or
    on map 172 the song comes back at the tempo asked for. Some 26 MB for the
-   nine steps, 33 for the one at 60, and some seconds more on each so none
-   runs out early. The risk is a gap at each of the eight cuts, while the
+   nine steps and 33 for the one at 60, and what each needs to go on while
+   the menu is open: with 30 s more on each before it loops, some 106 MB in
+   all. The risk is a gap at each of the eight cuts, while the
    track is opened; not measured, and on the FX Pak it reads the card.
 
 I recommend **2** if the gap is not heard, so the first step is to make it
 and listen, on the emulators and on the console; and **1** if it is. In both
 the step from 60 to 70 is heard as a cut, since the messages before it last
 what the player takes.
+
+### 2026-12-16, Hornero: the menu stops the counter and not the song
+
+Asked by taro. Played on bsnes, on map 173 with the counter at 14: the menu
+open for some 1,900 frames, the counter stayed at 14, and the MSU-1 got no
+write, so the track went on. In easyrpg the same: the map does not update
+under `Scene_Menu`. The menu is not forbidden on these maps.
+
+In RM2k that is harmless, the song just goes on at its tempo. Here:
+
+- **Three versions**: the baked one speeds up with the menu open, and stays
+  ahead of the counter for the rest of the escape.
+- **One track per step**: the step's track has to go on at its own tempo for
+  as long as the menu is open. A few seconds more were not enough, as the
+  question first said: it needs a loop. The next step puts the song back in
+  its place.
+
+The recommendation stands: the second is the only one that recovers.
 
 ## Log
 
