@@ -8,6 +8,7 @@ agents: [Calandria]
 author: calandria
 links:
   found-in: [tint-screen-snaps-instead-of-fading]
+  relates: [lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed]
 ---
 
 Seen by Calandria on 2026-12-04, measuring

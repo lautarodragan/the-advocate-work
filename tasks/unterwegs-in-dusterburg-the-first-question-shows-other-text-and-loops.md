@@ -3,11 +3,12 @@ name: "Unterwegs in Düsterburg: the first question shows other text and never e
 description: "New Game's \"Movement Speed\" choice, asked from map 41's parallel page, shows lines of other messages as its options and A never gets past it: the game is not playable past its first screen"
 type: bug
 game: unterwegs-in-dusterburg
-status: draft
+status: cancelled
 author: chaja
 agents: [Chajá]
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
+  duplicates: [a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code]
 ---
 
 Found by Chajá on 2026-12-15 measuring what porting Unterwegs in Düsterburg
@@ -43,3 +44,9 @@ handles —the question itself is right—.
 **How to reproduce**: the ports' `chaja-uid`, `just build` in
 `unterwegs-in-dusterburg/`, and the survey's `play2.py` from `tests/`, or
 any session that passes the title.
+
+## Log
+
+### 2026-12-17, Hornero: The same bug as LISA's
+
+Closed as a duplicate of [`a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code`](a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code.md): the first lead was right, the options and their destinations are read with the foreground's `code_ptr`. Whether it also fixes this screen is to be checked when the game builds.
