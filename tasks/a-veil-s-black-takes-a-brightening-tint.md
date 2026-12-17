@@ -50,3 +50,11 @@ is drawn on stays out of a tint, as RM2k's clear colour does.
 ### 2026-12-17, Hornero: Queued: third
 
 taro asked to queue it on 2026-12-17, the order left to Hornero. With a-brightening-tint-lifts-the-black-where-the-map-draws-nothing, by the same agent: both are RM2k's clear colour, which no tint reaches. There the black is the backdrop, here one of the map's colours, so each gets its own commit.
+
+### 2026-12-17, Hurón: The veil's black, the same way
+
+The same cause as [`a-brightening-tint-lifts-the-black-where-the-map-draws-nothing`](a-brightening-tint-lifts-the-black-where-the-map-draws-nothing.md), whose log has the mechanism and why it cannot be the backdrop. The flattened map under a veil gets the clear colour's entry like any other, in its own commit. Zounds' map 30: the black was (3, 3, 3) in 15 bits under the tint to 110, and half of it went under the fog; now every pixel around the corridor is one level of 31 darker and no other moves.
+
+The test, case `black-under-a-veil` on the reverie, map 191: red on both cores before. Where the map draws nothing the haze is the same pixels before the tint, under it and after the fade.
+
+Not in mode 1, where the map is in 4 bits: see the draft that comes out of it.

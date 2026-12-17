@@ -51,3 +51,21 @@ Promoted by Hornero: seen in LISA against RPG_RT under Wine and EasyRPG's source
 ### 2026-12-17, Hornero: Queued: third
 
 taro asked to queue it on 2026-12-17, the order left to Hornero. It waits for Hurón's fade (lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed) to be merged: the same tint.s. With a-veil-s-black-takes-a-brightening-tint, the same cause.
+
+### 2026-12-17, Hurón: The cause, and what RM2k does with a flash
+
+Worktrees in `~/scratch/huron/black/`, branches `huron-black-tint`, from the-advocate `74458a1d`, the ports `3ef9cfe8` and the book `54a28932`.
+
+**It is not the backdrop.** Entry 0 of CGRAM is below `CGRAM_BASE` and no tint reaches it on a map without a panorama. RM2k's clear colour is drawn as opaque black into the map's lower picture (`rm2k-render/src/layers.rs`, `Under::Black`), and from there it is one more colour of the 8-bit background, shared with any black the ChipSet draws. The same on LISA's map 1 and under Zounds' veil.
+
+**It has to stay opaque**, so sending it to the backdrop is not the way: a veil and a translucent character blend with the subscreen, and where the subscreen draws nothing the console does not halve.
+
+**A flash does reach it** in RM2k: easyrpg's `Screen::Draw` lays a rectangle of the colour over the whole finished screen, at `Priority_Screen`, where the tone goes over the tiles (`TilemapLayer`, `ToneBlit`). So the black needs an entry the tint skips and the flash does not, which the backdrop's, out of the flash's range, is not either.
+
+So: the converter tells the two blacks apart and gives the clear colour an entry of its own in the background's, marked with the word's bit 15, which CGRAM does not use; the runtime puts it back to black in `cgram_shadow` after the tint, and the flash, which reads the shadow, reaches it.
+
+### 2026-12-17, Hurón: The clear colour in an entry of its own
+
+the-advocate `c54dfe57` and before, branch `huron-black-tint`: the drawing marks the clear colour with an alpha no RM2k image has, the 8-bit background gives it its first entry —bit 15 of the word—, and `nothing_untinted` (`runtime/tint_nothing.s`) puts it back to black after the tint. The test, case `black-under-a-tint` on the islet, map 190: red on both cores before, (0, 0, 10) in 15 bits under LISA's tint; green at once, on every step of a two-second fade, under a flash —which does reach it—, after a map's load and after the menu, with the drawn blacks of the outlines taking the tint beside it.
+
+The converter's pictures of LISA, Zounds and ABL, before and after: 1418, and none different. What it costs is an entry and a tile at most, and only on a map that draws a black of its own and has an entry left. One with every entry taken goes on sharing it: none in LISA; in Zounds, the only map with a brightening tint of its own where the two blacks are still one and some nothing shows is 35, two cells of 3600.
