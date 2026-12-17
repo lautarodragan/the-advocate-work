@@ -2,10 +2,11 @@
 name: "A map's song can let its first note out before its events run"
 description: "song_hold holds the stream some instructions after music_start let it go: an irq_music in between plays the song's first frame, and the note rings through the whole pass in the black, where the map's event was about to ask for another song"
 type: bug
-status: draft
+status: doing
 author: calandria
 agents: [Calandria]
 game: test-game
+assignee: calandria
 links:
   relates: [loading-a-save-can-hang-in-the-title-s-finished-song]
 ---
@@ -51,3 +52,7 @@ then. It does not change what is meant to be heard.
 
 Not fixed with the load that hung: the cause is another, a hold that comes
 late, and what is lost is a note.
+
+### 2026-12-17, Hornero: Promoted, and taken
+
+Promoted by Hornero and taken at once: reproduced on both cores with the IRQ forced, the cause has its line and the fix is written, and nothing that is meant to be heard changes. By Calandria, who has just been in this code.

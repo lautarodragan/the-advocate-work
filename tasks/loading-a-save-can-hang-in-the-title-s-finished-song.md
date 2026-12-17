@@ -157,3 +157,7 @@ bank 0 does not change.
 `song_current` and the old `sei` of `music_start_level`.
 
 To install when merging: `just install advocate`, for the runtime.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate e5461dfc; nothing in the ports or the book. The merged tree is the same as Calandria's branch, so her runs hold: just test, just lint, just test-game with FluidR3 (1948 passed), the ports' just build and just boot (282 passed) and ABL's suite (660 passed). Not tried on the console. Not in the builds delivered on 2026-12-17, which are of eb11b58d.

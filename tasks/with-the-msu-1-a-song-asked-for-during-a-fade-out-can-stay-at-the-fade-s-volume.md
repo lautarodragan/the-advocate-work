@@ -2,10 +2,11 @@
 name: "With the MSU-1, a song asked for during a fade-out can stay at the fade's volume"
 description: "Between msu_start turning the new track on and music_start_level's sei, an irq_music applies the previous song's fade-out to the new track: it stays that quiet until the next song, or is cut if it was the fade's last frame"
 type: bug
-status: draft
+status: doing
 author: calandria
 agents: [Calandria]
 game: test-game
+assignee: calandria
 links:
   relates: [loading-a-save-can-hang-in-the-title-s-finished-song]
 ---
@@ -44,3 +45,7 @@ jump back to full volume.
 
 Not fixed with the load that hung: the cause is another, a fade that outlives
 its song.
+
+### 2026-12-17, Hornero: Promoted, and taken
+
+Promoted by Hornero and taken at once: reproduced on both cores with the IRQ forced, the cause has its line and the fix is written, and nothing that is meant to be heard changes. By Calandria, who has just been in this code.
