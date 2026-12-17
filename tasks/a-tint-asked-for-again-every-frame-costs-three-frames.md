@@ -8,7 +8,7 @@ agents: [Hornero, Hurón]
 game: lisa-the-first
 assignee: taro
 links:
-  relates: [a-brightening-tint-lifts-the-black-where-the-map-draws-nothing]
+  relates: [a-brightening-tint-lifts-the-black-where-the-map-draws-nothing, lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed]
 ---
 
 Seen by taro playing LISA's build of 2026-12-16 ("tiene muchísimo
