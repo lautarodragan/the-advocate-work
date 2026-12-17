@@ -2,9 +2,10 @@
 name: "The suites keep every console they opened"
 description: "A worker of the suites grows with each console it opens, to 1.8 GB in ABL's: the old ones wait for Python's cycle collector, and glibc keeps what they free. A trial took ABL's suite from 4.9 GB to 3.0 GB at its peak"
 type: optimization
-status: todo
+status: doing
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Carpintero]
+assignee: carpintero
 links:
   relates: [advocate-build-peaks-at-12-gib]
 ---
