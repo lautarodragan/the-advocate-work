@@ -3,10 +3,10 @@ name: "Loading a save can hang in the title's finished song"
 description: "Continue gives the save's music_off back with interrupts on, some routines before the save's song has its pointer: an irq_music in that gap reads on past the end of the title's stream and never returns. Every time on bsnes loading the test game's bandstand, never seen on snes9x"
 type: bug
 game: test-game
-status: queued
+status: doing
 author: mulita
-agents: [Mulita]
-assignee: hornero
+agents: [Mulita, Calandria]
+assignee: calandria
 links:
   found-in: [the-test-game-s-bsnes-sram-skips-give-a-reason-that-no-longer-holds]
 ---
