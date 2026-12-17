@@ -287,7 +287,7 @@ Built with `TRACKS=1`, against the delivered cartridge:
 | Vampires Dawn | 105, 2,613.6 MB | 116, 2,854.9 MB | +241.3 MB |
 | LISA | 21, 206.8 MB | 39, 441.0 MB | +234.2 MB |
 
-In ROM: 64 bytes of FAR3, 7 fewer of bank 0, and five bytes of data per
+In ROM: 64 bytes of FAR4 —Zounds' FAR3 has 8 left—, 7 fewer of bank 0, and five bytes of data per
 track of each song that has more than one, plus one: 16 in ABL, 71 in
 Vampires Dawn, 141 in LISA. No RAM.
 
