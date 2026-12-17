@@ -68,3 +68,7 @@ The converter's pictures of the twelve ports, 4963 before and after: none differ
 Goldens of the ports: LISA's "Exit Game?", its two, 13824 pixels each, (0, 0, 10) to (0, 0, 0); Zounds' dream, 23168 pixels, one level of 31 darker. Before, after and the difference, with the originals: `/shared/captures/2026-12-17-black-under-a-tint/`.
 
 Not covered by any test: a brightening tint under the sandstorm's overlay, the return from a battle, and the real console. What still shares its black is in the draft [`where-a-brightening-tint-still-reaches-the-clear-colour`](where-a-brightening-tint-still-reaches-the-clear-colour.md). In a battle the plain backdrop is entry 0, which no tint reaches. **To look at**: LISA's first room, its surround black; Zounds' dream after sleeping in Uname's bed, the dark under the fog.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate c2f4579f, ports cf9a7c40, docs 0fd3cf68. Each merged tree is the same as Hurón's branch, which had main merged, so the runs of the report hold for it: just test, the wally and rm2k-render crates' tests, just lint, the whole test game (1892 passed) and ABL's suite (660 passed). The ports' whole boot suite, which had a golden of LISA still to move, was run again on the merge: all green. The goldens looked at by Hornero: only the black changed. Not in the builds delivered on 2026-12-17, which are of eb11b58d.
