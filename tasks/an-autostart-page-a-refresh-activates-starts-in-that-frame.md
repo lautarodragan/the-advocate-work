@@ -87,3 +87,7 @@ Nightmare's among them) and ABL's suite (659). No golden moved.
 **Not covered**: an action or touch page waiting on an event that also has
 autostart pages still loses its turn at a refresh, as before; by reading,
 RM2k keeps it. No game seen to do it.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main: the-advocate 406db83c, ports 08d4c3dd, docs 74b71c5. Verified on the merged tree with its tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores; the ports' just build and just boot; and ABL's suite, all green. The goldens looked at by Hornero: steps of phase.
