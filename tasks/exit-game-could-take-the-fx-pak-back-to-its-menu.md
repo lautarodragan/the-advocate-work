@@ -1,6 +1,6 @@
 ---
 name: "Exit Game could take the FX Pak back to its menu"
-description: "The title's Exit Game ends in an stp and the console stays there until a reset. The FX Pak's firmware already has a command that goes back to its menu, but a game's write to it is ignored: a proposal for sd2snes to let that one through"
+description: "The title's Exit Game ends in an stp and the console stays there until a reset. The FX Pak's firmware already has a command that goes back to its menu, but a game's write to it is ignored: a proposal for sd2snes to let a ROM ask for it"
 type: feature
 status: draft
 author: hornero
@@ -34,10 +34,23 @@ drops a game's write to that range unless it is unlocked
 (`snescmd_unlock | feat_cmd_unlock | map_snescmd_wr_unlock_r`, in
 `verilog/sd2snes_base/main.v`).
 
-**The proposal**: that the FPGA let a game ask for that one command,
-behind a sequence no game writes by accident. The game writes it and then
-runs `stp`, so on anything that does not know it the end is today's. It
-means changing the Verilog and building each FPGA core that takes it.
+**The proposal**: that the firmware unlock that range for a ROM that asks
+for it, by some mark it can read when loading (which one is theirs to
+say). The game writes `$81` and then runs `stp`, so on anything that does
+not know it the end is today's.
+
+It looks like a change of the microcontroller's C alone, with the FPGA
+cores as they are: the base core, the one for a game with no
+special chip, already has the unlock, and the firmware turns it on by
+writing 1 to `SNESCMD_MAP` (`$2BB2`), as `load_rom` in `src/memory.c` does
+for "combo" ROMs. It opens the whole range to that game, not one command.
+Letting only the one command through, or any game ask without a mark,
+would need the Verilog.
+
+**How to test it**: both parts are files in the SD card's `/sd2snes/`,
+the firmware's and the cores', so a modified build is put there and the
+official one put back after. Only taro does it: no agent writes in that
+folder.
 
 **Discarded**:
 
@@ -59,3 +72,7 @@ console.
 
 taro asked for it to be kept, to propose it to sd2snes some day. Nothing
 was sent to them, and no code was changed.
+
+### 2026-12-17, Hornero: The FPGA does not have to change
+
+taro asked whether it needs the FPGA changed. Read again: the base core already has the unlock and the firmware's C turns it on for combo ROMs, so the first version of this draft, which said the Verilog had to change, was wrong.
