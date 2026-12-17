@@ -9,6 +9,7 @@ game: test-game
 assignee: calandria
 links:
   relates: [loading-a-save-can-hang-in-the-title-s-finished-song]
+  found: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
 ---
 
 Found by Calandria on 2026-12-17, on the-advocate `42b91398`, reading every
@@ -49,3 +50,49 @@ its song.
 ### 2026-12-17, Hornero: Promoted, and taken
 
 Promoted by Hornero and taken at once: reproduced on both cores with the IRQ forced, the cause has its line and the fix is written, and nothing that is meant to be heard changes. By Calandria, who has just been in this code.
+
+### 2026-12-17, Calandria: The test, red before the fix
+
+On `calandria-races` of the-advocate. A map for it, the interlude, 210,
+whose conductor asks for a song over a fade-out, for the same one over its
+own, for one over a fade-in, and starts a battle over a fade-out.
+`forced_irq.py` learns to take the IRQ right after a write to a far
+variable, since the gap has no call in it, and its stubs go in a free bank of
+the cartridge: the boot starts a song too, before the RAM can be written.
+
+`test_irq_over_a_fade.py` listens to the new song with the IRQ forced and
+without. Today, the same on snes9x and on bsnes:
+
+| | forced over not forced |
+| --- | --- |
+| another song over a fade-out | 0.24 |
+| the same song over its own | 0.24 |
+| over a fade-in | 0.13 |
+| the battle's, over a fade-out | 0.37 |
+| the fade's last frame | the track is cut |
+
+So the half that was only read is seen too, and a fade-in does the same.
+
+### 2026-12-17, Calandria: The fix, and the other ways out of a fade
+
+the-advocate `1978ea52`. Not quite the one proposed above: with the fade off
+in `msu_start`, an old song of the SPC700 was still on until `music_off`, a
+few instructions later, and an IRQ there put its voices back at full volume.
+So `msu_start` only opens the track, and `msu_track_on` turns it on behind
+`music_start_level`'s `sei`: volume, control, `MSU_PLAYING` and the fade, at
+once. It is sixteen bytes less of bank 0.
+
+Every start of a song goes through there, so the one place closes:
+
+* a song over a fade-out, over a fade-in, and the same song over its own
+  fade-out: tested;
+* the battle's start over a fade-out: tested. Its way back, the victory's and
+  a memorized song: by reading, the same `music_play`;
+* the fade's last frame: tested, with the level held from outside so that it
+  falls on that frame;
+* `ChangeSystemBGM`: it starts nothing;
+* without a track, the old song goes on fading while the samples go up:
+  tested, with the IRQ forced at the upload.
+
+Found on the way, a draft:
+`with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map`.
