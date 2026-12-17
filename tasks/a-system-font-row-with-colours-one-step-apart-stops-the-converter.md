@@ -3,9 +3,9 @@ name: "A System font row with colours one step apart stops the converter"
 description: "Alter Aila's two Systems have font rows whose pixels differ by one 15-bit step —(159,159,158) beside (160,158,160)—, invisible; `ink_colors` asks for a single colour per row and stops the whole game"
 type: bug
 game: alter-aila
-status: doing
+status: testing
 author: calandria
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -63,3 +63,17 @@ real `System01` and `System01(2)`: the twenty colours of both pass. The
 whole game was not built: after this one it stops at
 [`a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette`](a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette.md),
 which is a draft of its own.
+
+### 2026-12-17, Mulita: No ROM of today changes
+
+`advocate compare` of every port's `release`, the build of `ab6edc01` /
+`fcb579b0` against `25b0b3d9` / `13d1720c`: ABL and ten of the other eleven
+equal byte for byte but for the build's id, their `.msu` too. LISA's differs,
+by the MSU-1 it requires now.
+
+### 2026-12-17, Mulita: Ran, and what to install
+
+the-advocate `63348ed5`, the ports `13d1720c`, the book `f6ff719`, all
+`mulita-three`: `just test` 38 passed, `rm2k-snes-screens`' tests green,
+`just lint` clean, `just boot` 284 passed, ABL's `just tests` 660 passed and
+2 skipped. When merging, `just install advocate`.

@@ -2,9 +2,9 @@
 name: "LISA: The First: its music is recordings only"
 description: "Every song LISA plays is an MP3 or a WAV, none a MIDI: without the MSU-1 the whole game is silent, and with it 13 of its 21 songs need the MP3 to be a song"
 type: feature
-status: doing
+status: testing
 author: mulita
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
@@ -100,3 +100,10 @@ Without the `.msu`, on snes9x and on bsnes, the same screen, which stays:
 Not looked at: the console. And what it does not do: with the `.msu` and
 without the tracks it starts, silent —
 [`lisa-the-first-with-its-msu-and-without-its-tracks-is-silent`](lisa-the-first-with-its-msu-and-without-its-tracks-is-silent.md)—.
+
+### 2026-12-17, Mulita: Ran, and what to install
+
+the-advocate `63348ed5`, the ports `13d1720c`, the book `f6ff719`, all
+`mulita-three`: `just test` 38 passed, `rm2k-snes-screens`' tests green,
+`just lint` clean, `just boot` 284 passed, ABL's `just tests` 660 passed and
+2 skipped. When merging, `just install advocate`.
