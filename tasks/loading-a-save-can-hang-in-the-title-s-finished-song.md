@@ -3,10 +3,10 @@ name: "Loading a save can hang in the title's finished song"
 description: "Continue gives the save's music_off back with interrupts on, some routines before the save's song has its pointer: an irq_music in that gap reads on past the end of the title's stream and never returns. Every time on bsnes loading the test game's bandstand, never seen on snes9x"
 type: bug
 game: test-game
-status: doing
+status: testing
 author: mulita
 agents: [Mulita, Calandria]
-assignee: calandria
+assignee: taro
 links:
   found-in: [the-test-game-s-bsnes-sram-skips-give-a-reason-that-no-longer-holds]
   relates: [a-map-s-song-can-let-its-first-note-out-before-its-events-run, with-the-msu-1-a-song-asked-for-during-a-fade-out-can-stay-at-the-fade-s-volume]
@@ -137,3 +137,23 @@ have started, and `music` is then what the RAM came with.
 * **A song asked for over a fade-out, with the MSU-1**: the fade can land on
   the new track. Another cause: the draft
   `with-the-msu-1-a-song-asked-for-during-a-fade-out-can-stay-at-the-fade-s-volume`.
+
+### 2026-12-17, Calandria: Verified, ready to merge
+
+On the-advocate's `calandria-load` (`12f30fad`), from `42b91398`; the ports
+(`5721da40`) and the book need no change. With its tools:
+
+* `just test`: 38 passed. `just lint`: green.
+* `just test-game` with FluidR3: 1948 passed, 7 skipped, 1 xfailed.
+* `just build` of the eleven other ports without tracks, and `just boot`: 282
+  passed.
+* ABL's `just tests`: 660 passed, 2 skipped. No golden moved.
+
+**The bytes**, the same on ABL and the eleven ports against `5721da40`'s
+builds: `$C1` (FAR3) gains 18 —Zounds goes from 3 free to 21—, `BSS` loses 1,
+bank 0 does not change.
+
+**Not verified**: nothing on the console. No test lands an IRQ between
+`song_current` and the old `sei` of `music_start_level`.
+
+To install when merging: `just install advocate`, for the runtime.
