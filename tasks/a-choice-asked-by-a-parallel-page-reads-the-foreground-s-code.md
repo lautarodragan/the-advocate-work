@@ -2,10 +2,10 @@
 name: a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code
 description: "A ShowChoice from a parallel event, common or the map's, is drawn and answered with the foreground page's code pointer: its options show text from anywhere, and the answer moves the foreground's cursor and not the parallel's. LISA's \"Exit Game?\" and Düsterburg's first question"
 type: bug
-status: doing
+status: testing
 author: Hornero
 agents: [Calandria]
-assignee: calandria
+assignee: taro
 links:
   duplicated-by: [unterwegs-in-dusterburg-the-first-question-shows-other-text-and-loops]
   found: [a-parallels-plain-box-is-deaf-while-the-foreground-waits, a-parallel-page-that-comes-back-goes-on-instead-of-starting-over, a-parallels-teleport-or-screen-does-not-wait-for-anothers-box]
@@ -100,3 +100,47 @@ Three drafts, found and not fixed:
 [`a-parallels-plain-box-is-deaf-while-the-foreground-waits`](a-parallels-plain-box-is-deaf-while-the-foreground-waits.md)
 and
 [`a-parallel-page-that-comes-back-goes-on-instead-of-starting-over`](a-parallel-page-that-comes-back-goes-on-instead-of-starting-over.md).
+
+### 2026-12-17, Calandria: verified on the merged tree, and the other games
+
+Branches `calandria-choice`: the-advocate `a697aba2`, ports `1cdf8069`, docs
+`02bfcfa`, with `main` of this morning in —the pass in the black, the tempo
+tracks, the saturated tint—. When merging, `just install advocate`.
+
+**On that tree**: `just test`, `just lint`, every port built, ABL's suite
+and `just boot`, green; of the test game, the files a parallel's choice and
+the last merge touch (`test_parallel_choice`, `test_hub`,
+`test_input_number`, `test_pass_in_the_black`, `test_tint_fade_saturated`).
+The whole test game and `just rust-test` were green one merge before,
+without the saturated tint (`49e260a5`). No golden that existed changed;
+eight are new, six in the test game and LISA's two.
+
+**Merging `main` changed two things**:
+
+- Zounds did not link: its `FAR3` had no room for the four bytes that
+  consume the choice's A. They are in `pick_leave`, in `FAR4`.
+- With both switches at once the common event now asks before the autostart
+  page starts, so the case of a question over a running page tested nothing.
+  The page turns the question on after its third step.
+
+**The other games**, probed on the cartridge before and after:
+
+- Vampires Dawn's common event 34: the options were another page's and no
+  answer did anything; right now, each answer with its effect.
+- Its map 99: "Skip Intro?" in place of its options; right, and the next
+  question comes.
+- The Way's map 45: options right, no answer taken, asked again every frame:
+  the game did not go past it. Right, both options.
+- Zounds: the map is **168**, not 68, which has no events. A blank row, no
+  answer; right now.
+- Zounds' common event 11, the debug menu, is not in the cartridge: it is
+  the one that does not compile. Nothing to check.
+- Düsterburg's map 41: not checked, no port is built.
+
+**What it costs**, against `main` with the tempo tracks: 8 bytes of far RAM
+and 378 of `FAR4`; bank 0 gains 6 and bank 1 gains 32; `FAR3` the same.
+
+**Not covered**: a save with a choice open, only read; and a common event
+whose choice the map change closes asks again, where RM2k goes on past it.
+
+Before and after: `/shared/captures/2026-12-17-a-parallels-choice/`.
