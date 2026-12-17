@@ -3,9 +3,10 @@ name: "A recording's MSU-1 track plays at tempo 100"
 description: "RM2k plays a WAV song faster and higher, or slower and lower, at a PlayBGM's tempo; its MSU-1 track always plays at 100. The Longing Ribbon asks for 30 other tempos of 22 of its recordings"
 type: feature
 game: the-longing-ribbon
-status: draft
+status: doing
 author: tijereta
-assignee: taro
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
 ---
@@ -198,3 +199,22 @@ tempos are all fixed ones.
 2. **At 100, as today**, for every song: nothing to make.
 
 I recommend **1**, without the SPC700 path: it would be code for two songs.
+
+### 2026-12-16, Hornero: decided and launched: a track per tempo, three at most
+
+taro, in chat:
+
+> Sí, para los tempos fijos no hay dudas. Y, para simplificar, por ahora hagamos de cuenta que las que varían de tempo también tienen tempo fijo, o limitemos a 2 o 3 versiones por tema. Podés lanzar eso?
+
+How it is made, with one rule for every song and no analysis of which ones
+change while they play:
+
+- A song gets a track at each tempo the game asks for, **three at most**.
+  With more, the three that stay closest to what its commands ask for, and
+  each command gets the nearest.
+- A song that is already playing goes on, as today: a command that only
+  changes its tempo does not start it again nor change its track. The
+  tempo counts when the song starts.
+
+So Vampires Dawn's escape does not restart at each step, and when map 172 or
+a battle does restart the song, it comes back at a tempo near the one asked.
