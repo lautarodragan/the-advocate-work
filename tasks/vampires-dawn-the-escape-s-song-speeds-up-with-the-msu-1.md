@@ -5,7 +5,6 @@ type: feature
 status: draft
 author: Hornero
 agents: []
-assignee: taro
 links:
   blocked-by: [a-recording-s-msu-1-track-plays-at-tempo-100]
 ---
@@ -102,6 +101,20 @@ one that does not change track does not speed up.
    battle and on map 172.
 
 I recommend **1**. With it the nine whole tracks of this song are not made.
+
+### 2026-12-17, Hornero: left for another day
+
+taro, in chat:
+
+> hmm nou. el 4 suena bien, pero sospecho que es imposible que suene así en runtime en la snes, y aún así, tendríamos el problema del menú de pausa. no sé qué conviene hacer. tal vez la opción de mantener MIDI en estos casos esa la mejor. pero no quiero invertir mucho en esto ahora. sí me interesa cubrir los casos fáciles, y podemos dejar este caso en lo que salga. si queda a 60 por el fix de los casos que no tienen cambio de tema, que quede a 60. lo solucionamos otro día.
+
+So nothing is made for the escape now: it plays at 60 from the key on, and
+at the tempo asked for when the song starts again. When it is taken up,
+taro leans towards the MIDI on the SPC700, which follows the tempo and goes
+on through the menu. `2-spc700-speeding-up.wav`, in
+`/shared/audio/2026-12-16-vampires-dawn-escape/`, is how that sounds; what it
+has against it is that the song does not fit in the ARAM beside these maps'
+effects, and goes up with a pause when asked for.
 
 ## Log
 
