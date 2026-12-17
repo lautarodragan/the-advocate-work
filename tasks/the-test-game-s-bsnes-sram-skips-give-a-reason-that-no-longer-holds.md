@@ -73,3 +73,7 @@ Run, with the tools of the branch, FluidR3 and the patched core in `BSNES_CORE`:
 **Time**: by pytest's durations those 52 cases take 112 s of the 3,163 of the whole suite, under two minutes of it in one process and some half a minute with `-n 4`. The walls, 12:14 before and 13:36 now with `-n 4`, are of different loads of the machine.
 
 **When merging**: install the core **before** running any suite, or the cases that save are red on bsnes. It is `~/scratch/mulita/sram/cores/bsnes_libretro.so`, over `/usr/lib/libretro/bsnes_libretro.so`; built at the pinned `260f5234` with `git apply` of wram, frame-skip, audio-queue and sram, in that order, and `make`, as the harness's README says. The audit core stays. No tool to reinstall: the harness is linked from the checkout. CI builds the core by itself: the patch is in its steps and in its cache key.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main: the-advocate dfd5dfcb, ports 5721da40. The mains had not moved, so each merged tree is the one Mulita ran: just test, just lint, just test-game with FluidR3 (1943 passed, 7 skipped, 2 xfailed), the ports' just boot (282 passed) and ABL's suite (660 passed). The new bsnes core is installed here.

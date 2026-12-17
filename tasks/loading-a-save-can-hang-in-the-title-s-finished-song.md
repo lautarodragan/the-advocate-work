@@ -3,9 +3,10 @@ name: "Loading a save can hang in the title's finished song"
 description: "Continue gives the save's music_off back with interrupts on, some routines before the save's song has its pointer: an irq_music in that gap reads on past the end of the title's stream and never returns. Every time on bsnes loading the test game's bandstand, never seen on snes9x"
 type: bug
 game: test-game
-status: draft
+status: queued
 author: mulita
 agents: [Mulita]
+assignee: hornero
 links:
   found-in: [the-test-game-s-bsnes-sram-skips-give-a-reason-that-no-longer-holds]
 ---
@@ -62,3 +63,7 @@ strict because it is timing; **the mark goes with the fix**.
 ### 2026-12-17, mulita: written
 
 Not fixed: the task it was found in changes no ROM.
+
+### 2026-12-17, Hornero: Queued, first
+
+Promoted by Hornero, and queued before the rest: reproduced every time on bsnes, with its line; it is timing, so the console can hit it, and what is lost is the load of a game. The fix is not the sei of the experiment, for song_ensure_l can upload for many frames: music_off stays at 1 until music_start_done. The xfail goes with it. It waits for taro's video call to be over: the machine is loaded.

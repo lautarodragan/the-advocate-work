@@ -3,7 +3,7 @@ name: "The bsnes core shows no VRAM to the tests"
 description: "The test game's last skips of bsnes that are a core's limit are the cases that read the VRAM: the libretro target gives null for it, as it did for the WRAM and the SRAM, which two patches expose"
 type: task
 game: test-game
-status: draft
+status: cancelled
 author: mulita
 agents: [Mulita]
 links:
@@ -31,3 +31,7 @@ left uninitialised.
 ### 2026-12-17, mulita: written
 
 Found counting the skips left; outside that task.
+
+### 2026-12-17, Hornero: Cancelled
+
+Cancelled by Hornero: six cases, which ask what the ROM uploaded and already run on snes9x, do not earn another patch of the core to keep.
