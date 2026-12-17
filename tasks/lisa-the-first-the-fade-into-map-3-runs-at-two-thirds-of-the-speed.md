@@ -2,11 +2,11 @@
 name: lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed
 description: "The door from LISA's map 2 to map 3 starts a tint fade of 5.3 s back to neutral, and while it lasts the map runs at some 1.55 frames a tick, 39 fps; then at 1"
 type: bug
-status: doing
+status: testing
 author: Hornero
 agents: [Hurón]
 game: lisa-the-first
-assignee: huron
+assignee: taro
 links:
   relates: [a-tint-asked-for-again-every-frame-costs-three-frames, apply-tint-takes-three-to-five-frames-on-some-abl-maps]
   found: [a-saturated-tint-in-battle-works-out-each-colour-with-the-multiplier]
@@ -103,3 +103,22 @@ Their own pages, untouched, the first 240 ticks after a jump to (10, 10), in fra
 And the fade from (70, 70, 40, 80) to neutral in 120 ticks, frames a tick on Mesen2's core: 54, 2.60 -> 1.48; 87, 2.48 -> 1.00; 88, 1.98 -> 1.00; 89, 2.53 -> 1.03; 90, 2.26 -> 1.03; 91, 2.05 -> 1.00; 175, 2.97 -> 1.00; 209, 2.48 -> 1.01; 229, 2.36 -> 1.00; 230, 2.48 -> 1.00; 266, 2.53 -> 1.00; 267, 2.26 -> 1.23.
 
 54 and 267 do not fit because of the rest of their tick: 54 does 162 lines without a tint, 207 at most, and 267 some 108 to 152 plus a page's pictures, with 128 sprite colours in one half. Neither asks for that fade: 54's own is six frames. Map 41 could not be stood on: its page takes the hero to map 40 at once.
+
+### 2026-12-17, Hurón: Verified, to testing
+
+Over the branches with `main` merged (the-advocate `41949962`, ports `04c7ab02`), with this branch's tools, one at a time:
+
+- `just test`, 36 passed; `just crate-test mapdata`; `just lint`, rustfmt, clippy and Goombario over every cartridge;
+- the ports' `just build`, without tracks, and `just boot`: 277 passed;
+- ABL's `just tests`: 660 passed, 2 skipped; `abl.sfc` sha256 `264d37116807848a…`;
+- `just test-game -n 4` with FluidR3_GM: 1860 passed, 55 skipped, 1 xfailed.
+
+After that only `main`'s CI commit for ffmpeg was merged. No golden moved.
+
+**Bytes**, the same in every port: bank 0 gains 184 and `BSS` 33; `FAR4` gives 1344, 768 of them the gray's tables, and the one with least left keeps 11983 (Ib). `FAR3` and the other banks do not change.
+
+**What no test covers**: the fade's speed on ABL's maps and on LISA's door, measured by hand; the panorama's, the veil's and the sandstorm's paths with a saturated tint; and the real console, where the fade has not been seen.
+
+When merging: `just install advocate` (the converter writes the gray's tables). The same branch name in the-advocate, the ports —merges only— and the book.
+
+Found and not fixed: [`a-saturated-tint-in-battle-works-out-each-colour-with-the-multiplier`](a-saturated-tint-in-battle-works-out-each-colour-with-the-multiplier.md), a draft.

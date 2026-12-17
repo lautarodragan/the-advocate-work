@@ -47,3 +47,9 @@ Measured with the line profiler; making apply_tint cheaper changes nothing seen,
 Promoted to `todo` on 2026-12-05 —making `apply_tint` cheaper changes
 nothing seen—, but its `assignee` stayed taro, so it read as waiting on
 them. It waits for an agent. Written by Chajá for Hornero, 2026-12-08.
+
+### 2026-12-17, Hurón: It was the saturation, and the fix for LISA's fade covers it
+
+The maps of the list are the ones whose own pages tint with a saturation that is not 100: `saturate_color` was the whole excess, and none of `pano_palette`, `veil3_raw`, `sand_tint` or `layer_text_tint` weighs (the last, some ten lines; the others, under one). The saturation goes in tables now, the-advocate's branch `huron-fade`: in the first 240 ticks of each map with its own pages, 87 goes from 330 frames to 240, 175 from 360 to 240, and so 88 to 91, 230 and 266; 209, 265 and 267 lose one frame, 229 six and 54 seven. The table is in the log of [`lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed`](lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed.md).
+
+Map 41 was not measured: its page takes the hero to map 40 at once. Its tint, (40, 40, 30, 70), is of the same kind. With that said, this can close with that branch's merge.
