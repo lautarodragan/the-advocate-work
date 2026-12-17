@@ -67,3 +67,28 @@ frames the refresh's mark is the only one, and guessed "a map's arrival". To
 confirm: with this done, take the mark out and run Desert Nightmare's boot
 tests. This one goes first. [`a-parallel-common-events-write-refreshes-pages-a-frame-late`](a-parallel-common-events-write-refreshes-pages-a-frame-late.md) is the order inside `map_events`, already
 merged, and this pass inherits it.
+
+### 2026-12-17, Hurón: what RM2k does on each way into a map
+
+From the-advocate `b51ee95e`, branch `huron-black-pass`. Read in
+easyrpg-player `9e67927`, not run on RPG_RT.
+
+A pre-update is `Game_Map::Update(actx, true)`: the owed refresh,
+`UpdateCommonEvents` and `UpdateMapEvents` —each event's parallel page, and
+its `Game_Character::Update`: its step and the autostart mark—, and returns
+before the hero, the vehicles, the message, the timers, the screen's and the
+pictures' effects and the foreground.
+
+| way in | pre-update | a teleport in it |
+|---|---|---|
+| a teleport between maps, and one inside the same map | yes, `FinishPendingTeleport2` does not ask | taken at once with no erase, its own pre-update |
+| Escape and Teleport skills | yes | left for the first frame (the console has no such skills on the map) |
+| new game, loaded save | yes, `Start2`, after the map's song | taken at once |
+| back from a battle, a menu, a shop | no, `Continue` | - |
+
+It is one run **more**, not the first frame's moved earlier: when the
+transition ends, `MainFunction` runs the continuation and then a whole
+`Player::Update` in the same frame. In it an `EraseScreen` does not stick, a
+`ShowScreen` shows the map with its own transition, and a battle, a shop, a
+menu or a save screen waits: "call any requested scenes when transition is
+done".
