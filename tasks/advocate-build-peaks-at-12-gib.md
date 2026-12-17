@@ -2,10 +2,10 @@
 name: "A cold `advocate build` peaks at 12.5 GiB"
 description: "Wally's memo of `layered` answers took the cold build from 9.3 GiB to 12.5 GiB at its peak; three builds and the suites of eight agents at once ran the machine out of memory on 2026-12-15. Bring the peak down without making the build slower"
 type: optimization
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   relates: [wally-converts-the-same-background-again, the-ports-build-with-tracks-passes-the-container-s-thread-limit-and-hangs]
 ---
@@ -148,3 +148,43 @@ at 1.
 
 **Fewer maps at once**, measured with 8 cores instead of 16 on Vampires
 Dawn: 2.97 GiB against 3.40, in 960 s against 798. Not worth it.
+
+### 2026-12-17, Carpintero: done, on main as it is today
+
+`main` moved twice more while this was measured, the last time to
+the-advocate c2f4579f and the ports cf9a7c40 —the black under a tint, which
+changes the ROMs—, so both sides were built again there, one game's before
+and after next to each other, `NO_CACHE=1`, one run each. **The machine was
+in use on 2026-12-17**, by taro in a video call and by other agents: a
+small difference in time says nothing, here or in the table above.
+
+| game | peak, GiB | user + sys, s | wall, s |
+|---|---|---|---|
+| Vampires Dawn | 15.27 → **3.57** | 4,763 → 4,169 | 910 → 659 |
+| A Blurred Line | 3.32 → **1.06** | 2,229 → 2,212 | 305 → 294 |
+| The Way | 2.13 → **0.74** | 544 → 525 | 103 → 100 |
+| Lisa the First | 1.37 → **0.55** | 51 → 41 | 13 → 11 |
+| Zounds | 1.33 → **0.49** | 580 → 583 | 92 → 91 |
+| Sunset Over Imdahl | 0.84 → **0.57** | 934 → 933 | 95 → 95 |
+| Ib | 0.84 → **0.58** | 799 → 805 | 98 → 103 |
+| Desert Nightmare | 0.80 → **0.49** | 662 → 666 | 90 → 90 |
+| The Frozen World | 0.76 → **0.45** | 749 → 762 | 153 → 152 |
+| The Book of Three | 0.65 → **0.30** | 633 → 619 | 71 → 71 |
+| Dooms2 | 0.37 → **0.19** | 1,023 → 1,048 | 121 → 127 |
+| El Dorado | 0.26 → **0.16** | 69 → 67 | 15 → 13 |
+
+**The 12.5 GiB this task opens with is Vampires Dawn's**, not ABL's, which
+peaked at 3.5.
+
+On that merge, all passing: `advocate compare` of the twelve ports' `.sfc`
+and `.msu` and of the test game's fourteen cartridges, equal between main's
+tools and the branch's; `just test`; `just lint`; `just crate-test` of
+`wally`, `voodoo`, `rm2k-render`, `images`, `convert` and `advocate`; the
+ports' `just boot`; ABL's `just tests`. The ports' whole `just build` was
+run on the merge before, with eb11b58d. The test game was built and not
+played: its cartridges are equal.
+
+Not verified: a parallel build of the ports, whose bound is the sum of the
+peaks, and the threshold's sweep, cut after its first round.
+
+**To merge**: install `advocate`.
