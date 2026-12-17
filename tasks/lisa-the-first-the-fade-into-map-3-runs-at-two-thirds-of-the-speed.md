@@ -115,7 +115,7 @@ Over the branches with `main` merged (the-advocate `41949962`, ports `04c7ab02`)
 
 After that only `main`'s CI commit for ffmpeg was merged. No golden moved.
 
-**Bytes**, the same in every port: bank 0 gains 184 and `BSS` 33; `FAR4` gives 1344, 768 of them the gray's tables, and the one with least left keeps 11983 (Ib). `FAR3` and the other banks do not change.
+**Bytes**, the same in the eleven ports compared —Vampires Dawn has no figure from before—: bank 0 gains 184 and `BSS` 33; `FAR4` gives 1344, 768 of them the gray's tables, and the one with least left keeps 8763 (Vampires Dawn). `FAR3` and the other banks do not change.
 
 **What no test covers**: the fade's speed on ABL's maps and on LISA's door, measured by hand; the panorama's, the veil's and the sandstorm's paths with a saturated tint; and the real console, where the fade has not been seen.
 
