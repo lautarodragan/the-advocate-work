@@ -2,11 +2,10 @@
 name: "Cancel caught by a parallel event still opens the menu"
 description: "When a parallel common event waits for cancel with KeyInputProc and answers with a message, RPG_RT shows only the message; the console opens the pause menu first and runs the message when it closes. LISA: The First's B asks 'Exit Game?' in the original, and opens the menu here"
 type: bug
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Tijereta]
 game: lisa-the-first
-assignee: taro
 ---
 
 Seen by taro on 2026-12-16 playing LISA's build: in the original, B asks
@@ -82,3 +81,11 @@ Not covered by the suite: B on the frame a parallel's box is asked for while the
 ### 2026-12-16, Hornero: Merged and verified
 
 Merged into main: the-advocate b51ee95e, ports e44e9f37. Verified on the tree with both fixes of 2026-12-16 (the repeated tint and the cancel), with the merge's tools: cargo fmt; just test (36 passed); the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores (1808 passed); the ports' just build and just boot (277 passed); and ABL's suite (659 passed).
+
+### 2026-12-17, Hornero: Closed
+
+taro, in chat:
+
+> La posible de Ib está bien. Y el lag del tint dentro de la casa también está resuelto. Las otras: no les presté atención, pero si con las capturas que te pasé alcanza, podemos cerrarlas.
+
+Enough: on the build of 2026-12-16, one press of B brings the "Exit Game?" box with no menu before it, in taro's captures and in Hornero's run on maps 1, 2 and 3. That its options show other text is [`a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code`](a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code.md).

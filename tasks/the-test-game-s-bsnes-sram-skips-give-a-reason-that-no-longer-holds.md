@@ -3,9 +3,10 @@ name: "The test game's bsnes SRAM skips give a reason that no longer holds"
 description: "Some fifteen test-game cases skip bsnes saying it 'keeps the SRAM between tests', which the harness stopped on 2026-12-05; with the skip off, test_title's cases that need no save pass on bsnes, and those that write one fail because the core exposes no SRAM"
 type: bug
 game: test-game
-status: todo
+status: queued
 author: carpintero
 agents: [Carpintero]
+assignee: hornero
 links:
   found-in: [a-bsnes-console-s-first-audio-is-the-previous-one-s]
 ---
@@ -45,3 +46,7 @@ outside the series.
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: shown with the skip off (the cases that need no save pass on bsnes), a test's reason that contradicts what the harness does since 2026-12-05, and nothing seen changes. Not launched: taro asked to launch nothing new until the current agents finish.
+
+### 2026-12-17, Hornero: Queued: fourth
+
+taro asked to queue it on 2026-12-17, the order left to Hornero. Only tests; it waits for the runtime's branches to be merged, whose suites it would change under them.

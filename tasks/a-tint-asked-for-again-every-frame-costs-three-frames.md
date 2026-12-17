@@ -2,11 +2,10 @@
 name: "A tint asked for again every frame costs three frames"
 description: "LISA: The First's map 1 has a parallel page whose only command is TintScreen (60, 60, 130, 120) with no wait, so it asks for the same tint on every tick; the console rebuilds every palette each time, and the room runs at 4 frames a tick, 15 fps, where RM2k does nothing"
 type: bug
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Hurón]
 game: lisa-the-first
-assignee: taro
 links:
   relates: [a-brightening-tint-lifts-the-black-where-the-map-draws-nothing, lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed]
 ---
@@ -87,3 +86,9 @@ When merging: `just install advocate` (only the runtime changed).
 ### 2026-12-16, Hornero: Merged and verified
 
 Merged into main: the-advocate b51ee95e, ports e44e9f37. Verified on the tree with both fixes of 2026-12-16 (the repeated tint and the cancel), with the merge's tools: cargo fmt; just test (36 passed); the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores (1808 passed); the ports' just build and just boot (277 passed); and ABL's suite (659 passed).
+
+### 2026-12-17, Hornero: Closed
+
+taro, in chat:
+
+> La posible de Ib está bien. Y el lag del tint dentro de la casa también está resuelto. Las otras: no les presté atención, pero si con las capturas que te pasé alcanza, podemos cerrarlas.

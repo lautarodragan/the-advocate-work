@@ -2,10 +2,9 @@
 name: "A 2003 game's main menu shows RM2000's commands"
 description: "RPG Maker 2003 lets a game choose its menu's commands (System.menu_commands); the console's menu shows RM2000's five whatever the game chose: LISA's is Item and Quit, and ours offers Skill, Equip and Save too"
 type: bug
-status: testing
+status: done
 author: mulita
 game: [lisa-the-first, zounds]
-assignee: taro
 agents: [Mulita]
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
@@ -73,3 +72,11 @@ No ROM test runs a 2003 order, because the test game is a 2000 one.
 ### 2026-12-16, Hornero: Merged and verified
 
 Mulita's series is merged into main: the-advocate d037a8b3, ports 138dd61b. Verified on the merged tree, together with Carpintero's series, with the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores, with Carpintero's patched bsnes core (1752 passed; one bsnes flake, the-name-box-and-items-screen-test-is-flaky-in-bsnes, which passed alone four times); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). The book's divergence on a 2003 game's battle commands now describes each actor's own list.
+
+### 2026-12-17, Hornero: Closed
+
+taro, in chat:
+
+> La posible de Ib está bien. Y el lag del tint dentro de la casa también está resuelto. Las otras: no les presté atención, pero si con las capturas que te pasé alcanza, podemos cerrarlas.
+
+Enough with Hornero's capture of the same build: LISA's menu shows Item and Quit, and nothing else.

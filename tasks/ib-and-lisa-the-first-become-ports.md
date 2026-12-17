@@ -2,10 +2,9 @@
 name: "Ib and LISA: The First become ports"
 description: "Both surveys built a cartridge as the game comes; taro asked for builds to play, so each becomes a port in the-advocate-ports like the others: its .zip in its directory, its data/ dumped, in the root's build, boot tests and deliveries"
 type: feature
-status: testing
+status: done
 author: taro
 agents: [Hornero, Mulita]
-assignee: taro
 links:
   relates: [ib-what-it-takes-to-port, lisa-the-first-what-it-takes-to-port, an-mp3-song-is-not-in-the-fingerprint-of-a-game-given-as-a-directory]
 ---
@@ -115,3 +114,11 @@ question (`lisa-the-first-its-music-is-recordings-only`) is the same one.
 ### 2026-12-16, Hornero: Merged
 
 Merged into main: ports 6582378a, and the book. The ports' main had not moved since Mulita's branch merged it (9d9d0ccd), and no tool changed, so the merged tree is the one Mulita verified: every game built with its tracks one at a time, and PROCESSES=2 just boot (277 passed).
+
+### 2026-12-17, Hornero: Closed
+
+taro, in chat: 
+
+> creo que estas podemos cerrarlas, no?
+
+Both games are ports, built and delivered; what the surveys found missing has its own task, in their `found` links.

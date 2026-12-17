@@ -47,3 +47,11 @@ by confirming the two converter-log lines still say so.
 ### 2026-12-15, Hornero: Queued
 
 taro asked for every refactor and docs task needing no decision of theirs to be queued. Any choice this one had is already answered or is taro's direction already written.
+
+### 2026-12-17, Hornero: What it waits for
+
+Still queued on 2026-12-17: nobody is on it. It waits for an agent, after Calandria's choice and Hurón's fade, three at a time being the limit.
+
+### 2026-12-17, Hornero: Its place in the queue
+
+After the six taro queued on 2026-12-17.

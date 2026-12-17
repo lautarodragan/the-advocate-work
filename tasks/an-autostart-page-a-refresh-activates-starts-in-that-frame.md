@@ -2,10 +2,10 @@
 name: "An autostart page a refresh activates starts in that frame"
 description: "The refresh marks an autostart page the moment it becomes active, so one activated by another page's last command starts in that page's frame, before a parallel common event of the next frame can turn it off; RPG_RT marks it on the next frame's CheckEventAutostart. Taking the mark out broke ten of Desert Nightmare's tests"
 type: bug
-status: queued
+status: testing
 author: huron
 agents: [Hurón]
-assignee: huron
+assignee: taro
 links:
   found-in: [a-parallel-common-events-write-refreshes-pages-a-frame-late]
   relates: [a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black]
@@ -59,3 +59,31 @@ out again. By reading, not tested.
 ### 2026-12-16, Hornero: Queued behind the pass in the black
 
 taro said to launch both, in order. This one waits for [`a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black`](a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black.md), which Hurón does first.
+
+### 2026-12-17, Hurón: it was not a missing frame but a lost turn
+
+the-advocate `f34ad724`, branch `huron-black-pass`, over the pass in the black.
+
+**Tried first**: the mark taken out and nothing else, with the pass in. The
+same ten of Desert Nightmare's tests go red: a map's arrival was not it.
+
+**What it was**: the page walk unmarks every event with autostart pages at
+its first page, and the mark also gave its turn back to one that was already
+waiting. RM2k's `RefreshPage` returns before
+`ClearWaitingForegroundExecution` when the active page is the same, so an
+event waiting behind the running page starts in the same frame that page
+ends, refresh or not. Without the mark it lost that frame.
+
+**Now** the refresh marks nobody new, and keeps the turn of the one waiting
+with the same page: `turn_note` and `turn_kept` in `event_pages.s`. Ten
+bytes of bank 0 and two of far RAM.
+
+**Tests**: the Candle's `xfail` is off; and the compline, map 163, two
+autostart pages waiting since the same frame, red on both cores with the mark
+just taken out (the second started on frame 3 and not 2). `just test`, `just
+lint`, the test game (1835), the ports' `just boot` (277, Desert
+Nightmare's among them) and ABL's suite (659). No golden moved.
+
+**Not covered**: an action or touch page waiting on an event that also has
+autostart pages still loses its turn at a refresh, as before; by reading,
+RM2k keeps it. No game seen to do it.
