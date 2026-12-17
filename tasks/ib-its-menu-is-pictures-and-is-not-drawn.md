@@ -56,3 +56,9 @@ Queued that way: whoever takes it implements what is reasonable and lossless, an
 ### 2026-12-15, hornero: Left as a draft
 
 Left as a draft by Hornero: big work that only pays if Ib is ported (a name entry screen, or pictures drawn over a transparent window); it waits for taro's decision to port it.
+
+### 2026-12-17, Hornero: What is mechanical, and the rest researched
+
+> Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
+
+taro, 2026-12-17, in chat. It is what taro's comment here asks already.

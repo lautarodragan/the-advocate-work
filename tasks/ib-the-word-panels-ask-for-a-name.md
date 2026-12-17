@@ -65,3 +65,9 @@ really needs.
 ### 2026-12-15, hornero: Left as a draft
 
 Left as a draft by Hornero: big work that only pays if Ib is ported (a name entry screen, or pictures drawn over a transparent window); it waits for taro's decision to port it.
+
+### 2026-12-17, Hornero: Research first
+
+> Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
+
+taro, 2026-12-17, in chat. So the screen's design is brought up to date, with its costs and what it needs of cheaper-windows, before any of it is written. The branch on an actor's name is mechanical and can go in.

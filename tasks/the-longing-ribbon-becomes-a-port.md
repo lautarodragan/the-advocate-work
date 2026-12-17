@@ -44,3 +44,9 @@ may cut the game.
 
 At taro's word. After the panoramas and the small tasks that are being done
 today, with an agent of its own.
+
+### 2026-12-17, Hornero: Mechanical: next in the queue
+
+> Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
+
+taro, 2026-12-17, in chat. Making it a port is work done twelve times; what its build asks for that is not, is researched and left as tasks.

@@ -6,7 +6,7 @@ game: unterwegs-in-dusterburg
 status: queued
 author: chaja
 agents: [Chajá]
-assignee: taro
+assignee: hornero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
 ---
@@ -66,3 +66,9 @@ ported now?
 3. **Only the decision**: the MSU-1 is settled, and this goes back to wait until you ask for the game.
 
 I recommend 1: it is the biggest game looked at, 356 maps, and its stops are work for weeks of the queue, while The Longing Ribbon is close.
+
+### 2026-12-17, Hornero: (1), by Hornero's judgement
+
+> Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
+
+taro, 2026-12-17, in chat. Decided by Hornero with that: (1), after The Longing Ribbon. Its stops are then taken one by one, the mechanical ones implemented and the rest researched first.

@@ -50,3 +50,9 @@ Promoted by Hornero: counted in Ib with its maps and pages, what RM2k does and t
 ### 2026-12-17, Hornero: Queued by taro; not the mechanical one it looks
 
 Counted again on today's release build: still 160, on 34 maps, 21 pictures. 86 of them are on maps that start with no panorama at all and get one from the event; the other 74, on maps that have one. And the converter.log says why for none of them. So it starts by measuring why each map does not carry its picture, and how much room they would take, and writing it here before any code: a map with no panorama of its own that gets a layer for one is a change of how the map is laid out.
+
+### 2026-12-17, Hornero: Research first
+
+> Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
+
+taro, 2026-12-17, in chat. So this one is measured and written, with what it would take, and not implemented in the same go.
