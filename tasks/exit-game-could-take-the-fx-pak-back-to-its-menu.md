@@ -76,3 +76,23 @@ was sent to them, and no code was changed.
 ### 2026-12-17, Hornero: The FPGA does not have to change
 
 taro asked whether it needs the FPGA changed. Read again: the base core already has the unlock and the firmware's C turns it on for combo ROMs, so the first version of this draft, which said the Verilog had to change, was wrong.
+
+### 2026-12-17, Hornero: taro's is an FX Pak Pro; how a firmware goes in and out
+
+The Pro comes in two kinds, each with its own firmware file, both built
+from this source: `firmware.im3` (`config-mk3`) and `firmware.stm`
+(`config-mk3-stm32`, device name "FXPAK PRO STM32"). Which one taro has is
+not known yet; `fxpak info` gives the name, and with both files on the
+card it would not matter.
+
+Read in `src/bootldr`, whose config and messages are the Mk.II's: the
+Pro's own bootloader was not found in the repo, so this is expected of it
+and not shown. At power-on a bootloader, separate from the firmware,
+checks the file's header and CRC, flashes it **when its version differs**
+from the one inside, and does not write over itself. So a test build needs
+a version number of its own, and the official file put back is flashed
+again by the same road.
+
+To build it: `arm-none-eabi-gcc`, not installed here (some 2 GB), and
+`fpga_mini.bi3`, which is not in the repo and would come from the official
+release. Nothing was downloaded or built.
