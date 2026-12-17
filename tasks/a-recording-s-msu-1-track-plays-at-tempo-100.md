@@ -11,6 +11,7 @@ links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
   found: [the-game-over-song-ignores-its-volume-tempo-and-fade-in]
   blocks: [vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1]
+  relates: [with-the-msu-1-a-song-s-balance-is-ignored]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
