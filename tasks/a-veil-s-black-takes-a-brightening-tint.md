@@ -2,11 +2,11 @@
 name: "A veil's black takes a brightening tint"
 description: "Under a veil the map is drawn over black so that BG1 is opaque; a TintScreen that brightens brightens that black too, where RM2k leaves it black: Zounds' dream comes out some 16 levels of 255 lighter around its corridor"
 type: bug
-status: doing
+status: testing
 author: mulita
 agents: [mulita, Hurón]
 game: zounds
-assignee: huron
+assignee: taro
 links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
   relates: [zounds-the-dreams-fog-is-not-shown, a-brightening-tint-lifts-the-black-where-the-map-draws-nothing, where-a-brightening-tint-still-reaches-the-clear-colour]
@@ -58,3 +58,13 @@ The same cause as [`a-brightening-tint-lifts-the-black-where-the-map-draws-nothi
 The test, case `black-under-a-veil` on the reverie, map 191: red on both cores before. Where the map draws nothing the haze is the same pixels before the tint, under it and after the fade.
 
 Not in mode 1, where the map is in 4 bits: see [`where-a-brightening-tint-still-reaches-the-clear-colour`](where-a-brightening-tint-still-reaches-the-clear-colour.md).
+
+### 2026-12-17, Hurón: Verified, to testing
+
+On the merged branches (the-advocate `dcfefa36`, ports `b7980745`), with the branch's own tools: `just test`, the crates wally and rm2k-render and `just lint`, green; the twelve ports built, and `just boot` with LISA's "No" red on both cores —its golden had not been moved—, green run alone after moving it; ABL's suite, 660 passed and none of its goldens moved; the whole test game on both cores, 1892 passed, `tint-fade-saturated` among them.
+
+The converter's pictures of the twelve ports, 4963 before and after: none different. Each cartridge: 4 bytes of bank 0, 22 of FAR4, none of FAR3 nor of bank 1. Zounds takes one more data bank, its 57 having been full to 7 bytes.
+
+Goldens of the ports: LISA's "Exit Game?", its two, 13824 pixels each, (0, 0, 10) to (0, 0, 0); Zounds' dream, 23168 pixels, one level of 31 darker. Before, after and the difference, with the originals: `/shared/captures/2026-12-17-black-under-a-tint/`.
+
+Not covered by any test: a brightening tint under the sandstorm's overlay, the return from a battle, and the real console. What still shares its black is in the draft [`where-a-brightening-tint-still-reaches-the-clear-colour`](where-a-brightening-tint-still-reaches-the-clear-colour.md). In a battle the plain backdrop is entry 0, which no tint reaches. **To look at**: LISA's first room, its surround black; Zounds' dream after sleeping in Uname's bed, the dark under the fog.
