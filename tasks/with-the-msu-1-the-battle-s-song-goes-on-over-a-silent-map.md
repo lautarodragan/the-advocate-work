@@ -2,11 +2,11 @@
 name: "With the MSU-1, the battle's song goes on over a silent map"
 description: "battle_bgm's silence turns the SPC700's stream off and not the MSU-1's track: after a battle won on a map where nothing played, the battle's track plays on until the next song"
 type: bug
-status: queued
+status: doing
 author: calandria
 agents: [Calandria]
 game: test-game
-assignee: hornero
+assignee: calandria
 links:
   found-in: [with-the-msu-1-a-song-asked-for-during-a-fade-out-can-stay-at-the-fade-s-volume]
 ---

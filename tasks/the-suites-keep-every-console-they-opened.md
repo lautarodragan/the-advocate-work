@@ -166,3 +166,7 @@ changed. After those runs only a comment in `retro.py` did.
 
 **To install when merging**: nothing compiled. The harness is a link to the
 checkout, so the merge is enough.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate ab6edc01, ports fcb579b0. The merged trees are Carpintero's branches', so his runs hold.
