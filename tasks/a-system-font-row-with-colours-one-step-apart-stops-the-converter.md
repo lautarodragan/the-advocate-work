@@ -3,8 +3,10 @@ name: "A System font row with colours one step apart stops the converter"
 description: "Alter Aila's two Systems have font rows whose pixels differ by one 15-bit step —(159,159,158) beside (160,158,160)—, invisible; `ink_colors` asks for a single colour per row and stops the whole game"
 type: bug
 game: alter-aila
-status: todo
+status: doing
 author: calandria
+assignee: mulita
+agents: [Mulita]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
   relates: [a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette]
@@ -37,3 +39,7 @@ pixels per System).
 ### 2026-12-15, hornero: Promoted to todo
 
 Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT does and the console does not, the fix doing what RPG_RT does; engine-wide, whether or not Alter Aila is ported.
+
+### 2026-12-17, Hornero: Queued by taro, and taken
+
+Checked: ink_colors still asks for a single colour. No port of today stops there, so no ROM should change.

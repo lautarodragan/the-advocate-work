@@ -2,9 +2,10 @@
 name: "A painted map keeps its first painting"
 description: "Sunset Over Imdahl's door that opens (26, 36) and its grass field (34) swap their painting with ChangePBG; a painted map carries only its first"
 type: feature
-status: todo
+status: doing
 author: aguara
 agents: [Aguará]
+assignee: aguara
 links:
   found-in: [what-is-missing-from-the-panoramas]
 ---
@@ -49,3 +50,7 @@ whether the refill fits in a frame or needs the screen off, as
 `pano_image` does.
 
 ## Log
+
+### 2026-12-17, Hornero: Queued by taro, and taken
+
+Checked in the converter.log of today's release builds: Sunset Over Imdahl's 26, 34 and 36 as told, and Desert Nightmare's 34 and 82 too, which go painted today and are no longer the other task's.

@@ -2,9 +2,10 @@
 name: "A panorama with pictures drawn into it is not swapped"
 description: "Desert Nightmare's 34 and 82, and Sunset's 60, draw their map pictures into their own panorama; swapping it would take them away, so their ChangePBGs keep it"
 type: feature
-status: todo
+status: doing
 author: aguara
 agents: [Aguará]
+assignee: aguara
 links:
   found-in: [what-is-missing-from-the-panoramas]
 ---
@@ -45,3 +46,7 @@ whether `compose` can be called once per panorama with the same cells in
 front of the hero, and what the extra pictures cost in ROM.
 
 ## Log
+
+### 2026-12-17, Hornero: Queued by taro, and taken
+
+Checked in today's release builds: of the three maps only Sunset Over Imdahl's 60 is left, with ten ChangePBGs to four pictures. Desert Nightmare's 34 and 82 go painted now and are a-painted-map-keeps-its-first-painting's.
