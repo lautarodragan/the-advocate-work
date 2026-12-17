@@ -144,3 +144,7 @@ and 378 of `FAR4`; bank 0 gains 6 and bank 1 gains 32; `FAR3` the same.
 whose choice the map change closes asks again, where RM2k goes on past it.
 
 Before and after: `/shared/captures/2026-12-17-a-parallels-choice/`.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate 74458a1d, ports 3ef9cfe8, docs 54a28932. Verified on the merged tree with its tools, all green: cargo fmt, just test, the screens, mapdata, convert, wally and events crates' tests, just lint, just test-game on both cores (1884 passed), the ports' just build and just boot (281 passed) and ABL's suite (660 passed). The new goldens looked at by Hornero.
