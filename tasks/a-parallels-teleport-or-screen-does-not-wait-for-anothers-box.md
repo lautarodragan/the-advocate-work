@@ -1,0 +1,47 @@
+---
+name: "A parallel's teleport, battle, shop or save does not wait for another's box"
+description: "RPG_RT holds a `Teleport`, a battle, a shop, an inn or a save menu asked by a parallel while any box is open; the console runs it at once, and the map changes under an unanswered question"
+type: bug
+status: draft
+author: calandria
+agents: [Calandria]
+links:
+  found-in: [a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code]
+  relates: [a-teleport-from-a-parallel-page-under-an-open-box]
+---
+
+Found by Calandria on 2026-12-17 while fixing
+[`a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code`](a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code.md), with the runtime of `calandria-choice` in the-advocate (`7a5d0bc5`, on `b51ee95e`).
+
+**What RPG_RT does**, read in easyrpg-player (`9e67927`,
+`game_interpreter_map.cpp`): `CommandTeleport`, `CommandRecallToLocation`,
+`CommandEnemyEncounter`, `CommandOpenShop`, `CommandShowInn`,
+`CommandEnterHeroName`, `CommandOpenSaveMenu` and `CommandOpenMainMenu` all
+start with `if (Game_Message::IsMessageActive()) return false;`: the command
+is tried again on the next frame, until the box closes. And when the map does
+change with a parallel's box just opened, `OnMapChange` closes it.
+
+**What the console does**: `op_teleport`, `op_battle`, `op_shop`, `op_inn`,
+`op_save` and `op_menu_open` have no such guard; `op_message`, `op_choice`,
+`op_number`, `op_game_over` and `op_return_to_title` do. The foreground
+never gets there with a box open, so it is only parallels.
+
+**Reproduced** for the teleport, in the test game on snes9x: on the parley,
+map 170, with common event 210's "Leave the game?" open (the case
+`parallel-choice`), turning switch 2097 on by hand makes common event 213
+teleport to the clearing 24 ticks later, with the question unanswered. The
+question is asked again on the clearing, whole, because `pick_drop` closes a
+parallel's choice when the map changes; **a plain box is not closed**, and is
+left over the new map —not looked at—. The battle, the shop, the inn and the
+save are only read: the shop would also write over the choice's own bytes,
+since it uses `pick_cancel` and `pick_table`.
+
+No port is known to do it. The fix is the guard `pick_claim` has, in
+`number_input.s`, at the top of each; bank 0 pays a `jsl` and a branch for
+each one.
+
+## Log
+
+### 2026-12-17, Calandria: opened as a draft
+
+Reproduced as told above; not fixed.

@@ -5,7 +5,7 @@ type: research
 status: draft
 author: hornero
 links:
-  relates: [the-harness-jumps-to-a-map-with-a-box-up, a-parallel-system-change-under-a-face-may-repaint-it]
+  relates: [the-harness-jumps-to-a-map-with-a-box-up, a-parallel-system-change-under-a-face-may-repaint-it, a-parallels-teleport-or-screen-does-not-wait-for-anothers-box]
 ---
 
 From [`the-harness-jumps-to-a-map-with-a-box-up`](the-harness-jumps-to-a-map-with-a-box-up.md):
@@ -26,3 +26,11 @@ Not seen in any game: deduced from the capture above.
 
 Not reproduced; whether it is worth looking at is not clear until a port
 is found that does it.
+
+### 2026-12-17, Calandria: the first question answered
+
+RPG_RT waits: `CommandTeleport` returns false while a box is active, whoever's
+it is (easyrpg-player, `game_interpreter_map.cpp`). The console does not, seen
+in the test game:
+[`a-parallels-teleport-or-screen-does-not-wait-for-anothers-box`](a-parallels-teleport-or-screen-does-not-wait-for-anothers-box.md).
+Whether the load breaks a plain box was not looked at.

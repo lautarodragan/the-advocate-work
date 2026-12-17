@@ -8,6 +8,7 @@ agents: [Calandria]
 assignee: calandria
 links:
   duplicated-by: [unterwegs-in-dusterburg-the-first-question-shows-other-text-and-loops]
+  found: [a-parallels-plain-box-is-deaf-while-the-foreground-waits, a-parallel-page-that-comes-back-goes-on-instead-of-starting-over, a-parallels-teleport-or-screen-does-not-wait-for-anothers-box]
 ---
 
 Reported by taro on 2026-12-16 playing LISA, with ten captures in
@@ -52,3 +53,50 @@ Düsterburg's map 41, where Chajá had seen it and left this very lead.
 ### 2026-12-17, Hornero: opened
 
 Born in `todo`: reproduced, and the right behaviour is RM2k's.
+
+### 2026-12-17, Calandria: the cause checked, and the fix
+
+The cause was as read, and the second half of it too: the answer wrote
+`ev_cur`, the foreground's, and the parallel's own cursor stayed, so its
+window never closed. The eleven new tests of the test game, on both cores,
+were all red with the runtime of `b51ee95e`.
+
+**The fix** (`7a5d0bc5`): opening a choice or a number notes the page's
+code pointer, `PICK_CODE`, beside `msg_owner`; `choice_tick` runs with it in
+place of the foreground's and puts that back, so every path to the table is
+covered by one swap; the answer goes to `compar_state` or
+`FAR_PAIR_STATE`.
+
+**Worse than reported, and fixed with it**: a `ShowChoice` with no question
+in its box asked nobody and recorded nobody. A parallel's opened over
+anyone's box, and asked again every frame.
+
+**What RM2k does around it**, in easyrpg-player `9e67927`, each with its
+test in `test_parallel_choice.py`:
+
+- *both ask at once*: the parallels run first, so theirs goes first; a
+  parallel waits while any box is up (`CanShowMessage`), and the foreground
+  does not run. A page the foreground runs stands still, its `Wait` too
+  (`Game_Interpreter::Update` leaves before counting it): the console counted
+  the wait and did not look at the pad meanwhile;
+- *the common event's switch off*: the window stays and takes the answer,
+  and the event goes on from it when the switch is back;
+- *the map event's page gone*: its interpreter is cleared, so the answer is
+  nobody's and the page starts over;
+- *the map changes*: the box closes (`OnMapChange`). A common event then
+  goes on past the choice; the console asks again on the new map, because the
+  table does not say where a choice ends. The one difference left;
+- *a save with one open*, read and not tested: it cannot be taken from the menu, which B does not
+  open with a box up, on either. RM2k's `OpenSaveMenu` from another parallel
+  waits for the box; the console's does not, which is one of the drafts. What
+  would come back is the parallel from its start, as any parallel today:
+  [`a-saved-game-carries-the-parallel-pages`](a-saved-game-carries-the-parallel-pages.md).
+
+`InputNumber` from a parallel had the same bug, its variable read with the
+foreground's pointer, and is right now.
+
+Three drafts, found and not fixed:
+[`a-parallels-teleport-or-screen-does-not-wait-for-anothers-box`](a-parallels-teleport-or-screen-does-not-wait-for-anothers-box.md),
+[`a-parallels-plain-box-is-deaf-while-the-foreground-waits`](a-parallels-plain-box-is-deaf-while-the-foreground-waits.md)
+and
+[`a-parallel-page-that-comes-back-goes-on-instead-of-starting-over`](a-parallel-page-that-comes-back-goes-on-instead-of-starting-over.md).
