@@ -2,11 +2,11 @@
 name: "A veil's black takes a brightening tint"
 description: "Under a veil the map is drawn over black so that BG1 is opaque; a TintScreen that brightens brightens that black too, where RM2k leaves it black: Zounds' dream comes out some 16 levels of 255 lighter around its corridor"
 type: bug
-status: queued
+status: doing
 author: mulita
-agents: [mulita]
+agents: [mulita, Hurón]
 game: zounds
-assignee: hornero
+assignee: huron
 links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
   relates: [zounds-the-dreams-fog-is-not-shown, a-brightening-tint-lifts-the-black-where-the-map-draws-nothing]

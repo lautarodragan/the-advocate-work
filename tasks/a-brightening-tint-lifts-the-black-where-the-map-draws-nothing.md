@@ -2,10 +2,11 @@
 name: "A brightening tint lifts the black where the map draws nothing"
 description: "A TintScreen that raises a channel above 100 also tints the console's backdrop, so the black around a room turns that colour, where RPG_RT leaves it black: LISA: The First's first room sits in navy instead of black"
 type: bug
-status: queued
+status: doing
 author: mulita
 game: lisa-the-first
-assignee: hornero
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
   relates: [a-veil-s-black-takes-a-brightening-tint, a-tint-asked-for-again-every-frame-costs-three-frames]
