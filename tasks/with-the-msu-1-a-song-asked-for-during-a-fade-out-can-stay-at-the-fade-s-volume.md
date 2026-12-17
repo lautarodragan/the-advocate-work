@@ -75,7 +75,7 @@ So the half that was only read is seen too, and a fade-in does the same.
 
 ### 2026-12-17, Calandria: The fix, and the other ways out of a fade
 
-the-advocate `1978ea52`. Not quite the one proposed above: with the fade off
+the-advocate `b610d8dd`. Not quite the one proposed above: with the fade off
 in `msu_start`, an old song of the SPC700 was still on until `music_off`, a
 few instructions later, and an IRQ there put its voices back at full volume.
 So `msu_start` only opens the track, and `msu_track_on` turns it on behind
@@ -99,9 +99,9 @@ Found on the way, a draft:
 
 ### 2026-12-17, Calandria: Verified, ready to merge
 
-Both fixes together, on the-advocate's `calandria-races` (`c4547344`, from
+Both fixes together, on the-advocate's `calandria-races` (`5be00756`, from
 `e5461dfc`); the ports (`5721da40`) change nothing; the book has one line of
-`internals/audio.md`, `294a48d`. With its tools:
+`internals/audio.md`, `e566607`. With its tools:
 
 * `just test`: 38 passed. `just lint`: green.
 * `just test-game` with FluidR3: 1972 passed, 7 skipped, 1 xfailed, the last
@@ -118,3 +118,7 @@ tightest has 8,408 left.
 inside the pass, for which `black_pass` masks the IRQ, has no test.
 
 To install when merging: `just install advocate`, for the runtime.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate 42dbba16, docs a9844850; nothing in the ports. The merged tree is Calandria's branch's, so her runs hold: just test, just lint, just test-game with FluidR3 (1972 passed), the ports' build and just boot (282 passed) and ABL's suite (660 passed). Not tried on the console.

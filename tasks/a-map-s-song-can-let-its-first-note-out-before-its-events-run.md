@@ -85,9 +85,9 @@ start waits at the track's start; neither was run.
 
 ### 2026-12-17, Calandria: Verified, ready to merge
 
-Both fixes together, on the-advocate's `calandria-races` (`c4547344`, from
+Both fixes together, on the-advocate's `calandria-races` (`5be00756`, from
 `e5461dfc`); the ports (`5721da40`) change nothing; the book has one line of
-`internals/audio.md`, `294a48d`. With its tools:
+`internals/audio.md`, `e566607`. With its tools:
 
 * `just test`: 38 passed. `just lint`: green.
 * `just test-game` with FluidR3: 1972 passed, 7 skipped, 1 xfailed, the last
@@ -104,3 +104,7 @@ tightest has 8,408 left.
 inside the pass, for which `black_pass` masks the IRQ, has no test.
 
 To install when merging: `just install advocate`, for the runtime.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate 42dbba16, docs a9844850; nothing in the ports. The merged tree is Calandria's branch's, so her runs hold: just test, just lint, just test-game with FluidR3 (1972 passed), the ports' build and just boot (282 passed) and ABL's suite (660 passed). Not tried on the console.
