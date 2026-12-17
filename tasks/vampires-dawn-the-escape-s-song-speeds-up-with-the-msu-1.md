@@ -2,9 +2,10 @@
 name: vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1
 description: "Vampires Dawn's escape asks for one song ever faster, 60 to 150; with the MSU-1 it does not speed up. To be made in the port's data with tracks rendered for it, not in advocate"
 type: feature
-status: cancelled
+status: draft
 author: Hornero
 agents: []
+assignee: taro
 links:
   blocked-by: [a-recording-s-msu-1-track-plays-at-tempo-100]
 ---
@@ -84,6 +85,23 @@ taro, in chat:
 > Hmm bueno, entonces hagamos las 9 o 10 versiones que necesitamos y ya. Más simple. Si eso se vuelve un problema en algún momento, lo revisaremos.
 
 `advocate` makes a track at each tempo, in `a-recording-s-msu-1-track-plays-at-tempo-100`, and the port changes nothing. What was found here serves if it comes back: the song starts over at each step, where RM2k goes on.
+
+### 2026-12-17, Hornero: a question for taro: open again, how the escape speeds up
+
+Open again: a whole track per tempo does not serve the escape, since a song
+that starts over at each step is unlistenable (taro's, on the mock-up), and
+one that does not change track does not speed up.
+
+1. **One track per step**: option 2 above, in the port's `data/`: each step
+   starts the track that goes on from where the last one was. It would sound
+   like `4-mockup-going-on-as-rm2k.wav`, in
+   `/shared/audio/2026-12-16-vampires-dawn-escape/`, if the cuts are not
+   heard. First step: make it and listen to the cuts.
+2. **Leave it**: the song plays through the escape at the tempo it started
+   with, 60, and takes the one asked for only when it starts again: after a
+   battle and on map 172.
+
+I recommend **1**. With it the nine whole tracks of this song are not made.
 
 ## Log
 

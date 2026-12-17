@@ -252,3 +252,15 @@ So the rule above changes:
 - **`advocate`'s log warns** of each song with more than three versions, with
   its tempos and the MB its versions add, and gives the total. Three is
   Hornero's number.
+
+### 2026-12-17, Hornero: a playing song does not change track after all
+
+taro, in chat, on a mock-up of the escape's song starting over at each step
+(`/shared/audio/2026-12-16-vampires-dawn-escape/3-mockup-starting-over-at-each-step.wav`):
+
+> hmm 3-mockup-starting-over-at-each-step es inescuchable...
+
+So that half is withdrawn: the tempo picks the track when a song starts, and
+a song already playing goes on. No limit on the versions and the log's
+warnings stand. The escape itself goes back to
+`vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1`.
