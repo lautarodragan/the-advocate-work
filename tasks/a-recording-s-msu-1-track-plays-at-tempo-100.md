@@ -3,12 +3,13 @@ name: "A recording's MSU-1 track plays at tempo 100"
 description: "RM2k plays a WAV song faster and higher, or slower and lower, at a PlayBGM's tempo; its MSU-1 track always plays at 100. The Longing Ribbon asks for 30 other tempos of 22 of its recordings"
 type: feature
 game: the-longing-ribbon
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
+  found: [the-game-over-song-ignores-its-volume-tempo-and-fade-in]
   blocks: [vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1]
 ---
 
@@ -264,3 +265,71 @@ So that half is withdrawn: the tempo picks the track when a song starts, and
 a song already playing goes on. No limit on the versions and the log's
 warnings stand. The escape itself goes back to
 `vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1`.
+
+## Log
+
+### 2026-12-17, Tijereta: a track at every tempo: made, and what it weighs
+
+Branches `tijereta-tempo` in the-advocate, the ports and the book. First
+made with three at most, and then without the limit, as the last comments
+say; switching the track of a song that plays was written, and taken out.
+
+Each song has a track at every tempo the game asks for (`tempos.rs`, in
+rm2k-snes-audio). A MIDI's tempo changes are scaled and a recording is
+resampled, as easyrpg-player's two decoders do. The ROM picks in
+`msu_track_pick` (`runtime/bgm_level.s`), when a song starts.
+
+Built with `TRACKS=1`, against the delivered cartridge:
+
+| game | tracks before | after | difference |
+|---|---|---|---|
+| ABL | 106, 2,537.3 MB | 108, 2,531.6 MB | -5.7 MB |
+| Vampires Dawn | 105, 2,613.6 MB | 116, 2,854.9 MB | +241.3 MB |
+| LISA | 21, 206.8 MB | 39, 441.0 MB | +234.2 MB |
+
+In ROM: 64 bytes of FAR4 —Zounds' FAR3 has 8 left—, 7 fewer of bank 0, and five bytes of data per
+track of each song that has more than one, plus one: 16 in ABL, 71 in
+Vampires Dawn, 141 in LISA. No RAM.
+
+**`advocate build`'s log** says what the tempos add, and warns of each song
+with more than three tracks (`MANY`): `MW-Battle` in Vampires Dawn, 10
+tracks, the other 9 add 187.7 MB; `TV`, 4, and `The Sireen's Call`, 5, in
+LISA. Only when it makes tracks: with `--without-tracks`, which is the
+ports' `just build` without `TRACKS=1`, there is nothing to weigh.
+
+**Vampires Dawn's escape**, with a copy of `escape.py` on bsnes' log, from
+the counter at 4: on map 176 one start, the track at 70, up to the
+explosion; on 172, `Cemetary` and then the one at 140.
+
+**The Game Over's song counts as asked for at 100**, because that is how
+the ROM plays it, whatever the database says:
+[`the-game-over-song-ignores-its-volume-tempo-and-fade-in`](the-game-over-song-ignores-its-volume-tempo-and-fade-in.md).
+
+ABL's title and LISA's, before and after, in
+`/shared/audio/2026-12-16-tempo-tracks/`. Measured on the recordings, each
+"after" is its "before" at 1.3 and at 0.8 times the speed.
+
+`just deliver` already takes out of `/shared/builds/<game>/` the tracks the
+build no longer has; nothing was deleted there.
+
+### 2026-12-17, Tijereta: verified, for taro to hear
+
+With the branches' tools: `just test`, `just lint`, the whole test game on
+both cores (with FluidR3, as in CI: with the Microsoft SoundFont everything
+fits and the package tests have nothing to look at), every port's
+`just build`, `just boot` and ABL's `just tests`, all green. No golden
+changed. Not tried on the console, nor any song but the two titles heard.
+
+To merge: `just install advocate`. Every track is rendered once more.
+
+For taro: the two titles before and after, in
+`/shared/audio/2026-12-16-tempo-tracks/`.
+
+### 2026-12-17, Tijereta: main merged, with the events' pass in the black, and verified again
+
+Hurón's pass in the black touches the same starts: the same runs on the
+merged tree, all green, and the escape again with the same tracks.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main: the-advocate 41949962, ports 04c7ab02, docs cb2d38e. Each merged tree is the same as Tijereta's branch, which had main merged, so her runs hold for it: just test, just lint, the test game on both cores (1858 passed), the twelve ports' build, just boot (277 passed) and ABL's suite (660 passed). Run again on the merge: cargo fmt and the rm2k-snes-audio, cartridge and advocate crates' tests.

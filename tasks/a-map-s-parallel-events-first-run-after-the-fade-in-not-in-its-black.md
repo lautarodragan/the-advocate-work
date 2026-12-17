@@ -141,3 +141,7 @@ was red before on both cores. ABL's map 217 puts its big picture up in the
 black, so its tiles in VRAM are no longer compared.
 
 **Not verified**: RPG_RT itself, only easyrpg-player's code; and the console.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main: the-advocate 406db83c, ports 08d4c3dd, docs 74b71c5. Verified on the merged tree with its tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores; the ports' just build and just boot; and ABL's suite, all green. The goldens looked at by Hornero: steps of phase.

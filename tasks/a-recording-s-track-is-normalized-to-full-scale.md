@@ -3,8 +3,9 @@ name: "A recording's track is normalized to full scale"
 description: "Every MSU-1 track is brought to a peak of 0.97, a recording too: The Longing Ribbon's quiet ambience loops come out up to 22 times louder than the game recorded them, as loud as its songs"
 type: feature
 game: the-longing-ribbon
-status: todo
+status: queued
 author: tijereta
+assignee: hornero
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
 ---
@@ -54,3 +55,9 @@ normalization was for.
 ### 2026-12-16, Hornero: (1), to todo
 
 As recorded: a track made from an audio file keeps its own level, and only the MIDI renders are normalized. To `todo`, not started.
+
+## Log
+
+### 2026-12-17, Hornero: Queued: second
+
+taro asked to queue it on 2026-12-17, the order left to Hornero. It waits for the tracks per tempo (a-recording-s-msu-1-track-plays-at-tempo-100) to be merged: the same tracks.rs. With an-mp3-song-is-not-in-the-fingerprint-of-a-game-given-as-a-directory, by the same agent.

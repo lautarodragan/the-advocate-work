@@ -2,10 +2,11 @@
 name: "A veil's black takes a brightening tint"
 description: "Under a veil the map is drawn over black so that BG1 is opaque; a TintScreen that brightens brightens that black too, where RM2k leaves it black: Zounds' dream comes out some 16 levels of 255 lighter around its corridor"
 type: bug
-status: todo
+status: queued
 author: mulita
 agents: [mulita]
 game: zounds
+assignee: hornero
 links:
   found-in: [vampires-dawn-tradan-is-hidden-under-its-clouds]
   relates: [zounds-the-dreams-fog-is-not-shown, a-brightening-tint-lifts-the-black-where-the-map-draws-nothing]
@@ -45,3 +46,7 @@ started on map 30 at the same cell, (100, 90).
 Promoted by Hornero: reproduced against RPG_RT with the case above, and
 the fix goes towards RM2k with nothing to choose: the black a veil's map
 is drawn on stays out of a tint, as RM2k's clear colour does.
+
+### 2026-12-17, Hornero: Queued: third
+
+taro asked to queue it on 2026-12-17, the order left to Hornero. With a-brightening-tint-lifts-the-black-where-the-map-draws-nothing, by the same agent: both are RM2k's clear colour, which no tint reaches. There the black is the backdrop, here one of the map's colours, so each gets its own commit.
