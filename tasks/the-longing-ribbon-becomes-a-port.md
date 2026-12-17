@@ -3,10 +3,10 @@ name: "The Longing Ribbon becomes a port"
 description: "taro wants The Longing Ribbon (Gibmaker, RPG Maker 2000) ported: the survey's project with its game and its data/ in the ports, the MSU-1 required, what its survey found fixed or left as known issues, and its page in the book"
 type: feature
 game: the-longing-ribbon
-status: queued
-assignee: hornero
+status: doing
+assignee: tijereta
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Tijereta]
 links:
   relates: [the-longing-ribbon-what-it-takes-to-port]
   has-part: [the-longing-ribbon-without-the-msu-1-is-silent-and-the-cartridge-is-full]

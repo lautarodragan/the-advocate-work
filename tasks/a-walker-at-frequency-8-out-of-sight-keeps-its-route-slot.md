@@ -2,7 +2,7 @@
 name: "A walker at frequency 8 out of sight keeps its route slot"
 description: "A walker by a movement type that does not wait between steps is never found standing, so walk_victim never takes its slot and one in sight stands still"
 type: bug
-status: draft
+status: todo
 author: mulita
 links:
   found-in: [the-hub-s-graphicless-events-wander]
@@ -31,3 +31,9 @@ one in 24 tried.
 **What it would take**, not tried: let `walk_victim` mark one that steps, so
 it stops at the end of that step; or look for the victim where the step
 ends, in `walk_after_step`. RM2k walks them all, so the fix goes towards it.
+
+## Log
+
+### 2026-12-17, Hornero: Promoted to todo
+
+Promoted by Hornero: measured, reproducible, and RM2k walks them all.

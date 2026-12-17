@@ -3,9 +3,9 @@ name: "LISA: The First: with its .msu and without its tracks it is silent"
 description: "The boot asks for the .msu and not for the .pcm tracks, so a folder copied without them starts LISA without any music and nothing says so"
 type: feature
 game: lisa-the-first
-status: draft
+status: cancelled
 author: mulita
-assignee: taro
+assignee: hornero
 links:
   found-in: [lisa-the-first-its-music-is-recordings-only]
 ---
@@ -35,5 +35,9 @@ LISA asks for its `.msu` and not for its tracks. Should it ask for them too?
 2. **The boot asks for the first track too**: if it is missing, the same screen, with a line about the `.pcm` files. A little code in the boot, only for a game that asks for it; and the ports' tests of LISA, which build without tracks, would need them.
 
 I recommend **1**.
+
+### 2026-12-17, Hornero: (1), left as it is
+
+(1), decided by Hornero with the judgement taro left on 2026-12-17, and what Mulita recommends: only a folder copied in part meets it, and every delivery is whole.
 
 ## Log

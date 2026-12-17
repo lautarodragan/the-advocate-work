@@ -77,3 +77,7 @@ the-advocate `63348ed5`, the ports `13d1720c`, the book `f6ff719`, all
 `mulita-three`: `just test` 38 passed, `rm2k-snes-screens`' tests green,
 `just lint` clean, `just boot` 284 passed, ABL's `just tests` 660 passed and
 2 skipped. When merging, `just install advocate`.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate f87f0f63, ports 5784b294, docs 572b5cf1. The merged trees are Mulita's branches', so her runs hold; the test game's whole run had test_flight.py's two reds, fixed after it and run alone, and CI plays it whole on this push.
