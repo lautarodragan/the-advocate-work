@@ -11,6 +11,7 @@ links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
   found: [the-game-over-song-ignores-its-volume-tempo-and-fade-in]
   blocks: [vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1]
+  relates: [with-the-msu-1-a-song-s-balance-is-ignored]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
@@ -333,3 +334,7 @@ merged tree, all green, and the escape again with the same tracks.
 ### 2026-12-17, Hornero: Merged and verified
 
 Merged into main: the-advocate 41949962, ports 04c7ab02, docs cb2d38e. Each merged tree is the same as Tijereta's branch, which had main merged, so her runs hold for it: just test, just lint, the test game on both cores (1858 passed), the twelve ports' build, just boot (277 passed) and ABL's suite (660 passed). Run again on the merge: cargo fmt and the rm2k-snes-audio, cartridge and advocate crates' tests.
+
+### 2026-12-17, Hornero: CI did not have ffmpeg
+
+CI went red on the merge: the new test of a recording's tempo needs ffmpeg, and the Rust job's runner had none. Nothing wrong in the tracks; the job installs it now, the-advocate 6a77358b.
