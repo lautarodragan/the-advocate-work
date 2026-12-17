@@ -3,9 +3,9 @@ name: "A recording's MSU-1 track plays at tempo 100"
 description: "RM2k plays a WAV song faster and higher, or slower and lower, at a PlayBGM's tempo; its MSU-1 track always plays at 100. The Longing Ribbon asks for 30 other tempos of 22 of its recordings"
 type: feature
 game: the-longing-ribbon
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
@@ -311,3 +311,16 @@ ABL's title and LISA's, before and after, in
 
 `just deliver` already takes out of `/shared/builds/<game>/` the tracks the
 build no longer has; nothing was deleted there.
+
+### 2026-12-17, Tijereta: verified, for taro to hear
+
+With the branches' tools: `just test`, `just lint`, the whole test game on
+both cores (with FluidR3, as in CI: with the Microsoft SoundFont everything
+fits and the package tests have nothing to look at), every port's
+`just build`, `just boot` and ABL's `just tests`, all green. No golden
+changed. Not tried on the console, nor any song but the two titles heard.
+
+To merge: `just install advocate`. Every track is rendered once more.
+
+For taro: the two titles before and after, in
+`/shared/audio/2026-12-16-tempo-tracks/`.
