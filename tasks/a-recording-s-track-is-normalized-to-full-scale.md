@@ -3,9 +3,9 @@ name: "A recording's track is normalized to full scale"
 description: "Every MSU-1 track is brought to a peak of 0.97, a recording too: The Longing Ribbon's quiet ambience loops come out up to 22 times louder than the game recorded them, as loud as its songs"
 type: feature
 game: the-longing-ribbon
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
@@ -77,7 +77,7 @@ tempo. There is one place, `Tracks::one`.
 
 **A mono recording would have come out 3 dB low.** ffmpeg's `-ac 2` puts a
 mono file on both sides at 0.707; the normalization hid it. It is decoded
-as mono and put whole on both, as easyrpg-player does. 17 of the ports' 73
+as mono and put whole on both, as easyrpg-player does. 20 of the ports' 76
 recordings are mono.
 
 **The resampling keeps the level.** Over every recording and tempo of the
@@ -178,3 +178,28 @@ track, the median of the tracks, in dB under full scale.
 under them, where it was as loud. It is the case this task was opened for,
 so nothing is corrected. Ib's recordings, its whole music but one song, go
 down some 4 dB together.
+
+### 2026-12-17, Tijereta: verified, for taro to hear
+
+the-advocate c6e8f2cb, the book's "How loud a track is" in `internals/audio.md`.
+Nothing in the ports.
+
+Run with the branch's tools, before merging Calandria's choice: `just test`
+(36), the rm2k-snes-audio, cartridge and advocate crates' tests, `just lint`,
+the twelve ports' `just build`, `just boot` (277 passed) and ABL's `just
+tests` (660 passed, 2 skipped). `advocate compare` on the twelve `release`
+ROMs and their `.msu`, against the same commits' without the change: equal
+but for the build's id. So the test game was not run. On the merged tree,
+only `just test`, `just lint-rust` and those crates' tests.
+
+The Way, whose tracks were kept from before: every MIDI's is the same file,
+and only its recordings' changed. Built with `TRACKS=1`: The Way, LISA,
+Desert Nightmare and A Blurred Line; the table's other games were measured
+from the source files, decoded the same way.
+
+To hear, in `/shared/audio/2026-12-17-recordings-level/`, before and after:
+The Way's wind and the song after it, LISA's `Fear` and Desert Nightmare's
+`Windloop2`. Not heard on the console.
+
+To merge: `just install advocate`. Every track is made once more, the MIDIs'
+too, since the key carries `tracks.rs`.
