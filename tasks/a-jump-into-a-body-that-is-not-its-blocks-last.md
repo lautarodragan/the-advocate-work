@@ -9,6 +9,7 @@ game: ib
 assignee: cardon
 links:
   found-in: [ib-the-word-panels-ask-for-a-name]
+  found: [the-culprits-report-counts-out-a-page-the-cartridge-has]
 ---
 
 Found by Calandria on 2026-12-18, at the-advocate `bcf3e762` and the ports
@@ -49,3 +50,44 @@ Frozen World map 1 event 25; Vampires Dawn one common event, 51.
 Promoted by Hornero: reproduced with its two pages, and what RM2k does with a
 jump between bodies of the same block is known. Only that case; a jump from
 outside the block stays refused.
+
+### 2026-12-18, Cardón: What RM2k does, asked of RPG_RT, and which pages need which rule
+
+Worktrees in `~/scratch/cardon/bodies/`, branches `cardon-bodies`, from
+the-advocate `2a757517` with `calandria-names` merged (`a091fb86`), the ports
+`ddc61b14` and the docs `4f67ed1`.
+
+**The claim above is short by one case.** A jump between two bodies of a block
+finds the sub-index clear *if the first body was entered by its block*. If it
+was itself jumped into past a false branch with no `else`, the leftover
+travels along, and the `else` runs a second time. So every way through the
+page has to be followed, not only the jump. Asked of RPG_RT, The Frozen
+World's, under Wine, with test pages written by hand: it agrees with easyrpg's
+source in all of it, that case too.
+
+**Where the two part**: an indent the page has written nothing at. Easyrpg
+says clear; RPG_RT reads whatever its memory had: after a common event that
+left `else`s at nine indents, the next one found one at an indent it had never
+been in. Ib's flower is that, on both its pages: its first option jumps into a
+choice inside the other, whose indent nobody wrote. Page 1, driven on Ib's own
+RPG_RT, twice in a row: "Give", then "Don't give", and the flower laughs and
+the player is let go: the options after it are skipped.
+
+**Which rule stops each page that "stops as a whole"**, over the thirteen
+ports: all but one are a `JumpToLabel`.
+
+| Pages | What they are | The sub-index |
+|---|---|---|
+| Ib, map 139 event 8; map 33 event 41 pages 1 and 2 | between bodies of a block | clear; on map 33, never written |
+| The Longing Ribbon, 14: 4/3/4, 7/6/2, 30/1/3, 31/2/2, 34/12/6, 35/4/3, 36/8/7, 36/40/1, 37/5/6, 37/24/1, 38/12/2, 47/3/2, 52/4/2, 53/1/2 | from outside: from a branch's body into the true body of a later one | clear |
+| The Way, map 47, events 70, 280 to 284, 286 and 288 to 293 | from outside: from a branch into the next battle's victory | clear |
+| The Way, map 51 event 22 | from outside, back into a choice's option | clear |
+| The Way, common event 40, and Vampires Dawn, 51 | from outside: from a branch into the true body of a later one | clear |
+| The Frozen World, map 1 event 25 page 1 | not a jump: see its draft | — |
+
+So the pages that jump **from outside** need it as much as Ib's, 30 of them
+against 3, and for all 30 it can be proved: a jump from inside a body at that
+indent, of any block, finds it clear, since going into that body cleared it.
+That is the same question, asked by the same walk, so it is done here too. One
+from outside that may find anything else stays refused, and no page of the
+thirteen games has one.
