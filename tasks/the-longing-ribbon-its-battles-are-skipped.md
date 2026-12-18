@@ -156,6 +156,9 @@ and the `.msu` is half a megabyte smaller. One copy of 6 itself is
 question, and no longer a pressing one here: the recommendation is to leave
 it there.
 
+![the menu, on the cartridge](images/the-longing-ribbon-its-battles-are-skipped/cartridge-the-menu.png)
+![choosing whom to hit](images/the-longing-ribbon-its-battles-are-skipped/cartridge-choosing-whom.png)
+
 **Seen**, beside RPG_RT under Wine, in
 `/shared/captures/2026-12-18-the-longing-ribbon-battle/`: the first battle
 from the chest, won —on to map 35— and lost —Game Over—; the random one of
