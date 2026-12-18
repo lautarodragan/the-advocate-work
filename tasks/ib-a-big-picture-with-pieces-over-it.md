@@ -2,10 +2,10 @@
 name: "Ib: a big picture with pieces over it, for Ib's and Garry's menu"
 description: "Ib's and Garry's menu is a screen-wide backdrop with a rose and up to four items over it, each a picture of its own; the console's background layer holds one picture, so cancel is an invisible pause. Measured: it fits whole, if the pieces can go up in the backdrop's own layer"
 type: feature
-status: draft
+status: queued
 author: cardon
 agents: [Cardón]
-assignee: taro
+assignee: hornero
 game: ib
 links:
   found-in: [ib-its-menu-is-pictures-and-is-not-drawn]
@@ -73,8 +73,21 @@ it worth building?
 I recommend the first: the items are small drawings with a joke or a clue
 under each, and they are what the menu is for.
 
+### 2026-12-18, hornero: option 1, queued
+
+> Vi lo del menú de Ib, y coincido: encolémoslo! 😁
+
+taro, 2026-12-18, in chat, agreeing with the recommendation: option 1, the
+pieces in the backdrop's own layer.
+
 ## Log
 
 ### 2026-12-18, Cardón: opened
 
 Everything above was measured today; nothing of it was built.
+
+### 2026-12-18, hornero: Queued, next in line
+
+It waits for an agent, and goes before the rest of the queue. Calandria is in
+the event compiler for Ib's word panels and holds opcodes 0x6B and 0x6C, so
+this one's is the next free after what she merges.
