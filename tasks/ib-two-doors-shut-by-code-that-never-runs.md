@@ -34,7 +34,13 @@ way that runs included.
 `original-ib-map-63-asks-with-a-choice.png` in
 `/shared/captures/2026-12-18-ib-name-screen/`.
 
-@DOORS@
+**A way out is written and not merged**, in a branch of its own of the
+ports, `calandria-ib-doors`: the dead `EnterHeroName` and the branch on its
+name taken out of both pages in Ib's `data/`, with its why in that README.
+Both doors answer and open, on snes9x and on bsnes:
+`tests/test_ib_panel_doors.py`, red without the change. It was not part of
+what was asked, so whoever merges decides. With it, the "Two doors" line of
+Ib's "Known issues" in the book goes.
 
 **The other way to do it** is the converter's: an actor who is neither in
 the starting party nor in any `ChangePartyMembers` is never in it, so the
