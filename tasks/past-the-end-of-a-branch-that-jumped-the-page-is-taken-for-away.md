@@ -1,11 +1,11 @@
 ---
 name: "Past the end of a branch that jumped, the page is taken for away"
-description: "Where a page may have jumped or not, the compiler takes the map it jumped to. In the two pages of the thirteen games where it matters, it had not: four monsters of The Frozen World never land a blow, and nobody turns in a scene of A Blurred Line"
+description: "Where a page may have jumped or not, the compiler takes the map it jumped to. In The Frozen World it had not, and two swarms of monsters never hit; in A Blurred Line it had not either, and the maps number their events alike"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
-assignee: cardon
+assignee: taro
 links:
   found-in: [past-a-branch-that-jumped-the-events-are-the-other-map-s]
 ---
@@ -83,3 +83,48 @@ Promoted by Hornero: found in the data with its lines, it changes towards
 RM2k in the two pages there are, costs no byte and has nothing to choose.
 Option 3, and the log says when a `CallEvent` is skipped for this. Cardón
 goes on with it on the same branch, so both are merged and verified at once.
+
+### 2026-12-18, Cardón: Done, and two things the draft said were wrong
+
+The-advocate `cardon-jumped`, `c66dc427`: in `Whereabouts::at`, a page that may
+not have left its own map is taken for it. Calls in a branch stay as they
+were. Two things go with it: a command there asks for the refresh by the whole
+game's answer, as after a jump, since the page may have left; and the log says
+of a skipped `CallEvent`, and of anybody missing there, that a jump may have
+taken the page to another map.
+
+**The draft read two pages wrong.** It compared ids, and what goes in the
+bytecode is the event's place in its map's table:
+
+* **The Gargoyle's blow was struck.** It moves and flashes events 2, 3 and 5,
+  which have the same place on 133. What was skipped were the calls: the blows
+  of 37 and 38, the swarms, all of them; some of 41's, the Dark Wizard; and the
+  turn the four pass asleep.
+* **A Blurred Line's scene was never wrong.** Maps 118 and 108 both number
+  their events from 1 to 11 with no gap, so whoever had to turn turned. Its
+  bytecode is the same before and after, and its known issue, written with the
+  draft, is gone from the book.
+
+Played on the cartridge, with the fight's variables written by hand: the swarm
+hit nobody and now takes 3, 2 and 2 from Lutine; the Gargoyle asleep said
+nothing and now says so. In
+`/shared/captures/2026-12-18-past-a-branch-that-jumped/`. Pierson's scene was
+not reached, and needs no picture: nothing in it changes.
+
+### 2026-12-18, Cardón: What was run, and the thirteen games compared
+
+The bytecode of every page of the thirteen games' maps, `e1f0d695` against
+`c66dc427`: **one page changes**, The Frozen World's 1/7 p6. A Blurred Line's
+118/10 does not, for what is said above.
+
+With `carpintero-packer` merged: `just lint`, `just test`, the tests of
+`rm2k-rules`, `rm2k-snes-events`, `rm2k-snes-convert` and `wally`; `just
+test-game` with FluidR3, 2065 passed, the new case red without the change;
+The Frozen World built and its tests of the ports, 17 passed; A Blurred Line
+built and `just tests`, 660 passed. No golden changed.
+
+The new line of the log names 30 calls of The Frozen World's map 76, event 14,
+to events 15 and 31, which that map does not have: a fight copied to a map
+without its events. RM2k finds nobody there either.
+
+To install when merging: `advocate`.
