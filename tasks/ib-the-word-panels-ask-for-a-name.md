@@ -71,8 +71,11 @@ need no screen at all, and have a task of their own.
 
 ![On RM2k, and the two ways of drawing it](images/ib-the-word-panels-ask-for-a-name/name-screen.png)
 
-With the test game's graphics; with Ib's and Doom's Day 2's, in
-`/shared/captures/2026-12-18-ib-name-screen/sheet.png`. Which one?
+With the test game's graphics, and with Ib's and Doom's Day 2's:
+
+![Ib's and Doom's Day 2's: RM2k, and the two ways](images/ib-the-word-panels-ask-for-a-name/sheet.png)
+
+Which one?
 
 1. **The whole screen, letters only**: RM2k's three windows, at RM2k's size,
    with capitals, small letters, digits and the space. The face's window
@@ -198,3 +201,9 @@ event compiler goes.
 
 The branch on a name is reviewed and goes into main once the verification
 that is running ends. The screen is taro's to choose, in the question above.
+
+### 2026-12-18, hornero: The sheet with Ib's and Dooms 2's, here too
+
+taro, 2026-12-18, in chat: captures of any port go in the tasks. So the sheet
+is in the question, and what the log above says of keeping Ib's out no longer
+holds for the tasks.

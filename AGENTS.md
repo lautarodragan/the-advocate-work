@@ -131,6 +131,12 @@ another change already fixed, or that a later plan makes moot, is closed
 promotion or closing says why in the task's log ("promoted by Hornero:
 …").
 
+**A task carries the captures it is about**, of any port, in
+`tasks/images/<task>/`, though this repo is public: a few screenshots, as
+any page about a game has (taro's, 2026-12-18, who takes that risk). **The
+games themselves and the goldens of the ports stay private**, in
+the-advocate-ports; what is shared freely is the test game, made for that.
+
 ## Where each thing one wants to leave written goes
 
 What is written by hand in a document ages without warning, and what lives
