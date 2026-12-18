@@ -2,11 +2,11 @@
 name: "Ib: its panorama changes keep the map's picture"
 description: "Ib draws rooms and paintings as panoramas and swaps them with ChangePBG —313 uses—. 160 of them, on 34 maps, keep the map's panorama on the console, because the map does not carry the new picture"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
 game: ib
-assignee: cardon
+assignee: taro
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [a-changepbg-after-a-teleport-keeps-the-picture]
@@ -86,3 +86,13 @@ The lines that decide it: `changes_of` in Wally's `layers.rs`, which skips a `Ch
 ### 2026-12-18, Cardón: in: the 160 are none
 
 The converter now gathers, over the cartridge's maps, the `ChangePBG`s of the pages that jump to each one, and hands them over with the map's request; Wally carries them after the ones its own pages name, and the compiler numbers them in the destination's list. the-advocate's branch `cardon-ib-pictures`. Built: **no `panorama-not-changed` left in Ib**, and the 21 pictures go in 16 maps, every one on the layer its map already had: no map changes its layout, its own panorama keeps the tiles and the colours it had. ROM: 52 free banks before, 48 after. So the layer for a map that starts without one, which the second entry feared, is not needed: no map of Ib asks for it.
+
+### 2026-12-18, Cardón: every picture walked into, beside the original
+
+A door for each of the 21 pictures, walked through in snes9x with its page's condition put in RAM: every room arrives with the picture its door asks for, and never with the other one on the way in, since the swap is behind the black of the door. Beside the original on five rooms —the hall flooded, the passage, the "don't kill me" scrawled on map 51, the drawing of map 90, and the five steps of the lights going out on map 134—: `/shared/captures/2026-12-18-ib-panoramas-and-menu/panoramas.png`. What differs is what a panorama always loses: some colours, and map 134's 15 of its 83 to 93, since it goes flattened and they go in one palette.
+
+**The four black frames** of `pano_image` the second entry asks about are not there: each door erases the screen first, so the picture goes up whole behind it.
+
+Held by `tests/test_ib_rooms.py` in the ports —the hall, and two steps of map 134, on both cores— and by the test game's `test_panorama_landed.py`, red with the tools of before.
+
+**Not checked**: the conditions the doors ask for were put by hand and not reached by playing, and Ib was not played through.
