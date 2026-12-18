@@ -52,3 +52,35 @@ Left as a draft by Hornero: 1024 is how many tiles a background's tilemap can na
 ### 2026-12-17, Hornero: Queued with the port
 
 Promoted by Hornero: taro asked to port The Longing Ribbon, whose two wildernesses stop on it, and the limit is the table's, reproduced. Queued with the port.
+
+### 2026-12-18, Tijereta: Done: the limit was a stale constant
+
+**Which of the two was the reason**: neither any more. `MAX_BLOCKS` is from
+when the block table was read with `lda table, x` in bank 0. The runtime
+reads it in WRAM, behind the grid, through `blocks_ptr`, a 24-bit pointer:
+the block's number, sixteen bits from a wide grid's cell (`cell_mask`
+`$FFFF`), shifted four bits in a 16-bit register. Looked at one by one:
+`map_window.s`, `wrap.s`, `posed.s`, `shade.s`, `interpreter_map.s`
+(`sub_layers`), and the passability and terrain by a 16-bit index in
+`hero.s` and `terrain_steps.s`. So a number reaches 4095. The limit that
+counts is the room behind the grid, and `check_map` in rm2k-snes-mapdata
+already refuses by name the map that goes over.
+
+**So it is mechanical, and done**: the-advocate's `tijereta-ribbon-port`,
+`MAX_BLOCKS` is `0x10000 / BLOCK_BYTES`, and the ChipSet variants ask that
+one instead of a copy. Wally's new test with 1354 blocks was red before. No
+byte of the runtime changes, and a map under 1024 converts as it did.
+
+**Both maps build**, with nothing left out of The Longing Ribbon:
+
+| map | cells | blocks in the ROM | behind the grid | events |
+|---|--:|--:|--:|---|
+| 12 | 5,429 | 1,037 | 17,629 B | 257; 137 left out, only their looks |
+| 77 | 8,880 | 1,296 | 22,032 B | 409; 294 left out: 282 only their looks, 12 pages |
+
+Fewer blocks than the count that stopped, because the tiles the layout
+cannot hold are fused first. Both maps' code stays in the ROM. The two cost
+the port some 705 KB more in the `.msu`: it was full already.
+
+Map 77 in snes9x and bsnes alike, where the screen holds 54 cells of the
+blocks past the 1024th: `test_longing_ribbon.py` in the ports.

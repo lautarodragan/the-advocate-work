@@ -92,7 +92,11 @@ const GAMES = {
   dooms2: "Dooms 2"
   el-dorado: "El Dorado"
   frozen-world: "The Frozen World"
+  ib: "Ib"
+  lisa-the-first: "LISA: The First"
+  the-longing-ribbon: "The Longing Ribbon"
   sunset-over-imdahl: "Sunset Over Imdahl"
+  the-way: "The Way"
   vampires-dawn: "Vampires Dawn"
   zounds: "Zounds"
   test-game: "The test game"
@@ -100,6 +104,8 @@ const GAMES = {
 }
 const GAME_PREFIXES = [
   [the-test-game- test-game]
+  [the-longing-ribbon- the-longing-ribbon]
+  [lisa-the-first- lisa-the-first]
   [book-of-three- book-of-three]
   [desert-nightmare- desert-nightmare]
   [sunset-over-imdahl- sunset-over-imdahl]

@@ -11,6 +11,7 @@ links:
   relates: [the-longing-ribbon-what-it-takes-to-port]
   has-part: [the-longing-ribbon-without-the-msu-1-is-silent-and-the-cartridge-is-full]
   blocked-by: [a-map-with-more-than-1024-distinct-blocks-stops-the-build]
+  found: [the-longing-ribbon-its-battles-are-skipped]
 ---
 
 > Let's port it!
@@ -50,3 +51,29 @@ today, with an agent of its own.
 > Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
 
 taro, 2026-12-17, in chat. Making it a port is work done twelve times; what its build asks for that is not, is researched and left as tasks.
+
+### 2026-12-17, Tijereta: Built again: the new count
+
+With the-advocate `f87f0f63` and the ports `5784b294`, the survey's project
+(`e905f836`), maps 12 and 77 still out, and `msu = "required"`. My Wally fix
+for blank poses (`e56a5da9`) is in main. Cold, 10 min 14 s on a shared CPU.
+
+| | survey, 15/12 | today |
+|---|--:|--:|
+| maps that stop the build | 12, 77 | 12, 77 |
+| maps' pages that compile | 8,989 of 9,432 | **9,195 of 9,432** |
+| common events | 23 of 30 | 25 of 30 |
+| the losses, of them a call skipped | 1,987; 63 | 2,889; 280 |
+| data banks | 119 of 126 | **126 of 126**, no half free |
+| gaps | 11,253 B | 12,839 B |
+| bank 0 / bank 1 | 2,078 / 687 B | 1,598 / **181 B** |
+| to the `.msu` | 939,634 B | 29 pieces, 1,194,347 B |
+
+Of the 237 pages that do not compile, 232 are map 77's, judged though it is
+out; the other five, one each on maps 20, 23, 42, 104 and 106, name an event
+their map does not have. Every `V[V[n]]` compiles. Skipped calls: 107 are a
+`CallEvent` by a variable, and 44 are common event 6, the battle.
+
+**The start plays**: New Game goes through the GAMMA TEST, the sepia room,
+the credits' road and the crashed car to the Drive, map 9, where the player
+walks. The first control is on map 17, the road, as the walkthrough says.
