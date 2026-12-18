@@ -102,3 +102,28 @@ carries the two slots and the map's ids as runs of consecutive ones —one
 run, four bytes, on a map without gaps—, and the console looks for the
 event's first row in the page table it already has. Written as 0x6A; being
 measured.
+
+### 2026-12-18, Tijereta: what else stood in the battle's way, measured
+
+With events 22 and 23 skipped, common event 6 compiled on its 48 pages and
+still was no battle. Two more things, both fixed on the branch:
+
+* **Common event 4, the game's tables** —every fighter's HP, attack and
+  agility by its number—, is called seventeen times by 6, and had no shared
+  body: the plan of shared bodies only followed calls from bodies that
+  compile without a map, and 6 places events of its map. So it was pasted
+  until the page reached the 64 KB its jumps address, and the other calls
+  were skipped, 740 in the cartridge. The pages that fight came to 2.57 MB
+  of bytecode more, raw: 28 maps past `LZ2_CAP_CODE`, and 2.6 MB of other
+  things moved to the `.msu` to make room. Now what a pasted body calls
+  keeps its own body.
+* **Common event 10, "Explore Limits"**, of the random battles of maps 38, 90
+  and 93, did not compile: a `BreakLoop` before another loop of the same body,
+  which lands past that one, RPG_RT's bug. It counts the cells a bat can
+  stand on; skipped, the count was 0, and the page after it drew numbers for
+  one within the count for ever. **Those three battles hung the console**,
+  and did in the port as merged on 2026-12-18.
+
+The original, played under Wine from the chest with 61 HP and 40 MP: the
+thing speaks, both flash, the menu comes up with Attack, Not Learned and
+Heal; A attacks, and the thing strikes back.
