@@ -61,3 +61,13 @@ map.
 ### 2026-12-18, Cardón: taken with Ib's, which are the same
 
 Ib's 160 [`panorama-not-changed`](ib-its-panorama-changes-keep-the-map-s-picture.md) are this task's case: `EraseScreen`, `Teleport`, `ChangePBG`, `ShowScreen`. So both go in one change, the-advocate's branch `cardon-ib-pictures`. Over the data of every port, a `ChangePBG` after a jump is in two games: Ib's 160 and The Frozen World's 126, all in pages —no common event's, no parallel page's—, all after a `Teleport` to a constant map, and every one where the page is there for certain.
+
+### 2026-12-18, Cardón: done, and what it changed in The Frozen World's fights
+
+**The same path as the route graphics**, as defined: `landed.rs` in rm2k-snes-convert gathers, over the cartridge's maps, what each is asked for by the pages that jump to it —name, loops, and the pictures the page took down since the jump—; Wally takes it with the map's request (`PanoramaBudget::landed`), and the compiler numbers it in the destination's list, which `Atlas` carries.
+
+**Only where the page is there for certain** —`Landed`—: the compiler's walk is linear, so past the end of a branch that jumped, or past a `Label`, the page may be on its own map, where the same number is another picture. Those keep it, as before; no port has one. A jump in an `else` to the map its branch jumped to counts again: The Frozen World's map 37 does it, twice.
+
+**The Frozen World**: 126 losses, now 0; map 1 carries `CavePanTest`, its 19th picture, and the cartridge keeps its 49 free banks. Played one encounter a map, 57 of them, before and after: on most, the battle map's own `BackdropSetter`, a parallel page, puts by the party's switches the backdrop it put before, a tick after the encounter names its own —RM2k does the same—, and where no switch says anything, map 54's, the place's now shows. So the fights look as they did but for those.
+
+**What that cost, and how it went away**: two swaps in two ticks with the screen on, each the layer off and the loop held: the fight's first box came 13 to 16 frames later on about half of them. So a picture asked for after a jump with the screen on waits for the next tick's pages, and one they ask for goes in its place: `pano_ask` in `runtime/pano.s`, assembled only in a cartridge with such a page.
