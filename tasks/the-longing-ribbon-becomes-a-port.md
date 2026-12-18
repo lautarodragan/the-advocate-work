@@ -92,3 +92,42 @@ stairs refused, the back door, the piano room with its mistress, and the red
 scene on the stairs. Against RPG_RT under Wine the intro, the Drive, the
 foyer and the wilderness are the same scene; the pictures are what is
 missing. The battles are skipped: `the-longing-ribbon-its-battles-are-skipped`.
+
+### 2026-12-18, Tijereta: Two small bugs of ours fixed, the rest as drafts; merged with main
+
+#### Fixed on the way, small and in plain sight
+
+* **The heroine the game hides was drawn** on the credits' road and by the
+  crashed car: `ChangeSpriteAssociation` with an empty cell of a CharSet
+  fell back to the database's graphic (`pick_hero_graphic`). Test game's
+  `sprite-actor-blank`, red before.
+* **The paintings were a black screen**: common event 15 shows one of 43
+  under number 10, transparent, and one `MovePicture` fades it in; the
+  compiler moved only the one that goes in the sprites. Test in the event
+  compiler, red before, and `test_longing_ribbon.py`.
+
+#### What plays
+
+In snes9x, each scene from the one before: the intro, the drive, the gates,
+the door, the save offer, chapter I's card, the foyer, the stairs refused,
+the kitchen, the back door and out, the piano room, the red scene, the
+second floor, and the game's menu with its stats, citations and paintings.
+Then by a jump: the chest of chapter III, whose battle is skipped, and on
+into the west suite. And the 91 maps some `Teleport` lands on, four seconds
+each: none hangs. Map 33 goes to Game Over, which is the game's: its timer
+is at 0 when one jumps there.
+
+#### What is missing, in the order the player meets it
+
+1. The intro's title and credits:
+   `the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn`.
+2. The paintings' captions: `a-message-over-a-zoomed-picture-is-not-seen`.
+3. Every battle: `the-longing-ribbon-its-battles-are-skipped`.
+4. Twelve events of map 77:
+   `the-longing-ribbon-map-77-leaves-out-twelve-events-that-do-something`.
+
+`decorative_events = true`, as Vampires Dawn: map 12 gets 76 decorations
+back, and map 77 its night sky.
+
+Captures, beside the original:
+`/shared/captures/2026-12-17-the-longing-ribbon/`.
