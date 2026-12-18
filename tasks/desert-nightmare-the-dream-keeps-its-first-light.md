@@ -125,3 +125,7 @@ the doors and this one. No draft.
 
 **To install when merging**: `advocate`. Branches `aguara-light` in
 the-advocate (`bbd4aac5`), the ports (`bc251b05`) and the docs.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate 14eb605b, ports 61d4d20e, docs 06664a2. Cardón's and Aguará's branches changed the same lines and were joined by Hornero, with a test of the two together. Run whole on the joined tree: just lint, every game's build with its tracks, the ports' just boot (298 passed), ABL's suite (660 passed) and just test-game. Delivered on 2026-12-18.
