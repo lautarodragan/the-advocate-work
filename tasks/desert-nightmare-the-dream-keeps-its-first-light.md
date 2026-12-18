@@ -2,11 +2,11 @@
 name: "Desert Nightmare: the dream keeps its first light"
 description: "On map 34 the original changes the picture under number 1 twice as it changes the background: a light comes in under the door, and then the open door lights the room. The console has only the first picture drawn into the map: the door opens, with the figure in it, and the room stays dark"
 type: bug
-status: doing
+status: testing
 author: aguara
 agents: [Aguará]
 game: desert-nightmare
-assignee: aguara
+assignee: taro
 links:
   found-in: [a-painted-map-keeps-its-first-painting]
   relates: [desert-nightmare-light-masks-placed-by-an-anchor]
@@ -99,3 +99,29 @@ Captures beside the original: `/shared/captures/2026-12-18-the-dream-s-light/`.
 ### 2026-12-18, Hornero: It goes in
 
 Taken by Hornero, with the judgement taro left on 2026-12-17 for what is ours to decide: Aguará stopped at the colours the dark painting loses, 0.026 of 31 on average, against 0.95 and 1.27 gained in the two lights, which are the scene. Looked at beside the original. Aguará finishes it: the goldens and the suites.
+
+### 2026-12-18, Aguará: done, and what was run
+
+**The goldens**, looked at beside the original: `desert-nightmare-dream`
+moves, from the dark to the light under the door, and
+`desert-nightmare-dream-door-open` is new. In `goldens.png` of
+`/shared/captures/2026-12-18-the-dream-s-light/`.
+
+**No other cartridge changes**, against `main`'s at the-advocate `d7fe4e21`:
+`advocate compare` has ABL's, the other eleven games' and the test game's
+`release` byte for byte equal but for the id. So the test game's map with
+pictures drawn in is not reached either.
+
+**Run, on the tree with `main` merged**: `just test`, 38 passed; `just lint`;
+the test game's panorama and mural files, 42; the ports' `just build` and
+`just boot`, 296; ABL's `just tests`, 660 passed, 2 skipped. Not run: the rest
+of the test game, whose ROM is the same.
+
+**The door, lighter and bluer than in the original, and the figure in the
+doorway, not lit**: they are events, and what is drawn into the map does not
+reach the characters. The divergence "Pictures drawn into the map" says it and
+so did Desert Nightmare's known issues of the characters; the line now names
+the doors and this one. No draft.
+
+**To install when merging**: `advocate`. Branches `aguara-light` in
+the-advocate (`bbd4aac5`), the ports (`bc251b05`) and the docs.
