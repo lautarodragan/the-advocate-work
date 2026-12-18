@@ -2,11 +2,11 @@
 name: "A jump into a body that is not its block's last leaves the page out"
 description: "JumpToLabel from an else into the body above it, or from a choice's option into an earlier one, stops the page, though RM2k's answer is known: the block's other bodies are skipped. Ib's third word panel and its flower on map 33 are out for it"
 type: bug
-status: doing
+status: testing
 author: calandria
 agents: [Calandria, Cardón]
 game: ib
-assignee: cardon
+assignee: taro
 links:
   found-in: [ib-the-word-panels-ask-for-a-name]
   found: [the-culprits-report-counts-out-a-page-the-cartridge-has]
@@ -132,3 +132,35 @@ Not seen on a screen: The Way's common event 40, the injuries of its battles.
 **Found**:
 [`the-culprits-report-counts-out-a-page-the-cartridge-has`](the-culprits-report-counts-out-a-page-the-cartridge-has.md),
 The Frozen World's page of the list, which is in the cartridge.
+
+### 2026-12-18, Cardón: The thirteen games, before and after
+
+The same tools with the old rule and with the new one, every page's bytecode:
+
+* **In**: Ib's two of map 33, The Longing Ribbon's 14, The Way's 14 of maps 47
+  and 51 and its common event 40, Vampires Dawn's common event 51: the pages of
+  the table and no other. Ib's panel of map 139 stays out for its
+  `EnterHeroName`. None goes out.
+* **Changed**: in The Way, map 12 event 10, which has common event 40 pasted
+  in: 56 instructions more, its body. The rest that differs in Ib, The Way and
+  The Longing Ribbon is numbers: texts, sounds, shared bodies and route
+  graphics that come after the new pages'.
+* **The other nine**, The Frozen World's too, give the same ROM and the same
+  `.msu` byte for byte by `advocate compare`.
+
+So The Frozen World's page of the list compiled already: only the report says
+otherwise.
+
+### 2026-12-18, Cardón: Verified, and what merging it takes
+
+With `.local-tools` of the branch: `just lint`, `just test`, the crate tests of
+`rm2k-rules`, `rm2k-snes-events`, `rm2k-snes-convert` and `wally`, the whole
+test game, 2079 green on both cores, and A Blurred Line's suite, green. Ib,
+The Way, The Longing Ribbon and Vampires Dawn built and played by the ports'
+tests: 75 green; the six that failed ask for Desert Nightmare and Zounds,
+which were not built there and whose ROMs do not change.
+
+To merge: `cardon-bodies` of the-advocate (with `calandria-names` in it), the
+ports and the docs, and `just install advocate`. No opcode, no RAM, nothing in
+`runtime/`, no golden. Used of the numbers handed out: variables 2680 to 2686
+and switches 2440 and 2441; variable 2699 is read and never written.
