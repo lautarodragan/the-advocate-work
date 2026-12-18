@@ -192,3 +192,9 @@ from `f9f0bfe7`, which also touches the replay example: only the comment.
 ### 2026-12-18, Hornero: Taken
 
 By Carpintero, who measured it and has the search written.
+
+### 2026-12-18, Carpintero: the search in, its tests green
+
+On `carpintero-packer` of the-advocate, from `1cdec818`. `search` in `snes/adeleine/src/search.rs`, asked by `try_pack` only when best-fit answers `None`, with 100,000 steps. The tests were seen red with `try_pack` on best-fit alone. Seeds 84 and 104 left `KNOWN`; the other eight stay, since best-fit fits them in the limit with a palette more and the search is not asked. A new test asks `try_pack` for as many palettes as SuperFamiconv needed, and it fits every seed, those eight too, also over 500.
+
+Next: every cartridge built with the tools of before and of after, compared.
