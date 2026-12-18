@@ -81,3 +81,7 @@ Read off today's release build, command by command, with the JSON of each page. 
 | 134 | `sin_00` | `sin_01` to `sin_04` | 16 each | 127, 129, 130, 131, 133, 136, 137, 138 |
 
 The lines that decide it: `changes_of` in Wally's `layers.rs`, which skips a `ChangePBG` once its page `jumped`, so the map jumped to never learns of the picture; and `CHANGE_PBG` in `events/src/compile.rs`, `filter(|m| !m.jumped …)`, which keeps the picture after a jump. The log says nothing because only the pictures Wally was told of are listed as dropped. So it is mechanical: give each map the pictures the pages that jump to it name.
+
+### 2026-12-18, Cardón: in: the 160 are none
+
+The converter now gathers, over the cartridge's maps, the `ChangePBG`s of the pages that jump to each one, and hands them over with the map's request; Wally carries them after the ones its own pages name, and the compiler numbers them in the destination's list. the-advocate's branch `cardon-ib-pictures`. Built: **no `panorama-not-changed` left in Ib**, and the 21 pictures go in 16 maps, every one on the layer its map already had: no map changes its layout, its own panorama keeps the tiles and the colours it had. ROM: 52 free banks before, 48 after. So the layer for a map that starts without one, which the second entry feared, is not needed: no map of Ib asks for it.
