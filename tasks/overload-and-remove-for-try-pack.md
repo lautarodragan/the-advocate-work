@@ -154,3 +154,19 @@ before the rest of the queue.
 ### 2026-12-18, Carpintero: the instruments, before the dump
 
 Two instruments on branch `carpintero-colours` of the-advocate, from `d7fe4e21` and off unless their variables are set: `ADELEINE_TRACE` writes down every request of `reduce_colors` with the real pixels of each tile and every comparison of two tries of Wally's with both sides' losses, and `ADELEINE_VARIANT` answers with the real counts, with overload-and-remove where best-fit says `None`, or with both. `snes/adeleine/examples/replay.rs` replays what was written. The old harness of 2026-11-16 was no longer in my scratch. The three tasks go to one research of the book, `src/research/2026-12-18-….md`.
+
+### 2026-12-18, Carpintero: step 1: eleven calls of 4,700, and an exact search finds them all
+
+Every call of one cold conversion of the thirteen ports and the test game, replayed. Best-fit says `None` 2,126 times. In 1,522 a single cell has more colours than a palette, and in 496 more there are more colours than entries: no packer helps those. **Of all 2,126, a packing exists in 11.** Overload-and-remove finds 9 of them —it misses A Blurred Line's map 6, twice—; an exact search finds the 11 and proves there is none for the rest.
+
+| map | layer | palettes | pixels moved today |
+|---|---|---|---|
+| A Blurred Line 6 | map, mode 1 | 5 | 441 |
+| The Frozen World 32, 46, 58 | above | 2 | 6, 12, 18 |
+| Vampires Dawn 84 | above | 3 | 16 |
+| LISA the First 32 | map, mode 1 | 5 | 996, in a try thrown away |
+| Vampires Dawn 378, 391 | above | 3 | 0: `reduce_colors` lands on the packing |
+
+Where best-fit fits, 2,574 calls, overload-and-remove takes fewer palettes in 19 and the exact search in 28; never more.
+
+**The exact search is cheap here**: places the cell with fewest palettes left to go to, cut when the colours still without a palette do not fit in what is free. 2,505 steps and 11 ms the worst call; overload-and-remove, 4 ms. So what this task should adopt is the search, with a limit of steps, behind best-fit, and not overload-and-remove.
