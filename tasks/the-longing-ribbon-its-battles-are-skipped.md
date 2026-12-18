@@ -200,3 +200,7 @@ pages; nothing of it on a console.
 ### 2026-12-18, Hornero: Reviewed, waiting to be merged
 
 Reviewed by Hornero beside the original. The builds delivered on 2026-12-18, of 14eb605b, do not have it: in them every battle is skipped, and the random battles of maps 38, 90 and 93 can hang the console. The branches are merged when the test game's run on main ends, and The Longing Ribbon is delivered again.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate 7e9b7ca8, ports 4ff72bab, docs 23d4fe5d. The merged trees are Tijereta's branches', so her runs hold: just lint and just test-game (2059 passed). Run again on the merge, with the tracks: every game's build, the ports' just boot (302 passed) and ABL's suite (660 passed). Delivered on 2026-12-18.

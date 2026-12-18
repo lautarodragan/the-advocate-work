@@ -112,3 +112,7 @@ Branches `cardon-ib-pictures`: the-advocate 2a095214, the ports df0d3ea7, the do
 ### 2026-12-18, Cardón: main merged once more
 
 `main` moved again while that ran, with Calandria's battle silence: merged, the-advocate 38d5d119, the docs 1b985c11. The merge was clean but the meadow's pages were not what `hub.toml` says, so `tests/hub.py` wrote them again. On that tree only the test game's `release` was built, with the tools of the merge before, and five of its test files run: 235 passed.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate 14eb605b, ports 61d4d20e, docs 06664a2. Cardón's and Aguará's branches changed the same lines and were joined by Hornero, with a test of the two together. Run whole on the joined tree: just lint, every game's build with its tracks, the ports' just boot (298 passed), ABL's suite (660 passed) and just test-game. Delivered on 2026-12-18.
