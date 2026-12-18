@@ -2,9 +2,10 @@
 name: "A ChangePBG after a Teleport keeps the picture"
 description: "The Frozen World's encounters jump to its battle map and then name the backdrop; the console keeps the battle map's picture on those, because a page that jumped no longer knows which map's records to number"
 type: feature
-status: todo
+status: doing
 author: aguara
-agents: [Aguará]
+agents: [Aguará, Cardón]
+assignee: cardon
 links:
   found-in: [what-is-missing-from-the-panoramas]
   relates: [a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left]
@@ -56,3 +57,7 @@ the target's table, and Wally's `named_panoramas`, which today sees one
 map.
 
 ## Log
+
+### 2026-12-18, Cardón: taken with Ib's, which are the same
+
+Ib's 160 [`panorama-not-changed`](ib-its-panorama-changes-keep-the-map-s-picture.md) are this task's case: `EraseScreen`, `Teleport`, `ChangePBG`, `ShowScreen`. So both go in one change, the-advocate's branch `cardon-ib-pictures`. Over the data of every port, a `ChangePBG` after a jump is in two games: Ib's 160 and The Frozen World's 126, all in pages —no common event's, no parallel page's—, all after a `Teleport` to a constant map, and every one where the page is there for certain.
