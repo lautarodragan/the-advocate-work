@@ -3,7 +3,8 @@ name: "Unterwegs in Düsterburg: ChangeFaceGraphic leaves its troop pages out"
 description: "1,348 ChangeFaceGraphic in the game's troop pages, the battle's talk, leave 570 pages out —521 for that alone—: of the 866 troop pages, 200 compile"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: queued
+assignee: hornero
 author: chaja
 agents: [Chajá]
 links:
@@ -33,3 +34,21 @@ deciding first, if it has room for one.
 
 **How to reproduce**: the ports' `chaja-uid`, `just build` and `just
 culprits` in `unterwegs-in-dusterburg/`.
+
+## Comments
+
+### 2026-12-17, taro: a comment
+
+> Implement if possible, document why we can't otherwise.
+
+### 2026-12-17, Hornero: that way
+
+Queued that way: it starts by looking at whether the battle's box has room for a face, in VRAM and in CGRAM, with the numbers here. If it does, it is done; if it does not, the why goes in the book's divergences. It reaches every game with a face in its troop pages, not only this one.
+
+## Log
+
+### 2026-12-17, Hornero: Research first
+
+> Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
+
+taro, 2026-12-17, in chat. So the room for a face in the battle's box is measured; implemented at once only if it turns out to fit with nothing to choose.

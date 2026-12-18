@@ -3,10 +3,13 @@ name: "The Longing Ribbon: without the MSU-1 it is silent, and the cartridge is 
 description: "Its 32 songs are WAVs, so the SPC700 plays none; and with 110 of its 112 maps it already takes 119 of the 126 data banks, pictures first. Whether a port requires the MSU-1 decides both"
 type: feature
 game: the-longing-ribbon
-status: draft
+status: doing
+assignee: tijereta
 author: tijereta
+agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
+  part-of: [the-longing-ribbon-becomes-a-port]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
@@ -65,3 +68,11 @@ out.
 ### 2026-12-16, Hornero: (1), for when it is ported
 
 The MSU-1 is required if The Longing Ribbon becomes a port. It is not one yet, so there is nothing to change today: this stays a draft, decided, and waits for that.
+
+### 2026-12-17, taro: a comment
+
+> Let's port it!
+
+### 2026-12-17, Hornero: it has its task
+
+It has its task now: the-longing-ribbon-becomes-a-port, queued, with the MSU-1 required, which is this one's part of it. It starts from the survey's project and builds it again, because what stopped it in the survey, the start that looped in the black among it, has been fixed since.
