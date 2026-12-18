@@ -2,10 +2,10 @@
 name: "Variables a pointer reaches can be named in the project file"
 description: "Since V[V[n]] compiles, a variable that only pointers reach has no slot: what is written is lost, and a read gives 0. A game's advocate.toml should be able to name the ranges to keep, and advocate should find the likely ones with a bounded pass over every command and suggest them"
 type: feature
-status: doing
+status: testing
 author: taro
 agents: [Hornero, Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   relates: [controlvars-into-the-variable-another-one-points-to, the-longing-ribbon-its-battles-are-skipped]
 ---
@@ -109,3 +109,8 @@ without that every reach started at 1.
 In the test game, `variables-kept`: without the key, the warning names the
 two variables and the case reads 0 and 0; with it, 77 and -2, after a save
 and a reset too.
+
+### 2026-12-18, Tijereta: to testing
+
+With the battles' branch, verified there. To install when merging:
+`advocate`.

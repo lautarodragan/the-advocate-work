@@ -3,10 +3,10 @@ name: "The Longing Ribbon: its battles are skipped"
 description: "Every fight is common event 6, which does not compile: it names two events most maps do not have, calls each fighter's pages by a variable, and points to nine variables without a slot. The call is skipped, and each battle counts as won"
 type: feature
 game: the-longing-ribbon
-status: doing
+status: testing
 author: tijereta
 agents: [Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
   relates: [controlvars-into-the-variable-another-one-points-to, variables-a-pointer-reaches-can-be-named-in-the-project-file]
@@ -172,3 +172,27 @@ is in.
 
 Drafts: the colour codes inside a name, and what a page names past a branch
 that jumped.
+
+### 2026-12-18, Tijereta: verified; to testing
+
+Branches `tijereta-battles`: the-advocate `1cdec818`, the ports `35a2d7e4`,
+the book's too; `main` merged in each. Green with the branch's tools: `just
+test`, `just lint`, the crates `events`, `convert` and `bytecode`, the whole
+test game with FluidR3 (2059 passed, 7 skipped, 1 xfailed), the ports'
+`just build`, `just boot` (302) and ABL's `just tests` (660 passed, 2
+skipped).
+
+The other games, against `main` at `14eb605b`, map bytecode by map bytecode:
+nine of twelve are the same; Zounds loses an `EraseEvent` on map 19 after a
+call that jumps, which does nothing there in RM2k either; The Way and
+Vampires Dawn get other indices, with the bodies that what they paste calls
+—Vampires Dawn's maps, 5 KB less—. The pages that compile now are all The
+Longing Ribbon's: map 20 event 13 page 2, 23 event 1 page 2, 104 event 48,
+and every page that fights.
+
+To install when merging: `advocate`. A game of The Longing Ribbon saved with
+the cartridge before does not load well in this one: nine variables more
+shift the slots.
+
+Not seen: the fights but the first, map 90's and map 64's; map 23 and 104's
+pages; nothing of it on a console.
