@@ -58,3 +58,7 @@ captures before and after for taro. The two of Adeleine are measured alone
 and together, since a better packing leaves fewer calls to reduce. They go
 after `desert-nightmare-the-dream-keeps-its-first-light`, which is small, and
 before the rest of the queue.
+
+### 2026-12-18, Carpintero: the instruments, before the dump
+
+Two instruments on branch `carpintero-colours` of the-advocate, from `d7fe4e21` and off unless their variables are set: `ADELEINE_TRACE` writes down every request of `reduce_colors` with the real pixels of each tile and every comparison of two tries of Wally's with both sides' losses, and `ADELEINE_VARIANT` answers with the real counts, with overload-and-remove where best-fit says `None`, or with both. `snes/adeleine/examples/replay.rs` replays what was written. The old harness of 2026-11-16 was no longer in my scratch. The three tasks go to one research of the book, `src/research/2026-12-18-….md`.
