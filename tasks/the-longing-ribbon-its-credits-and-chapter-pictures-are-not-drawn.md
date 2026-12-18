@@ -1,6 +1,6 @@
 ---
 name: "The Longing Ribbon: the intro's title and credits, and other pictures, are not drawn"
-description: "On 24 maps the sprite bank or its palettes have no room for the map's pictures: the intro loses the game's name and its credits over the road, map 12 the cliffs, map 96 the last boss"
+description: "On twenty-odd maps the sprite bank or its palettes have no room for the map's pictures: the intro loses the game's name and its credits over the road, map 12 the cliffs, map 96 the last boss"
 type: feature
 game: the-longing-ribbon
 status: draft
@@ -20,7 +20,8 @@ Found by Tijereta on 2026-12-18, playing the port at the-advocate
 * **The credits' road, map 1**: the original writes "The Longing Ribbon"
   growing over a white screen and the house behind it, and then four cards,
   Gibmaker's and the names, over the road. In the cartridge the house comes
-  up, with nothing written, and the road goes by empty. `Title` is 422x42
+  up dark over black instead of light over cream —it is a veil, at half,
+  `picture-as-veil`—, with nothing written, and the road goes by empty. `Title` is 422x42
   and is zoomed from 25 % to 87 %; `Credits1` 243x108.
 * **The crashed car, map 17**: the smoke over it, and two patches of
   road and forest.
