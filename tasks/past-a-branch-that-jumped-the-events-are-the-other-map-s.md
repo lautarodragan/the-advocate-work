@@ -78,3 +78,9 @@ game, and is not of this task. In an `else` the page is surely on its own
 map, and that half is only a matter of going back to it; past the end of the
 branch it may be on either, and what the console does there has to be
 chosen.
+
+The balcony door of The Longing Ribbon may not need any of it: its page does
+`MemorizeLocation [1, 2, 3]` before it leaves and recalls the same three, so
+where it comes back is known, if `note_constant` noted the map a
+`MemorizeLocation` puts in its variable. Played on the cartridge, the door
+does nothing.
