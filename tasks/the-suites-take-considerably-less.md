@@ -8,6 +8,7 @@ agents: [Hornero, Carpintero]
 assignee: carpintero
 links:
   relates: [bsnes-draws-every-frame-of-the-suites, processes-does-not-follow-the-suites-running, the-suites-keep-every-console-they-opened]
+  found: [a-start-shared-as-a-savestate, bsnes-built-with-a-profile-and-loading-once, the-longing-ribbon-s-cold-build-is-a-picture-on-one-core, which-suites-a-change-needs-while-working]
 ---
 
 taro, 2026-12-18:
