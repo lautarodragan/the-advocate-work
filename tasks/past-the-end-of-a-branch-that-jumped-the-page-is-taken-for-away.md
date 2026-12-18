@@ -1,0 +1,77 @@
+---
+name: "Past the end of a branch that jumped, the page is taken for away"
+description: "Where a page may have jumped or not, the compiler takes the map it jumped to. In the two pages of the thirteen games where it matters, it had not: four monsters of The Frozen World never land a blow, and nobody turns in a scene of A Blurred Line"
+type: bug
+status: draft
+author: cardon
+agents: [Cardón]
+links:
+  found-in: [past-a-branch-that-jumped-the-events-are-the-other-map-s]
+---
+
+Found by Cardón on 2026-12-18, measuring what was left of
+[`past-a-branch-that-jumped-the-events-are-the-other-map-s`](past-a-branch-that-jumped-the-events-are-the-other-map-s.md),
+at the-advocate `cardon-jumped`.
+
+**What was seen.** Since that task each command knows every map it can be
+reached on. Where there is more than one —past the end of a branch that
+jumped—, it is still compiled for the last map jumped to. Over the maps'
+pages of the thirteen games that run in the foreground, two have a command
+that names something of a map there:
+
+* **The Frozen World, map 1, event 7, page 6**, the monsters' turn: 1801
+  commands, one branch per monster on variable 37, one after another. The one
+  of 32 has in one of its arms a `Teleport` to map 133, a scene of the story. The
+  ones below, of **36 —the Vengeful Gargoyle—, 37, 38 and 41**, are taken for map
+  133's: their attacks are `CallEvent`s of map 1's events 30, 31 and 48, which
+  133 does not have, and **a call to an event that is not there is skipped
+  without a word in the log**; and the `MoveEvent`s and `FlashSprite`s go to
+  133's events 2, 3 and 5, by their place in its table.
+* **A Blurred Line, map 118, event 10**: the scene with Radin ends in a
+  `Teleport` to 108, and the one below it, Pierson's, of another switch, has
+  seven `MoveEvent`s of events 7, 8 and 9 that go to whoever 108 has at those
+  ids.
+
+In both, whoever gets to those commands **did not jump**: the branches are of
+different conditions, and one that jumped leaves the rest of the page with
+nothing to do. No page was found where it is the other way round.
+
+No page of any game names an event past a `Label` that is reached on two maps.
+
+**Not counted**: the calls whose body may jump or not, which leave the page
+where it was. There are 82 such pages in The Frozen World —the hits of a
+fight, whose body jumps when it is won—, 9 in The Longing Ribbon, and one in A
+Blurred Line, in Sunset Over Imdahl and in Zounds; they are right unless it
+jumped. Zounds' map 20, event 2, goes on to an `EraseEvent`, which RM2k does
+not do after a jump.
+
+**What RM2k does**: nothing has to be chosen there; `Game_Map::GetEvent` looks
+on the map that is loaded when the command runs, and "this event" is nobody if
+the frame went through a jump (`Game_Interpreter_Map::OnMapChange`).
+
+**The ways**:
+
+1. Keep it. The two pages are played wrong.
+2. Leave the page out. It is the turn of every monster of the game from 12 to
+   41, and the whole of Pierson's scene: no.
+3. **Where the page may still be on its own map, take it for that one.** One
+   condition in `Whereabouts::at` (`rm2k/rules/src/whereabouts.rs`), no bytes,
+   no opcode. Right in the two pages. Wrong only for a page that jumps in a
+   branch and, past it, names the other map's events, which none does.
+4. Ask the console: an opcode that compares the map loaded with a map's index,
+   and each such command compiled twice, once for each map. Exact for the
+   events' ids. An entry in the dispatch table and some 20 bytes of 65816,
+   not measured, and 8 bytes plus the second copy for each command, 44 of them
+   in the two pages. "This event" needs one thing more, whether the frame
+   jumped.
+
+**Recommended: 3**, which is small and plainly right by what the games have,
+with a test of a page of two branches one after another, each with its own
+condition. 4, the day a game has a page where 3 is wrong; the log names them.
+And in either, the skipped `CallEvent` has to say so.
+
+## Log
+
+### 2026-12-18, Cardón: Found, and left as a draft
+
+Not implemented: the assignment was to measure this half.

@@ -9,6 +9,7 @@ assignee: cardon
 links:
   found-in: [the-longing-ribbon-its-battles-are-skipped]
   relates: [a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left]
+  found: [past-the-end-of-a-branch-that-jumped-the-page-is-taken-for-away]
 ---
 
 Found by Tijereta on 2026-12-18, reading El Dorado's pages, at the-advocate
