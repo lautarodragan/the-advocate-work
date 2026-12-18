@@ -6,6 +6,7 @@ status: draft
 author: huron
 links:
   found-in: [how-much-of-a-test-is-the-emulator-drawing]
+  relates: [the-suites-take-considerably-less]
 ---
 
 Left by Chajá on 2026-11-22 in
