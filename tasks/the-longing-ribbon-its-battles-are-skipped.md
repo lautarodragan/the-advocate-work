@@ -1,0 +1,76 @@
+---
+name: "The Longing Ribbon: its battles are skipped"
+description: "Every fight is common event 6, which does not compile: it names two events most maps do not have, calls each fighter's pages by a variable, and points to nine variables without a slot. The call is skipped, and each battle counts as won"
+type: feature
+game: the-longing-ribbon
+status: draft
+author: tijereta
+agents: [Tijereta]
+links:
+  found-in: [the-longing-ribbon-becomes-a-port]
+  relates: [controlvars-into-the-variable-another-one-points-to, variables-a-pointer-reaches-can-be-named-in-the-project-file]
+---
+
+Found by Tijereta on 2026-12-17, playing the port at the-advocate
+`f87f0f63` (branch `tijereta-ribbon-port`).
+
+**What is seen**: the chest of map 32 starts the first battle, against the
+dream thing. In the original Jeannine and the thing flash, her bars come up,
+and a menu offers Attack, the second attack and Heal. In the cartridge the
+thing says "You won't be rid of me that easily." and the next scene starts:
+she wakes up in the west suite. So it is with every fight of the game: the
+story goes on as if each had been won, and nobody can die.
+
+The original is in
+`/shared/captures/2026-12-17-the-longing-ribbon/`, beside the cartridge.
+
+**Why.** All the fights are one common event, 6, "BigImpressiveBattle",
+called 52 times by 48 pages on 32 maps. Three things stand between it and the
+console, and **all three are needed**: with only the first, the battle would
+run with its pointers off.
+
+1. **It names events its map does not have.** It ends with two blocks of the
+   piano's and the last battle's: `ChangeEventLocation` and `MoveEvent` of
+   events 22 and 23, and 3 and 4. On a map without them the command is
+   `cannot()`, the body does not compile, and the call is skipped
+   ("common event 6 does not compile here", 44 times in
+   `degradations.json`). In RM2k `GetCharacter` finds nobody and the command
+   does nothing —`CommandChangeEventLocation` and `CommandMoveEvent` in
+   easyrpg's `game_interpreter.cpp`—. The same stops the last five pages of
+   the game's maps, on 20, 23, 42, 104 and 106. Common events 7, 8, 9 and 10,
+   the bars and the cursors, stop on it too, on the maps where they are
+   called.
+2. **`CallEvent` by a variable** (type 2, `CallEvent 2 16 15`: the event in
+   `V[16]`, its page in `V[15]`): 15 calls in common event 6 and two in the
+   mystery scene of map 103, no other port has one. Each fighter is an event
+   whose pages are its moves: page 1 writes where it stands into the table
+   **and advances the pointer**, 2 flashes it, 3 strikes, 5 misses. The
+   compiler skips them ("a call by a variable is skipped"). The console
+   already runs a page of the loaded map from inside another, `OP_CALL_PAGE`
+   by its index in the page table; what is missing is the index of an event
+   and page only known when it runs: a table per map of where each event's
+   pages start, or a search through the page records, and an opcode.
+3. **Variables only pointers reach have no slot.** The fighters' tables are
+   `V[17 + 5 n]`, up to six monsters, and `V[46 + 7 n]`, up to three heroes.
+   Of those fifty, 52 and 59 to 66 are named by no page: 52 is who Jeannine
+   is hitting. What is written there is lost. That is
+   [`variables-a-pointer-reaches-can-be-named-in-the-project-file`](variables-a-pointer-reaches-can-be-named-in-the-project-file.md),
+   and this game's list would be `52, 59-66`.
+
+To measure when it is done: common event 6 and the ones it pastes are copied
+into each page that calls them, 52 times, and the cartridge is full; a body
+that names an absent event is the same on every map that lacks it.
+
+**To reproduce**: in the ports' `tests/`, `go_to_map(32, 10, 5)`, up, and A
+on the chest. `culprits.json` and `degradations.json` beside the ROM.
+
+**Playable as it is**: the game has a "skip this battle" of its own, the
+`readme.txt`'s secret (B, "End Game", "No", three times). With it on the
+original gives what the cartridge gives today.
+
+## Log
+
+### 2026-12-17, Tijereta: Found, and left as a draft
+
+It is the game's own engine, and three pieces of ours, one of them a new
+opcode: not filled on the way, as taro asked of today's queue.
