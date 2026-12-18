@@ -101,3 +101,7 @@ The suites, the space and the captures are in
 which went in the same branch: `aguara-paintings`, `advocate` to install.
 `/shared/captures/2026-12-17-painted-swaps/sunset-60-the-tutorial.png` is
 this map's.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate 79600fe2, ports 389345e7, docs a64509e6. The merged trees are Aguará's branches', so the runs of the report hold. The goldens and the captures looked at by Hornero beside the original: the door, the grass and the tutorial are the original's.

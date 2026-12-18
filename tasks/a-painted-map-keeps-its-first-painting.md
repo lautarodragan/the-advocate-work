@@ -141,3 +141,7 @@ Captures beside the original under EasyRPG:
 
 **To install when merging**: `advocate`. Branches `aguara-paintings` in
 the-advocate, the ports and the docs.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate 79600fe2, ports 389345e7, docs a64509e6. The merged trees are Aguará's branches', so the runs of the report hold. The goldens and the captures looked at by Hornero beside the original: the door, the grass and the tutorial are the original's.
