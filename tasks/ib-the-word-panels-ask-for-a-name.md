@@ -2,11 +2,11 @@
 name: "Ib: the word panels ask for a name"
 description: "Ib asks for a typed word at its \"Fish\" panel, map 139, with RM2k's name screen on a dummy actor and a branch on that actor's name. The branch compiles since 2026-12-18; the screen is researched and waits for taro. The doors of maps 48 and 63 never open it in the original"
 type: feature
-status: draft
+status: todo
 author: cardon
 agents: [Cardón, Calandria]
 game: ib
-assignee: taro
+assignee: hornero
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [hero-name-screen]
@@ -93,6 +93,14 @@ Which one?
    "Player".
 
 I recommend the first.
+
+### 2026-12-18, taro: an answer: (1)
+
+> (1)
+
+### 2026-12-18, taro: a comment
+
+> Related to ib-two-doors-shut-by-code-that-never-runs, right? We should implement this one regardless, and we could optimize de static analysis to make sure we drop the unused page intentionally and not accidentally, but it’s not a high priority, I think…
 
 ## Log
 
