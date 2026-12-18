@@ -174,3 +174,22 @@ twelve letters, as RPG_RT's of 2015, and not the old ones' eleven; cancel
 takes one letter, and not the two the old ones take for counting in letters
 of two bytes; what is behind the windows is black, as on our other screens,
 and not the System's colour.
+
+### 2026-12-18, Calandria: what was run
+
+With the tools of `60e5dc3d`: `just lint`; `just test`; the crate tests of
+`rm2k-snes-events`, `rm2k-snes-mapdata` and `rm2k-snes-bytecode`; `just
+test-game`, 2,061 passed; the thirteen ports built, Ib, Dooms 2, Sunset Over
+Imdahl and The Longing Ribbon booted; A Blurred Line's suite, 660 passed.
+
+`advocate compare`, each cartridge against the one of `bcf3e762` and the same
+ports: ten are equal. Ib, Sunset Over Imdahl and The Longing Ribbon change,
+the three whose game renames someone, by 31 bytes less of bank 0 and what
+moves behind them.
+
+Branches: `calandria-names` in the-advocate, the-advocate-docs and, with
+nothing in it, the ports; `calandria-ib-doors` in the ports, apart.
+
+Left to Hornero: the state, since the branch is done and the screen waits
+for taro's answer above. When the screen is done, `typed_actors` in the
+event compiler goes.
