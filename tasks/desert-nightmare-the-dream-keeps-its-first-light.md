@@ -48,3 +48,7 @@ console `go_to_map(34, 10, 8)` and A through the boxes.
 ### 2026-12-18, Hornero: Promoted, and queued
 
 Promoted by Hornero: seen beside the original, with a fix that follows the one just merged. It goes towards RM2k with nothing to choose.
+
+### 2026-12-18, Hornero: It goes in
+
+Taken by Hornero, with the judgement taro left on 2026-12-17 for what is ours to decide: Aguará stopped at the colours the dark painting loses, 0.026 of 31 on average, against 0.95 and 1.27 gained in the two lights, which are the scene. Looked at beside the original. Aguará finishes it: the goldens and the suites.

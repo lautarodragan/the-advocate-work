@@ -3,10 +3,10 @@ name: "Wally compares a rescue's losses by kind, not by what is lost"
 description: "When Wally tries a map again to fit its pictures, it takes the try if it loses nothing the map did not, and tells by the notes' kind alone: a palette lent for one event and then for another read as the same loss"
 type: research
 game: advocate
-status: queued
+status: doing
 author: hornero
-agents: [Hornero]
-assignee: hornero
+agents: [Hornero, Carpintero]
+assignee: carpintero
 links:
   relates: [posed-event-takes-a-merge-the-map-already-made, the-cases-an-outside-audit-found-in-the-converter]
 ---

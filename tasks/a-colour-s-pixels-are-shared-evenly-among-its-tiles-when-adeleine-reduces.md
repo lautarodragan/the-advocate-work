@@ -3,10 +3,10 @@ name: "A colour's pixels are shared evenly among its tiles when Adeleine reduces
 description: "reduce_colors gets each colour's pixels over the whole picture and splits them evenly among the tiles that have it: 63 in one tile and 1 in another count as 32 and 32, so the grouping weighs a tile by what it does not have. Its callers know the real counts"
 type: research
 game: advocate
-status: queued
+status: doing
 author: hornero
-agents: [Hornero]
-assignee: hornero
+agents: [Hornero, Carpintero]
+assignee: carpintero
 links:
   relates: [adeleine-s-grouping-settles-on-its-first-start, overload-and-remove-for-try-pack, the-cases-an-outside-audit-found-in-the-converter]
 ---
