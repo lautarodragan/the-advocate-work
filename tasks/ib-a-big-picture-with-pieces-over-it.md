@@ -2,10 +2,10 @@
 name: "Ib: a big picture with pieces over it, for Ib's and Garry's menu"
 description: "Ib's and Garry's menu is a screen-wide backdrop with a rose and up to four items over it, each a picture of its own; the console's background layer holds one picture, so cancel is an invisible pause. Measured: it fits whole, if the pieces can go up in the backdrop's own layer"
 type: feature
-status: doing
+status: testing
 author: cardon
 agents: [Cardón, Tijereta]
-assignee: tijereta
+assignee: taro
 game: ib
 links:
   found-in: [ib-its-menu-is-pictures-and-is-not-drawn]
@@ -27,6 +27,11 @@ Left, the original. Middle, what the console would show, put together by
 hand from the converter's own conversions: **no ROM draws it yet**. Right,
 the same with the items at their own size, which run over the frame: not
 proposed.
+
+**As it is drawn since 2026-12-18**, the original under Wine at the left and
+the ROM at the right:
+
+![Ib's and Garry's menus, the original and the console](images/ib-a-big-picture-with-pieces-over-it/original-and-console.png)
 
 **Why not a part of it now**: the backdrop and the portrait alone fit with
 what exists, and say "Item" over an empty list. That reads as carrying
@@ -92,3 +97,35 @@ Everything above was measured today; nothing of it was built.
 It waits for an agent, and goes before the rest of the queue. Calandria is in
 the event compiler for Ib's word panels and holds opcodes 0x6B and 0x6C, so
 this one's is the next free after what she merges.
+
+### 2026-12-18, Tijereta: B shows Ib's and Garry's menus, with what each holds
+
+Built as option 1. Branches `tijereta-pieces` in the three repos.
+
+**The rule** (`rm2k-snes/convert/src/pieces.rs`) takes an automatic or parallel common event whose big pictures are not shown today, with one opaque backdrop under the lowest number and the rest still over it, and nothing in the game that moves one or erases one while the backdrop stays. What I decided, with why:
+
+* **In the backdrop goes what is shown right after it**, with nothing in between and alone under its number, and not simply "a number with a single picture": an item shown by a branch would be drawn always.
+* **The cells of a number are the same for all its pieces**, with the backdrop's part in them, so one takes the place of another and leaves nothing of it.
+* **Only the pieces that would share cells move to the grid, and only along the side it takes**: the four items, two or three pixels down or up. The rose stays.
+* **Only what is not shown today**: an event whose small pictures go in the sprites, or whose backdrop goes up alone with its seven palettes, stays as it was.
+* **What is lost, by Lab and not by luma**. With two palettes luma made Garry's chin light blue and the stems of both roses grey, which was not in what the research showed taro; by Lab both keep their colour, and it is better than the composition there too. It is asked for by the pieces alone: [`big-pictures-lose-colours-by-luma`](big-pictures-lose-colours-by-luma.md) is the rest. So there was nothing to ask taro.
+
+**Measured on Ib**: 662 tiles at most with Ib and 701 with Garry, under the 752 of the research, whose worst of each was not one menu's. Four black frames as it opens, the same on both cores, and the first lit one has every piece. The pieces take 127,032 bytes of ROM; with the two backdrops, Ib goes from 47 free data banks to 45.
+
+**Which ports it catches**: counted in every converter's log, Ib's common events 8 and 12 and no other. The only other port with a common event in that state is The Way, its 135, 22 big pictures under 3 numbers: it shows none itself, the common events it calls do, some placed by variables, so the rule refuses it and it stays as it was.
+
+**Two things it does not do**, said in the book: if another big picture covers the backdrop and goes, it comes back without its pieces; and a piece shown in a later tick than its backdrop blacks the rest of that frame. Ib does neither.
+
+Captures: `/shared/captures/2026-12-18-ib-and-garry-menu/`, the original under Wine beside the console, five sets of items.
+
+### 2026-12-18, Tijereta: what was run, and what to install
+
+Branches `tijereta-pieces`: the-advocate c9ddfe1c, the ports 18b56f38, the docs d68307f, each with its `main` of the day in it.
+
+`just lint`, clean; `just test`, exit 0; the six crates touched, 664 passed; the test game whole with FluidR3, 2,065 passed, 7 skipped, 1 xfailed and 4 red: two, the satchel's own goldens, taken before the colours went by Lab, and two, the debug screen's lists of switches and variables, which go on past the last one named now that the satchel's are further on. The five goldens that were there looked at and changed, and `test_pieces.py`, `test_debug_screen.py` and `test_hub.py` run again, 235 passed; not the whole suite again. The new case seen red with the tools of 2a757517, on both cores. The thirteen games built; the ports' `just boot`, 305 passed; ABL's `just tests`, 660 passed, 2 skipped.
+
+`advocate compare` with the build of 2a757517: **the thirteen differ**. In twelve, by the opcode's two bytes in the dispatch, which shift the code after them, and the build's id, which the debug screen draws; their converter's data, music and losses are otherwise the same. Ib, by its menus: 78 `picture-not-shown` fewer and none new.
+
+Not checked: the menus on the console itself, nor in Mednafen.
+
+**To install when merging**: `advocate`.
