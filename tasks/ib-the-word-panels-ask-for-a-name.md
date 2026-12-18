@@ -1,6 +1,6 @@
 ---
 name: "Ib: the word panels ask for a name"
-description: "Two of Ib's locked doors are opened by typing a word into a panel, which the game does with EnterHeroName on a dummy actor and a branch on that actor's name: neither compiles, so both pages are out and both doors stay shut"
+description: "Ib asks for a typed word at its \"Fish\" panel, map 139, with RM2k's name screen on a dummy actor and a branch on that actor's name. The branch compiles since 2026-12-18; the screen is researched and waits for taro. The doors of maps 48 and 63 never open it in the original"
 type: feature
 status: doing
 author: cardon
@@ -11,6 +11,7 @@ links:
   found-in: [ib-what-it-takes-to-port]
   relates: [hero-name-screen]
   duplicated-by: [hero-name-screen]
+  found: [ib-two-doors-shut-by-code-that-never-runs, a-jump-into-a-body-that-is-not-its-blocks-last, dooms-2-starts-without-its-opening]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for
@@ -60,6 +61,36 @@ It was also step 6 of `cheaper-windows`, whose earlier steps the design
 leaned on. They are not done, so this starts by saying which of them it
 really needs.
 
+### 2026-12-18, Calandria: a question for taro
+
+RM2k's name screen turned out cheaper than we thought in October, and it
+needs none of the cheaper windows. It is opened in two places of the
+thirteen ports: Ib's "Fish" panel on map 139 and Doom's Day 2's opening,
+where it asks for the player's name. Neither shows a face. Ib's two doors
+need no screen at all, and have a task of their own.
+
+![On RM2k, and the two ways of drawing it](images/ib-the-word-panels-ask-for-a-name/name-screen.png)
+
+With the test game's graphics; with Ib's and Doom's Day 2's, in
+`/shared/captures/2026-12-18-ib-name-screen/sheet.png`. Which one?
+
+1. **The whole screen, letters only**: RM2k's three windows, at RM2k's size,
+   with capitals, small letters, digits and the space. The face's window
+   stays empty and there is no symbols page; either can be added later
+   without redoing anything. Four steps, some 4 KB of data and 2 KB of code,
+   only in the games that use it.
+2. **The whole screen, with the symbols and the face**: the same, two steps
+   more, and 2.5 KB for each face. Nothing in the thirteen ports would use
+   either.
+3. **A keyboard in the message window**: no screen to open, 4 KB less, but
+   it looks like nothing of RM2k's, shows half of the letters at a time, and
+   its cursor is more work than the screen's.
+4. **No screen**: Ib's panel would ask with a choice, edited in its data, as
+   the game itself does on map 63; Doom's Day 2 would call the player
+   "Player".
+
+I recommend the first.
+
 ## Log
 
 ### 2026-12-15, hornero: Left as a draft
@@ -71,3 +102,75 @@ Left as a draft by Hornero: big work that only pays if Ib is ported (a name entr
 > Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
 
 taro, 2026-12-17, in chat. So the screen's design is brought up to date, with its costs and what it needs of cheaper-windows, before any of it is written. The branch on an actor's name is mechanical and can go in.
+
+### 2026-12-18, Calandria: the branch on a name, and a third panel
+
+From the-advocate `bcf3e762`, ports `ddc61b14`, docs `c205913`.
+
+**Ib has three panels, not two.** Map 139, event 8 —"There's a panel for
+entering a word..."— opens the name screen on actor 4 and asks for "Fish",
+"fish" and "FISH", one after the other: the right word turns on switch 663,
+half of the painting "Three Crows and Five Fish". Over the thirteen ports'
+`data/`, `EnterHeroName` is those three and Dooms 2's one, and the branch on
+a name is Ib's five, all of them on what was just typed.
+
+**What RPG_RT compares**: easyrpg's `actor->GetName() == com.string`, and
+the three spellings of map 139 are the game's author saying the original
+tells cases apart.
+
+**What the runtime has of a name**: none. Since 2026-10-15 every name an
+actor can have is known when building —the database's and the literals of
+`ChangeHeroName`—, and the cartridge keeps a byte per renamed actor, which
+of them it carries (`ACTOR_NAME`, `runtime/actor_names.s`). So the strings
+are compared by the converter, and the ROM compares numbers: no new opcode,
+`OP_IF_ACTOR` with RM2k's own sub 1.
+
+### 2026-12-18, Calandria: the branch compiles, and what Ib's pages do
+
+`60e5dc3d` in the-advocate, branch `calandria-names`: the branch on a name,
+its test game case `branch-on-a-name` —thirteen questions, variables 2600 to
+2612, switch 2360— and the crate tests. Seen red with each of the two
+comparisons always saying yes, and without the second one. The opcodes 0x6B
+and 0x6C were not needed.
+
+**Ib's pages do what they did: they are out whole**, the three panels say
+nothing and nothing opens itself. `EnterHeroName` stops each page, and the
+branch on the typed name stops too, on purpose: a page that branches on the
+name of an actor some `EnterHeroName` names does not compile, wherever it
+is, because with the screen not done the answer would be "no" for ever.
+`just culprits` names both commands on maps 48 and 63. To see what is behind
+them, a build with each `EnterHeroName` changed for a `ChangeHeroName` with
+the right word: maps 48 and 63 compile whole.
+
+**Map 139's does not, even so**: it jumps into a body that is not its
+block's last —
+[`a-jump-into-a-body-that-is-not-its-blocks-last`](a-jump-into-a-body-that-is-not-its-blocks-last.md)—.
+
+**And maps 48 and 63 never open the screen in the original**: it is behind a
+question that is always no —
+[`ib-two-doors-shut-by-code-that-never-runs`](ib-two-doors-shut-by-code-that-never-runs.md)—.
+So the description above is half right: of the three panels only map 139's
+asks for a word.
+
+In the original, under Wine, with Ib's own `RPG_RT.exe`: `Abyss` is "Abyss",
+`abyss` is not.
+
+### 2026-12-18, Calandria: the name screen, researched
+
+In the book, [The name screen](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-18-the-name-screen.html):
+what RM2k's is, measured on three of its runtimes, who uses it, what it
+costs, the versions and the steps. The captures of the original and the
+mockups for Ib and for Doom's Day 2 are in
+`/shared/captures/2026-12-18-ib-name-screen/`; `sheet.png` has them side by
+side. Ib's are not here nor in the book, which are public: its manual asks
+not to reprint its material.
+
+It needs none of `cheaper-windows`' steps, and RM2k's three windows take
+256x224 exactly.
+
+Decided here, all of it changeable: the layout of the keys is Ib's and
+EasyRPG's, capitals beside small letters, since each runtime has its own;
+twelve letters, as RPG_RT's of 2015, and not the old ones' eleven; cancel
+takes one letter, and not the two the old ones take for counting in letters
+of two bytes; what is behind the windows is black, as on our other screens,
+and not the System's colour.
