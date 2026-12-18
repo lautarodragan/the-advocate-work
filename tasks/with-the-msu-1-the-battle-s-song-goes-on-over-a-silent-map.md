@@ -125,3 +125,7 @@ with the MSU-1 and a map whose own song is `(OFF)` are read, not run.
 
 **When merging**: `just install advocate` and the games built again, for the
 runtime; no opcode, no RAM, no new song.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate d7fe4e21, docs 32570072. Run whole on the merged tree, with The Longing Ribbon in: just lint, every game's build with its tracks, the ports' just boot (296 passed), ABL's suite (660 passed) and just test-game (2043 passed).
