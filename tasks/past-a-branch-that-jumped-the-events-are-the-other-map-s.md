@@ -89,3 +89,19 @@ does nothing.
 ### 2026-12-18, Hornero: Promoted, and taken, in two halves
 
 Promoted by Hornero: counted in seven games, with the pages, and the wrong event moves. By taro's rule for the queue, the mechanical half is implemented: in an else, or any arm the jump is not in, the page is on its own map. Past the end of the branch, where it may be on either, is measured and written, not implemented. By Cardón, who wrote Landed.
+
+### 2026-12-18, Cardón: The ways through a page are followed
+
+Branches `cardon-jumped` of the-advocate and the ports, from
+`tijereta-battles`. `Landed` is gone: what it knew, and more, is in
+`rm2k_rules::whereabouts`, which follows every way through a page —the arms of
+each block, the loops, the labels, what ends it— and says on which maps each
+command is reached. The compiler, the route graphics' table (`landings.rs`),
+the panoramas' list (`landed.rs`) and Wally's ask the same one.
+
+Where there is one map, its events, "this event", panoramas, pictures, blocks,
+ChipSet variants, calls and refreshes are that map's. Where there is more than
+one, what was done is kept. `MemorizeLocation` notes the map it is on, which is
+the balcony door. The skipped `MoveEvent` and `FlashSprite` say which of the
+cases it is. Unit tests seen red on the base; two cases in the test game's
+workshop, `else-of-a-jump` and `back-from-a-jump`.
