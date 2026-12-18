@@ -77,3 +77,35 @@ to add. Only what is written through a pointer counts.
 
 By hand, over the dumps: The Way reads through `V[500]`; The Longing Ribbon
 and Seraphic Blue are the two that write lists.
+
+### 2026-12-18, Tijereta: what it suggests, measured
+
+`kept_variables` takes numbers and stretches, `[52, "59-66"]`; each gets a
+slot, in far RAM and in the save, and a wide variable inside a stretch stays
+wide. With the key in the project file, an empty list too, the build does
+not warn again: `degradations.json` goes on saying `variables-not-kept` while
+something in reach has no slot.
+
+| game | pointers written through | reach | not kept | suggestion |
+|---|---|---|---|---|
+| The Longing Ribbon | 13, 15, 16, 76 | 1-111 | 9 | `"52-66"`: 52 and 59 to 66, the nine found by hand; the rest have their slot |
+| The Way | 500 | 481-1200 | 615 | `"481-1200"`, a counter with no top; by hand it reaches 498, and all it finds is 0 |
+| Seraphic Blue | 2771, 2907, 4814, 4976, 4977, 4979, 4980, 5000 | 1-5000 | 2,691 | `"19-4991"`, 5,382 bytes |
+
+No other port writes through a pointer. The Longing Ribbon's project names
+its nine, 18 bytes; The Way's, `[]` with why. Seraphic Blue's was measured on
+its dump, without touching its branch: three of its pointers are bounded,
+2907 (2479-2488), 4814 (4810-4813) and 5000 from 2510, and the others are
+counters from 0, so as it stands the suggestion is nearly everything, and
+5,382 bytes is more than the far RAM any port has free today. Its port would
+have to name its lists by reading its common events. The pass takes two and
+a half seconds on its 400,000 commands in a debug build, 70 ms on The Longing
+Ribbon's.
+
+Not followed: a value itself written through a pointer and then read by its
+number. And a variable some command sets is taken as set before it is used;
+without that every reach started at 1.
+
+In the test game, `variables-kept`: without the key, the warning names the
+two variables and the case reads 0 and 0; with it, 77 and -2, after a save
+and a reset too.

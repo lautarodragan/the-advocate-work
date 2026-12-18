@@ -127,3 +127,45 @@ still was no battle. Two more things, both fixed on the branch:
 The original, played under Wine from the chest with 61 HP and 40 MP: the
 thing speaks, both flash, the menu comes up with Attack, Not Learned and
 Heal; A attacks, and the thing strikes back.
+
+### 2026-12-18, Tijereta: the battle is fought: the call by a variable, and what it costs
+
+**The call.** Three ways to find the page of an event and a number only the
+variables know, over the 32 maps that fight, 48 pages and 52 calls of
+common event 6, fifteen calls in each:
+
+* the ids by index with each call, as `OP_EVENT_AT` carries them: 153 KB;
+* a table per map, two bytes an event, with the calls: 7.2 KB, and a pointer
+  to it in the map's record;
+* **the ids as runs of consecutive ones with each call: 8.3 KB**, no table
+  and nothing in the record. 25 of the 32 maps are one run, the worst three.
+
+The third went in: `OP_CALL_BY`, 0x6A, some seventy lines in `FAR4` and 43
+bytes of bank 0, nothing of bank 1. The runs give the event's index and the
+console walks the page table to its first row, a word per page, thirty-odd
+cycles each. Which pages a call can reach is not known at build time and
+does not have to be: each is in the map's table already.
+
+**What the battle costs.** Pasted, common event 6 is in every page that
+calls it, and calls common event 4, the tables, as one shared body. The
+game's bytecode, compressed and raw together, goes from 1,048 KB, with no
+battle, to 476 KB with them all: until now 4 was pasted too wherever something
+compiled with it. The cartridge keeps no free bank, 14 KB of gaps against 5,
+and the `.msu` is half a megabyte smaller. One copy of 6 itself is
+[`identical-copies-of-a-common-event-are-stored-in-every-map`](identical-copies-of-a-common-event-are-stored-in-every-map.md)'s
+question, and no longer a pressing one here: the recommendation is to leave
+it there.
+
+**Seen**, beside RPG_RT under Wine, in
+`/shared/captures/2026-12-18-the-longing-ribbon-battle/`: the first battle
+from the chest, won —on to map 35— and lost —Game Over—; the random one of
+map 90, which hung; and the long talk of map 20, event 13, which had been
+left out whole and goes through five maps and a fight.
+
+**That talk brought one more fix.** It calls a page that jumps, and goes on
+naming events: in RM2k the caller is on the other side too. The compiler now
+follows a call that certainly jumps (`leads_to`), to the end of the branch it
+is in.
+
+Drafts: the colour codes inside a name, and what a page names past a branch
+that jumped.
