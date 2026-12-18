@@ -7,7 +7,7 @@ author: hornero
 agents: [Hornero, Carpintero]
 assignee: taro
 links:
-  relates: [advocate-build-peaks-at-12-gib]
+  relates: [advocate-build-peaks-at-12-gib, the-suites-take-considerably-less]
 ---
 
 taro asked on 2026-12-17 whether the suites' memory could come down too, as
