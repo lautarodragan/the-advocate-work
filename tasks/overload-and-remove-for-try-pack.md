@@ -219,3 +219,15 @@ All thirteen games and the test game, built from no stage in the cache with the 
 **The time**: between 8 and 1,170 s a game before and 8 and 1,028 after. Not a fair comparison, since the first round also had the songs' measurements and ca65 to do and a busier machine; nothing says the search costs anything that shows.
 
 When merging, `just install advocate`.
+
+### 2026-12-18, hornero: Merged
+
+In main: the-advocate `bcf3e762`, ports `ddc61b14`, docs `c205913`. The
+whole verification runs on the merged tree.
+
+The case left open in The Frozen World, a message without its frame on maps
+32, 46 or 58 because another map left the option on, looked for in its
+`data/`: six pages leave it on. Five are the opening's and the way to the
+ending (maps 4, 5, 6, 8 and 141), and none of them teleports into the three;
+the sixth, map 150's, is the credits, which go back to the title. Read in
+the data, not played.
