@@ -80,3 +80,11 @@ Common events 8, 12 and 21 show; 9, 13 and 22 erase. Every picture is at a const
 **Ib's and Garry's are not**, and nothing of theirs went in: the backdrop and the portrait alone would fit, and would say "Item" over an empty list, which is worse than nothing. Taking the whole VRAM changes the count, as the assignment asked: a big picture already takes it and gives it back, and the menu **fits whole** in the background layer, 752 tiles of 1,024 and the seven palettes, if its pieces can go up apart from the backdrop. That is new in the converter and in the runtime, so it is measured and not built: [the research](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-18-ib-s-menu-of-pictures.html), and [`ib-a-big-picture-with-pieces-over-it`](ib-a-big-picture-with-pieces-over-it.md), with the question for taro.
 
 Captures: `/shared/captures/2026-12-18-ib-panoramas-and-menu/`.
+
+### 2026-12-18, Cardón: what was run, and what to install
+
+Branches `cardon-ib-pictures`: the-advocate 2a095214, the ports df0d3ea7, the docs fe0ab4a1, on each one's `main` of the day.
+
+`just test`, 38; `just lint`; the tests of the six crates touched or reached —events, convert, mapdata, bytecode, Wally, the rules—, 751; the test game with FluidR3, 2,019 passed, 7 skipped, 1 xfailed and 2 red, both the new `test_with_the_screen_on_and_back`, whose last check did not wait the tick the swap now takes: fixed in the test alone and its file run again, 8 passed; the ports' `just build` and `just boot`, 290; ABL's `just tests`, 660 passed, 2 skipped. No golden that was there moved. `advocate compare` with `main`'s build: ten games equal, A Blurred Line among them; Ib and The Frozen World differ, as they should. Ib's free banks, 52 to 47: four the panoramas, one Mary's three pictures; The Frozen World's, 49 both.
+
+**To install when merging**: `advocate`.

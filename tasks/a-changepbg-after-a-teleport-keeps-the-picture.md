@@ -71,3 +71,11 @@ Ib's 160 [`panorama-not-changed`](ib-its-panorama-changes-keep-the-map-s-picture
 **The Frozen World**: 126 losses, now 0; map 1 carries `CavePanTest`, its 19th picture, and the cartridge keeps its 49 free banks. Played one encounter a map, the 54 reached, before and after: on most, the battle map's own `BackdropSetter`, a parallel page, puts by the party's switches the backdrop it put before, a tick after the encounter names its own —RM2k does the same—, and where no switch says anything, map 54's, the place's now shows. So the fights look as they did but for those.
 
 **What that cost, and how it went away**: two swaps in two ticks with the screen on, each the layer off and the loop held: the fight's first box came 13 to 16 frames later on about half of them. So a picture asked for after a jump with the screen on waits for the next tick's pages, and one they ask for goes in its place: `pano_ask` in `runtime/pano.s`, assembled only in a cartridge with such a page. Played again with it: the 54 open on the very frame they did, but map 54's, 15 later, whose backdrop is now another.
+
+### 2026-12-18, Cardón: what was run, and what to install
+
+Branches `cardon-ib-pictures`: the-advocate 2a095214, the ports df0d3ea7, the docs fe0ab4a1, on each one's `main` of the day.
+
+`just test`, 38; `just lint`; the tests of the six crates touched or reached —events, convert, mapdata, bytecode, Wally, the rules—, 751; the test game with FluidR3, 2,019 passed, 7 skipped, 1 xfailed and 2 red, both the new `test_with_the_screen_on_and_back`, whose last check did not wait the tick the swap now takes: fixed in the test alone and its file run again, 8 passed; the ports' `just build` and `just boot`, 290; ABL's `just tests`, 660 passed, 2 skipped. No golden that was there moved. `advocate compare` with `main`'s build: ten games equal, A Blurred Line among them; Ib and The Frozen World differ, as they should. Ib's free banks, 52 to 47: four the panoramas, one Mary's three pictures; The Frozen World's, 49 both.
+
+**To install when merging**: `advocate`.

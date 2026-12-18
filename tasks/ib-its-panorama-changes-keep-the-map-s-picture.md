@@ -96,3 +96,11 @@ A door for each of the 21 pictures, walked through in snes9x with its page's con
 Held by `tests/test_ib_rooms.py` in the ports —the hall, and two steps of map 134, on both cores— and by the test game's `test_panorama_landed.py`, red with the tools of before.
 
 **Not checked**: the conditions the doors ask for were put by hand and not reached by playing, and Ib was not played through.
+
+### 2026-12-18, Cardón: what was run, and what to install
+
+Branches `cardon-ib-pictures`: the-advocate 2a095214, the ports df0d3ea7, the docs fe0ab4a1, on each one's `main` of the day.
+
+`just test`, 38; `just lint`; the tests of the six crates touched or reached —events, convert, mapdata, bytecode, Wally, the rules—, 751; the test game with FluidR3, 2,019 passed, 7 skipped, 1 xfailed and 2 red, both the new `test_with_the_screen_on_and_back`, whose last check did not wait the tick the swap now takes: fixed in the test alone and its file run again, 8 passed; the ports' `just build` and `just boot`, 290; ABL's `just tests`, 660 passed, 2 skipped. No golden that was there moved. `advocate compare` with `main`'s build: ten games equal, A Blurred Line among them; Ib and The Frozen World differ, as they should. Ib's free banks, 52 to 47: four the panoramas, one Mary's three pictures; The Frozen World's, 49 both.
+
+**To install when merging**: `advocate`.
