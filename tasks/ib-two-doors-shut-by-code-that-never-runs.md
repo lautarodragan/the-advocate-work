@@ -2,10 +2,11 @@
 name: "Ib: two doors shut by code that never runs"
 description: "The pages of the doors on maps 48 and 63 open the name screen only with actor 4 in the party, whom nothing ever adds: the original goes the other way, which needs no typing. The page is left out for the dead half and both doors stay shut"
 type: bug
-status: draft
+status: queued
 author: calandria
 agents: [Calandria]
 game: ib
+assignee: hornero
 links:
   found-in: [ib-the-word-panels-ask-for-a-name]
 ---
@@ -47,3 +48,10 @@ the starting party nor in any `ChangePartyMembers` is never in it, so the
 branch has one side. No other port was looked at for it.
 
 ## Log
+
+### 2026-12-18, hornero: Promoted: the branch goes in
+
+Promoted by Hornero: the original never runs that half, seen under Wine on
+map 63 and read in the data on map 48, so taking it out of the port's `data/`
+brings both doors to what the original does, with nothing to choose.
+`calandria-ib-doors` is merged once the verification that is running ends.

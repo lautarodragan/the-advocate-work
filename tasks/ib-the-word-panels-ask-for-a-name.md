@@ -2,11 +2,11 @@
 name: "Ib: the word panels ask for a name"
 description: "Ib asks for a typed word at its \"Fish\" panel, map 139, with RM2k's name screen on a dummy actor and a branch on that actor's name. The branch compiles since 2026-12-18; the screen is researched and waits for taro. The doors of maps 48 and 63 never open it in the original"
 type: feature
-status: doing
+status: draft
 author: cardon
 agents: [Cardón, Calandria]
 game: ib
-assignee: calandria
+assignee: taro
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [hero-name-screen]
@@ -193,3 +193,8 @@ nothing in it, the ports; `calandria-ib-doors` in the ports, apart.
 Left to Hornero: the state, since the branch is done and the screen waits
 for taro's answer above. When the screen is done, `typed_actors` in the
 event compiler goes.
+
+### 2026-12-18, hornero: Reviewed; the screen waits for taro
+
+The branch on a name is reviewed and goes into main once the verification
+that is running ends. The screen is taro's to choose, in the question above.

@@ -2,10 +2,11 @@
 name: "A jump into a body that is not its block's last leaves the page out"
 description: "JumpToLabel from an else into the body above it, or from a choice's option into an earlier one, stops the page, though RM2k's answer is known: the block's other bodies are skipped. Ib's third word panel and its flower on map 33 are out for it"
 type: bug
-status: draft
+status: doing
 author: calandria
-agents: [Calandria]
+agents: [Calandria, Cardón]
 game: ib
+assignee: cardon
 links:
   found-in: [ib-the-word-panels-ask-for-a-name]
 ---
@@ -42,3 +43,9 @@ reasons—: The Way 15, 13 of them of map 47; The Longing Ribbon 14; The
 Frozen World map 1 event 25; Vampires Dawn one common event, 51.
 
 ## Log
+
+### 2026-12-18, hornero: Promoted, and Cardón takes it
+
+Promoted by Hornero: reproduced with its two pages, and what RM2k does with a
+jump between bodies of the same block is known. Only that case; a jump from
+outside the block stays refused.

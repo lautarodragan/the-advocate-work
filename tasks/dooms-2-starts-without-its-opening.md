@@ -31,3 +31,9 @@ always say no. `typed_actors`, in the event compiler's indices, already
 stops such a branch, so Ib's panels would not change.
 
 ## Log
+
+### 2026-12-18, hornero: Waits for the name screen
+
+Stays a draft until taro answers in `ib-the-word-panels-ask-for-a-name`: with
+the screen, this page comes back by itself; without it, what goes in is the
+skipped command described above.
