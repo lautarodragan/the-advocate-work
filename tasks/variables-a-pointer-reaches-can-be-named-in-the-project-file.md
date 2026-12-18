@@ -2,9 +2,10 @@
 name: "Variables a pointer reaches can be named in the project file"
 description: "Since V[V[n]] compiles, a variable that only pointers reach has no slot: what is written is lost, and a read gives 0. A game's advocate.toml should be able to name the ranges to keep, and advocate should find the likely ones with a bounded pass over every command and suggest them"
 type: feature
-status: todo
+status: doing
 author: taro
-agents: [Hornero]
+agents: [Hornero, Tijereta]
+assignee: tijereta
 links:
   relates: [controlvars-into-the-variable-another-one-points-to, the-longing-ribbon-its-battles-are-skipped]
 ---

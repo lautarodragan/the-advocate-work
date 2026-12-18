@@ -3,10 +3,10 @@ name: "The Longing Ribbon: its battles are skipped"
 description: "Every fight is common event 6, which does not compile: it names two events most maps do not have, calls each fighter's pages by a variable, and points to nine variables without a slot. The call is skipped, and each battle counts as won"
 type: feature
 game: the-longing-ribbon
-status: queued
+status: doing
 author: tijereta
 agents: [Tijereta]
-assignee: hornero
+assignee: tijereta
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
   relates: [controlvars-into-the-variable-another-one-points-to, variables-a-pointer-reaches-can-be-named-in-the-project-file]
