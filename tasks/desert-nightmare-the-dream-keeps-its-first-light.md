@@ -95,3 +95,7 @@ and the book's `aguara-light-if-taken` takes the line out of Known issues.
 Then the suites above.
 
 Captures beside the original: `/shared/captures/2026-12-18-the-dream-s-light/`.
+
+### 2026-12-18, Hornero: It goes in
+
+Taken by Hornero, with the judgement taro left on 2026-12-17 for what is ours to decide: Aguará stopped at the colours the dark painting loses, 0.026 of 31 on average, against 0.95 and 1.27 gained in the two lights, which are the scene. Looked at beside the original. Aguará finishes it: the goldens and the suites.
