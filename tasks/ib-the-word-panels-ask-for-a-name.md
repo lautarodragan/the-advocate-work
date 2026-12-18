@@ -2,11 +2,11 @@
 name: "Ib: the word panels ask for a name"
 description: "Two of Ib's locked doors are opened by typing a word into a panel, which the game does with EnterHeroName on a dummy actor and a branch on that actor's name: neither compiles, so both pages are out and both doors stay shut"
 type: feature
-status: queued
+status: doing
 author: cardon
-agents: [Cardón]
+agents: [Cardón, Calandria]
 game: ib
-assignee: hornero
+assignee: calandria
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [hero-name-screen]
