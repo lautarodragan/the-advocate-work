@@ -2,14 +2,14 @@
 name: "Ib: the word panels ask for a name"
 description: "Ib asks for a typed word at its \"Fish\" panel, map 139, with RM2k's name screen on a dummy actor and a branch on that actor's name. The branch compiles since 2026-12-18; the screen is researched and waits for taro. The doors of maps 48 and 63 never open it in the original"
 type: feature
-status: draft
+status: doing
 author: cardon
 agents: [Cardón, Calandria]
 game: ib
-assignee: taro
+assignee: calandria
 links:
   found-in: [ib-what-it-takes-to-port]
-  relates: [hero-name-screen]
+  relates: [hero-name-screen, ib-two-doors-shut-by-code-that-never-runs, dooms-2-starts-without-its-opening]
   duplicated-by: [hero-name-screen]
   found: [ib-two-doors-shut-by-code-that-never-runs, a-jump-into-a-body-that-is-not-its-blocks-last, dooms-2-starts-without-its-opening]
 ---
@@ -93,6 +93,25 @@ Which one?
    "Player".
 
 I recommend the first.
+
+### 2026-12-18, taro: an answer: (1)
+
+> (1)
+
+### 2026-12-18, taro: a comment
+
+> Related to ib-two-doors-shut-by-code-that-never-runs, right? We should implement this one regardless, and we could optimize de static analysis to make sure we drop the unused page intentionally and not accidentally, but it’s not a high priority, I think…
+
+### 2026-12-18, hornero: option 1, and yes, they are related
+
+Option 1 is queued: the whole screen, letters only.
+
+Yes, it is related to `ib-two-doors-shut-by-code-that-never-runs`. Those two
+doors hold an `EnterHeroName` in a half that never runs, which is what leaves
+them shut today. Their dead half goes out of Ib's `data/` now, so they open
+without waiting, and comes back once the screen is done, since then it
+compiles. Dropping that half on purpose, by the static analysis, is
+`an-actor-nobody-adds-is-never-in-the-party`, in `todo` with low priority.
 
 ## Log
 
@@ -207,3 +226,10 @@ that is running ends. The screen is taro's to choose, in the question above.
 taro, 2026-12-18, in chat: captures of any port go in the tasks. So the sheet
 is in the question, and what the log above says of keeping Ib's out no longer
 holds for the tasks.
+
+### 2026-12-18, hornero: Queued, first in line
+
+It waits for a free agent and for what is running in the event compiler and
+in Ib's pictures. The steps are in the research, "The name screen". With it,
+Ib's two doors get their `data/` back, `typed_actors` goes, and Doom's Day 2's
+opening is looked at on screen.
