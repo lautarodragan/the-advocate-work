@@ -77,3 +77,18 @@ their map does not have. Every `V[V[n]]` compiles. Skipped calls: 107 are a
 **The start plays**: New Game goes through the GAMMA TEST, the sepia room,
 the credits' road and the crashed car to the Drive, map 9, where the player
 walks. The first control is on map 17, the road, as the walkthrough says.
+
+### 2026-12-18, Tijereta: The port built with every map; played into chapter I
+
+Maps 12 and 77 are in: 8,976 of 8,995 map pages compile, 126 banks used,
+10,375 B of gaps, bank 1 at 181 B, and 56 pieces, 1,899,358 B, in the
+`.msu`. The ports' branch has the port (`d84adf8e`) and its tests
+(`20e9b004`), the-advocate's the heroine hidden by an empty CharSet
+(`a28a984c`) and the blocks' limit (`977bdcbb`).
+
+Played in snes9x by script, each scene from the one before: the intro, the
+gates, the front door, the save offer and chapter I's card, the foyer, the
+stairs refused, the back door, the piano room with its mistress, and the red
+scene on the stairs. Against RPG_RT under Wine the intro, the Drive, the
+foyer and the wilderness are the same scene; the pictures are what is
+missing. The battles are skipped: `the-longing-ribbon-its-battles-are-skipped`.
