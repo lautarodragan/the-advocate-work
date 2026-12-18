@@ -6,7 +6,7 @@ status: todo
 author: taro
 agents: [Hornero]
 links:
-  relates: [controlvars-into-the-variable-another-one-points-to]
+  relates: [controlvars-into-the-variable-another-one-points-to, the-longing-ribbon-its-battles-are-skipped]
 ---
 
 **What happens today**: the cartridge keeps only the variables some page

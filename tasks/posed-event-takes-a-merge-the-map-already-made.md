@@ -8,6 +8,7 @@ author: aguara
 agents: [Aguará]
 links:
   found-in: [posed-events-on-a-map-with-a-panorama]
+  relates: [wally-compares-a-rescue-s-losses-by-kind]
 ---
 
 Found by Aguará on 2026-11-28, doing

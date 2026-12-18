@@ -65,3 +65,16 @@ big pictures already go that way.
 ### 2026-12-08, Hornero: to todo
 
 Promoted by Hornero: taro chose (a).
+
+### 2026-12-18, Hornero: Two notes on the scope
+
+From `the-cases-an-outside-audit-found-in-the-converter`, checked by reading.
+Neither changes what this task does.
+
+* `animation.rs` and the battle's backdrop, `scene.rs`, choose their
+  colours by use as well. No loss like Unamë's has been seen there: to be
+  looked at with what this one builds, and only then.
+* `share_palettes` gives a picture the first palette that takes its colours
+  within `NEAR`, two steps of 31, even when a later one has them exactly.
+  Two steps are hardly seen. Whoever is in that function may try the exact
+  ones first, and look at whether the map's pictures then need more palettes.
