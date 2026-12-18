@@ -113,7 +113,7 @@ the door, the save offer, chapter I's card, the foyer, the stairs refused,
 the kitchen, the back door and out, the piano room, the red scene, the
 second floor, and the game's menu with its stats, citations and paintings.
 Then by a jump: the chest of chapter III, whose battle is skipped, and on
-into the west suite. And the 91 maps some `Teleport` lands on, four seconds
+into the west suite. And the 92 maps some `Teleport` lands on, four seconds
 each: none hangs. Map 33 goes to Game Over, which is the game's: its timer
 is at 0 when one jumps there.
 
