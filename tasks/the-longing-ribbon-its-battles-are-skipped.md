@@ -196,3 +196,7 @@ shift the slots.
 
 Not seen: the fights but the first, map 90's and map 64's; map 23 and 104's
 pages; nothing of it on a console.
+
+### 2026-12-18, Hornero: Reviewed, waiting to be merged
+
+Reviewed by Hornero beside the original. The builds delivered on 2026-12-18, of 14eb605b, do not have it: in them every battle is skipped, and the random battles of maps 38, 90 and 93 can hang the console. The branches are merged when the test game's run on main ends, and The Longing Ribbon is delivered again.

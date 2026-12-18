@@ -2,9 +2,10 @@
 name: "Past a branch that jumped, a page names the other map's events"
 description: "The compiler walks a page straight down, so after a Teleport inside a branch everything below it, the else too, names the events of the map the branch jumped to. Where the page did not jump, another event moves, the command is skipped, or the page is left out: 45 pages of El Dorado, 10 of Vampires Dawn, 7 of A Blurred Line"
 type: bug
-status: draft
+status: doing
 author: tijereta
-agents: [Tijereta]
+agents: [Tijereta, Cardón]
+assignee: cardon
 links:
   found-in: [the-longing-ribbon-its-battles-are-skipped]
   relates: [a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left]
@@ -84,3 +85,7 @@ The balcony door of The Longing Ribbon may not need any of it: its page does
 where it comes back is known, if `note_constant` noted the map a
 `MemorizeLocation` puts in its variable. Played on the cartridge, the door
 does nothing.
+
+### 2026-12-18, Hornero: Promoted, and taken, in two halves
+
+Promoted by Hornero: counted in seven games, with the pages, and the wrong event moves. By taro's rule for the queue, the mechanical half is implemented: in an else, or any arm the jump is not in, the page is on its own map. Past the end of the branch, where it may be on either, is measured and written, not implemented. By Cardón, who wrote Landed.

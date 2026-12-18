@@ -3,7 +3,7 @@ name: "A colour code inside an actor's name shows as it is written"
 description: "RPG_RT reads the escapes of a name \\N[n] writes into a message; the console hands the name's letters as they are, so The Longing Ribbon's battle menu says \\C[6]Not Learned"
 type: bug
 game: the-longing-ribbon
-status: draft
+status: todo
 author: tijereta
 agents: [Tijereta]
 links:
@@ -41,3 +41,7 @@ renames an actor with a code.
 The names a cartridge can give are known when it is built, so their codes
 could be read then; a code cut across two names could not, but by looking at
 how the text puts them together.
+
+### 2026-12-18, Hornero: Promoted to todo
+
+Promoted by Hornero: seen beside RPG_RT, and the fix goes towards it. The codes whole inside one name first; one cut across two names is research.

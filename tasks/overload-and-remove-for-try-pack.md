@@ -2,10 +2,10 @@
 name: "Overload-and-remove for try_pack"
 description: "try_pack is best-fit decreasing; overload-and-remove, the pagination heuristic SuperFamiconv and rgbgfx use, finds packings best-fit misses. Measure how many layers fall into reduce_colors only because of that, and adopt it if any do"
 type: feature
-status: queued
+status: doing
 author: hornero
 agents: [Carpintero]
-assignee: hornero
+assignee: carpintero
 links:
   relates: [superfamiconv-as-an-oracle-for-palette-packing, try-pack-picks-the-smallest-group, try-pack-tie-break, a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces]
 ---
@@ -188,3 +188,7 @@ get their own colour back. Hardly seen, and it costs milliseconds. It starts
 from `overload.rs` on the branch `carpintero-colours` (`9e237f21`), without
 the instrumentation, and brings the comment on `losses` in Wally's `map.rs`
 from `f9f0bfe7`, which also touches the replay example: only the comment.
+
+### 2026-12-18, Hornero: Taken
+
+By Carpintero, who measured it and has the search written.
