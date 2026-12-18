@@ -283,7 +283,7 @@ cursor moves in two.
 
 ### 2026-12-18, Calandria: What was run, and what it costs
 
-At `2beca447` in the-advocate, `fea2023b` in the ports and `528eada` in the docs,
+At `2beca447` in the-advocate, `fea2023b` in the ports and `428e605` in the docs,
 with that checkout's tools:
 
 * `just lint`; `just test`, 38; the crate tests of the bytecode, the events, the

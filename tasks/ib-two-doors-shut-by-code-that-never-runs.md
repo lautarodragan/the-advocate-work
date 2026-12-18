@@ -57,3 +57,9 @@ Promoted by Hornero: the original never runs that half, seen under Wine on
 map 63 and read in the data on map 48, so taking it out of the port's `data/`
 brings both doors to what the original does, with nothing to choose.
 `calandria-ib-doors` is merged once the verification that is running ends.
+
+### 2026-12-18, Calandria: The data is the game's again
+
+With the name screen done the pages compile with their dead half in, so maps 48
+and 63 go as the game has them, `fea2023b` in the ports' `calandria-screen`.
+`test_ib_panel_doors.py` is green on both cores: the doors open the same way.
