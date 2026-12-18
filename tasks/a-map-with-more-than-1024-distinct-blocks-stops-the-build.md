@@ -93,3 +93,7 @@ one, `mapdata.bin` by its `mapdata.inc`, besides `musicdata`, `slots.json`,
 `culprits.json` and `degradations.json`: equal in all twelve but for one
 common event of Vampires Dawn, which is the paintings' fix. What changes in their ROMs is
 the two bytes `pick_hero_graphic` loses, of the port's other fix.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate ce7b8dc9, ports 5f5aceab, docs 3147251f. The merged trees are Tijereta's branches', so the runs of the report hold.

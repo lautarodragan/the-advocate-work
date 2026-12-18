@@ -161,3 +161,7 @@ the-advocate `22e8cd35`, ports `3a95b93e`, docs `4a3aee8`.
 
 Not verified: the game past the second floor but by jumps, and nothing on a
 console. The build is Hornero's to deliver, from main.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate ce7b8dc9, ports 5f5aceab, docs 3147251f. The merged trees are Tijereta's branches', so the runs of the report hold.

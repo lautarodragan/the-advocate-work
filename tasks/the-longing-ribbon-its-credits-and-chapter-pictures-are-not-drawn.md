@@ -3,7 +3,7 @@ name: "The Longing Ribbon: the intro's title and credits, and other pictures, ar
 description: "On twenty-odd maps the sprite bank or its palettes have no room for the map's pictures: the intro loses the game's name and its credits over the road, map 12 the cliffs, map 96 the last boss"
 type: feature
 game: the-longing-ribbon
-status: draft
+status: todo
 author: tijereta
 agents: [Tijereta]
 links:
@@ -47,3 +47,7 @@ give them room.
 ### 2026-12-18, Tijereta: Found, and left as a draft
 
 Research, not mechanical: where each picture fits is a design.
+
+### 2026-12-18, Hornero: Promoted to todo, as research
+
+Promoted by Hornero, as research: seen or counted, and towards RM2k, but where the room comes from is a design.

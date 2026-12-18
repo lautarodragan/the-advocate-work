@@ -111,3 +111,7 @@ the crashed car all have sound.
 
 The ambience as samples on the SPC700 is not done, nor needed: it was the
 option not chosen.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate ce7b8dc9, ports 5f5aceab, docs 3147251f. The merged trees are Tijereta's branches', so the runs of the report hold.

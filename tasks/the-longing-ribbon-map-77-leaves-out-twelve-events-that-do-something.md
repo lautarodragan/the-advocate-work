@@ -3,7 +3,7 @@ name: "The Longing Ribbon: the second wilderness leaves out twelve events that d
 description: "Map 77 has 414 events for the console's 120: 276 decorations that do not fit painted, and twelve with pages that run, among them a slime monster that talks and a secret door"
 type: feature
 game: the-longing-ribbon
-status: draft
+status: todo
 author: tijereta
 agents: [Tijereta]
 links:
@@ -39,3 +39,7 @@ might fit.
 ## Log
 
 ### 2026-12-18, Tijereta: Found, and left as a draft
+
+### 2026-12-18, Hornero: Promoted to todo, as research
+
+Promoted by Hornero, as research: seen or counted, and towards RM2k, but where the room comes from is a design.

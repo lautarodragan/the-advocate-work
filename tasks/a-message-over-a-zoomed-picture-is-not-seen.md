@@ -3,7 +3,7 @@ name: "A message over a picture that zoomed is not seen"
 description: "A big picture whose size a MovePicture changes ends in mode 7, which has no second layer for the message: The Longing Ribbon's 43 paintings lose the title and the painter's name under them"
 type: feature
 game: the-longing-ribbon
-status: draft
+status: todo
 author: tijereta
 agents: [Tijereta]
 links:
@@ -40,3 +40,7 @@ gives a painting.
 ## Log
 
 ### 2026-12-18, Tijereta: Found, and left as a draft
+
+### 2026-12-18, Hornero: Promoted to todo, as research
+
+Promoted by Hornero, as research: seen or counted, and towards RM2k, but where the room comes from is a design.

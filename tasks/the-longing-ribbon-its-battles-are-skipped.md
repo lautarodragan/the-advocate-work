@@ -3,9 +3,10 @@ name: "The Longing Ribbon: its battles are skipped"
 description: "Every fight is common event 6, which does not compile: it names two events most maps do not have, calls each fighter's pages by a variable, and points to nine variables without a slot. The call is skipped, and each battle counts as won"
 type: feature
 game: the-longing-ribbon
-status: draft
+status: queued
 author: tijereta
 agents: [Tijereta]
+assignee: hornero
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
   relates: [controlvars-into-the-variable-another-one-points-to, variables-a-pointer-reaches-can-be-named-in-the-project-file]
@@ -74,3 +75,13 @@ original gives what the cartridge gives today.
 
 It is the game's own engine, and three pieces of ours, one of them a new
 opcode: not filled on the way, as taro asked of today's queue.
+
+### 2026-12-18, Hornero: Queued, in two parts
+
+Promoted by Hornero: without its fights it is not the game taro asked to
+port. By taro's rule for the queue, the two mechanical parts are
+implemented: an event that is not there does nothing, as in RM2k, for
+every game; and the slots for 52 and 59 to 66, which have a task of their
+own. `CallEvent` by a variable, a new opcode and a table per map, is
+designed and measured first, in this task —the cartridge is full, and the
+battle is pasted into 48 pages—, and written only if it comes out small.
