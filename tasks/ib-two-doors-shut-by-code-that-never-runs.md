@@ -9,6 +9,7 @@ game: ib
 assignee: hornero
 links:
   found-in: [ib-the-word-panels-ask-for-a-name]
+  relates: [ib-the-word-panels-ask-for-a-name]
 ---
 
 Found by Calandria on 2026-12-18, at the-advocate `bcf3e762` and the ports
