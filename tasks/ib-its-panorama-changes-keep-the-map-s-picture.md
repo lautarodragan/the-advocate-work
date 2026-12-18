@@ -2,11 +2,11 @@
 name: "Ib: its panorama changes keep the map's picture"
 description: "Ib draws rooms and paintings as panoramas and swaps them with ChangePBG —313 uses—. 160 of them, on 34 maps, keep the map's panorama on the console, because the map does not carry the new picture"
 type: bug
-status: queued
+status: doing
 author: cardon
 agents: [Cardón]
 game: ib
-assignee: hornero
+assignee: cardon
 links:
   found-in: [ib-what-it-takes-to-port]
 ---
