@@ -2,10 +2,10 @@
 name: "Past the end of a branch that jumped, the page is taken for away"
 description: "Where a page may have jumped or not, the compiler takes the map it jumped to. In The Frozen World it had not, and two swarms of monsters never hit; in A Blurred Line it had not either, and the maps number their events alike"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
-assignee: cardon
+assignee: taro
 links:
   found-in: [past-a-branch-that-jumped-the-events-are-the-other-map-s]
 ---
@@ -110,3 +110,21 @@ hit nobody and now takes 3, 2 and 2 from Lutine; the Gargoyle asleep said
 nothing and now says so. In
 `/shared/captures/2026-12-18-past-a-branch-that-jumped/`. Pierson's scene was
 not reached, and needs no picture: nothing in it changes.
+
+### 2026-12-18, Cardón: What was run, and the thirteen games compared
+
+The bytecode of every page of the thirteen games' maps, `e1f0d695` against
+`c66dc427`: **one page changes**, The Frozen World's 1/7 p6. A Blurred Line's
+118/10 does not, for what is said above.
+
+With `carpintero-packer` merged: `just lint`, `just test`, the tests of
+`rm2k-rules`, `rm2k-snes-events`, `rm2k-snes-convert` and `wally`; `just
+test-game` with FluidR3, 2065 passed, the new case red without the change;
+The Frozen World built and its tests of the ports, 17 passed; A Blurred Line
+built and `just tests`, 660 passed. No golden changed.
+
+The new line of the log names 30 calls of The Frozen World's map 76, event 14,
+to events 15 and 31, which that map does not have: a fight copied to a map
+without its events. RM2k finds nobody there either.
+
+To install when merging: `advocate`.
