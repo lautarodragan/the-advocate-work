@@ -8,7 +8,7 @@ author: huron
 game: desert-nightmare
 links:
   found-in: [desert-nightmare-nights-with-a-tint-of-their-own]
-  relates: [desert-nightmare-lit-cells-over-a-tinted-night]
+  relates: [desert-nightmare-lit-cells-over-a-tinted-night, desert-nightmare-the-dream-keeps-its-first-light]
 ---
 
 Seen by Hurón on 2026-11-19, in

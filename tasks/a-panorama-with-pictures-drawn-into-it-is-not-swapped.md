@@ -2,10 +2,10 @@
 name: "A panorama with pictures drawn into it is not swapped"
 description: "Desert Nightmare's 34 and 82, and Sunset's 60, draw their map pictures into their own panorama; swapping it would take them away, so their ChangePBGs keep it"
 type: feature
-status: doing
+status: testing
 author: aguara
 agents: [Aguará]
-assignee: aguara
+assignee: taro
 links:
   found-in: [what-is-missing-from-the-panoramas]
 ---
@@ -50,3 +50,54 @@ front of the hero, and what the extra pictures cost in ROM.
 ### 2026-12-17, Hornero: Queued by taro, and taken
 
 Checked in today's release builds: of the three maps only Sunset Over Imdahl's 60 is left, with ten ChangePBGs to four pictures. Desert Nightmare's 34 and 82 go painted now and are a-painted-map-keeps-its-first-painting's.
+
+### 2026-12-17, Aguará: the first step: compose, and what the tutorial shows
+
+**`compose` can be called once for all of them**: what goes in front of the
+hero comes from the pictures alone and not from the panorama, so it draws
+each picture into every panorama the map names on the same pass.
+
+**But the same pictures in all of them would be wrong on this map.** Map 60
+is the tutorial that takes the map apart, and its page erases pictures 1 to 4
+before the first `ChangePBG`. Under EasyRPG the green, the sketch, its lines
+and the colours have no roofs, lights or shadows over them, and then the
+roofs alone (picture 2, shown again) come back over the green. With the four
+drawn into each, the sketch would have had coloured roofs. So each panorama
+is drawn **without the pictures its page erased on the way to it**, once for
+each set of them, and the compiler picks the record by what the page erased.
+It moves towards RM2k, with nothing to choose. The map's own panorama always
+has them all: the page shows them again after it, and those commands do
+nothing on the console.
+
+What it costs, from the converter's log, in the same 576 tiles and six
+palettes the map already had —its own panorama keeps its 83 colours—:
+
+| panorama | without pictures | tiles | colours | ROM before LZ2 |
+|---|---|---|---|---|
+| `BrightGreen` | 1, 2, 3, 4 | 2 | 1 of 1 | 2,464 B |
+| `BrightGreen` | 1, 3, 4 | 205 | 62 of 132 | 8,960 B |
+| `TutorialSketch` | 1, 2, 3, 4 | 576 of 663 | 27 of 27 | 20,832 B |
+| `TutorialLines` | 1, 2, 3, 4 | 576 of 679 | 26 of 28 | 20,832 B |
+| `TutorialNoShades` | 1, 2, 3, 4 | 576 of 1,169 | 56 of 127 | 20,832 B |
+
+The swap is the one the maps with a layer of their own already have: four
+vblanks with the layer off and some fourteen frames held, measured in the
+tutorial. Nothing changed there.
+
+### 2026-12-18, Aguará: done
+
+The four pictures are carried, five records with the two greens, and the
+map no longer lists `panorama-not-changed`. Wally's `swapped_panoramas.rs`
+has a map whose panorama carries a picture and swaps it, with the picture on
+and off; the test game's copybook, map 231, and the ports'
+`test_painted_swaps.py` see it on the console, on both cores.
+
+On a **painted** map the pictures erased are left out of the painting too,
+but what they put in front of the hero stays in front: a swap there changes
+no priority. No game has one today.
+
+The suites, the space and the captures are in
+[`a-painted-map-keeps-its-first-painting`](a-painted-map-keeps-its-first-painting.md),
+which went in the same branch: `aguara-paintings`, `advocate` to install.
+`/shared/captures/2026-12-17-painted-swaps/sunset-60-the-tutorial.png` is
+this map's.
