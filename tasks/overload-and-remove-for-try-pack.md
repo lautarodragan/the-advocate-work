@@ -2,10 +2,11 @@
 name: "Overload-and-remove for try_pack"
 description: "try_pack is best-fit decreasing; overload-and-remove, the pagination heuristic SuperFamiconv and rgbgfx use, finds packings best-fit misses. Measure how many layers fall into reduce_colors only because of that, and adopt it if any do"
 type: feature
-status: todo
+status: queued
 author: hornero
+assignee: hornero
 links:
-  relates: [superfamiconv-as-an-oracle-for-palette-packing, try-pack-picks-the-smallest-group, try-pack-tie-break]
+  relates: [superfamiconv-as-an-oracle-for-palette-packing, try-pack-picks-the-smallest-group, try-pack-tie-break, a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces]
 ---
 
 # What
@@ -120,3 +121,31 @@ merges 2, and Frozen World 62 takes 4 palettes instead of 3 with nothing
 merged either way. They are the real cases for this task's step 1: with
 the old key they fitted, so a packer that can undo a placement should
 too.
+
+### 2026-12-18, Hornero: A case of four tiles
+
+From the analysis taro asked of ChatGPT (`the-cases-an-outside-audit-found-in-the-converter`),
+and run by Hornero against `79600fe2`: two palettes of four and the tiles
+{A,B}, {A,C}, {D,E}, {C,F,G} fit exactly, as {A,B,D,E} and {A,C,F,G}, and
+`try_pack` answers `None`. The same with eleven colours common to the four
+and palettes of fifteen. It depends on how the colours sort: of the 5,040
+ways to give the seven letters seven colours, 1,008 fail. Smaller than the
+nine tiles of `KNOWN`, so it is the one for the regression test; how often
+it happens in the games is still step 1. `wally-compares-a-rescue-s-losses-by-kind`
+asks for the same whole conversion: one run serves both.
+
+### 2026-12-18, Hornero: Queued by taro: measured first, the three together
+
+> Los juegos se ven bien en general, pero si se pueden ver un poquito mejor sin perder nada, mejor aún. Vale la pena medirlo.
+
+taro, 2026-12-18, the order left to Hornero. One agent takes the three,
+`a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces`,
+`overload-and-remove-for-try-pack` and
+`wally-compares-a-rescue-s-losses-by-kind`, because they need the same
+thing: every call to Adeleine and every try of Wally's in a whole cold
+conversion of the twelve games, written down once and replayed. **This
+round changes no ROM**: it ends in numbers and, for what is worth it, in
+captures before and after for taro. The two of Adeleine are measured alone
+and together, since a better packing leaves fewer calls to reduce. They go
+after `desert-nightmare-the-dream-keeps-its-first-light`, which is small, and
+before the rest of the queue.
