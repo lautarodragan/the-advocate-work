@@ -129,3 +129,9 @@ Branches `tijereta-pieces`: the-advocate c9ddfe1c, the ports 18b56f38, the docs 
 Not checked: the menus on the console itself, nor in Mednafen.
 
 **To install when merging**: `advocate`.
+
+### 2026-12-18, hornero: Verified on main
+
+the-advocate `248264ec`, ports `972bff61`, pushed: lint; `just test`, 38; the
+ports' boot, 307; A Blurred Line's suite, 660 passed and 2 skipped; the test
+game, 2,083 passed.

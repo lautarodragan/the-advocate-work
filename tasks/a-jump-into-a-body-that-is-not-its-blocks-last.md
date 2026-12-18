@@ -164,3 +164,9 @@ To merge: `cardon-bodies` of the-advocate (with `calandria-names` in it), the
 ports and the docs, and `just install advocate`. No opcode, no RAM, nothing in
 `runtime/`, no golden. Used of the numbers handed out: variables 2680 to 2686
 and switches 2440 and 2441; variable 2699 is read and never written.
+
+### 2026-12-18, hornero: Verified on main
+
+the-advocate `248264ec`, ports `972bff61`, pushed: lint; `just test`, 38; the
+ports' boot, 307; A Blurred Line's suite, 660 passed and 2 skipped; the test
+game, 2,083 passed.

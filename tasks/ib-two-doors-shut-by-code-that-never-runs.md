@@ -2,11 +2,11 @@
 name: "Ib: two doors shut by code that never runs"
 description: "The pages of the doors on maps 48 and 63 open the name screen only with actor 4 in the party, whom nothing ever adds: the original goes the other way, which needs no typing. The page is left out for the dead half and both doors stay shut"
 type: bug
-status: queued
+status: testing
 author: calandria
 agents: [Calandria, Hornero]
 game: ib
-assignee: hornero
+assignee: taro
 links:
   found-in: [ib-the-word-panels-ask-for-a-name]
   relates: [ib-the-word-panels-ask-for-a-name]
@@ -63,3 +63,9 @@ brings both doors to what the original does, with nothing to choose.
 With the name screen done the pages compile with their dead half in, so maps 48
 and 63 go as the game has them, `fea2023b` in the ports' `calandria-screen`.
 `test_ib_panel_doors.py` is green on both cores: the doors open the same way.
+
+### 2026-12-18, hornero: Verified on main
+
+the-advocate `248264ec`, ports `972bff61`, pushed: lint; `just test`, 38; the
+ports' boot, 307; A Blurred Line's suite, 660 passed and 2 skipped; the test
+game, 2,083 passed.

@@ -55,3 +55,10 @@ weaker than today's.
 It waits for the verification that is running, since it touches the test
 game's `justfile`, and for a machine quiet enough to measure. Hornero's own
 verification passes `-n 8` from today on.
+
+### 2026-12-18, hornero: With eight processes: 8 min 52 s
+
+The whole test game on main, `just test-game -n 8`, 2,083 passed, with nothing
+else heavy beside it. The boot took 4 min 37 s and A Blurred Line's suite
+1 min 29 s. So what is left of the verification is mostly the builds with
+their tracks: Vampires Dawn's, 570 s.
