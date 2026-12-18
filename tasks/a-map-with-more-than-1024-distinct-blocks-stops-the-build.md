@@ -84,3 +84,12 @@ the port some 705 KB more in the `.msu`: it was full already.
 
 Map 77 in snes9x and bsnes alike, where the screen holds 54 cells of the
 blocks past the 1024th: `test_longing_ribbon.py` in the ports.
+
+### 2026-12-18, Tijereta: What it costs the other games: nothing
+
+Every port built with main's tools (`79600fe2`) and with the branch merged
+with it (`22e8cd35`), and every piece the converter writes compared, one by
+one, `mapdata.bin` by its `mapdata.inc`, besides `musicdata`, `slots.json`,
+`culprits.json` and `degradations.json`: equal in the ten games looked at
+(all but ABL and Vampires Dawn at this point). What changes in their ROMs is
+the two bytes `pick_hero_graphic` loses, of the port's other fix.
