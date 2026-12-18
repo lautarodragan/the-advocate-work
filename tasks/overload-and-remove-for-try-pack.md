@@ -2,10 +2,10 @@
 name: "Overload-and-remove for try_pack"
 description: "try_pack is best-fit decreasing; overload-and-remove, the pagination heuristic SuperFamiconv and rgbgfx use, finds packings best-fit misses. Measure how many layers fall into reduce_colors only because of that, and adopt it if any do"
 type: feature
-status: doing
+status: testing
 author: hornero
 agents: [Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   relates: [superfamiconv-as-an-oracle-for-palette-packing, try-pack-picks-the-smallest-group, try-pack-tie-break, a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces]
 ---
@@ -198,3 +198,24 @@ By Carpintero, who measured it and has the search written.
 On `carpintero-packer` of the-advocate, from `1cdec818`. `search` in `snes/adeleine/src/search.rs`, asked by `try_pack` only when best-fit answers `None`, with 100,000 steps. The tests were seen red with `try_pack` on best-fit alone. Seeds 84 and 104 left `KNOWN`; the other eight stay, since best-fit fits them in the limit with a palette more and the search is not asked. A new test asks `try_pack` for as many palettes as SuperFamiconv needed, and it fits every seed, those eight too, also over 500.
 
 Next: every cartridge built with the tools of before and of after, compared.
+
+### 2026-12-18, Carpintero: five maps lose no colour; nothing else changes
+
+All thirteen games and the test game, built from no stage in the cache with the tools of before and of after, and `advocate compare` on each: eleven equal, and A Blurred Line, The Frozen World and Vampires Dawn different, in the maps expected.
+
+| map | colours merged, before and after | pixels of the picture | what else |
+|---|---|---|---|
+| A Blurred Line 6 | 7 to 0 | 147, in the map and in its two other water frames | the event that did not fit in the background goes into it: a character, a slot and 64 tiles less |
+| The Frozen World 32, 46, 58 | 1 to 0 | 6, 12, 18 | 3, 3 and 4 more colours no longer merged, below |
+| Vampires Dawn 84 | 3 to 0 | 16 | |
+| Vampires Dawn 378, 391 | 0 | 0 | other palettes, the same picture |
+
+**Not foreseen this morning**: on the three maps of The Frozen World the converter then merged 3 or 4 colours more to leave room for the letters of a message without its background (`layer_text.rs`). With other palettes those merges would take a tint away, so it does not do them. On screen that gives back more than the packing does, 52 to 126 pixels a screen instead of 6 to 18, on the palms' trunks. In exchange, a message without its background there would be drawn with nothing of the layer above behind its letters. By the game's data none is: the two `MessageOptions` of each map ask for the background, as read in `data/maps/`, not played. A message shown there before the map's own `MessageOptions` with the option left on by another map would be the case.
+
+`/shared/captures/2026-12-18-the-exact-packer/` has the five maps in the emulator, before, after and what changed, and a contact sheet.
+
+**Run**, with the tools of the branch: `just lint` and `just test`, green; `crate-test` of `adeleine` and `wally`, green; `just boot`, 302 passed. A Blurred Line's `just tests`: 659 passed, 2 skipped and 1 red, `test_patches.py`, which asked for the written decisions of map 6; with them committed that file passes, and the whole suite was not run again. **No golden moved**, so no test looks at those pixels. `just test-game` was not run: its cartridge is equal. After merging main, which brought no change, only the patches' and the crates' tests were run.
+
+**The time**: between 8 and 1,170 s a game before and 8 and 1,028 after. Not a fair comparison, since the first round also had the songs' measurements and ca65 to do and a busier machine; nothing says the search costs anything that shows.
+
+When merging, `just install advocate`.
