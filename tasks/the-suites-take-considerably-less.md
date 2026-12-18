@@ -2,10 +2,10 @@
 name: "The suites take considerably less, covering the same"
 description: "The test game runs in one process unless told otherwise: 1 h 24 min in series, 13 to 26 in parallel. That first, and then where the time of the whole verification goes, measured, without losing a case, a core or a golden"
 type: test
-status: queued
+status: doing
 author: taro
-agents: [Hornero]
-assignee: hornero
+agents: [Hornero, Carpintero]
+assignee: carpintero
 links:
   relates: [bsnes-draws-every-frame-of-the-suites, processes-does-not-follow-the-suites-running, the-suites-keep-every-console-they-opened]
 ---
@@ -62,3 +62,23 @@ The whole test game on main, `just test-game -n 8`, 2,083 passed, with nothing
 else heavy beside it. The boot took 4 min 37 s and A Blurred Line's suite
 1 min 29 s. So what is left of the verification is mostly the builds with
 their tracks: Vampires Dawn's, 570 s.
+
+### 2026-12-18, hornero: A whole verification, stage by stage; Carpintero takes it
+
+The last one, on `2d53a4ba`, with nothing heavy beside it: the boot 4 min 12 s,
+A Blurred Line's suite 1 min 8 s, the test game with `-n 8` 8 min 21 s, 2,113
+passed. The builds with their tracks, one game after another:
+
+    BUILT abl 121 s
+    BUILT book-of-three 30 s
+    BUILT desert-nightmare 62 s
+    BUILT dooms2 53 s
+    BUILT el-dorado 9 s
+    BUILT frozen-world 103 s
+    BUILT ib 77 s
+    BUILT lisa-the-first 10 s
+    BUILT sunset-over-imdahl 84 s
+    BUILT the-longing-ribbon 778 s
+    BUILT the-way 83 s
+    BUILT vampires-dawn 450 s
+    BUILT zounds 51 s
