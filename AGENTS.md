@@ -517,10 +517,12 @@ cannot measure: there `ld65` says by how much it overflows.
 **The conversion cache is one for every checkout**: `CACHE` in
 `machine.just`, `~/.cache/advocate` here. It keeps the stages' answers,
 `ca65`'s objects and the MSU-1 tracks. Its key carries the content of the
-inputs **and of the binary that produces them**, `advocate`, so any change
-to any stage throws every stage's answer away and it never has to be
-deleted by hand; it rests on a stage reading nothing its request and flags
-do not name, as `key` in `stage.rs` says. A change in what is cached is
+inputs **and of the code that answers**: each stage's crate and the ones it
+is compiled with, hashed by `build.rs` in `rm2k-snes-convert`, not the whole
+`advocate`. So a change throws away only the answers of the stages it
+reaches, a merge finds what its branch built, and it never has to be deleted
+by hand; it rests on a stage reading nothing its request and flags do not
+name, as `key` in `stage.rs` says. A change in what is cached is
 verified with `NO_CACHE=1`: the ROMs have to be byte for byte equal.
 **What nobody used in four days goes**: `advocate build` sweeps it once a
 day, only if no other process holds the cache's lock —see "The conversion

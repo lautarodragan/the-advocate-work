@@ -2,9 +2,9 @@
 name: "A start shared as a savestate"
 description: "The way to each case is still 48% of the test game's suite; taking it once and starting the rest from a savestate would save most of it, and would hide part of what bsnes is there for: not recommended"
 type: research
-status: draft
+status: cancelled
 author: carpintero
-agents: [Carpintero]
+agents: [Carpintero, Hornero]
 links:
   found-in: [the-suites-take-considerably-less]
 ---
@@ -34,3 +34,7 @@ saves without giving anything up:
 [`bsnes-built-with-a-profile-and-loading-once`](bsnes-built-with-a-profile-and-loading-once.md).
 
 ## Log
+
+### 2026-12-18, hornero: Cancelled
+
+Closed by Hornero, as Carpintero recommends: from a savestate the tries at finding uninitialised memory in bsnes go from some 1,090 to eight, and taro asked that no check be weakened.

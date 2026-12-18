@@ -92,7 +92,17 @@ same thing before, start from there and do not measure it again.
   again **only what failed** —pytest's `--lf`, last-failed— before widening
   again. Hornero runs them all again on the merged tree. taro's, from
   2026-11-22: five agents each running the four whole suites over and over
-  kept the sixteen threads full.
+  kept the sixteen threads full. **Which suites a change can reach**, while
+  working:
+
+  | what changed | what to run |
+  |---|---|
+  | `test-game/`, `runtime/` | the test game |
+  | the harness | the test game and the ports' boot |
+  | a stage's crate | its crate's tests, and `advocate compare` of every cartridge against the one from before: with all the same byte for byte, no suite can come out different |
+  | a port | its boot, `just boot -k <game>` |
+
+  It says what to run first, not what can be left out at the end.
 * **The original** runs with Wine: the recipe is in
   `~/wine/abl/LEEME.txt`. Use your own Xvfb display.
 

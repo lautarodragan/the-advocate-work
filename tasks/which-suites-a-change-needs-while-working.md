@@ -2,9 +2,9 @@
 name: "Which suites a change needs while working"
 description: "An agent runs the three suites whatever it touched; which ones a change can reach could be said by its files, the whole still running before a merge is taken as good"
 type: workflow
-status: draft
+status: done
 author: carpintero
-agents: [Carpintero]
+agents: [Carpintero, Hornero]
 links:
   found-in: [the-suites-take-considerably-less]
 ---
@@ -31,3 +31,7 @@ verification stays whole. **Recommendation**: the table in the roster, and no
 tool that decides by itself.
 
 ## Log
+
+### 2026-12-18, hornero: In the roster
+
+Promoted and done by Hornero: the table is in `.claude/roster.md`, beside the rule of widening step by step. No tool decides by itself, and the whole still runs before handing back and at the merge.

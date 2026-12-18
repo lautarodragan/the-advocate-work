@@ -2,9 +2,9 @@
 name: "The Longing Ribbon's cold build waits for a picture or two on one core"
 description: "From nothing it takes fifteen minutes, twelve of them with one or two cores busy: one map's preparation, 348 s, and one common event's pictures, 374 s; converting the common events in parallel gained nothing"
 type: optimization
-status: draft
+status: todo
 author: carpintero
-agents: [Carpintero]
+agents: [Carpintero, Hornero]
 game: the-longing-ribbon
 links:
   found-in: [the-suites-take-considerably-less]
@@ -33,3 +33,7 @@ when Adeleine, Voodoo, the images' crate or what they use change: 24 of the
 last 112 changes to the Rust.
 
 ## Log
+
+### 2026-12-18, hornero: To do, low priority
+
+Promoted by Hornero: measured, it changes nothing seen, and the same bytes have to come out. Low priority: it is paid only when the pictures' stage changes. First find out which map and which common event.
