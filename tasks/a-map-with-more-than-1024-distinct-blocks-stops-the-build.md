@@ -3,9 +3,9 @@ name: "A map with more than 1024 distinct blocks stops the build"
 description: "Wally's block table holds 1024 blocks, and The Longing Ribbon's two wildernesses use 1133 and 1354: the converter stops on each, and the port has to leave them out"
 type: feature
 game: the-longing-ribbon
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
@@ -90,6 +90,6 @@ blocks past the 1024th: `test_longing_ribbon.py` in the ports.
 Every port built with main's tools (`79600fe2`) and with the branch merged
 with it (`22e8cd35`), and every piece the converter writes compared, one by
 one, `mapdata.bin` by its `mapdata.inc`, besides `musicdata`, `slots.json`,
-`culprits.json` and `degradations.json`: equal in the ten games looked at
-(all but ABL and Vampires Dawn at this point). What changes in their ROMs is
+`culprits.json` and `degradations.json`: equal in all twelve but for one
+common event of Vampires Dawn, which is the paintings' fix. What changes in their ROMs is
 the two bytes `pick_hero_graphic` loses, of the port's other fix.

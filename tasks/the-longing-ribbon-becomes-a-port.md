@@ -3,8 +3,8 @@ name: "The Longing Ribbon becomes a port"
 description: "taro wants The Longing Ribbon (Gibmaker, RPG Maker 2000) ported: the survey's project with its game and its data/ in the ports, the MSU-1 required, what its survey found fixed or left as known issues, and its page in the book"
 type: feature
 game: the-longing-ribbon
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Tijereta]
 links:
@@ -142,3 +142,22 @@ some in the sprites and some big, transparent, and one kind of
 were over a black screen. Seen by turning on its switch, 1541, in both
 cartridges, fourteen times with the same draws: the portraits come up. ABL,
 Zounds and the other nine write the same pieces as main.
+
+### 2026-12-18, Tijereta: Verified on the merged trees; for Hornero
+
+Each branch, `tijereta-ribbon-port`, has its repo's `main` merged:
+the-advocate `22e8cd35`, ports `3a95b93e`, docs `4a3aee8`.
+
+* `just test`: 38 passed. The crates `wally`, `convert` and `events`: green.
+* `just test-game` with FluidR3: 2013 passed, 7 skipped, 1 xfailed.
+  `just lint`: green.
+* The ports' `just build` without tracks, every game, and `just boot`:
+  **296 passed**. ABL's `just tests`: 660 passed, 2 skipped.
+* Every port against main's tools, piece by piece: the converter writes the
+  same for all but Vampires Dawn's common event 50, above. In every ROM,
+  `pick_hero_graphic` is two bytes shorter, which shifts what follows.
+
+**To install when merging**: `advocate`.
+
+Not verified: the game past the second floor but by jumps, and nothing on a
+console. The build is Hornero's to deliver, from main.

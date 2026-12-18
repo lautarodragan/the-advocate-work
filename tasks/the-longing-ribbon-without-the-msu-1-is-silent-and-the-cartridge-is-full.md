@@ -3,8 +3,8 @@ name: "The Longing Ribbon: without the MSU-1 it is silent, and the cartridge is 
 description: "Its 32 songs are WAVs, so the SPC700 plays none; and with 110 of its 112 maps it already takes 119 of the 126 data banks, pictures first. Whether a port requires the MSU-1 decides both"
 type: feature
 game: the-longing-ribbon
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 author: tijereta
 agents: [Tijereta]
 links:
