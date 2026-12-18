@@ -2,12 +2,13 @@
 name: "LISA: The First: its music is recordings only"
 description: "Every song LISA plays is an MP3 or a WAV, none a MIDI: without the MSU-1 the whole game is silent, and with it 13 of its 21 songs need the MP3 to be a song"
 type: feature
-status: doing
+status: testing
 author: mulita
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 links:
   found-in: [lisa-the-first-what-it-takes-to-port]
+  found: [lisa-the-first-with-its-msu-and-without-its-tracks-is-silent]
 ---
 
 Seen by Mulita on 2026-12-15, measuring LISA: The First with the-advocate
@@ -71,3 +72,42 @@ The MSU-1 is required, as in Vampires Dawn. LISA is a port since 2026-12-16, so 
 ### 2026-12-17, Hornero: Queued by taro, and taken
 
 Checked: LISA's advocate.toml says nothing of msu, and Vampires Dawn's says required. Answered (1) by taro.
+
+### 2026-12-17, Mulita: Required, and the screen seen on both cores
+
+On the ports' `mulita-three`, from `fcb579b0`: `msu = "required"` in LISA's
+`advocate.toml`. In the book, a decision page of the port's own, the pages
+that said "the one exception", and the line out of LISA's "Known issues".
+
+**What else `required` changes**, looked at in the converter and in the two
+builds:
+
+* **Nothing moves out of the ROM.** The packing sends the fewest pieces
+  that make the rest fit, and LISA fits: 15 pieces go to the `.msu`, the
+  same 15 as before, the debug screen's, which go in every game.
+* **The ROM pays** 586 bytes of bank 1 —178 left, its tightest bank— and
+  some 2 KB of data, for the question, the screen and the code that could
+  read a piece from the `.msu`.
+* **The tests** of the games already play a game that requires it with its
+  `.msu`: `test_boot.py`, `test_title_first.py`, `test_debug_screen_room.py`
+  and `test_lisa_exit_game.py` pass for LISA.
+
+Without the `.msu`, on snes9x and on bsnes, the same screen, which stays:
+"This game needs an MSU-1." and how to play it. Its golden and
+`tests/test_lisa_needs_the_msu.py` are new; the capture is in
+`/shared/captures/2026-12-17-lisa-needs-the-msu/`.
+
+Not looked at: the console. And what it does not do: with the `.msu` and
+without the tracks it starts, silent —
+[`lisa-the-first-with-its-msu-and-without-its-tracks-is-silent`](lisa-the-first-with-its-msu-and-without-its-tracks-is-silent.md)—.
+
+### 2026-12-17, Mulita: Ran, and what to install
+
+the-advocate `63348ed5`, the ports `13d1720c`, the book `f6ff719`, all
+`mulita-three`: `just test` 38 passed, `rm2k-snes-screens`' tests green,
+`just lint` clean, `just boot` 284 passed, ABL's `just tests` 660 passed and
+2 skipped. When merging, `just install advocate`.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate f87f0f63, ports 5784b294, docs 572b5cf1. The merged trees are Mulita's branches', so her runs hold; the test game's whole run had test_flight.py's two reds, fixed after it and run alone, and CI plays it whole on this push.

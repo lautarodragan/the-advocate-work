@@ -3,12 +3,13 @@ name: "The hub's graphicless events wander"
 description: "Event pages of the test game that do not say how they move take RM2k's default, random, so the hub's chain, every-frame and jump-away events walk off their cells unseen; the camp's did the same and broke a save test"
 type: test
 game: test-game
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 agents: [calandria, Mulita]
 author: calandria
 links:
   found-in: [the-move-menu-shop-title-and-saving]
+  found: [a-walker-at-frequency-8-out-of-sight-keeps-its-route-slot]
 ---
 
 Seen by Calandria on 2026-11-30, on the move's merged tree (the-advocate
@@ -49,3 +50,45 @@ seen.
 ### 2026-12-17, Hornero: Queued by taro, and taken
 
 Checked on 2026-12-17: 372 of the test game's 1116 event pages do not say how they move, 312 of them on map 1, which tests/hub.py writes.
+
+### 2026-12-17, Mulita: Every page says how it moves, and a test asks for it
+
+The 372 pages looked at one by one: 303 are the Guide's, the Tester's and
+the Shelf's, written by `tests/hub.py`, which now writes the key; 69 by
+hand, 9 on map 1 and 60 on 24 other maps. None is there to walk —they are
+parallel and automatic pages with no graphic, second pages that switch
+something off, the crossing's two events on one cell, the theatre's
+Prompter, the Bird's page once it has flown—, so all are `stationary`. The
+ten pages that say `random` already said it.
+
+`tests/test_moves_said.py` reads `src/maps/`, runs no ROM, and is red for a
+page without the key: red before, with the 372.
+
+### 2026-12-17, Mulita: The suite: one test lived on the dice
+
+`just test-game` whole, with FluidR3_GM: 1983 passed, 7 skipped, 1 xfailed,
+and one red on both cores, `test_flight.py`. No golden moved, and no other
+test's timing.
+
+The walkers' draws come from one generator, `walk_rng`, which starts at the
+same seed on each boot: the hub's events no longer draw from it, so the
+flight's walkers got other draws. The test asked that eight of the ten
+wanderers walk, and one of the three that flee runs east ahead of the hero
+and, in about half of 20 draws tried, is still in sight there with its
+slot, so seven have one: the console does right and the test was green by
+its draw. It now takes off the eight the ones that flee that were in sight.
+Green on both cores, and on 23 of 24 draws in snes9x.
+
+The one left is a bug of the engine, not fixed:
+[`a-walker-at-frequency-8-out-of-sight-keeps-its-route-slot`](a-walker-at-frequency-8-out-of-sight-keeps-its-route-slot.md).
+
+### 2026-12-17, Mulita: Ran, and what to install
+
+the-advocate `63348ed5`, the ports `13d1720c`, the book `f6ff719`, all
+`mulita-three`: `just test` 38 passed, `rm2k-snes-screens`' tests green,
+`just lint` clean, `just boot` 284 passed, ABL's `just tests` 660 passed and
+2 skipped. When merging, `just install advocate`.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate f87f0f63, ports 5784b294, docs 572b5cf1. The merged trees are Mulita's branches', so her runs hold; the test game's whole run had test_flight.py's two reds, fixed after it and run alone, and CI plays it whole on this push.

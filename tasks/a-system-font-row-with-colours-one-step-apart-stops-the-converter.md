@@ -3,9 +3,9 @@ name: "A System font row with colours one step apart stops the converter"
 description: "Alter Aila's two Systems have font rows whose pixels differ by one 15-bit step —(159,159,158) beside (160,158,160)—, invisible; `ink_colors` asks for a single colour per row and stops the whole game"
 type: bug
 game: alter-aila
-status: doing
+status: testing
 author: calandria
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -43,3 +43,41 @@ Promoted by Hornero: counted in Alter Aila with its pages and cases, what RPG_RT
 ### 2026-12-17, Hornero: Queued by taro, and taken
 
 Checked: ink_colors still asks for a single colour. No port of today stops there, so no ROM should change.
+
+### 2026-12-17, Mulita: The rule, and its test
+
+On the-advocate `mulita-three`, from `ab6edc01`: a row of a System font
+colour whose colours are **at most one 15-bit step apart in every channel**
+—from the row's least to its most, so a gradient of small steps does not
+pass— takes the most common one, the leftmost of those that tie. A row with
+a real difference stops the build with the same message as before.
+
+The message window's own `ink_colors` (`message_window.rs`) does not have
+the problem: since 2026-10-12 it takes the most common whatever the
+difference, and the conversion warns. Both now call the one function that
+chooses, `message_window::most_common`; its behaviour is the same.
+
+`rm2k-snes/screens/tests/ink_rows.rs` has Alter Aila's rows as they are in
+`System01`; red before, with the survey's message. By hand, over the game's
+real `System01` and `System01(2)`: the twenty colours of both pass. The
+whole game was not built: after this one it stops at
+[`a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette`](a-system-whose-font-colours-are-gradients-does-not-fit-the-menu-s-palette.md),
+which is a draft of its own.
+
+### 2026-12-17, Mulita: No ROM of today changes
+
+`advocate compare` of every port's `release`, the build of `ab6edc01` /
+`fcb579b0` against `25b0b3d9` / `13d1720c`: ABL and ten of the other eleven
+equal byte for byte but for the build's id, their `.msu` too. LISA's differs,
+by the MSU-1 it requires now.
+
+### 2026-12-17, Mulita: Ran, and what to install
+
+the-advocate `63348ed5`, the ports `13d1720c`, the book `f6ff719`, all
+`mulita-three`: `just test` 38 passed, `rm2k-snes-screens`' tests green,
+`just lint` clean, `just boot` 284 passed, ABL's `just tests` 660 passed and
+2 skipped. When merging, `just install advocate`.
+
+### 2026-12-17, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate f87f0f63, ports 5784b294, docs 572b5cf1. The merged trees are Mulita's branches', so her runs hold; the test game's whole run had test_flight.py's two reds, fixed after it and run alone, and CI plays it whole on this push.

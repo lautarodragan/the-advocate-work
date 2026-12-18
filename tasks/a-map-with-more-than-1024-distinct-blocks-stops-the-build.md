@@ -3,9 +3,10 @@ name: "A map with more than 1024 distinct blocks stops the build"
 description: "Wally's block table holds 1024 blocks, and The Longing Ribbon's two wildernesses use 1133 and 1354: the converter stops on each, and the port has to leave them out"
 type: feature
 game: the-longing-ribbon
-status: queued
+status: doing
 author: tijereta
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
   blocks: [the-longing-ribbon-becomes-a-port]
