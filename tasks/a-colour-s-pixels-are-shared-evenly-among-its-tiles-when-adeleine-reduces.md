@@ -40,7 +40,7 @@ before merging, as with the restarts, which moved 222.
 
 ### 2026-12-18, Carpintero: a question for taro
 
-Adeleine can weigh each 8x8 cell by the pixels it really has, instead of sharing each colour evenly among the cells that use it. Measured on every game, nothing merged: the pictures are in the captures of 2026-12-18, "adeleine-counts". `gain-1.png` first, The Frozen World's map 140 and its sky; then `loss-1.png`, what gets worse.
+Adeleine can weigh each 8x8 cell by the pixels it really has, instead of sharing each colour evenly among the cells that use it. Measured on every game, nothing merged: the pictures are in the captures of 2026-12-18, "adeleine-counts". `gain-1.png` first, The Frozen World's map 140 and its sky; then `cells-1.png`, where single cells get worse inside pictures that get better, and `loss-1.png`, the pictures that get worse. Past the first row, most of it is hard to see either way.
 
 **To decide**: whether it changes, and how.
 

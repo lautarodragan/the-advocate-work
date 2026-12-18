@@ -160,7 +160,7 @@ Every call of one cold conversion of the thirteen ports and the test game, repla
 
 | map | layer | palettes | pixels moved today |
 |---|---|---|---|
-| A Blurred Line 6 | map, mode 1 | 5 | 441 |
+| A Blurred Line 6 | map, mode 1 | 5 | 147, in each of its three drawings |
 | The Frozen World 32, 46, 58 | above | 2 | 6, 12, 18 |
 | Vampires Dawn 84 | above | 3 | 16 |
 | LISA the First 32 | map, mode 1 | 5 | 996, in a try thrown away |
@@ -172,7 +172,7 @@ Where best-fit fits, 2,574 calls, overload-and-remove takes fewer palettes in 19
 
 ### 2026-12-18, Carpintero: what to do: the exact search, behind best-fit
 
-On screen it is five maps and 493 pixels that go back to the original's colour: A Blurred Line 6, The Frozen World 32, 46 and 58, Vampires Dawn 84. Built with overload-and-remove behind best-fit, those of The Frozen World and Vampires Dawn change and no other picture of any game does. Small, but it loses nothing and there is nothing to choose, so it meets the four conditions to go to `todo` without asking: Hornero's to say.
+On screen it is five maps and 199 pixels that go back to the original's colour: A Blurred Line 6, The Frozen World 32, 46 and 58, Vampires Dawn 84. Built with overload-and-remove behind best-fit, those of The Frozen World and Vampires Dawn change and no other picture of any game does. Small, but it loses nothing and there is nothing to choose, so it meets the four conditions to go to `todo` without asking: Hornero's to say.
 
 **What to do**: `search` in `snes/adeleine/src/overload.rs`, on the branch `carpintero-colours` of the-advocate, some 130 lines with its tests on the four tiles of this task and the nine of `KNOWN`, called in `reduce_colors` where `try_pack` answers `None`, with a limit of 100,000 steps. Without `overload_and_remove`, which it makes unnecessary. `try_pack` stays as it is. Moving the few goldens of those five maps, if any shows the pixels. `packing.png`, in `/shared/captures/2026-12-18-adeleine-counts/`, shows the places. With the real pixels it adds nothing to the error: each can go alone.
 
