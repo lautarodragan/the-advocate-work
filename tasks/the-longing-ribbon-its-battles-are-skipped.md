@@ -10,7 +10,7 @@ assignee: tijereta
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
   relates: [controlvars-into-the-variable-another-one-points-to, variables-a-pointer-reaches-can-be-named-in-the-project-file]
-  found: [past-a-branch-that-jumped-the-events-are-the-other-map-s]
+  found: [past-a-branch-that-jumped-the-events-are-the-other-map-s, a-colour-code-inside-an-actor-s-name-shows-as-it-is-written]
 ---
 
 Found by Tijereta on 2026-12-17, playing the port at the-advocate
