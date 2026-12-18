@@ -3,10 +3,10 @@ name: "Unterwegs in Düsterburg: ChangeFaceGraphic leaves its troop pages out"
 description: "1,348 ChangeFaceGraphic in the game's troop pages, the battle's talk, leave 570 pages out —521 for that alone—: of the 866 troop pages, 200 compile"
 type: feature
 game: unterwegs-in-dusterburg
-status: queued
-assignee: hornero
+status: doing
+assignee: calandria
 author: chaja
-agents: [Chajá]
+agents: [Chajá, Calandria]
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
 ---
