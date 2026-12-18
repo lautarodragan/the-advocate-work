@@ -2,10 +2,11 @@
 name: "Doom's Day 2 starts without its opening"
 description: "Map 1's automatic page —the warning, Will's introduction, the question about the player's name— is left out whole for its one EnterHeroName: the game starts with the hero standing in the room"
 type: bug
-status: todo
+status: testing
 author: calandria
 agents: [Calandria]
 game: dooms2
+assignee: taro
 links:
   found-in: [ib-the-word-panels-ask-for-a-name]
   relates: [ib-the-word-panels-ask-for-a-name]
@@ -42,3 +43,16 @@ skipped command described above.
 ### 2026-12-18, hornero: It comes with the name screen
 
 Promoted by Hornero: taro chose the whole name screen, and this page comes back with it. Closed there.
+
+### 2026-12-18, Calandria: The opening shows whole
+
+Done by [`ib-the-word-panels-ask-for-a-name`](ib-the-word-panels-ask-for-a-name.md):
+with the name screen the page compiles. Played from the title, with "Ana"
+typed:
+
+![The opening, box by box](images/dooms-2-starts-without-its-opening/opening.png)
+
+The warning, Will's introduction, the question, the screen, the name in Will's
+mouth and as who speaks, and the choice; at its end switch 5 is on and the
+player has control on map 1. The ports' `test_dooms2_opening.py`, on both cores,
+compares the screen and the two boxes with the name.

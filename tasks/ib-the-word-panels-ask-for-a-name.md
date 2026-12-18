@@ -1,17 +1,17 @@
 ---
 name: "Ib: the word panels ask for a name"
-description: "Ib asks for a typed word at its \"Fish\" panel, map 139, with RM2k's name screen on a dummy actor and a branch on that actor's name. The branch compiles since 2026-12-18; the screen is researched and waits for taro. The doors of maps 48 and 63 never open it in the original"
+description: "Ib asks for a typed word at its \"Fish\" panel, map 139, with RM2k's name screen on a dummy actor and a branch on that actor's name. Both are done, and the panel takes its word; Doom's Day 2's opening comes back with them. The doors of maps 48 and 63 never open the screen in the original"
 type: feature
-status: doing
+status: testing
 author: cardon
 agents: [Cardón, Calandria]
 game: ib
-assignee: calandria
+assignee: taro
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [hero-name-screen, ib-two-doors-shut-by-code-that-never-runs, dooms-2-starts-without-its-opening]
   duplicated-by: [hero-name-screen]
-  found: [ib-two-doors-shut-by-code-that-never-runs, a-jump-into-a-body-that-is-not-its-blocks-last, dooms-2-starts-without-its-opening]
+  found: [ib-two-doors-shut-by-code-that-never-runs, a-jump-into-a-body-that-is-not-its-blocks-last, dooms-2-starts-without-its-opening, the-text-layer-s-row-clear-clears-nothing]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for
@@ -233,3 +233,86 @@ It waits for a free agent and for what is running in the event compiler and
 in Ib's pictures. The steps are in the research, "The name screen". With it,
 Ib's two doors get their `data/` back, `typed_actors` goes, and Doom's Day 2's
 opening is looked at on screen.
+
+### 2026-12-18, Calandria: The screen, built
+
+Branches `calandria-screen`, in the-advocate, the ports and the-advocate-docs, on
+top of main's `248264ec` and `972bff61`. The opcode is 0x6C, Tijereta's being
+0x6B.
+
+**How it is made**, in the book's "The name screen": the windows and the cursors
+from the converter, the letters by the text layer, one piece of code in the
+fifth code bank. Decided here, beyond what was above:
+
+* **what is typed becomes a known name's number when it is one** —a
+  `ChangeHeroName`'s, the database's, or one some branch asks of that
+  actor—, so the branch on a name stays as it was. Only a name nobody wrote
+  keeps its letters, sixteen bytes per actor in RAM and in the save;
+* **nobody pays for it without using it**: the dispatch table of the opcodes
+  ends before its entry in a cartridge whose game does not open the screen;
+* the place of `<Symbol>` is blank and types a space; a command that asks for
+  the symbols page opens the letters, and the build says so;
+* a name there already that is longer than twelve letters is kept whole if
+  the player leaves it as it is.
+
+**The test game**: five cases, "Names" at the tester, and fifteen tests on both
+cores. Each was seen red with a piece of the runtime taken out: the letters not
+compared, the limit, the button's two places, the letters out of the save, the
+slot's strip, the typed name's number.
+
+### 2026-12-18, Calandria: Ib's panel and Doom's Day 2's opening, played
+
+![RPG_RT's and the console's, Ib's and Doom's Day 2's](images/ib-the-word-panels-ask-for-a-name/beside-the-original.png)
+
+On the left RPG_RT's, in the middle the console's, on the right the two boxes
+that follow Doom's Day 2's. The windows, the letters and the keyboard's cursor
+fall on RPG_RT's pixels. The rest of the captures, and every new golden, in
+`/shared/captures/2026-12-18-the-name-screen/`.
+
+* **Ib, map 139**: "Crow" and "FiSH" are wrong, "fish" turns on switch 663. The
+  ports' `test_ib_word_panel.py`, on both cores.
+* **Ib, maps 48 and 63**: the `data/` is the game's again, with the half that
+  never runs, and `test_ib_panel_doors.py` stays green.
+* **Doom's Day 2's opening** shows whole: `test_dooms2_opening.py`, and
+  [`dooms-2-starts-without-its-opening`](dooms-2-starts-without-its-opening.md).
+
+Time, in the test game on both cores: seven black frames to open, where the
+shop takes three, because the keyboard's letters are composed with the screen
+off; two to the map back. A letter shows four or five frames after the key, the
+cursor moves in two.
+
+### 2026-12-18, Calandria: What was run, and what it costs
+
+At `2beca447` in the-advocate, `fea2023b` in the ports and `428e605` in the docs,
+with that checkout's tools:
+
+* `just lint`; `just test`, 38; the crate tests of the bytecode, the events, the
+  emission, the screens, the converter and the cartridge;
+* `just test-game`, 2,113 passed;
+* the thirteen games built; `just boot`, 309; A Blurred Line's suite, 660;
+* `advocate compare` against main's tools `248264ec` and ports `972bff61`:
+  eleven are equal, the `.msu` too. Ib's and Doom's Day 2's change, the two that
+  open the screen.
+
+What those two pay, in bytes:
+
+| | Ib | Doom's Day 2 |
+|---|--:|--:|
+| bank 0 | 29, of 2,086 free | 50, of 2,143 |
+| bank 1 | 4, of 766 | 8, of 901 |
+| the fourth code bank | 182, of 7,005 | 323, of 4,936 |
+| the fifth | 1,170, of 11,229 | 1,170, of 14,226 |
+| data banks | 7,065 | 5,012 |
+| far RAM | 84 | 53 |
+
+The data counts the pages that now compile. The save grows by sixteen bytes
+for each actor the player can name.
+
+The screen is the same with and without the `.msu`: tried with Doom's Day 2's.
+
+**Not covered**: the console; a level up and a troop page's box with a typed
+name, which take it from the same place as the battle; a game with a gradient
+System and no room for the windows, which only a crate test sees.
+
+Captures: `/shared/captures/2026-12-18-the-name-screen/`. To merge: `just install
+advocate`. The harness changed too, and the ports' tests need it.
