@@ -2,8 +2,10 @@
 name: "The test game runs its cases in series"
 description: "`just test-game` runs pytest in one process, so its wall time is its CPU time; ABL's suite and the ports' boot run on xdist workers"
 type: test
-status: todo
+status: testing
 author: huron
+assignee: taro
+agents: [Carpintero]
 links:
   found-in: [how-much-of-a-test-is-the-emulator-drawing]
 ---
@@ -27,3 +29,7 @@ case's; its CPU would not drop. Not measured at today's size.
 ### 2026-12-06, Hornero: promoted to todo
 
 The longest suite, half an hour, on one core. First git blame: if serial is on purpose (bsnes's cothreads, the shared build), it says why there and this closes; if not, xdist as ABL's.
+
+### 2026-12-18, Carpintero: done with the suites' time
+
+Done in [`the-suites-take-considerably-less`](the-suites-take-considerably-less.md), the-advocate `7f1c2f6b`, merged as `59b54a61`: `PROCESSES`, half the threads by default, four in CI, where the suite went from 2,681 s to 1,724 on its first run.

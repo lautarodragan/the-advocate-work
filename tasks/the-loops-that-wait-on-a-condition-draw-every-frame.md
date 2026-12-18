@@ -32,3 +32,7 @@ that is, not measured.
 ### 2026-12-06, Hornero: promoted to todo
 
 Measured: drawing is a fifth to a third of a frame; a wait draws only the frame it returns, which is the one looked at. Nothing seen changes.
+
+### 2026-12-18, Carpintero: two of its three places done
+
+The generic `Session.until` and the waits of the ports' plays are done, in [`the-suites-take-considerably-less`](the-suites-take-considerably-less.md). What is left is A Blurred Line's own harness: `wait` in `playthrough.py`, `video.py` and `_one_tick` in `console.py`. Its suite takes about a minute, so it stays in todo, worth little.

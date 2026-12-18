@@ -2,8 +2,10 @@
 name: "fifteen_bits builds a list of tuples per screen"
 description: "Every comparison at 15 bits turns the screen into a Python list of tuples, one per pixel; with PIL and the comparisons it was about 50 s of ABL's suite's CPU and 40 s of the boot's"
 type: test
-status: todo
+status: testing
 author: huron
+assignee: taro
+agents: [Carpintero]
 links:
   found-in: [how-much-of-a-test-is-the-emulator-drawing]
 ---
@@ -27,3 +29,7 @@ again.
 ### 2026-12-06, Hornero: promoted to todo
 
 Measured in the profile; the comparison is the same at 15 bits, done on arrays.
+
+### 2026-12-18, Carpintero: done with the suites' time
+
+Done in [`the-suites-take-considerably-less`](the-suites-take-considerably-less.md), the-advocate `0bc405af`: a screen at 15 bits is its bytes, with the same sequence of pixels on top.
