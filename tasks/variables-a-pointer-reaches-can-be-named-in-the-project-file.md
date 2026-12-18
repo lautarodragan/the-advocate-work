@@ -66,3 +66,14 @@ Both bounds come out of the same pass. For each pointer it gives an interval `[l
 - **To warn**, a lower bound of the maximum ("it reaches at least X") is sure, but alone it can fall short, and what falls short is lost without a word.
 
 The exact maximum depends on how the game is played, so it is not computed.
+
+### 2026-12-18, Tijereta: both parts written
+
+In the-advocate, branch `tijereta-battles`: `[events] kept_variables`, and
+`rm2k-snes/events/src/pointers.rs`, which bounds what each pointer can hold
+with three passes and one more in which what still grows is taken as
+unbounded, up to the database's last variable. The build warns with the line
+to add. Only what is written through a pointer counts.
+
+By hand, over the dumps: The Way reads through `V[500]`; The Longing Ribbon
+and Seraphic Blue are the two that write lists.

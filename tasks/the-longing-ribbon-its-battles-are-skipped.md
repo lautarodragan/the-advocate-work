@@ -85,3 +85,19 @@ every game; and the slots for 52 and 59 to 66, which have a task of their
 own. `CallEvent` by a variable, a new opcode and a table per map, is
 designed and measured first, in this task —the cartridge is full, and the
 battle is pasted into 48 pages—, and written only if it comes out small.
+
+### 2026-12-18, Tijereta: an event that is not there does nothing; the call by a variable, designed
+
+In the-advocate, branch `tijereta-battles`. `MoveEvent` and `FlashSprite`
+already skipped an event the map does not have; now `ChangeEventLocation`,
+`TradeEventLocations`, a branch on where an event faces (it takes the
+`else`) and a `ControlVars` of its cell (it reads 0) do too, as easyrpg's
+`GetCharacter` giving null. Each is in `degradations.json`. Still a stop: a
+vehicle, an event on a map a variable chose, and one the console's RAM left
+out of the map, which RM2k has.
+
+`CallEvent` by a variable comes out small: no table per map. The opcode
+carries the two slots and the map's ids as runs of consecutive ones —one
+run, four bytes, on a map without gaps—, and the console looks for the
+event's first row in the page table it already has. Written as 0x6A; being
+measured.
