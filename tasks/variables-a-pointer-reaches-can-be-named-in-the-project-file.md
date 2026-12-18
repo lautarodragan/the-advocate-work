@@ -114,3 +114,7 @@ and a reset too.
 
 With the battles' branch, verified there. To install when merging:
 `advocate`.
+
+### 2026-12-18, Hornero: Merged and verified
+
+Merged into main and pushed: the-advocate 7e9b7ca8, ports 4ff72bab, docs 23d4fe5d. The merged trees are Tijereta's branches', so her runs hold: just lint and just test-game (2059 passed). Run again on the merge, with the tracks: every game's build, the ports' just boot (302 passed) and ABL's suite (660 passed). Delivered on 2026-12-18.
