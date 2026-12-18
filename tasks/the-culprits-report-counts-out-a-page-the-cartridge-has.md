@@ -2,7 +2,7 @@
 name: "just culprits counts out a page of The Frozen World that the cartridge has"
 description: "Map 1 event 25 page 1 is \"stopped at the page as a whole\" with 202 culprits that are elses and ends: the report pastes the bodies of the common events it calls, which go past 64 KB, where the cartridge calls them. The page is in the cartridge and runs"
 type: bug
-status: draft
+status: todo
 author: cardon
 agents: [Cardón]
 game: frozen-world
@@ -39,3 +39,7 @@ the page may call, and keep `skipped` as it is, which is asked apart. Then the
 change but for what pasting hid.
 
 ## Log
+
+### 2026-12-18, hornero: Promoted
+
+Promoted by Hornero: the report says out of a page the cartridge has, dumped from the same build, and the fix is to judge it as the cartridge compiles it. It changes no ROM.

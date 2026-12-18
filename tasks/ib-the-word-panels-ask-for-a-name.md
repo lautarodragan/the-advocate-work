@@ -2,11 +2,11 @@
 name: "Ib: the word panels ask for a name"
 description: "Ib asks for a typed word at its \"Fish\" panel, map 139, with RM2k's name screen on a dummy actor and a branch on that actor's name. The branch compiles since 2026-12-18; the screen is researched and waits for taro. The doors of maps 48 and 63 never open it in the original"
 type: feature
-status: queued
+status: doing
 author: cardon
 agents: [Cardón, Calandria]
 game: ib
-assignee: hornero
+assignee: calandria
 links:
   found-in: [ib-what-it-takes-to-port]
   relates: [hero-name-screen, ib-two-doors-shut-by-code-that-never-runs, dooms-2-starts-without-its-opening]
