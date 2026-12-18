@@ -104,3 +104,7 @@ enemy was left and the command menu came back for ever. The golden of
 
 **To get there in play**: Deep In Yern Forest, map 16: the touch at cell
 (12, 18), on the way from the village (the story's first stretch, early).
+
+### 2026-12-18, Hornero: An edge of the rule, in no game
+
+From the-cases-an-outside-audit-found-in-the-converter, checked by reading: kind walks a page's commands in a line, so a hidden ninth enemy shown in an IF and killed in its ELSE would be taken for scenery and left out. No game does it: this troop is the only one past eight members in the twelve. Nothing to change here; it is written for whoever meets a second one.

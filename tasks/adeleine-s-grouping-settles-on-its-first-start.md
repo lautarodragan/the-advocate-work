@@ -7,6 +7,8 @@ status: done
 assignee: taro
 author: carpintero
 agents: [Carpintero, cardon]
+links:
+  relates: [a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces]
 ---
 
 Measured by Carpintero on 2026-11-16, at the-advocate `705d24f5` and the

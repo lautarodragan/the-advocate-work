@@ -2,8 +2,8 @@
 name: "Ib: its menu is pictures, and is not drawn"
 description: "Ib turns RM2k's menu off and draws its own with pictures when cancel is pressed: a full-screen backdrop, the character's portrait, the rose and one 150x40 picture per item held. On the console none of them is shown, so cancel opens an invisible pause until cancel again"
 type: bug
-status: queued
-assignee: hornero
+status: doing
+assignee: cardon
 author: cardon
 agents: [Cardón]
 game: ib
