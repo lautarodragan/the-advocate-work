@@ -181,3 +181,9 @@ The merge with it, `e1f0d695`, had no conflicts; on it only the unit tests of
 ### 2026-12-18, hornero: Merged
 
 the-advocate `2a757517`, docs `c796c47`. The whole verification runs on the merged tree, with Carpintero's packer.
+
+### 2026-12-18, hornero: Verified on main
+
+the-advocate `2a757517`, ports `ddc61b14`, pushed: lint; `just test`, 38; the
+ports' boot, 302; A Blurred Line's suite, 660 passed and 2 skipped; the test
+game, 2,065 passed.
