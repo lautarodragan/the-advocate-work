@@ -8,7 +8,7 @@ agents: [Aguará, Cardón]
 assignee: cardon
 links:
   found-in: [what-is-missing-from-the-panoramas]
-  relates: [a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left]
+  relates: [a-map-event-named-after-a-jump-is-looked-up-on-the-map-the-page-left, ib-its-panorama-changes-keep-the-map-s-picture]
 ---
 
 Seen by Aguará on 2026-10-19, carrying the pictures a map's `ChangePBG`s

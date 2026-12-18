@@ -9,6 +9,7 @@ game: ib
 assignee: cardon
 links:
   found-in: [ib-what-it-takes-to-port]
+  relates: [a-changepbg-after-a-teleport-keeps-the-picture]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for
@@ -59,7 +60,7 @@ taro, 2026-12-17, in chat. So this one is measured and written, with what it wou
 
 ### 2026-12-18, Cardón: one cause for the 160: they come after a Teleport
 
-Read off today's release build, command by command, with the JSON of each page. **All 160 are the same case: `EraseScreen`, `Teleport` to another map, `ChangePBG`, `ShowScreen`**, so the picture is the panorama of the map the page jumped to, not of the one it is written on. Hornero's split, 86 on maps without a panorama and 74 on maps with one, counts the map the door is on, which plays no part. Every one of the 14 maps they arrive at has a panorama of its own: none needs a layer it does not have.
+Read off today's release build, command by command, with the JSON of each page. **All 160 are the same case: `EraseScreen`, `Teleport` to another map, `ChangePBG`, `ShowScreen`**, so the picture is the panorama of the map the page jumped to, not of the one it is written on. Hornero's split, 86 on maps without a panorama and 74 on maps with one, counts the map the door is on, which plays no part. Every one of the 16 maps they arrive at has a panorama of its own: none needs a layer it does not have.
 
 | arrives at | its panorama | asks for | uses | from maps |
 |---|---|---|--:|---|

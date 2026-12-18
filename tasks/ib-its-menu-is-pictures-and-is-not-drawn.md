@@ -9,6 +9,7 @@ agents: [Cardón]
 game: ib
 links:
   found-in: [ib-what-it-takes-to-port]
+  found: [ib-a-big-picture-with-pieces-over-it]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for
@@ -62,3 +63,20 @@ Left as a draft by Hornero: big work that only pays if Ib is ported (a name entr
 > Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
 
 taro, 2026-12-17, in chat. It is what taro's comment here asks already.
+
+### 2026-12-18, Cardón: which piece falls on which side; Mary's went in
+
+Common events 8, 12 and 21 show; 9, 13 and 22 erase. Every picture is at a constant place, opaque, untoned, never moved.
+
+| piece | Ib | Garry | Mary |
+|---|---|---|---|
+| backdrop, number 12 | never changes: needs the items | the same | **in** |
+| portrait, 13 | never changes: the same | the same | **in**, with the two that come later in its place |
+| rose, 18 | 5 pictures: researched | 10: researched | — |
+| items, 14 to 17 | 37 pictures: researched | 6: researched | drawn in her backdrop |
+
+**Mary's is drawn.** It was two big pictures under two numbers, of which the layer holds one, and nothing in it changes with what she holds. So in the port's `ib/data/` they are one picture, and the two that replace it later go under its number: what RM2k would show is the same. No tool changed for it. `ib/data/README.md` says it, `test_ib_mary_s_menu.py` holds it, on both cores. One ROM bank.
+
+**Ib's and Garry's are not**, and nothing of theirs went in: the backdrop and the portrait alone would fit, and would say "Item" over an empty list, which is worse than nothing. Taking the whole VRAM changes the count, as the assignment asked: a big picture already takes it and gives it back, and the menu **fits whole** in the background layer, 752 tiles of 1,024 and the seven palettes, if its pieces can go up apart from the backdrop. That is new in the converter and in the runtime, so it is measured and not built: [the research](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-18-ib-s-menu-of-pictures.html), and [`ib-a-big-picture-with-pieces-over-it`](ib-a-big-picture-with-pieces-over-it.md), with the question for taro.
+
+Captures: `/shared/captures/2026-12-18-ib-panoramas-and-menu/`.
