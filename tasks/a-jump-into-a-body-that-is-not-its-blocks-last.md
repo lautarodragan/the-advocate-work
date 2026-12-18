@@ -91,3 +91,44 @@ indent, of any block, finds it clear, since going into that body cleared it.
 That is the same question, asked by the same walk, so it is done here too. One
 from outside that may find anything else stays refused, and no page of the
 thirteen games has one.
+
+### 2026-12-18, Cardón: It compiles, and the pages that come in play
+
+`rm2k_rules::leftovers` says what each `else` or option finds in its indent's
+number, following `whereabouts`' walk, which now knows the battle's branch
+too; `label_targets` asks it. A jump into a body that is not the last compiles
+if the number is clear on every way there, or if it is between two bodies of
+one block and nothing wrote the indent. The walk and the runtime agree on
+these jumps: both go from the end of the body to the end of the block.
+
+**The test game**: `jump-into-a-body` and `jump-between-options`, ten jumps.
+The same two pages, run on RPG_RT under Wine, left the numbers the test
+expects. Seen red with the tools of before, both pages left out; green in
+snes9x and in bsnes.
+
+**Played, in the ports** (`/shared/captures/2026-12-18-jumps-between-bodies/`):
+
+* Ib's flower: refused, given the rose, given the bouquet; as on its own
+  RPG_RT, page by page. `test_ib_flower.py` in the ports plays the three.
+
+  ![The flower of map 33 asks, Garry warns, and it asks again](images/a-jump-into-a-body-that-is-not-its-blocks-last/ib-the-flower-refused.png)
+* Ib's panel of map 139, in a copy of the data with its `EnterHeroName`
+  turned into a `ChangeHeroName` to "fish": it jumps to "Fish"'s answer, turns
+  switch 663 on and the painting changes. In the port it still waits for the
+  name screen.
+* The Way, the thirteen enemies of map 47, which did nothing when touched:
+  with the game's "no battles" switch on, the reward at once; with it off, the
+  battle.
+
+  ![An enemy of map 47 with the battles off, and with them on](images/a-jump-into-a-body-that-is-not-its-blocks-last/the-way-an-enemy-skipped-and-fought.png)
+* The Way, map 51, the sword aura's mirror: it asks, and with no flow to
+  choose it jumps back into the option and asks again.
+* The Longing Ribbon, its key on maps 36 and 37, "Key does not fit." and the
+  talk of the treasure hunt; and its companion's page on map 4, which now
+  follows where the heroine goes, as eleven others like it.
+
+Not seen on a screen: The Way's common event 40, the injuries of its battles.
+
+**Found**:
+[`the-culprits-report-counts-out-a-page-the-cartridge-has`](the-culprits-report-counts-out-a-page-the-cartridge-has.md),
+The Frozen World's page of the list, which is in the cartridge.

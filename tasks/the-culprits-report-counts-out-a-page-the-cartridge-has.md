@@ -24,9 +24,11 @@ report, which says one thing is left to do where nothing is.
 
 **Why.** `judge_game`, in `rm2k-snes/events/src/culprits.rs`, compiles a
 map's page with `commons: None`, so each `CallEvent` to a common event is
-its body pasted. The page has over a hundred calls. Past command 510 the code
-is longer than the 64 KB a destination addresses, `usize_word` fails, and each
-`else` from there on is a culprit. The cartridge compiles the calls to
+its body pasted. The page has over a hundred calls. Adding up the bodies it
+pastes, by the sizes the cartridge compiled them to, they are 64,350 bytes at
+command 510 and 175,615 at the end: there the code goes past the 64 KB a
+destination addresses, `usize_word` fails, and each `else` from there on is a
+culprit. The cartridge compiles the calls to
 `OP_CALL`. The comment over the common events' loop says the same of them, and
 there the report gives them the shared bodies; the pages were left pasting so
 that `skipped` can say what a callee loses with the page's map.
