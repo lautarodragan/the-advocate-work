@@ -56,3 +56,28 @@ Counted again on today's release build: still 160, on 34 maps, 21 pictures. 86 o
 > Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
 
 taro, 2026-12-17, in chat. So this one is measured and written, with what it would take, and not implemented in the same go.
+
+### 2026-12-18, Cardón: one cause for the 160: they come after a Teleport
+
+Read off today's release build, command by command, with the JSON of each page. **All 160 are the same case: `EraseScreen`, `Teleport` to another map, `ChangePBG`, `ShowScreen`**, so the picture is the panorama of the map the page jumped to, not of the one it is written on. Hornero's split, 86 on maps without a panorama and 74 on maps with one, counts the map the door is on, which plays no part. Every one of the 14 maps they arrive at has a panorama of its own: none needs a layer it does not have.
+
+| arrives at | its panorama | asks for | uses | from maps |
+|---|---|---|--:|---|
+| 5 | `art_02` | `art_02_r` | 18 | 1, 6, 7 |
+| 7 | `art_01` | `art_01_r` | 12 | 5, 6 |
+| 48 | `pa_01` | `pa_02` | 12 | 46, 49, 50, 51 |
+| 51 | `pa_03` | `pa_04` | 1 | 48 |
+| 76 | `star` | `star_03` | 2 | 72, 77 |
+| 78 | `momo_01` | `momo_01_2` | 4 | 80, 82, 87 |
+| 81 | `momo_03` | `momo_03_2` | 3 | 82, 83 |
+| 82 | `momo_02` | `momo_02_2` | 5 | 78, 81, 88 |
+| 83 | `momo_04` | `momo_04_2` | 8 | 81, 84, 88, 92 |
+| 84 | `momo_05` | `momo_05_0`, `momo_05_4` | 3, 4 | 83, 85, 91 |
+| 86 | `momo_07` | `momo_07_2` | 4 | 85, 87, 90 |
+| 87 | `momo_08` | `momo_08_2` | 5 | 78, 86, 88, 90 |
+| 89 | `minka_02` | `minka_02_2` | 1 | 85 |
+| 90 | `minka_03` | `minka_03_2` | 2 | 86, 87 |
+| 92 | `minka_05` | `minka_07`, `minka_07_1` | 8, 4 | 83, 93, 95 |
+| 134 | `sin_00` | `sin_01` to `sin_04` | 16 each | 127, 129, 130, 131, 133, 136, 137, 138 |
+
+The lines that decide it: `changes_of` in Wally's `layers.rs`, which skips a `ChangePBG` once its page `jumped`, so the map jumped to never learns of the picture; and `CHANGE_PBG` in `events/src/compile.rs`, `filter(|m| !m.jumped …)`, which keeps the picture after a jump. The log says nothing because only the pictures Wally was told of are listed as dropped. So it is mechanical: give each map the pictures the pages that jump to it name.
