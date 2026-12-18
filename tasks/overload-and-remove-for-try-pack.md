@@ -2,8 +2,9 @@
 name: "Overload-and-remove for try_pack"
 description: "try_pack is best-fit decreasing; overload-and-remove, the pagination heuristic SuperFamiconv and rgbgfx use, finds packings best-fit misses. Measure how many layers fall into reduce_colors only because of that, and adopt it if any do"
 type: feature
-status: todo
+status: queued
 author: hornero
+assignee: hornero
 links:
   relates: [superfamiconv-as-an-oracle-for-palette-packing, try-pack-picks-the-smallest-group, try-pack-tie-break, a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces]
 ---
@@ -132,3 +133,19 @@ ways to give the seven letters seven colours, 1,008 fail. Smaller than the
 nine tiles of `KNOWN`, so it is the one for the regression test; how often
 it happens in the games is still step 1. `wally-compares-a-rescue-s-losses-by-kind`
 asks for the same whole conversion: one run serves both.
+
+### 2026-12-18, Hornero: Queued by taro: measured first, the three together
+
+> Los juegos se ven bien en general, pero si se pueden ver un poquito mejor sin perder nada, mejor aún. Vale la pena medirlo.
+
+taro, 2026-12-18, the order left to Hornero. One agent takes the three,
+`a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces`,
+`overload-and-remove-for-try-pack` and
+`wally-compares-a-rescue-s-losses-by-kind`, because they need the same
+thing: every call to Adeleine and every try of Wally's in a whole cold
+conversion of the twelve games, written down once and replayed. **This
+round changes no ROM**: it ends in numbers and, for what is worth it, in
+captures before and after for taro. The two of Adeleine are measured alone
+and together, since a better packing leaves fewer calls to reduce. They go
+after `desert-nightmare-the-dream-keeps-its-first-light`, which is small, and
+before the rest of the queue.

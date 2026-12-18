@@ -3,9 +3,10 @@ name: "A colour's pixels are shared evenly among its tiles when Adeleine reduces
 description: "reduce_colors gets each colour's pixels over the whole picture and splits them evenly among the tiles that have it: 63 in one tile and 1 in another count as 32 and 32, so the grouping weighs a tile by what it does not have. Its callers know the real counts"
 type: research
 game: advocate
-status: todo
+status: queued
 author: hornero
 agents: [Hornero]
+assignee: hornero
 links:
   relates: [adeleine-s-grouping-settles-on-its-first-start, overload-and-remove-for-try-pack, the-cases-an-outside-audit-found-in-the-converter]
 ---
@@ -41,3 +42,19 @@ before merging, as with the restarts, which moved 222.
 
 Read in the code and not measured. Research first, by taro's rule for the
 queue: it changes colours.
+
+### 2026-12-18, Hornero: Queued by taro: measured first, the three together
+
+> Los juegos se ven bien en general, pero si se pueden ver un poquito mejor sin perder nada, mejor aún. Vale la pena medirlo.
+
+taro, 2026-12-18, the order left to Hornero. One agent takes the three,
+`a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces`,
+`overload-and-remove-for-try-pack` and
+`wally-compares-a-rescue-s-losses-by-kind`, because they need the same
+thing: every call to Adeleine and every try of Wally's in a whole cold
+conversion of the twelve games, written down once and replayed. **This
+round changes no ROM**: it ends in numbers and, for what is worth it, in
+captures before and after for taro. The two of Adeleine are measured alone
+and together, since a better packing leaves fewer calls to reduce. They go
+after `desert-nightmare-the-dream-keeps-its-first-light`, which is small, and
+before the rest of the queue.
