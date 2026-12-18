@@ -82,3 +82,50 @@ passed. The builds with their tracks, one game after another:
     BUILT the-way 83 s
     BUILT vampires-dawn 450 s
     BUILT zounds 51 s
+
+### 2026-12-18, Carpintero: the test game in parallel by default
+
+Branches `carpintero-suites` in the-advocate, the ports and the docs, from
+2d53a4ba, 582000d5 and c7cd0ba. `test-game/justfile` takes `PROCESSES` and
+`--dist worksteal`, and stops without xdist before building, as the ports'
+`machine.just`; the default is half the machine's threads, because that
+repository is public and knows no machine: 8 here. `-n` by hand still wins.
+the-advocate `7f1c2f6b`.
+
+**CI**: the job took 51 min 25 s, 43 min 41 s of them this suite in series
+(run 50346843920), on a runner of 4 threads and 16 GB. It runs with
+`PROCESSES=4`, its every thread; the suite's eight processes are 2.5 GB at
+their peak here. How long it takes there is not measured: it needs a push.
+
+### 2026-12-18, Carpintero: where the test game's time goes, and the first two cuts
+
+The whole suite with eight processes and a profiling plugin in each, the
+machine otherwise quiet: 10 min 13 s, 4,546 s of CPU, 2.52 GB at its peak.
+Of those seconds:
+
+| | share |
+|---|--:|
+| emulating in bsnes | 68% |
+| emulating in snes9x | 12% |
+| opening 1,086 bsnes consoles, 0.35 s each | 8% |
+| comparing at 15 bits | 6% |
+| everything else | 6% |
+
+Read the other way, **the way to each case is half of it**: the guide's
+teleport 26%, the boot and the title 15%, the board's menus 10%. The cases
+of bsnes are five sixths of the time. One case was three minutes by itself,
+the long book's in bsnes; after it, none passes 22 s, and the hundred
+slowest of 2,121 are a quarter.
+
+Two things came out of that, both without a case, a core or a golden less:
+
+* **A screen at 15 bits was a Python list of tuples** (`0bc405af`): 272 s
+  comparing. Kept as its bytes, 6 s.
+* **The way to the case was drawn, frame by frame** (`aa73679f`): undrawn
+  now, and the harness refuses to show a screen nobody drew, so a test that
+  needed it goes red instead of seeing an old one. Five did.
+
+With both, beside other work of mine: 8 min 12 s, 3,779 s of CPU.
+
+On the way, a quirk of bsnes: the first frame it draws after the power-on or
+a reset has its last line black. The harness always draws that first one now.
