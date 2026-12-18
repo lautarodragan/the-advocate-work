@@ -2,9 +2,10 @@
 name: "Past the end of a branch that jumped, the page is taken for away"
 description: "Where a page may have jumped or not, the compiler takes the map it jumped to. In the two pages of the thirteen games where it matters, it had not: four monsters of The Frozen World never land a blow, and nobody turns in a scene of A Blurred Line"
 type: bug
-status: draft
+status: doing
 author: cardon
 agents: [Cardón]
+assignee: cardon
 links:
   found-in: [past-a-branch-that-jumped-the-events-are-the-other-map-s]
 ---
@@ -75,3 +76,10 @@ And in either, the skipped `CallEvent` has to say so.
 ### 2026-12-18, Cardón: Found, and left as a draft
 
 Not implemented: the assignment was to measure this half.
+
+### 2026-12-18, hornero: Promoted: the page's own map
+
+Promoted by Hornero: found in the data with its lines, it changes towards
+RM2k in the two pages there are, costs no byte and has nothing to choose.
+Option 3, and the log says when a `CallEvent` is skipped for this. Cardón
+goes on with it on the same branch, so both are merged and verified at once.
