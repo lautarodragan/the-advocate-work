@@ -1,0 +1,33 @@
+---
+name: "Doom's Day 2 starts without its opening"
+description: "Map 1's automatic page —the warning, Will's introduction, the question about the player's name— is left out whole for its one EnterHeroName: the game starts with the hero standing in the room"
+type: bug
+status: draft
+author: calandria
+agents: [Calandria]
+game: dooms2
+links:
+  found-in: [ib-the-word-panels-ask-for-a-name]
+---
+
+Found by Calandria on 2026-12-18, at the-advocate `bcf3e762` and the ports
+`ddc61b14`, counting who uses the name screen for
+[`ib-the-word-panels-ask-for-a-name`](ib-the-word-panels-ask-for-a-name.md).
+Read in the data and in `culprits.json`, not played.
+
+**What the game does.** Map 1, event 1, page 1, automatic, thirty commands:
+the warning about the content, "What was your name again?", the name screen
+on actor 8, and three boxes more that call the player by that name and say
+how to choose a chapter. At its end it turns on switch 5.
+
+**What the port does.** `EnterHeroName` does not compile and is the page's
+only culprit, so none of it shows.
+
+**What would bring it back without the screen**: skipping the command,
+noted, as others not done yet are, and calling the player by the
+database's name, "Player". It is safe only for an actor whose name no branch
+asks about: for one that is asked, the page has to stay out, or it would
+always say no. `typed_actors`, in the event compiler's indices, already
+stops such a branch, so Ib's panels would not change.
+
+## Log
