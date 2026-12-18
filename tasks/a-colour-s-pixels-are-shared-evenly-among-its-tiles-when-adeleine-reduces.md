@@ -8,7 +8,7 @@ author: hornero
 agents: [Hornero, Carpintero]
 assignee: taro
 links:
-  relates: [adeleine-s-grouping-settles-on-its-first-start, overload-and-remove-for-try-pack, the-cases-an-outside-audit-found-in-the-converter]
+  relates: [adeleine-s-grouping-settles-on-its-first-start, overload-and-remove-for-try-pack, the-cases-an-outside-audit-found-in-the-converter, big-pictures-lose-colours-by-luma]
 ---
 
 Pointed out by an analysis of the code taro asked of ChatGPT on 2026-12-18,
