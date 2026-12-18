@@ -76,3 +76,38 @@ The MSU-1 is required if The Longing Ribbon becomes a port. It is not one yet, s
 ### 2026-12-17, Hornero: it has its task
 
 It has its task now: the-longing-ribbon-becomes-a-port, queued, with the MSU-1 required, which is this one's part of it. It starts from the survey's project and builds it again, because what stopped it in the survey, the start that looped in the black among it, has been fixed since.
+
+## Log
+
+### 2026-12-18, Tijereta: The port requires the MSU-1, and its tracks
+
+`msu = "required"` in the port's `advocate.toml`, the model LISA's. Without
+the `.msu` it shows the engine's screen and does not start: a golden on both
+cores, `test_longing_ribbon.py`. The decision, in the book:
+`ports/the-longing-ribbon/decisions/the-msu-1-is-required-for-the-music-and-the-room.md`.
+
+**The room**: with every map in and the battles still out, 126 of 126 data
+banks and 4,967 B of gaps, and 55 pieces, 1,875,358 B, in the `.msu`. What
+no longer fits goes there by itself. Bank 1, the runtime's, is at 181 B, as
+in LISA's (178 B).
+
+**The tracks**, `TRACKS=1 just build`, alone: **60, 269.0 MB**, each
+recording at its own level. 33 songs, the 32 WAVs and the RTP's
+`GameOver3`, a MIDI; 27 of the tracks are other tempos, of
+19 songs, 119.5 MB of it. Those with many:
+
+| song | tempos |
+|---|---|
+| `SEdream1` | 50, 60, 70, 80, 100 |
+| `SEpulse` | 80, 100, 150 |
+| `SEkaos` | 50, 80, 100 |
+| `Hyakugojyuuichi` | 100, 120, 150 |
+| `Ep2_Prologue` | 70, 90, 100 |
+| `Ambience2` | 80, 100, 110 |
+
+Twelve more have two, and `Asylum`, which is in neither the game nor the
+RTP, none. They play in snes9x: the title, the three scenes of the intro and
+the crashed car all have sound.
+
+The ambience as samples on the SPC700 is not done, nor needed: it was the
+option not chosen.
