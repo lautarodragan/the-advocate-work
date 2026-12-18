@@ -11,7 +11,7 @@ links:
   relates: [the-longing-ribbon-what-it-takes-to-port]
   has-part: [the-longing-ribbon-without-the-msu-1-is-silent-and-the-cartridge-is-full]
   blocked-by: [a-map-with-more-than-1024-distinct-blocks-stops-the-build]
-  found: [the-longing-ribbon-its-battles-are-skipped, the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn, a-message-over-a-zoomed-picture-is-not-seen]
+  found: [the-longing-ribbon-its-battles-are-skipped, the-longing-ribbon-its-credits-and-chapter-pictures-are-not-drawn, a-message-over-a-zoomed-picture-is-not-seen, the-longing-ribbon-map-77-leaves-out-twelve-events-that-do-something]
 ---
 
 > Let's port it!

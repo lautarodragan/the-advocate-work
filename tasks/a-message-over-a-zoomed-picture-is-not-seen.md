@@ -19,6 +19,9 @@ Painting/Citation" in the game's menu, common event 15, show the painting
 growing from 80 % to 100 % in half a second, and then its title and its
 painter in a message without a window at the bottom. In the cartridge the
 painting grows and stays, without the text; A goes on as in the original.
+The original also keeps the map around the painting, and the cartridge has
+black there: that is a big picture's, "The transparency darkens" in the
+book's `divergences/what-large-pictures-do-not-model.md`.
 
 **Why** it is known and written: `runtime/big_picture_zoom.s`, "One that
 ends at another size stays in mode 7, where there is no second layer: a
