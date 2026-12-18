@@ -130,3 +130,44 @@ With both, beside other work of mine: 8 min 12 s, 3,779 s of CPU.
 
 On the way, a quirk of bsnes: the first frame it draws after the power-on or
 a reset has its last line black. The harness always draws that first one now.
+
+### 2026-12-18, Carpintero: the builds: the cache outlives a new advocate
+
+The builds' time was not the tracks: they were all in the cache, and cost
+each build less than half a second. It was that **the key of every stage's answer
+carried the whole `advocate`**. Each merge installs another one, so each
+verification converted the thirteen games from nothing, whatever the merge
+had touched; and, since a binary names the checkout it was compiled in, what
+the agent's worktree had already converted served nobody.
+
+`ca4aca3e` keys each answer by the code of its own stage, which is what
+[`a-stage-s-cache-key-once-it-is-a-library`](a-stage-s-cache-key-once-it-is-a-library.md)
+asked for. Of the 112 changes to the Rust on main since 2026-12-01 —all of
+which threw everything away—, Wally's maps would have been converted again
+after 50, and the pictures after 24.
+
+| the thirteen games, with their tracks | |
+|---|--:|
+| one after another, as verified today | 1,911 s |
+| from nothing, twelve with four at a time, and A Blurred Line | 1,113 + 111 s, 4.1 GB |
+| from the cache, four at a time, and A Blurred Line | 32 + 15 s, 1.6 GB |
+| from the cache, twelve at once, and A Blurred Line | 24 + 15 s, 2.6 GB |
+
+**Several games at once**: the thread limit is still 2,048. The root's
+`build` ran all twelve; now it runs `BUILDS` of them, four by default, and
+with four, ten games rendered all their tracks from nothing without reaching
+it. How many threads that took at its peak was not recorded: the run was cut
+before its end. From nothing the wall is The Longing Ribbon, a quarter of an
+hour by itself with one or two cores busy:
+[`the-longing-ribbon-s-cold-build-is-a-picture-on-one-core`](the-longing-ribbon-s-cold-build-is-a-picture-on-one-core.md).
+Two things were tried and gain nothing: its common events' pictures in
+parallel, and the largest game first.
+
+**The install** is a stage too, though not in the list above: `advocate`
+linked on one thread for six minutes. With thin LTO (`b207d5be`) from an
+empty `target/` it takes 96 s against some nine minutes, and what comes out
+converts A Blurred Line in the same time.
+
+Every cartridge of the thirteen, and the test game's `release`, is the same
+byte for byte by `advocate compare`: from nothing and from the cache, with
+both binaries.
