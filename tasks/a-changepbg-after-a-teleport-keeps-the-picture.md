@@ -79,3 +79,7 @@ Branches `cardon-ib-pictures`: the-advocate 2a095214, the ports df0d3ea7, the do
 `just test`, 38; `just lint`; the tests of the six crates touched or reached —events, convert, mapdata, bytecode, Wally, the rules—, 751; the test game with FluidR3, 2,019 passed, 7 skipped, 1 xfailed and 2 red, both the new `test_with_the_screen_on_and_back`, whose last check did not wait the tick the swap now takes: fixed in the test alone and its file run again, 8 passed; the ports' `just build` and `just boot`, 290; ABL's `just tests`, 660 passed, 2 skipped. No golden that was there moved. `advocate compare` with `main`'s build: ten games equal, A Blurred Line among them; Ib and The Frozen World differ, as they should. Ib's free banks, 52 to 47: four the panoramas, one Mary's three pictures; The Frozen World's, 49 both.
 
 **To install when merging**: `advocate`.
+
+### 2026-12-18, Cardón: with main merged
+
+`main` merged into the three branches, with The Longing Ribbon in it: the-advocate b805bb3e, the ports df44178a, the docs c506576a. The one conflict was the test game's `Map0001.json`, written again by `tests/hub.py`. Run on the merged tree: `just test`, 38; `just lint`; the six crates; the test game, 2,023 passed, 7 skipped, 1 xfailed, none red; the ports' `just build`; and of the boot tests, the ones of Ib, The Frozen World, The Longing Ribbon, the title and the painted maps, 73 passed. Not run again on it: the rest of `just boot` and ABL's suite.
