@@ -2,7 +2,7 @@
 name: "The big pictures lose their colours by a distance that barely sees blue"
 description: "Adeleine's luma distance weighs blue 11 of 100: on Ib's menu, with two palettes, Garry's skin went light blue and a rose's green stem grey. By Lab both keep their hue. The pieces over a big picture use Lab since 2026-12-18; the rest of the big pictures still go by luma, and how many it would help was not measured"
 type: research
-status: draft
+status: todo
 author: tijereta
 agents: [Tijereta]
 game: advocate
@@ -36,3 +36,9 @@ out better or worse by each. For the maps in mode 1 it was, in part: Lab with
 CIEDE2000 as the palette researches do, and look at the ones that change
 most. If it is worth it, it changes pictures taro has seen: their goldens
 with it, and the choice is theirs.
+
+## Log
+
+### 2026-12-18, hornero: Promoted: measure it
+
+Promoted by Hornero as what it is, a measure: nothing changes on the screen until taro sees both and chooses. It goes with the colours taro asked to have measured on 2026-12-17.

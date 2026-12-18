@@ -4,7 +4,7 @@ description: "The pages of the doors on maps 48 and 63 open the name screen only
 type: bug
 status: queued
 author: calandria
-agents: [Calandria]
+agents: [Calandria, Hornero]
 game: ib
 assignee: hornero
 links:

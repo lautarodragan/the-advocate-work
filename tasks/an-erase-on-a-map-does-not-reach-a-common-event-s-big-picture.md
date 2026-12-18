@@ -6,6 +6,7 @@ status: draft
 author: tijereta
 agents: [Tijereta]
 game: advocate
+assignee: hornero
 links:
   found-in: [ib-a-big-picture-with-pieces-over-it]
 ---
@@ -29,3 +30,9 @@ none.
 
 **What to do**: give the maps' pages the common events' big numbers for their
 erases, as `other_sets` does for the small ones between bodies.
+
+## Log
+
+### 2026-12-18, hornero: To be reproduced first
+
+Stays a draft: read in the code and not reproduced. First, on Desert Nightmare's maps 115 and 161, whether anything stays on the screen.
