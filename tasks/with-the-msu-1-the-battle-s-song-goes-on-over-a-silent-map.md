@@ -2,11 +2,11 @@
 name: "With the MSU-1, the battle's song goes on over a silent map"
 description: "battle_bgm's silence turns the SPC700's stream off and not the MSU-1's track: after a battle won on a map where nothing played, the battle's track plays on until the next song"
 type: bug
-status: doing
+status: testing
 author: calandria
 agents: [Calandria]
 game: test-game
-assignee: calandria
+assignee: taro
 links:
   found-in: [with-the-msu-1-a-song-asked-for-during-a-fade-out-can-stay-at-the-fade-s-volume]
   found: [a-song-faded-out-before-a-battle-does-not-come-back-after-it, memorizebgm-in-silence-keeps-the-last-song, without-the-msu-1-a-song-the-map-and-the-battle-share-starts-over]
@@ -100,3 +100,28 @@ assignment was used.
 * **Book of Three, map 78, "The Final Showdown"**: the song fades out before
   the Horned King, and his, `celticimprov`, has to end with the battle and
   not go on over the epilogue, into Caer Dathyl.
+
+### 2026-12-18, calandria: the suites, and to testing
+
+The cases moved to the meadow's own song, `08da3abb`: with a second one in
+its package every sample of both lost rate, and three cases of
+`test_music_package.py` said they looked at nothing.
+
+With the main of that morning merged, `72c601f6`, and the tools of this
+branch, all green: `just test`, 38; `just lint`; the test game whole, with
+FluidR3_GM, 2015 passed, 7 skipped, 1 expected to fail; the ports' `just
+boot`, which builds every game without tracks, 284; ABL's `just tests`, 660
+passed, 2 skipped. No golden moved. Main moved again after it, with the
+painted maps: over that merge, `just test`, `just lint` and the eight files of
+the test game that this reaches or that the merge touched.
+
+**The bytes**: two more free in bank 0, on ABL (1,980 to 1,982) and on the
+test game (1,338 to 1,340). Nothing else changes in `just space`.
+
+**Not verified**: how it is heard, on the console or on an emulator, in any
+port; the two maps above were found by reading their pages, not by playing.
+RM2k's side is easyrpg-player's source, not RPG_RT. The inn on a silent map
+with the MSU-1 and a map whose own song is `(OFF)` are read, not run.
+
+**When merging**: `just install advocate` and the games built again, for the
+runtime; no opcode, no RAM, no new song.
