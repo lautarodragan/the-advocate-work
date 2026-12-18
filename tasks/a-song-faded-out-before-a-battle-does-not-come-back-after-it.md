@@ -2,7 +2,7 @@
 name: "A song faded out before a battle does not come back after it"
 description: "RM2k keeps the name of a song a FadeOutBGM cut, and the way back from a battle plays it again from the start; the ROM notes silence and the map stays silent, and so does the inn"
 type: bug
-status: draft
+status: todo
 author: calandria
 game: test-game
 links:
@@ -52,3 +52,7 @@ fade's `music_off` from a stop's.
 
 Not fixed with the battle's silence: the cause is another, it is the same
 without the MSU-1, and it changes what is heard in three games.
+
+### 2026-12-18, Hornero: Promoted to todo
+
+Promoted by Hornero: reproduced, and it goes towards RM2k, in three games' scenes. First step: RPG_RT itself under Wine, since what is heard changes and only easyrpg-player's source was read.

@@ -2,7 +2,7 @@
 name: "Without the MSU-1, a song the map and the battle share starts over"
 description: "A battle whose song is the one the map plays goes on with it in RM2k, and here with the MSU-1; on the SPC700 the battle's package is uploaded in silence, so the song starts over on the way in and on the way back"
 type: bug
-status: draft
+status: todo
 author: calandria
 game: test-game
 links:
@@ -40,3 +40,7 @@ pinned where the map's package left them split the ARAM.
 ### 2026-12-17, calandria: written
 
 Not fixed with the battle's silence: the cause is another.
+
+### 2026-12-18, Hornero: Promoted to todo
+
+Promoted by Hornero, as research: reproduced and in ten maps, but whether the battle's effects fit around the song's samples has to be measured first.
