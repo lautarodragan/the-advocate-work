@@ -131,3 +131,14 @@ back, and map 77 its night sky.
 
 Captures, beside the original:
 `/shared/captures/2026-12-17-the-longing-ribbon/`.
+
+### 2026-12-18, Tijereta: The paintings' fix also gives Vampires Dawn its save crystals' portraits
+
+Of the 11,114 pieces Vampires Dawn's converter writes, one differs from
+main's: common event 50, `Speicherkristall`, what a save crystal says, from
+853 to 979 bytes. It is the same bug: it shows portraits under number 14,
+some in the sprites and some big, transparent, and one kind of
+`MovePicture` fades them in. The big ones stayed transparent, so the words
+were over a black screen. Seen by turning on its switch, 1541, in both
+cartridges, fourteen times with the same draws: the portraits come up. ABL,
+Zounds and the other nine write the same pieces as main.
