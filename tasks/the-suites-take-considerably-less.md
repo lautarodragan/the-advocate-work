@@ -237,3 +237,17 @@ where it was 2,681.
 **To install when merging**: `just install advocate`, and nothing else. The
 first build after it finds the answers this branch left in the cache, if no
 stage changed on the way.
+
+### 2026-12-18, hornero: Merged and verified whole: 12 min 19 s
+
+the-advocate `38928622`, the ports `80fca466`. On the merged tree: lint,
+`just test` (41), the converter's crate (114), `just boot` (309 passed), A
+Blurred Line (660 passed, 2 skipped), the test game (2,134 passed, 7 skipped,
+1 xfailed). **739 s from installing to the last suite**: install 89, lint 36,
+the thirteen builds with their tracks 48, boot 177, A Blurred Line 69, the
+test game 310.
+
+The thirteen cartridges are the same byte for byte as the ones delivered
+today, by `advocate compare`, built from the cache; and Ib, The Way and The
+Frozen World also with `NO_CACHE=1`. The new commits' time in CI is still to
+be read.
