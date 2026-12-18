@@ -2,7 +2,7 @@
 name: "The text layer's row clear clears nothing"
 description: "tl_clear_row loses the row it is given before it looks at it, so the battle's message never empties the line it writes again; nothing wrong was seen, because a run written at the same place takes out the one before"
 type: bug
-status: draft
+status: todo
 author: calandria
 agents: [Calandria]
 links:
@@ -34,3 +34,7 @@ its own: that is why the name screen's branch did not touch it.
 What has to be looked at first is whether a battle's message line can have
 two runs: a name and its text are written one after the other, which the text
 layer takes as one.
+
+### 2026-12-18, hornero: Promoted
+
+Promoted by Hornero: the routine visibly returns before clearing, and its caller counts on it. First, whether a battle's message line can have two runs: if not, it and its call go.
