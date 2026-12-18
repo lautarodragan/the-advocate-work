@@ -20,9 +20,7 @@ pictures](https://lautarodragan.github.io/the-advocate-docs/research/2026-12-18-
 **What is seen.** With Ib or Garry, B takes the control away with nothing on
 the screen, until B again. The game has no other place that lists the items.
 
-The picture is `/shared/captures/2026-12-18-ib-panoramas-and-menu/ib-and-garry-drawn-by-hand.png`,
-and not here: Ib's manual asks not to reprint its material, and this repo
-is public.
+![The original's, by pieces, and at their own size](images/ib-a-big-picture-with-pieces-over-it/by-hand.png)
 
 Left, the original. Middle, what the console would show, put together by
 hand from the converter's own conversions: **no ROM draws it yet**. Right,

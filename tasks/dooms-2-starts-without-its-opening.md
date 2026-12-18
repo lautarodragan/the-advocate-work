@@ -2,12 +2,13 @@
 name: "Doom's Day 2 starts without its opening"
 description: "Map 1's automatic page —the warning, Will's introduction, the question about the player's name— is left out whole for its one EnterHeroName: the game starts with the hero standing in the room"
 type: bug
-status: draft
+status: todo
 author: calandria
 agents: [Calandria]
 game: dooms2
 links:
   found-in: [ib-the-word-panels-ask-for-a-name]
+  relates: [ib-the-word-panels-ask-for-a-name]
 ---
 
 Found by Calandria on 2026-12-18, at the-advocate `bcf3e762` and the ports
@@ -37,3 +38,7 @@ stops such a branch, so Ib's panels would not change.
 Stays a draft until taro answers in `ib-the-word-panels-ask-for-a-name`: with
 the screen, this page comes back by itself; without it, what goes in is the
 skipped command described above.
+
+### 2026-12-18, hornero: It comes with the name screen
+
+Promoted by Hornero: taro chose the whole name screen, and this page comes back with it. Closed there.
