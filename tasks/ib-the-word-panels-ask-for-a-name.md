@@ -316,3 +316,9 @@ System and no room for the windows, which only a crate test sees.
 
 Captures: `/shared/captures/2026-12-18-the-name-screen/`. To merge: `just install
 advocate`. The harness changed too, and the ports' tests need it.
+
+### 2026-12-18, hornero: Verified on main
+
+the-advocate `2d53a4ba`, ports `582000d5`, pushed: lint; `just test`, 38; the
+ports' boot, 309; A Blurred Line's suite, 660 passed and 2 skipped; the test
+game, 2,113 passed. It goes in the builds of 2026-12-18.

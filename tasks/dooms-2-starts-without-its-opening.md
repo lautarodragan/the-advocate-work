@@ -56,3 +56,9 @@ The warning, Will's introduction, the question, the screen, the name in Will's
 mouth and as who speaks, and the choice; at its end switch 5 is on and the
 player has control on map 1. The ports' `test_dooms2_opening.py`, on both cores,
 compares the screen and the two boxes with the name.
+
+### 2026-12-18, hornero: Verified on main
+
+the-advocate `2d53a4ba`, ports `582000d5`, pushed: lint; `just test`, 38; the
+ports' boot, 309; A Blurred Line's suite, 660 passed and 2 skipped; the test
+game, 2,113 passed. It goes in the builds of 2026-12-18.
