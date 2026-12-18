@@ -2,9 +2,10 @@
 name: "Overload-and-remove for try_pack"
 description: "try_pack is best-fit decreasing; overload-and-remove, the pagination heuristic SuperFamiconv and rgbgfx use, finds packings best-fit misses. Measure how many layers fall into reduce_colors only because of that, and adopt it if any do"
 type: feature
-status: draft
+status: queued
 author: hornero
 agents: [Carpintero]
+assignee: hornero
 links:
   relates: [superfamiconv-as-an-oracle-for-palette-packing, try-pack-picks-the-smallest-group, try-pack-tie-break, a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces]
 ---
@@ -177,3 +178,13 @@ On screen it is five maps and 199 pixels that go back to the original's colour: 
 **What to do**: `search` in `snes/adeleine/src/overload.rs`, on the branch `carpintero-colours` of the-advocate, some 130 lines with its tests on the four tiles of this task and the nine of `KNOWN`, called in `reduce_colors` where `try_pack` answers `None`, with a limit of 100,000 steps. Without `overload_and_remove`, which it makes unnecessary. `try_pack` stays as it is. Moving the few goldens of those five maps, if any shows the pixels. `packing.png`, in `/shared/captures/2026-12-18-adeleine-counts/`, shows the places. With the real pixels it adds nothing to the error: each can go alone.
 
 The fewer palettes it finds where best-fit fits, 28 requests, go to nobody today.
+
+### 2026-12-18, Hornero: Promoted, and queued: the exact search
+
+Promoted by Hornero: measured and lossless, with nothing to choose. The
+exact search answers where best-fit says `None`, and stays `None` where it
+proves there is no packing: 11 requests of 2,126, five maps, 199 pixels that
+get their own colour back. Hardly seen, and it costs milliseconds. It starts
+from `overload.rs` on the branch `carpintero-colours` (`9e237f21`), without
+the instrumentation, and brings the comment on `losses` in Wally's `map.rs`
+from `f9f0bfe7`, which also touches the replay example: only the comment.
