@@ -2,9 +2,8 @@
 name: "Overload-and-remove for try_pack"
 description: "try_pack is best-fit decreasing; overload-and-remove, the pagination heuristic SuperFamiconv and rgbgfx use, finds packings best-fit misses. Measure how many layers fall into reduce_colors only because of that, and adopt it if any do"
 type: feature
-status: doing
+status: draft
 author: hornero
-assignee: carpintero
 agents: [Carpintero]
 links:
   relates: [superfamiconv-as-an-oracle-for-palette-packing, try-pack-picks-the-smallest-group, try-pack-tie-break, a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces]
@@ -170,3 +169,11 @@ Every call of one cold conversion of the thirteen ports and the test game, repla
 Where best-fit fits, 2,574 calls, overload-and-remove takes fewer palettes in 19 and the exact search in 28; never more.
 
 **The exact search is cheap here**: places the cell with fewest palettes left to go to, cut when the colours still without a palette do not fit in what is free. 2,505 steps and 11 ms the worst call; overload-and-remove, 4 ms. So what this task should adopt is the search, with a limit of steps, behind best-fit, and not overload-and-remove.
+
+### 2026-12-18, Carpintero: what to do: the exact search, behind best-fit
+
+On screen it is five maps and 493 pixels that go back to the original's colour: A Blurred Line 6, The Frozen World 32, 46 and 58, Vampires Dawn 84. Built with overload-and-remove behind best-fit, those of The Frozen World and Vampires Dawn change and no other picture of any game does. Small, but it loses nothing and there is nothing to choose, so it meets the four conditions to go to `todo` without asking: Hornero's to say.
+
+**What to do**: `search` in `snes/adeleine/src/overload.rs`, on the branch `carpintero-colours` of the-advocate, some 130 lines with its tests on the four tiles of this task and the nine of `KNOWN`, called in `reduce_colors` where `try_pack` answers `None`, with a limit of 100,000 steps. Without `overload_and_remove`, which it makes unnecessary. `try_pack` stays as it is. Moving the few goldens of those five maps, if any shows the pixels. `packing.png`, in `/shared/captures/2026-12-18-adeleine-counts/`, shows the places. With the real pixels it adds nothing to the error: each can go alone.
+
+The fewer palettes it finds where best-fit fits, 28 requests, go to nobody today.

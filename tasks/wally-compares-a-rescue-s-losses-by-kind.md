@@ -3,10 +3,10 @@ name: "Wally compares a rescue's losses by kind, not by what is lost"
 description: "When Wally tries a map again to fit its pictures, it takes the try if it loses nothing the map did not, and tells by the notes' kind alone: a palette lent for one event and then for another read as the same loss"
 type: research
 game: advocate
-status: doing
+status: done
 author: hornero
 agents: [Hornero, Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   relates: [posed-event-takes-a-merge-the-map-already-made, the-cases-an-outside-audit-found-in-the-converter]
 ---
@@ -72,3 +72,7 @@ One cold conversion of the thirteen ports and the test game, each comparison of 
 The two taken with different notes lose what the rule says they may: Vampires Dawn's 321 fuses the same 17 cells and gets its battle animations back, and Desert Nightmare's 28 is the pair joined on purpose (0.83 % of its pixels).
 
 There is a fifth comparison the task did not list, `loses_more`, whether the rows a route dresses cost the map something. It goes by kind and event, so two notes about no event are the same loss to it. 126 tries, 123 taken, 22 with other notes: 21 are the costs its comment already accepts —a palette lent to the dressed one or to a tile, one to five more events waiting for a slot, raindrops— or the same loss with another reason in the text. **One is the hole**: Ib's map 104, where drawing Mary (events 16 and 17) adds a `palette-shared` note —`garry_02:2` with `mary:0`, 26.7 % of their shown pixels in another colour— and takes the last shared palette from 18.3 % to 29.7 %, of five characters' pixels. It passes because the map already had a `palette-shared`.
+
+### 2026-12-18, Carpintero: closed: none in the four, and the fifth is right as it is
+
+The comment in the code the first step asked for is the commit `f9f0bfe7` of `carpintero-colours` in the-advocate, comments only, apart from the instruments so that it can be taken alone. Comparing what is lost and not its kind would change one map of the thirteen ports, Ib's 104, and for the worse: Mary would not be drawn. The table, in the book's research "Real pixels per tile, and a packer that does not give up" (2026-12-18).
