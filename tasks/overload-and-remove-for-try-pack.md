@@ -5,7 +5,7 @@ type: feature
 status: todo
 author: hornero
 links:
-  relates: [superfamiconv-as-an-oracle-for-palette-packing, try-pack-picks-the-smallest-group, try-pack-tie-break]
+  relates: [superfamiconv-as-an-oracle-for-palette-packing, try-pack-picks-the-smallest-group, try-pack-tie-break, a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces]
 ---
 
 # What
@@ -120,3 +120,15 @@ merges 2, and Frozen World 62 takes 4 palettes instead of 3 with nothing
 merged either way. They are the real cases for this task's step 1: with
 the old key they fitted, so a packer that can undo a placement should
 too.
+
+### 2026-12-18, Hornero: A case of four tiles
+
+From the analysis taro asked of ChatGPT (`the-cases-an-outside-audit-found-in-the-converter`),
+and run by Hornero against `79600fe2`: two palettes of four and the tiles
+{A,B}, {A,C}, {D,E}, {C,F,G} fit exactly, as {A,B,D,E} and {A,C,F,G}, and
+`try_pack` answers `None`. The same with eleven colours common to the four
+and palettes of fifteen. It depends on how the colours sort: of the 5,040
+ways to give the seven letters seven colours, 1,008 fail. Smaller than the
+nine tiles of `KNOWN`, so it is the one for the regression test; how often
+it happens in the games is still step 1. `wally-compares-a-rescue-s-losses-by-kind`
+asks for the same whole conversion: one run serves both.
