@@ -108,3 +108,7 @@ Branches `cardon-ib-pictures`: the-advocate 2a095214, the ports df0d3ea7, the do
 ### 2026-12-18, Cardón: with main merged
 
 `main` merged into the three branches, with The Longing Ribbon in it: the-advocate b805bb3e, the ports df44178a, the docs c506576a. The one conflict was the test game's `Map0001.json`, written again by `tests/hub.py`. Run on the merged tree: `just test`, 38; `just lint`; the six crates; the test game, 2,023 passed, 7 skipped, 1 xfailed, none red; the ports' `just build`; and of the boot tests, the ones of Ib, The Frozen World, The Longing Ribbon, the title and the painted maps, 73 passed. Not run again on it: the rest of `just boot` and ABL's suite.
+
+### 2026-12-18, Cardón: main merged once more
+
+`main` moved again while that ran, with Calandria's battle silence: merged, the-advocate 38d5d119, the docs 1b985c11. The merge was clean but the meadow's pages were not what `hub.toml` says, so `tests/hub.py` wrote them again. On that tree only the test game's `release` was built, with the tools of the merge before, and five of its test files run: 235 passed.
