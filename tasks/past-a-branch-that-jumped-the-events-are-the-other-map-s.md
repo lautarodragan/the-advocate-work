@@ -171,3 +171,9 @@ tracks, `just boot`, 302 passed, and ABL's `just tests`, 660 passed. No golden
 changed. The new tests were seen red without what they test.
 
 To install when merging: `advocate`.
+
+### 2026-12-18, Cardón: Merged with main after the runs
+
+The suites above ran on the branch before Carpintero's packer reached main.
+The merge with it, `e1f0d695`, had no conflicts; on it only the unit tests of
+`rm2k-snes-events` and `rm2k-rules` ran, not the builds nor the suites.
