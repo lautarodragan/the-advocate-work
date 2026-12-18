@@ -128,3 +128,7 @@ to events 15 and 31, which that map does not have: a fight copied to a map
 without its events. RM2k finds nobody there either.
 
 To install when merging: `advocate`.
+
+### 2026-12-18, hornero: Merged
+
+the-advocate `2a757517`, docs `c796c47`. The whole verification runs on the merged tree, with Carpintero's packer.

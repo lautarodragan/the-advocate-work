@@ -177,3 +177,7 @@ To install when merging: `advocate`.
 The suites above ran on the branch before Carpintero's packer reached main.
 The merge with it, `e1f0d695`, had no conflicts; on it only the unit tests of
 `rm2k-snes-events` and `rm2k-rules` ran, not the builds nor the suites.
+
+### 2026-12-18, hornero: Merged
+
+the-advocate `2a757517`, docs `c796c47`. The whole verification runs on the merged tree, with Carpintero's packer.

@@ -2,10 +2,10 @@
 name: "Ib: a big picture with pieces over it, for Ib's and Garry's menu"
 description: "Ib's and Garry's menu is a screen-wide backdrop with a rose and up to four items over it, each a picture of its own; the console's background layer holds one picture, so cancel is an invisible pause. Measured: it fits whole, if the pieces can go up in the backdrop's own layer"
 type: feature
-status: queued
+status: doing
 author: cardon
-agents: [Cardón]
-assignee: hornero
+agents: [Cardón, Tijereta]
+assignee: tijereta
 game: ib
 links:
   found-in: [ib-its-menu-is-pictures-and-is-not-drawn]
