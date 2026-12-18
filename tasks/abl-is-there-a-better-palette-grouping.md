@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: taro
 agents: [Carpintero]
+links:
+  relates: [big-pictures-lose-colours-by-luma]
 ---
 
 taro, on 2026-11-16, after Core's blood on map 3 came out brown

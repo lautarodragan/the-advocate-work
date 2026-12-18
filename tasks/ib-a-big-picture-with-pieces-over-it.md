@@ -9,6 +9,7 @@ assignee: tijereta
 game: ib
 links:
   found-in: [ib-its-menu-is-pictures-and-is-not-drawn]
+  found: [big-pictures-lose-colours-by-luma, an-erase-on-a-map-does-not-reach-a-common-event-s-big-picture]
 ---
 
 Split by Cardón on 2026-12-18 from
