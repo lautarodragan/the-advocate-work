@@ -9,7 +9,7 @@ assignee: taro
 agents: [Cardón]
 links:
   found-in: [the-longing-ribbon-what-it-takes-to-port]
-  relates: [a-changepbg-after-a-teleport-keeps-the-picture]
+  relates: [a-changepbg-after-a-teleport-keeps-the-picture, past-a-branch-that-jumped-the-events-are-the-other-map-s]
 ---
 
 Seen by Tijereta on 2026-12-15, measuring The Longing Ribbon with
