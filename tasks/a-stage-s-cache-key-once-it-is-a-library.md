@@ -3,8 +3,10 @@ name: "A stage's cache key, once it is a library"
 description: "When the stages live inside rm2k-snes-convert, the cache can no longer key a stage's answer by its own binary's hash; until a per-stage key as trustworthy exists, every answer is keyed by the converter's binary and any change throws them all away"
 type: refactor
 game: advocate
-status: todo
+status: testing
 author: taro
+assignee: taro
+agents: [Carpintero]
 links:
   relates: [abl-s-test-cartridges-become-test-game-cases, where-a-cold-build-spends-its-time]
   blocked-by: [the-stages-speak-json-nobody-types]
@@ -38,3 +40,7 @@ It goes after the stages are libraries.
 ### 2026-11-23, Hornero: written
 
 Nothing done yet.
+
+### 2026-12-18, Carpintero: done with the suites' time
+
+Done in [`the-suites-take-considerably-less`](the-suites-take-considerably-less.md), the-advocate `ca4aca3e`: a hash of the sources of each stage crate and of every path dependency its manifests name, taken by the converter's build script, which stops the build on what it could not see. Every cartridge of the thirteen the same byte for byte, from nothing and from the cache; and an `advocate` compiled in another checkout found every answer of Vampires Dawn and Ib.

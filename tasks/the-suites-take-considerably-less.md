@@ -2,10 +2,10 @@
 name: "The suites take considerably less, covering the same"
 description: "The test game runs in one process unless told otherwise: 1 h 24 min in series, 13 to 26 in parallel. That first, and then where the time of the whole verification goes, measured, without losing a case, a core or a golden"
 type: test
-status: doing
+status: testing
 author: taro
 agents: [Hornero, Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   relates: [bsnes-draws-every-frame-of-the-suites, processes-does-not-follow-the-suites-running, the-suites-keep-every-console-they-opened]
   found: [a-start-shared-as-a-savestate, bsnes-built-with-a-profile-and-loading-once, the-longing-ribbon-s-cold-build-is-a-picture-on-one-core, which-suites-a-change-needs-while-working]
@@ -171,3 +171,69 @@ converts A Blurred Line in the same time.
 Every cartridge of the thirteen, and the test game's `release`, is the same
 byte for byte by `advocate compare`: from nothing and from the cache, with
 both binaries.
+
+### 2026-12-18, Carpintero: the whole verification, before and after, and that nothing is looked at less
+
+**A correction first.** The "before" of the first entry, 10 min 13 s and
+4,546 s of CPU, was the machine on a bad hour, and the three commits that
+quote it carry it in their messages. The same commit measured again
+with the machine quiet takes 6 min 55 s and 3,109 s. That is the one to
+compare with; the shares in its table hold.
+
+The whole verification, through the recipes, with nothing beside it. The
+"before" of the builds, the boot and A Blurred Line are the last one's,
+above; the test game's is mine, quiet:
+
+| | before | after | peak after |
+|---|--:|--:|--:|
+| install `advocate` | ~9 min | 96 s | |
+| the thirteen builds with their tracks | 1,911 s | 49 s | 1.9 GB |
+| `just lint` | not measured | 44 s | 1.0 GB |
+| `just test` | not measured | 6 s | |
+| the ports' `just boot` | 252 s | 176 s | 2.3 GB |
+| A Blurred Line's `just tests` | 68 s | 70 s | 1.6 GB |
+| `just test-game` | 415 s | 309 s | 2.4 GB |
+
+**The 49 s are with the answers in the cache**: the case of a merge that
+leaves the stages as its branch had them. From nothing it is some twenty
+minutes, 4.3 GB, and the stages that changed cost what they cost.
+
+**Processes.** The test game with 4 is 536 s and 2,104 s of CPU at 1.4 GB;
+with 8, 309 s, 2,410 and 2.4 GB; with 16, 306 s, 4,633 and 4.9 GB. So the second thread of each core gives
+nothing: **what is left is the eight cores**, emulating, and two thirds of
+it bsnes.
+
+#### Nothing is looked at less
+
+A plugin that writes down every frame a test reads, the whole of both
+suites, on the commits from before the undrawn waits and on the branch:
+
+* 793 cases of the test game and 166 of the boot read a frame, the same
+  ones before and after, with the same results.
+* The frames are the same but in five cases. The long book's two no longer
+  read the 799 pages between the ones it compares, which it never compared.
+  The storm's with a stall of 260 in bsnes differs between two runs of the
+  *old* code too. And two milestones of The Book of Three gave, in one run
+  of the old code, other bytes than two more of the old code and the new one;
+  they are goldens, and green in all.
+* **With one wrong pixel in the middle of every frame read**, the same 690
+  cases of the test game and the same 120 of the boot go red, before and
+  after.
+* And a frame that was not drawn is an error, not an old frame: that is how
+  the thirty-odd waits that had to be drawn were found.
+
+**Order**: whole and green with the cases shuffled twice, with other seeds,
+with eight processes and with sixteen.
+
+#### Run on the branch, merged with main
+
+`just lint`, `just test` (41), `just boot` (309 passed), A Blurred Line's
+`just tests` (660 passed, 2 skipped) and `just test-game` (2,134 passed, 7
+skipped, 1 xfailed). The thirteen games and the test game's fourteen
+cartridges, the same byte for byte as 2d53a4ba's by `advocate compare`. And
+the first CI run of the parallel suite, without the undrawn waits: 1,724 s
+where it was 2,681.
+
+**To install when merging**: `just install advocate`, and nothing else. The
+first build after it finds the answers this branch left in the cache, if no
+stage changed on the way.

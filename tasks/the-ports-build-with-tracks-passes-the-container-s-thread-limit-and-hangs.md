@@ -5,7 +5,7 @@ type: bug
 status: todo
 assignee:
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Carpintero]
 links:
   relates: [advocate-build-peaks-at-12-gib]
 ---
@@ -40,3 +40,7 @@ Built one game at a time, the same tracks render.
    and is an error that names it. It must not be a wait with no end.
 
 ## Log
+
+### 2026-12-18, Carpintero: the first half: four games at a time
+
+Its first half is done in [`the-suites-take-considerably-less`](the-suites-take-considerably-less.md): the root's `build` starts `BUILDS` games at a time, four by default. With four, ten games rendered all their tracks from nothing without a failure; Vampires Dawn's and The Longing Ribbon's were not among them, the run was cut first. The time limit on a render is not done.
