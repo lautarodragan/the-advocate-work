@@ -2,7 +2,7 @@
 name: "A page that starts to fix the facing does not turn who it comes to, if it draws the same"
 description: "An event turned by a route or by the hero gets a page of animation type 2 to 4 with the same drawing: RM2k faces it where that page says, and the console leaves it as it was"
 type: bug
-status: draft
+status: todo
 author: cardon
 links:
   found-in: [a-route-that-unlocks-the-facing-unlocks-a-fixed-page-too]
@@ -40,3 +40,8 @@ whether they fix the direction.
 ### 2026-12-19, Cardón: opened as a draft
 
 Found writing the case of the 27; not fixed.
+
+### 2026-12-19, hornero: To todo, RPG_RT first
+
+Promoted by Hornero: seen on the console and in seven ports' data. RM2k's side is
+only read, so RPG_RT is asked first.

@@ -2,9 +2,8 @@
 name: "A cached map's ground could take the room its cache leaves"
 description: "A map with more tiles than the console holds is fused down to the room of a conversion it does not use; with its own, The Longing Ribbon's first floor and six more maps repeat less, and it costs that cartridge 16 of its last 24 KB"
 type: improvement
-status: draft
+status: wishlist
 author: cardon
-assignee: taro
 links:
   found-in: [an-event-another-map-s-page-moves-has-one-pose]
 ---
@@ -59,6 +58,10 @@ Does the ground of those seven maps get the room?
 I recommend the third until that cartridge has room again: what is gained is
 seen by looking for it, and the next change to the engine or the converter has
 to fit in what is left.
+
+### 2026-12-19, hornero: (3) for now, by Hornero's judgement
+
+It stays as it is, and nothing has to be answered: the gain is hard to see and The Longing Ribbon has no free bank to pay it with. It waits in the wishlist, measured and written in the branch `cardon-roomier-ground`, for when that cartridge has room. If you would rather have it now, say so here.
 
 ## Log
 
