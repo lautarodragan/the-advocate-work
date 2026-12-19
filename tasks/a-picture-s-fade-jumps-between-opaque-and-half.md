@@ -2,7 +2,7 @@
 name: "A picture's fade jumps between opaque and half transparent"
 description: "A small picture is opaque, half transparent or not shown, so a fade is two jumps; its palette, moved towards the map's average colour as it fades, could make them much softer"
 type: feature
-status: doing
+status: todo
 author: taro
 agents: [Hornero, Calandria]
 game: desert-nightmare
@@ -214,3 +214,9 @@ builds every game: 47 passed, and the 4 reds are Zounds' tests with
 the pictures' state is the same on every tick, and outside Sandra the images
 differ by one step of green where something is blended. Two goldens moved,
 `desert-nightmare-title-1` and `-3`, and `-title-5-leaves` is new.
+
+### 2026-12-19, hornero: It waits for taro's answer
+
+Looked at by Hornero. The patch stays unmerged in the branches `calandria-fade`
+of the ports (`f599cf55`) and of the book (`b9857fb`). When it goes in, the
+scene's timing is looked at again with the runtime of that day.
