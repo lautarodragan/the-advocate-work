@@ -9,6 +9,7 @@ author: taro
 agents: [Hornero, Tijereta]
 links:
   blocked-by: [a-movepicture-does-not-move-a-picture-fixed-to-the-map]
+  found: [of-several-pictures-under-one-number-the-map-keeps-one-and-loses-the-rest]
 ---
 
 taro, 2026-12-18, with every frame and EasyRPG's captures
@@ -50,7 +51,7 @@ glass, as taro guessed. Over both goes the room's light, picture 5.
    [`a-movepicture-does-not-move-a-picture-fixed-to-the-map`](a-movepicture-does-not-move-a-picture-fixed-to-the-map.md).
 2. `Szene1` is not shown, so nothing hides the shadow on the wall.
 3. `Szene3` is not shown. Frames 18152 to 18511 are the same one, through the
-   two seconds it should be up. Not known why.
+   two seconds it should be up. Why, in the log.
 4. The shadow that stays in the window follows from 1 and 2: in RM2k its last
    place is behind the wall, until `ErasePicture` takes it.
 
@@ -80,3 +81,36 @@ and the converter knows both. To measure, none decided:
   have to match the map's.
 
 ## Log
+
+### 2026-12-18, hornero: Why each piece is lost: taro's reading, the frames and the code
+
+taro, 2026-12-18, in chat:
+
+> si la imagen no la movemos, entonces por qué aparece sobre la pared por un momento, y luego en el centro de la ventana?
+>
+> la máscara debería ocultarla, sí, pero si no la movemos, entonces tienen que ser dos ShowPicture distintos […]
+>
+> en el medio de esos dos está el `Show Picture: 1, Lagerhaus_Szene3, (145,117)`, que no se muestra en nuestro caso. eso tiene que tener una explicación distinta. se entendería si no existiera el `Wait: 2.0s ` entre el segundo y el tercer `ShowPicture`.
+
+**The frames say so to the frame.** From 18152, the first show, to 18512, the
+third, there are 360: the wait of 1 s, the move of 3 and the wait of 2. And 301
+from there to the door at 18813: the second move and its wait of 2. So every
+wait is kept, both moves stay where they are, and the second show does nothing:
+the first shadow is on the wall through all of it.
+
+**Why `Szene3` and `Szene1` are lost**, read in `map_pictures.rs` of
+rm2k-snes-convert and not yet run: both stay still with the map, so the rule
+that draws still pictures into the map takes them, and then draws neither.
+
+* `Szene1` is erased by its own page: a scene's, which is not drawn in, and
+  whose commands are accepted without being done. The rule was written for this
+  very map, where drawn in it stayed over the hero for good. "The scene loses it
+  while it plays", says its comment: here that loses the mask.
+* `Szene3` is not erased but replaced by the next show of number 1, so it is not
+  a scene's; of the pictures under one number the map keeps one, the light
+  `Lichteffekt_Lager1_2`, and the others' commands are not done either.
+* `Szene2` escapes because a `MovePicture` moves it: it goes as objects.
+
+So taro's second guess was close: it is the baking, though of the pictures that
+stay still and not of the first one shown. A scene's small pictures could be
+shown as objects, as `Szene2` is, instead of lost.
