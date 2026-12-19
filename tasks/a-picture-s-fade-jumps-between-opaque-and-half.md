@@ -2,11 +2,11 @@
 name: "A picture's fade jumps between opaque and half transparent"
 description: "A small picture is opaque, half transparent or not shown, so a fade is two jumps; its palette, moved towards the map's average colour as it fades, could make them much softer"
 type: feature
-status: doing
+status: todo
 author: taro
 agents: [Hornero, Calandria]
 game: desert-nightmare
-assignee: calandria
+assignee: taro
 links:
   relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black, copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front, a-picture-s-partial-transparency-is-reported-by-the-build]
 ---
@@ -94,6 +94,16 @@ Agreed: a patch in Desert Nightmare's `data/`, nothing in the engine, and the ru
 
 The subcommand that helps, and the interactive build as its place, are written there as the second phase.
 
+### 2026-12-19, Calandria: a question for taro
+
+The fade is done in Desert Nightmare's `data/`, in a branch, with the pictures' tone and not with steps: it is continuous, and needs no new tiles. Sheets in the log, videos in `/shared/captures/2026-12-19-the-titles-fade-by-their-tone/` (`intro.mp4`, and `intro-slow.mp4` four times slower): EasyRPG, today and the patch side by side. Does it go in?
+
+1. **As it is in the branch**: the titles come and go without jumps, and each leaves opaque with one copy; of "Desert Nightmare", "Desert" goes up and "Nightmare" down. What is lost is the blur of three copies, which the console cannot draw whole anyway.
+2. **The fade, without copies**: the same, and the titles only fade away. Cleaner, and further from the game.
+3. **As today**: two jumps, with the copies cut.
+
+I recommend 1. With it or with 2, this scene no longer depends on your answer in `copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front`.
+
 ## Log
 
 ### 2026-12-18, hornero: A mockup: by column it is nearly RM2k's
@@ -142,3 +152,71 @@ steps fit beside the map's own tiles.
 The titles are drawn over the road since this morning, so what they leave free
 on map 9 can be measured: first how many steps fit, and then a first version in
 the port's `data/` for taro to look at.
+
+### 2026-12-19, Calandria: the fade by tone: what it costs, and a first version
+
+In the ports' branch `calandria-fade`, from `ea18dcb3`; built with the-advocate
+`b279c860`. No engine work.
+
+**What map 9 leaves**, measured on its build of today:
+
+* **Tiles**: 320, of which the titles took 308. Cut in a half over the road and
+  another over the sand, each from its best corner, they take from 270 to 317,
+  the fewer tiles the more objects.
+* **Palettes**: the characters take two of the eight, so six, of which **only four
+  can be blended**.
+* **A line**: 34 slivers; a title takes 11 to 17, so two of the wide ones.
+
+**What a step drawn by hand would cost**: no tiles, since pictures with the same
+shape and the same order of colours share them already, but **a palette each, and
+two by column**. Four can be blended: two steps in all, with no copies. So 2, 3
+and 4 steps were not drawn.
+
+**A tone gives it without steps.** `MovePicture` tones a picture every frame, and
+a tone takes a channel to black or to white by any amount, so the titles' orange
+can be taken to the road's grey or the sand's. It is linear, as the fade is: half
+transparent from the ground's colour to its own over 90 ticks, then opaque from
+half of the way to its own over the other 90.
+
+![The fade in, at seven moments: EasyRPG, today, the patch](images/a-picture-s-fade-jumps-between-opaque-and-half/patch-coming.png)
+
+![The leaving, at eight moments](images/a-picture-s-fade-jumps-between-opaque-and-half/patch-leaving.png)
+
+**What the first version does**: ten pictures of the port's, `Intro_Text?_Road`
+and `_Sand`, and two more for the last title's words, written with the commands
+by `titles.py`; the why, in the port's `data/README.md`.
+
+* **The title leaves opaque**, as in RM2k. Today it goes half transparent on the
+  tick its copies come, because the console blends all the sprites of palettes 4
+  to 7 or none; here it leaves in one of the other four.
+* **One copy and not three**, toned too. Of "Desert Nightmare", "Desert" goes up
+  and "Nightmare" down: they share no line, so no letter is cut.
+
+**Timing**: each title comes, and the scene ends, on the same tick as today, 360,
+996, 1632, 2268, 2904 and 3625. Nine ticks take two frames, and today five:
+four palettes toned on one tick do not fit in a frame, so the copy's colours
+stay still while the title's move.
+
+**What is worse than RM2k**: the letters' black shadow stays a little darker than
+the road at the faint end; the last copy of "Nightmare" passes over Sandra's head
+and shows the road through it, as today's copies do; the wide blur of three
+copies is one. The map loses the menu's cursor, which nothing there shows.
+
+**Captures**: `/shared/captures/2026-12-19-the-titles-fade-by-their-tone/`, with
+the scene at its speed and two titles four times slower.
+
+### 2026-12-19, Calandria: what was run
+
+Ports `f599cf55` with the-advocate `b279c860`: Desert Nightmare's build and
+`pytest -k desert` in the ports' `tests/`, not the root's `just boot`, which
+builds every game: 47 passed, and the 4 reds are Zounds' tests with
+"desert" in their names, whose game was not built there. Map 9 whole on snes9x and bsnes:
+the pictures' state is the same on every tick, and outside Sandra the images
+differ by one step of green where something is blended. Two goldens moved,
+`desert-nightmare-title-1` and `-3`, and `-title-5-leaves` is new.
+
+### 2026-12-19, hornero: It waits for taro's answer
+
+Looked at by Hornero. The patch stays unmerged in the branches `calandria-fade`
+of the ports (`f599cf55`) and of the book (`b9857fb`). When it goes in, the
+scene's timing is looked at again with the runtime of that day.

@@ -93,3 +93,8 @@ On `tijereta-room` with main merged, the-advocate `b726691a` and the ports'
 `ea18dcb3`: `just lint`, `just test` 41, `just test-game` 2287, `just rust-test`,
 the thirteen builds, `just boot` 314 and A Blurred Line's suite 660, all green.
 **When merging**: `just install advocate`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `b279c860`, with the whole verification green on the merged tree: the
+thirteen builds, boot 314, A Blurred Line 660, the test game 2,287.

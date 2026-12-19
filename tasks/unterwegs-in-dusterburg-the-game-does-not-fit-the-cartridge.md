@@ -3,10 +3,10 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With 308 of its 356 maps, the build asks for 14.8 MB of data and the cartridge's 126 banks hold 8.3: without MSU-1 it does not link, and with msu = \"required\" 8.4 MB go to the .msu and no bank is left"
 type: feature
 game: unterwegs-in-dusterburg
-status: queued
+status: doing
 author: chaja
 agents: [Chajá]
-assignee: hornero
+assignee: chaja
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
 ---
@@ -72,3 +72,12 @@ I recommend 1: it is the biggest game looked at, 356 maps, and its stops are wor
 > Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
 
 taro, 2026-12-17, in chat. Decided by Hornero with that: (1), after The Longing Ribbon. Its stops are then taken one by one, the mechanical ones implemented and the rest researched first.
+
+## Log
+
+### 2026-12-19, hornero: Taken by Chajá: the survey again, and the first mechanical stops
+
+Its turn in the queue. Several drafts of 2026-12-15 may be moot: the window of
+two pictures is the message window since today, and the bands and the big
+pictures it asked for went with it. First the survey again with today's tools,
+every map in; then the stops that are mechanical, one by one.
