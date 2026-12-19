@@ -2,8 +2,9 @@
 name: "A page's own route comes back at the page's speed after a forced one"
 description: "When a forced move route that changed an event's speed ends, the event goes back to walking its page's route at the page's speed; RM2k restores the frequency and not the speed"
 type: bug
-status: draft
+status: queued
 author: cardon
+assignee: hornero
 links:
   found-in: [a-forced-route-goes-at-the-first-page-s-speed]
 ---
@@ -27,3 +28,9 @@ takes 8.
 Which port's scene does this is not measured.
 
 ## Log
+
+### 2026-12-19, hornero: Promoted, and queued
+
+Promoted by Hornero: reproduced, its lines are named, and RM2k's rule is read in
+EasyRPG's source. It waits for the merge it was found in, which touches the same
+files.

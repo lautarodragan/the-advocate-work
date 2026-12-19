@@ -2,8 +2,9 @@
 name: "A forced route is lost when a page with a route of its own comes"
 description: "An event walking a forced move route whose active page changes to one that walks by itself drops the forced route halfway and starts the page's; RM2k finishes the forced one first"
 type: bug
-status: draft
+status: queued
 author: cardon
+assignee: hornero
 links:
   found-in: [a-forced-route-goes-at-the-first-page-s-speed]
 ---
@@ -29,3 +30,9 @@ The page waiting on it with `ProceedWithMovement` would go on early too: not
 tried. Which port's scene does this is not measured.
 
 ## Log
+
+### 2026-12-19, hornero: Promoted, and queued
+
+Promoted by Hornero: reproduced, its lines are named, and RM2k's rule is read in
+EasyRPG's source. It waits for the merge it was found in, which touches the same
+files.
