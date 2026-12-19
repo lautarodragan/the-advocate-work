@@ -3,9 +3,10 @@ name: "El Dorado: the jaguar with its mouth open is brown and blue"
 description: "On map 6 the jaguar's pose with its mouth open is the right one since 2026-12-19, and its colours are not: the orange is brown and the black of its mouth dark blue"
 type: bug
 game: el-dorado
-status: draft
+status: doing
 author: hornero
-assignee: hornero
+assignee: cardon
+agents: [Cardón]
 links:
   relates: [a-new-page-without-a-route-leaves-the-forced-one-its-frequency]
 ---

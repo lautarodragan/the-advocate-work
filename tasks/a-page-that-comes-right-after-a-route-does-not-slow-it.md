@@ -2,9 +2,10 @@
 name: "A page that comes right after a route, on the same tick, does not give it its frequency"
 description: "When a page sends an event on a route and on the same tick turns on the switch of its next page, RM2k walks the route at that page's frequency; the console keeps the route's"
 type: bug
-status: todo
+status: doing
 author: cardon
 agents: [Cardón]
+assignee: cardon
 links:
   found-in: [a-new-page-without-a-route-leaves-the-forced-one-its-frequency]
 ---
