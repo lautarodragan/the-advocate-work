@@ -9,6 +9,7 @@ agents: [Hornero, Tijereta]
 links:
   found-in: [desert-nightmare-the-shadow-at-the-warehouse-window-does-not-walk]
   relates: [desert-nightmare-the-locks-pictures-are-drawn-into-their-rooms]
+  found: [a-light-that-changes-is-drawn-beforehand-and-swapped-by-cells]
 ---
 
 taro, 2026-12-18, in chat:
