@@ -7,7 +7,7 @@ status: cancelled
 author: hornero
 agents: [Hornero, Carpintero]
 links:
-  relates: [adeleine-s-grouping-settles-on-its-first-start, overload-and-remove-for-try-pack, the-cases-an-outside-audit-found-in-the-converter, big-pictures-lose-colours-by-luma]
+  relates: [adeleine-s-grouping-settles-on-its-first-start, overload-and-remove-for-try-pack, the-cases-an-outside-audit-found-in-the-converter, big-pictures-lose-colours-by-luma, big-pictures-and-panoramas-could-be-dithered]
 ---
 
 Pointed out by an analysis of the code taro asked of ChatGPT on 2026-12-18,

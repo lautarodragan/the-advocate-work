@@ -8,7 +8,7 @@ author: taro
 assignee: taro
 agents: [Hornero, Cardón]
 links:
-  relates: [a-veil-over-mode-1-the-layer-above-in-bg2]
+  relates: [a-veil-over-mode-1-the-layer-above-in-bg2, big-pictures-and-panoramas-could-be-dithered]
 ---
 
 taro, on 2026-12-06, after closing

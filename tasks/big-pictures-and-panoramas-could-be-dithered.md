@@ -1,0 +1,56 @@
+---
+name: "Big pictures, panoramas and painted maps could be dithered"
+description: "Where few colours fit, a picture comes out in flat 8x8 blocks. Adeleine already dithers towards the original, and only Vampires Dawn's fog uses it; on The Frozen World's bridge a mockup with today's palettes softens the clouds' blocks"
+type: research
+status: todo
+author: taro
+agents: [Hornero]
+links:
+  relates: [a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces, vampires-dawn-the-fog-at-2-bits-dithered]
+---
+
+taro, 2026-12-19, in chat, after looking at Adeleine's captures:
+
+> por lo general, en los panoramas o imágenes grandes, lo que más se nota son estos bloques. Tal vez podríamos hacer una pasada de dithering _después_ de reducir las paletas, o, de alguna forma, teniendo en cuenta la imagen original (si pensamos el dithering como un vector con direccion y longitud, tal vez tener la original en cuenta puede ayudar a elegir mejor la dirección y longitud). Eso tiene sus desafíos: puede implicar mayor cantidad de tiles distintos, y tal vez no sea factible; y puede no aportar nada en casos de cosas pequeñas como ChipSets que ya están bastante atados a la grilla de por sí, o CharSets.
+
+**What there is**: `dither_tile`, in `snes/adeleine/src/dither.rs`, does that: for each
+pixel, the pair of its palette's colours whose mix comes nearest the original, and how
+much of each, by Bayer's matrix or by error diffusion, inside the cell. Only a veil at
+2 bits asks for it, `[graphics] veil_dither`, and only Vampires Dawn.
+
+**A mockup**, The Frozen World's map 140 with the palettes it has today, four of three
+colours (Lab, a pixel; "from afar", both blurred by a 3x3 first; the jump is the one
+across the cells' edges that the original does not have, beyond that inside them):
+
+| | today | dithered |
+|---|--:|--:|
+| error | 12.2 | 12.1 |
+| error from afar | 9.7 | 8.0 |
+| extra jump at the edges | 1.9 | 1.2 |
+
+![The original, today, and today's palettes dithered](images/big-pictures-and-panoramas-could-be-dithered/bridge.png)
+
+The clouds gain; the bridge changes little; the hues the palettes do not have are not
+brought back, and that is what some of taro's other cases were.
+
+## What to find out, in this order
+
+1. **Whether it looks better**, on some eight pictures of several games —panoramas at 2
+   and 4 bits, painted maps, big pictures—, looked at by Hornero first: if it does not
+   convince at a glance, it ends there. Ordered and diffused.
+2. **What it costs in distinct cells**, which is VRAM, and bytes. Where nearly every
+   cell is its own already, as in a painting, it should be little.
+3. **Choosing the palettes knowing it will be mixed**: today they are the colours in the
+   middle, since each pixel gets one; mixed, two ends reach all that is between them.
+   It may give more than the dithering alone, and is the larger work.
+4. Moving: a panorama that scrolls at another speed, a picture that fades or is toned,
+   the colour math over it.
+
+**Not for** ChipSets and CharSets: small drawings, tied to the grid, where a grain is
+dirt.
+
+## Log
+
+### 2026-12-19, hornero: Opened, from taro's idea
+
+Not started: nothing new is launched for now.
