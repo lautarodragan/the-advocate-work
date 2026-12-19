@@ -2,9 +2,10 @@
 name: "A picture shown two calls deep from a page is not shown"
 description: "A page that calls a common event that calls another one, only called: the second one's pictures are not shown, big or small, though its body runs; Sunset, The Way and Vampires Dawn have common events that could be hit"
 type: bug
-status: todo
+status: doing
 author: cardon
-agents: [cardon]
+agents: [cardon, Calandria]
+assignee: calandria
 links:
   found-in: [common-events-that-never-run-carry-their-big-pictures]
 ---
