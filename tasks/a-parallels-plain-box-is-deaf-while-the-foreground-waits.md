@@ -2,9 +2,10 @@
 name: "A parallel's plain box does not take A while the foreground's page waits"
 description: "With the foreground in the middle of a `Wait`, a box opened by a parallel does not close with A until the wait runs out; in RPG_RT it closes at once, and the wait stands still under the box"
 type: bug
-status: todo
+status: doing
 author: calandria
-agents: [Calandria]
+agents: [Calandria, Cardón]
+assignee: cardon
 links:
   found-in: [a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code]
 ---
