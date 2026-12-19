@@ -94,3 +94,10 @@ hardware frames as before on Vampires Dawn's maps 141, 57 and 28 and on a map of
 The Longing Ribbon and of The Book of Three.
 
 To install when merging: `just install advocate`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `193793b6`, ports `f96d6c94`, with the verification run on the
+merged tree: the thirteen builds, boot 311, A Blurred Line 660, the test game
+2,226. `just test` had one red, the guard of game names over map 501's
+EasyRPG CharSet; it is on the guard's list now and the 41 pass.

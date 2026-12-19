@@ -2,9 +2,10 @@
 name: "A page's own route comes back at the page's speed after a forced one"
 description: "When a forced move route that changed an event's speed ends, the event goes back to walking its page's route at the page's speed; RM2k restores the frequency and not the speed"
 type: bug
-status: queued
+status: doing
 author: cardon
-assignee: hornero
+assignee: cardon
+agents: [Cardón]
 links:
   found-in: [a-forced-route-goes-at-the-first-page-s-speed]
 ---
