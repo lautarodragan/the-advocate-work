@@ -9,6 +9,7 @@ game: advocate
 assignee: tijereta
 links:
   found-in: [a-small-picture-s-move-past-255-frames-is-not-done]
+  relates: [bank-1-is-nearly-full-in-three-ports]
 ---
 
 Found by Tijereta on 2026-12-19, at the-advocate's branch `tijereta-three`

@@ -5,6 +5,8 @@ type: refactor
 status: done
 assignee: taro
 author: taro
+links:
+  relates: [bank-1-is-nearly-full-in-three-ports]
 ---
 
 From taro, on 2026-10-02, in their words, translated:
