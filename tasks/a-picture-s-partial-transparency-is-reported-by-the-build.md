@@ -2,10 +2,10 @@
 name: "A picture's partial transparency is reported by the build"
 description: "The build's report of what is done with less than RM2k does not say which ShowPicture and MovePicture ask for a transparency the console rounds to opaque, half or hidden, nor which fades pass through them; with the list, a tool that helps with them by hand could come later"
 type: feature
-status: doing
+status: testing
 author: Hornero
 agents: [Calandria]
-assignee: calandria
+assignee: taro
 links:
   relates: [a-picture-s-fade-jumps-between-opaque-and-half, advocate-guides-its-user-through-what-it-needs]
 ---
@@ -53,3 +53,52 @@ A Blurred Line 28; none in the other five.
 ### 2026-12-19, hornero: Opened, from taro's words
 
 taro asked for it on the page. Todo: it is a report, with nothing to choose.
+
+### 2026-12-19, Calandria: Two kinds in the report
+
+`picture-transparency-rounded`: a `ShowPicture`, or where a `MovePicture` ends,
+at another transparency than 0, 50 or 100, with what is drawn instead.
+`picture-fade-in-steps`: a `MovePicture` with a duration that changes it, with
+the steps it goes through. Each with its map, event, page and command, and the
+picture's name as `subject`, also for a move whose `ShowPicture` is in the page.
+
+Where a fade starts from is what the same page last gave the number, followed
+down its branches, loops and calls. When that is not sure —another page showed
+it, the arms of a branch differ, a label— the entry says so, and is listed: it
+may be a move that fades nothing.
+
+A picture drawn as a band of BG2 has no half: at 50 % it is opaque, and is
+listed. A big one, and one drawn into its map, are not.
+
+| | steady | fades | of them, from one the page does not say |
+|---|---|---|---|
+| Vampires Dawn | 102 | 1,972 | 0 |
+| Sunset Over Imdahl | 0 | 82 | 42 |
+| Desert Nightmare | 12 | 39 | 0 |
+| Zounds | 5 | 31 | 5 |
+| The Way | 8 | 8 | 2 |
+| The Longing Ribbon | 1 | 4 | 1 |
+| Book of Three | 0 | 6 | 0 |
+| El Dorado | 0 | 4 | 2 |
+| A Blurred Line | 0 | 1 | 0 |
+| Frozen World | 0 | 1 | 1 |
+| Dooms 2, Ib, LISA: The First | 0 | 0 | 0 |
+
+Each is a command as it was compiled: a common event pasted into two pages
+counts twice. Far fewer steady ones than the bound above —829 in Sunset, 379 in
+Desert Nightmare—: the rest are big, drawn into their map, or not carried.
+Vampires Dawn's fades are its scenes' portraits, half a second each.
+
+The thirteen are byte for byte the ones of the commit before. Crate tests in
+`transparencies.rs`, and one in `compile.rs` with a big and a small picture
+under one number.
+
+### 2026-12-19, Calandria: Verified whole
+
+With the branch's tools, both tasks together: `just lint`, `just test` (41),
+`just rust-test`, the ports' `just boot` (311), A Blurred Line's suite (660
+passed, 2 skipped) and the test game with FluidR3_GM:
+2196 passed, 7 skipped, 1 xfailed, 220 warnings. `abl.sfc` is `28214f32091a4823fe4770af98174bba` (md5).
+
+Branches `calandria-calls` in the-advocate and the docs; the ports do not
+change. To install when merging: `advocate`.
