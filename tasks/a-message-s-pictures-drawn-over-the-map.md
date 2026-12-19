@@ -596,3 +596,9 @@ games and A Blurred Line's suite did not run on it.
   tiles when they open, and one open under a frame's box comes back in the
   frame's;
 * the two surveyed games in a cartridge, and all of it on the console.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `82912e35`, ports `ea18dcb3`, with the whole verification
+green on the merged tree: the thirteen builds, boot 314, A Blurred Line 660, the
+test game 2,281.

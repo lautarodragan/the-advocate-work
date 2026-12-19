@@ -87,3 +87,9 @@ The three tasks together give bank 0 106 bytes and take 243 of `FAR4`, and bank
 1 nothing, the same in every port.
 
 **To install when merging**: `just install advocate`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `82912e35`, ports `ea18dcb3`, with the whole verification
+green on the merged tree: the thirteen builds, boot 314, A Blurred Line 660, the
+test game 2,281.
