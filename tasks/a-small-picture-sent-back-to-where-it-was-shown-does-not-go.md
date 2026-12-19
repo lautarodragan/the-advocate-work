@@ -2,11 +2,11 @@
 name: "A small picture sent back to where it was shown does not go"
 description: "A MovePicture whose place is its ShowPicture's compiles to one with no place, so a picture drawn with objects that another move took elsewhere stays there: a menu's bar that slides in and out again does not slide out"
 type: bug
-status: doing
+status: testing
 author: tijereta
 agents: [Tijereta]
 game: advocate
-assignee: tijereta
+assignee: taro
 links:
   found-in: [a-small-picture-s-move-past-255-frames-is-not-done]
   relates: [bank-1-is-nearly-full-in-three-ports]
@@ -51,3 +51,45 @@ back. A selector of A Blurred Line and Zounds' bars are among what it reaches.
 
 Not started yet: Tijereta takes it when the verification of the merge it was
 found in ends, so that no more than three heavy things run at once.
+
+### 2026-12-19, Tijereta: It goes back, and no port shows a change today
+
+In the-advocate, branch `tijereta-room`. `stays` is gone from `compile_picture`:
+every move carries its place. `git blame`: it dates from 885c4cc3, when a move
+did not move and the place only said which picture was meant, and stayed when they
+began to (11b1d03e). It protected nothing that is needed: a picture shown by
+variables or with the map has no place in its key, so its moves already carried
+theirs, and one with the map still goes nowhere by its own rule. One the
+converter puts with the map though it says the screen is on a map RM2k never
+scrolls: shown and moved, it lands on the same pixel. With the bit always set, a
+second commit drops it: seven bytes of bank 1 less.
+
+The shuttle, map 540: two digits sent away and back, one from halfway, and a
+third whose move is to its own place. Checked frame by frame. Red with the tools
+before, on both cores.
+
+**Which ports change**, reading the compiled events of the thirteen before and
+after: nine, and the other four (Dooms 2, Ib, LISA, Sunset) are equal byte for
+byte. A Blurred Line 4, 81 and 295; The Book of Three 66, 67 and 70; Desert
+Nightmare 1, 9, 187 and 189; El Dorado 8; The Frozen World 140; The Longing Ribbon
+96 and common event 15; The Way 1 and 14; Vampires Dawn 6, 56, 120, 194, 231, 312,
+313, 324, 339, 344, 348, 394 and common event 50; Zounds 1, 10, 18, 97, 122 and
+common events 20 and 40. **None of them looks different**: all are fades of a
+picture no other move takes elsewhere, but for Desert Nightmare's map 9, whose
+move elsewhere is that picture's last.
+
+**What the body names is not reached today**: A Blurred Line's selector, Zounds'
+bars, Sunset's mirrored boxes, The Way's and Vampires Dawn's menus are pictures
+the console does not draw there, and the build says so
+(`picture-not-shown`); El Dorado's are big ones, whose moves always carried their
+place. So there was nothing of theirs to hold beside EasyRPG. They will go back
+the day they are drawn.
+
+Captures in `/shared/captures/2026-12-19-moved-back/`.
+
+### 2026-12-19, Tijereta: to testing
+
+On `tijereta-room` with main merged, the-advocate `b726691a` and the ports'
+`ea18dcb3`: `just lint`, `just test` 41, `just test-game` 2287, `just rust-test`,
+the thirteen builds, `just boot` 314 and A Blurred Line's suite 660, all green.
+**When merging**: `just install advocate`.
