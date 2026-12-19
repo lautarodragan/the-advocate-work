@@ -613,6 +613,9 @@ What always has to be done:
   **The `.msu` is not the tracks**: it carries what the ROM reads through
   MSU-1 —battle backgrounds and more; the book's `internals/the-msu-file.md`—,
   so it changes with the converter.
+  **Each delivery leaves a second copy without the tracks**, the `.sfc`,
+  the `.msu` and the README, in `/shared/builds-without-pcm/<game>/`
+  (taro's, 2026-12-19); the recipes do it on their own.
 * **The rest of what taro has to look at or listen to** goes to
   `/shared/captures/<date>-<topic>/` and `/shared/audio/<date>-<topic>/`,
   never to the root of `/shared`. **Every such folder has a `README.md`
