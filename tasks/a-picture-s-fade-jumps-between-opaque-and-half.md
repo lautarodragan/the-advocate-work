@@ -6,7 +6,7 @@ status: todo
 author: taro
 agents: [Hornero, Calandria]
 game: desert-nightmare
-assignee: taro
+assignee: hornero
 links:
   relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black, copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front, a-picture-s-partial-transparency-is-reported-by-the-build]
 ---
@@ -103,6 +103,10 @@ The fade is done in Desert Nightmare's `data/`, in a branch, with the pictures' 
 3. **As today**: two jumps, with the copies cut.
 
 I recommend 1. With it or with 2, this scene no longer depends on your answer in `copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front`.
+
+### 2026-12-19, taro: an answer: (1)
+
+> (1)
 
 ## Log
 
