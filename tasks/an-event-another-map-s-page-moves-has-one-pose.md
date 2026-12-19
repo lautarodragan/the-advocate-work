@@ -111,3 +111,9 @@ Ribbon's known issue of Matthew and the doors goes. When merging, `just install
 advocate`.
 
 Captures in `/shared/captures/2026-12-19-moved-by-another-map-s-page/`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `4dd5b901`, with the whole verification green on the merged tree: boot
+326, A Blurred Line 660, the test game 26
+2362. Not in the builds delivered on 2026-12-19.
