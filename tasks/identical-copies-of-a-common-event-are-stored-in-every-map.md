@@ -115,3 +115,12 @@ Book, branch `tijereta-copies`: the lossless events page, the calls page and the
 Whole, with the branch's tools: the Rust workspace, the tools' Python tests, the lint, the ports' `just boot` (309) and ABL's suite (660) with the Microsoft SoundFont; the test game with FluidR3, which is CI's. With the Microsoft one, 11 of the test game's music tests are red (`test_msu_versions.py`, `test_music_package.py`) because the songs weigh otherwise there; with FluidR3 they pass.
 
 When merging: `just install advocate`. No golden changes; one is new, `postcard-rack.png`.
+
+### 2026-12-18, hornero: Merged and verified whole
+
+the-advocate `ad296d4a`. On the merged tree: lint, `just test`
+(41), the converter's crate (117), `just boot` (309 passed), A Blurred Line
+(660 passed, 2 skipped), the test game (2,146 passed, 7 skipped, 1 xfailed).
+By `advocate compare` twelve cartridges are the same byte for byte; Desert
+Nightmare changes, with 32 free data banks. Its two less used bodies, of 17
+and 3 maps, are still run by no test.
