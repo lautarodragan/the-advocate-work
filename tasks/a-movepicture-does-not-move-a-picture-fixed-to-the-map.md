@@ -113,3 +113,10 @@ The moves of the table, looked at one by one:
 | The Longing Ribbon 53, 85 | the key spins and flies off the screen | it rotates, which the console does not show. Unchanged |
 
 So only Desert Nightmare's shadow changes what is seen, and no scene is worse.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `331d05ac`, ports `c11f4fda`, with the whole verification
+green on the merged tree: boot 311, A Blurred Line 660, the test game 2,190. All
+thirteen ROMs change, since the move is in the runtime they share. It goes in
+the delivery of today.

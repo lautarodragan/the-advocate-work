@@ -177,3 +177,10 @@ message on; the flag on Sunset's wall, maps 30 and 65; the credits' "End".
 console; a mask over the hero; and the maps of the two ports that were looked at
 only in a capture —121, 171 and Sunset's 51—. The game over's text and the big
 pictures are as they were.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `331d05ac`, ports `c11f4fda`, with the whole verification
+green on the merged tree: boot 311, A Blurred Line 660, the test game 2,190. All
+thirteen ROMs change, since the move is in the runtime they share. It goes in
+the delivery of today.

@@ -155,3 +155,10 @@ two together, and the mask still hides.
 Run on the merged tree: the crates' tests; the test game's cases of both and the
 hub's; and, on Desert Nightmare, the boot tests of the shadow and the titles.
 The whole suites were not run again after this merge.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `331d05ac`, ports `c11f4fda`, with the whole verification
+green on the merged tree: boot 311, A Blurred Line 660, the test game 2,190. All
+thirteen ROMs change, since the move is in the runtime they share. It goes in
+the delivery of today.
