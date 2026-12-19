@@ -3,7 +3,6 @@ name: "A picture's fade jumps between opaque and half transparent"
 description: "A small picture is opaque, half transparent or not shown, so a fade is two jumps; its palette, moved towards the map's average colour as it fades, could make them much softer"
 type: research
 status: todo
-assignee: taro
 author: taro
 agents: [Hornero]
 links:
@@ -58,6 +57,23 @@ I recommend 1: what is special to this scene is only which colour, and the conve
 >
 > I fear static analysis would land close to actually running the scene, but would have to lend itself to edge cases and hard-to-debug bugs, and the algorithm might grow in complexity.
 
+### 2026-12-19, hornero: you are right, so not by static analysis
+
+You're right, and I withdraw that part. For the converter to know what is under a picture it would have to follow the scroll, the picture's moves, the event's changes and `ChangeTileset`, which is nearly running the scene. Bounded to simple cases, it would fail silently in the rest.
+
+**The console can look instead of the converter guessing.** When a picture is translucent, the runtime knows where it is, where the map has scrolled to and which tiles are there now, whoever put them there. The converter would only leave one colour per map tile, its most common one, which depends on nothing in the scene. The runtime reads the colour of the tiles under the picture and moves the palette towards it.
+
+* Scroll, moves, changed tiles and `ChangeTileset` need no case of their own: it reads what is there.
+* If the colour it picks is poor, the fade is a bit off in the middle. The picture still starts and ends as it does today, so there is no broken state to debug.
+
+**What I don't know yet**, and would measure before writing any of it:
+
+1. Whether two colours per picture are enough, and how to split its pieces between them. Nova Production needs two, road and sand, and they change as the sand's edge scrolls by.
+2. Whether there are palettes for that: only four of the eight sprite palettes can be blended, and the characters use them too.
+3. How much of a frame it takes, and whether reading only when the fade starts is enough.
+
+If it takes more than that, I'd leave the fade as it is today rather than let the algorithm grow. I'm taking this as research only, with nothing for you to decide until there are numbers.
+
 ## Log
 
 ### 2026-12-18, hornero: A mockup: by column it is nearly RM2k's
@@ -84,3 +100,9 @@ sheets in `/shared/captures/2026-12-18-a-softer-fade/`.
   letters go dark over the sand and light over the road.
 
 Not in the mockup: the copies each title leaves with.
+
+### 2026-12-19, hornero: Research: the colour read at run time
+
+taro's doubt rules out choosing the colour by static analysis. What is left to
+measure is the runtime reading it from the tiles under the picture: the three
+points of the comment of today. No code for the engine until then.

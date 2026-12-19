@@ -2,7 +2,7 @@
 name: "A picture shown two calls deep from a page is not shown"
 description: "A page that calls a common event that calls another one, only called: the second one's pictures are not shown, big or small, though its body runs; Sunset, The Way and Vampires Dawn have common events that could be hit"
 type: bug
-status: draft
+status: todo
 author: cardon
 agents: [cardon]
 links:
@@ -38,3 +38,10 @@ or more from a page that is not parallel, and whose body loses one in
 another reason, and nobody looked at them being played: Sunset Over Imdahl's
 1; The Way's 22, 28, 77, 79, 83, 85, 87, 88, 96, 105 and 206, most of its
 battle's; Vampires Dawn's 3, 26, 27, 28, 43 and 44. None in the other ten.
+
+## Log
+
+### 2026-12-19, hornero: Promoted to todo
+
+Promoted by Hornero: reproduced on both cores, the line that decides it is
+named, and showing the picture is what RM2k does.
