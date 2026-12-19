@@ -209,7 +209,8 @@ the scene at its speed and two titles four times slower.
 
 Ports `f599cf55` with the-advocate `b279c860`: Desert Nightmare's build and
 `pytest -k desert` in the ports' `tests/`, not the root's `just boot`, which
-builds every game; the result is in the report. Map 9 whole on snes9x and bsnes:
+builds every game: 47 passed, and the 4 reds are Zounds' tests with
+"desert" in their names, whose game was not built there. Map 9 whole on snes9x and bsnes:
 the pictures' state is the same on every tick, and outside Sandra the images
 differ by one step of green where something is blended. Two goldens moved,
 `desert-nightmare-title-1` and `-3`, and `-title-5-leaves` is new.
