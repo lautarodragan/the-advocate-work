@@ -3,9 +3,10 @@ name: "Unterwegs in Düsterburg: a map that substitutes more than 16 blocks stop
 description: "Maps 36 (Gespensterhöhle unten, off the forest beside the start), 157 and 35 substitute 20 to 22 distinct blocks with TileSubstitution, and the ROM's table holds 16 pairs: the whole build stops"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: testing
 author: chaja
 agents: [Chajá]
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
 ---
@@ -35,3 +36,11 @@ AGENTS.md—; moving the table to far RAM would cost the reads.
 **How to reproduce**: the-advocate `0bf2118c` on `chaja-uid`, the ports'
 `chaja-uid`; take 36 out of `excluded` in
 `unterwegs-in-dusterburg/advocate.toml` and `just build`.
+
+## Log
+
+### 2026-12-19, Chajá: Fixed: 32, in far RAM
+
+Fixed on the-advocate `chaja-uid-stops`, "A map can change 32 tiles at once": the table is in far RAM and holds 32, which gives the BSS back 64 bytes; a lookup with nothing substituted costs what it did. 36, 157 and 35 are in. A map past 32 goes in too, with a `tiles-not-changed` in the degradations: the pairs past the table are not set. The test game's mosaic, map 560, changes 24 and then 25; seen red, the converter stopped at it. No test runs the warning past 32.
+
+To install when merging: `just install advocate`.

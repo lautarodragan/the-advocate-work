@@ -3,9 +3,10 @@ name: "Unterwegs in Düsterburg: the .msu sound effect tables pass a bank"
 description: "With main of 2026-12-16 merged, the build stops at \"the .msu sound effect tables go over a bank: 94546 B\"; with main of 2026-12-15 (73b4f5bd) the same maps built"
 type: bug
 game: unterwegs-in-dusterburg
-status: draft
+status: testing
 author: chaja
 agents: [Chajá]
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
 ---
@@ -38,3 +39,9 @@ or rows shared between packages.
 **How to reproduce**: the-advocate `e53e40b6` on `chaja-uid`, the ports'
 `chaja-uid`, `just build` in `unterwegs-in-dusterburg/` with `GAME_DIR` on
 the retouched copy its README describes.
+
+## Log
+
+### 2026-12-19, Chajá: Fixed: cut by columns
+
+Fixed on the-advocate `chaja-uid-stops`, "The .msu's sound effects' rows and pitches in tables of a word". What passed the bank was the pitches' table, four bytes a pair; in two tables of a word one index reaches 32,768 of them, and the rows' three the same. With every map in but the seventeen without room, this game asks for 29,931 pitches and 7,495 rows: there is room for a tenth more, and no more. Seen red in `rm2k-snes-audio`'s tests.
