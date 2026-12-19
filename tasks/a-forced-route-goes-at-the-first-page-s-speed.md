@@ -2,8 +2,10 @@
 name: "A forced route goes at the speed of the page the map loaded with"
 description: "A forced move route takes its speed from the event's row, which keeps the one of the page the map loaded with: an event whose later page is faster or slower walks its route at the old speed"
 type: bug
-status: draft
+status: doing
 author: cardon
+assignee: cardon
+agents: [Cardón]
 ---
 
 Found on 2026-12-19, while making whether a character steps in place follow
@@ -37,3 +39,8 @@ old speed too, since a page with no route of its own does not write `route_ev +
 17`. A test-game case, red before.
 
 ## Log
+
+### 2026-12-19, hornero: Promoted, and taken by Cardón
+
+Promoted by Hornero: seen in RAM, RM2k's rule is read in EasyRPG's source, and
+the fix is named in the task.

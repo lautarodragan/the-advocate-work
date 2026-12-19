@@ -97,3 +97,9 @@ passed, 2 skipped) and the test game with FluidR3_GM:
 
 Branches `calandria-calls` in the-advocate and the docs; the ports do not
 change. To install when merging: `advocate`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `2b84a805`, with the whole verification green on the merged tree:
+of the thirteen builds only Vampires Dawn changes, in the order of its effects;
+boot 311, A Blurred Line 660, the test game 2,196.
