@@ -58,3 +58,41 @@ without the MSU-1, and it changes what is heard in three games.
 ### 2026-12-18, Hornero: Promoted to todo
 
 Promoted by Hornero: reproduced, and it goes towards RM2k, in three games' scenes. First step: RPG_RT itself under Wine, since what is heard changes and only easyrpg-player's source was read.
+
+### 2026-12-19, Hurón: RPG_RT plays it again
+
+The 2000 `RPG_RT.exe` under Wine, on the test game with a page that runs the
+cases one after the other, and a `Harmony.dll` that writes down each call and
+passes it to the real one. What it asks for, with its seconds:
+
+| case | what RPG_RT calls |
+|---|---|
+| a fade of 500 ms, 2 s, a battle | `PlayMusic` the battle's; on the way back, **`PlayMusic` the faded one**, at its volume |
+| a fade of 3 s, the battle at once | the same |
+| `(OFF)`, a battle | on the way back, `StopMusic` |
+| a fade, 2 s, the inn | `StopMusic`, and **`PlayMusic` the faded one** |
+| a fade, 2 s, a save; then the save loaded | **`PlayMusic` the faded one**: its name is in the `.lsd` |
+| a fade, 2 s, `MemorizeBGM`, another, `PlayMemorizedBGM` | `PlayMusic` the faded one |
+| a battle over silence, `MemorizeBGM`, another, `PlayMemorizedBGM` | `StopMusic` |
+| `PlayMemorizedBGM` with nothing memorized | `StopMusic` |
+
+So it is easyrpg-player's reading, and the save is one more that this task did
+not name.
+
+### 2026-12-19, Hurón: fixed, with the inn and the save
+
+`song_current` keeps the name of the song that is on, whatever sounds, and its
+high byte at $FF is `(OFF)`, which only what RM2k does with `BgmStop` writes.
+`song_named` (`runtime/bgm_level.s`) asks it, for the battle, the inn and the
+save. `saved_music_off` goes: **saves of before stop loading**.
+
+On the test game's new map 600, the encore, with and without the MSU-1 and on
+both cores (`test_song_named.py`): the battle, the night and the load are red
+with the tools of before; the battle after `(OFF)`, green before and after.
+
+**Where it is heard**, by the pages with a fade and then a battle with no
+`PlayBGM` between, over the thirteen ports: Book of Three's map 78, The Way's
+47, ABL's 132, and Vampires Dawn's 94 and 455 —Sir Esthir—, 207 and 413. An inn
+after a fade: Book of Three's 53, 62, 63 and 80, where a `PlayBGM` comes right
+after, so the song before is asked for and replaced in the same page. In any
+game, a save made after a fade.

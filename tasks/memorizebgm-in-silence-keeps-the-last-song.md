@@ -47,3 +47,26 @@ the cause is what `song_current` says in silence.
 ### 2026-12-18, Hornero: Promoted to todo
 
 Promoted by Hornero: reproduced, and RM2k silences. In no game known, so after the rest.
+
+### 2026-12-19, Hurón: RPG_RT, and the same state
+
+RPG_RT itself does what easyrpg-player's source says, measured as told in
+[the other task](a-song-faded-out-before-a-battle-does-not-come-back-after-it.md):
+a silence is memorized as silence, a song a fade cut by its name, and playing
+with **nothing memorized yet silences** too, which the ROM did not do either.
+
+`remembered_song` asks `song_named` now, and `(OFF)` or nothing memorized goes
+through `battle_bgm`'s silence. Since silence is an answer, the memorized song
+has to be right after a load, so it travels in the save with its level, as
+RM2k's `memorized_bgm`: Zounds memorizes on maps 2 and 156 and plays it on
+178, and Ib on 140 and 150.
+
+In the encore's cases (`test_song_named.py`), on both cores and with and
+without the MSU-1: memorizing after a battle over silence, recalling with
+nothing memorized, and recalling after a load are red with the tools of before.
+The one that is Ib's 140 and 150 —fade, memorize, `(OFF)`, recall— is green
+before and after.
+
+**One port changes**: Dooms 2's map 1, whose page 3 of event 8 teleports to map
+45 and plays the memorized song, and no page of the game memorizes one. RM2k
+goes silent there; the port went on with what was playing.
