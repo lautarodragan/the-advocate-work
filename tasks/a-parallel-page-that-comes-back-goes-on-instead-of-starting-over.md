@@ -2,9 +2,10 @@
 name: "A map's parallel page that goes away and comes back goes on where it was"
 description: "When an event's page stops being its active one RPG_RT clears its interpreter, so a parallel page that comes back starts over; the console keeps its cursor and wait and goes on halfway"
 type: bug
-status: todo
+status: doing
 author: calandria
-agents: [Calandria]
+agents: [Calandria, Cardón]
+assignee: cardon
 links:
   found-in: [a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code]
 ---
