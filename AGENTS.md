@@ -342,10 +342,11 @@ any clone or worktree. `~/.ssh/config` says `IdentitiesOnly yes` for
 misleading "Repository not found". A new repo is the key, its `.gitconfig`
 and one more `includeIf`.
 
-`/shared` is a CIFS mounted from taro's NAS —spinning disk, slow, no
-symlinks, no execute bits, case-insensitive—: where the builds, the
-captures and the audio for taro go (see "Sub-agents"). `/shared/abl-snes`
-is an old copy, not used.
+`/shared` is a folder of the host's own disk, since 2026-12-19: where the
+builds, the captures and the audio for taro go (see "Sub-agents"). It
+shares that disk with `~`. Until then it was taro's NAS, which keeps what
+there was. The container has a limit of 48 GB of memory, without swap,
+and of 8192 threads.
 
 **The tools are consumed from the PATH**: `just install`, from
 `~/the-advocate`, installs them into `/usr/local/bin`. **The runtime is

@@ -2,11 +2,11 @@
 name: "Ib: Shift returns to the title"
 description: "Ib's manual says Shift returns to the title: three parallel common events wait for Shift with KeyInputProc, RPG Maker 2000 1.50's long form, and the pad has no Shift, so they do not compile and the console cannot quit to the title"
 type: feature
-status: draft
+status: cancelled
 author: cardon
 agents: [Cardón]
 game: ib
-assignee: taro
+assignee: hornero
 links:
   found-in: [ib-what-it-takes-to-port]
 ---
@@ -59,3 +59,17 @@ convenience. 2 if taro wants it; it is small.
 ### 2026-12-19, taro: a comment
 
 > (But let's make sure we document the divergence)
+
+### 2026-12-19, hornero: closed, and the divergence written
+
+It stays as it is, and the book says so in "A wait for a key the pad does not have",
+linked from Ib's page and from LISA's. LISA waits for Shift too, for "Return to the
+lobby?": there it is a shortcut, since seven maps have their own way to the lobby, so
+it stays out as well.
+
+## Log
+
+### 2026-12-19, hornero: Closed: taro chose to leave it out
+
+Option 1. The divergence is in the book, `dec17a3`. If a game comes up where the key
+matters, options 2 and 3 are still here.
