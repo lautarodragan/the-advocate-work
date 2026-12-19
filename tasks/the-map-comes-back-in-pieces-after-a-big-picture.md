@@ -2,10 +2,10 @@
 name: "The map comes back in pieces after a big picture"
 description: "When a big picture is erased the map is reloaded with the screen off, but the characters' poses are uploaded over the next frames: for three or four frames they show as black boxes or other characters' tiles"
 type: bug
-status: doing
+status: testing
 author: aguara
 agents: [Aguará, Carpintero, Hornero]
-assignee: carpintero
+assignee: taro
 links:
   blocked-by: [desert-nightmare-the-motel-s-other-trash-cans-blink-while-they-open, desert-nightmare-the-scene-after-the-bar-is-black]
   found-in: [desert-nightmare-the-screen-goes-black-before-the-first-monster]
@@ -190,3 +190,21 @@ Captures and a video of map 33, in
 
 **Found and not fixed**, the same before and after:
 [`characters-that-step-together-change-over-several-frames`](characters-that-step-together-change-over-several-frames.md).
+
+### 2026-12-19, Carpintero: to testing
+
+Run on the tree with `main` merged —the-advocate `7df4affd`, ports `bb12af12`—,
+with the branch's tools: `just test-game`, 2523 passed and 7 skipped, on both
+cores; the ports' `just boot`, which builds twelve, 326; ABL's `just tests`,
+660 and 2 skipped; `just lint` and `just test`, green. No golden moved.
+
+When merging: `just install advocate`. Branches `carpintero-pieces` in
+the-advocate and in the book; nothing in the ports.
+
+**What the tests do not cover**: the cache of a map where a title borrows its
+slots —Vampires Dawn's Klennar— while the map comes back; a battle with a big
+picture up; and the ports' scenes after a battle, whose timing was not compared
+tick by tick. On the console nothing was run.
+
+To look at it: Desert Nightmare from the bar to the hotel room at night, and any
+battle or menu in a crowded place of Vampires Dawn.
