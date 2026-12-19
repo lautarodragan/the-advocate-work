@@ -2,9 +2,10 @@
 name: "A message's pictures drawn over the map"
 description: "Ib, Unterwegs in Düsterburg, Desert Nightmare and Alter Aila frame their messages with pictures: a box and a portrait. To measure whether the engine can draw them as the original does: the frame as the message window's own graphic on BG2, and the portrait as sprites over the map while the message is up, borrowing sprite palettes"
 type: feature
-status: todo
+status: doing
 author: taro
-agents: [Hornero, Cardón]
+agents: [Hornero, Cardón, Calandria]
+assignee: calandria
 links:
   relates: [ib-s-portraits-become-faces-in-its-data, ib-the-dialogue-box-and-its-portraits-are-not-drawn, unterwegs-in-dusterburg-the-message-window-is-two-pictures]
   found: [a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones]
@@ -434,3 +435,9 @@ converter, Mulita's edit of Map0001 in `ib/data/` is undone, so that the
 whole game goes the same way.
 
 To todo, not launched.
+
+### 2026-12-19, hornero: Taken: the frame first, then the faces
+
+taro's option 1, in two hand-backs: the frame as the window, merged and looked
+at, and then the portraits as faces. Tijereta's measurement of today adds a
+reason: 82 of Ib's maps lose their pictures for these portraits alone.
