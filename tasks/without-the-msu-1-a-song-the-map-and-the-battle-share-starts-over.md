@@ -2,11 +2,11 @@
 name: "Without the MSU-1, a song the map and the battle share starts over"
 description: "A battle whose song is the one the map plays goes on with it in RM2k, and here with the MSU-1; on the SPC700 the battle's package is uploaded in silence, so the song starts over on the way in and on the way back"
 type: bug
-status: doing
+status: testing
 author: calandria
 game: test-game
 agents: [Hurón]
-assignee: huron
+assignee: taro
 links:
   found-in: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
 ---
@@ -103,3 +103,62 @@ Left for whoever does it: it is mechanical, and there is nothing to ask taro.
 
 The research left nothing to ask: the effects fit, and the fix is tried and
 described above. It waits for the same merge.
+
+### 2026-12-19, Hurón: the song goes on
+
+**The fix**: `battle_audio_load` is told which song comes next —the battle's on
+the way in, the map's on the way back—, and if `song_playing` says it is on, it
+loads the package without silencing it, around its samples, as a door does. If
+something is left out it silences the song and loads again, as before. The
+Game Over screen loads through the same routine, so its song goes on too if it
+is the map's or the battle's, as with the MSU-1.
+
+**`PKG_PARTIAL` was not enough to tell "left out"**: a separate song, which is
+what a `ChangeSystemBGM` makes of the battle's, goes up without the package's
+other songs and left it at 1 on purpose. That is every one of the ten maps, so
+the song would have started over in all. It says 2 for that now, and 1 only
+when something did not fit.
+
+**A song that is fading out** starts over, with no case of its own:
+`song_playing` says no to it, and the load is silent.
+
+**The room**: `song_playing`, `battle_audio_load` and the silence went to
+`FAR4`, in their own commit. Bank 0 has 65 bytes more than before, `FAR4` 104
+fewer, `FAR2` 7 more.
+
+**The tests**, `test_shared_song.py`: the tester's `battle-with-the-maps-song`,
+and the reprise and its backstage, maps 620 and 621. On the SPC700, on both
+cores, red with the runtime of before: the database's song, one given by
+`ChangeSystemBGM`, the Game Over's, and the package that does not fit around
+the song. Green already, and kept: the same with the MSU-1, and the song
+fading out. No tester's case nor switch or common event was needed.
+
+**Played in their ports without the MSU-1**, on snes9x, jumping to the map:
+
+| map | before | now |
+|---|---|---|
+| Dooms 2, 19 | starts over on the way in; after the battle the page asks for another | goes on |
+| Dooms 2, 64 | off 21 frames on the way in and 37 on the way back, from its start each time | goes on, both ways |
+| A Blurred Line, 166 | not played | goes on into the battle, with the bank's samples and with the `.msu`'s versions; the battle was not won, so the way back was not seen |
+
+Heard in `/shared/audio/2026-12-19-a-song-the-battle-shares/`.
+
+**Not covered**: the other seven maps, which are the research's numbers; the
+way back with the `.msu`'s versions; and the two cases of ABL where the load
+leaves something out, which the backstage stands for —there the map is jumped
+to from outside, since a door would have the converter lighten the songs—.
+When it happens, the package is loaded twice, and the black lasts that much
+more.
+
+### 2026-12-19, Hurón: verified, to testing
+
+On the-advocate `3f3b7393`, with Cardón's boxes merged, ports `69c98489` and
+the book's `386303e`:
+
+* `just lint`, and `just test`: 41;
+* `just test-game` with FluidR3: 2,487, on snes9x and bsnes;
+* `just rust-test`: 1,586;
+* the thirteen builds, `just boot`: 326, and A Blurred Line's suite: 660, its
+  `abl.sfc` with md5 `e76f4efc91c36d618d1bdb5b78c4a1df`.
+
+No golden changed. **To install when merging**: `just install advocate`.
