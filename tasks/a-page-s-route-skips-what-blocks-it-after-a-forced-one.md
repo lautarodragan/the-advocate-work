@@ -2,10 +2,10 @@
 name: "A page's route skips what blocks it after a forced one"
 description: "A page's own route that retries a blocked step goes on to the next command instead once a forced route has run on its event"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
-assignee: cardon
+assignee: taro
 links:
   found-in: [a-forced-route-is-lost-when-a-page-with-its-own-route-comes]
 ---
@@ -34,3 +34,35 @@ Reproduced or read as told above; not fixed.
 
 Promoted by Hornero: reproduced, or seen in a port, with its lines named and
 RM2k's rule read in EasyRPG's source. It waits for the merge it was found in.
+
+### 2026-12-19, Cardón: The page's route retries again, and goes on where it was
+
+In the-advocate's branch `cardon-last`. Whether the page's route skips waits in a
+bit of the slot's +12, `ROUTE_PAGE_SKIPS`, and `resume_page` gives it back.
+
+**It could not go alone**: `resume_page` started the page's route over, from the
+cell the forced one had left its event on, and skipping what blocked it was what
+kept such a round moving. Retrying, a guard spoken to halfway would have stayed
+for good against the first wall. RM2k keeps the place,
+`original_move_route_index`: it is in +29 now, the free byte, and a page's route
+goes on where it was. One that does not repeat and was over is no longer walked
+again, and a new page with the same commands carries the place under a forced
+route too.
+
+**Cases**: the test game's turnstile, map 551, eight tests; seven red on both
+cores with the tools of before. The one of who skips is red there only because
+the others walk into their way. In RPG_RT, under Wine, the map does what they
+ask.
+
+**Scenes**: Sunset over Imdahl 3, the guard on his round at the festival: after
+talking to him with the hero in his way he walked off it, and paced the plaza's
+bottom row for as long as the map lasted; now he waits, and goes on with his
+round. It changes. Desert Nightmare 132, The Book of Three 4, Vampires Dawn 208,
+234, 301 and 413: played, the same pictures. ABL's sentry on map 11 was only read.
+
+### 2026-12-19, Cardón: Verified, to testing
+
+The three together, with main merged (`25836249`): `just lint`, `just test`, the
+test game (2327 passed), `just rust-test` (1574), the thirteen builds, `just
+boot` (314) and ABL's suite (660). No golden changed. When merging, `just install
+advocate`: mapdata changes too.

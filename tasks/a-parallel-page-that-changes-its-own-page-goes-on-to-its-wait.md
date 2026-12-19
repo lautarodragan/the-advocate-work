@@ -2,11 +2,11 @@
 name: "A parallel page that changes its own page goes on to its next wait"
 description: "When a parallel page turns on the switch of another page of its event, RPG_RT stops it there; the console runs what comes after until it waits or ends"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
 game: [vampires-dawn, el-dorado, sunset-over-imdahl, ib]
-assignee: cardon
+assignee: taro
 links:
   found-in: [a-parallel-page-that-comes-back-goes-on-instead-of-starting-over, a-forced-route-is-lost-when-a-page-with-its-own-route-comes]
 ---
@@ -42,3 +42,43 @@ Reproduced or read as told above; not fixed.
 
 Promoted by Hornero: reproduced, or seen in a port, with its lines named and
 RM2k's rule read in EasyRPG's source. It waits for the merge it was found in.
+
+### 2026-12-19, Cardón: The page stops after the command that brings another of its own
+
+In the-advocate's branch `cardon-last`. The refresh stays at the start of the
+next frame. What a page can ask for —a switch, a variable, an item, the party,
+the timer— notes that it changed in `PAGE_LOOK`, and the commands that write
+those come back to the loop by `run_code::written`, which in a map's parallel
+looks at the pages of its own event, `own_page_gone`. With another active the page
+ends there; with none it goes on. The foreground, the common events and the
+battles do not look.
+
+**What it costs**: nothing that can be measured. `just profile` on the maps with
+the most writing parallels of the eleven games that have them, ABL's races, Zounds'
+112 and Vampires Dawn's 254 among them: no look at all in 60 ticks on most, and
+at most one in ten ticks, El Dorado's 12 and Desert Nightmare's 48, for less than
+0.0005 of a frame a tick. A look only follows a value that changes.
+
+**Cases**: the test game's trapdoor, map 552, three tests, the one of what has to
+stop red on both cores with the tools of before; the other two guard what has to
+go on. In RPG_RT, under Wine, nobody on the map takes the step after either.
+
+**Scenes**: of the fifty read, most end right after the change, or have only
+conditions left that are false: El Dorado's 7 and 12, Sunset's 34, Ib's 57 and
+Zounds' thirty guards. These read and not played. What changes:
+
+* Vampires Dawn 171: the skeleton comes for the hero without the step down.
+  Played with the first; the other three have the same page.
+* The Way 23, the rabbit: the author's "X changed" and "Y changed" boxes are no
+  longer shown, and the "Crap..." that follows comes at once. Played.
+* By reading, not seen: ABL 11, where the stone thrown at the light stays where
+  it fell; The Book of Three 16, whose sound after the switch is not played; The
+  Longing Ribbon 12 and 77, the second move of the fog. Map 12 was played and
+  its pictures are the same.
+
+### 2026-12-19, Cardón: Verified, to testing
+
+The three together, with main merged (`25836249`): `just lint`, `just test`, the
+test game (2327 passed), `just rust-test` (1574), the thirteen builds, `just
+boot` (314) and ABL's suite (660). No golden changed. When merging, `just install
+advocate`: mapdata changes too.
