@@ -208,3 +208,9 @@ tick by tick. On the console nothing was run.
 
 To look at it: Desert Nightmare from the bar to the hotel room at night, and any
 battle or menu in a crowded place of Vampires Dawn.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `da77d0d3`, with the whole verification green on the merged tree: boot
+326, A Blurred Line 660, the test game 26
+2523. Not in the builds delivered on 2026-12-19.
