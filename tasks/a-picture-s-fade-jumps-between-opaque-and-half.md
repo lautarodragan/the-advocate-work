@@ -52,6 +52,12 @@ The mockup is in the log and in `/shared/captures/2026-12-18-a-softer-fade/`. Is
 
 I recommend 1: what is special to this scene is only which colour, and the converter can find that out. If the palettes do not reach, the copies can keep today's fade and the titles have the new one.
 
+### 2026-12-19, taro: a comment
+
+> I’d love (1) but doesn’t that require analyzing every possible way in which a non-opaque picture can show over the map? The map can scroll, the picture can move, and the map itself could change due to events or even a ChangeTileset.
+>
+> I fear static analysis would land close to actually running the scene, but would have to lend itself to edge cases and hard-to-debug bugs, and the algorithm might grow in complexity.
+
 ## Log
 
 ### 2026-12-18, hornero: A mockup: by column it is nearly RM2k's
