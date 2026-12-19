@@ -2,10 +2,10 @@
 name: "A map's small pictures go in all or none"
 description: "Wally takes a map's small pictures as one bank of tiles: when they do not fit, every one is lost. In Desert Nightmare the two message box pictures, 270 tiles, take with them the green marks on what can be used, on dozens of rooms"
 type: bug
-status: todo
-assignee: hornero
+status: doing
+assignee: tijereta
 author: aguara
-agents: [Aguará, cardon]
+agents: [Aguará, cardon, Tijereta]
 game: desert-nightmare
 links:
   found-in: [desert-nightmare-the-screen-goes-black-before-the-first-monster]
@@ -101,3 +101,16 @@ two of which fit; and Sunset Over Imdahl's credits and opening, maps 35 and 1,
 whose five and two texts are small and whose other small pictures, the
 scenery's pieces, are what does not fit: 2388 and 2537 tiles between all, and
 already not drawn.
+
+### 2026-12-19, hornero: Taken again, with a narrower rule
+
+taro's (b) was the message box first: it has been the message window since
+2026-11-21, and Desert Nightmare's rooms no longer lose theirs. What is left is
+in other games too. Maps with a `pictures-not-drawn` in today's builds: Ib 146,
+Vampires Dawn 69, Sunset 65, Desert Nightmare 30, The Longing Ribbon 24, The Way
+11, Zounds 11, El Dorado 10, A Blurred Line 2, Doom's Day 2 1, The Frozen World
+1. Many are a common event's pictures, or a palette short, and not tiles.
+
+Tijereta keeps, without asking, only what cannot look half done: pictures that
+are never on the screen together with one that is left out. What would leave a
+scene or a menu with a part missing is measured, and is taro's.
