@@ -75,3 +75,15 @@ first page with a graphic steps in place and a later one that stands does not
 
 Three agents are working. The first one free takes it, ahead of the rest of the
 queue: taro sees it playing, and it reaches most of the ports.
+
+### 2026-12-18, hornero: The three that walk stop walking and keep stepping
+
+taro, 2026-12-18, in chat, on events 3, 4 and 5:
+
+> Mueven los pies en el lugar. No caminan.
+
+So the new page does take their walk away, and only the animation is left
+behind, as with the two that stand. Where to look first, not run: a walker's
+slot keeps its own "continuous" flag, bit 4 of `route_ev + 18`, which
+`animate_ev_route` in `runtime/walking_events.s` reads to keep counting while
+it stands. A page without a route may leave it as the last one had it.
