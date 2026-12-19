@@ -9,7 +9,7 @@ game: desert-nightmare
 agents: [Aguará, Carpintero]
 links:
   found: [desert-nightmare-the-locks-pictures-are-drawn-into-their-rooms]
-  relates: [desert-nightmare-start-menu-over-garbage]
+  relates: [desert-nightmare-start-menu-over-garbage, desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black]
 ---
 
 taro, on 2026-11-20, playing the build of the-advocate `7951af2a` and the
