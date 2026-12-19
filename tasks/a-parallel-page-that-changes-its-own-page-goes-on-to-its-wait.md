@@ -82,3 +82,8 @@ The three together, with main merged (`25836249`): `just lint`, `just test`, the
 test game (2327 passed), `just rust-test` (1574), the thirteen builds, `just
 boot` (314) and ABL's suite (660). No golden changed. When merging, `just install
 advocate`: mapdata changes too.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `b68de748`, with the whole verification green on the merged tree: the
+thirteen builds, boot 314, A Blurred Line 660, the test game 2,327.
