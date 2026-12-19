@@ -2,10 +2,10 @@
 name: "A page that comes right after a route, on the same tick, does not give it its frequency"
 description: "When a page sends an event on a route and on the same tick turns on the switch of its next page, RM2k walks the route at that page's frequency; the console keeps the route's"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
-assignee: cardon
+assignee: taro
 links:
   found-in: [a-new-page-without-a-route-leaves-the-forced-one-its-frequency]
 ---
@@ -47,3 +47,43 @@ Reproduced on the console and seen in RPG_RT; not fixed.
 ### 2026-12-19, hornero: Promoted to todo
 
 Promoted by Hornero: seen in RPG_RT itself, and the way to do it is named.
+
+### 2026-12-19, Cardón: The sending notes the page, and the refresh compares it
+
+In the-advocate's branch `cardon-jaguar`. `page_when_sent`, from `route_for_event`,
+notes the page the event has as the route is sent, the one that meets its
+conditions by then if a refresh is owed; and `sent_after_page`, in the refresh,
+leaves the route its frequency only if that is the page that comes. A slot just
+taken had looked for its page already; one that had a slot looks at its event's
+pages, and only with a refresh owed.
+
+It also covers a route that waits for a step to end, whose page comes ticks later.
+
+**The case**: the test game's tollgate, map 571, four people sent twice, with new
+slots and with the ones they had; red on both cores with the tools of before, 16
+ticks a cell where RM2k takes 32.
+
+### 2026-12-19, Cardón: Verified, to testing
+
+**Played**: Vampires Dawn's map 141, the old man who hurries off, stops between
+one cell and the next as his page says.
+
+![Every 16 or 32 ticks, before and after](images/a-page-that-comes-right-after-a-route-does-not-slow-it/vampires-dawn-141-before-and-after.png)
+
+**Its doors**, the one that turns and teleports, map 15, and the one that turns and
+leaves a blank page with its switch, map 4: 260 ticks each, the same pictures and
+the same frames as before.
+
+The two tasks together, with main merged, in the-advocate's `44a41339`: `just lint`,
+`just test`, the test game (2346 passed), `just rust-test` (1580), the thirteen
+builds, `just boot` (326) and A Blurred Line's suite (660). No golden changed. The
+other ports' scenes named above were not played. When merging, `just install
+advocate`.
+
+Captures in `/shared/captures/2026-12-19-a-page-right-after-a-route/`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `4fd90771`, ports `9fba8733`, with the whole verification
+green on the merged tree: boot 326, A Blurred Line 660, the test game 26
+2346.
