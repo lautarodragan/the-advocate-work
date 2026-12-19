@@ -178,3 +178,9 @@ To install when merging: `advocate`.
 ### 2026-12-19, Cardón: What to look at
 
 To see: in The Frozen World, wait on the Bazaar, map 9, for the flash: its five people should stand still until it goes black.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `0f9cb086`, ports `b9e128be`, with the whole verification
+green on the merged tree: the thirteen builds, boot 311, A Blurred Line 660, the
+test game 2208. Not in the builds of `/shared/builds/` yet.
