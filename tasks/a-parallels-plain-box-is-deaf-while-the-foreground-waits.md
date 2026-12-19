@@ -43,3 +43,23 @@ Reproduced as told above; not fixed.
 ### 2026-12-17, Hornero: Promoted to todo
 
 Promoted by Hornero: reproduced in the test game and the fix is RPG_RT's order. It moves the timing of every page with a parallel's message over it, so the goldens it moves are looked at one by one.
+
+### 2026-12-19, Cardón: RPG_RT closes the box at once, and counts the wait under it
+
+**Half of what is told above is not so.** It was read in easyrpg-player. RPG_RT,
+timed under Wine with a wait of ten seconds and a box a second into it:
+
+* A closes the box at once, as told;
+* **the wait does not stand still**. Closed five seconds into the wait, the page goes
+  on when its ten seconds are over; closed after them, right away.
+
+The runtime of 2000 that A Blurred Line came with and that of 2015 do the same with
+a message; 2015's with a choice and an `InputNumber` too, not asked of 2000's.
+
+So in `cardon-boxes` `events_tick` looks at the box first, and counts the wait
+whatever is open. A choice and a number, which stopped the wait since 2026-12-17
+after the same reading, count it now. The waiting room, map 612, asks for it.
+
+It moves less than expected: a page's waits last what they lasted. What changes is
+that the box closes when it is told to, and that its pauses run meanwhile. The page
+goes on as soon as the wait is over and the box is gone, so nothing new can hang it.

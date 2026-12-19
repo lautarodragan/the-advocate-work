@@ -9,6 +9,7 @@ assignee: cardon
 links:
   found-in: [a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code]
   relates: [a-teleport-from-a-parallel-page-under-an-open-box]
+  found: [a-parallels-paid-inn-writes-over-anothers-box-in-rpg-rt]
 ---
 
 Found by Calandria on 2026-12-17 while fixing
@@ -50,3 +51,27 @@ Reproduced as told above; not fixed.
 ### 2026-12-17, Hornero: Promoted to todo
 
 Promoted by Hornero: the teleport is reproduced in the test game, the fix is RPG_RT's own guard, and it changes what is seen only towards it. Whoever takes it reproduces the battle, the shop, the inn and the save too, which are only read.
+
+### 2026-12-19, Cardón: RPG_RT holds them, and here they wait
+
+**RPG_RT**, under Wine with the runtime of 2015, on a new map of the test game, the
+reception, 611: a teleport, a recall, a battle, a shop, a free inn, a save and an
+`EraseScreen` asked by a parallel all wait for another parallel's box. A paid inn
+does not, and writes over it:
+[`a-parallels-paid-inn-writes-over-anothers-box-in-rpg-rt`](a-parallels-paid-inn-writes-over-anothers-box-in-rpg-rt.md).
+
+![RPG_RT: teleport, recall, battle, shop, free inn, paid inn and save](images/a-parallels-teleport-or-screen-does-not-wait-for-anothers-box/reception-rpg-rt.png)
+![RPG_RT: EraseScreen](images/a-parallels-teleport-or-screen-does-not-wait-for-anothers-box/erase-screen-rpg-rt.png)
+
+On the console, with the runtime of before, every one of them went ahead, on both
+cores, the name screen and the custom menu too. In `cardon-boxes` the guard is the
+second entry of `scene_waits`, `box`; `EraseScreen` and `ShowScreen` have it as
+well, which this task did not name. And a parallel's message shown in the frame of
+its `Teleport` stayed up over the new map: `pick_drop` closes it.
+
+`ShowScreen`'s guard has no case of its own.
+
+**In the ports**, by reading: A Blurred Line's race, maps 49, 52 and 54, where a car
+can crash, and teleport, with another one's box up; Zounds' 145 and 147 to 149, two
+guards who see the hero at once; and LISA: The First's commons that go back to the
+lobby. None was played.
