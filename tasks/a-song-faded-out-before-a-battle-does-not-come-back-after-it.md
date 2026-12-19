@@ -96,3 +96,11 @@ with the tools of before; the battle after `(OFF)`, green before and after.
 after a fade: Book of Three's 53, 62, 63 and 80, where a `PlayBGM` comes right
 after, so the song before is asked for and replaced in the same page. In any
 game, a save made after a fade.
+
+### 2026-12-19, Hurón: heard in a port
+
+Book of Three's map 78 played from the race's last fight to the epilogue, in
+snes9x: the fade on tick 9423, silence from 9542, and after the battle
+`Caught_a_Lite_Sneeze_4_MS` starts again on 9753, with the tracks and without
+them; with the tools of before nothing did. Before and after, in
+`/shared/audio/2026-12-19-a-song-that-faded-out/`.
