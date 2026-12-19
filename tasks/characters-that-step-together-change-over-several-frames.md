@@ -2,10 +2,11 @@
 name: "Characters that step together change over several frames"
 description: "When more characters change pose on the same tick than the upload queue takes in a vblank, they change five a frame: Vampires Dawn's light beams in the castle's corridor, twenty rows, take five frames of every ten, and their halves come apart meanwhile"
 type: bug
-status: draft
+status: queued
 author: carpintero
 agents: [Carpintero]
 game: [vampires-dawn]
+assignee: hornero
 links:
   found-in: [the-map-comes-back-in-pieces-after-a-big-picture]
 ---
@@ -48,3 +49,11 @@ to map 37 at (15, 6) and look frame by frame.
   room for them, changes its tile and uploads nothing;
 * or the change waits for the whole group to be up, at the price of VRAM for
   both poses.
+
+## Log
+
+### 2026-12-19, hornero: Promoted, and queued: the first way
+
+Promoted by Hornero: seen on both cores, RM2k changes them at once, and letting
+those twins share costs nothing and frees slots. It waits for the merge it was
+found in. The other two ways only if the first does not do.
