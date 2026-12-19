@@ -3,9 +3,10 @@ name: "Unterwegs in Düsterburg: the hero's face is garbage on the first screen"
 description: "On map 41, behind the three questions, a square of the middle hero's hair is garbage until the picture is loaded again"
 type: bug
 game: unterwegs-in-dusterburg
-status: todo
+status: doing
 author: chaja
-agents: [Chajá]
+agents: [Chajá, Tijereta]
+assignee: tijereta
 links:
   found-in: [unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge]
 ---

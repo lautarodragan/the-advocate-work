@@ -3,9 +3,10 @@ name: "Unterwegs in Düsterburg: purple specks on the first map after a while"
 description: "With its fogs drawn into map 1, some of the ground's pixels turn purple some ten seconds in and stay so: one entry of the map's colours is lost"
 type: bug
 game: unterwegs-in-dusterburg
-status: todo
+status: doing
 author: chaja
-agents: [Chajá]
+agents: [Chajá, Tijereta]
+assignee: tijereta
 links:
   found-in: [unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge]
 ---

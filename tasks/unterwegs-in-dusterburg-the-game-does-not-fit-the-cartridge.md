@@ -3,7 +3,7 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: doing
+status: draft
 author: chaja
 agents: [Chajá]
 assignee: taro
