@@ -10,6 +10,7 @@ author: cardon
 links:
   found-in: [vampires-dawn-alaine-s-picture-breaks-the-screen]
   found: [vampires-dawn-the-intro-house-s-pictures-are-not-drawn]
+  relates: [a-small-picture-s-move-past-255-frames-is-not-done]
 ---
 
 Seen by Cardón on 2026-12-04 at the-advocate `28645254` with the fix of
