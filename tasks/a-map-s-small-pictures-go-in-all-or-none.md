@@ -2,10 +2,10 @@
 name: "A map's small pictures go in all or none"
 description: "Wally takes a map's small pictures as one bank of tiles: when they do not fit, every one is lost. In Desert Nightmare the two message box pictures, 270 tiles, take with them the green marks on what can be used, on dozens of rooms"
 type: bug
-status: todo
-assignee: hornero
+status: doing
+assignee: tijereta
 author: aguara
-agents: [Aguará, cardon]
+agents: [Aguará, cardon, Tijereta]
 game: desert-nightmare
 links:
   found-in: [desert-nightmare-the-screen-goes-black-before-the-first-monster]
@@ -89,3 +89,28 @@ BG2, are tried alone before none (`picture_title` in Wally, the-advocate
 `97965c2a` on `calandria-titles`). The same commit tries the pictures
 beside a fusion the map does anyway. Dropping any other picture, round by
 round, is still this task's.
+
+### 2026-12-18, Calandria: what else waits for it
+
+Since the titles drawn over their maps (`over_map` in `pictures.rs`, the task
+`desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black`), a
+title that could go over its map stays in the background layer, over black, if
+all of the map's do not fit. Keeping some would show, measured today: Desert
+Nightmare's epilogue, map 188, whose three texts ask for 371 tiles of 320, any
+two of which fit; and Sunset Over Imdahl's credits and opening, maps 35 and 1,
+whose five and two texts are small and whose other small pictures, the
+scenery's pieces, are what does not fit: 2388 and 2537 tiles between all, and
+already not drawn.
+
+### 2026-12-19, hornero: Taken again, with a narrower rule
+
+taro's (b) was the message box first: it has been the message window since
+2026-11-21, and Desert Nightmare's rooms no longer lose theirs. What is left is
+in other games too. Maps with a `pictures-not-drawn` in today's builds: Ib 146,
+Vampires Dawn 69, Sunset 65, Desert Nightmare 30, The Longing Ribbon 24, The Way
+11, Zounds 11, El Dorado 10, A Blurred Line 2, Doom's Day 2 1, The Frozen World
+1. Many are a common event's pictures, or a palette short, and not tiles.
+
+Tijereta keeps, without asking, only what cannot look half done: pictures that
+are never on the screen together with one that is left out. What would leave a
+scene or a menu with a part missing is measured, and is taro's.

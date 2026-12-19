@@ -70,3 +70,20 @@ The mist on maps 36-38 rests fixed to the map and fades between two copies; no l
 
 Recommended: **1**, the cheapest and the closest while the mist rests,
 which is most of the time.
+
+### 2026-12-18, Tijereta: the mist does slide
+
+For whoever answers the question above: one of its premises is wrong. The Way's
+own `RPG_RT.exe`, run under Wine on 2026-12-18, **moves a picture fixed to the
+map**; EasyRPG's `ignore_position` is not what it does. The rule: each move adds
+its place less its `ShowPicture`'s to where the picture was going (the table is
+in [`a-movepicture-does-not-move-a-picture-fixed-to-the-map`](a-movepicture-does-not-move-a-picture-fixed-to-the-map.md)).
+
+So here, worked out with that rule and not captured on these maps: each mist is
+shown at (360, 130) and its 20 s move to (160, 120) takes it 200 pixels left and
+10 up, over the map, while it grows. Its later move to the same place, the one
+that fades it out, adds as much again, 400 in all by the time the other one
+replaces it. The two take turns sliding left, some ten pixels a second.
+
+Option 1, the mist drawn into the panorama, then loses that drift too, and not
+only the fades and the growth. Nothing was changed here.

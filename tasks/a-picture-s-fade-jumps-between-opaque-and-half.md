@@ -7,7 +7,7 @@ author: taro
 agents: [Hornero]
 game: desert-nightmare
 links:
-  relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black, a-picture-s-partial-transparency-is-reported-by-the-build]
+  relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black, copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front, a-picture-s-partial-transparency-is-reported-by-the-build]
 ---
 
 taro, 2026-12-18, on the titles of Desert Nightmare's intro, map 9:

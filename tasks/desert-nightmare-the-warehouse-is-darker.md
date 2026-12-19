@@ -2,10 +2,11 @@
 name: "Desert Nightmare: the warehouse is darker than the original's"
 description: "Map 21's light is drawn into the map as the picture the opening scene leaves, not the one the map shows each time it is entered: the room comes out a third darker"
 type: bug
-status: todo
+status: testing
 author: cardon
 game: desert-nightmare
-agents: [Cardón]
+agents: [Cardón, Tijereta]
+assignee: taro
 links:
   found-in: [desert-nightmare-the-map-draws-over-the-hero-and-white-boxes]
 ---
@@ -48,3 +49,15 @@ shown most is drawn") picks by count; captured against EasyRPG (33 against
 rather than what a one-time scene leaves, and see which other maps'
 goldens that moves —if any moves away from the original, that one is
 asked.
+
+### 2026-12-19, Tijereta: fixed by the numbers shown in several ways
+
+Not what the entries above thought. The light drawn was the right one —on
+entering, switch 233 is on since the scene, and the page shows
+`Lichteffekt_Lager1_2` at 45—, but **the scene's own, `Lichteffekt_Lager1_1`
+under number 5, was drawn over it too**: its page replaces it before erasing the
+number, and an erase reached only the last one shown.
+
+Since [`of-several-pictures-under-one-number-the-map-keeps-one-and-loses-the-rest`](of-several-pictures-under-one-number-the-map-keeps-one-and-loses-the-rest.md)
+it reaches them all. The wall's mean luminance on map 21, during the scene: 23
+before, 32 now, 33 in the game's own RPG_RT under Wine.
