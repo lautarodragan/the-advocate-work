@@ -71,4 +71,8 @@ I recommend the first. If the fade by colour of
 is done, or the scene is drawn by hand as images of its own, it is worth
 choosing both together.
 
+### 2026-12-19, hornero: the question still stands, with the fade now a patch
+
+Since this was written, you chose to do the fade as a patch of Desert Nightmare. This question is about the engine, for any game that passes what a line holds, so it can be answered on its own. If the patch ends up drawing the title and its copies together in one picture, this scene stops depending on the answer.
+
 ## Log
