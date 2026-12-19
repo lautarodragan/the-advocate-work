@@ -1,12 +1,13 @@
 ---
 name: "A picture's fade jumps between opaque and half transparent"
 description: "A small picture is opaque, half transparent or not shown, so a fade is two jumps; its palette, moved towards the map's average colour as it fades, could make them much softer"
-type: research
+type: feature
 status: todo
 author: taro
 agents: [Hornero]
+game: desert-nightmare
 links:
-  relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black]
+  relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black, a-picture-s-partial-transparency-is-reported-by-the-build]
 ---
 
 taro, 2026-12-18, on the titles of Desert Nightmare's intro, map 9:
@@ -84,6 +85,14 @@ If it takes more than that, I'd leave the fade as it is today rather than let th
 
 > Just thought about this, but this subcommand could be part of the interactive/TUI version of the build (if we ever get to it)
 
+### 2026-12-19, hornero: a patch for Desert Nightmare, and the list
+
+Agreed: a patch in Desert Nightmare's `data/`, nothing in the engine, and the runtime idea stays here in case this comes up again.
+
+**We don't log them today.** It's now `a-picture-s-partial-transparency-is-reported-by-the-build`, and goes in the report each build already leaves. One addition to your rule: it also lists the fades. This very title goes from 100 to 0 in one `MovePicture`, so with only "other than 0, 0.5 or 1" it wouldn't show up.
+
+The subcommand that helps, and the interactive build as its place, are written there as the second phase.
+
 ## Log
 
 ### 2026-12-18, hornero: A mockup: by column it is nearly RM2k's
@@ -116,3 +125,13 @@ Not in the mockup: the copies each title leaves with.
 taro's doubt rules out choosing the colour by static analysis. What is left to
 measure is the runtime reading it from the tiles under the picture: the three
 points of the comment of today. No code for the engine until then.
+
+### 2026-12-19, hornero: It is a patch of the game now
+
+taro's decision of today. The fade is prepared in the port's `data/`: the
+titles' pictures by hand, by column as in the mockup, and the event showing one
+after the other. The research of the colour at run time is not done.
+
+It waits for `desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black`,
+which changes how these same titles are drawn. First thing to measure: how many
+steps fit beside the map's own tiles.
