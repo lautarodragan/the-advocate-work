@@ -88,3 +88,9 @@ clock, which jumped under an open choice.
 
 Branch `cardon-boxes` in the-advocate and the book. When merging, `just install
 advocate`. Captures in `/shared/captures/2026-12-19-boxes-of-parallels/`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `80256ab8`, with the whole verification green on the merged tree: boot
+326, A Blurred Line 660, the test game 26
+2461. Not in the builds delivered on 2026-12-19.
