@@ -9,6 +9,7 @@ author: taro
 agents: [Hornero, Tijereta]
 links:
   blocked-by: [a-movepicture-does-not-move-a-picture-fixed-to-the-map]
+  found: [of-several-pictures-under-one-number-the-map-keeps-one-and-loses-the-rest]
 ---
 
 taro, 2026-12-18, with every frame and EasyRPG's captures
