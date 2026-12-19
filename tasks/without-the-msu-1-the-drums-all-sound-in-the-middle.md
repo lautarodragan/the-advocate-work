@@ -1,9 +1,11 @@
 ---
 name: "Without the MSU-1 the drums all sound in the middle"
 description: "A SoundFont's drum kits place each drum across the stage, and the SPC700's music leaves that pan out: the tom, the hi-hat and the cymbal come from the same place, where a track has them apart"
-type: bug
-status: draft
+type: research
+status: queued
 author: huron
+assignee: hornero
+agents: [Hurón]
 ---
 
 Found by Hurón on 2026-12-19, comparing a song on the SPC700 with the same MIDI
@@ -38,3 +40,10 @@ measured per song.
 
 Not fixed with the balance: it is heard in every song with drums, and not only
 in the two that ask for a side.
+
+### 2026-12-19, hornero: Queued, as research with something to listen to
+
+Verified, and towards what RPG_RT plays, but it changes the mix of every song
+with drums without the MSU-1, which is taro's to hear. First what it costs in
+volume writes and ceilings on the thirteen ports, and three songs before, after
+and as a track; then the question.
