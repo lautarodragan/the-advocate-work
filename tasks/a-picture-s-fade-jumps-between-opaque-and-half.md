@@ -3,7 +3,7 @@ name: "A picture's fade jumps between opaque and half transparent"
 description: "A small picture is opaque, half transparent or not shown, so a fade is two jumps; its palette, moved towards the map's average colour as it fades, could make them much softer"
 type: research
 status: todo
-assignee: hornero
+assignee: taro
 author: taro
 agents: [Hornero]
 links:
@@ -32,7 +32,7 @@ Where the two meet, at half, one shows `(P+M)/2` and the other `(P+B)/2`, B
 being the map itself: nearly the same on an even ground like a road. At the end
 the letters' place is left as the map at half its contrast, and goes.
 
-## What to find out
+## What to find out (1 is done: see the log)
 
 1. A mockup of the five titles' fades, frame by frame, beside RM2k's and
    today's, for taro to look at before anything is written.
@@ -40,4 +40,41 @@ the letters' place is left as the map at half its contrast, and goes.
    palette, or with a character; several copies at different transparencies.
 3. Where it looks worse: over a ground of very different colours.
 
+## Comments
+
+### 2026-12-18, hornero: a question for taro
+
+The mockup is in the log and in `/shared/captures/2026-12-18-a-softer-fade/`. Is the fade by column worth having, and where?
+
+1. **In the engine, measuring first**: the runtime moves a picture's palette towards a colour as it fades, and the converter chooses that colour for each piece of the picture from what the map has under it: the most common one, which leaves the plants out by itself. It would serve every game. To measure before writing it: each zone takes a palette of its own, only four of the eight sprite palettes can be blended, and the copies at other transparencies ask for theirs.
+2. **In the game**: the pictures prepared by hand and the event showing one after the other. Nothing new in the engine, but each step is other tiles and another picture to fit beside the map's, only for this scene, and the steps are as many as fit.
+3. **As today**: two jumps.
+
+I recommend 1: what is special to this scene is only which colour, and the converter can find that out. If the palettes do not reach, the copies can keep today's fade and the titles have the new one.
+
 ## Log
+
+### 2026-12-18, hornero: A mockup: by column it is nearly RM2k's
+
+taro, 2026-12-18, in chat:
+
+> en lugar del color promedio, que va a promediar el gris de la calle, el amarillo de la arnea y el verde de las plantas, podríamos hacerlo por columnas. El scroll es 100% vertical, y la calle también lo es, así que lo que cae sobre la calle siempre cae sobre gris, y lo que cae fuera de la calle es amarillo o verde. En este segundo caso, creo que lo haría contra el color promedio de la arena, ignorando el verde de las plantas.
+
+Drawn by a script over the ground of taro's own frames, at fifteen colours a
+title and five bits a channel, with the blend the console does. Videos and
+sheets in `/shared/captures/2026-12-18-a-softer-fade/`.
+
+![Nova Production fading in: RM2k, today, one average colour, one colour by column](images/a-picture-s-fade-jumps-between-opaque-and-half/nova-production.png)
+
+![Desert Nightmare fading in, the same four ways](images/a-picture-s-fade-jumps-between-opaque-and-half/desert-nightmare.png)
+
+* **The road is columns 80 to 191** of the screen, and no column of the rest is
+  anything but sand with plants: the edge falls on the 8-pixel grid, so every
+  8x8 piece of a title is over one or the other but for the sand's ragged edge.
+* **By column**, the jump at 25 % goes and the one at 75 % is small; the steps
+  that are left are hard to see. Where a plant passes under the letters it shows
+  through as today from half on, and not below half.
+* **One average colour** is better than today, and wrong on both sides: the
+  letters go dark over the sand and light over the road.
+
+Not in the mockup: the copies each title leaves with.

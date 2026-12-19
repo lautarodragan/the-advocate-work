@@ -172,3 +172,15 @@ On the-advocate `21201cde`, with `main` `ad296d4a` merged, and the ports
 
 **To install when merging**: `just install advocate`. The book's branch is
 `calandria-battle-face`.
+
+### 2026-12-18, hornero: Merged and verified whole
+
+the-advocate `b0341441`, the ports `b86b2001`. On the merged tree: lint,
+`just test` (41), the converter's crate (117), `just boot` (309 passed), A
+Blurred Line (660 passed, 2 skipped), the test game (2,160 passed, 7 skipped,
+1 xfailed). The thirteen ROMs change, as the runtime does. That a battle
+clears the face was checked in easyrpg-player, `scene_battle.cpp:63`.
+
+### 2026-12-18, hornero: Delivered
+
+In `/shared/builds/` since 2026-12-18, the thirteen games, the-advocate `b0341441` and the ports `b86b2001`; every ROM and `.msu` compared with the build byte for byte.

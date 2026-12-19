@@ -7,6 +7,7 @@ author: aguara
 agents: [Aguará]
 links:
   found-in: [desert-nightmare-the-intro-and-the-file-screen]
+  relates: [of-several-pictures-under-one-number-the-map-keeps-one-and-loses-the-rest]
 ---
 
 Seen by Aguará on 2026-11-20, at the-advocate `d1972f68` and later
