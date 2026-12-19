@@ -38,3 +38,29 @@ Found writing the barracks' case; not fixed.
 ### 2026-12-19, hornero: Promoted to todo
 
 Promoted by Hornero: reproduced on the console and in RPG_RT, with its cause.
+
+### 2026-12-19, Cardón: RPG_RT leaves him, whatever way he is drawn
+
+**RPG_RT first**, under Wine, on a new map of the test game, the gatehouse, 630: four
+around the hero who turn to him, and get in the middle of their page one that draws
+the same and has neither trigger nor commands. Who stands still, who a route can
+move and who steps in place go on facing him until the page ends. Who gets one that
+fixes the direction turns back as it comes.
+
+![RPG_RT: turned, with the new page, and after](images/who-talks-to-the-hero-turns-back-if-its-next-page-answers-nobody/gatehouse-rpg-rt.png)
+
+In the-advocate, branch `cardon-items`. The page table says now what a page draws, its
++30 and +31, also if nobody turns on it; and one that faces its own way carries a pose
+that matches none, $F. `turn_check` compares those and leaves bit 7 alone. No byte is
+added to the ROM.
+
+Red on both cores with the tools of before, but the one that fixes the direction,
+which is the control.
+
+**In the ports**, looking for events whose page the hero starts and that bring, with
+something left to do, one that draws the same and has no commands: El Dorado's
+astronaut, map 5, event 38, who turned his back for the half second before he is
+sent on a route. The Longing Ribbon's gate on map 18 is sent on its route that same
+tick, and its chair on map 33 has a route of its own: neither should change. Nobody
+else, by a switch or a common event called from the page; what another event changes
+meanwhile was not looked for.
