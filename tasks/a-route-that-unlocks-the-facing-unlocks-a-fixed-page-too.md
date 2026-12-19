@@ -2,12 +2,13 @@
 name: "A route that unlocks the facing unlocks a page that fixes it too"
 description: "Command 27 on an event whose page always faces one way leaves it locked in RM2k; the console unlocks it, and the next step turns it"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
-assignee: cardon
+assignee: taro
 links:
   found-in: [el-dorado-the-jaguar-with-its-mouth-open-is-brown-and-blue]
+  found: [a-page-that-starts-to-fix-the-facing-does-not-turn-who-it-comes-to]
 ---
 
 Found on 2026-12-19, reading, with the-advocate at `b68de748`.
@@ -40,3 +41,43 @@ Read in both sources; not reproduced.
 
 Queued by Hornero with the one above it in Cardón's report: only read, so the
 first thing is the case, red.
+
+### 2026-12-19, Cardón: RPG_RT does it, and the 27 asks the page
+
+**The case first**: the test game's turnkey, map 593. A Key sends six people two
+cells to the right after a 27, a 26 or both. Red on both cores: the three whose
+page fixes the direction turned right, and the one turned down after its 27 too.
+
+RPG_RT, under Wine —the runtime of 2015—, does as easyrpg-player reads:
+
+![RPG_RT, before and after the Key](images/a-route-that-unlocks-the-facing-unlocks-a-fixed-page-too/rpg-rt.png)
+![The console now](images/a-route-that-unlocks-the-facing-unlocks-a-fixed-page-too/console.png)
+
+In the-advocate's branch `cardon-landed`: a route slot takes from its page
+whether it fixes the direction, in bit 6 of its +12, where it took whether its
+graphic is fixed —`animation_type_into_slot`—, and a 27 leaves the lock if it
+does. The case also swaps two people's pages with the slots they have.
+
+**No port shows it.** The Longing Ribbon's Diary, which the list above names, was
+a misreading: the scene of its map 20 has jumped to map 7 by then, and the event
+40 of that map is Matthew, whose page fixes nothing. Of the others, only three
+step after the 27. El Dorado's parrot, map 7, was played, and flies off as before:
+it has a page that does not fix the direction by then. So does The Way's man of
+map 44, by reading. And Zounds' cart, map 96, steps the way it was turned.
+
+**What it costs**: 6 bytes of bank 0, 45 of `FAR3` and 25 of `FAR4`, with
+Tijereta's merge of that day in the count.
+
+### 2026-12-19, Cardón: Verified, to testing
+
+The two tasks together, with main merged, in the-advocate's `a8e5fa69` and the
+ports' main `6d930cd5`: `just lint`, `just test` (41 passed), the test game (2362
+passed), `just rust-test` (1581), the thirteen builds, `just boot` (326) and A
+Blurred Line's suite (660). No golden changed. The first task alone was compared
+too, on the thirteen, against the ROMs of before.
+
+The book, branch `cardon-landed`: the events page tells both, and The Longing
+Ribbon's known issue of Matthew and the doors goes. When merging, `just install
+advocate`.
+
+Captures in `/shared/captures/2026-12-19-moved-by-another-map-s-page/`.
