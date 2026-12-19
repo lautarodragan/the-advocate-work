@@ -2,10 +2,11 @@
 name: "A picture's fade jumps between opaque and half transparent"
 description: "A small picture is opaque, half transparent or not shown, so a fade is two jumps; its palette, moved towards the map's average colour as it fades, could make them much softer"
 type: feature
-status: todo
+status: doing
 author: taro
-agents: [Hornero]
+agents: [Hornero, Calandria]
 game: desert-nightmare
+assignee: calandria
 links:
   relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black, copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front, a-picture-s-partial-transparency-is-reported-by-the-build]
 ---
@@ -135,3 +136,9 @@ after the other. The research of the colour at run time is not done.
 It waits for `desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black`,
 which changes how these same titles are drawn. First thing to measure: how many
 steps fit beside the map's own tiles.
+
+### 2026-12-19, hornero: Taken by Calandria: what fits, and a first version
+
+The titles are drawn over the road since this morning, so what they leave free
+on map 9 can be measured: first how many steps fit, and then a first version in
+the port's `data/` for taro to look at.
