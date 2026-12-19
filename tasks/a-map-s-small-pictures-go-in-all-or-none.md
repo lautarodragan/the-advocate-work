@@ -89,3 +89,15 @@ BG2, are tried alone before none (`picture_title` in Wally, the-advocate
 `97965c2a` on `calandria-titles`). The same commit tries the pictures
 beside a fusion the map does anyway. Dropping any other picture, round by
 round, is still this task's.
+
+### 2026-12-18, Calandria: what else waits for it
+
+Since the titles drawn over their maps (`over_map` in `pictures.rs`, the task
+`desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black`), a
+title that could go over its map stays in the background layer, over black, if
+all of the map's do not fit. Keeping some would show, measured today: Desert
+Nightmare's epilogue, map 188, whose three texts ask for 371 tiles of 320, any
+two of which fit; and Sunset Over Imdahl's credits and opening, maps 35 and 1,
+whose five and two texts are small and whose other small pictures, the
+scenery's pieces, are what does not fit: 2388 and 2537 tiles between all, and
+already not drawn.
