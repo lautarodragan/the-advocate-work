@@ -88,3 +88,9 @@ thirteen builds —LISA's is the same, having no MIDI—, boot 326, A Blurred Li
 test game 2,523. The new tests: the pitch of eleven samples of the real SoundFont, red
 before, and the made-up one's correction, which CI runs. Not covered: the pitch in a
 ROM, but for that song.
+
+### 2026-12-19, hornero: taro heard it, in ABL
+
+In chat, 2026-12-19, playing the delivered ABL without the MSU-1 in Mesen:
+
+> la diferencia en la música es abismal. Efectivamente sonaba desafinado, no era mi imaginación T_T
