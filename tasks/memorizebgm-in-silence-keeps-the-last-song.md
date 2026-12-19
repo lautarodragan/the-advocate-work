@@ -2,10 +2,10 @@
 name: "MemorizeBGM in silence keeps the last song that played"
 description: "MemorizeBGM reads song_current, which a stopped song leaves behind: memorized after a battle on a silent map, PlayMemorizedBGM puts the battle's song on, where RM2k memorizes (OFF) and goes silent"
 type: bug
-status: doing
+status: testing
 author: calandria
 game: test-game
-assignee: huron
+assignee: taro
 agents: [Hurón]
 links:
   found-in: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
@@ -47,3 +47,39 @@ the cause is what `song_current` says in silence.
 ### 2026-12-18, Hornero: Promoted to todo
 
 Promoted by Hornero: reproduced, and RM2k silences. In no game known, so after the rest.
+
+### 2026-12-19, Hurón: RPG_RT, and the same state
+
+RPG_RT itself does what easyrpg-player's source says, measured as told in
+[the other task](a-song-faded-out-before-a-battle-does-not-come-back-after-it.md):
+a silence is memorized as silence, a song a fade cut by its name, and playing
+with **nothing memorized yet silences** too, which the ROM did not do either.
+
+`remembered_song` asks `song_named` now, and `(OFF)` or nothing memorized goes
+through `battle_bgm`'s silence. Since silence is an answer, the memorized song
+has to be right after a load, so it travels in the save with its level, as
+RM2k's `memorized_bgm`: Zounds memorizes on maps 2 and 156 and plays it on
+178, and Ib on 140 and 150.
+
+In the encore's cases (`test_song_named.py`), on both cores and with and
+without the MSU-1: memorizing after a battle over silence, recalling with
+nothing memorized, and recalling after a load are red with the tools of before.
+The one that is Ib's 140 and 150 —fade, memorize, `(OFF)`, recall— is green
+before and after.
+
+**What a port shows of it**: almost nothing. Dooms 2's map 1, whose page 3 of
+event 8 teleports to map 45 and plays the memorized song, is the only page with
+nothing memorized anywhere in its game. Run in snes9x: the rest of the page
+runs before the hero leaves, so what goes silent now is map 1's song during the
+24 ticks of the way out, and map 45's `STAIRWAY` starts as before. Whether
+RPG_RT runs that command before or after the arrival was not measured.
+
+### 2026-12-19, Hurón: to testing
+
+On the merged tree, the-advocate at main `4dd5b901` and the ports at `6d930cd5`:
+`just lint`, `just test` (41), `just rust-test` (1584), `just test-game` (2423
+passed, 7 skipped, 1 xfailed), the thirteen builds with `TRACKS=1`, `just boot`
+(326) and ABL's suite (660 passed, 2 skipped), with no golden changed.
+`advocate compare` says nothing here: the runtime changes in every cartridge.
+
+**To install when merging**: `advocate`. Saves of before do not load.
