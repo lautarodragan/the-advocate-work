@@ -2,7 +2,7 @@
 name: "The battle's item list opens at the top, and not where it was left"
 description: "In RPG_RT the cursor of the battle's item list stays where the last one left it, for the next actor and the next turn; the console's goes back to the first item each time"
 type: bug
-status: draft
+status: todo
 author: cardon
 agents: [Cardón]
 links:
@@ -27,3 +27,8 @@ whether the cursor outlives the battle.
 ### 2026-12-19, Cardón: opened as a draft
 
 Found asking RPG_RT about the battle's items; not fixed.
+
+### 2026-12-19, hornero: Promoted to todo
+
+Promoted by Hornero: seen in RPG_RT, and its lines are named. The skill list is
+asked of RPG_RT with it.
