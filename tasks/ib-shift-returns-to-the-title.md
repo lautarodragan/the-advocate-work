@@ -47,3 +47,15 @@ pressed by mistake costs nothing.
 
 I recommend **1**: nothing of the game needs it, and it was a keyboard
 convenience. 2 if taro wants it; it is small.
+
+### 2026-12-19, taro: an answer: (1)
+
+> (1)
+
+### 2026-12-19, taro: a comment
+
+> If this comes up again in another game and it turns out to be important in that case, we can figure out what to do then. Right now, not worth it.
+
+### 2026-12-19, taro: a comment
+
+> (But let's make sure we document the divergence)
