@@ -2,11 +2,11 @@
 name: "A small picture sent back to where it was shown does not go"
 description: "A MovePicture whose place is its ShowPicture's compiles to one with no place, so a picture drawn with objects that another move took elsewhere stays there: a menu's bar that slides in and out again does not slide out"
 type: bug
-status: doing
+status: queued
 author: tijereta
 agents: [Tijereta]
 game: advocate
-assignee: tijereta
+assignee: hornero
 links:
   found-in: [a-small-picture-s-move-past-255-frames-is-not-done]
 ---
@@ -45,3 +45,8 @@ its own `advocate compare`.
 
 Promoted by Hornero: reproduced, the line is named, and RM2k takes the picture
 back. A selector of A Blurred Line and Zounds' bars are among what it reaches.
+
+### 2026-12-19, hornero: Queued
+
+Not started yet: Tijereta takes it when the verification of the merge it was
+found in ends, so that no more than three heavy things run at once.
