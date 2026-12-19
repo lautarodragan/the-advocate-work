@@ -75,4 +75,8 @@ choosing both together.
 
 Since this was written, you chose to do the fade as a patch of Desert Nightmare. This question is about the engine, for any game that passes what a line holds, so it can be answered on its own. If the patch ends up drawing the title and its copies together in one picture, this scene stops depending on the answer.
 
+### 2026-12-19, Calandria: a correction to the cause
+
+I had part of this wrong. The title does not turn half transparent because the line is full: **the console blends every sprite of palettes 4 to 7 or none**, and the title is in one of them, so it blends as soon as a copy does. The full line is only what cuts letters. So options 1 and 2, as I described them, also need the opaque picture moved to a palette that does not blend, when the map has one free. That makes them more work than I said; the patch of the intro does it by hand, with other picture numbers.
+
 ## Log
