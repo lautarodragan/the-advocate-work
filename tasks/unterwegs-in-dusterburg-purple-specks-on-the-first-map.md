@@ -95,3 +95,9 @@ When merging: `just install advocate`, since the runtime changes. Branches
 
 Not covered: the same write from a band's picture with no box and from the
 game's own windows, which go through the same `hdma_on`; and the console.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `2dd054ec`, ports `6d930cd5`, with the whole verification
+green on the merged tree: boot 326, A Blurred Line 660, the test game 26
+2348.
