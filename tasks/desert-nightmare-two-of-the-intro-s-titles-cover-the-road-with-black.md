@@ -137,3 +137,10 @@ room for.
 **Not covered by a suite**: Zounds' map 107 and Desert Nightmare's 189, looked
 at and compared with before, 107 with EasyRPG too; and a title that goes over the
 map as a band of BG2, which the rule allows and no port does.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `d9ce0f58`, ports `a064de12`, with the whole verification
+green on the merged tree: of the thirteen builds only Desert Nightmare and
+Zounds change; boot 310, A Blurred Line 660, the test game 2,182. Not in the
+builds of `/shared/builds/` yet.
