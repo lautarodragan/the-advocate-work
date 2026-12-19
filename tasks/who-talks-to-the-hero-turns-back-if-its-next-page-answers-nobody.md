@@ -82,3 +82,9 @@ tightest there is A Blurred Line, with 1017. Banks 0 and 1 are the same.
 
 Branch `cardon-items` in the-advocate, the ports and the book. When merging, `just
 install advocate`. Captures in `/shared/captures/2026-12-19-items-in-battle/`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `7df4affd`, ports `bb12af12`, with the whole verification
+green on the merged tree: boot 326, A Blurred Line 660, the test game 2509.
+Not in the builds delivered on 2026-12-19.
