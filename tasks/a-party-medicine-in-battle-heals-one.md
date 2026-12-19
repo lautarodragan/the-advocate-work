@@ -62,3 +62,8 @@ FAR4, in a commit of its own, and it is left with 47.
 (2240 passed, and the two of the canteen's visit after its fix), `just test` 41,
 `just rust-test`, the thirteen builds with `advocate compare`, `just boot` 311
 and A Blurred Line's suite 660. **When merging**: `just install advocate`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `8666ff23`, with the whole verification green on the merged tree: the
+thirteen builds, boot 311, A Blurred Line 660, the test game 2,242.
