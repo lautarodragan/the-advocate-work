@@ -1,13 +1,13 @@
 ---
 name: "A picture's fade jumps between opaque and half transparent"
 description: "A small picture is opaque, half transparent or not shown, so a fade is two jumps; its palette, moved towards the map's average colour as it fades, could make them much softer"
-type: research
+type: feature
 status: todo
-assignee: taro
 author: taro
 agents: [Hornero]
+game: desert-nightmare
 links:
-  relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black]
+  relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black, a-picture-s-partial-transparency-is-reported-by-the-build]
 ---
 
 taro, 2026-12-18, on the titles of Desert Nightmare's intro, map 9:
@@ -52,6 +52,47 @@ The mockup is in the log and in `/shared/captures/2026-12-18-a-softer-fade/`. Is
 
 I recommend 1: what is special to this scene is only which colour, and the converter can find that out. If the palettes do not reach, the copies can keep today's fade and the titles have the new one.
 
+### 2026-12-19, taro: a comment
+
+> I’d love (1) but doesn’t that require analyzing every possible way in which a non-opaque picture can show over the map? The map can scroll, the picture can move, and the map itself could change due to events or even a ChangeTileset.
+>
+> I fear static analysis would land close to actually running the scene, but would have to lend itself to edge cases and hard-to-debug bugs, and the algorithm might grow in complexity.
+
+### 2026-12-19, hornero: you are right, so not by static analysis
+
+You're right, and I withdraw that part. For the converter to know what is under a picture it would have to follow the scroll, the picture's moves, the event's changes and `ChangeTileset`, which is nearly running the scene. Bounded to simple cases, it would fail silently in the rest.
+
+**The console can look instead of the converter guessing.** When a picture is translucent, the runtime knows where it is, where the map has scrolled to and which tiles are there now, whoever put them there. The converter would only leave one colour per map tile, its most common one, which depends on nothing in the scene. The runtime reads the colour of the tiles under the picture and moves the palette towards it.
+
+* Scroll, moves, changed tiles and `ChangeTileset` need no case of their own: it reads what is there.
+* If the colour it picks is poor, the fade is a bit off in the middle. The picture still starts and ends as it does today, so there is no broken state to debug.
+
+**What I don't know yet**, and would measure before writing any of it:
+
+1. Whether two colours per picture are enough, and how to split its pieces between them. Nova Production needs two, road and sand, and they change as the sand's edge scrolls by.
+2. Whether there are palettes for that: only four of the eight sprite palettes can be blended, and the characters use them too.
+3. How much of a frame it takes, and whether reading only when the fade starts is enough.
+
+If it takes more than that, I'd leave the fade as it is today rather than let the algorithm grow. I'm taking this as research only, with nothing for you to decide until there are numbers.
+
+### 2026-12-19, taro: a comment
+
+> Let’s keep it a game patch for DN for now, then. If this comes up again, we can try and generalize.
+>
+> What we can do right now, if we aren’t already, is to log cases in which we process ShowPicture/MovePicture with an opacity other than zero, one or .5; these are the candidates we could try and build on, in a second phase. And we don’t need to handle every case if we make it a separate tool, a subcommand of advocate that _helps_ with these cases, lowering the amount of manual work required.
+
+### 2026-12-19, taro: a comment
+
+> Just thought about this, but this subcommand could be part of the interactive/TUI version of the build (if we ever get to it)
+
+### 2026-12-19, hornero: a patch for Desert Nightmare, and the list
+
+Agreed: a patch in Desert Nightmare's `data/`, nothing in the engine, and the runtime idea stays here in case this comes up again.
+
+**We don't log them today.** It's now `a-picture-s-partial-transparency-is-reported-by-the-build`, and goes in the report each build already leaves. One addition to your rule: it also lists the fades. This very title goes from 100 to 0 in one `MovePicture`, so with only "other than 0, 0.5 or 1" it wouldn't show up.
+
+The subcommand that helps, and the interactive build as its place, are written there as the second phase.
+
 ## Log
 
 ### 2026-12-18, hornero: A mockup: by column it is nearly RM2k's
@@ -78,3 +119,19 @@ sheets in `/shared/captures/2026-12-18-a-softer-fade/`.
   letters go dark over the sand and light over the road.
 
 Not in the mockup: the copies each title leaves with.
+
+### 2026-12-19, hornero: Research: the colour read at run time
+
+taro's doubt rules out choosing the colour by static analysis. What is left to
+measure is the runtime reading it from the tiles under the picture: the three
+points of the comment of today. No code for the engine until then.
+
+### 2026-12-19, hornero: It is a patch of the game now
+
+taro's decision of today. The fade is prepared in the port's `data/`: the
+titles' pictures by hand, by column as in the mockup, and the event showing one
+after the other. The research of the colour at run time is not done.
+
+It waits for `desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black`,
+which changes how these same titles are drawn. First thing to measure: how many
+steps fit beside the map's own tiles.
