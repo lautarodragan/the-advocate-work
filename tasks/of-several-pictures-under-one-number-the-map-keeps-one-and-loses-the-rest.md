@@ -85,9 +85,23 @@ where two shows really are two drawings:
 Not taken as objects: a translucent one of more than fifteen colours, and one at
 less than 25 % transparency, which they would draw whole.
 
-**What changes**: the window's scene and the room's light on 21, and **the flags
-of Sunset's 30 and 65 wave**. On 53, 60, 115, 161 and 28 there is no room, and
-they stay as they were.
+**What changes on the screen**, map by map; every other map of the two ports
+draws the same pictures as before:
+
+| map | before | now |
+|---|---|---|
+| Desert Nightmare 21 | the wall and the shadow that faces in, lost; two lights drawn, one over the other | the scene whole, the light its own: 32 of luminance where the original has 33, and it had 23 |
+| Desert Nightmare 121 | a night piece drawn in | the same piece, a mask |
+| Desert Nightmare 171 | a scene's blocker lost | an object. No difference in the captures looked at |
+| Desert Nightmare 185 | the credits' "End" on the screen from the start | not until its turn |
+| Sunset 30, 65 | a flag drawn still | it waves |
+| Sunset 51 | a piece of floor lost | shown, a mask |
+
+![Sunset's map 30: the original, before, and now, some fifteen ticks apart](images/of-several-pictures-under-one-number-the-map-keeps-one-and-loses-the-rest/flag-original-before-after.png)
+
+On Desert Nightmare's 28, 115 and 161 and Sunset's 53 and 60 there is no room:
+they stay as they were. **The flag on 65 is brighter than when it was drawn
+in**: the mist is in the map, not over the objects.
 
 **What is lost is in `degradations.json`**: `still-picture-not-drawn`, and
 `still-picture-one-way` for the same file at another place, transparency or tone.
