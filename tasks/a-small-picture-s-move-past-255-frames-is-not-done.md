@@ -2,10 +2,11 @@
 name: "A small picture's move past 255 frames is not done"
 description: "A MovePicture of more than 4.2 seconds on a picture drawn with objects compiles to nothing but its wait: one shown transparent to fade in slowly never appears. A big picture's is done since 2026-12-07"
 type: bug
-status: todo
+status: doing
 author: tijereta
 agents: [Tijereta]
 game: advocate
+assignee: tijereta
 links:
   found-in: [a-map-s-small-pictures-go-in-all-or-none]
   relates: [a-picture-with-a-few-colours-too-many-is-not-drawn-at-all, vampires-dawn-portraits-do-not-slide-in]
