@@ -2,11 +2,10 @@
 name: "A small picture's move past 255 frames is not done"
 description: "A MovePicture of more than 4.2 seconds on a picture drawn with objects compiles to nothing but its wait: one shown transparent to fade in slowly never appears. A big picture's is done since 2026-12-07"
 type: bug
-status: draft
+status: todo
 author: tijereta
 agents: [Tijereta]
 game: advocate
-assignee: hornero
 links:
   found-in: [a-map-s-small-pictures-go-in-all-or-none]
   relates: [a-picture-with-a-few-colours-too-many-is-not-drawn-at-all, vampires-dawn-portraits-do-not-slide-in]
@@ -33,3 +32,9 @@ changes size too, which is another reason it is not done. It shows as soon as
 map 88's go in.
 
 **The fix** would be the big ones' own: step every second frame past 255.
+
+## Log
+
+### 2026-12-19, hornero: Promoted to todo
+
+Promoted by Hornero: seen in a ROM, and the fix is the one the big pictures have.
