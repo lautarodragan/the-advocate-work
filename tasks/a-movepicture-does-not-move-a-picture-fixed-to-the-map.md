@@ -53,3 +53,42 @@ sense if they saw it walk.
 3. If it does not in some versions, each game goes by its own runtime.
 
 ## Log
+
+### 2026-12-18, tijereta: the original moves it, by a rule of its own
+
+Run under Wine with the `RPG_RT.exe` Desert Nightmare ships —a copy of the
+game whose party starts on map 21—, and then with the 2015 one: **the shadow
+walks in both**.
+
+![The window of map 21: above, the game's own RPG_RT.exe; below, the 2015 one](images/a-movepicture-does-not-move-a-picture-fixed-to-the-map/rpg-rt-under-wine.png)
+
+Then a probe: a map that scrolls (102) with one event of mine, whose pictures
+are magenta squares that show, move and wait while the camera pans, and their
+places read off the captures. The shipped runtimes —Desert Nightmare's, which
+is The Longing Ribbon's byte for byte; The Way's; Sunset's; El Dorado's for the
+first half of the probe— answer the same, and the 2015 one something else.
+RM2k's x, every move to x = 200, 150 or 100 after a show at 100:
+
+| what | shipped | 2015 |
+|---|--:|--:|
+| shown at 100, moved to 200 | 200 | 200 |
+| then to 150 | **250** | 150 |
+| then to 150 again | **300** | 150 |
+| shown at 100, the camera 48 further, moved to 200 | **152** | 200 |
+| then to 200 again | **252** | 200 |
+| moved to 200 in 2 s and, 1 s in, to 200 again | **300** | — |
+| moved to 200 in 2 s and, 1 s in, to 100 | **200** | — |
+| shown at 100 and not fixed, the same moves | to its place | to its place |
+
+So:
+
+* **The old runtime**: each move adds *its place minus the place of the
+  `ShowPicture`* to where the picture was going. It goes with the map all the
+  time, also while it moves. The y, the same.
+* **The 2015 one**: to its place on the screen when the move runs, and from
+  there with the map, as EasyRPG does outside `IsLegacy`.
+* **EasyRPG's `ignore_position` for the old one is wrong**: it does move. Both
+  agree on the one thing the games rely on, a first move with the camera where
+  it was at the show.
+
+The four games that ask for it ship the old one.
