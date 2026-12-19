@@ -2,9 +2,9 @@
 name: "Wally stops on two maps of Vampires Dawn when its menus are copied into them"
 description: "With common events 3, 25 and 50 copied into the maps, the converter asks Wally for a veil over mode 1 on maps 10 and 91 and Wally says they have none, so the cartridge does not build; no cartridge reaches it today"
 type: bug
-status: draft
+status: todo
 author: cardon
-agents: [cardon]
+agents: [cardon, Hornero]
 links:
   found-in: [common-picture-sets-the-cartridge-carries-for-nothing]
 ---
@@ -31,3 +31,9 @@ switch items, and build Vampires Dawn's `release`.
 No cartridge reaches it today, and it is worth knowing for one whose
 automatic common event is turned on by a command and shows small pictures
 over a map with a veil.
+
+## Log
+
+### 2026-12-18, hornero: To do, low priority
+
+Promoted by Hornero: reproduced, with how. Low priority: no cartridge reaches it.

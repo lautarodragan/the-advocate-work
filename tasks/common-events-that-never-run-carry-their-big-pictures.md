@@ -2,9 +2,10 @@
 name: "Common events that never run carry their big pictures"
 description: "The small pictures of a common event nothing can start left the cartridge on 2026-12-18; the big ones stay: A Blurred Line carries 6 of its 19 for that, a whole bank of a cartridge with none free"
 type: refactor
-status: draft
+status: queued
 author: cardon
-agents: [cardon]
+agents: [cardon, Hornero]
+assignee: hornero
 links:
   found-in: [common-picture-sets-the-cartridge-carries-for-nothing]
 ---
@@ -34,3 +35,9 @@ that its big pictures were carried.
 What is left to do: that line, the other twelve ports compared against
 before, and a case in the test game: a big picture that only a common event
 nothing starts shows.
+
+## Log
+
+### 2026-12-18, hornero: Queued
+
+Promoted by Hornero: measured, mechanical, nothing seen changes, and it gives A Blurred Line a free data bank where it has none. It waits for the merge of `cardon-sets` to be verified.
