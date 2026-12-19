@@ -133,3 +133,11 @@ the tests of the three crates touched, the test game (2166 passed), A
 Blurred Line's suite (660) and the ports' boot (308). `abl.sfc` is
 `4b8e6a559461d43d0ccf8a3f839bd16e`. Branches `cardon-sets`: the-advocate
 `823491ef`, ports `7f6cb34f`, docs `7a46088`.
+
+### 2026-12-18, hornero: Merged and verified whole
+
+the-advocate `ddadfd35`, the ports `dbf95e31`. On the merged tree: lint,
+`just test` (41), the converter's crate (117), `just boot` (308 passed), A
+Blurred Line (660 passed, 2 skipped), the test game (2,166 passed, 7 skipped,
+1 xfailed). By `advocate compare`, against the build with the battle's faces:
+eleven cartridges the same byte for byte; A Blurred Line and Zounds change.
