@@ -2,7 +2,7 @@
 name: "Who talks to the hero turns back if its next page answers nobody"
 description: "An event turned to the hero gets, with its page still running, one that draws the same and has no trigger or no commands: RM2k leaves it facing him until the page ends, and the console turns it back at once"
 type: bug
-status: draft
+status: todo
 author: cardon
 links:
   found-in: [a-page-that-starts-to-fix-the-facing-does-not-turn-who-it-comes-to]
@@ -32,3 +32,7 @@ The ports were not searched for it.
 ### 2026-12-19, Cardón: opened as a draft
 
 Found writing the barracks' case; not fixed.
+
+### 2026-12-19, hornero: Promoted to todo
+
+Promoted by Hornero: reproduced on the console and in RPG_RT, with its cause.
