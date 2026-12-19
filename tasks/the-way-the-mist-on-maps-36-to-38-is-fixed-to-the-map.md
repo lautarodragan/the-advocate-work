@@ -8,6 +8,7 @@ author: calandria
 assignee: taro
 links:
   found-in: [the-way-the-mist-pictures-are-not-drawn]
+  relates: [a-movepicture-does-not-move-a-picture-fixed-to-the-map]
 ---
 
 Found by Calandria on 2026-12-11, measuring The Way's `release` on
