@@ -8,6 +8,7 @@ assignee: calandria
 author: taro
 agents: [Hornero, Calandria]
 links:
+  found: [copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front]
   relates: [a-picture-s-fade-jumps-between-opaque-and-half, desert-nightmare-the-intro-and-the-file-screen]
 ---
 

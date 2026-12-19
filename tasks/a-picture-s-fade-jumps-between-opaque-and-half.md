@@ -7,7 +7,7 @@ assignee: hornero
 author: taro
 agents: [Hornero]
 links:
-  relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black]
+  relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black, copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front]
 ---
 
 taro, 2026-12-18, on the titles of Desert Nightmare's intro, map 9:
