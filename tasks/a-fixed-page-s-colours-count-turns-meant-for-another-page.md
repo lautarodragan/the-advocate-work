@@ -2,7 +2,7 @@
 name: "A fixed page's colours count the turns meant for another page of its event"
 description: "The converter counts, for a page that fixes its direction, every pose a route turns its event to, though most of those routes are sent with another page on; a few characters are still drawn with the colours of poses never seen"
 type: improvement
-status: draft
+status: wishlist
 author: cardon
 agents: [Cardón]
 links:
@@ -33,3 +33,8 @@ were before or nearer.
 ### 2026-12-19, Cardón: opened as a draft
 
 Counted by reading the dumps; not done.
+
+### 2026-12-19, hornero: To the wishlist
+
+Decided by Hornero: a good deal of analysis for a few characters that are as
+they were or better.

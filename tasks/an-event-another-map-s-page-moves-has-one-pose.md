@@ -3,9 +3,10 @@ name: "An event only moved by a page that jumped from another map shows one pose
 description: "A page that teleports and then sends one of the new map's events on a route finds it still, with the pose of its page: it is drawn as scrambled tiles while it walks, and a door does not close"
 type: bug
 game: the-longing-ribbon
-status: draft
+status: queued
 author: cardon
 agents: [Cardón]
+assignee: hornero
 links:
   found-in: [el-dorado-the-jaguar-with-its-mouth-open-is-brown-and-blue]
 ---
@@ -44,3 +45,8 @@ a slot in VRAM.
 ### 2026-12-19, Cardón: opened as a draft
 
 Read in the code and played; not fixed.
+
+### 2026-12-19, hornero: Promoted, and queued
+
+Promoted by Hornero: played, its cause is read, and what it needs is already
+there. It waits for the merge it was found in.
