@@ -2,10 +2,11 @@
 name: "A parallel page that changes its own page goes on to its next wait"
 description: "When a parallel page turns on the switch of another page of its event, RPG_RT stops it there; the console runs what comes after until it waits or ends"
 type: bug
-status: draft
+status: queued
 author: cardon
 agents: [Cardón]
 game: [vampires-dawn, el-dorado, sunset-over-imdahl, ib]
+assignee: hornero
 links:
   found-in: [a-parallel-page-that-comes-back-goes-on-instead-of-starting-over, a-forced-route-is-lost-when-a-page-with-its-own-route-comes]
 ---
@@ -36,3 +37,8 @@ was not looked at in each.
 ### 2026-12-19, Cardón: opened as a draft
 
 Reproduced or read as told above; not fixed.
+
+### 2026-12-19, hornero: Promoted, and queued
+
+Promoted by Hornero: reproduced, or seen in a port, with its lines named and
+RM2k's rule read in EasyRPG's source. It waits for the merge it was found in.

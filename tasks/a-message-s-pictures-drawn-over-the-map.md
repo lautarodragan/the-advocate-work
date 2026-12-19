@@ -2,10 +2,10 @@
 name: "A message's pictures drawn over the map"
 description: "Ib, Unterwegs in Düsterburg, Desert Nightmare and Alter Aila frame their messages with pictures: a box and a portrait. To measure whether the engine can draw them as the original does: the frame as the message window's own graphic on BG2, and the portrait as sprites over the map while the message is up, borrowing sprite palettes"
 type: feature
-status: doing
+status: todo
 author: taro
 agents: [Hornero, Cardón, Calandria]
-assignee: calandria
+assignee: taro
 links:
   relates: [ib-s-portraits-become-faces-in-its-data, ib-the-dialogue-box-and-its-portraits-are-not-drawn, unterwegs-in-dusterburg-the-message-window-is-two-pictures]
   found: [a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones]
@@ -85,6 +85,20 @@ keeps each game consistent from one map to the next, and both halves
 are machinery the engine already has —a window per System and a face in
 the window's cells—; what is lost is the portrait's size in Ib. The frame
 half is worth doing whatever is chosen for the portrait, and first.
+
+### 2026-12-19, hornero: a question for taro
+
+The frame is the message window now, and where the map has room the portrait shows beside it as a picture, nearly as in the original (maps 38 and 90 here, right column; on 41 there is no room):
+
+![Ib's dialogue: the original, before, and now](images/a-message-s-pictures-drawn-over-the-map/ib-original-before-after.png)
+
+You chose that portraits become faces, before anyone had seen this. A face is 48x48 instead of 57x66 and goes inside the space the frame leaves at its left, and it fits on every map. What should the second half do?
+
+1. **A face only where the picture does not fit**: the portrait keeps its size and place wherever there is room, and is a face on the rest. The closest to the original, but the portrait's size changes from one map to another.
+2. **A face everywhere**: as you chose. The same on every map, smaller than the original.
+3. **Picture or nothing**: leave it as it is now, with no portrait where it does not fit.
+
+I recommend 1. Cardón measured on 2026-12-16 that a portrait alone can fit on 42 of the 86 maps that have them, so about half would look as in the original.
 
 ## Log
 

@@ -2,9 +2,10 @@
 name: "A page's route skips what blocks it after a forced one"
 description: "A page's own route that retries a blocked step goes on to the next command instead once a forced route has run on its event"
 type: bug
-status: draft
+status: queued
 author: cardon
 agents: [Cardón]
+assignee: hornero
 links:
   found-in: [a-forced-route-is-lost-when-a-page-with-its-own-route-comes]
 ---
@@ -28,3 +29,8 @@ down`, when the page's route comes back it walks right, and goes on.
 ### 2026-12-19, Cardón: opened as a draft
 
 Reproduced or read as told above; not fixed.
+
+### 2026-12-19, hornero: Promoted, and queued
+
+Promoted by Hornero: reproduced, or seen in a port, with its lines named and
+RM2k's rule read in EasyRPG's source. It waits for the merge it was found in.

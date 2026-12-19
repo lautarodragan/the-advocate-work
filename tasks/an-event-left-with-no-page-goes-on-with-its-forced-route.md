@@ -2,7 +2,7 @@
 name: "An event left with no page goes on with its forced route"
 description: "When none of an event's pages is active any more, RM2k stops its forced route where it is, and who waits for it waits until a page comes back; the console walks it to the end"
 type: bug
-status: draft
+status: wishlist
 author: cardon
 agents: [Cardón]
 links:
@@ -30,3 +30,8 @@ No port's scene was looked for.
 ### 2026-12-19, Cardón: opened as a draft
 
 Reproduced or read as told above; not fixed.
+
+### 2026-12-19, hornero: To the wishlist
+
+Decided by Hornero: RM2k leaves the scene waiting, no port's scene is known to
+depend on it, and ours going on is the safer side. It comes back if one does.

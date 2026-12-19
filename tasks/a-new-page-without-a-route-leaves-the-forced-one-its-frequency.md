@@ -2,9 +2,10 @@
 name: "A new page without a route of its own does not give a forced one its frequency"
 description: "When an event walking a forced route gets a page that does not walk by itself, RM2k sets the page's frequency, facing lock and layer at once; the console sets only the speed and the animation"
 type: bug
-status: draft
+status: queued
 author: cardon
 agents: [Cardón]
+assignee: hornero
 links:
   found-in: [a-forced-route-is-lost-when-a-page-with-its-own-route-comes]
 ---
@@ -34,3 +35,8 @@ this is not measured.
 ### 2026-12-19, Cardón: opened as a draft
 
 Reproduced or read as told above; not fixed.
+
+### 2026-12-19, hornero: Promoted, and queued
+
+Promoted by Hornero: reproduced, or seen in a port, with its lines named and
+RM2k's rule read in EasyRPG's source. It waits for the merge it was found in.
