@@ -74,6 +74,16 @@ You're right, and I withdraw that part. For the converter to know what is under 
 
 If it takes more than that, I'd leave the fade as it is today rather than let the algorithm grow. I'm taking this as research only, with nothing for you to decide until there are numbers.
 
+### 2026-12-19, taro: a comment
+
+> Let’s keep it a game patch for DN for now, then. If this comes up again, we can try and generalize.
+>
+> What we can do right now, if we aren’t already, is to log cases in which we process ShowPicture/MovePicture with an opacity other than zero, one or .5; these are the candidates we could try and build on, in a second phase. And we don’t need to handle every case if we make it a separate tool, a subcommand of advocate that _helps_ with these cases, lowering the amount of manual work required.
+
+### 2026-12-19, taro: a comment
+
+> Just thought about this, but this subcommand could be part of the interactive/TUI version of the build (if we ever get to it)
+
 ## Log
 
 ### 2026-12-18, hornero: A mockup: by column it is nearly RM2k's
