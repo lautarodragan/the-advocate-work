@@ -3,8 +3,9 @@ name: "More than 255 big pictures stop the cartridge"
 description: "Seraphic Blue's maps show 492 distinct pictures past the plane of objects, and a byte names the cartridge's big pictures: the build stops"
 type: bug
 game: seraphic-blue
-status: draft
+status: testing
 author: aguara
+assignee: taro
 links:
   found-in: [seraphic-blue-what-it-takes-to-port]
 ---
@@ -42,3 +43,7 @@ says and `[maps] excluded = [710]`.
 ### 2026-12-15, hornero: Left as a draft
 
 Left as a draft by Hornero: a limit of the cartridge's tables (WRAM, a byte's reach), which taro asked to leave aside for now (2026-12-15); only Seraphic Blue needs it so far.
+
+### 2026-12-19, Chajá: The table holds 2,048 now
+
+Fixed by [`unterwegs-in-dusterburg-more-than-255-big-pictures`](unterwegs-in-dusterburg-more-than-255-big-pictures.md): the table holds 2,048, and this game's count was 1,047. Not built here.

@@ -3,7 +3,7 @@ name: "Unterwegs in Düsterburg: the message window is two pictures, and most ma
 description: "The game turns RM2k's window transparent and draws its own behind each message, the pictures xrahmen and xfarbe from common events 34-41, called 3,909 times from some 200 maps; on about 280 maps the converter says they aren't drawn, so the text would show over the map with no window"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: cancelled
 author: chaja
 agents: [Chajá]
 links:
@@ -70,3 +70,7 @@ game. Run on this game's dump, the rule takes `xrahmen` over `xfarbe` on
 281 maps at the bottom and 182 at the top, the `-klein` and `-schmal` pairs,
 and `xgrau` under `xparadox`. Only the rule was run: the cartridge was not
 built, so what its 93 colours look like in the window's palette is not seen.
+
+### 2026-12-19, Chajá: Seen: it is the message window
+
+Seen in the cartridge, on the-advocate `chaja-uid-stops`: the frame, its green and its gold are the window's on maps 41, 6 and 1, at the top and at the bottom, with the face, and beside the original under Wine it is the same look. Every one of the 3,909 calls is the window now; closed by `9a78ac18`. Captures in [`unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge`](unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge.md).

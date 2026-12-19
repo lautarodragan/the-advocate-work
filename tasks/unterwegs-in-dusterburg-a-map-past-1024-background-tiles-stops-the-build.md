@@ -52,3 +52,11 @@ Two maps of Unterwegs in Düsterburg, far from the start, stop the whole build b
 3. **Stop**: keep stopping, and have each game exclude such maps in its `advocate.toml`.
 
 Recommendation: **Merge**, since it is the answer the converter already gives to the same kind of excess and it keeps every map playable. Nothing is decided for this port, which taro has not asked for yet.
+
+## Log
+
+### 2026-12-19, Chajá: Left out, not a stop
+
+It no longer stops the build: since the-advocate `chaja-uid-stops`, "A map the console has no room for is left out, and the rest is built", 200 and 216 are left out, with a line each at the end of `advocate build` and a `map-left-out` in the degradations; a jump to them is the box of a missing map. So what the question asks is now between its 1 and its 2, and 2 is what there is.
+
+Found on the way: 1 has a precedent in Wally, `VEIL_FUSE_FIRST` in `layers.rs`: Vampires Dawn's map 179, flattened under its veil, passed the 1024 too and is fused to 960 tiles first and to the layout's after. The same step before any other way of drawing a map is what 1 would be.

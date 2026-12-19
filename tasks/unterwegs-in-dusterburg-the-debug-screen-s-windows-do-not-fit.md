@@ -36,3 +36,9 @@ than stop the build.
 **How to reproduce**: the-advocate `0bf2118c` on `chaja-uid`, the ports'
 `chaja-uid`; set `debug_screen = true` in
 `unterwegs-in-dusterburg/advocate.toml` and `just build`.
+
+## Log
+
+### 2026-12-19, Chajá: The same
+
+Still so, to the tile: `the debug screen's windows take 390 tiles and BG2 names 256`, on the-advocate `chaja-uid-stops`. Off in the project meanwhile.
