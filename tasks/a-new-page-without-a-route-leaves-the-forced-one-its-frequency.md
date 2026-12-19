@@ -9,6 +9,7 @@ assignee: taro
 links:
   found-in: [a-forced-route-is-lost-when-a-page-with-its-own-route-comes]
   found: [a-page-that-comes-right-after-a-route-does-not-slow-it]
+  relates: [el-dorado-the-jaguar-with-its-mouth-open-is-brown-and-blue]
 ---
 
 Found on 2026-12-19 with the-advocate's branch `cardon-pages`.
