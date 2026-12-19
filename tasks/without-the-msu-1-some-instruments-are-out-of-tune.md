@@ -1,0 +1,55 @@
+---
+name: "Without the MSU-1 some instruments are out of tune"
+description: "The SoundFont's tuning correction is applied backwards, so the SPC700 plays an instrument twice as far out of tune as if it had none: up to 70 cents, two thirds of a semitone, and some sharp while others are flat"
+type: bug
+status: draft
+author: huron
+agents: [Hurón]
+links:
+  found-in: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
+---
+
+Found by Hurón on 2026-12-19, reading how a zone is tuned for the drum kits;
+the-advocate `f31deb27`.
+
+**What is heard**: an oboe 61 cents flat under a voice 54 cents sharp, more than
+a semitone between them. With the MSU-1 they are in tune.
+
+**Why**: `build_voice`, in rm2k-snes-audio's `samples.rs`, stores the rate as
+`rate * 2^(-tuning_cents / 1200)`. The correction is what has to be **added** to
+the pitch on playback —a sample 19 cents sharp carries -19—, so the sign is the
+other way round, and the error comes out doubled. It has been so since the first
+version, in Python (`c56bcd7f`, 2026-09-15), and no comment says it is on
+purpose.
+
+**Measured** on Zounds' build, each sample played at its root key in the model
+of the S-DSP with the rate the bank gives it, and its fundamental against equal
+temperament:
+
+| sample | program | correction | the SPC700 |
+|---|---|---|---|
+| `GLKN285` | 9, glockenspiel | -19 | +38 cents |
+| `C_ORG66A` | 19, church organ | -25 | +50 |
+| `R_ORG72` | 20, reed organ | +35 | -70 |
+| `SYNVX70` | 54, synth voice | -27 | +54 |
+| `A_SAX87` | 65, alto sax | -21 | +42 |
+| `OBOE_69A` | 68, oboe | +30 | -61 |
+| `FLUTE65A` | 73, flute | +23 | -47 |
+| `OCARI72A` | 79, ocarina | +35 | -70 |
+| `SITAR60` | 104, sitar | -35 | +62 |
+
+fluidsynth, with the same SoundFont, plays programs 9, 13, 16 and 19 within one
+cent. Of the SoundFont's zones at five keys of the 128 programs, more than half
+have a correction of five cents or more, and one in ten of 35 or more.
+
+**What would be done**: the sign, and a test that plays a sample with a
+correction and looks at its pitch; the fixture's `PIANO72` has -4. It costs
+nothing. It moves the pitch of nearly every song in every port, so the goldens
+that keep the writes of a song to the DSP change with it.
+
+## Log
+
+### 2026-12-19, huron: written
+
+Not fixed with the kits: it changes every song, and not only the ones with a
+kit. The kits' hits, in the branch `huron-kits`, use the right sign.

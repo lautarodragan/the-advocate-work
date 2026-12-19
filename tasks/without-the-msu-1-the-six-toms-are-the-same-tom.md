@@ -1,0 +1,49 @@
+---
+name: "Without the MSU-1 the six toms are the same tom"
+description: "The standard kit's toms are one sample at six pitches, and the SPC700 plays them all at the sample's own: a roll that goes down stays on one note. The cymbals and some percussion are off too"
+type: bug
+status: draft
+author: huron
+agents: [Hurón]
+links:
+  found-in: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
+---
+
+Found by Hurón on 2026-12-19, measuring the drum kits; the-advocate `f31deb27`.
+
+**What is heard**: a roll that goes from the high tom to the floor tom is the
+same tom hit many times, as high as the highest.
+
+**Why**: the note of a hit picks its sample, and `pitch`, in rm2k-snes-audio's
+`voices.rs`, plays it at its own rate on purpose: "transposing it would turn a
+bass drum into something else". That holds if each key has its sample, and in
+the ports' SoundFont 27 of the 61 keys share theirs with another, each zone with
+its root key to tell them apart. 104 songs of the thirteen ports play a tom.
+
+**Read in the SoundFont**, `microsoft-gs-wavetable.sf2`, how far each key of the
+standard kit is from its sample, in semitones:
+
+| keys | sample | from its own pitch |
+|---|---|---|
+| 41, 43, 45, 47, 48, 50: the toms | `TOM__60` | -16, -12, -9, -5, -2, +2 |
+| 49, 57, 55: crash, crash 2, splash | `CRASH60B` | +1, +2, +10 |
+| 53: the ride's bell | `RDBEL64B` | -6 |
+| 56: the cowbell | `COWBL66` | -5.5 |
+| 64, 66, 68: low conga, timbale, agogô | their high one's | -7, -10, -7 |
+
+The bass drums, the snares and the hi-hats are within one semitone.
+
+**And they are cut short**: the toms, the open hi-hat and the cymbals loop while
+they fade, for one to three seconds, and the SPC700 plays the sample once, half a
+second at most.
+
+**What would be done**: what the branch `huron-kits` does for the other kits,
+`kit_hit` in `samples.rs`, for the standard one too: the zone's pitch, its loop
+and its envelope. It takes no ARAM —the loop is inside the sample—, but a cymbal
+that rings holds its voice for longer, and that has to be measured.
+
+## Log
+
+### 2026-12-19, huron: written
+
+Left out of the kits, which touch one song in five: this is another 104.
