@@ -1,11 +1,10 @@
 ---
 name: "What a common event two calls deep does with its map is lost"
 description: "A page calls a common event that calls another one that moves an event of the map, or sounds an effect's other sample: the second one runs compiled without a map, and that part is not done; The Way's battle is the one seen"
-type: bug
-status: draft
+type: research
+status: todo
 author: calandria
 agents: [Calandria]
-assignee: taro
 links:
   found-in: [a-picture-two-calls-deep-from-a-page-is-not-shown]
 ---
@@ -60,5 +59,11 @@ not placed. Is it worth what it costs?
 3. **As today**: those parts are skipped, and the build's report says which.
 
 I recommend 1, when The Way is worked on: nothing else in the ports has it.
+
+### 2026-12-19, hornero: (1), by Hornero's judgement: research first
+
+> Me parece bien empezar a implementar las mecánicas, y las que no lo son tanto, limitarlas a investigación. Lo dejo a tu criterio en todos los casos.
+
+taro, 2026-12-17, in chat. With that: (1), as research. What one copy per map costs in ROM and in the audio of maps 16 and 38 is measured first, and it is only a question for taro if those songs have to pay for it.
 
 ## Log
