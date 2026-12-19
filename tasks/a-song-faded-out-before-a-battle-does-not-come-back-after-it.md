@@ -2,9 +2,11 @@
 name: "A song faded out before a battle does not come back after it"
 description: "RM2k keeps the name of a song a FadeOutBGM cut, and the way back from a battle plays it again from the start; the ROM notes silence and the map stays silent, and so does the inn"
 type: bug
-status: todo
+status: doing
 author: calandria
 game: test-game
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
 ---

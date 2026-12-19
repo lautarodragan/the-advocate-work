@@ -2,9 +2,11 @@
 name: "MemorizeBGM in silence keeps the last song that played"
 description: "MemorizeBGM reads song_current, which a stopped song leaves behind: memorized after a battle on a silent map, PlayMemorizedBGM puts the battle's song on, where RM2k memorizes (OFF) and goes silent"
 type: bug
-status: todo
+status: doing
 author: calandria
 game: test-game
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
 ---

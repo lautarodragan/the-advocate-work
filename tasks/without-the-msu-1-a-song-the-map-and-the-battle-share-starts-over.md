@@ -2,9 +2,11 @@
 name: "Without the MSU-1, a song the map and the battle share starts over"
 description: "A battle whose song is the one the map plays goes on with it in RM2k, and here with the MSU-1; on the SPC700 the battle's package is uploaded in silence, so the song starts over on the way in and on the way back"
 type: bug
-status: todo
+status: doing
 author: calandria
 game: test-game
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
 ---
