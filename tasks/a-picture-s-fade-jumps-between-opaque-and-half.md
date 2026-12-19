@@ -204,3 +204,12 @@ copies is one. The map loses the menu's cursor, which nothing there shows.
 
 **Captures**: `/shared/captures/2026-12-19-the-titles-fade-by-their-tone/`, with
 the scene at its speed and two titles four times slower.
+
+### 2026-12-19, Calandria: what was run
+
+Ports `f599cf55` with the-advocate `b279c860`: Desert Nightmare's build and
+`pytest -k desert` in the ports' `tests/`, not the root's `just boot`, which
+builds every game; the result is in the report. Map 9 whole on snes9x and bsnes:
+the pictures' state is the same on every tick, and outside Sandra the images
+differ by one step of green where something is blended. Two goldens moved,
+`desert-nightmare-title-1` and `-3`, and `-title-5-leaves` is new.
