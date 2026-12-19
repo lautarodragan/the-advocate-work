@@ -2,7 +2,7 @@
 name: "serde 1.0.229, which Cargo.lock fixes, was withdrawn from crates.io"
 description: "The version of serde the-advocate builds with was yanked: it still builds, with a warning, and nobody has looked at why it was withdrawn; 1.0.230 is out"
 type: refactor
-status: queued
+status: doing
 author: hornero
 agents: [Cardón, Hornero]
 assignee: hornero
