@@ -2,10 +2,10 @@
 name: "Common events that never run carry their big pictures"
 description: "The small pictures of a common event nothing can start left the cartridge on 2026-12-18; the big ones stay: A Blurred Line carries 6 of its 19 for that, a whole bank of a cartridge with none free"
 type: refactor
-status: doing
+status: testing
 author: cardon
 agents: [cardon, Hornero]
-assignee: cardon
+assignee: taro
 links:
   found-in: [common-picture-sets-the-cartridge-carries-for-nothing]
   found: [a-picture-two-calls-deep-from-a-page-is-not-shown]
@@ -81,3 +81,25 @@ with the tools of before: it covered the map. Three new goldens.
 Found, and not fixed: a picture two calls from a page whose common event is
 only called is shown by nobody
 ([`a-picture-two-calls-deep-from-a-page-is-not-shown`](a-picture-two-calls-deep-from-a-page-is-not-shown.md)).
+
+### 2026-12-19, Cardón: Verified whole
+
+On the-advocate's `cardon-bigs`, with its tools: `just lint`, `just
+rust-test`, `just test` (41), the ports' `just boot` (308), A Blurred Line's
+suite (660 passed, 2 skipped) and, with FluidR3_GM, the test game (2,174
+passed, 7 skipped, 1 xfailed). `abl.sfc` is
+`f4c226415ffbf853413c58df9ae06d07` (md5). Goldens:
+`/shared/captures/2026-12-19-common-big-pictures/`.
+
+The test game went red twice on the way, both for the case and not for the
+tools. The page that calls was on the meadow, whose sprite bank took the
+ticket's picture and lost its own cases': it is on a map of its own. And
+**the meadow's bytecode was 18 bytes short of the 19,968 that go to WRAM**:
+one more entry in the guide sent it to the cartridge, where no page is
+carried over a teleport, and `test_panorama_swap.py` went red. The 150
+`ControlVars` of `variables-past-the-byte` went to common event 505, and
+1,302 bytes are free; that test now says why it can fail. Calandria's branch
+`calandria-titles` adds two entries to the guide, so it needs that commit.
+
+Branches `cardon-bigs` in the-advocate and the docs; the ports do not
+change. To install when merging: `advocate`.
