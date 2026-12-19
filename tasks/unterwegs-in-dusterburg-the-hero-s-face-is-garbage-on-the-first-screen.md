@@ -3,10 +3,10 @@ name: "Unterwegs in Düsterburg: the hero's face is garbage on the first screen"
 description: "On map 41, behind the three questions, a square of the middle hero's hair is garbage until the picture is loaded again"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
+status: testing
 author: chaja
 agents: [Chajá, Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge]
 ---
@@ -78,3 +78,18 @@ pictures start in the first row, which moves nothing. ABL's suite has no golden
 that changes. The other five carry no such layer.
 
 Captures: `/shared/captures/2026-12-19-dusterburg-face-and-specks/`.
+
+### 2026-12-19, Tijereta: to testing: what was run
+
+On the-advocate's `5e5e560e`, with `main` at `4fd90771` merged, and the ports'
+branch with `main` at `9fba8733`: `just lint`; `just test`, 41; `just
+test-game`, 2,348 passed and 7 skipped; the thirteen builds; `just boot`, 326;
+ABL's suite, 660 and 2 skipped. `just rust-test` was not run: no Rust changed.
+Both bugs together take 45 bytes of `FAR3` and up to 6 of `FAR4`, and give 4
+back to bank 0.
+
+When merging: `just install advocate`, since the runtime changes. Branches
+`tijereta-uid` in the-advocate, the ports —a golden— and the book.
+
+Not covered: the same write from a band's picture with no box and from the
+game's own windows, which go through the same `hdma_on`; and the console.

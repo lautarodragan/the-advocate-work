@@ -3,10 +3,10 @@ name: "Unterwegs in Düsterburg: purple specks on the first map after a while"
 description: "With its fogs drawn into map 1, some of the ground's pixels turn purple some ten seconds in and stay so: one entry of the map's colours is lost"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
+status: testing
 author: chaja
 agents: [Chajá, Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge]
 ---
@@ -76,7 +76,22 @@ face. What stays is the face's channel: Desert Nightmare, Dooms 2, Ib, The
 Longing Ribbon, The Way, Vampires Dawn and Zounds, the games with faces
 in their messages; in Vampires Dawn also a band's picture.
 
-Looked at with the tools of before: the ports' tests of those seven, 217 of
+Looked at with the tools of before: the ports' tests of those seven, 216 of
 them, with CGRAM read out of snes9x every few ticks while a face had been up and
 compared with its shadow. None lost a colour. It is a matter of a vblank ending
 in a few cycles out of a frame, so it proves only that it is rare there.
+
+### 2026-12-19, Tijereta: to testing: what was run
+
+On the-advocate's `5e5e560e`, with `main` at `4fd90771` merged, and the ports'
+branch with `main` at `9fba8733`: `just lint`; `just test`, 41; `just
+test-game`, 2,348 passed and 7 skipped; the thirteen builds; `just boot`, 326;
+ABL's suite, 660 and 2 skipped. `just rust-test` was not run: no Rust changed.
+Both bugs together take 45 bytes of `FAR3` and up to 6 of `FAR4`, and give 4
+back to bank 0.
+
+When merging: `just install advocate`, since the runtime changes. Branches
+`tijereta-uid` in the-advocate, the ports —a golden— and the book.
+
+Not covered: the same write from a band's picture with no box and from the
+game's own windows, which go through the same `hdma_on`; and the console.
