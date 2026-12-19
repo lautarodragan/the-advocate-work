@@ -103,3 +103,10 @@ carried over a teleport, and `test_panorama_swap.py` went red. The 150
 
 Branches `cardon-bigs` in the-advocate and the docs; the ports do not
 change. To install when merging: `advocate`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `ce9642b2`, with the whole verification green on the merged tree: the
+thirteen builds, of which only A Blurred Line changes, with one free data bank
+from none; boot 308, A Blurred Line 660, the test game 2,174. Not in the builds
+of `/shared/builds/` yet.
