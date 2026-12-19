@@ -101,3 +101,9 @@ Captures in `/shared/captures/2026-12-19-colours-of-the-poses-seen/`.
 
 Together with `a-page-that-comes-right-after-a-route-does-not-slow-it`, whose log
 has what was run. No golden changed. When merging, `just install advocate`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `4fd90771`, ports `9fba8733`, with the whole verification
+green on the merged tree: boot 326, A Blurred Line 660, the test game 26
+2346.

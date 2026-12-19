@@ -81,3 +81,9 @@ other ports' scenes named above were not played. When merging, `just install
 advocate`.
 
 Captures in `/shared/captures/2026-12-19-a-page-right-after-a-route/`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `4fd90771`, ports `9fba8733`, with the whole verification
+green on the merged tree: boot 326, A Blurred Line 660, the test game 26
+2346.

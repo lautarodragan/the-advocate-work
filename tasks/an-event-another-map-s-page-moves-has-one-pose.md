@@ -3,10 +3,10 @@ name: "An event only moved by a page that jumped from another map shows one pose
 description: "A page that teleports and then sends one of the new map's events on a route finds it still, with the pose of its page: it is drawn as scrambled tiles while it walks, and a door does not close"
 type: bug
 game: the-longing-ribbon
-status: queued
+status: doing
 author: cardon
 agents: [Cardón]
-assignee: hornero
+assignee: cardon
 links:
   found-in: [el-dorado-the-jaguar-with-its-mouth-open-is-brown-and-blue]
 ---

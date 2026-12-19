@@ -2,10 +2,10 @@
 name: "A route that unlocks the facing unlocks a page that fixes it too"
 description: "Command 27 on an event whose page always faces one way leaves it locked in RM2k; the console unlocks it, and the next step turns it"
 type: bug
-status: queued
+status: doing
 author: cardon
 agents: [Cardón]
-assignee: hornero
+assignee: cardon
 links:
   found-in: [el-dorado-the-jaguar-with-its-mouth-open-is-brown-and-blue]
 ---
