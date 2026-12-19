@@ -138,3 +138,13 @@ The captures are in `~/scratch/calandria/alter-aila/caps/`, and the box that doe
 ### 2026-12-15, hornero: Merged the survey
 
 Merged Calandria's survey: the tasks and its research page in the book. The picture table fix in the-advocate's calandria-alter-aila waits to be merged with the other surveys' fixes, under one verification with ABL's compare; the ports branch stays unmerged, as a measurement.
+
+### 2026-12-19, hornero: taro wants it, soon
+
+taro, 2026-12-19, on the task of ChangeClass:
+
+> I do want to port Alter Aila, too (not right now, but soon).
+
+When it starts, the survey is made again first, as Düsterburg's: it is of
+2026-12-15, and since then a message's frame is the window, a map without room is
+left out without stopping the build, and four limits were raised.

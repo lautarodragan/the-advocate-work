@@ -5,7 +5,6 @@ type: feature
 game: alter-aila
 status: todo
 author: calandria
-assignee: taro
 agents: [Mulita]
 links:
   found-in: [alter-aila-what-it-takes-to-port]
@@ -78,6 +77,12 @@ it: it is a large feature for a game nobody is porting, and the half of
 
 > (1) because I do want to port Alter Aila, too (not right now, but soon).
 
+### 2026-12-19, hornero: whole, when Alter Aila's turn comes
+
+(1) it is: both commands whole, as RPG_RT does them. Good to know that you want to port Alter Aila soon.
+
+It isn't started now, since we're launching nothing new. The order, when you say so: first [`a-2003-actor-s-command-window-is-the-2000-one`](a-2003-actor-s-command-window-is-the-2000-one.md), since the commands a class brings have no window to show in yet, and then this one.
+
 ## Log
 
 ### 2026-12-15, hornero: Promoted to todo
@@ -91,3 +96,8 @@ Taken by Mulita, in a series of engine fixes taro asked for on 2026-12-15 (all t
 ### 2026-12-15, mulita: A question for taro, before doing it
 
 Stopped on it: a feature of some two banks of ROM for a game not being ported, and it needs the window of a-2003-actor-s-command-window-is-the-2000-one first. The question for taro is in the comments.
+
+### 2026-12-19, hornero: Decided: whole, with Alter Aila
+
+taro chose (1) on 2026-12-19, because Alter Aila is to be ported, not right now but
+soon. It waits for that, and for the command window of each actor.
