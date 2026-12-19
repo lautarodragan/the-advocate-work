@@ -2,9 +2,10 @@
 name: "The map comes back in pieces after a big picture"
 description: "When a big picture is erased the map is reloaded with the screen off, but the characters' poses are uploaded over the next frames: for three or four frames they show as black boxes or other characters' tiles"
 type: bug
-status: todo
+status: doing
 author: aguara
 agents: [Aguará, Carpintero, Hornero]
+assignee: carpintero
 links:
   blocked-by: [desert-nightmare-the-motel-s-other-trash-cans-blink-while-they-open, desert-nightmare-the-scene-after-the-bar-is-black]
   found-in: [desert-nightmare-the-screen-goes-black-before-the-first-monster]
