@@ -50,3 +50,7 @@ any session that passes the title.
 ### 2026-12-17, Hornero: The same bug as LISA's
 
 Closed as a duplicate of [`a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code`](a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code.md): the first lead was right, the options and their destinations are read with the foreground's `code_ptr`. Whether it also fixes this screen is to be checked when the game builds.
+
+### 2026-12-19, Chajá: Checked in the game
+
+Gone, on the-advocate `chaja-uid-stops`: "Movement Speed" offers Slow and Fast, then "Measure time with clock?" and "Play Intro?", and both answers go on, to maps 6 and 1. Capture in [`unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge`](unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge.md).

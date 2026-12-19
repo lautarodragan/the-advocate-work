@@ -3,7 +3,7 @@ name: "Unterwegs in Düsterburg: a band past BG2's reach stops the build on map 
 description: "On map 56 (Schlucht, beside the inn) a picture drawn as a band of BG2 lands at tile 256 of the sprite bank in layout WINDOW_ABOVE, which BG2 cannot reach, and the whole build stops"
 type: bug
 game: unterwegs-in-dusterburg
-status: draft
+status: cancelled
 author: chaja
 agents: [Chajá]
 links:
@@ -31,3 +31,9 @@ further.
 **How to reproduce**: the-advocate `0bf2118c` on `chaja-uid`, the ports'
 `chaja-uid`; take 56 out of `excluded` in
 `unterwegs-in-dusterburg/advocate.toml` and `just build`.
+
+## Log
+
+### 2026-12-19, Chajá: Map 56 goes in
+
+Moot: the-advocate `chaja-uid-stops`, the ports' `chaja-uid` with today's main, every map back in. Map 56 goes in: what reached past BG2 was the game's message frame, the message window since `9a78ac18`. And if another map's band ever does, that map is left out with a warning and the rest is built: the-advocate `chaja-uid-stops`, "More than 255 big pictures in a cartridge".

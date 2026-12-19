@@ -50,3 +50,11 @@ tiles. The panorama ones are panoramas of 564 to 752 tiles in mode 1.
 `chaja-uid`; take a map out of `excluded` and `just build` in
 `unterwegs-in-dusterburg/`. The converter names every map that stops since
 that branch.
+
+## Log
+
+### 2026-12-19, Chajá: Left out, not a stop; the intro loops without 17
+
+Still so, with the same numbers to the tile, and no longer a stop: since the-advocate `chaja-uid-stops`, "A map the console has no room for is left out, and the rest is built", the fifteen are left out with a warning, a line each at the end of `advocate build` and a `map-left-out` in the degradations, and 246 and 266 went in with `e56a5da9`.
+
+**17 is the one that matters first**: with it out, the intro ends on map 6, whose last page jumps there; the jump is the box of a missing map, the page ends and, being an autostart, begins again, for ever. The player who answers No to "Play Intro?" goes to map 1, and from there 2 and 4 are the box too.

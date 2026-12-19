@@ -3,9 +3,10 @@ name: "Unterwegs in Düsterburg: the music's sounds pass one bank"
 description: "The game's songs ask for 12,814 sounds —76,884 B of six-byte records— and the table the 65816 reads in the music's interrupt lives in one 64 KB bank: \"the music's sounds go over one bank\" stops the whole build"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: testing
 author: chaja
 agents: [Chajá]
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   relates: [music-sounds-in-more-than-one-bank]
@@ -49,3 +50,9 @@ are not heard in that build.
 **How to reproduce**: the-advocate `5d96b882` on `chaja-uid`, the ports'
 `chaja-uid`, `just build` in `unterwegs-in-dusterburg/` with the game as
 it comes.
+
+## Log
+
+### 2026-12-19, Chajá: Fixed: cut by columns
+
+Fixed on the-advocate `chaja-uid-stops`, "The music's sounds in three tables, a word each", and not by songs as [`music-sounds-in-more-than-one-bank`](music-sounds-in-more-than-one-bank.md) had it: one index in words reads the three, so a bank each holds 32,768 sounds where one of six-byte records held 10,922, and the interrupt does one addition less instead of changing its data bank. This game as it comes, with no song replaced, asks for 15,259. Seen red in `rm2k-snes-audio`'s tests.

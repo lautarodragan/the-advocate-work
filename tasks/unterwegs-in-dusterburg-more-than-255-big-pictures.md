@@ -3,9 +3,10 @@ name: "Unterwegs in Düsterburg: more than 255 big pictures stop the build"
 description: "The game shows some 440 full-screen pictures across 141 maps, and the cartridge's table of big pictures is named with a byte: the whole build stops with \"the maps show more big pictures than the 255 the cartridge's table names\""
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: testing
 author: chaja
 agents: [Chajá]
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
 ---
@@ -41,3 +42,9 @@ first—.
 **What there is to choose**: a word for the number —the opcode, the
 picture state, the save—, or the maps' big pictures past the byte left out
 with a warning as the common events' are. The second loses what is seen.
+
+## Log
+
+### 2026-12-19, Chajá: Fixed: a word
+
+Fixed on the-advocate `chaja-uid-stops`, "More than 255 big pictures in a cartridge": the number is a word in `OP_BIG_SHOW`, in the RAM and in a piece's entry, and the table holds 2,048. It costs a byte per `ShowPicture` of one. Every map of the cutscenes is in. The test game's album, map 562, shows one numbered past 255, under another and back, on both cores.

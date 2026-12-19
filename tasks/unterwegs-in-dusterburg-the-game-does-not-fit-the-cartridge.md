@@ -1,14 +1,15 @@
 ---
 name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
-description: "With 308 of its 356 maps, the build asks for 14.8 MB of data and the cartridge's 126 banks hold 8.3: without MSU-1 it does not link, and with msu = \"required\" 8.4 MB go to the .msu and no bank is left"
+description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
 status: doing
 author: chaja
 agents: [Chajá]
-assignee: chaja
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
+  found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]
 ---
 
 Found by Chajá on 2026-12-15 measuring what porting Unterwegs in Düsterburg
@@ -73,6 +74,16 @@ I recommend 1: it is the biggest game looked at, 356 maps, and its stops are wor
 
 taro, 2026-12-17, in chat. Decided by Hornero with that: (1), after The Longing Ribbon. Its stops are then taken one by one, the mechanical ones implemented and the rest researched first.
 
+### 2026-12-19, Chajá: a question for taro
+
+With the MSU-1 required and everything that can go to the `.msu` there, what the ROM keeps passes it by some 750 KB with every map in. What else leaves the ROM:
+
+1. **The faces of the messages to the `.msu`**: 1.04 MB, enough for the maps in today and some 280 KB over for the seventeen that are out. It is a new way of reading them: one read into WRAM when a box changes face, which waits one or two frames in Mednafen, some 2 ms on the FX Pak and nothing in snes9x. Nothing is seen different, and any game with the MSU-1 required gets the room.
+2. **The songs' streams out**: 1.86 MB. The music only with its `.pcm` tracks; a card without them is silent. It gives up the middle one of the three levels, `.sfc` and `.msu` without tracks, for this game.
+3. **Fewer maps**: 1 to 269, as it builds today, and the end of the game missing.
+
+Chajá recommends 1.
+
 ## Log
 
 ### 2026-12-19, hornero: Taken by Chajá: the survey again, and the first mechanical stops
@@ -81,3 +92,75 @@ Its turn in the queue. Several drafts of 2026-12-15 may be moot: the window of
 two pictures is the message window since today, and the bands and the big
 pictures it asked for went with it. First the survey again with today's tools,
 every map in; then the stops that are mechanical, one by one.
+
+### 2026-12-19, Chajá: Every map in, and what stops it now
+
+The survey again on the-advocate `chaja-uid-stops` (main `b279c860` and then
+`b68de748`), the ports' `chaja-uid` with main `ea18dcb3`, the game as it comes
+—no song replaced—, `msu = "required"`, nothing excluded.
+
+**The converter goes through with every map**: of the survey's nine kinds of
+stop, two were moot and four are fixed, each in its draft, and a map without room
+is left out instead of stopping the rest. Seventeen are: the fifteen of VRAM and
+the two past 1024 tiles.
+
+**What is left is this task's**: `the data does not fit: a piece of 65536 bytes
+needs a new bank, and the 126 banks the cartridge has for data are taken, even
+with the 2913 piece(s) that may go to the .msu there`. By the `.inc`s, of 19.7 MB:
+
+| | bytes |
+|---|---|
+| may go to the `.msu` | 10,678,704 |
+| the songs' streams | 1,862,896 |
+| the rest, which the ROM keeps | 7,147,010 |
+| the 126 banks | 8,257,536 |
+
+So it passes by some 750 KB. What the rest is: poses 2,903,798, faces of the
+messages 1,037,796, the events' pose tables 456,084, texts 455,660, the
+battle's animations 346,109, panoramas' tilemaps 247,198. The poses are not
+repeated: of 12,538, 849 are another one with its colours in another order.
+
+**With maps 1 to 269 it builds**: 256 maps in it and 13 left out, 7,346,396
+bytes in the `.msu`, which is 26.9 MB with the sound effects and the backdrops;
+126 banks of 126 and no half free, bank 0 with 1,696 B, bank 1 with 1,045, the
+BSS 108, the far RAM 748.
+
+**Time and memory**, with others building on the machine: cold, 18 minutes and
+2.4 GB at the most; only the stages after Wally, 10 to 12; the same build
+asked again, everything from the cache, 89 seconds and 1.0 GB, 55 of them `ca65`.
+
+**How far it gets**, in snes9x:
+
+![The questions, the castle and the storm](images/unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge/the-first-minutes.png)
+
+New Game, its three questions, the intro through maps 6 and 16 and back, with
+the game's own window, its faces, the rain, and it loops at the end of it
+because the next map, 17, is one of the seventeen. Skipping the intro, map 1:
+the hero walks, the dog follows, the battles come and are lost, and only the fog
+is seen:
+[`unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map`](unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map.md).
+
+### 2026-12-19, Chajá: Handed back: the branches, and what was run
+
+Five changes for every game, each in its commit: the music's sounds and the
+`.msu`'s sound effects in tables of a word, 32 tiles changed at once, a map
+without room left out, and more than 255 big pictures. With main
+`b68de748` merged:
+
+- `just lint`, `just test` (41) and `just rust-test`: green;
+- the test game whole: 2,338 passed, 7 skipped, 1 expected to fail; a golden
+  new, none moved;
+- the ports' `just boot`: 326 passed, with a new one per game, that no map of
+  it is left out; A Blurred Line's suite: 660 passed, 2 skipped;
+- the thirteen ports against main's builds: the ROMs change, as the runtime
+  does; their degradations and their culprits are the same byte for byte, the
+  BSS has 64 bytes more in each and the code banks change by 11 at the most.
+
+**Not covered by any suite**: the warning of a map that changes more than 32
+tiles, a map left out for its picture band or drawn black under its panorama
+—this game's 200 is one—, and this game itself, which is played by hand.
+
+**Branches**: the-advocate, the ports and the docs, `chaja-uid-stops`; this
+game's project, the ports' `chaja-uid`, not to be merged. **To install when
+merging**: `just install advocate`, and the ports' branch goes in with it:
+its harness reads the new tables.
