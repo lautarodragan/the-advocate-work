@@ -2,7 +2,7 @@
 name: "LISA: the TV stays on the left in its own room"
 description: "With the MSU-1 a song that plays keeps its track, so the TV that starts on the left in the hall of the first house is still on the left in front of it, where the game asks for it in the middle"
 type: bug
-status: draft
+status: todo
 author: huron
 game: lisa-the-first
 assignee: taro
@@ -53,6 +53,10 @@ I recommend 1: it is one door, the TV is a broadcast and not a tune, and the
 scene is about walking towards it. You found starting over unlistenable on
 Vampires Dawn's escape, but that was music, ten times in a row. If it bothers
 here too, 2 before 3: the room is where one stays.
+
+### 2026-12-19, taro: a comment
+
+> You're right, this one is probably better overall with a restart and proper panning. Let's do (1).
 
 ## Log
 
