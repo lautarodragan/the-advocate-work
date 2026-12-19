@@ -2,8 +2,8 @@
 name: "Of several pictures under one number the map keeps one, and loses the rest"
 description: "The rule that draws still pictures into the map keeps the one shown most under each number; the others, and a scene's, have their commands accepted without being done, and the build does not say so"
 type: bug
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 author: taro
 agents: [Hornero, Tijereta]
 links:

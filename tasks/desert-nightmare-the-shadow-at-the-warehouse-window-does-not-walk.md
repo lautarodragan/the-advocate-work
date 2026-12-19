@@ -3,8 +3,8 @@ name: "Desert Nightmare: the shadow at the warehouse's window does not walk"
 description: "On map 21 a person's shadow should walk past the window, behind the wall; on the console it shows over the wall, jumps to the middle of the window, and stays there until the scene ends"
 type: bug
 game: desert-nightmare
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 author: taro
 agents: [Hornero, Tijereta]
 links:
@@ -158,3 +158,22 @@ Desert Nightmare's 121 and Sunset's 51.
 (`test_desert_nightmare_shadow_at_the_window.py`), and the test game's
 `test_mask.py` on both cores. Captures in
 `/shared/captures/2026-12-19-shadow-at-the-window/`.
+
+### 2026-12-19, Tijereta: to testing, the three
+
+Branches `tijereta-shadow` in the-advocate, the ports and the docs, with `main`
+merged —the-advocate `ce9642b2`—. To install when merging: `just install
+advocate`.
+
+Run on the merged tree, once each: the test game, 2,182 passed on both cores,
+and its lint; the ports' boot, 309, one of them apart with the audited bsnes;
+A Blurred Line's suite, 660. New goldens, four, the test game's: none of the old
+ones moved, in any suite.
+
+**What taro can look at**: the warehouse of Desert Nightmare, map 21, from the
+message on; the flag on Sunset's wall, maps 30 and 65; the credits' "End".
+
+**Not covered**: a picture that goes with the map moved by variables, on the
+console; a mask over the hero; and the maps of the two ports that were looked at
+only in a capture —121, 171 and Sunset's 51—. The game over's text and the big
+pictures are as they were.
