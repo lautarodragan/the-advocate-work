@@ -5,7 +5,6 @@ type: bug
 status: todo
 author: huron
 game: lisa-the-first
-assignee: taro
 agents: [Hurón]
 links:
   found-in: [with-the-msu-1-a-song-s-balance-is-ignored]
@@ -58,8 +57,18 @@ here too, 2 before 3: the room is where one stays.
 
 > You're right, this one is probably better overall with a restart and proper panning. Let's do (1).
 
+### 2026-12-19, hornero: (1): it starts over at that door
+
+Noted: at the door the track starts over, with the side the game asks for, and only for the songs a project names. LISA will name `TV`, so nobody else's music restarts.
+
+It waits with the rest, since we're launching nothing new for now. Until then the port has it on the left in the room too.
+
 ## Log
 
 ### 2026-12-19, huron: written
 
 Measured in the port, walking from the start of the game.
+
+### 2026-12-19, hornero: Decided: start over, for the songs a project names
+
+taro chose (1) on 2026-12-19. To todo; not started.

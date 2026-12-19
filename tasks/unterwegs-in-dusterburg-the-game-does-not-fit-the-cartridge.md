@@ -6,7 +6,6 @@ game: unterwegs-in-dusterburg
 status: todo
 author: chaja
 agents: [Chajá]
-assignee: hornero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]
@@ -87,6 +86,12 @@ Chajá recommends 1.
 ### 2026-12-19, taro: an answer: (1)
 
 > (1)
+
+### 2026-12-19, hornero: (1): the faces go to the .msu
+
+Noted: the messages' faces go to the `.msu`, for any game that requires the MSU-1. Nothing is seen different and the ROM gets 1.04 MB back, which is enough for this game's maps.
+
+It waits with the rest, since we're launching nothing new for now. The other two questions, the fog and the maps past 1024 tiles, can be answered whenever you like: this one doesn't depend on them.
 
 ## Log
 
@@ -175,3 +180,7 @@ the-advocate `803a5233`, ports `fb9ddf4a`, with the whole verification
 green on the merged tree: boot 326, A Blurred Line 660, the test game 26
 2338. The game's project
 stays in the ports' `chaja-uid`, and waits for taro's answers.
+
+### 2026-12-19, hornero: Decided: the faces to the .msu
+
+taro chose (1) on 2026-12-19. To todo; not started.
