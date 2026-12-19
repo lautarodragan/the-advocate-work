@@ -74,6 +74,10 @@ and it is not being ported.
 it: it is a large feature for a game nobody is porting, and the half of
 2 would leave a divergence to undo later.
 
+### 2026-12-19, taro: a comment
+
+> (1) because I do want to port Alter Aila, too (not right now, but soon).
+
 ## Log
 
 ### 2026-12-15, hornero: Promoted to todo
