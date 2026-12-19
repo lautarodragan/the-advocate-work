@@ -3,7 +3,7 @@ name: "Unterwegs in Düsterburg: the hero's face is garbage on the first screen"
 description: "On map 41, behind the three questions, a square of the middle hero's hair is garbage until the picture is loaded again"
 type: bug
 game: unterwegs-in-dusterburg
-status: draft
+status: todo
 author: chaja
 agents: [Chajá]
 links:
@@ -33,3 +33,10 @@ been made of what the first had already written over. A lead, not followed.
 **How to reproduce**: the-advocate `chaja-uid-stops`, the ports' `chaja-uid`, `just build` in
 `unterwegs-in-dusterburg/`, with its README's `data/`,
 New Game.
+
+## Log
+
+### 2026-12-19, hornero: Promoted to todo
+
+Promoted by Hornero: seen, with the steps to see it again, and an engine's bug
+that any game could have. The cause is still to be found.

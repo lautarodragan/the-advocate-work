@@ -3,7 +3,7 @@ name: "Unterwegs in Düsterburg: purple specks on the first map after a while"
 description: "With its fogs drawn into map 1, some of the ground's pixels turn purple some ten seconds in and stay so: one entry of the map's colours is lost"
 type: bug
 game: unterwegs-in-dusterburg
-status: draft
+status: todo
 author: chaja
 agents: [Chajá]
 links:
@@ -30,3 +30,10 @@ damaged hero.
 with `map_pictures = true`, `excluded = [41]` and `start_map = 1` in its
 `advocate.toml`; then the survey's `walk1.py`, seed 1: A at every box and
 random steps.
+
+## Log
+
+### 2026-12-19, hornero: Promoted to todo
+
+Promoted by Hornero: seen, with the steps to see it again, and an engine's bug
+that any game could have. The cause is still to be found.
