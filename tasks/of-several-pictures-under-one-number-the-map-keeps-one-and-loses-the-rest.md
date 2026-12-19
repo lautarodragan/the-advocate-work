@@ -142,3 +142,16 @@ would still jump.
 **Where it is worth it**: 21, 26, 60 and 170 are cheap and are what the player
 sees change. Sunset's are not these: theirs are the same picture arriving from
 black.
+
+### 2026-12-19, Tijereta: merged with Calandria's titles over the map
+
+Both add a set of pictures that goes in only if the map loses nothing. On a map
+with the two, they are tried together; if that does not go, the small still ones
+are settled first, and the titles only where those did not go in. Desert
+Nightmare's 171 is the one map with both in the three ports built: its blocker
+goes in, and its title does not fit, as before. The test game's casement has the
+two together, and the mask still hides.
+
+Run on the merged tree: the crates' tests; the test game's cases of both and the
+hub's; and, on Desert Nightmare, the boot tests of the shadow and the titles.
+The whole suites were not run again after this merge.
