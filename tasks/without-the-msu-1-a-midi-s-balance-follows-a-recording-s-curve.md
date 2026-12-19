@@ -95,3 +95,9 @@ the book's `386303e`:
   `abl.sfc` with md5 `e76f4efc91c36d618d1bdb5b78c4a1df`.
 
 No golden changed. **To install when merging**: `just install advocate`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `f31deb27`, with the whole verification green on the merged tree: boot
+326, A Blurred Line 660, the test game 26
+2487. Not in the builds delivered on 2026-12-19.
