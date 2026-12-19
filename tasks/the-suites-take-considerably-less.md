@@ -251,3 +251,9 @@ The thirteen cartridges are the same byte for byte as the ones delivered
 today, by `advocate compare`, built from the cache; and Ib, The Way and The
 Frozen World also with `NO_CACHE=1`. The new commits' time in CI is still to
 be read.
+
+### 2026-12-18, hornero: CI too: from 51 minutes to 19
+
+Run 50401590689, on the-advocate `38928622`: green in 18 min 40 s, where it
+took 51 min 25 s before this task. Its test game step is 890 s; it was 2,681
+in series, and 1,724 with only the processes.
