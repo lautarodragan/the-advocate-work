@@ -164,3 +164,10 @@ tiles, a map left out for its picture band or drawn black under its panorama
 game's project, the ports' `chaja-uid`, not to be merged. **To install when
 merging**: `just install advocate`, and the ports' branch goes in with it:
 its harness reads the new tables.
+
+### 2026-12-19, hornero: The five limits are merged
+
+the-advocate `803a5233`, ports `fb9ddf4a`, with the whole verification
+green on the merged tree: boot 326, A Blurred Line 660, the test game 26
+2338. The game's project
+stays in the ports' `chaja-uid`, and waits for taro's answers.
