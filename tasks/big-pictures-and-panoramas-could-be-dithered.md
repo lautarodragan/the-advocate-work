@@ -54,3 +54,14 @@ dirt.
 ### 2026-12-19, hornero: Opened, from taro's idea
 
 Not started: nothing new is launched for now.
+
+### 2026-12-19, hornero: The mockup through blargg's NTSC filter
+
+taro's, in chat. In composite the grain blends in part and the clouds' blocks are softer
+still; the checkerboard can be told at twice the size. The signal blurs along the line
+and not from one to the next, so **a grain of thin vertical stripes would blend more
+there than Bayer's**: to be tried among the ways of step 1, looked at in composite and
+raw, since an emulator or an RGB cable shows it as it is drawn. The brown squares stay
+in all of them: those cells got a palette with no lilac, which is step 3.
+
+![The clouds, raw and in composite](images/big-pictures-and-panoramas-could-be-dithered/clouds-ntsc.png)
