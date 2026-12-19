@@ -65,3 +65,12 @@ raw, since an emulator or an RGB cable shows it as it is drawn. The brown square
 in all of them: those cells got a palette with no lilac, which is step 3.
 
 ![The clouds, raw and in composite](images/big-pictures-and-panoramas-could-be-dithered/clouds-ntsc.png)
+
+### 2026-12-19, hornero: What it is judged on: a CRT
+
+taro, 2026-12-19, in chat, on the filtered mockups:
+
+> no es mágico, pero mejora bastante. Mi preferencia personal es siempre jugar en una CRT real de ser posible, o con filtros que la simulen, sino. Seguramente haya personas que prefieran sin filtro, pero por ahora prefiero optimizar para mis gustos, y creo que con dithering se va a ver mejor que sin dithering en esos casos. Sin filtro, dudo un poco.
+
+So the ways of step 1 are compared in composite first and raw beside it, and where the
+two disagree the CRT decides. Turning it off is a project's setting, as the veil's.
