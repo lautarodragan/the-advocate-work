@@ -92,3 +92,24 @@ So:
   it was at the show.
 
 The four games that ask for it ship the old one.
+
+### 2026-12-18, Tijereta: the move, compiled; the games one by one
+
+The move's place goes into the bytecode as it is, and the console works out the
+rest: `pic_move_with_map` in `runtime/picture_far.s`, with the place of the
+`ShowPicture` and where the picture was going kept per slot. No opcode: 0x6E was
+not used. The test game's `test_moves_with_the_map.py` holds it, on both cores.
+
+The moves of the table, looked at one by one:
+
+| game | what its moves do | today |
+|---|---|---|
+| Desert Nightmare 21 | the shadow | **walks** |
+| Desert Nightmare 82 | the flashlight, 320x256, goes up 64 in 1.2 s under an opaque blocker | a big picture: not this rule, unchanged |
+| Desert Nightmare 95 | four pieces of the dream slide down and off under another | the same |
+| Sunset 12 to 15 | shadows and lights fade to nothing in 1.5 s as the page leaves the map, going up or down up to 192 pixels meanwhile | drawn into the map: they neither fade nor move. Unchanged |
+| Sunset 58 | two clouds at 200 % cross the map in a minute | left out, "it is zoomed". Unchanged |
+| The Way 36 to 38 | the mist slides left as it grows | not drawn; its own task, whose question had the wrong premise: told there |
+| The Longing Ribbon 53, 85 | the key spins and flies off the screen | it rotates, which the console does not show. Unchanged |
+
+So only Desert Nightmare's shadow changes what is seen, and no scene is worse.
