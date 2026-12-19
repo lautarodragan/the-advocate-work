@@ -47,3 +47,14 @@ Where the frame does not fit, the boxes of 97 maps show their text with no windo
 3. **Wait**: keep it a draft until you decide to port Alter Aila.
 
 My recommendation: 3, and 1 if the game gets ported.
+
+## Log
+
+### 2026-12-19, Calandria: The converter finds it now
+
+Its frame and its fill are the message window since
+[`a-message-s-pictures-drawn-over-the-map`](a-message-s-pictures-drawn-over-the-map.md)
+(the-advocate, branch `calandria-frame`), found by the converter in every
+game. Run on this game's dump, the rule takes `MsgBoxFrame` over
+`MsgBoxBack` on 164 maps and the `Double` pair on 62. Only the rule was run:
+the cartridge was not built.

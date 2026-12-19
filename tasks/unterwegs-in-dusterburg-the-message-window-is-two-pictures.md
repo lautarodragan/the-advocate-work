@@ -58,3 +58,15 @@ draw their box this way, which is a reason to look at the first way, in
 the engine, once.
 
 Not looked at further during the survey.
+
+## Log
+
+### 2026-12-19, Calandria: The converter finds it now
+
+Its frame and its fill are the message window since
+[`a-message-s-pictures-drawn-over-the-map`](a-message-s-pictures-drawn-over-the-map.md)
+(the-advocate, branch `calandria-frame`), found by the converter in every
+game. Run on this game's dump, the rule takes `xrahmen` over `xfarbe` on
+281 maps at the bottom and 182 at the top, the `-klein` and `-schmal` pairs,
+and `xgrau` under `xparadox`. Only the rule was run: the cartridge was not
+built, so what its 93 colours look like in the window's palette is not seen.
