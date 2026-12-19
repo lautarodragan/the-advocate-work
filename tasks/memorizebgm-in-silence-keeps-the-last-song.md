@@ -67,6 +67,9 @@ nothing memorized, and recalling after a load are red with the tools of before.
 The one that is Ib's 140 and 150 —fade, memorize, `(OFF)`, recall— is green
 before and after.
 
-**One port changes**: Dooms 2's map 1, whose page 3 of event 8 teleports to map
-45 and plays the memorized song, and no page of the game memorizes one. RM2k
-goes silent there; the port went on with what was playing.
+**What a port shows of it**: almost nothing. Dooms 2's map 1, whose page 3 of
+event 8 teleports to map 45 and plays the memorized song, is the only page with
+nothing memorized anywhere in its game. Run in snes9x: the rest of the page
+runs before the hero leaves, so what goes silent now is map 1's song during the
+24 ticks of the way out, and map 45's `STAIRWAY` starts as before. Whether
+RPG_RT runs that command before or after the arrival was not measured.
