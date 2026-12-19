@@ -2,10 +2,10 @@
 name: "A parallel's plain box does not take A while the foreground's page waits"
 description: "With the foreground in the middle of a `Wait`, a box opened by a parallel does not close with A until the wait runs out; in RPG_RT it closes at once, and the wait stands still under the box"
 type: bug
-status: doing
+status: testing
 author: calandria
 agents: [Calandria, Cardón]
-assignee: cardon
+assignee: taro
 links:
   found-in: [a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code]
 ---
@@ -63,3 +63,34 @@ after the same reading, count it now. The waiting room, map 612, asks for it.
 It moves less than expected: a page's waits last what they lasted. What changes is
 that the box closes when it is told to, and that its pauses run meanwhile. The page
 goes on as soon as the wait is over and the box is gone, so nothing new can hang it.
+
+### 2026-12-19, Cardón: The ports' scenes, and what it costs
+
+Looked for in the ports' `data/`: maps with a parallel's box and a foreground page
+that waits. A parallel's box that is up before the page starts changes nothing, for
+the page does not start under it: Vampires Dawn's map 99, Maria and her pigeon, goes
+tick by tick the same.
+
+The one reached by playing is The Book of Three's map 31, its dungeon: B in the middle
+of Eilonwy's waits brings "EILONWY does not have access to the menu". With A pressed
+at 80, 110, 140 and 200 ticks, the box closed at 200, when the wait was over; now it
+closes at 110, the first after it is typed, and her next line comes when her wait ends.
+The maps after it have the same page.
+
+A Blurred Line's race, The Way's and Zounds' map 75 have both too, and were not played.
+
+No golden changed. What it costs is in the count of the other task.
+
+### 2026-12-19, Cardón: Verified, to testing
+
+The three tasks together, with main merged —the-advocate `cfb7038f`, the ports
+`69c98489`—: `just lint`, `just test` (41 passed), `just rust-test` (1585), the test
+game (2461), the thirteen builds, `just boot` (326) and A Blurred Line's suite (660).
+No golden changed. The new cases are red on both cores with the tools of before.
+
+After `lint`, `rust-test`, `boot` and A Blurred Line only the test game changed: its
+cases moved off the tester, whose pages no longer fitted in WRAM, and the parlour's
+clock, which jumped under an open choice.
+
+Branch `cardon-boxes` in the-advocate and the book. When merging, `just install
+advocate`. Captures in `/shared/captures/2026-12-19-boxes-of-parallels/`.

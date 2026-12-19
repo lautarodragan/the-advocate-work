@@ -2,9 +2,9 @@
 name: "A page that starts to fix the facing does not turn who it comes to, if it draws the same"
 description: "An event turned by a route or by the hero gets a page of animation type 2 to 4 with the same drawing: RM2k faces it where that page says, and the console leaves it as it was"
 type: bug
-status: doing
+status: testing
 author: cardon
-assignee: cardon
+assignee: taro
 agents: [Cardón]
 links:
   found-in: [a-route-that-unlocks-the-facing-unlocks-a-fixed-page-too]
@@ -74,3 +74,17 @@ save points were left as a speck and are a ring. Sunset's, The Way's, LISA's and
 Vampires Dawn's were not.
 
 ![Desert Nightmare and Zounds](images/a-page-that-starts-to-fix-the-facing-does-not-turn-who-it-comes-to/facing-in-the-ports.png)
+
+### 2026-12-19, Cardón: Verified, to testing
+
+The three tasks together, with main merged —the-advocate `cfb7038f`, the ports
+`69c98489`—: `just lint`, `just test` (41 passed), `just rust-test` (1585), the test
+game (2461), the thirteen builds, `just boot` (326) and A Blurred Line's suite (660).
+No golden changed. The new cases are red on both cores with the tools of before.
+
+After `lint`, `rust-test`, `boot` and A Blurred Line only the test game changed: its
+cases moved off the tester, whose pages no longer fitted in WRAM, and the parlour's
+clock, which jumped under an open choice.
+
+Branch `cardon-boxes` in the-advocate and the book. When merging, `just install
+advocate`. Captures in `/shared/captures/2026-12-19-boxes-of-parallels/`.

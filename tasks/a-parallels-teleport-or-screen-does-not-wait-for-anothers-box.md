@@ -2,10 +2,10 @@
 name: "A parallel's teleport, battle, shop or save does not wait for another's box"
 description: "RPG_RT holds a `Teleport`, a battle, a shop, an inn or a save menu asked by a parallel while any box is open; the console runs it at once, and the map changes under an unanswered question"
 type: bug
-status: doing
+status: testing
 author: calandria
 agents: [Calandria, Cardón]
-assignee: cardon
+assignee: taro
 links:
   found-in: [a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code]
   relates: [a-teleport-from-a-parallel-page-under-an-open-box]
@@ -74,4 +74,27 @@ its `Teleport` stayed up over the new map: `pick_drop` closes it.
 **In the ports**, by reading: A Blurred Line's race, maps 49, 52 and 54, where a car
 can crash, and teleport, with another one's box up; Zounds' 145 and 147 to 149, two
 guards who see the hero at once; and LISA: The First's commons that go back to the
-lobby. None was played.
+lobby. Zounds' 145 and 147 were played with the ROM of before and of after, and go
+the same, for only one guard spoke; the others were not.
+
+**What it costs**, against main's ROMs: 47 bytes of bank 0, 53 with a `Teleport`
+that carries a facing, as Zounds' and Desert Nightmare's, and 8 of `FAR4`, this task
+and the box over a wait together.
+
+A `Teleport` after the page turns its own switch off is lost if a box makes it wait,
+since the page is gone by then: so it is in easyrpg-player. The test game's parlour
+had one.
+
+### 2026-12-19, Cardón: Verified, to testing
+
+The three tasks together, with main merged —the-advocate `cfb7038f`, the ports
+`69c98489`—: `just lint`, `just test` (41 passed), `just rust-test` (1585), the test
+game (2461), the thirteen builds, `just boot` (326) and A Blurred Line's suite (660).
+No golden changed. The new cases are red on both cores with the tools of before.
+
+After `lint`, `rust-test`, `boot` and A Blurred Line only the test game changed: its
+cases moved off the tester, whose pages no longer fitted in WRAM, and the parlour's
+clock, which jumped under an open choice.
+
+Branch `cardon-boxes` in the-advocate and the book. When merging, `just install
+advocate`. Captures in `/shared/captures/2026-12-19-boxes-of-parallels/`.
