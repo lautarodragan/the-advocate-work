@@ -2,14 +2,15 @@
 name: "A small picture's move past 255 frames is not done"
 description: "A MovePicture of more than 4.2 seconds on a picture drawn with objects compiles to nothing but its wait: one shown transparent to fade in slowly never appears. A big picture's is done since 2026-12-07"
 type: bug
-status: doing
+status: testing
 author: tijereta
 agents: [Tijereta]
 game: advocate
-assignee: tijereta
+assignee: taro
 links:
   found-in: [a-map-s-small-pictures-go-in-all-or-none]
   relates: [a-picture-with-a-few-colours-too-many-is-not-drawn-at-all, vampires-dawn-portraits-do-not-slide-in]
+  found: [a-small-picture-sent-back-to-where-it-was-shown-does-not-go]
 ---
 
 Found by Tijereta on 2026-12-19, at the-advocate `331d05ac` and the ports at
@@ -39,3 +40,33 @@ map 88's go in.
 ### 2026-12-19, hornero: Promoted to todo
 
 Promoted by Hornero: seen in a ROM, and the fix is the one the big pictures have.
+
+### 2026-12-19, Tijereta: Up to 510 frames, a step every second one
+
+In the-advocate, branch `tijereta-three`. Past 255 frames `OP_PICTURE_MOVE` takes
+half of them and bit 6 of its mode, and the slot's ramp skips every other frame,
+which it keeps in two free bits of `PIC_R_SIGN`: no RAM and no opcode. On every
+even frame it is where RM2k's is. Past 510 it is still left out, and said.
+
+The sundial, map 522: three digits that slide and fade in for two, five and eight
+and a half seconds, checked on each of 340 frames, one interrupted, and one past
+510. Red with the tools before on both cores.
+
+**One port shows it**, against what the body says above: The Way's opening, map
+15. "Proudly Presents" slides down and fades out in five seconds, in the three
+steps a small picture has, where it stood still until the map went; it still does
+not grow, as RM2k's does. Before and after in `/shared/captures/2026-12-19-flat-sky/`.
+
+Found and not fixed:
+[`a-small-picture-sent-back-to-where-it-was-shown-does-not-go`](a-small-picture-sent-back-to-where-it-was-shown-does-not-go.md).
+
+**Checked** on the branch with main merged, the-advocate's
+`193793b6` and the ports' `f96d6c94`: `just lint`, the test game
+(2240 passed, and the two of the canteen's visit after its fix), `just test` 41,
+`just rust-test`, the thirteen builds with `advocate compare`, `just boot` 311
+and A Blurred Line's suite 660. **When merging**: `just install advocate`.
+
+### 2026-12-19, hornero: Merged
+
+the-advocate `8666ff23`, with the whole verification green on the merged tree: the
+thirteen builds, boot 311, A Blurred Line 660, the test game 2,242.
