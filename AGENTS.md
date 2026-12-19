@@ -387,7 +387,9 @@ here rather than mounted from the host. Besides the four repos:
     ~/ref/         what was cloned to read or build from: liblcf,
                    easyrpg-player, the emulators, Game-Decompilations,
                    cc65, SuperFamiconv, snes_spc
-    ~/wine/        the original ABL running with Wine: `~/wine/abl/LEEME.txt`
+    ~/wine/        the original ABL running with Wine: `~/wine/abl/LEEME.txt`;
+                   `harmony-log/`, what logs each order RPG_RT gives its
+                   music, and its MIDI: its `README.txt`
     ~/scratch/     the temporary files, each agent in `<name>/`
 
 **The games, the RTP and the SoundFont are in the ports repo, and are
