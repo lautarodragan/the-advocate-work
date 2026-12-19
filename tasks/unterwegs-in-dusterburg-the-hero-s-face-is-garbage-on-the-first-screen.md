@@ -3,10 +3,10 @@ name: "Unterwegs in Düsterburg: the hero's face is garbage on the first screen"
 description: "On map 41, behind the three questions, a square of the middle hero's hair is garbage until the picture is loaded again"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
+status: testing
 author: chaja
 agents: [Chajá, Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge]
 ---
@@ -41,3 +41,55 @@ New Game.
 
 Promoted by Hornero: seen, with the steps to see it again, and an engine's bug
 that any game could have. The cause is still to be found.
+
+### 2026-12-19, Tijereta: the cause: a word too many read back from VRAM
+
+It is the objects, as the draft says, and not for being three big pictures
+in a page: one is enough. `big_move_pictures` reads the map's small pictures
+back from VRAM to put them under a layer of 513 to 768 tiles, and the PPU
+gives the first word after a new address twice. Every other reader of the
+runtime throws it away; this one did not, since the day it was written
+(`e6e92872`), so what it moved landed a word late: each tile a row lower, and
+over it the last row of the tile before. In the capture above, the line of
+dashes every eight.
+
+**Seen in the test game as it was**: the case `small-over-big-768` has had it
+in its golden from its first day —the 2 a row low, a dash over it, black
+specks on its foot—. No new case was needed: the golden is made again, and the
+test now asks snes9x's VRAM that what moved is what the map has: 1,726 of the
+3,280 words were not.
+
+In the-advocate's branch `tijereta-uid`: the fix and the test, and the golden
+apart.
+
+### 2026-12-19, Tijereta: seen right in the game, and Desert Nightmare's cursor had it too
+
+Map 41 built with the tools of before and with these: the garbage is there and
+is not, in snes9x and in bsnes, four seconds into New Game.
+
+**The ports**: eight of the thirteen have a layer of 513 to 768 tiles that
+keeps the small pictures —A Blurred Line, Desert Nightmare, Dooms 2, Ib, Sunset
+Over Imdahl, The Longing Ribbon, Vampires Dawn and Zounds—. Seen in one, the
+likeliest: Desert Nightmare's town maps, whose cursor was a line low, with the
+golden born so; it is made again, 14 pixels. By their pages, Ib —its menu,
+`menu_01`, and its mirrors— shows small ones over big ones the most, and no
+golden of it changes, so either those are not of that size or their small
+pictures start in the first row, which moves nothing. ABL's suite has no golden
+that changes. The other five carry no such layer.
+
+Captures: `/shared/captures/2026-12-19-dusterburg-face-and-specks/`.
+
+### 2026-12-19, Tijereta: to testing: what was run
+
+On the-advocate's `5e5e560e`, with `main` at `4fd90771` merged, and the ports'
+branch with `main` at `9fba8733`: `just lint`; `just test`, 41; `just
+test-game`, 2,348 passed and 7 skipped; the thirteen builds; `just boot`, 326;
+ABL's suite, 660 and 2 skipped. `just rust-test` was not run: no Rust changed.
+Both bugs together take 45 bytes of `FAR3` and up to 6 of `FAR4`, and give 4
+back to bank 0.
+
+When merging: `just install advocate`, since the runtime changes. Branches
+`tijereta-uid` in the-advocate, the ports —a golden— and the book.
+
+Not covered: the same write from a band's picture with no box and from the
+game's own windows, which go through the same `hdma_on`; and the console.
