@@ -3,10 +3,10 @@ name: "A page that stops the animation does not stop a still character"
 description: "Whether a character that stands still steps in place is decided once, from the page it has as the map loads; a page that changes it later is not looked at. In The Frozen World time stops on map 9 and its people keep stepping"
 type: bug
 game: frozen-world
-status: queued
-assignee: hornero
+status: doing
+assignee: cardon
 author: taro
-agents: [Hornero]
+agents: [Hornero, Cardón]
 ---
 
 taro, 2026-12-18, in chat:

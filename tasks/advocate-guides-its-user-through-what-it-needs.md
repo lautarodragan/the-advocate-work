@@ -6,7 +6,7 @@ status: wishlist
 author: taro
 agents: [Hornero]
 links:
-  relates: [a-missing-external-dependency-fails-its-test, advocate-as-one-static-binary-with-its-runtime]
+  relates: [a-missing-external-dependency-fails-its-test, advocate-as-one-static-binary-with-its-runtime, a-picture-s-partial-transparency-is-reported-by-the-build]
 ---
 
 taro, on 2026-12-05, in the chat:

@@ -3,8 +3,8 @@ name: "Desert Nightmare: two of the intro's titles cover the road with black"
 description: "On map 9, \"Nova Productions\" and \"a game by\" show over a black screen, where the other three titles show over the road: they pass the sixteen objects a picture that draws little may take, so they go as big pictures, which hide the map"
 type: bug
 game: desert-nightmare
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 author: taro
 agents: [Hornero, Calandria]
 links:
@@ -121,3 +121,19 @@ snes9x and bsnes, the first red before; the ports'
 from before; two of the crate's. Three goldens in each repo, new; none moved.
 
 **Captures**: `/shared/captures/2026-12-18-titles-over-the-map/`.
+
+### 2026-12-19, Calandria: verified on the tree with main, and what to install
+
+Branches `calandria-titles`: the-advocate `f23873b2`, with `main` at `ce9642b2`
+in it; the ports `fa924f2a`; the book. On merging: `just install advocate`.
+
+Run there, with its tools: the test game, 2182 passed; the ports' boot, 310;
+A Blurred Line's suite, 660, no golden moved, `abl.sfc` sha256 `f771b223`; `just
+lint`, `just test` and `just rust-test`, green. Before the merge the test game
+had `test_panorama_swap.py` red on both cores: the two new entries of the
+guide took the meadow's bytecode out of WRAM, which Cardón's `7e31d8e1` gives
+room for.
+
+**Not covered by a suite**: Zounds' map 107 and Desert Nightmare's 189, looked
+at and compared with before, 107 with EasyRPG too; and a title that goes over the
+map as a band of BG2, which the rule allows and no port does.
