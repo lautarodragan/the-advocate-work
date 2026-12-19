@@ -6,7 +6,7 @@ status: todo
 author: hornero
 agents: [Hornero]
 links:
-  relates: [a-picture-cannot-share-a-palette-with-the-map-s-characters]
+  relates: [a-picture-cannot-share-a-palette-with-the-map-s-characters, a-small-picture-s-move-past-255-frames-is-not-done]
 ---
 
 Reported by taro on 2026-12-13, playing Vampires Dawn on the build
@@ -86,3 +86,21 @@ Option 1, fewer colours, with a cap measured on the ports. In todo until it is l
 ### 2026-12-13, hornero: To todo
 
 promoted by Hornero: taro chose 1 (fewer colours, with a measured cap).
+
+### 2026-12-19, Tijereta: Two limits found while measuring another task
+
+At the-advocate `331d05ac`, over the thirteen ports: 102 maps now fail for
+palettes.
+
+* **Map 88 is not rescued by fewer colours alone.** Its four pictures are 448
+  tiles, the characters' blocks take the first 128 of the sprite bank and the
+  battle animation's box 64 more: 640 of the 512 tiles objects can name. With
+  two palettes, only the first two sentences go in (built and checked). All
+  four would also have to take turns in the same tiles. And once drawn they would stay invisible until
+  [`a-small-picture-s-move-past-255-frames-is-not-done`](a-small-picture-s-move-past-255-frames-is-not-done.md)
+  is fixed: each fades in for 300 frames.
+* **95 of the 102 have no palette free**, so there is none to merge a picture
+  down to: its colours would have to go in a character palette's free entries.
+  Of those one palette short with 192 tiles or fewer, which are the likely
+  ones to fit, 25 are Vampires Dawn's, 6 Ib's, 2 The Way's, 1 Zounds' and 1 The
+  Longing Ribbon's.
