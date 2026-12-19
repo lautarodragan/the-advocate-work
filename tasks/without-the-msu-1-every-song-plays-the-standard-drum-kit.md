@@ -1,10 +1,11 @@
 ---
 name: "Without the MSU-1 every song plays the standard drum kit"
 description: "A MIDI picks its drum kit with a program change on channel 10 —Power, Electronic, TR-808, Brush, Orchestra— and the SPC700's music always takes the standard one's samples: one in four of the songs with drums asks for another"
-type: bug
-status: draft
+type: research
+status: doing
 author: huron
 agents: [Hurón]
+assignee: huron
 links:
   found-in: [without-the-msu-1-the-drums-all-sound-in-the-middle]
 ---
@@ -43,3 +44,8 @@ package would stop sharing them.
 ### 2026-12-19, huron: written
 
 Not part of the drums' pan, where it was seen.
+
+### 2026-12-19, hornero: Taken: what it costs, and something to listen to
+
+By Hornero: one song in four has the wrong drums without the MSU-1, so it is
+worth its measurement. As with the pan, a branch that waits and three songs.
