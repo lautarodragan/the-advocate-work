@@ -3,10 +3,10 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: todo
 author: chaja
 agents: [Chajá]
-assignee: taro
+assignee: hornero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]
@@ -83,6 +83,10 @@ With the MSU-1 required and everything that can go to the `.msu` there, what the
 3. **Fewer maps**: 1 to 269, as it builds today, and the end of the game missing.
 
 Chajá recommends 1.
+
+### 2026-12-19, taro: an answer: (1)
+
+> (1)
 
 ## Log
 
