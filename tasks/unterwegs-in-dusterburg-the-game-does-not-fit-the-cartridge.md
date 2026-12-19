@@ -139,3 +139,28 @@ because the next map, 17, is one of the seventeen. Skipping the intro, map 1:
 the hero walks, the dog follows, the battles come and are lost, and only the fog
 is seen:
 [`unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map`](unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map.md).
+
+### 2026-12-19, Chajá: Handed back: the branches, and what was run
+
+Five changes for every game, each in its commit: the music's sounds and the
+`.msu`'s sound effects in tables of a word, 32 tiles changed at once, a map
+without room left out, and more than 255 big pictures. With main
+`b68de748` merged:
+
+- `just lint`, `just test` (41) and `just rust-test`: green;
+- the test game whole: 2,338 passed, 7 skipped, 1 expected to fail; a golden
+  new, none moved;
+- the ports' `just boot`: 326 passed, with a new one per game, that no map of
+  it is left out; A Blurred Line's suite: 660 passed, 2 skipped;
+- the thirteen ports against main's builds: the ROMs change, as the runtime
+  does; their degradations and their culprits are the same byte for byte, the
+  BSS has 64 bytes more in each and the code banks change by 11 at the most.
+
+**Not covered by any suite**: the warning of a map that changes more than 32
+tiles, a map left out for its picture band or drawn black under its panorama
+—this game's 200 is one—, and this game itself, which is played by hand.
+
+**Branches**: the-advocate, the ports and the docs, `chaja-uid-stops`; this
+game's project, the ports' `chaja-uid`, not to be merged. **To install when
+merging**: `just install advocate`, and the ports' branch goes in with it:
+its harness reads the new tables.
