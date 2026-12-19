@@ -2,10 +2,11 @@
 name: "Without the MSU-1, a song the map and the battle share starts over"
 description: "A battle whose song is the one the map plays goes on with it in RM2k, and here with the MSU-1; on the SPC700 the battle's package is uploaded in silence, so the song starts over on the way in and on the way back"
 type: bug
-status: todo
+status: queued
 author: calandria
 game: test-game
 agents: [Hurón]
+assignee: hornero
 links:
   found-in: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
 ---
@@ -97,3 +98,8 @@ lose nothing: the song starts over there, as it does now in all. And
 `song_playing` says no to a song fading out, which RM2k starts over too.
 
 Left for whoever does it: it is mechanical, and there is nothing to ask taro.
+
+### 2026-12-19, hornero: Queued: the fix
+
+The research left nothing to ask: the effects fit, and the fix is tried and
+described above. It waits for the same merge.

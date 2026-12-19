@@ -2,8 +2,9 @@
 name: "Without the MSU-1 a MIDI's balance follows a recording's curve"
 description: "RPG_RT plays a MIDI's balance by moving every channel's pan, and the SPC700 scales the two sides with easyrpg-player's curve for a recording: at 40, the far side drops 6 dB instead of some 4.4, and at 100 it is still 30 dB down instead of off"
 type: bug
-status: draft
+status: queued
 author: huron
+assignee: hornero
 links:
   found-in: [with-the-msu-1-a-song-s-balance-is-ignored]
 ---
@@ -40,3 +41,8 @@ Nobody has noticed it by ear.
 ### 2026-12-19, huron: written
 
 Not fixed with the MSU-1's: it is the SPC700's, and what is heard is little.
+
+### 2026-12-19, hornero: Promoted, and queued
+
+Promoted by Hornero: measured in RPG_RT itself, and it is one table. It waits for
+the merge it was found in.
