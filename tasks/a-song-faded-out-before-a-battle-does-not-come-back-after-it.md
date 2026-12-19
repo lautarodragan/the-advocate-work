@@ -2,10 +2,10 @@
 name: "A song faded out before a battle does not come back after it"
 description: "RM2k keeps the name of a song a FadeOutBGM cut, and the way back from a battle plays it again from the start; the ROM notes silence and the map stays silent, and so does the inn"
 type: bug
-status: doing
+status: testing
 author: calandria
 game: test-game
-assignee: huron
+assignee: taro
 agents: [Hurón]
 links:
   found-in: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
@@ -104,3 +104,13 @@ snes9x: the fade on tick 9423, silence from 9542, and after the battle
 `Caught_a_Lite_Sneeze_4_MS` starts again on 9753, with the tracks and without
 them; with the tools of before nothing did. Before and after, in
 `/shared/audio/2026-12-19-a-song-that-faded-out/`.
+
+### 2026-12-19, Hurón: to testing
+
+On the merged tree, the-advocate at main `4dd5b901` and the ports at `6d930cd5`:
+`just lint`, `just test` (41), `just rust-test` (1584), `just test-game` (2423
+passed, 7 skipped, 1 xfailed), the thirteen builds with `TRACKS=1`, `just boot`
+(326) and ABL's suite (660 passed, 2 skipped), with no golden changed.
+`advocate compare` says nothing here: the runtime changes in every cartridge.
+
+**To install when merging**: `advocate`. Saves of before do not load.

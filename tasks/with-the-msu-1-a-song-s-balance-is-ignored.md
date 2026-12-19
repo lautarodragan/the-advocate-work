@@ -2,10 +2,10 @@
 name: "With the MSU-1 a song's balance is ignored"
 description: "A PlayBGM's balance moves the song to a side on the SPC700, but the MSU-1 has one volume for both and its track always plays centred: LISA's TV, Vampires Dawn's MW-Battle, and a song each of A Blurred Line and The Way"
 type: bug
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Hurón]
-assignee: huron
+assignee: taro
 links:
   relates: [a-recording-s-msu-1-track-plays-at-tempo-100]
   found: [lisa-s-tv-stays-on-the-left-in-its-own-room, without-the-msu-1-a-midi-s-balance-follows-a-recording-s-curve]
@@ -112,3 +112,13 @@ other two tasks in it.
 cores: which track starts, with each turned into a tone; after a battle and a
 load; and the two sides of what is heard, with the MSU-1 —red before— and
 without it, which was right.
+
+### 2026-12-19, Hurón: to testing
+
+On the merged tree, the-advocate at main `4dd5b901` and the ports at `6d930cd5`:
+`just lint`, `just test` (41), `just rust-test` (1584), `just test-game` (2423
+passed, 7 skipped, 1 xfailed), the thirteen builds with `TRACKS=1`, `just boot`
+(326) and ABL's suite (660 passed, 2 skipped), with no golden changed.
+`advocate compare` says nothing here: the runtime changes in every cartridge.
+
+**To install when merging**: `advocate`. Saves of before do not load.

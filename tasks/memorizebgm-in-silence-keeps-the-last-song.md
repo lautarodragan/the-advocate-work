@@ -2,10 +2,10 @@
 name: "MemorizeBGM in silence keeps the last song that played"
 description: "MemorizeBGM reads song_current, which a stopped song leaves behind: memorized after a battle on a silent map, PlayMemorizedBGM puts the battle's song on, where RM2k memorizes (OFF) and goes silent"
 type: bug
-status: doing
+status: testing
 author: calandria
 game: test-game
-assignee: huron
+assignee: taro
 agents: [Hurón]
 links:
   found-in: [with-the-msu-1-the-battle-s-song-goes-on-over-a-silent-map]
@@ -73,3 +73,13 @@ nothing memorized anywhere in its game. Run in snes9x: the rest of the page
 runs before the hero leaves, so what goes silent now is map 1's song during the
 24 ticks of the way out, and map 45's `STAIRWAY` starts as before. Whether
 RPG_RT runs that command before or after the arrival was not measured.
+
+### 2026-12-19, Hurón: to testing
+
+On the merged tree, the-advocate at main `4dd5b901` and the ports at `6d930cd5`:
+`just lint`, `just test` (41), `just rust-test` (1584), `just test-game` (2423
+passed, 7 skipped, 1 xfailed), the thirteen builds with `TRACKS=1`, `just boot`
+(326) and ABL's suite (660 passed, 2 skipped), with no golden changed.
+`advocate compare` says nothing here: the runtime changes in every cartridge.
+
+**To install when merging**: `advocate`. Saves of before do not load.
