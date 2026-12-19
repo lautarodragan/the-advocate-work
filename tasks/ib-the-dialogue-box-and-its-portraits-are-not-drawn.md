@@ -50,3 +50,12 @@ converter's log is `build/release/converter.log`.
 ### 2026-12-15, hornero: Left as a draft
 
 Left as a draft by Hornero: big work that only pays if Ib is ported (a name entry screen, or pictures drawn over a transparent window); it waits for taro's decision to port it.
+
+### 2026-12-19, Calandria: The frame is the window; the portraits wait
+
+Its frame and its fill are the message window since
+[`a-message-s-pictures-drawn-over-the-map`](a-message-s-pictures-drawn-over-the-map.md)
+(the-advocate, branch `calandria-frame`), found by the converter in every
+game. The portraits stay pictures, on the maps with room for them
+—maps 9, 85 and 90 are new, with what the frame left—, until that task's
+second half makes them faces.

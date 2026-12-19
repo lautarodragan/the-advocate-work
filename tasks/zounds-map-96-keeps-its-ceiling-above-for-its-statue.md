@@ -59,3 +59,14 @@ the draft's first way, the generic one —a branch on a variable that only
 holds an event's own coordinate (`ControlVariables` operand 6) runs its
 route only from the cells it names—: it changes what is seen towards RM2k.
 The second way, a project's word, would be a question for taro.
+
+### 2026-12-19, Calandria: The sign has its board, and covers it
+
+The sign's message is in its own frame since
+[`a-message-s-pictures-drawn-over-the-map`](a-message-s-pictures-drawn-over-the-map.md)
+(the-advocate, branch `calandria-frame`), and the board covers the ceiling on
+those lines, as in the original: looked at on map 96 in snes9x. What is
+left of it on this map is event 82's message, when the ingots are found,
+which is without a background too, over a picture that is not drawn there:
+not looked at. Whether that is worth following the variables is for whoever
+takes it.

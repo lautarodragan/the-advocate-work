@@ -441,3 +441,144 @@ To todo, not launched.
 taro's option 1, in two hand-backs: the frame as the window, merged and looked
 at, and then the portraits as faces. Tijereta's measurement of today adds a
 reason: 82 of Ib's maps lose their pictures for these portraits alone.
+
+### 2026-12-19, Calandria: The frame is the message window: the rule, and where it ended up
+
+In `the-advocate`, branch `calandria-frame`: the code in `9a78ac18`, its
+goldens in `66deaca9`.
+
+**The rule** is Cardón's, ported to `message_frames.rs` in rm2k-snes-convert,
+with three differences, each from looking at what it took:
+
+* it asks **at the message and not at the `ShowPicture`**: Zounds shows the
+  box of its pick-axe (common event 21) and makes the window transparent
+  after, and so it finds that one too;
+* a picture that **slides** into its place is left alone, and said: Sunset's
+  `Meny` and `UpsideDownTextBox`, which look like frames and come in from
+  past the edge;
+* only the `ShowPicture`s that a transparent message follows are the
+  window's. The same picture shown under an opaque one stays a picture
+  (Zounds' common event 40).
+
+It walks each call once per state of the window and the pictures: without
+that, Vampires Dawn's common events, which call each other, never ended.
+
+**What it writes** is a dump of the cartridge's own, as `[debug] start`'s:
+the `ShowPicture` as a `ChangeSystemGraphics` named `@frame-…`, the
+`ErasePicture` as the bare prefix, a fade as the `Wait` it made. So no stage
+but the converter's first step knows there was a picture.
+
+**In the runtime** the frame is a state apart from the System, and the box
+that opens decides which window it shows. So the erase uploads nothing, and
+the switch back waits for the next box that is not in the frame, as Cardón's
+log proposed. It also goes up over a big picture, where a
+`ChangeSystemGraphics` still waits for the picture to go.
+
+**For the faces**, what is there: the text already makes room for a blank
+face (`MSG_FACE_SIDE`) and Ib's box starts where the face's cells end, x 64.
+
+The way to turn it off costs a key and six lines: `[graphics]
+not_message_frames = ["name"]`, by picture and not for the whole game.
+
+### 2026-12-19, Calandria: What the rule takes in each game, looked at
+
+Beside the original in EasyRPG Player, left; the port before, middle; the
+port now, right. Also in `/shared/captures/2026-12-19-message-frames/`.
+
+Ib, maps 38, 41, 90 and 41's choice. The portrait is a picture still, and
+shows where the map has room for it:
+
+![Ib's dialogue on four scenes](images/a-message-s-pictures-drawn-over-the-map/ib-original-before-after.png)
+
+Zounds, maps 34 and 96:
+
+![Zounds' signs](images/a-message-s-pictures-drawn-over-the-map/zounds-signs-original-before-after.png)
+
+and its pick-axe's box, common event 21, before and now:
+
+![Zounds' pick-axe](images/a-message-s-pictures-drawn-over-the-map/zounds-pick-axe-before-after.png)
+
+| game | is the window | looks like it and stays a picture |
+|---|---|---|
+| Ib | `waku` (85 maps), `waku2` (14) | `waku3`, half as wide, 36 % (map 104); the 46 `icon_*`, 19 % |
+| Zounds | `sign` (12 maps), `zounds_dialogue_4` in common event 21 | `zounds_dialogue_2`, not at its size (map 96); `zounds_dialogue_4` in common event 40, under an opaque window |
+| Sunset over Imdahl | — | `meny` (10 maps) and `upsidedowntextbox` (12), which slide in: they are drawn as objects there already. `Credits2` is not even near |
+| Vampires Dawn, The Way | — | captions and effects, 8 % at most |
+| the other nine, Desert Nightmare among them | — | — |
+
+And the rule alone, on dumps of games that are not ports: Unterwegs in
+Düsterburg's five pairs, Alter Aila's two, and Desert Nightmare's as the
+game has it, 158 maps. Nothing that is not a message's frame.
+
+#### What each game gains and loses
+
+* **Ib**: the dialogue's frame on every map that has one. 69 maps had
+  pictures of theirs left out and 66 do: portraits show now on 9, 85 and 90
+  too. The frames lose six of their twenty colours with the text's, 30
+  pixels in all. One bank less of 45.
+* **Zounds**: its signs' board, on nine maps where it was not drawn. On
+  the other three, 19, 108 and 135, it was: it faded in by steps and had
+  its texture in fifteen colours, which is lost; and the map's layer above
+  cut it on the lines of its text, which is gone. And the cave's tiles that went black beside
+  the words of maps 86 and 96 are under it. The parchment is one flat
+  colour, and opaque. One bank less of 50, and **bank $C1 has 9 bytes
+  left**, of 25: the frame's code is in FAR4 for that.
+* **The other eleven cartridges are byte for byte the same**, `advocate
+  compare`.
+
+#### What the second half finds
+
+* The converter already walks each message with the pictures up at it: the
+  portraits are `Seen::small`, with the maps. What it lacks is to tell a
+  portrait from a caption.
+* The text's room for a face and the frame's place are right in Ib: the box
+  starts at x 64, where the face's six cells end.
+* **A face drawn beside a frame, where the map shows, would bring back
+  Zounds' bands**: its palette 1 is the map's too on those lines. Ib's
+  portrait is opaque and covers the map beside its box but for its edges;
+  `frame_mask` leaves the mask edge to edge when a face is drawn.
+* A face's transparent pixels take the System's background and not the
+  frame's: `faces.rs`.
+
+### 2026-12-19, Calandria: What was run, and what nothing looks at
+
+One of the three maps of Zounds where the sign was drawn already, 108, the
+original left, before, and now:
+
+![The tavern's sign](images/a-message-s-pictures-drawn-over-the-map/zounds-sign-of-map-108-original-before-after.png)
+
+On `calandria-frame` with main at `193793b6` merged:
+
+* the test game whole, 2,237 passed, with `test_message_frames.py` new: on
+  map 510, common events 570 and 571, variable 3020. Red with the tools
+  before in eight of its nine;
+* `just lint`; `just rust-test`, where the only red was this change's own
+  test of the cut, which asked for what an odd cut cannot give: `f8e0d688`;
+* the thirteen builds against main's: eleven equal but for the id, Ib and
+  Zounds different;
+* `just boot`, 311 passed, and the three of `tests/test_message_frames.py`,
+  new in the ports, once their goldens were in;
+* A Blurred Line's suite, 660 passed;
+* Ib's map 1, whose portraits are faces by hand: the same pixels before and
+  now, three boxes in snes9x.
+
+Then main moved again —flat skies, party medicines, long picture moves—, and
+its merge found a bug of this change: the dump with the frames links each
+map, and was not made again when the game gained one, so the test game's
+build stopped at map 520. Fixed, with its test, in `22b60967`. On that
+commit: the test game whole again, 2,253 passed; `just lint`; `just
+rust-test`, 1,574; and Ib and Zounds built, with the ports' 87 tests of the
+two. Zounds is left with 8 bytes in bank $C0 and 9 in $C1. The other eleven
+games and A Blurred Line's suite did not run on it.
+
+**What nothing looks at**:
+
+* a frame that opens over a big picture **with a texture**, one that zooms:
+  its window waits for the picture to go, as a System's does;
+* a frame with a face that is not blank, in any game: there is none;
+* a message at another position while a frame is up, which is bare as before
+  —by the code, with no case—;
+* a frame's box and a `ShowWindow` at once: the windows take the System's
+  tiles when they open, and one open under a frame's box comes back in the
+  frame's;
+* the two surveyed games in a cartridge, and all of it on the console.
