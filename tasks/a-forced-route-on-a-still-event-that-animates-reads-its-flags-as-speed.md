@@ -2,8 +2,9 @@
 name: "A forced route on a still event that animates reads its flags as speed"
 description: "The runtime takes a forced route's speed from +13 of the event's row, which on a still event that animates also carries bit 7 —and bit 6 since 2026-10-15—"
 type: bug
-status: wishlist
+status: done
 author: calandria
+agents: [Cardón]
 ---
 
 Seen by Calandria on 2026-10-15, reading the runtime for
@@ -35,3 +36,9 @@ page's speed, without bits 6 and 7, with a test-game case —a still event
 with continuous animation moved only by a common event— red before the
 fix. **First step**: the case, and `git blame` of the flag bits of +13 to
 see which other readers of +13 mask them.
+
+## Log
+
+### 2026-12-19, Cardón: Fixed along the way
+
+Fixed with [`a-page-that-stops-the-animation-does-not-stop-a-still-character`](a-page-that-stops-the-animation-does-not-stop-a-still-character.md), which made it reachable: a character that steps in place and that a route also moves now has bit 7 until the route takes it. `route_for_event` masks the byte, and takes the bit off the row. The test game's parade has one, *Drilled*, whose steps during its route are looked at. A route from a common event goes through the same routine, and has no case of its own.

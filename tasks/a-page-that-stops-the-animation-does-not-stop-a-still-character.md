@@ -3,8 +3,8 @@ name: "A page that stops the animation does not stop a still character"
 description: "Whether a character that stands still steps in place is decided once, from the page it has as the map loads; a page that changes it later is not looked at. In The Frozen World time stops on map 9 and its people keep stepping"
 type: bug
 game: frozen-world
-status: doing
-assignee: cardon
+status: testing
+assignee: taro
 author: taro
 agents: [Hornero, Cardón]
 ---
@@ -87,3 +87,94 @@ behind, as with the two that stand. Where to look first, not run: a walker's
 slot keeps its own "continuous" flag, bit 4 of `route_ev + 18`, which
 `animate_ev_route` in `runtime/walking_events.s` reads to keep counting while
 it stands. A page without a route may leave it as the last one had it.
+
+### 2026-12-19, Cardón: It follows the page, both ways
+
+**Both causes, seen on map 9 on snes9x and bsnes, equal to the pixel**, with
+the-advocate `ce9642b2`: every event's pose each 12 ticks, and then one bit
+cleared in RAM at a time, 20 ticks after the switch.
+
+| what was cleared | 1 and 2 | 3, 4 and 5 |
+|---|---|---|
+| nothing | step | step |
+| bit 7 of their rows' +13 | stand | step |
+| bit 4 of their slots' `route_ev + 18` | step | stand |
+
+So the two suspicions were right: the two that stood have the converter's bit,
+which the runtime never wrote; the three that walked have no route left, as
+taro saw, and keep their slot with the old page's "continuous".
+
+**What changed**
+
+* A page with no route of its own says whether it steps in place in bit 4 of
+  its +13, where one with a route already did. It was free there: no byte more.
+* `row_steps` (`event_pages.s`) writes the row's bit from each new page, and
+  `page_pose_into_slot` the slot's. Either the slot or the row steps it, never
+  both; a slot that is given up hands it back to the row.
+* Who stops by its row goes to its page's column at once, the middle one or its
+  own if its graphic is fixed. RM2k finishes the step first; it is written in
+  the book's page on the phase. If the upload queue is full it is asked for
+  again on the next frame.
+* **The other way round too**: one that stands and only a later page starts has
+  its slot and its poses from the beginning. It was cheap, so it went in: see
+  the numbers below.
+* **Twins**: one that a page starts or stops has a slot of its own, and the
+  rest go on sharing theirs. On the thirteen ports no map had to give up an
+  animation for it.
+* **And one that was not asked for and is the same rule**: a character that
+  steps in place and that some route also moves stood still for good, before the
+  route and after it. They are some 180 in the ports. They already had their
+  slot and their twelve poses.
+
+![The Bazaar 60, 76 and 92 ticks after the switch, before](images/a-page-that-stops-the-animation-does-not-stop-a-still-character/map-9-before.png)
+
+![And after](images/a-page-that-stops-the-animation-does-not-stop-a-still-character/map-9-after.png)
+
+### 2026-12-19, Cardón: The numbers, and to testing
+
+**The numbers**, against main at the-advocate `d9ce0f58` and the ports
+`a064de12`. The thirteen cartridges link, and all thirteen change: the runtime
+does, and every page that steps in place carries its bit.
+
+* Code: 87 bytes of bank 0 and 109 of `FAR4`, in every cartridge; nothing in
+  bank 1, which is the tightest one of most.
+* Data: no free bank or half is lost. The gaps lose 4 KB in Ib, 1.5 in A Blurred
+  Line, 1.3 in Dooms 2 and under 1 in the rest, nearly all of it the poses of who
+  starts to step. Vampires Dawn, which has no free bank, loses 27 bytes.
+* VRAM: no map gives up an animation. The palettes of a few maps are shared out
+  otherwise, because the new poses weigh in: El Dorado's 2 and 4, Vampires Dawn's
+  222 and 224, a few colours either way. El Dorado's 2 no longer has events waiting
+  for a slot, Ib's 133 no longer lends the timer its colours, and Vampires Dawn's 401
+  would lend the rain two.
+* Frames for 600 ticks, on the maps with the most characters that now step: The
+  Longing Ribbon's 77, 87 rows and 8 stepping where 1 did, 603 against 601. The
+  same 600 in Ib's 33, El Dorado's 2 and 5 and Vampires Dawn's 230 and 279, with
+  up to 11. The work is done only on the tick a column changes.
+
+**Run, on the branch with main merged** (the-advocate `a909f0fc`, the ports
+`c11f4fda`): the whole test game, 2202 passed; `just lint`; the ports' boot, 311;
+A Blurred Line's suite, whole and green; `just rust-test`, before that merge. After
+the last merge, `2b84a805`, only the tests it and this touch.
+
+**In the test game**: the parade, 470, and the drill, 471. All eight seen red with
+the tools of before, and each of the three guards —the full queue, the slot given up,
+the slot that steps alone— seen red without it.
+
+**Five goldens change** in the ports, all looked at: The Frozen World's stopped
+bazaar, whose walkers stand, and four of characters a route also moves. Side by side
+in `/shared/captures/2026-12-19-stepping-by-the-page/`, with map 9 and the maps
+whose palettes moved.
+
+**What no test covers**: a map with a cache of slots where one starts or stops,
+looked at once by hand, in RAM, on both cores —El Dorado's 2, whose events 3, 17 and
+24 stop on their fixed columns and 4 starts, and back—; one that faces the hero, talking, when its page stops it; and the original was not run
+beside it: what RM2k does is read from easyrpg-player.
+
+Opened on the way:
+[`a-forced-route-goes-at-the-first-page-s-speed`](a-forced-route-goes-at-the-first-page-s-speed.md).
+
+To install when merging: `advocate`.
+
+### 2026-12-19, Cardón: What to look at
+
+To see: in The Frozen World, wait on the Bazaar, map 9, for the flash: its five people should stand still until it goes black.
