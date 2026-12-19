@@ -124,3 +124,7 @@ the-advocate `ad296d4a`. On the merged tree: lint, `just test`
 By `advocate compare` twelve cartridges are the same byte for byte; Desert
 Nightmare changes, with 32 free data banks. Its two less used bodies, of 17
 and 3 maps, are still run by no test.
+
+### 2026-12-18, hornero: Delivered
+
+In `/shared/builds/` since 2026-12-18, the thirteen games, the-advocate `b0341441` and the ports `b86b2001`; every ROM and `.msu` compared with the build byte for byte.
