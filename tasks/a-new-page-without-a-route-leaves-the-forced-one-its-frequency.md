@@ -2,10 +2,10 @@
 name: "A new page without a route of its own does not give a forced one its frequency"
 description: "When an event walking a forced route gets a page that does not walk by itself, RM2k sets the page's frequency, facing lock and layer at once; the console sets only the speed and the animation"
 type: bug
-status: queued
+status: doing
 author: cardon
 agents: [Cardón]
-assignee: hornero
+assignee: cardon
 links:
   found-in: [a-forced-route-is-lost-when-a-page-with-its-own-route-comes]
 ---

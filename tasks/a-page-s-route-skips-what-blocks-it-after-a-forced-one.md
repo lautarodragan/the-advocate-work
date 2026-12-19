@@ -2,10 +2,10 @@
 name: "A page's route skips what blocks it after a forced one"
 description: "A page's own route that retries a blocked step goes on to the next command instead once a forced route has run on its event"
 type: bug
-status: queued
+status: doing
 author: cardon
 agents: [Cardón]
-assignee: hornero
+assignee: cardon
 links:
   found-in: [a-forced-route-is-lost-when-a-page-with-its-own-route-comes]
 ---
