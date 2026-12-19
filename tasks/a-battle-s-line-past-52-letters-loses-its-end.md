@@ -2,9 +2,9 @@
 name: "A battle's line past 52 letters loses its end"
 description: "The text layer's record of a row holds 52 letters of one run; with a narrow font a troop page's line fits in pixels with more, and the letters past the 52nd are not drawn. No line of a port is that long today"
 type: bug
-status: draft
+status: todo
 author: calandria
-agents: [Calandria]
+agents: [Calandria, Hornero]
 links:
   found-in: [unterwegs-in-dusterburg-change-face-graphic-in-troop-pages]
 ---
@@ -29,3 +29,9 @@ face set. In the ports built that day no line of a troop's page is that long
 —A Blurred Line, The Book of Three, The Way, Dooms 2, Vampires Dawn and
 Zounds, read off each cartridge's `messages_troop`—; a variable's value or
 a name written as the box opens could take one there.
+
+## Log
+
+### 2026-12-18, hornero: To do, low priority
+
+Promoted by Hornero: a bug with its file and how to reproduce it. Low priority: no line of a port is that long today.
