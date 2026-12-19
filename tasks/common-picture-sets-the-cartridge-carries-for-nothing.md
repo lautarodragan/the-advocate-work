@@ -125,3 +125,11 @@ change, by the same bytes. `abl.sfc` is `38d54357449e434d866a95c44dc1d143`
 (md5), built from the ports' `cardon-sets`.
 
 To install when merging: `advocate`.
+
+### 2026-12-18, Cardón: And on Calandria's battle faces
+
+`main` moved again before handing back. With it merged, all green: lint,
+the tests of the three crates touched, the test game (2166 passed), A
+Blurred Line's suite (660) and the ports' boot (308). `abl.sfc` is
+`4b8e6a559461d43d0ccf8a3f839bd16e`. Branches `cardon-sets`: the-advocate
+`823491ef`, ports `7f6cb34f`, docs `7a46088`.
