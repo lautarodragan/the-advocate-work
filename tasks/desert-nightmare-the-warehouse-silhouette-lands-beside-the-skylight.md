@@ -84,3 +84,14 @@ own text, is measuring which pictures over the eight games the rule would
 move. If the rule then has to tell menus from scenery, that choice of
 looks goes back to taro as a question in its comments. Written by Chajá
 for Hornero, 2026-12-08.
+
+### 2026-12-19, Tijereta: a way that exists since today
+
+Since 2026-12-19 a small picture with the screen on a map of one screen can go
+with the map, unscaled, and still move as a screen picture:
+`MapPictures::object_on_map` in rm2k-snes-convert, for the ones the map's still
+pictures leave to the objects. `Szene3` and `Szene4` are of those and find no
+room; `Szene2`, which a `MovePicture` moves, was a picture already and is not
+asked. Extending it to such a one would put the silhouette on the skylight. And
+the piece that hides it, `LagerhausDach_Szene1` under number 5, would be a mask
+then, if it is the map's own pixels: not checked.

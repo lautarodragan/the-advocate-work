@@ -3,8 +3,8 @@ name: "Desert Nightmare: the shadow at the warehouse's window does not walk"
 description: "On map 21 a person's shadow should walk past the window, behind the wall; on the console it shows over the wall, jumps to the middle of the window, and stays there until the scene ends"
 type: bug
 game: desert-nightmare
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 author: taro
 agents: [Hornero, Tijereta]
 links:
@@ -114,3 +114,66 @@ that draws still pictures into the map takes them, and then draws neither.
 So taro's second guess was close: it is the baking, though of the pictures that
 stay still and not of the first one shown. A scene's small pictures could be
 shown as objects, as `Szene2` is, instead of lost.
+
+### 2026-12-19, Tijereta: the shadow walks, behind a mask
+
+![Above, the game's own RPG_RT under Wine; in the middle, the console before; below, now](images/desert-nightmare-the-shadow-at-the-warehouse-window-does-not-walk/original-before-after.png)
+
+**Why each piece was lost** is as the entry above read it, run and confirmed:
+the rule of the pictures drawn into the map took `Szene1` and `Szene3` and drew
+neither. Both are small by what they draw, and go as objects now
+—[`of-several-pictures-under-one-number-the-map-keeps-one-and-loses-the-rest`](of-several-pictures-under-one-number-the-map-keeps-one-and-loses-the-rest.md)—;
+and the moves move
+—[`a-movepicture-does-not-move-a-picture-fixed-to-the-map`](a-movepicture-does-not-move-a-picture-fixed-to-the-map.md)—.
+
+**The mask.** `Szene1`'s pixels are the room's own panorama, to one step of 255:
+3,205 of them, measured. So the wall does not have to be drawn: it only has to
+hide. It goes as objects at **priority 0, behind the map's BG1, and before the
+shadow in OAM**. Between objects the PPU keeps the first in OAM, whatever their
+priorities, and only then holds it against the layers: where the wall covers the
+shadow it keeps the wall, finds the map in front, and draws the map, with its
+light. Exact to the pixel.
+
+The ways there were, on this scene:
+
+| way | to the pixel | costs | falls short |
+|---|---|---|---|
+| **objects behind the map** | yes | the wall's tiles, 64 to 128 here; no cycles | only where the picture is the map's own pixels, in BG1 |
+| cut the shadow for each place | yes | a tile for each place it is half hidden, 11 here, and a runtime that picks them | grows with the walk; a place by a variable is not known |
+| the map's cells in front | no | nothing | the glass is off the grid by up to 7 pixels |
+| the console's window | yes | two registers a line | cuts every object on those lines, the hero too |
+| the wall as objects in front | yes | the same tiles | a lighter patch on the wall: the light is in the map. Where the picture is not the map's pixels, this is what is done |
+
+**No knob and no command**: the converter holds every opaque small picture that
+stays still against the map under it, in every game. `alike` in Wally's
+`map_pictures.rs`, `PIC_MASK` in `runtime/picture_far.s`.
+
+**How often**: an opaque picture that stays over a lower number that moves, page
+by page over the thirteen ports: Desert Nightmare on 21, 28, 82, 95 and the game
+over's text, El Dorado's credits, and no other. Of those only 21's is the map's
+own pixels and small. Two more pictures that hide only the hero came out masks:
+Desert Nightmare's 121 and Sunset's 51.
+
+**Tests**: the port's scene, tick by tick
+(`test_desert_nightmare_shadow_at_the_window.py`), and the test game's
+`test_mask.py` on both cores. Captures in
+`/shared/captures/2026-12-19-shadow-at-the-window/`.
+
+### 2026-12-19, Tijereta: to testing, the three
+
+Branches `tijereta-shadow` in the-advocate, the ports and the docs, with `main`
+merged —the-advocate `ce9642b2`—. To install when merging: `just install
+advocate`.
+
+Run on the merged tree, once each: the test game, 2,182 passed on both cores,
+and its lint; the ports' boot, 309, one of them apart with the audited bsnes;
+A Blurred Line's suite, 660. New goldens, four, the test game's: none of the old
+ones moved, in any suite.
+
+**What taro can look at**: the warehouse of Desert Nightmare, map 21, from the
+message on; the flag on Sunset's wall, maps 30 and 65; the credits' "End".
+
+**Not covered**: a picture that goes with the map moved by variables, on the
+console; a mask over the hero; and the maps of the two ports that were looked at
+only in a capture —121, 171 and Sunset's 51—. The game over's text and the big
+pictures are as they were.
