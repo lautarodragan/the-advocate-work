@@ -2,9 +2,9 @@
 name: "A page's own route comes back at the page's speed after a forced one"
 description: "When a forced move route that changed an event's speed ends, the event goes back to walking its page's route at the page's speed; RM2k restores the frequency and not the speed"
 type: bug
-status: doing
+status: testing
 author: cardon
-assignee: cardon
+assignee: taro
 agents: [Cardón]
 links:
   found-in: [a-forced-route-goes-at-the-first-page-s-speed]
@@ -35,3 +35,37 @@ Which port's scene does this is not measured.
 Promoted by Hornero: reproduced, its lines are named, and RM2k's rule is read in
 EasyRPG's source. It waits for the merge it was found in, which touches the same
 files.
+
+### 2026-12-19, Cardón: the page's walk keeps the route's speed
+
+The-advocate, `cardon-pages`: the runtime's and the test's commits after
+`cc0a9837`.
+
+`resume_page` gives back the frequency and not the speed. The speed is the
+slot's, which a new page writes by itself since this morning, so nothing else
+brings it back: who takes a fresh slot for its page gets it from `take_slot`. A
+walker that loses its slot loses the route's speed with it, which RM2k keeps: it
+is in the book, with the rest of what a walker's slot does not model.
+
+**The test game**: the detour's Sprinter, in `test_forced_route_kept.py`, red
+with the tools of before on both cores: 32 ticks a cell, and 8 in RM2k.
+
+**The ports' scenes**, by reading `data/`, routes that leave another speed on who
+walks by its page: Sunset over Imdahl's cats (47), what is touched on 63 and
+the ravens on 4 and 56; A Blurred Line's 287, Desert Nightmare's 48 and 182,
+Ib's 93 and 136, and Vampires Dawn's cut heads (219, 222, 234, 235, 242,
+246), whose next page brings its own. Sunset's 47 played with both ROMs: the cat
+the hero touches runs off at 6, and afterwards wanders at 6 and not at 4, the
+only thing that changes. The others were not played.
+
+### 2026-12-19, Cardón: verified on the merged tree
+
+With main `8666ff23` merged into `cardon-pages` (`9b094cf1`): `just lint` and
+`just test`, green; `just test-game`, 2270 passed, 7 skipped, 1 xfailed; the
+thirteen ports built, `just boot` 311 passed, and A Blurred Line's suite, 660
+passed and 2 skipped. No golden changed.
+
+The three tasks together give bank 0 106 bytes and take 243 of `FAR4`, and bank
+1 nothing, the same in every port.
+
+**To install when merging**: `just install advocate`.
