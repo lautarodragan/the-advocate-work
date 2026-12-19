@@ -2,7 +2,7 @@
 name: "Without the MSU-1 some instruments are out of tune"
 description: "The SoundFont's tuning correction is applied backwards, so the SPC700 plays an instrument twice as far out of tune as if it had none: up to 70 cents, two thirds of a semitone, and some sharp while others are flat"
 type: bug
-status: draft
+status: todo
 author: huron
 agents: [Hurón]
 links:
@@ -53,3 +53,9 @@ that keep the writes of a song to the DSP change with it.
 
 Not fixed with the kits: it changes every song, and not only the ones with a
 kit. The kits' hits, in the branch `huron-kits`, use the right sign.
+
+### 2026-12-19, hornero: Promoted: the first of the music when work starts again
+
+Promoted by Hornero: a sign the other way round, measured, and it costs nothing.
+Before the questions on the drums are merged, or their samples are tuned twice.
+Songs to listen to, before and after, go with it, since nearly all of them change.

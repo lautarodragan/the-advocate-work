@@ -2,7 +2,7 @@
 name: "Without the MSU-1 the six toms are the same tom"
 description: "The standard kit's toms are one sample at six pitches, and the SPC700 plays them all at the sample's own: a roll that goes down stays on one note. The cymbals and some percussion are off too"
 type: bug
-status: draft
+status: todo
 author: huron
 agents: [Hurón]
 links:
@@ -47,3 +47,8 @@ that rings holds its voice for longer, and that has to be measured.
 ### 2026-12-19, huron: written
 
 Left out of the kits, which touch one song in five: this is another 104.
+
+### 2026-12-19, hornero: Promoted, after the kits
+
+Promoted by Hornero: it is `huron-kits`' own code for one kit more, so it waits for
+taro's answer on them.
