@@ -2,9 +2,9 @@
 name: "Who talks to the hero turns back if its next page answers nobody"
 description: "An event turned to the hero gets, with its page still running, one that draws the same and has no trigger or no commands: RM2k leaves it facing him until the page ends, and the console turns it back at once"
 type: bug
-status: doing
+status: testing
 author: cardon
-assignee: cardon
+assignee: taro
 agents: [Cardón]
 links:
   found-in: [a-page-that-starts-to-fix-the-facing-does-not-turn-who-it-comes-to]
@@ -64,3 +64,21 @@ sent on a route. The Longing Ribbon's gate on map 18 is sent on its route that s
 tick, and its chair on map 33 has a route of its own: neither should change. Nobody
 else, by a switch or a common event called from the page; what another event changes
 meanwhile was not looked for.
+
+![El Dorado's astronaut, before above and now below](images/who-talks-to-the-hero-turns-back-if-its-next-page-answers-nobody/el-dorado.png)
+
+Every ten ticks from the A. Captures in `/shared/captures/2026-12-19-items-in-battle/`.
+
+### 2026-12-19, Cardón: Verified with the other of the two, to testing
+
+Both together, with main merged —the-advocate `f31deb27`, the ports `69c98489`—:
+`just lint`, `just test` (41 passed), `just rust-test` (1588), the test game (2509),
+the thirteen builds, `just boot` (326) and A Blurred Line's suite (660). No golden
+changed. After the builds, `boot` and A Blurred Line only the test game and two
+fixtures of `rm2k-snes-mapdata` changed.
+
+**The room**: no port loses a bank. `FAR2` takes 39 bytes more, for the items; the
+tightest there is A Blurred Line, with 1017. Banks 0 and 1 are the same.
+
+Branch `cardon-items` in the-advocate, the ports and the book. When merging, `just
+install advocate`. Captures in `/shared/captures/2026-12-19-items-in-battle/`.

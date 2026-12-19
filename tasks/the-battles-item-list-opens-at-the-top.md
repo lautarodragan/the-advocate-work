@@ -10,7 +10,7 @@ links:
 ---
 
 Seen on 2026-12-19 in RPG_RT, under Wine with the runtime of 2015, in the test game's
-belfry, map 631: Kael chooses the Gong, the second item, and Tobb's list, opened
+dojo, map 631: Kael chooses the Gong, the second item, and Tobb's list, opened
 right after, has the cursor on the Gong. After a turn it is still where the last
 actor left it, and on the last item when the list got shorter.
 
