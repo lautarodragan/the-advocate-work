@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: ChangeFaceGraphic leaves its troop pages out"
 description: "1,348 ChangeFaceGraphic in the game's troop pages, the battle's talk, leave 570 pages out —521 for that alone—: of the 866 troop pages, 200 compile"
 type: feature
 game: unterwegs-in-dusterburg
-status: doing
-assignee: calandria
+status: testing
+assignee: taro
 author: chaja
 agents: [Chajá, Calandria]
 links:
@@ -156,3 +156,19 @@ layout forced, on both cores, and passes. Nor was the original compared under
 Wine: what RM2k does is read from easyrpg-player.
 
 Captures: `/shared/captures/2026-12-18-faces-in-battle/`.
+
+### 2026-12-18, Calandria: main merged, the whole suites; to testing
+
+On the-advocate `21201cde`, with `main` `ad296d4a` merged, and the ports
+`6ef0b6b5`, all with the tools of the branch:
+
+- the test game whole: 2,160 passed, 7 skipped, 1 expected to fail;
+- the ports' `just boot`: 309 passed;
+- A Blurred Line's suite: 660 passed, 2 skipped, after one red:
+  `test_jumps_between_banks.py` asks for each file's data bank, and
+  `battle_face.s` was not in its list. The ports' branch,
+  `calandria-battle-face`, is that and has to go in with the tools';
+- `just lint`, `just test` and `just rust-test`: green. No old golden moved.
+
+**To install when merging**: `just install advocate`. The book's branch is
+`calandria-battle-face`.
