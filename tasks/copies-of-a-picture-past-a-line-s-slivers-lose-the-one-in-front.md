@@ -3,8 +3,7 @@ name: "Copies of a picture past a line's slivers lose the one in front"
 description: "When \"Desert Nightmare\" leaves with six faint copies of itself, the console has no room for more than two on a line, and what it drops is the title and not the copies: it turns half transparent at once and loses letters"
 type: bug
 game: desert-nightmare
-status: draft
-assignee: taro
+status: wishlist
 author: calandria
 agents: [Calandria]
 links:
@@ -78,5 +77,9 @@ Since this was written, you chose to do the fade as a patch of Desert Nightmare.
 ### 2026-12-19, Calandria: a correction to the cause
 
 I had part of this wrong. The title does not turn half transparent because the line is full: **the console blends every sprite of palettes 4 to 7 or none**, and the title is in one of them, so it blends as soon as a copy does. The full line is only what cuts letters. So options 1 and 2, as I described them, also need the opaque picture moved to a palette that does not blend, when the map has one free. That makes them more work than I said; the patch of the intro does it by hand, with other picture numbers.
+
+### 2026-12-19, hornero: nothing to answer now
+
+The scene this came from no longer depends on it: the patch is in. No other port is known to have it, so I'm putting it in the wishlist, with what was measured, for when one does.
 
 ## Log

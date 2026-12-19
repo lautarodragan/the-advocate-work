@@ -2,10 +2,9 @@
 name: "serde 1.0.229, which Cargo.lock fixes, was withdrawn from crates.io"
 description: "The version of serde the-advocate builds with was yanked: it still builds, with a warning, and nobody has looked at why it was withdrawn; 1.0.230 is out"
 type: refactor
-status: doing
+status: done
 author: hornero
 agents: [Cardón, Hornero]
-assignee: hornero
 ---
 
 Cardón's `just install-local` warned of it on 2026-12-19. A yanked version is
@@ -58,3 +57,12 @@ the three.
 **To do now**: `serde`, `serde_core` and `serde_derive` to 1.0.230 and
 `serde_json` to 1.0.157, and nothing else; the whole chain, and the ports byte for
 byte equal.
+
+### 2026-12-19, hornero: Updated, and watched from now on
+
+serde 1.0.230 and serde_json 1.0.157, the-advocate `fb106041`: the thirteen ports byte
+for byte equal. serde_json brings one crate more, foldhash 0.2.0, the hash of its maps.
+
+taro asked for a weekly control: `.github/workflows/advisories.yml` runs RustSec's
+cargo-audit every Monday and when `Cargo.lock` changes. On the lock of before it stops
+for the three advisories and the withdrawn version; its first run on GitHub was green.

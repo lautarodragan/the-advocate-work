@@ -2,11 +2,11 @@
 name: "A picture's fade jumps between opaque and half transparent"
 description: "A small picture is opaque, half transparent or not shown, so a fade is two jumps; its palette, moved towards the map's average colour as it fades, could make them much softer"
 type: feature
-status: todo
+status: testing
 author: taro
 agents: [Hornero, Calandria]
 game: desert-nightmare
-assignee: hornero
+assignee: taro
 links:
   relates: [desert-nightmare-two-of-the-intro-s-titles-cover-the-road-with-black, copies-of-a-picture-past-a-line-s-slivers-lose-the-one-in-front, a-picture-s-partial-transparency-is-reported-by-the-build]
 ---
@@ -107,6 +107,12 @@ I recommend 1. With it or with 2, this scene no longer depends on your answer in
 ### 2026-12-19, taro: an answer: (1)
 
 > (1)
+
+### 2026-12-19, hornero: (1): it is in
+
+It's in the port now: the five titles come and go without jumps. Checked again with today's runtime: each title comes on the tick it did, and the scene ends on the same one.
+
+To see in the next build: New Game, the walk on the road.
 
 ## Log
 
@@ -224,3 +230,8 @@ differ by one step of green where something is blended. Two goldens moved,
 Looked at by Hornero. The patch stays unmerged in the branches `calandria-fade`
 of the ports (`f599cf55`) and of the book (`b9857fb`). When it goes in, the
 scene's timing is looked at again with the runtime of that day.
+
+### 2026-12-19, hornero: Merged
+
+taro chose (1). the-advocate `5f78de0a`, ports `ba9cfcf6`, with the whole verification green on the
+merged tree: boot 326, A Blurred Line 660, the test game 2,523.

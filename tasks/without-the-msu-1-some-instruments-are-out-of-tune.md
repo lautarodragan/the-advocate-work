@@ -2,9 +2,10 @@
 name: "Without the MSU-1 some instruments are out of tune"
 description: "The SoundFont's tuning correction is applied backwards, so the SPC700 plays an instrument twice as far out of tune as if it had none: up to 70 cents, two thirds of a semitone, and some sharp while others are flat"
 type: bug
-status: todo
+status: testing
 author: huron
-agents: [Hurón]
+agents: [Hurón, Hornero]
+assignee: taro
 links:
   found-in: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
 ---
@@ -59,3 +60,31 @@ kit. The kits' hits, in the branch `huron-kits`, use the right sign.
 Promoted by Hornero: a sign the other way round, measured, and it costs nothing.
 Before the questions on the drums are merged, or their samples are tuned twice.
 Songs to listen to, before and after, go with it, since nearly all of them change.
+
+### 2026-12-19, hornero: Fixed
+
+taro, 2026-12-19, in chat, on hearing of it:
+
+> Yo escuchaba algunos temas muy desafinados sin el MSU-1, y pensaba que estaba relacionado con la pérdida de calidad. El tema del recuerdo de CORE/MANTA en particular suena bastante horrible
+
+It is A Blurred Line's `lufsorr`, with its long notes on the flute and the oboe, which
+were the ones out of tune, over a bass and a harp that were not. The sign is the
+right one since the-advocate `5f78de0a`.
+
+| at its root, as it goes to the cartridge | before | now |
+|---|--:|--:|
+| oboe, key 69 | -60.3 cents | -0.3 |
+| flute, key 65 | -46.4 | -0.4 |
+| flute, key 79 | +94.0 | 0.0 |
+| church organ, key 66 | +49.7 | -0.3 |
+| reed organ, ocarina | -70.0 | 0.0 |
+
+**Heard**: `lufsorr` recorded from the two ROMs playing the scene, and the track. Of
+its partials, what lands within ten cents of a note went from 15 % to 97 %; the track,
+96 %. In `/shared/audio/2026-12-19-the-instruments-in-tune/`.
+
+**Run** on the merged tree: the whole verification, green, with no golden moved: the
+thirteen builds —LISA's is the same, having no MIDI—, boot 326, A Blurred Line 660, the
+test game 2,523. The new tests: the pitch of eleven samples of the real SoundFont, red
+before, and the made-up one's correction, which CI runs. Not covered: the pitch in a
+ROM, but for that song.
