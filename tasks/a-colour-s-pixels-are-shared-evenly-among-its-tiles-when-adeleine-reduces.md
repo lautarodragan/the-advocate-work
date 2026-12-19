@@ -3,10 +3,9 @@ name: "A colour's pixels are shared evenly among its tiles when Adeleine reduces
 description: "reduce_colors gets each colour's pixels over the whole picture and splits them evenly among the tiles that have it: 63 in one tile and 1 in another count as 32 and 32, so the grouping weighs a tile by what it does not have. Its callers know the real counts"
 type: research
 game: advocate
-status: draft
+status: cancelled
 author: hornero
 agents: [Hornero, Carpintero]
-assignee: taro
 links:
   relates: [adeleine-s-grouping-settles-on-its-first-start, overload-and-remove-for-try-pack, the-cases-an-outside-audit-found-in-the-converter, big-pictures-lose-colours-by-luma]
 ---
@@ -52,6 +51,10 @@ It would move some 250 to 400 goldens, estimated from the 222 of November's rest
 
 **Recommendation**: 1. It is the one that comes closest to better without losing anything.
 
+### 2026-12-19, hornero: (3): it stays as it is
+
+Closed with 3, as you said in chat. You were reading the pictures right, and my recommendation was wrong: the new one is nearer on average and looks worse where one looks.
+
 ## Log
 
 ### 2026-12-18, Hornero: written, and to todo
@@ -94,3 +97,21 @@ The real pixels alone do not help the layer above (+0.4 %); both, −0.4 %. The 
 Wally weighs some choices by the pixels merged, so a few maps change in what they draw too: Vampires Dawn keeps five more events and dithers the translucent ones of map 28.
 
 By game and by kind, and the method, in the book's research "Real pixels per tile, and a packer that does not give up" (2026-12-18). The captures, in `/shared/captures/2026-12-18-adeleine-counts/`.
+
+### 2026-12-19, hornero: Closed: the mean error did not see what the eye does
+
+taro, 2026-12-19, in chat, on the captures:
+
+> en general veo dos casos: o no noto la diferencia, o me parece mejor el actual que la nueva versión. Incluso gain/01-frozen-world-map-140-panorama-2bpp.png me parece peor
+
+![The original, today and the new one: The Frozen World's map 140](images/a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces/frozen-world-map-140.png)
+
+It is the one that gained the most, 10.63 to 8.96 dE a pixel. The stone and the clouds
+are nearer, and there are blue squares on the bridge and patches in the clouds.
+
+**What to keep of it**: a mean over the pixels does not count that two neighbouring
+cells come out different from each other, which is what is seen first. Whoever compares
+ways of reducing colours again needs a measure that does —the jump across the edges of
+the 8x8 cells against the original's—, before any captures are made.
+
+The instruments stay in the branch `carpintero-colours` of the-advocate (`9e237f21`).
