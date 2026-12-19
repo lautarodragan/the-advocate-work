@@ -81,7 +81,7 @@ cause this task named, from another side. Who goes without in its place is the
 game's to choose, so it is asked in `el-dorado-the-jaguar-is-lent-another-s-palette`.
 
 **What changes**, the colours each map had against the ones it has, on the
-thirteen ports: 61 characters have theirs chosen again, on the maps El Dorado 2 to
+thirteen ports, measured before merging main: 61 characters have theirs chosen again, on the maps El Dorado 2 to
 5, 7, 9, 10 and 12; Desert Nightmare 10, 12, 20, 31, 71, 85, 86, 104, 121, 144 and
 156; Vampires Dawn 14, 57, 58, 113, 138, 173, 175, 219, 221, 222, 231, 234, 235,
 242, 245, 246, 376 and 455; Sunset over Imdahl 9, 13, 15, 24 and 59; The Longing
@@ -89,7 +89,7 @@ Ribbon 4, 14 and 34; Dooms 2's 12; Ib's 13 and 53; The Frozen World's 1; Zounds'
 148 and 149; and A Blurred Line's 288 and 311. The Book of Three, Lisa and The
 Way, none. Every one lands nearer its CharSet.
 
-**Who pays**: eight others on those maps land farther by half a unit or more, two
+**Who pays**: seven others on those maps land farther by half a unit or more, two
 of them visibly if one looks: a door of The Longing Ribbon's map 14, browner, and
 a candlestick on Vampires Dawn's 222, grey where it was blue. The check is done
 on the first split, and these come from the palettes joined after it for the
