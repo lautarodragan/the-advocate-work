@@ -71,8 +71,8 @@ and no other picture is named. A `MovePicture` or an `ErasePicture` of it
 still reaches whatever picture is up under that number, as in RM2k and as
 before.
 
-Test game, common events 500 to 504 and switches 2680 to 2683, on both
-cores: `handbill`, started by a switch, shown; `notices`, whose placard and
+Test game, common events 500 to 504, switches 2680 to 2684 and map 440, the
+noticeboard, on both cores: `handbill`, started by a switch, shown; `notices`, whose placard and
 ticket are only called, shown, and seen red with only the switches asked;
 and `test_a_common_event_only_it_can_start_shows_nothing`, on the `debug`
 cartridge, which turns the Poster's switch on in the debug screen, seen red
