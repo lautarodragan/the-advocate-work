@@ -177,3 +177,9 @@ on the console but for the test ROM's pictures.
 ### 2026-12-20, hornero: Delivered
 
 The thirteen builds, with tracks and without, from the-advocate `6418d5ee`. CI green.
+
+### 2026-12-20, hornero: taro played some of ABL's and The Way's
+
+In chat, 2026-12-20:
+
+> Probé algunos panoramas de ABL (cielo nocturno con nubes en el primer mapa, el del emitter, el warehouse con cielo anaranjado, el puente con los guardias de la agencia, debajo del puente) y la intro de The Way hasta el tutorial de pelea, y creo que están bien. A simple vista no noto diferencia, lo cual indica que, al menos, nada empeoró.

@@ -2,9 +2,10 @@
 name: "Big pictures, panoramas and painted maps could be dithered"
 description: "Where few colours fit, a picture comes out in flat 8x8 blocks. Adeleine already dithers towards the original, and only Vampires Dawn's fog uses it; on The Frozen World's bridge a mockup with today's palettes softens the clouds' blocks"
 type: research
-status: todo
+status: doing
 author: taro
 agents: [Hornero]
+assignee: hornero
 links:
   relates: [a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces, vampires-dawn-the-fog-at-2-bits-dithered, a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too]
 ---
@@ -131,3 +132,8 @@ In chat, 2026-12-19, with the second ROM, on two televisions and in emulators:
 So of step 1 the way is decided, **Bayer's matrix**, `Dither::Ordered`, which Adeleine
 already has; the stripes are dropped. What is left of it is the other pictures, over the
 palettes that know of the backdrop.
+
+### 2026-12-20, hornero: Taken: taro asked to go on with it
+
+In chat, 2026-12-20: "Creo que podríamos avanzar con el dithering, no?". Over the palettes
+that know of the backdrop, which are in main.
