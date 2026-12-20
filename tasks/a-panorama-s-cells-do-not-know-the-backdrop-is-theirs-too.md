@@ -6,7 +6,7 @@ status: doing
 author: taro
 agents: [Hornero]
 game: frozen-world
-assignee: hornero
+assignee: taro
 links:
   relates: [big-pictures-and-panoramas-could-be-dithered]
 ---
@@ -59,6 +59,41 @@ The dithering already mixes with the backdrop, `dithered_palettes`, but with pal
 chosen without it: 2 is worth to it as well. Do this first, and look at the dithering
 over what comes out.
 
+## Comments
+
+### 2026-12-19, hornero: a question for taro
+
+How should a panorama's colours be compared when they are shared out? Knowing of the
+backdrop goes in either way; this is what comes with it. Error from afar, in Lab, which
+favours the second one:
+
+| | today | backdrop | backdrop and Lab |
+|---|--:|--:|--:|
+| The Frozen World 140 | 9.6 | 7.5 | 6.0 |
+| The Way 3 | 3.4 | 3.5 | 2.4 |
+| Vampires Dawn 28 | 5.8 | 5.2 | 4.3 |
+| Vampires Dawn 128 | 4.8 | 4.5 | 4.1 |
+| A Blurred Line 3 | 12.7 | 11.4 | 9.9 |
+| The Longing Ribbon 82 | 3.1 | 2.8 | 2.7 |
+
+On a television: `panorama-colours`, beside the builds. Every sheet is in
+`/shared/captures/2026-12-19-panoramas-knowing-the-backdrop/`.
+
+![The Frozen World 140](images/a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too/frozen-world-140.png)
+
+![The Way 3](images/a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too/the-way-3.png)
+
+![Vampires Dawn 28](images/a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too/vampires-dawn-28.png)
+
+![A Blurred Line 3](images/a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too/abl-3.png)
+
+1. **In Lab**: truer hues, the bridge's stone is golden and its clouds lilac. On The Way
+   3 and Vampires Dawn 28 some blocks are told more.
+2. **As today, by luma**: softer on those two, and duller on the bridge.
+
+I recommend **1**: the gain is large where the panorama is a painting, and the
+checkered dithering, which comes next, is what softens its blocks.
+
 ## Log
 
 ### 2026-12-19, hornero: Opened, from taro's question
@@ -70,3 +105,18 @@ new is launched for now. The mockup's source is in
 ### 2026-12-19, hornero: Taken: taro asked for it
 
 In chat: "Dale, vamos con el 1". This one alone; the pause holds for the rest.
+
+### 2026-12-19, hornero: Done in a branch, and one thing to choose
+
+Branch `hornero-backdrop`, not merged. `reduce_colors_over` of Adeleine takes the colour
+beneath the tiles; `mode1` gives it the backdrop, dithered or not. The thirteen games
+built with it: **27 pictures of 5256 change, all panoramas in mode 1**; the distinct
+tiles stay within what each map has. ABL's 3, 6, 32, 105 and 255 are among them, so its
+goldens and its patches move: not touched until it is decided.
+
+**A correction**: this task said that today's mapping is not the nearest colour of its
+palette. It is, by `luma_distance`, which barely sees blue; the mockup measured in Lab.
+So the second finding is which distance to use. Adeleine has `lab_distance`, and the
+characters' palettes and the small pictures use it since October.
+
+Run: the tests of `adeleine` and `wally`, and the builds. Not the ROM suites yet.
