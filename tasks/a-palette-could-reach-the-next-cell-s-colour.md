@@ -145,3 +145,14 @@ taro: "Dale, actualizalas. Lo reviso más tarde." the-advocate `083631be`, ports
 book `f160313`. After the goldens: ABL 660, boot 326; the test game's 2523 were green on the
 same merge. Not delivered. What was left out, for another day: palettes that count the
 jump between neighbours, and those chosen for mixing.
+
+### 2026-12-20, hornero: Delivered, and taro's eyes on the ROM
+
+The thirteen builds, from the-advocate `083631be`. taro, in chat, having seen the test ROM
+in Mesen and not on a television:
+
+> en algunos casos luce mejor. En Vampires Dawn 77 honestamente el "TODAY" me gusta más que "COLOUR FIRST". En Frozen World 140, por otro lado, "COLOUR FIRST" queda MUCHO mejor que "TODAY".
+
+Vampires Dawn's 77 is the only one whose seam between cells grew when measured, 1.73 to
+1.81, so that measure sees what taro sees: choosing between the two ways by it, picture by
+picture, would leave 77 as it was and keep the rest.

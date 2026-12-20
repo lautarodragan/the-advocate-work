@@ -51,3 +51,9 @@ Research, not mechanical: where each picture fits is a design.
 ### 2026-12-18, Hornero: Promoted to todo, as research
 
 Promoted by Hornero, as research: seen or counted, and towards RM2k, but where the room comes from is a design.
+
+### 2026-12-20, hornero: taro met it
+
+2026-12-20, on map 1, event 1: of its pictures only `TitleBack` is seen; `Title`,
+`Credits1` to `Credits4` are not. It is this task's first point. They are small pictures
+over a map, and the one that is seen is a full screen, which goes another way.
