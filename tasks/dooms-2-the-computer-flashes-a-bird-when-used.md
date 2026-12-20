@@ -13,7 +13,8 @@ taro, 2026-12-20, playing the port, with captures:
 
 > La PC "gira" hacia vos al interactuar con ella.
 
-Map 1, event 3, at (10, 5), and map 17, event 2, at (10, 6).
+Map 1, event 3, at (10, 5), and map 17, event 2, at (10, 6). Map 52 has a third, event 3
+at (11, 6).
 
 **What it is.** The computer is the fourth character of `don_collection_14`, a CharSet
 whose author drew it over one pose of a bird's: down, in the middle. Right is a corpse in
@@ -37,7 +38,7 @@ So it is the game's, and nothing in the engine is to be fixed.
 The original shows the bird for a frame too. Does the port keep it?
 
 1. **As the original**: nothing is touched.
-2. **The port hides it**: the two pages fix the direction in the port's `data/`, and the
+2. **The port hides it**: the three pages fix the direction in the port's `data/`, and the
    computer never turns. Its why, in that `data/README.md`.
 
 I recommend **1**, since it is what the game does. 2 is small, and it is what its author
