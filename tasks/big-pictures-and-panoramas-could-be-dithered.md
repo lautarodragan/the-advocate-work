@@ -121,3 +121,13 @@ screen. taro, of the first ROM, on a television in composite:
 
 [`a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too`](a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too.md) goes first: without any dithering it takes off a good part of the blocks,
 and the dithering has to be judged over that, not over today's.
+
+### 2026-12-19, hornero: taro chose the checkered one
+
+In chat, 2026-12-19, with the second ROM, on two televisions and in emulators:
+
+> bueno, después de ver el nuevo rom en las dos teles y emus, me quedo con el checkered
+
+So of step 1 the way is decided, **Bayer's matrix**, `Dither::Ordered`, which Adeleine
+already has; the stripes are dropped. What is left of it is the other pictures, over the
+palettes that know of the backdrop.
