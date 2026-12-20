@@ -2,10 +2,10 @@
 name: "A palette could reach its neighbour's colour, so that the grain crosses the border"
 description: "Two cells side by side with different palettes make a hard edge no dithering can soften, since neither has the other's colour; palettes chosen to share one would, at the cost of a colour somewhere else"
 type: research
-status: doing
+status: testing
 author: taro
 agents: [Hornero]
-assignee: hornero
+assignee: taro
 links:
   found-in: [big-pictures-and-panoramas-could-be-dithered]
 ---
@@ -138,3 +138,10 @@ some five seconds. On the merged tree: `just test` 41, lint, the thirteen builds
 change, as with the checkers, and seven are equal—, the test game 2523; ABL 656 and boot
 325, with five goldens of 10 to 361 pixels, all of the panorama, in
 `/shared/captures/2026-12-20-colours-first-tiles-after/goldens.png`.
+
+### 2026-12-20, hornero: In main
+
+taro: "Dale, actualizalas. Lo reviso más tarde." the-advocate `083631be`, ports `bff477bc`, the
+book `f160313`. After the goldens: ABL 660, boot 326; the test game's 2523 were green on the
+same merge. Not delivered. What was left out, for another day: palettes that count the
+jump between neighbours, and those chosen for mixing.
