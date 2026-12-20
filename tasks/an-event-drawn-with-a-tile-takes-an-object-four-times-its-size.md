@@ -2,10 +2,11 @@
 name: "An event drawn with a tile takes an object four times its size"
 description: "A 16x16 tile of the chipset goes as a 32x32 object, mostly transparent: six in a row spend what twelve would, and two rows overlap. The Longing Ribbon's gates go past a line's slivers, and the heroine loses her head walking through"
 type: bug
-status: todo
+status: doing
 author: taro
-agents: [Hornero]
+agents: [Hornero, Cardón]
 game: the-longing-ribbon
+assignee: cardon
 ---
 
 taro, 2026-12-20, on The Longing Ribbon's map 7:
@@ -43,3 +44,9 @@ BG1 in front.
 ### 2026-12-20, hornero: Opened
 
 Reproduced: from the end of the scene, up to row 49. Not started.
+
+### 2026-12-20, hornero: Given to Cardón
+
+taro, in chat, 2026-12-20: "Vamos con las rejas primero, y luego el texto". Measured
+before handing it: on row 49 the screen uses 59 objects of 128, 19 of 32x32 —the hero,
+three friends and the gate's pieces— and 40 of 8x8, the rain, which goes last.
