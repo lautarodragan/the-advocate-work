@@ -2,11 +2,13 @@
 name: "An event drawn with a tile takes an object four times its size"
 description: "A 16x16 tile of the chipset goes as a 32x32 object, mostly transparent: six in a row spend what twelve would, and two rows overlap. The Longing Ribbon's gates go past a line's slivers, and the heroine loses her head walking through"
 type: bug
-status: doing
+status: testing
 author: taro
 agents: [Hornero, Cardón]
 game: the-longing-ribbon
-assignee: cardon
+assignee: taro
+links:
+  found: [the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects, a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame, a-title-band-with-no-background-palette-leaves-its-map-out]
 ---
 
 taro, 2026-12-20, on The Longing Ribbon's map 7:
@@ -50,3 +52,131 @@ Reproduced: from the end of the scene, up to row 49. Not started.
 taro, in chat, 2026-12-20: "Vamos con las rejas primero, y luego el texto". Measured
 before handing it: on row 49 the screen uses 59 objects of 128, 19 of 32x32 —the hero,
 three friends and the gate's pieces— and 40 of 8x8, the rain, which goes last.
+
+### 2026-12-20, Cardón: Started: the tile events as 8x8 objects, no slot
+
+From the-advocate `5da41c41` and the ports `e7daecd9`, branches
+`cardon-tile-events` in both.
+
+The plan, Hornero's, as built: Wally (`tiled.rs`) picks the events whose
+every page draws an opaque tile with a palette, that no route dresses,
+that do not turn toward the hero, animate in another one's slot, nor are a
+mask or baked. They take no slot, no pose bank and no place in the cache;
+each tile they show —a look— goes once to the sprite bank, a 2x2 square of
+8x8 tiles, **last of the extras** (beside the last row of blocks if the
+bank ends with blocks, else in new rows of blocks), so a map without them
+keeps its bank as it was. The row is a still one's, its tile byte the look,
+bit 7 of its attributes (the vertical flip, which no character uses) the
+mark; each page of it carries its own look. The runtime's `tiled_rows.s`
+draws up to four 8x8 objects —a quarter that draws nothing, none— from
+`tiled_data`, three bytes a look; `still_turn` and `cache_was_note` leave
+such a row alone, and `change_graphic` on one does nothing (Wally gives
+none a route's graphic). OBSEL is untouched.
+
+First build of The Longing Ribbon with it: map 7 has 24 events drawn with
+a tile, 12 looks; its cache went from 18 slots for 47 events (peak 31
+on screen by where they start) to 14 slots for 23 events (peak 8), and
+the warning that the furthest wait is gone. 56 maps of the game have
+some.
+
+### 2026-12-20, Cardón: Measured: The Longing Ribbon's map 7, before and after
+
+Before is the-advocate `5da41c41` with the ports `e7daecd9`; after, the branch
+(`cbec33b4`). Counted on snes9x from the OAM the ROM leaves, with
+`abl/tests/harness/ppu_objects.py` and the map's OBSEL (0x20: 8x8 and 32x32).
+Script: `~/scratch/cardon/measure/gates.py`, throwaway. "Objects, slivers" are
+the most on any line of each map row.
+
+#### Gate closed, hero on (30, 46), fresh on the map
+
+| row | before | after |
+|---|---|---|
+| 47 | 6, 24 | 0, 0 |
+| 48 | 12, **48** | 13, 14 |
+| 49 | 8, 32 | 15, 22 |
+| 50 | 2, 8 | 3, 12 |
+
+Before, 16 lines over (48 slivers); after, none. OAM: 20 objects before (19
+of 32x32), 104 after (8 of 32x32, 96 of 8x8: the 24 gate events whole on
+screen, all four quarters of each of their twelve tiles draw).
+
+#### After the scene at the gate (map 9's door with switch 66 on), gates open, rain
+
+The scene leaves the camera locked away from the heroine (`PAN_LOCKED` 1,
+camera at y 312 with her at row 52); to look at the gate the measurement
+unlocks it, as taro saw it. Then she walks up through the gap.
+
+| heroine on | before: row 48 / 49 | after: row 48 / 49 | OAM before | OAM after |
+|---|---|---|---|---|
+| row 52 | 15, **52** / 9, 28 | 15, 16 / 15, 16 | 60 (19 big) | **128** (7 big) |
+| row 49 | 16, **56** / 10, 32 | 15, 19 / 15, 19 | 64 (19 big) | **128** (7 big) |
+| row 47 | 15, **51** / 8, 26 | 15, 16 / 13, 14 | 60 | **128** |
+
+Before, every one of those screens has 16 lines over, 56 slivers with her on
+row 49 —her head—; after, none, at most 19 slivers. **But the OAM fills**:
+both gates in view are 96 objects, and with the heroine, three friends and the
+rain it asks for more than 128; the drops go last, and about half of their
+objects are not drawn. Draft:
+[`the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects`](the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects.md),
+with a question for taro.
+
+#### Cache and VRAM
+
+Map 7's cache: 18 slots for 47 events (peak 31 on screen by where they start,
+"the furthest wait") before; 14 slots for 23 events (peak 8, no wait) after. The
+twelve looks are 48 tiles from sprite tile 320, which took a row of blocks: 4
+slots fewer, 24 events fewer asking. Total 8x8 tiles in VRAM for the gates: 48,
+against 12 slots of 16 tiles before.
+
+#### The whole game, any camera
+
+`tests/objects_per_line.py the-longing-ribbon` (the ports, taught the 8x8
+quarters on the branch): 11 maps over the limit before, 2 after —80, a row of
+CharSet pieces, and 103, a CharSet crowd beside tiles—. 56 of its maps have
+events drawn with a tile.
+
+### 2026-12-20, Cardón: Captures, the test game's wicket, and the suites
+
+Captures before/after in `/shared/captures/2026-12-20-tile-events-as-small-objects/`.
+
+Test game: map 660, the wicket —twelve tile events, a lintel whose ends leave a
+quarter each over a fence, which its keeper slides open—, test
+`test_events_drawn_with_a_tile.py`: no line over on any tick, 44 8x8 objects, two
+goldens. Red on both cores with the tools of before (16 lines over closed, 48
+slivers); green after. Its maps 12, 15, 29, 32 and 69 have tile events too: no
+golden moved.
+
+Run with the branch's tools: `just test` (41), cargo test of wally, mapdata and
+convert, `just test-game` (2529 passed), `just lint-runtime` (Goombario green on
+every cartridge). Space on The Longing Ribbon: bank 0 1507 → 1299 B left, bank 1
+990 → 973.
+
+### 2026-12-20, Cardón: Two fixes from the ports' boot, and where it stands
+
+The first `just boot` with the branch found two reds of its own:
+
+* **Vampires Dawn's world map**: the looks went beside the last blocks over the
+  rain's strip, which goes there without lengthening the bank; the drops came out as
+  pieces of rock. Then sending them to a row of their own whenever a strip was there
+  cost Shannar (map 15) four of its thirteen cache slots for two looks, and two posts
+  on its road waited. Now `spare_squares` (Wally's `sprites/extras.rs`) gives the
+  looks the squares the strips leave: past them in the top pair of rows, and the
+  bottom pair whole. Shannar has its 13 again; The Longing Ribbon's map 7 looks go
+  from tile 270, beside its rain, with its cache at 14.
+* **Zounds' map 96**: ten tile events beside its switches took it from 120-123 frames
+  per 120 ticks to 138. The whole tile on screen now goes straight to OAM in one go
+  (`whole` in `tiled_rows.s`): 126-128. Still over its test's 122 —draft
+  [`a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame`](a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame.md),
+  with a question for taro—.
+
+And the room freed on Vampires Dawn's map 399 lets its title in alone as a band of
+BG2 with no background palette for it, and the emission leaves the whole map out:
+draft [`a-title-band-with-no-background-palette-leaves-its-map-out`](a-title-band-with-no-background-palette-leaves-its-map-out.md).
+A latent gap of the titles' path, but on this branch the ports' boot is red for it.
+
+Run with the branch's tools, at `90926ce2` (before merging `main` again): `just
+test-game` 2529 passed; `just lint-runtime` green; ABL's `just tests` 660 passed
+(abl.sfc `28f71d77…`); the ports' `just boot` 324 passed, 2 red —Zounds' 96 frames
+and Vampires Dawn's map 399 left out, above—. `cargo test` of wally, mapdata and
+convert green after the last merge of `main`. Not run on the last merge: the ROM
+suites.
