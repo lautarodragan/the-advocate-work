@@ -5,7 +5,7 @@ type: research
 status: doing
 author: taro
 agents: [Hornero]
-assignee: hornero
+assignee: taro
 links:
   relates: [a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces, vampires-dawn-the-fog-at-2-bits-dithered, a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too]
 ---
@@ -49,6 +49,20 @@ brought back, and that is what some of taro's other cases were.
 
 **Not for** ChipSets and CharSets: small drawings, tied to the grid, where a grain is
 dirt.
+
+## Comments
+
+### 2026-12-20, hornero: a question for taro
+
+Do the checkers go in as they are, on for every game? On a television:
+`checkers-test`, beside the builds, nine panoramas as the original, today and checkered.
+The goldens that move are in `/shared/captures/2026-12-20-panoramas-in-checkers/`.
+
+1. **On for every game**, and a project turns it off with `panorama_dither = false`.
+2. **Off**, and each project asks for it.
+3. **It does not go in**: what it gains now is not worth the grain.
+
+I recommend **1**: small, but always for the better on a tube.
 
 ## Log
 
@@ -170,3 +184,11 @@ palettes chosen for it.
 
 What most shows now is the border between two cells of different palettes, which no
 dithering inside a cell can soften. A cost that sees that border is what to try next.
+
+### 2026-12-20, hornero: Verified on the merged tree, not pushed
+
+`just test` 41, lint, the thirteen builds —The Frozen World, The Longing Ribbon, The Way,
+Vampires Dawn, Zounds and A Blurred Line change; the other seven are equal—, the test
+game 2523. Boot 325 and ABL 656: the five reds are goldens, of 91 to 485 pixels, all of
+the panorama; looked at, and they are its grain. No ROM test sees a dithered panorama
+but those: the rest is in Wally's tests.
