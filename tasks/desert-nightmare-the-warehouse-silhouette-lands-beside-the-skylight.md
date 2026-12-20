@@ -2,7 +2,7 @@
 name: "Desert Nightmare: the warehouse's silhouette comes down beside the skylight"
 description: "On map 28 the silhouette before the monster's battle is drawn since 2026-12-05, but some twenty pixels left of and above the skylight RPG_RT puts it on: the console scales a screen picture four fifths across, and on a map of one screen RM2k's screen is the map"
 type: bug
-status: todo
+status: doing
 assignee: hornero
 agents: [Aguará]
 author: aguara
@@ -95,3 +95,11 @@ room; `Szene2`, which a `MovePicture` moves, was a picture already and is not
 asked. Extending it to such a one would put the silhouette on the skylight. And
 the piece that hides it, `LagerhausDach_Szene1` under number 5, would be a mask
 then, if it is the map's own pixels: not checked.
+
+### 2026-12-20, hornero: Taken: taro asked for it
+
+taro, in chat, 2026-12-20: "me gustaría encarar la tarea de la silueta", and whether
+`ShowPicture` has a "scrolls with the map". It has, parameter 4, and here it says the
+screen: on a map RM2k never scrolls that is the same, so the command cannot tell. First,
+every picture fixed to the screen on a map of one screen, in the thirteen games, small
+and large apart.
