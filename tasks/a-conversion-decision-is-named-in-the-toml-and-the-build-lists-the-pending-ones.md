@@ -120,3 +120,9 @@ someone else's (the converter's log: "graphic(s) without a palette of their own"
 out grey, and on map 69 the joins move a villager's shirt from brown to red. On 114 it drops to
 13 colours for the timer, and on 166 and 278 the rain is lent a worse palette. So `opaque` still
 earns its place in ABL: a decision of the port, as it was.
+
+### 2026-12-20, hornero: taro: the save point stays opaque
+
+taro, in chat, 2026-12-20, after the captures: "Listo, lo dejamos opaco, entonces." Nothing
+changes in `abl/advocate.toml`; when the decisions move to their new form, this one goes with its
+measurement as its why.
