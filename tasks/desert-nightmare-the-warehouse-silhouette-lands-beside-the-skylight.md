@@ -103,3 +103,26 @@ taro, in chat, 2026-12-20: "me gustaría encarar la tarea de la silueta", and wh
 screen: on a map RM2k never scrolls that is the same, so the command cannot tell. First,
 every picture fixed to the screen on a map of one screen, in the thirteen games, small
 and large apart.
+
+### 2026-12-20, hornero: The rule, and the scene where RPG_RT drops it
+
+Branch `hornero-silhouette` in the-advocate and the ports. `drawn_on_map` in
+`rm2k-snes/convert/src/pictures.rs`: on a map of one screen or less, not looping, a picture
+placed by a constant and with the screen, from a file of RM2k's whole screen that draws little
+(`sparse`), goes with the map, as `screen_on_map`'s already did; not on a map whose own events
+show a picture spanning a quarter of the screen or more (`screen_covers`), since what goes over
+that is drawn on it and scales with it.
+
+Measured over the thirteen ports first (every screen picture on a one-screen map, 1062 shows):
+the first rule took the shrine's digits (DN 161) and a credits line (DN 185), drawn over pictures
+faded in from transparency 100; counting covers at any transparency fixed that. Then it took
+nothing at all: Desert Nightmare's world map, `Karte1`, a common event copied into every map,
+counted as a cover everywhere; only the map's own events count now. With both, only map 28's
+`LagerhausDach_Szene2` changes in the thirteen games. `Szene3` and `4` are still not drawn, for
+lack of room (the log's warning), as before.
+
+Captured in snes9x from the ports' test session (`tests/test_desert_nightmare_first_monster.py`'s
+`entered`): [RPG_RT, before, after](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/fixed/rpg-rt-before-after.png)
+and [over time, before above, after below](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/fixed/before-and-after-over-time.png).
+It now comes down on the skylight, x 112 to 125 of the console's screen; before, x 90 to 100.
+The test's box is now only the skylight: 0 pixels changed there before, 123 after.
