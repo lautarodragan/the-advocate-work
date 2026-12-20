@@ -129,3 +129,12 @@ original, a sky the palette cannot reach took a tile with a brown line, nearer i
 mean, and Vampires Dawn's 128 was full of dashes.
 
 All of it, with the prototype, in `/shared/captures/2026-12-20-colours-first-tiles-after/`.
+
+### 2026-12-20, hornero: In the converter, verified, not pushed
+
+Branch `hornero-colours-first`, `0516b366`: `thin_tiles` in Adeleine, `painting` in Wally's
+`panorama.rs`. The prototype's numbers to the hundredth, and no panorama takes more than
+some five seconds. On the merged tree: `just test` 41, lint, the thirteen builds —six
+change, as with the checkers, and seven are equal—, the test game 2523; ABL 656 and boot
+325, with five goldens of 10 to 361 pixels, all of the panorama, in
+`/shared/captures/2026-12-20-colours-first-tiles-after/goldens.png`.
