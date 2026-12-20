@@ -207,3 +207,7 @@ the test game's 2523 were green on the same merge. Not delivered yet.
 pictures, which have fifteen colours a cell and gain less, to be looked at the same way.
 What taro asked about two neighbouring cells is
 [`a-palette-could-reach-the-next-cell-s-colour`](a-palette-could-reach-the-next-cell-s-colour.md).
+
+### 2026-12-20, hornero: Delivered
+
+The thirteen builds, with tracks and without, from the-advocate `f0b3e877`.
