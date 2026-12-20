@@ -6,7 +6,7 @@ status: todo
 author: taro
 agents: [Hornero]
 links:
-  relates: [a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces, vampires-dawn-the-fog-at-2-bits-dithered]
+  relates: [a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces, vampires-dawn-the-fog-at-2-bits-dithered, a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too]
 ---
 
 taro, 2026-12-19, in chat, after looking at Adeleine's captures:
@@ -116,3 +116,8 @@ The gain is larger than the first table's, and costs some 120 cells more of VRAM
 screen. taro, of the first ROM, on a television in composite:
 
 > en esta tele no vi ningún error llamativo en ninguno de los dos casos (cuadros/rayitas), y sí se ve mejor que sin dithering en ambos casos. voy a probar en la otra tele, que creo que esta tiene una calidad/definición inusualmente alta.
+
+### 2026-12-19, hornero: After the backdrop's
+
+[`a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too`](a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too.md) goes first: without any dithering it takes off a good part of the blocks,
+and the dithering has to be judged over that, not over today's.
