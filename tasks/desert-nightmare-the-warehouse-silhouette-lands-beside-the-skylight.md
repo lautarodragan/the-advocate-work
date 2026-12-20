@@ -2,8 +2,8 @@
 name: "Desert Nightmare: the warehouse's silhouette comes down beside the skylight"
 description: "On map 28 the silhouette before the monster's battle is drawn since 2026-12-05, but some twenty pixels left of and above the skylight RPG_RT puts it on: the console scales a screen picture four fifths across, and on a map of one screen RM2k's screen is the map"
 type: bug
-status: doing
-assignee: hornero
+status: testing
+assignee: taro
 agents: [Aguará]
 author: aguara
 game: desert-nightmare
@@ -126,3 +126,12 @@ Captured in snes9x from the ports' test session (`tests/test_desert_nightmare_fi
 and [over time, before above, after below](images/desert-nightmare-the-warehouse-silhouette-lands-beside-the-skylight/fixed/before-and-after-over-time.png).
 It now comes down on the skylight, x 112 to 125 of the console's screen; before, x 90 to 100.
 The test's box is now only the skylight: 0 pixels changed there before, 123 after.
+
+### 2026-12-20, hornero: In main, verified
+
+Merged and pushed: the-advocate and the ports `main`, the book's known issue removed. Verified on
+the merged tree with its tools installed: `cargo fmt`, the converter's tests, `just test`, `just
+lint`, the thirteen ports build, `just boot` 326 passed, ABL 660 passed, the test game 2525
+passed. The `advocate compare` against the builds kept at 17:16 differs in most games for what
+landed in `main` before (the empty route); the converter's log says this rule touches only
+Desert Nightmare's map 28. Not delivered to `/shared` yet.
