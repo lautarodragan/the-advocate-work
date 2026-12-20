@@ -2,8 +2,8 @@
 name: "advocate import reads XYZ images"
 description: "RPG Maker 2003 keeps its images as .xyz; the tools read PNG and BMP only, and Zounds was converted once by hand with EasyRPG's xyz2png. taro, 2026-12-20, reconsiders: a decoder is small and isolated next to what the tools already are"
 type: feature
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 author: hornero
 agents: [Hornero]
 links:
@@ -41,3 +41,16 @@ Where does the reading of XYZ go?
 
 Recommendation: 1. It is the smallest, isolated in one place, and it also serves a build from
 the `.zip` in memory.
+
+### 2026-12-20, hornero: taro chose 1, in chat
+
+taro, in chat, 2026-12-20:
+
+> Me gusta tu propuesta. No es buena UX tener un parámetro más, XYZ -> PNG no es lossy, y no existe caso en el que alguien pueda querer mantener los XYZ.
+
+So `advocate import` writes each `.xyz` into `data/` as its PNG, a PNG of the same name first,
+with no flag. To `todo`.
+
+## Log
+
+### 2026-12-20, hornero: Promoted to todo: taro chose the import
