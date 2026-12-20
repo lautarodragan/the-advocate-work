@@ -120,3 +120,13 @@ So the second finding is which distance to use. Adeleine has `lab_distance`, and
 characters' palettes and the small pictures use it since October.
 
 Run: the tests of `adeleine` and `wally`, and the builds. Not the ROM suites yet.
+
+### 2026-12-20, hornero: Oklab, measured too
+
+taro asked, in chat, whether Lab is what CSS's `oklab` uses. It is its older relative.
+Tried on the same seventeen panoramas, all knowing of the backdrop, judged from afar in
+CIEDE2000, a measure none of them chooses by. The mean: today 2.42, luma 2.22,
+**Lab 2.00**, Oklab 2.16. Oklab is the best on A Blurred Line's 3 (4.65 against 4.85)
+and on Vampires Dawn's 77 (1.21 against 1.25); Lab, on most of the rest, the bridge
+among them (5.25 against 6.20). The same as it came out in October for the characters'
+palettes. Sheets in the captures' folder, `oklab/`.
