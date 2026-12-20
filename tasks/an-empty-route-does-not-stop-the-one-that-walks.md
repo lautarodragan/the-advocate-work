@@ -2,10 +2,10 @@
 name: "An empty route does not stop the one that walks"
 description: "A MoveEvent with no commands cancels, in RPG Maker, the route its target is walking; the compiler drops it, so a repeating route goes on until it hits the edge of the map. The Longing Ribbon's heroine jumps two cells at the end of the gate scene"
 type: bug
-status: doing
+status: testing
 author: taro
 agents: [Hornero]
-assignee: hornero
+assignee: taro
 game: the-longing-ribbon
 ---
 
@@ -48,3 +48,9 @@ the page's own arithmetic, 47 and five, on the cell the other Jeannine stands.
 The same scene tick by tick: she stops on row 47 and ends on 52; the camera stops on 8.
 The test game's `repeats-empty`, on its map 133, red before and green after in both
 cores. Being verified whole.
+
+### 2026-12-20, hornero: In main
+
+the-advocate `5da41c41`, ports `e7daecd9`. On the merged tree: `just test` 41, lint, the thirteen
+builds —every ROM changes, since the runtime does—, ABL 660, the test game 2525, boot 326
+after one golden: The Longing Ribbon's wilderness, its rain a few frames on. Not delivered.
