@@ -2,11 +2,11 @@
 name: "A panorama's cells do not know the backdrop's colour is theirs too"
 description: "In mode 1 the screen's backdrop is a fourth colour of every cell of the panorama, and the colours are shared out without it: only its exact pixels get it. Offering it to each pixel takes most of the blocks off The Frozen World's clouds, with no dithering"
 type: bug
-status: doing
+status: testing
 author: taro
 agents: [Hornero]
 game: frozen-world
-assignee: hornero
+assignee: taro
 links:
   relates: [big-pictures-and-panoramas-could-be-dithered]
   found: [a-small-thing-of-one-shade-can-be-lost-whole]
@@ -166,3 +166,10 @@ with 40 it costs less and the moon comes out in squares.
 
 Also: Lab took the reduction of A Blurred Line's map 3 from 3 to 42 seconds; with its
 values in a table it is 3 again, the same answers.
+
+### 2026-12-20, hornero: In main
+
+the-advocate `6418d5ee`, ports `b7468b6d`, the book `3651d8e`. On the merged tree: `just test` 41,
+lint, the thirteen builds, boot 326, ABL 660, the test game 2523, all green, with the
+goldens of both suites updated in commits of their own. Not delivered yet, and not seen
+on the console but for the test ROM's pictures.
