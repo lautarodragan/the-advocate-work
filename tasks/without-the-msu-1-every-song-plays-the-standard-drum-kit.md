@@ -2,10 +2,10 @@
 name: "Without the MSU-1 every song plays the standard drum kit"
 description: "A MIDI picks its drum kit with a program change on channel 10 —Power, Electronic, TR-808, Brush, Orchestra— and the SPC700's music always takes the standard one's samples: one in four of the songs with drums asks for another"
 type: research
-status: draft
+status: todo
 author: huron
 agents: [Hurón]
-assignee: taro
+assignee: hornero
 links:
   found-in: [without-the-msu-1-the-drums-all-sound-in-the-middle]
   found: [without-the-msu-1-some-instruments-are-out-of-tune, without-the-msu-1-the-six-toms-are-the-same-tom]
@@ -61,6 +61,10 @@ their kit and as the track, in `/shared/audio/2026-12-19-each-song-with-its-drum
 I recommend **1**: it is the instrument the song was written for, and in Vampires Dawn
 its drums come out at three times today's rate. If you said 1 to the drums in their
 places too, both fit in A Blurred Line, with some 13 KB to spare.
+
+### 2026-12-20, taro: a comment
+
+> (1). I listened to the versions in 2026-12-19-each-song-with-its-drum-kit and the correct drum kit does make a lot of difference.
 
 ## Log
 
