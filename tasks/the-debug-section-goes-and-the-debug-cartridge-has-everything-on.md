@@ -2,8 +2,8 @@
 name: "The [debug] section goes, and the debug cartridge has everything on"
 description: "Each port's [debug] switches the debug map, the debug screen, phasing and the enemies' HP on and off; taro wants release to say only which maps it leaves out, and a debug cartridge with every debugging aid always on. And [maps] test, empty in every project, goes"
 type: feature
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 author: hornero
 agents: [Hornero]
 ---
@@ -59,3 +59,13 @@ ROM for both, with the debug aids on; the debug map is also where ABL's playthro
 
 Recommendation: 2, with `release` built by `deliver` when it is asked for. It keeps one
 cartridge per build, and the suite and what you play are the same ROM, as today.
+
+### 2026-12-20, hornero: taro chose 2, in chat
+
+taro, in chat, 2026-12-20:
+
+> Dale, vamos con tu propuesta. Como `cargo build -r`.
+
+So, as cargo does: a build builds the `debug` cartridge by default, with every aid on; the suite
+runs it and it is what is delivered. `release`, the clean one, is built only when asked for
+—`advocate build --release`, `-r`— for a public delivery. To `todo`.
