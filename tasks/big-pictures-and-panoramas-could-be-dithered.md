@@ -137,3 +137,36 @@ palettes that know of the backdrop.
 
 In chat, 2026-12-20: "Creo que podríamos avanzar con el dithering, no?". Over the palettes
 that know of the backdrop, which are in main.
+
+### 2026-12-20, hornero: The seventeen panoramas at 2 bits: the checkers, and what they need
+
+Over the palettes in main. From afar, in CIEDE2000, the mean goes from 2.00 to 1.93, and
+the jump at the cells' edges from 1.08 to 0.64; the tiles stay in each map's budget. A
+smaller gain than the first mockup's, since the backdrop and Lab took much of it. Looked
+at raw and in composite: the paintings are all better or the same. Two defects:
+
+* **Loose specks**, where a cell's palette has nothing near and two far colours are
+  mixed. A pair more than 30 of Lab apart is no longer mixed: they go, and the mean is
+  1.955. In the picture: the original, flat, every pair, and the pairs up to 30 and 20.
+* **Pixel art gets dirty**: The Longing Ribbon's model house. A picture of up to 24
+  colours is left flat; those have from 6 to 17, the paintings from 31 up.
+
+![The specks](images/big-pictures-and-panoramas-could-be-dithered/specks.png)
+
+In branch `hornero-checkers`, being verified: `[graphics] panorama_dither`, on unless a
+project turns it off. The veils keep their own option.
+
+### 2026-12-20, hornero: Step 3 tried in a prototype: palettes chosen for mixing
+
+Not better everywhere. In Python, with each cell's real pixels and no budget of tiles, so
+its numbers are not the table's above: the bridge, 4.71 to 4.54, and it is much better to
+see; A Blurred Line's 3, 3.87 to 3.54; but Vampires Dawn's valley loses its sky's texture
+though its mean says better, 2.64 to 2.51. Left to right: flat, mixed, and mixed with the
+palettes chosen for it.
+
+![The bridge](images/big-pictures-and-panoramas-could-be-dithered/palettes-for-mixing-bridge.png)
+
+![The valley](images/big-pictures-and-panoramas-could-be-dithered/palettes-for-mixing-valley.png)
+
+What most shows now is the border between two cells of different palettes, which no
+dithering inside a cell can soften. A cost that sees that border is what to try next.
