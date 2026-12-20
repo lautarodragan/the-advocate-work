@@ -90,3 +90,29 @@ visible than the checkerboard:
 ![The bridge, mixed in stripes](images/big-pictures-and-panoramas-could-be-dithered/stripes.png)
 
 What is seen on the television decides between the two, and whether to go on.
+
+### 2026-12-19, hornero: The mockups lacked a colour: the backdrop
+
+taro, in chat, looking at the ROM in Mesen, asked what the black pixels were, the same
+ones in the four pictures. They were a mistake of the mockups': they came from captures
+of the layer alone, black where it draws nothing. The port shows there **the screen's
+backdrop**, a light lilac (176, 184, 192), the colour the picture draws most. And in
+mode 1 it is a fourth colour of every cell, which the mockups' dithering did not use and
+`dithered_palettes` does. So what this task said of cells with no lilac to mix was wrong.
+
+Made again from the game's `skycity1.png` and the port's build of it, on the 256x224 of
+the test ROM, which is replaced:
+
+| | today | checkered | stripes |
+|---|--:|--:|--:|
+| error | 12.2 | 11.0 | 11.0 |
+| error from afar | 9.6 | 6.9 | 7.0 |
+| extra jump at the edges | 1.9 | 0.6 | 0.4 |
+| distinct cells, of 896 | 738 | 860 | 865 |
+
+![Original, today, checkered and in stripes](images/big-pictures-and-panoramas-could-be-dithered/with-the-backdrop.png)
+
+The gain is larger than the first table's, and costs some 120 cells more of VRAM on this
+screen. taro, of the first ROM, on a television in composite:
+
+> en esta tele no vi ningún error llamativo en ninguno de los dos casos (cuadros/rayitas), y sí se ve mejor que sin dithering en ambos casos. voy a probar en la otra tele, que creo que esta tiene una calidad/definición inusualmente alta.
