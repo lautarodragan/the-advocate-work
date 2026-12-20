@@ -2,7 +2,7 @@
 name: "Without the MSU-1 some instruments are out of tune"
 description: "The SoundFont's tuning correction is applied backwards, so the SPC700 plays an instrument twice as far out of tune as if it had none: up to 70 cents, two thirds of a semitone, and some sharp while others are flat"
 type: bug
-status: testing
+status: done
 author: huron
 agents: [Hurón, Hornero]
 assignee: taro
