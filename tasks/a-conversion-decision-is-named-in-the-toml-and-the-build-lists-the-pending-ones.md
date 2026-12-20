@@ -83,3 +83,26 @@ now?
 Recommendation: 1. It is what lets `advocate build <game>.zip` work, and a pending list where
 every resize is a decision would be long for a game like Sunset; 2 can come per kind later if
 one of them keeps going wrong.
+
+## Log
+
+### 2026-12-20, hornero: A Blurred Line's .toml, read as decisions
+
+taro and Hornero, in chat, 2026-12-20, reading `abl/advocate.toml`:
+
+* **Decisions of what is lost**, which nothing detects: `[sound_effects]` (rates, the whole
+  ones, the ones the music pays for), `[windows.background]` (black for ablskin's gradient;
+  taro: "una transformación trivial y es buena UX que sea parte de `advocate build`"),
+  `[events] opaque` and `[events] counters`. Counters is not a lossless recognition, as Hornero
+  first said: `runtime/counter.s` draws the value with the timer's glyphs, not the game's digit
+  pictures, and takes on trust what the common event's chain means. It would become a lossless
+  recognition only if the opcode drew the game's own ten digits.
+* **Decisions of scope**: `[maps]` `below` and `excluded`. Much of `excluded` is detectable
+  —a folder of the tree, a map no `Teleport` reaches— and the build could offer it as a
+  pending decision.
+* **`opaque = ["savept"]`** dates from 2026-09-12, before translucent events were baked against
+  their floor and before the colour math for the ones that move (2026-12-13). Baked, a still
+  save point animates and blends exactly; what it cannot do is show the hero through it when he
+  stands behind it, and no priority bit helps: an object's priority orders it against the
+  background layers, objects among themselves go by OAM order, and the colour math never mixes
+  two objects. Measuring it baked against opaque, with captures, is the next step.
