@@ -2,10 +2,10 @@
 name: "The [debug] section goes, and the debug cartridge has everything on"
 description: "Each port's [debug] switches the debug map, the debug screen, phasing and the enemies' HP on and off; taro wants release to say only which maps it leaves out, and a debug cartridge with every debugging aid always on. And [maps] test, empty in every project, goes"
 type: feature
-status: todo
-assignee: hornero
+status: doing
+assignee: aguara
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Aguará]
 ---
 
 taro, in chat, 2026-12-20, reading A Blurred Line's `advocate.toml`:
@@ -69,3 +69,14 @@ taro, in chat, 2026-12-20:
 So, as cargo does: a build builds the `debug` cartridge by default, with every aid on; the suite
 runs it and it is what is delivered. `release`, the clean one, is built only when asked for
 —`advocate build --release`, `-r`— for a public delivery. To `todo`.
+
+## Log
+
+### 2026-12-20, hornero: Taken for Aguará, with the rest of the legacy
+
+taro, in chat, 2026-12-20:
+
+> Arrancala, y saquemos `[test]` también, y cualquier otra cosa que podamos sacar que haya quedado legacy y ensucie. Creo que me gustaría sacar `paths`.
+
+`[paths]` holds `data = "data"` (and `patches`, `cases` where there are) in every project: the
+layout becomes the tools' convention, relative to the project file. Assigned to Aguará.

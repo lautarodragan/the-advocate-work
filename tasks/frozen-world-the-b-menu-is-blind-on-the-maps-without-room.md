@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: mulita
 agents: [Mulita, Aguará]
+links:
+  relates: [frozen-world-the-original-b-menu-with-today-s-tools]
 ---
 
 Seen by Mulita on 2026-10-17, with the-advocate `939a8bd7` (branch
