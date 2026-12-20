@@ -106,3 +106,17 @@ taro and Hornero, in chat, 2026-12-20, reading `abl/advocate.toml`:
   stands behind it, and no priority bit helps: an object's priority orders it against the
   background layers, objects among themselves go by OAM order, and the colour math never mixes
   two objects. Measuring it baked against opaque, with captures, is the next step.
+
+### 2026-12-20, hornero: ABL's save point: opaque still pays
+
+Measured with the ports at `main`, ABL's `release` built twice in a worktree: as it is, and with
+`opaque = []`. All 33 save points are on the layer below the hero, so in RM2k the hero is always
+drawn over them and nobody is ever seen through one: the only question is colour.
+
+[Left opaque, right baked, maps 8, 37, 68, 69, 114, 20 and 32 from the top](images/a-conversion-decision-is-named-in-the-toml-and-the-build-lists-the-pending-ones/abl-save-point-opaque-and-baked.png)
+(snes9x, the hero teleported to the cell below each one). Baked, it blends over its floor and
+still animates; but on maps 8, 37, 68 and 69 it has no palette of its own and is drawn with
+someone else's (the converter's log: "graphic(s) without a palette of their own"): map 68's comes
+out grey, and on map 69 the joins move a villager's shirt from brown to red. On 114 it drops to
+13 colours for the timer, and on 166 and 278 the rain is lent a worse palette. So `opaque` still
+earns its place in ABL: a decision of the port, as it was.
