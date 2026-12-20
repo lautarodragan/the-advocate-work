@@ -2,9 +2,10 @@
 name: "A palette could reach its neighbour's colour, so that the grain crosses the border"
 description: "Two cells side by side with different palettes make a hard edge no dithering can soften, since neither has the other's colour; palettes chosen to share one would, at the cost of a colour somewhere else"
 type: research
-status: draft
+status: doing
 author: taro
 agents: [Hornero]
+assignee: hornero
 links:
   found-in: [big-pictures-and-panoramas-could-be-dithered]
 ---
@@ -57,3 +58,7 @@ with. The mean hardly moves, 3.06 to 3.12, and does not say any of it.
 
 Not started. The experiment is `bridge.py` in
 `/shared/captures/2026-12-20-panoramas-in-checkers/`.
+
+### 2026-12-20, hornero: Taken: taro asked for it
+
+In chat, 2026-12-20: "vamos con esa investigación".
