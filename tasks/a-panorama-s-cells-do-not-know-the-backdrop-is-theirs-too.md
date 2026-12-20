@@ -6,9 +6,10 @@ status: doing
 author: taro
 agents: [Hornero]
 game: frozen-world
-assignee: taro
+assignee: hornero
 links:
   relates: [big-pictures-and-panoramas-could-be-dithered]
+  found: [a-small-thing-of-one-shade-can-be-lost-whole]
 ---
 
 taro, 2026-12-19, in chat, on why the dithering mockups had black specks:
@@ -105,6 +106,11 @@ of all the suites that looks worse, and it is a picture of ours, drawn for the t
 
 I recommend **1**: the seventeen panoramas of the games look better or the same.
 
+### 2026-12-20, hornero: taro said yes in chat
+
+"dale", 2026-12-20: option 1. The goldens are updated, and the moon is
+[`a-small-thing-of-one-shade-can-be-lost-whole`](a-small-thing-of-one-shade-can-be-lost-whole.md).
+
 ## Log
 
 ### 2026-12-19, hornero: Opened, from taro's question
@@ -156,7 +162,7 @@ moon loses its shadow. In Lab its twelve colours go to the blue stars and the da
 and the shadow, 358 pixels, goes with the light. More starts of the search do not help:
 with 40 it costs less and the moon comes out in squares.
 
-![The original, by luma, in Lab, and in Lab with 40 starts](images/a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too/moon.png)
+![The original, by luma, in Lab, and in Lab with 40 starts](images/a-small-thing-of-one-shade-can-be-lost-whole/moon.png)
 
 Also: Lab took the reduction of A Blurred Line's map 3 from 3 to 42 seconds; with its
 values in a table it is 3 again, the same answers.
