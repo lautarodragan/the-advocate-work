@@ -41,3 +41,10 @@ there was and calls `CancelMoveRoute`.
 Found following taro's captures. The original's scene was played under Wine to its end,
 without a capture of the frame she is exchanged on: what says she has to be on row 52 is
 the page's own arithmetic, 47 and five, on the cell the other Jeannine stands.
+
+### 2026-12-20, hornero: Fixed in a branch
+
+`hornero-empty-route`: the route is emitted without commands, and stops whoever has one.
+The same scene tick by tick: she stops on row 47 and ends on 52; the camera stops on 8.
+The test game's `repeats-empty`, on its map 133, red before and green after in both
+cores. Being verified whole.

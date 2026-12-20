@@ -66,6 +66,12 @@ places too, both fit in A Blurred Line, with some 13 KB to spare.
 
 > (1). I listened to the versions in 2026-12-19-each-song-with-its-drum-kit and the correct drum kit does make a lot of difference.
 
+### 2026-12-20, hornero: option 1, and it waits its turn
+
+Noted: the right kit for each song. It goes in with the drums in their places, whose
+branch touches the same files, and heard again on top of the tuning, which both samples
+were made before. Not started: The Longing Ribbon's bugs go first.
+
 ## Log
 
 ### 2026-12-19, huron: written
