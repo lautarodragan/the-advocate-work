@@ -5,7 +5,7 @@ type: research
 status: doing
 author: taro
 agents: [Hornero]
-assignee: hornero
+assignee: taro
 links:
   found-in: [big-pictures-and-panoramas-could-be-dithered]
 ---
@@ -52,6 +52,20 @@ with. The mean hardly moves, 3.06 to 3.12, and does not say any of it.
 
 ## Comments
 
+### 2026-12-20, hornero: a question for taro
+
+Does it go into the converter? On a television: `colours-first`, beside the builds, nine
+panoramas as the original, today, and this way.
+
+1. **Colours first, tiles after**: a new step in Adeleine and Wally's panorama at 2 bits.
+   No more memory and nothing at run time; the conversion takes a little longer.
+2. **And the neighbours too**: the same, and the palettes count the jump between cells,
+   looked at again once 1 is in. More work, and it may come to nothing.
+3. **Neither**: as it is.
+
+I recommend **1**, and leaving the neighbours for later: most of what there was to gain
+was in the order.
+
 ## Log
 
 ### 2026-12-20, hornero: Opened, from taro's question
@@ -62,3 +76,44 @@ Not started. The experiment is `bridge.py` in
 ### 2026-12-20, hornero: Taken: taro asked for it
 
 In chat, 2026-12-20: "vamos con esa investigación".
+
+### 2026-12-20, hornero: Found: the border helps, and the order of the steps more
+
+A prototype in Python over fourteen paintings, always **inside the tiles each map has**.
+"Afar" is CIEDE2000 blurred; "seam", how much the error jumps from a cell to the next.
+
+1. **Palettes that count the jump between neighbours.** With no limit of tiles, the best
+   seen: The Way's sky loses nearly all its blocks, and Vampires Dawn's 128 its steps
+   without breaking its edges. But it wants a fifth more tiles, and made to fit, part of
+   it goes; on that 128 it ends worse. Alone it is not worth it.
+2. **The reason is the order.** Today the cells are grouped *before* the colours are
+   chosen, by what the original has, so that what comes out fits; the grain then tells
+   apart cells again and they are grouped tighter still. Choosing the palettes over the
+   whole picture, drawing it, and **only then making one of the tiles that differ least**
+   keeps much more. With today's own palettes and nothing else changed:
+
+| | today | colours first |
+|---|--:|--:|
+| afar, the mean | 1.82 | 1.72 |
+| seam, the mean | 1.98 | 1.80 |
+| The Way 3, afar | 2.10 | 1.97 |
+| The Frozen World 140, afar | 5.07 | 4.77 |
+| A Blurred Line 3, seam | 8.64 | 6.91 |
+| Vampires Dawn 77, seam | 1.73 | 1.81 |
+
+None of the fourteen is farther from its original, and to see they are better or the
+same; the last row is the only seam of them that grows by more than a hundredth.
+
+![The Way 3: the original, today, colours first](images/a-palette-could-reach-the-next-cell-s-colour/first-the-way-3.png)
+
+![The Frozen World 140](images/a-palette-could-reach-the-next-cell-s-colour/first-frozen-world-140.png)
+
+![A Blurred Line 3](images/a-palette-could-reach-the-next-cell-s-colour/first-abl-3.png)
+
+![Vampires Dawn 128](images/a-palette-could-reach-the-next-cell-s-colour/first-vampires-dawn-128.png)
+
+**A trap**: a tile is compared with what was *drawn*, not with the original. Against the
+original, a sky the palette cannot reach took a tile with a brown line, nearer in the
+mean, and Vampires Dawn's 128 was full of dashes.
+
+All of it, with the prototype, in `/shared/captures/2026-12-20-colours-first-tiles-after/`.
