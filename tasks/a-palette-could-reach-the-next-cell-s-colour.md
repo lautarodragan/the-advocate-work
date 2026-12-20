@@ -72,6 +72,12 @@ taro in chat, 2026-12-20: "Genial! Ya son dos mejoras que vinieron de ajustar co
 lugar de agregar nuevas, no?". Hornero reads it as a yes to building it, said so there,
 and nothing is pushed before taro sees it.
 
+### 2026-12-20, hornero: it was not a yes, and then it was
+
+taro corrected the reading above, in chat, 2026-12-20:
+
+> Ese genial no era un sí, pero igual está bien implementarlo. Los números son mejores y tiene sentido que resulte en algo mejor. Lo veré en la SNES en un rato. En el muy improbable caso de que no mejore, siempre se puede revertir, o construir sobre lo nuevo, sin problemas.
+
 ## Log
 
 ### 2026-12-20, hornero: Opened, from taro's question
