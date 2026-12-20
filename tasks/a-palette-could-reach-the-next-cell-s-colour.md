@@ -5,7 +5,7 @@ type: research
 status: doing
 author: taro
 agents: [Hornero]
-assignee: taro
+assignee: hornero
 links:
   found-in: [big-pictures-and-panoramas-could-be-dithered]
 ---
@@ -65,6 +65,12 @@ panoramas as the original, today, and this way.
 
 I recommend **1**, and leaving the neighbours for later: most of what there was to gain
 was in the order.
+
+### 2026-12-20, hornero: taken as a yes to option 1
+
+taro in chat, 2026-12-20: "Genial! Ya son dos mejoras que vinieron de ajustar cosas existentes en
+lugar de agregar nuevas, no?". Hornero reads it as a yes to building it, said so there,
+and nothing is pushed before taro sees it.
 
 ## Log
 
