@@ -2,8 +2,8 @@
 name: "Desert Nightmare: the warehouse's silhouette comes down beside the skylight"
 description: "On map 28 the silhouette before the monster's battle is drawn since 2026-12-05, but some twenty pixels left of and above the skylight RPG_RT puts it on: the console scales a screen picture four fifths across, and on a map of one screen RM2k's screen is the map"
 type: bug
-status: doing
-assignee: hornero
+status: testing
+assignee: taro
 agents: [Aguará]
 author: aguara
 game: desert-nightmare
@@ -148,3 +148,15 @@ So `drawn_on_map` and `screen_covers` go; the converter warns of each candidate 
 line and parameter to change, and Desert Nightmare's `data/` shows map 28's pictures with the
 map. Equivalent in RPG_RT: easyrpg-player's `Game_Map::SetPositionX` clamps a map that does not
 loop to `max(0, min(map_width - screen_width, x))`, 0 on one of 20x15 or less: never centred.
+
+### 2026-12-20, hornero: In main: the warning and the edit of data/
+
+Merged and pushed. Verified on the merged tree with its tools: `just test` 41 passed (after
+asking Ditto for the map's path, which `test_dump_readers.py` caught), lint green, the thirteen
+ports build, `advocate compare` against main's builds: twelve byte for byte equal, Desert
+Nightmare different; `just boot` 326 passed, ABL 660 passed, the test game 2525 passed. The
+delivered builds show the same scene, so nothing is delivered again. taro, in chat:
+
+> Ambas solucionan el problema. Podemos pasarlo al .toml más tarde, así tenemos algo que prueba ese sistema
+
+So it moves to the `.toml` with the pending decisions, as their first case.
