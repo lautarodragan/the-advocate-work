@@ -2,11 +2,11 @@
 name: "An event drawn with a tile takes an object four times its size"
 description: "A 16x16 tile of the chipset goes as a 32x32 object, mostly transparent: six in a row spend what twelve would, and two rows overlap. The Longing Ribbon's gates go past a line's slivers, and the heroine loses her head walking through"
 type: bug
-status: testing
+status: queued
 author: taro
 agents: [Hornero, Cardón]
 game: the-longing-ribbon
-assignee: taro
+assignee: hornero
 links:
   found: [the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects, a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame, a-title-band-with-no-background-palette-leaves-its-map-out]
 ---
@@ -180,3 +180,14 @@ test-game` 2529 passed; `just lint-runtime` green; ABL's `just tests` 660 passed
 and Vampires Dawn's map 399 left out, above—. `cargo test` of wally, mapdata and
 convert green after the last merge of `main`. Not run on the last merge: the ROM
 suites.
+
+### 2026-12-20, hornero: Not merged: waits for its blocker and two answers
+
+Cardón's branches `cardon-tile-events` (the-advocate `b737752d`, ports `af163129`, docs `cb34279`)
+are not merged: its own boot run left Vampires Dawn without map 399
+(`a-title-band-with-no-background-palette-leaves-its-map-out`, which blocks it) and Zounds' map
+96 slower than its test allows
+(`a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame`, a question for taro), and
+the rain loses objects first on a full screen
+(`the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects`, a question for taro). Queued
+until the blocker is fixed and taro answers; then merged and verified on main.
