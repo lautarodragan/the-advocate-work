@@ -2,10 +2,11 @@
 name: "A panorama's cells do not know the backdrop's colour is theirs too"
 description: "In mode 1 the screen's backdrop is a fourth colour of every cell of the panorama, and the colours are shared out without it: only its exact pixels get it. Offering it to each pixel takes most of the blocks off The Frozen World's clouds, with no dithering"
 type: bug
-status: todo
+status: doing
 author: taro
 agents: [Hornero]
 game: frozen-world
+assignee: hornero
 links:
   relates: [big-pictures-and-panoramas-could-be-dithered]
 ---
@@ -65,3 +66,7 @@ over what comes out.
 Read in the code and measured with a mockup, not in the converter. Not started: nothing
 new is launched for now. The mockup's source is in
 `/shared/captures/2026-12-19-dithering-a-panorama/rom/`, `free.py`.
+
+### 2026-12-19, hornero: Taken: taro asked for it
+
+In chat: "Dale, vamos con el 1". This one alone; the pause holds for the rest.
