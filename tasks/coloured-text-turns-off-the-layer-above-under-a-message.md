@@ -6,7 +6,7 @@ status: doing
 author: taro
 agents: [Hornero]
 game: the-longing-ribbon
-assignee: hornero
+assignee: taro
 ---
 
 taro, 2026-12-20, on The Longing Ribbon's maps 7 and 21:
@@ -37,6 +37,27 @@ The five with transparent windows and no colours have it on.
 **The arrow is right**: it cuts the window's border in the original too, the System's own
 drawing. Compared under Wine, the same cells.
 
+## Comments
+
+### 2026-12-20, hornero: a question for taro
+
+Coloured text under the layer above fits in every port, but not in the test game, which carries
+every feature at once and with them ink: its code is 1372 bytes over and its far RAM 43. Making
+it fit is a choice of where to put the cost:
+
+1. **Spread it**: split the layer's routines across the three code banks (the vblank's 926 bytes
+   to FAR2, two more to FAR3) and find 43 bytes of far RAM in the test game. Fits today; leaves
+   A Blurred Line's FAR2 with about 90 bytes and Zounds' FAR3 with about 440, so the next feature
+   that needs those banks finds them full.
+2. **Per game**: the layer under coloured text only where the project asks for it
+   (`[graphics] layer_under_text = true`); The Longing Ribbon asks, and the test game tests it on
+   a cartridge of its own instead of the everything-on one. No game pays for what it doesn't use.
+3. **Leave it**: coloured text keeps turning the layer off, as today; The Longing Ribbon's
+   messages keep their black blocks.
+
+Recommendation: 2. Only The Longing Ribbon needs it today, and it keeps the banks' room for the
+next thing.
+
 ## Log
 
 ### 2026-12-20, hornero: Opened
@@ -64,3 +85,20 @@ without background, before and after:
 
 The black block at the right is gone; behind the first letters, which stand on the wall,
 the cells are still empty: the map has no room for the text's 14 colours. Being verified.
+
+### 2026-12-20, hornero: Fits in the twelve games, not in the test game
+
+Branch `hornero-ink` in both repos, with `e6e4cae0` on top: the layer's code moved from FAR3 to
+FAR4 (FAR3 went 1642 bytes over in Zounds); a System whose text takes all fifteen entries no
+longer panics (Desert Nightmare, The Way); Vampires Dawn leaves the layer out with
+`[graphics] layer_under_text = false`, its far RAM 146 bytes short.
+
+Verified on the local merge, with `just install advocate` from it: `just test` green, the thirteen
+games build, ABL 660 passed; `just boot` 1 failed of 326, not read yet. **Red**: the test game's
+`lint` cartridge does not link: FAR4 1372 bytes over and FARRAM 43. Its System inks its text, so
+until now it never assembled the layer at all; it is the first cartridge with ink and every
+feature. The layer's routines, measured in Zounds: 2528 bytes, `msg_layer_vblank` 926 of them.
+
+Room left per bank with the layer in FAR4 (FAR2, FAR3, FAR4, far RAM): ABL 1017/8361/7578/264,
+Zounds 1742/969/2461/1263, Vampires Dawn 1696/5226/3058/111; the test game, before, about
+1496/1407/1156. The local merge on ~/the-advocate main is not pushed.
