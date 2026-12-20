@@ -2,12 +2,13 @@
 name: "Big pictures, panoramas and painted maps could be dithered"
 description: "Where few colours fit, a picture comes out in flat 8x8 blocks. Adeleine already dithers towards the original, and only Vampires Dawn's fog uses it; on The Frozen World's bridge a mockup with today's palettes softens the clouds' blocks"
 type: research
-status: doing
+status: todo
 author: taro
 agents: [Hornero]
-assignee: taro
+assignee: hornero
 links:
   relates: [a-colour-s-pixels-are-shared-evenly-among-its-tiles-when-adeleine-reduces, vampires-dawn-the-fog-at-2-bits-dithered, a-panorama-s-cells-do-not-know-the-backdrop-is-theirs-too]
+  found: [a-palette-could-reach-the-next-cell-s-colour]
 ---
 
 taro, 2026-12-19, in chat, after looking at Adeleine's captures:
@@ -63,6 +64,10 @@ The goldens that move are in `/shared/captures/2026-12-20-panoramas-in-checkers/
 3. **It does not go in**: what it gains now is not worth the grain.
 
 I recommend **1**: small, but always for the better on a tube.
+
+### 2026-12-20, hornero: taro said yes in chat
+
+"Dale!", 2026-12-20: option 1, on for every game.
 
 ## Log
 
@@ -192,3 +197,13 @@ Vampires Dawn, Zounds and A Blurred Line change; the other seven are equal—, t
 game 2523. Boot 325 and ABL 656: the five reds are goldens, of 91 to 485 pixels, all of
 the panorama; looked at, and they are its grain. No ROM test sees a dithered panorama
 but those: the rest is in Wally's tests.
+
+### 2026-12-20, hornero: The panoramas at 2 bits are in main
+
+the-advocate `f0b3e877`, ports `94e989be`, the book `a3ffbfd`. After the goldens: ABL 660, boot 326;
+the test game's 2523 were green on the same merge. Not delivered yet.
+
+**What is left of this task**: the panoramas at 4 bits, the painted maps and the big
+pictures, which have fifteen colours a cell and gain less, to be looked at the same way.
+What taro asked about two neighbouring cells is
+[`a-palette-could-reach-the-next-cell-s-colour`](a-palette-could-reach-the-next-cell-s-colour.md).
