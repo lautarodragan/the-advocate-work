@@ -2,10 +2,11 @@
 name: "Coloured text turns off the layer above under a message"
 description: "A message without its background keeps the map's layer above, mixed with its letters, but not in a game whose texts change colour: the seven that do lose roofs and walls on every line of text"
 type: bug
-status: todo
+status: doing
 author: taro
 agents: [Hornero]
 game: the-longing-ribbon
+assignee: hornero
 ---
 
 taro, 2026-12-20, on The Longing Ribbon's maps 7 and 21:
@@ -41,3 +42,25 @@ drawing. Compared under Wine, the same cells.
 ### 2026-12-20, hornero: Opened
 
 Read in the code and counted over the thirteen games. Not started.
+
+### 2026-12-20, hornero: Steps 1 and 3 in a branch
+
+taro, in chat: "Vamos con las rejas primero, y luego el texto" (Cardón has the gates).
+
+Branch `hornero-ink`. Two things:
+
+* **Coloured text**: the text's entries are the glyph rows' and the shadow's, and in a
+  cartridge that types colours also the box's ink and the window's nearest a colour
+  takes; the ink a box sets goes into the copies too —`layer_ink`, from the vblank that
+  writes it—, and the tint keeps it. The runtime's two gates on `TEXT_INK_ENTRY` are gone.
+* **Where the palettes have no room**: the map's byte says so, `TILES_ONLY`, and the
+  window carries the layer in the cells without letters; a letter goes over nothing.
+
+In The Longing Ribbon, of 113 maps: 13 carry the layer under the letters too, 71 beside
+them, 27 have no layer above, and before all were 0. Map 7, the last frame of each box
+without background, before and after:
+
+![The gate's messages, before and after](images/coloured-text-turns-off-the-layer-above-under-a-message/ends.png)
+
+The black block at the right is gone; behind the first letters, which stand on the wall,
+the cells are still empty: the map has no room for the text's 14 colours. Being verified.
