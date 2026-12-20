@@ -173,3 +173,7 @@ the-advocate `6418d5ee`, ports `b7468b6d`, the book `3651d8e`. On the merged tre
 lint, the thirteen builds, boot 326, ABL 660, the test game 2523, all green, with the
 goldens of both suites updated in commits of their own. Not delivered yet, and not seen
 on the console but for the test ROM's pictures.
+
+### 2026-12-20, hornero: Delivered
+
+The thirteen builds, with tracks and without, from the-advocate `6418d5ee`. CI green.
