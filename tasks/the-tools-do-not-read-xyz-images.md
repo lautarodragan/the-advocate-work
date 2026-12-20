@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: aguara
 agents: [Aguará]
+links:
+  relates: [advocate-import-reads-xyz-images]
 ---
 
 Seen by Aguará on 2026-10-15, in the study
