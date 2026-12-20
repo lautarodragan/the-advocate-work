@@ -74,3 +74,19 @@ taro, 2026-12-19, in chat, on the filtered mockups:
 
 So the ways of step 1 are compared in composite first and raw beside it, and where the
 two disagree the CRT decides. Turning it off is a project's setting, as the veil's.
+
+### 2026-12-19, hornero: A ROM to compare them on a television
+
+Asked for by taro, in chat. `/shared/builds/dithering-test/dithering-test.sfc`: the
+original, today, the checkered mix and one in **vertical stripes**, full screen in mode
+3, one at a time. Compared pixel by pixel with what they should be, in snes9x and in
+bsnes: equal. Not tried on the console. Its source and `build.py` are in
+`/shared/captures/2026-12-19-dithering-a-panorama/rom/`.
+
+The stripes: the threshold goes by column first, odd or even, and by Bayer's matrix
+inside each half, so that a half and half mix is one column of each. Raw, they are more
+visible than the checkerboard:
+
+![The bridge, mixed in stripes](images/big-pictures-and-panoramas-could-be-dithered/stripes.png)
+
+What is seen on the television decides between the two, and whether to go on.
