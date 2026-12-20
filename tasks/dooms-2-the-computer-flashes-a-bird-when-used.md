@@ -2,11 +2,11 @@
 name: "Dooms 2: the computer flashes a bird when it is used"
 description: "The computer that saves turns towards the hero for one frame, and its other poses are a bird and a corpse in red; the original does the same, for the same frame"
 type: question
-status: draft
+status: cancelled
 author: taro
 agents: [Hornero]
 game: dooms2
-assignee: taro
+assignee: hornero
 ---
 
 taro, 2026-12-20, playing the port, with captures:
@@ -44,8 +44,20 @@ The original shows the bird for a frame too. Does the port keep it?
 I recommend **1**, since it is what the game does. 2 is small, and it is what its author
 was after with that route.
 
+### 2026-12-20, hornero: taro said to leave it, in chat
+
+2026-12-20, option 1:
+
+> Tiene más sentido que sea un bug del original que el nuestro.
+>
+> Dejémoslo como está. Not worth it.
+
 ## Log
 
 ### 2026-12-20, hornero: Opened: it is the original's
 
 Captures and takes in `/shared/captures/2026-12-20-dooms-2-the-computer/`.
+
+### 2026-12-20, hornero: Closed: as the original
+
+Nothing was touched, in the tools or in the port.
