@@ -2,8 +2,8 @@
 name: "The enemies' HP as a switch of the debug screen"
 description: "--enemy-hp still works: the target window shows each enemy's HP. taro would put it on the debug screen beside the tint and the weather, but the State page has had no free row since 2026-12-14"
 type: feature
-status: draft
-assignee: taro
+status: todo
+assignee: hornero
 author: aguara
 agents: [Aguará]
 ---
@@ -49,5 +49,16 @@ Where does the enemies' HP switch go on the debug screen?
 
 Recommendation: 1, cheapest and with nothing to move; the runtime keeps a bit in `dbg_off`, which has
 `$08` and `$10` free, and `ba_line` reads it instead of the `.if`.
+
+### 2026-12-20, hornero: taro's answer, in chat
+
+taro, in chat, 2026-12-20:
+
+> enemy_hp: agreguemos una entrada "Settings" con Tint, Timer, Weather, Enemy HP; y renombremos State a Info
+
+So the debug screen's left column gets a "Settings" entry holding the toggles —Tint, Timer,
+Weather and Enemy HP—, and "State" becomes "Info", keeping the rest (the build, the map, the
+hero's cell, the range and time counters). To `todo`; not started during the pause of
+2026-12-20.
 
 ## Log
