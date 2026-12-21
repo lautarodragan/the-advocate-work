@@ -2,8 +2,8 @@
 name: "The [debug] section goes, and the debug cartridge has everything on"
 description: "Each port's [debug] switches the debug map, the debug screen, phasing and the enemies' HP on and off; taro wants release to say only which maps it leaves out, and a debug cartridge with every debugging aid always on. And [maps] test, empty in every project, goes"
 type: feature
-status: doing
-assignee: aguara
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Aguará]
 ---
@@ -162,3 +162,29 @@ Meanwhile it stays the converter's `--enemy-hp`, which no build turns on by itse
 Not the same as ABL's: its page 0 also adds Uname and Kazar, and the ports' harness chooses the real
 game by its case. A question for taro in the draft
 [`zounds-enters-its-debug-room-by-a-start-not-a-page`](zounds-enters-its-debug-room-by-a-start-not-a-page.md).
+
+### 2026-12-20, aguara: Suites green; to testing
+
+Branches `aguara-debug`: the-advocate `54ae503c`, `131c2d13`, `f4a80b24` (a converter test that
+still wanted `cropped_pictures` written); the ports `e63a551d`, `eb7017e9`; the docs `fa91ea5`.
+None of the three code repos' `main` moved since the commits they start from.
+
+What was run, with the branch's tools (`just install-local .local-tools advocate` in the
+the-advocate worktree; the ports with that `bin/` first on the PATH):
+
+* the-advocate: `just test` 41 passed; `just lint` green (fmt, clippy, Goombario over the test
+  game's fourteen cartridges); `SOUNDFONT=…/FluidR3_GM.sf2 just test-game` 2525 passed, 7 skipped,
+  1 xfailed; `DITTO_CORPUS=… SOUNDFONT=… just rust-test` green.
+* the ports: `just build` and `just build --release` of every game; `just boot` 326 passed;
+  `just tests` in `abl/` 660 passed, 2 skipped, on the debug build (`profile: debug`, the debug
+  map in, the patch check with nothing stale).
+
+**What no suite runs**: the clean build of any game. It is built and compared byte for byte
+against the old build with the aids off (equal, all thirteen), but nothing plays it; ABL's suite
+refuses it on purpose.
+
+When merging: `just install advocate` (rm2k-project, the cartridges, the patches, the converter
+and the audio stage all reach it). The ports' builds move from `build/release/` to `build/debug/`;
+an old `build/release/` left in a checkout is the old build, and `just build --release` writes
+the clean one over it. Frozen World's `advocate.toml`, `README.md` and `cases/` are touched here
+and Calandria is working on that port.
