@@ -138,3 +138,12 @@ What ran, with this branch's tools (`.local-tools`):
   `advocate compare`. ABL's `-r` was not built: the same `.if DEBUG_SCREEN` holds there.
 
 Captures for taro in `/shared/captures/2026-12-20-debug-settings/`.
+
+### 2026-12-20, tijereta: main merged again
+
+`main` moved while this ran —Mulita's shadows, which touch `request.rs` and `emit.rs`, merged
+without conflicts—: merged into the three branches, the-advocate `eb707914`, the ports `9cef3222`,
+the book `56cc1f0`. Run again on the merged tree with its tools: `just test` 41 passed; the test
+game's `test_debug_screen.py`, `test_battle_attack_results.py` and `test_battle_scene.py`, 46
+passed; `abl/` `just tests`, 660 passed, 2 skipped. The whole test game and the ports' boot were not
+run again after this merge.
