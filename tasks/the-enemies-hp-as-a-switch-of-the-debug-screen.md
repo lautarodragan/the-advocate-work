@@ -2,10 +2,12 @@
 name: "The enemies' HP as a switch of the debug screen"
 description: "--enemy-hp still works: the target window shows each enemy's HP. taro would put it on the debug screen beside the tint and the weather, but the State page has had no free row since 2026-12-14"
 type: feature
-status: doing
-assignee: tijereta
+status: testing
+assignee: taro
 author: aguara
 agents: [Aguará, Tijereta]
+links:
+  found: [four-ports-tests-read-build-release-which-the-debug-build-does-not-write]
 ---
 
 From the task
@@ -72,3 +74,76 @@ taro, in chat, 2026-12-20:
 Settings: Tint, Timer, Weather, Enemy HP, Invincible. Assigned to Tijereta.
 
 ## Log
+
+### 2026-12-20, tijereta: the plan
+
+From the-advocate `b3c3f18e` and the ports `23c37a72` (branch `aguara-debug`), branches
+`tijereta-settings` in both.
+
+* The state's page keeps being the last; its ranges' window reads `Settings`, `Info`, `Save now`,
+  `Open menu`. `Settings` lists Tint, Timer, Weather, Enemy HP and Invincible; `Info` the two PPU
+  counts and, under them, the build, the map and the hero's cell. The actions show `Info`'s rows.
+* Enemy HP and Invincible are two more bits of `dbg_off`, `$08` and `$10` —free—, but **on** while
+  set, where the other three are forced **off** while set. A reset clears them as it clears the rest.
+* Enemy HP: `ba_line` reads the bit under `.if ::DEBUG_SCREEN`; `--enemy-hp` and `BA_HP_ENEMIES`
+  go —the `lint` cartridge has `--debug-screen`, so the branch is still assembled there—.
+* Invincible: every attack and offensive skill aimed at a member of the party misses —the hit
+  chance at 0 for an attack, the skill fails before its rolls—. Not damage set to 0: a miss also
+  keeps the states an attack or a skill brings off the party.
+
+### 2026-12-20, tijereta: built, the screen and the battle in the test game
+
+Done as planned. The captures: `Settings` with the five rows, `Info` with the counts and, under
+them, the build, the map and the hero; in the arena's battle with the Warden, the target window says
+`Drake HP999` —its 2000 capped at three digits, as `ba_capped` already caps every HP—.
+
+The new test, `test_enemy_hp_and_invincible_from_settings` in `tests/test_debug_screen.py`, runs on
+the `lint` cartridge, the one with the debug screen and the whole game: A on `Enemy HP` and
+`Invincible`, its golden and the bits, then the Warden's battle: the target window's golden, and
+turns of the party defending, seed by seed until the Drake has both attacked and thrown Flame Field,
+with every Drake attack a miss and the party's HP unmoved. It is red before by construction:
+`DBG_ON_ENEMY_HP` and the rows did not exist.
+
+**The clean build costs nothing**: every cartridge of the test game without `--debug-screen` —
+`release` and the eleven others— is equal byte for byte to `b3c3f18e`'s, ROM and `.msu`, by
+`advocate compare`; `debug`, `study` and `lint` differ, as they must.
+
+Goldens that changed, the state's page's six: `debug-screen-state`, `-state-off`,
+`-state-counts`, `-state-map`, `-state-map-cut`, `-state-another-build-s-save` —`Settings` and `Info`
+in the ranges' window, and each list its own rows—; and two new, `debug-screen-settings-on` and
+`battle-target-enemy-hp`. The seek test counts 4 into the page, on `Settings`, and 5 more down to
+`Info` for the hero's cell, as before in total.
+
+The ports' `tests/test_debug_screen_room.py` asserted the page's old shape: updated.
+
+### 2026-12-20, tijereta: verified, to testing
+
+Branches `tijereta-settings`: the-advocate `29731538` (`fd12ff91` the code, `6dc24816` the
+goldens, then `main` merged —its tree was already `b3c3f18e`'s—), the ports `481727bd`
+(`aef27597`, the debug screen room test), the book `dd17df2` (on Aguará's `fa91ea5`, which `main`
+of the book did not have yet). To install when merging: `advocate`.
+
+What ran, with this branch's tools (`.local-tools`):
+
+* `just test`: 41 passed. `just lint` with `SOUNDFONT`: green, Rust and Goombario over every
+  cartridge. `just crate-test` of `screens`, `mapdata` and `convert`: 311 passed.
+* `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`: 2528 passed, 8 skipped, 1 xfailed.
+* The ports' `just boot`: 322 passed, 4 failed, all four `FileNotFoundError` on `build/release/`,
+  which the debug build does not write: not this change, a draft,
+  [`four-ports-tests-read-build-release-which-the-debug-build-does-not-write`](four-ports-tests-read-build-release-which-the-debug-build-does-not-write.md).
+  `test_debug_screen_room.py`, the one this change reaches, passed on every game.
+* `abl/` `just tests`: 660 passed, 2 skipped. `abl.sfc` (debug) sha256 `ae204b2c…`; `just space`:
+  bank 1 1558 B, bank $C0 919 B left.
+* The clean build: every test-game cartridge without the debug screen equal to `b3c3f18e`'s by
+  `advocate compare`. ABL's `-r` was not built: the same `.if DEBUG_SCREEN` holds there.
+
+Captures for taro in `/shared/captures/2026-12-20-debug-settings/`.
+
+### 2026-12-20, tijereta: main merged again
+
+`main` moved while this ran —Mulita's shadows, which touch `request.rs` and `emit.rs`, merged
+without conflicts—: merged into the three branches, the-advocate `eb707914`, the ports `9cef3222`,
+the book `56cc1f0`. Run again on the merged tree with its tools: `just test` 41 passed; the test
+game's `test_debug_screen.py`, `test_battle_attack_results.py` and `test_battle_scene.py`, 46
+passed; `abl/` `just tests`, 660 passed, 2 skipped. The whole test game and the ports' boot were not
+run again after this merge.
