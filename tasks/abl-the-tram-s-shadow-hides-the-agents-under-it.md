@@ -2,10 +2,10 @@
 name: "ABL: the tram's shadow hides the agents under it"
 description: "On map 311, Clearing, the hover tram's shadow is a picture at 50 % transparency, which RM2k draws over the events and through which they show darkened; the console mixes a picture's objects with the background layers only, so the agents under it are covered instead"
 type: bug
-status: draft
-assignee: taro
+status: doing
+assignee: mulita
 author: taro
-agents: [Hornero]
+agents: [Hornero, Mulita]
 game: abl
 ---
 
@@ -43,3 +43,24 @@ The console cannot show an object through another one. What should the agents do
 
 Recommendation: 2, after measuring which pictures in the ports it changes and checking RPG_RT
 under Wine, which the next step would do first.
+
+### 2026-12-20, hornero: taro's answer, in chat
+
+taro, in chat, 2026-12-20:
+
+> Dibujarlos sin oscurecer es mejor que no dibujarlos. En ningún caso puede color math afectar a un objeto? Es imposible dibujar una sombra sobre un NPC en SNES?
+
+Hornero: it can, if the shadow is not an object: (a) the PPU's windows, shaped line by line by
+HDMA, with the colour math subtracting a fixed colour inside them, which darkens the background
+and the objects of palettes 4 to 7; or (b) the shadow on a background layer of the subscreen,
+subtracted. taro:
+
+> Sip. Por lo que veo, en ese mapa usamos BG1 (normal) y BG2 (copas de árboles, una de las cuales comparte línea horizontal con la sombra, y texto). Cualquier ajuste que hagamos va a ser muy específico a esta escena, pero me interesa probarlo. Luego vemos cómo podemos generalizarlo (distribuido entre cosas del conversor y cosas del .toml, tal vez).
+>
+> Cosas que se me ocurren:
+> - en este mapa, BG2 lleva las copas de los árboles, que se podrían hornear. Justo en ese mapa nunca se camina libremente, así que el único caso que podría molestar por tener la copa debajo de los NPCs no ocurre. eso nos permitiría usar BG2 para la sombra exclusivamente.
+> - la opción 1 me gusta. tendríamos una opción en el toml, algo así como `[pictures] archivo = "is_shadow"`, así tratamos a la imagen entera como una ventana, interpretando cada pixel como 1 bit, y aplicando una resta. la imagen es continua, así que una sola ventana alcanza. podemos tirar un warning en el log si detectamos que una imagen tendría más de una o dos ventanas por línea. en el caso de hovershadow, a simple vista, todas las líneas horizontales de la sombra empiezan y terminan, sin huecos.
+
+So: first the characters drawn whole over a translucent picture that goes with the map (better
+than lost, taro's), then the shadow as a window with the colour math subtracting, declared in the
+`.toml`, tried on this scene.
