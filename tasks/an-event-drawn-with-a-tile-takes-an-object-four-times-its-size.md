@@ -41,6 +41,14 @@ events with tiles: the same would free them slots too.
 see —the open gate is behind the wall—, and the gates in BG2 with the walls baked into
 BG1 in front.
 
+## Comments
+
+### 2026-12-21, hornero: taro: the gate in BG2, as an experiment
+
+taro, in chat, 2026-12-21:
+
+> Rejas: lol debería haberte leído todo — acababas de decir lo del lag. Creo que me gustaría probar usar bg2 para la reja en modo (4 era?). Para un experimento, podríamos no renderizar los tiles de bg2 en ese mapa, en lugar de buscar cómo resolverlo horneando tiles u otra manera.
+
 ## Log
 
 ### 2026-12-20, hornero: Opened
@@ -191,3 +199,23 @@ are not merged: its own boot run left Vampires Dawn without map 399
 the rain loses objects first on a full screen
 (`the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects`, a question for taro). Queued
 until the blocker is fixed and taro answers; then merged and verified on main.
+
+### 2026-12-21, hornero: The lag at the gates, measured
+
+taro, in chat, 2026-12-21, after playing the delivered builds, which do not carry this branch:
+
+> Tengo el vago recuerdo de observar mucho lag en The Longing Ribbon, en el mapa de las rejas, y creo que antes de los últimos cambios no había tanto lag. Creo que probé desactivar la lluvia y no cambió nada.
+
+It is there, and it is not new. Map 7 from (30, 53), snes9x, a door's teleport, the hero walked
+with the pad for 90 ticks:
+
+| build | standing | walking up or down |
+|---|---|---|
+| the-advocate `083631be` (2026-12-20, before the empty route) | 1.000 frames/tick | **1.644**, 58 of 90 ticks slow |
+| `main`, `9c556f25` | 1.000 | **1.644**, the same 58 |
+| this branch, as built on 2026-12-20 | 1.000 to 1.017 | **1.067**, 6 of 90 |
+
+`just profile` on `main`, standing at (30, 46): a tick's work is 0.93 of a frame, and a third of
+it is `cache_want`, called for the 31 events that ask for the cache's 18 slots. The gates' 24
+pieces are most of them; here they ask for none. Asking for rain did not change the numbers, but
+whether drops were on screen was not looked at.

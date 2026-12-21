@@ -4,9 +4,9 @@ description: "A message without its background keeps the map's layer above, mixe
 type: bug
 status: doing
 author: taro
-agents: [Hornero]
+agents: [Hornero, Hurón]
 game: the-longing-ribbon
-assignee: taro
+assignee: huron
 ---
 
 taro, 2026-12-20, on The Longing Ribbon's maps 7 and 21:
@@ -57,6 +57,11 @@ it fit is a choice of where to put the cost:
 
 Recommendation: 2. Only The Longing Ribbon needs it today, and it keeps the banks' room for the
 next thing.
+
+### 2026-12-21, hornero: taro chose 2, in chat
+
+taro, 2026-12-21: "vamos con tu sugerencia". The project asks for it, off when it does not; The
+Longing Ribbon asks. To Hurón, on the branch `hornero-ink`.
 
 ## Log
 
