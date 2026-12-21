@@ -2,10 +2,10 @@
 name: "The enemies' HP as a switch of the debug screen"
 description: "--enemy-hp still works: the target window shows each enemy's HP. taro would put it on the debug screen beside the tint and the weather, but the State page has had no free row since 2026-12-14"
 type: feature
-status: todo
-assignee: hornero
+status: doing
+assignee: tijereta
 author: aguara
-agents: [Aguará]
+agents: [Aguará, Tijereta]
 ---
 
 From the task
@@ -60,5 +60,15 @@ So the debug screen's left column gets a "Settings" entry holding the toggles �
 Weather and Enemy HP—, and "State" becomes "Info", keeping the rest (the build, the map, the
 hero's cell, the range and time counters). To `todo`; not started during the pause of
 2026-12-20.
+
+### 2026-12-20, hornero: taro: and Invincible; started
+
+taro, in chat, 2026-12-20:
+
+> Lanzá la tarea del debug menu. Estamos al 91% — solo un 1% más, así que venimos bien.
+>
+> Y le agregaría una opción más: un setting "Invincible" que haga que todos los ataques te saquen 0 o que siempre los esquives (lo que sea más fácil).
+
+Settings: Tint, Timer, Weather, Enemy HP, Invincible. Assigned to Tijereta.
 
 ## Log
