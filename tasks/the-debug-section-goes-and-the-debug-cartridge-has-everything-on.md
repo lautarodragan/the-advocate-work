@@ -188,3 +188,11 @@ and the audio stage all reach it). The ports' builds move from `build/release/` 
 an old `build/release/` left in a checkout is the old build, and `just build --release` writes
 the clean one over it. Frozen World's `advocate.toml`, `README.md` and `cases/` are touched here
 and Calandria is working on that port.
+
+### 2026-12-20, aguara: main merged into the branches, and run again
+
+`main` moved while the suites ran (streaming builds columns before rows, in the runtime; ABL's
+map 255 panorama golden). Merged without conflicts: the-advocate `b3c3f18e`, the ports `23c37a72`; the
+docs had nothing new. On the merged trees, with the same tools: `just test-game` 2527 passed, 8
+skipped, 1 xfailed (main brought three more tests); ABL's `just tests` 660 passed, 2 skipped;
+`just boot` 326 passed.
