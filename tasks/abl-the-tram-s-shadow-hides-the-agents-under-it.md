@@ -2,8 +2,8 @@
 name: "ABL: the tram's shadow hides the agents under it"
 description: "On map 311, Clearing, the hover tram's shadow is a picture at 50 % transparency, which RM2k draws over the events and through which they show darkened; the console mixes a picture's objects with the background layers only, so the agents under it are covered instead"
 type: bug
-status: doing
-assignee: mulita
+status: testing
+assignee: taro
 author: taro
 agents: [Hornero, Mulita]
 game: abl
@@ -160,3 +160,38 @@ halves).
 `/shared/captures/2026-12-20-tram-shadow/step2-agents-darkened-under-the-shadow.png`, tick 357: the
 agents darkened in the shadow as in RPG_RT. Against step 1 the background differs in 72 pixels,
 the shadow's dark violet edge ones, which the window halves like the rest.
+
+### 2026-12-20, mulita: Verified, and handed to taro
+
+Branches, all `mulita-shadow`: the-advocate `197741ff` (step 1 `0f5f59e4`, step 2 `b0b25d42`,
+clippy `93ca1e46`, then `main` merged), the ports `e9108158` (the `.toml` and the test
+`2714ca0d`, the goldens `89be79f8`, then `main` merged, with Aguará's project clean-up: no
+conflict, the key stays in `[graphics]`), the book `596827f` (a new divergence, "What a shadow
+does not model"; a line in "What pictures as sprites do not model"; CGRAM and WRAM).
+
+What ran, with the branch's tools (`just install-local .local-tools advocate`):
+
+* the-advocate `just test`: 41 passed, before and after merging `main`.
+* `just lint`: green (rustfmt, clippy, Goombario over the test game's cartridges). Goombario
+  never sees `shadow.s` there —no test game cartridge has a shadow—; run by hand over ABL's
+  release, green.
+* `SOUNDFONT=…/FluidR3_GM.sf2 just test-game`: 2525 passed, 7 skipped, 1 xfailed (before
+  merging `main`).
+* Crate tests of rm2k-snes-mapdata, wally and the convert's new ones: green; three new tests
+  (`a_shadow_is_a_stretch_a_line`, `the_shadows_are_found_without_minding_case`,
+  `a_shadow_s_entry_points_at_its_spans`, `a_shadow_s_characters_go_from_four`).
+* The ports' `just build` and `just boot`: every game built, 326 passed (Desert Nightmare's
+  `test_desert_nightmare_shadow_at_the_window.py`, whose silhouette step 1 moves behind Sandra,
+  among them).
+* ABL's `just tests`: before merging, red only on `scene-311-250` (the shadow's edge, 320 pixels),
+  blessed with the new `scene-311-357`; after merging `main`, 660 passed, 2 skipped, on
+  `build/debug/abl.sfc` = build 1977 41ff / e910 8158.
+
+Not covered by any suite: the shadow in the test game (draft
+[a-shadow-has-no-case-in-the-test-game](a-shadow-has-no-case-in-the-test-game.md)); a shadow
+under a message at the top, the camera scrolling under one, one coming back after a battle, a map
+whose characters do not fit in 4 to 7. Step 1 is seen only through ABL's goldens and Desert
+Nightmare's window test: no test game case has a translucent picture with the map over a
+character. The fade-in is not kept (a cut at 76, as before).
+
+To install when merging: `advocate` (the convert, Wally and mapdata crates, and the runtime).
