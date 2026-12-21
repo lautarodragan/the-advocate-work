@@ -9,6 +9,7 @@ game: vampires-dawn
 assignee: cardon
 links:
   found-in: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
+  relates: [a-band-past-bg2-s-reach-leaves-its-map-out]
 ---
 
 Found while verifying
@@ -36,3 +37,24 @@ title, as when it does not fit —its pictures "aren't drawn here"—, not witho
 Promoted by Hornero: verified (map 399 on `cardon-tile-events`), and the fix is not in doubt: the
 map goes in without its title, as when the title does not fit. It holds back the events drawn
 with a tile.
+
+### 2026-12-21, Cardón: The fix: Wally asks for the band's palette
+
+Branch `cardon-title-band` in the-advocate (`67d434f4`, `825a2823`) and in the book.
+
+`band_palette` moved from the converter's `pictures.rs` to Wally's `bands.rs`, and Wally asks it of
+the map as converted: with none, the map is converted again without its pictures, and says
+"the pictures … aren't drawn here: some go as a band of BG2, and the map's background leaves it no
+palette", the same `pictures-not-drawn` as when they fit no layout. All the map's pictures go, not
+only the band, since they are one bank of tiles, all or none.
+
+The test, `a_title_with_no_background_palette_leaves_the_map_without_it` in Wally's
+`tests/decorative_above.rs`: a map with shades and a ground of few colours keeps its title; over
+tiles of fifteen colours each it goes in without it. Red without the fix.
+
+**And writing it showed that `band_palette` refused maps that had one**: it counted the ground's
+colours from "the window's end", which on a map with shades —ground at 4 bits, from palette 2— is
+nowhere. A ground of one palette, with 3 to 6 free, got none. Now it counts palettes there. That
+is as far as keeping the title goes cheaply: map 399's ground takes palettes 2 to 6 and its layer
+above 7, so it has none to give; keeping it would mean squeezing the ground into four palettes, or
+going without the shades.
