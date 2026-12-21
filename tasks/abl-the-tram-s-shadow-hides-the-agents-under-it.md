@@ -7,6 +7,8 @@ assignee: mulita
 author: taro
 agents: [Hornero, Mulita]
 game: abl
+links:
+  found: [a-shadow-has-no-case-in-the-test-game]
 ---
 
 taro, 2026-12-20, with Mesen captures:
