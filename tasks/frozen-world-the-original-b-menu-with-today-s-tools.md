@@ -34,6 +34,22 @@ The original menu with the port's 88x56 pictures, shown at their size (what `con
 
 Recommendation: **2**, measured first —whether upload-on-show plus a lent palette reaches all 20 is not known yet—; with 1 meanwhile, since 3 leaves the menu, which the game needs, blind where taro plays.
 
+### 2026-12-20, hornero: taro: a centred window instead; it exists
+
+taro, in chat, 2026-12-20, after the captures:
+
+> Estoy viendo captures/2026-12-20-frozen-world-original-menu/ y ya veo que no va a ser posible. Me pregunto una cosa (imagino que tendría el mismo problema): mostrar el input de Choice que mostramos hoy, pero centrado en la pantalla, y con espacio a los costados en lugar de ocupar todo el ancho, sería posible? Es básicamente lo mismo. La diferencia por no ocupar todo el ancho es que no tenemos un hblank para hacer cosas... pero si podemos mostrar el ShowChoice centrado y con fondo transparente, no estamos muy lejos.
+
+Hornero: it is already in the tools, the book's decision "ShowWindow: a window in a picture's
+place": a `Comment` `@window <id> <x> <y> <w> <h> cursor <variable>` right before each
+`ShowPicture` of the menu makes the console draw a window of the System instead, at any place on
+the 8-pixel grid, with the cursor under the row the variable says (since 2026-12-14). It takes
+the message window's own bank, not the sprites, so it fits on every map, and the game keeps its
+own `KeyInputProc` loop: the original common event 15 with three comments added, which RPG_RT
+skips. Centred, three lines: about 112x64 at (72, 80). What it cannot do: be on screen with a
+message box, and a transparent background (`plain` drops the frame, not the background). Not
+started: taro paused new work on 2026-12-20 until the weekly usage resets.
+
 ## Log
 
 ### 2026-12-20, calandria: Start: the original menu put back in a scratch branch
