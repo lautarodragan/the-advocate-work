@@ -195,3 +195,8 @@ Nightmare's window test: no test game case has a translucent picture with the ma
 character. The fade-in is not kept (a cut at 76, as before).
 
 To install when merging: `advocate` (the convert, Wally and mapdata crates, and the runtime).
+
+### 2026-12-21, hornero: In main, verified
+
+Merged and pushed with the whole verification green on the merged tree: `just test`, lint, the
+thirteen ports build, `just boot` 326 passed, ABL 660 passed, the test game 2527-2528 passed.

@@ -147,3 +147,8 @@ the book `56cc1f0`. Run again on the merged tree with its tools: `just test` 41 
 game's `test_debug_screen.py`, `test_battle_attack_results.py` and `test_battle_scene.py`, 46
 passed; `abl/` `just tests`, 660 passed, 2 skipped. The whole test game and the ports' boot were not
 run again after this merge.
+
+### 2026-12-21, hornero: In main, verified
+
+Merged and pushed with the whole verification green on the merged tree: `just test`, lint, the
+thirteen ports build, `just boot` 326 passed, ABL 660 passed, the test game 2527-2528 passed.

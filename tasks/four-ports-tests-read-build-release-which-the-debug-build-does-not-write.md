@@ -2,9 +2,10 @@
 name: "Four ports tests read build/release, which the debug build does not write"
 description: "Since the debug build went to build/debug/, `test_zounds.py`, `test_zounds_skill_screen.py` and `test_invisible_walls.py` open `<game>/build/release/…` after `build(game)`: in a fresh worktree they fail with FileNotFoundError, and in an old checkout they read a stale release build"
 type: bug
-status: draft
+status: testing
 author: tijereta
-agents: [Tijereta]
+agents: [Tijereta, Hornero]
+assignee: taro
 links:
   found-in: [the-enemies-hp-as-a-switch-of-the-debug-screen]
 ---
@@ -31,3 +32,11 @@ The fix is not in doubt —read the directory the harness knows the build went t
 `build/advocate.json`, or `build/debug/`—; which one is whoever takes it.
 
 ## Log
+
+### 2026-12-21, hornero: Fixed and in main
+
+The three tests (`test_invisible_walls.py`, `test_zounds.py`, `test_zounds_skill_screen.py`) read
+`converter.log` and `degradations.json` beside the ROM `build()` returns, not from a fixed
+`build/release/`. Verified on the merged tree with every stale `build/release/` deleted first, as
+CI's clean checkout has none: `just boot` 326 passed; also `just test`, lint, the test game 2528
+passed, ABL 660 passed.

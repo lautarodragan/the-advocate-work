@@ -196,3 +196,8 @@ map 255 panorama golden). Merged without conflicts: the-advocate `b3c3f18e`, the
 docs had nothing new. On the merged trees, with the same tools: `just test-game` 2527 passed, 8
 skipped, 1 xfailed (main brought three more tests); ABL's `just tests` 660 passed, 2 skipped;
 `just boot` 326 passed.
+
+### 2026-12-21, hornero: In main, verified
+
+Merged and pushed with the whole verification green on the merged tree: `just test`, lint, the
+thirteen ports build, `just boot` 326 passed, ABL 660 passed, the test game 2527-2528 passed.
