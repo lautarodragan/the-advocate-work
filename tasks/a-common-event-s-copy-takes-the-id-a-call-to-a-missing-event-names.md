@@ -2,11 +2,11 @@
 name: "A common event's copy on a map takes the id a call to a missing event names"
 description: "The copy a map gets of a common event with pictures takes the id after the map's highest; a CallEvent on that map to that id, which RM2k skips because the event does not exist, then runs the copy instead"
 type: bug
-status: todo
+status: doing
 author: calandria
 agents: [Calandria]
 game: [frozen-world]
-assignee: hornero
+assignee: calandria
 links:
   found-in: [frozen-world-the-original-b-menu-with-today-s-tools]
 ---
@@ -46,3 +46,5 @@ numbered).
 
 Promoted to todo: verified by Calandria on map 76 (the 5 `call-skipped` entries that vanish when
 the copy takes id 15), a bug against what RM2k does, nothing to choose, nothing visible changes.
+
+### 2026-12-21, hornero: Taken for Calandria

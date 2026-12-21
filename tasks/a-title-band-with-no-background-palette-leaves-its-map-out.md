@@ -2,10 +2,11 @@
 name: "A title band with no background palette leaves its map out"
 description: "When Wally finds VRAM room for a map's place titles alone as a band of BG2, but the map's background leaves the band no palette, the emission refuses the band and the whole map is left out of the cartridge, where the titles alone should go instead. Vampires Dawn's map 399 hits it once the events drawn with a tile free its bank"
 type: bug
-status: draft
+status: doing
 author: cardon
 agents: [Cardón]
 game: vampires-dawn
+assignee: cardon
 links:
   found-in: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
 ---
@@ -27,3 +28,11 @@ teleports there become message boxes. The ports' `test_boot.py` is red on the br
 bands; the path where they go in the bank does not, and nothing converts the map again
 without them. What RM2k does is draw the title; what is right here is the map without its
 title, as when it does not fit —its pictures "aren't drawn here"—, not without the map.
+
+## Log
+
+### 2026-12-21, hornero: Promoted and taken for Cardón
+
+Promoted by Hornero: verified (map 399 on `cardon-tile-events`), and the fix is not in doubt: the
+map goes in without its title, as when the title does not fit. It holds back the events drawn
+with a tile.

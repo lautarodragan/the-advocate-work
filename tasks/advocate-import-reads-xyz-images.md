@@ -2,10 +2,10 @@
 name: "advocate import reads XYZ images"
 description: "RPG Maker 2003 keeps its images as .xyz; the tools read PNG and BMP only, and Zounds was converted once by hand with EasyRPG's xyz2png. taro, 2026-12-20, reconsiders: a decoder is small and isolated next to what the tools already are"
 type: feature
-status: todo
-assignee: hornero
+status: doing
+assignee: chaja
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Chajá]
 links:
   relates: [the-tools-do-not-read-xyz-images, a-conversion-decision-is-named-in-the-toml-and-the-build-lists-the-pending-ones]
 ---
@@ -54,3 +54,9 @@ with no flag. To `todo`.
 ## Log
 
 ### 2026-12-20, hornero: Promoted to todo: taro chose the import
+
+### 2026-12-21, hornero: Taken for Chajá
+
+taro lifted the pause of 2026-12-20 in chat, 2026-12-21:
+
+> podemos encarar muchas tareas :D
