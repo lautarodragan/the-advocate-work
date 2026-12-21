@@ -2,11 +2,11 @@
 name: "The rain is the first to go when a screen runs out of objects"
 description: "The drops are drawn last, behind every character, so when a screen asks for more than the 128 objects they are what is left out; since the events drawn with a tile take up to four each, The Longing Ribbon's South Face with both gates in view loses about half of them"
 type: bug
-status: draft
+status: doing
 author: cardon
 agents: [Cardón]
 game: the-longing-ribbon
-assignee: taro
+assignee: cardon
 links:
   found-in: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
 ---
@@ -44,3 +44,8 @@ What should give when a screen asks for more than the 128 objects?
 3. **Hide what nobody sees**: your idea from the report —an event that a fully opaque cell of the layer above covers draws no object—, which frees the objects of the gate's pieces behind the walls on South Face; a bigger piece of work, and it does not help a screen that really shows that much.
 
 I recommend 1: it moves towards RM2k, and the pieces it would lose on South Face are the ones behind the walls.
+
+### 2026-12-21, hornero: taro chose 1, in chat
+
+taro, 2026-12-21, on the rain in front of every character: "coincido". It goes in Cardón's branch,
+with the tile events that fill the OAM.

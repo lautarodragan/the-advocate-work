@@ -84,6 +84,12 @@ Recommendation: 1. It is what lets `advocate build <game>.zip` work, and a pendi
 every resize is a decision would be long for a game like Sunset; 2 can come per kind later if
 one of them keeps going wrong.
 
+### 2026-12-21, hornero: taro, in chat
+
+taro, 2026-12-21:
+
+> Tengo pendiente eso. Aún no tengo una división clara en mi mente.
+
 ## Log
 
 ### 2026-12-20, hornero: A Blurred Line's .toml, read as decisions
