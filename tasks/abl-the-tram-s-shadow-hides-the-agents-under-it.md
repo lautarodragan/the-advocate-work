@@ -99,3 +99,62 @@ Captures in `/shared/captures/2026-12-20-tram-shadow/`: `before-agents-lost-unde
 and `step1-agents-over-the-shadow.png`, tick 357 of the suite's `scene-311` start (the moment
 before "There he is! Get him!"). `test_pictures_golden.py`'s `scene-311-250` is the same: no
 agent is under the shadow at 250.
+
+### 2026-12-20, mulita: Step 2: the shadow as a window of the PPU
+
+the-advocate `b0b25d42` and `93ca1e46` on `mulita-shadow`; the ports `2714ca0d`; the book
+`596827f`, all on `mulita-shadow`.
+
+#### The key
+
+`[graphics] shadow_pictures = ["hovershadow"]` in ABL's `advocate.toml`: a list of names,
+case-insensitive, beside `console_pictures`, optional (no key, no shadows). Additive, so it
+merges with Aguará's clean-up of the project files.
+
+#### The converter
+
+`shadow_spans` in `rm2k-snes/convert/src/pictures.rs`: the picture converted at its zoom, a pixel
+drawn or not, one stretch a line (first and last drawn column, `[255, 0]` for an empty row). The
+log says `the picture "hovershadow" is a shadow: 128 lines of a window, nothing drawn`, and warns
+when a line has more than one stretch (the gaps are darkened too: one window, since window 1 is
+the message mask's). Taller than 160 lines or wider than the screen, it stays a picture, with a
+warning. The entry (`picture_tables` in rm2k-snes-mapdata) has no objects and no palette:
+`PICTURE_SHADOW` ($80) in the palette byte, the spans where the objects would be, its rows in
+byte 12. A map with a shadow and the inn's gold window stops the build (the tables live in
+`GOLD_BUF`). `SHADOW_PICTURES` in the `.inc` only when some map has one: every other cartridge
+assembles as before.
+
+#### The characters in 4 to 7
+
+Wally's `deal_high` moves a shadow's map's character palettes to 4-7 whole when they fit in four
+and no object picture or gold window wants those; the battle animation's box, the timer and the
+rain go to 0-3. Map 311: `its characters in sprite palettes 4 to 7, where its shadow darkens
+them`, the box in palette 1. Otherwise the log warns that the shadow darkens the map alone.
+
+#### The runtime
+
+`runtime/shadow.s`: `shadow_frame`, from `pic_oam` every frame, finds the slot whose entry has
+`PIC_SHADOW` and is under `PIC_HIDDEN`, and rebuilds the HDMA table only when its corner on the
+screen, its rows or a framed message window's place changed, into the half of `GOLD_BUF` the HDMA
+is not reading; the vblank swaps. HDMA channel 7, two registers (WH2, WH3), set again in every
+vblank after `vram_drain` (which uses channel 7 for its zeros). The colour math: CGWSEL $10 (only
+inside the math window, fixed colour black), CGADSUB $73 (BG1, BG2, objects 4-7, backdrop, added
+and halved), which is RPG_RT's 50 % of black. WOBJSEL's math-window bit: by hand without a message;
+with one, channel 3 points at a RAM copy of its ROM mask with $80 in. A framed window's lines are
+left out of the table. A battle (`back_to_map`) invalidates the tables.
+
+The transparency is the objects' cut: hidden from 76, half under it. taro's fade-in (100 to 50 over
+ten frames) is not kept: it shows at once on the seventh frame. A step in between with the fixed
+colour subtracted without halving was possible but not done.
+
+#### Cost
+
+ABL's release, `just space`, both steps against `0219b7e7`'s build: bank 0 1.927 to 1.903 B,
+bank 1 1.558 to 1.511, FAR4 10.063 to 9.230, far RAM 265 to 232; banks unchanged (1 free, 18
+halves).
+
+#### Seen
+
+`/shared/captures/2026-12-20-tram-shadow/step2-agents-darkened-under-the-shadow.png`, tick 357: the
+agents darkened in the shadow as in RPG_RT. Against step 1 the background differs in 72 pixels,
+the shadow's dark violet edge ones, which the window halves like the rest.
