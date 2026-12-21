@@ -80,3 +80,22 @@ RPG_RT halves what is under it, events included. On the console that is exactly 
 Captures in `/shared/captures/2026-12-20-tram-shadow/`: `rpgrt-one-agent-entering.png` (one
 agent white above the shadow, the other grey entering it), `rpgrt-agents-under-the-shadow.png`
 and `rpgrt-crop-3x.png`.
+
+### 2026-12-20, mulita: Step 1: translucent pictures with the map go after the characters
+
+the-advocate `0f5f59e4` on `mulita-shadow`: `pic_oam` draws the slots in two passes, and the ones
+from `PIC_HALF` to `PIC_HIDDEN` with `PIC_MAP_FIXED` go after the characters, from `build_oam`
+(`pic_oam_late`); the test, `pic_pass`, in FAR4. One with the screen stays in front.
+
+What it changes over the 13 ports, measured on their scripts (every `ShowPicture`/`MovePicture`
+with the map at 25 to 75 %) against which of those their release converter log draws as objects:
+ABL's `hovershadow` (311, events 1 and 4) and Desert Nightmare's `Lagerhaus_Szene2` and
+`Lagerhaus_Szene3` (21, event 8) and `LagerhausDach_Szene2` (28, event 24). The other 190 such
+pictures (134 of Desert Nightmare's, 50 of Sunset's, 7 of The Way's, 2 of The Longing Ribbon's,
+ABL's smoke on 207, not in the cartridge) are drawn into the map, as big pictures or not at all; no
+common event shows one.
+
+Captures in `/shared/captures/2026-12-20-tram-shadow/`: `before-agents-lost-under-the-shadow.png`
+and `step1-agents-over-the-shadow.png`, tick 357 of the suite's `scene-311` start (the moment
+before "There he is! Get him!"). `test_pictures_golden.py`'s `scene-311-250` is the same: no
+agent is under the shadow at 250.
