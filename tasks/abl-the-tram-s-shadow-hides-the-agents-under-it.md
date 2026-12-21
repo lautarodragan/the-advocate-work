@@ -64,3 +64,19 @@ subtracted. taro:
 So: first the characters drawn whole over a translucent picture that goes with the map (better
 than lost, taro's), then the shadow as a window with the colour math subtracting, declared in the
 `.toml`, tried on this scene.
+
+## Log
+
+### 2026-12-20, mulita: RPG_RT under Wine: the agents darken through the shadow
+
+A scratch copy of the dump (`advocate export`) that starts on 311 at (10, 12), event 1's page
+made automatic, its messages dropped and its battle replaced by a 60-second wait, run with the
+2015 RPG_RT under Wine. The agents walk into the shadow and darken with the grass: a white shirt
+outside it turns grey inside. Measured on the grass, the shadow leaves each pixel at 0.44-0.49 of
+its colour, mean 0.47: `hovershadow.png` is black (and a few dark violet edge pixels) at 50 %, so
+RPG_RT halves what is under it, events included. On the console that is exactly colour math
+"half" against a fixed colour of black.
+
+Captures in `/shared/captures/2026-12-20-tram-shadow/`: `rpgrt-one-agent-entering.png` (one
+agent white above the shadow, the other grey entering it), `rpgrt-agents-under-the-shadow.png`
+and `rpgrt-crop-3x.png`.
