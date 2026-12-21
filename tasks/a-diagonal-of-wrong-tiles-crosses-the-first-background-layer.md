@@ -131,3 +131,10 @@ the same race `window_after` had in the test game; it can only make a
 test red, never hide a bug, and none of ABL's is.
 
 To install when merging: `advocate` (the runtime only; no Rust changed).
+
+### 2026-12-20, hornero: In main, verified
+
+Merged and pushed. Verified on the merged tree with its tools installed: `just test` 41 passed,
+`just lint` green, the thirteen ports build, `just boot` 326 passed, ABL 660 passed, the test game
+2527 passed. Every ROM differs from main's, as a change to the runtime's streaming does. Not
+delivered to `/shared/builds/` (taro paused new work on 2026-12-20).
