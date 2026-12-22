@@ -9,6 +9,7 @@ game: the-longing-ribbon
 assignee: cardon
 links:
   found: [the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects, a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame, a-title-band-with-no-background-palette-leaves-its-map-out]
+  relates: [the-longing-ribbon-s-map-103-figures-miss-pieces, pushing-against-an-event-costs-the-tick-on-a-full-map]
 ---
 
 taro, 2026-12-20, on The Longing Ribbon's map 7:

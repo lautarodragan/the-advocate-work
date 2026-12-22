@@ -60,3 +60,47 @@ There is one, by the numbers of the tile events' task: with the gates closed and
 characters take 104 objects, and the rain some 40 more. If the rain never gave way, pieces of a
 closed gate would go. So the drops are drawn in front, as RM2k does, but only as many as the
 characters leave room for. Cardón measures the worst case of the map too.
+
+## Log
+
+### 2026-12-21, Cardón: In front, and it is the rain that gives way
+
+Branch `cardon-tile-events` in the-advocate, "The rain falls in front of the characters, and still
+gives way to them". taro's worry, by Hornero: with the rain first in the table it would push out
+pieces of gate that anybody sees.
+
+It does not go first in the table: the drops stay **last**, in what the characters leave, and the
+PPU is told that the first drop is the object in front of all —its priority rotation, OAMADD's
+bit 15—; after the last object it goes on with the characters. So nothing is counted nor held
+back, nothing of a character ever blinks, and it costs a few instructions.
+
+**Who stays in front of the drops**: the timer, the message's arrow, the counter, the pictures and
+the battle animation, which RM2k draws over the weather. They are the first in the table, so while
+one is drawn there is no rotation and the drops go behind everything, as until now. A message's
+face and its window mask the objects on their lines, and are not touched. The sandstorm's grains
+stay behind the characters, as they were: this was asked for the rain.
+
+**One limit moves**: on a line with more than 32 *objects* the PPU leaves out the last ones, which
+are now characters and not drops. The most on map 7 is 16 with the hero. On a line with more than
+34 *slivers* it is the other way round, and it is drops that go now instead of whoever was in front.
+
+#### The worst case on The Longing Ribbon's map 7
+
+At any camera, `tests/objects_per_line.py` in the ports, which now counts a screen's objects too:
+
+| | objects of 128, no rain | busiest line, with the hero |
+|---|---|---|
+| gates closed | 104: 96 of the gates, 7 people and the hero | 28 slivers of 34, 16 objects of 32 |
+| through the scene, every 10 ticks | 104 | |
+| gates open, after the scene | 103 | 29 slivers, 16 objects |
+
+**It never passes 128 without the rain**, which gets 24 at worst. Sprite tiles: the twelve looks
+are 48 tiles, each once, and the cache has 14 slots for a peak of 8: nobody waits.
+
+Of the game's 112 maps **one** does pass it: 103, "FARCHIE!", 137 objects, whose figures already
+missed pieces for lack of slots: draft
+[`the-longing-ribbon-s-map-103-figures-miss-pieces`](the-longing-ribbon-s-map-103-figures-miss-pieces.md).
+
+The test game's pen, map 720: two fences, 96 objects, under the heaviest rain; on every tick with
+the OAM full no character loses an object. Two goldens, and both cores draw the same. Captures in
+`/shared/captures/2026-12-21-rain-in-front-and-the-gates/`.

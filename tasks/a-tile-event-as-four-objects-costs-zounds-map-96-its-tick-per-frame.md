@@ -48,3 +48,19 @@ I recommend 1: the 8x8 objects pay off where lines or slots run out, and elsewhe
 
 taro, 2026-12-21: "dale". The 8x8 objects only on the maps that run out of slivers or of cache
 slots without them. To Cardón, in the same branch.
+
+## Log
+
+### 2026-12-21, Cardón: Small only on the maps that need it
+
+Branch `cardon-tile-events` in the-advocate, "An event drawn with a tile goes small only on a map
+that needs it". Wally converts the map with them as 32x32 objects, and again with the small ones
+if with the big ones a line with one of them passes 34 slivers —the hero's four among them—, if
+events could wait for a slot, or if the map fits no layout. Counted where they stand as the map
+loads, on whatever page, as the cache's peak is. `converter.log` says it for each map:
+
+    map 7: its 24 event(s) drawn with a tile go as 8x8 objects: as 32x32 ones a line would take
+    56 slivers with the hero, of the 34 the PPU draws
+
+On The Longing Ribbon 18 maps go small and 38 stay. The test game's maps 12, 15, 29, 32 and 69 stay,
+and the wicket and the pen go small.
