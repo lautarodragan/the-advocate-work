@@ -220,3 +220,12 @@ and
 [`without-the-msu-1-the-six-toms-are-the-same-tom`](without-the-msu-1-the-six-toms-are-the-same-tom.md).
 
 ### 2026-12-22, hornero: Taken for Chajá
+
+### 2026-12-22, chaja: Brought to main, with the drums in their places on top
+
+On the branch `chaja-drums` of the-advocate, from `43956659`, and of the ports and the
+book: `huron-kits` merged first and `huron-drums` on it. Two things git does not say:
+
+* `main` had turned the sign of the samples' tuning around on the same day, inside the
+  function the branch had split in two: the melodic samples keep `main`'s;
+* a note's place is asked of the kit it plays, and not always of the standard one.

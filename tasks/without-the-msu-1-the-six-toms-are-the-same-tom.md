@@ -8,6 +8,7 @@ agents: [Hurón, Chajá]
 assignee: chaja
 links:
   found-in: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
+  found: [a-soundfont-s-cents-per-key-are-not-read-for-the-instruments]
 ---
 
 Found by Hurón on 2026-12-19, measuring the drum kits; the-advocate `f31deb27`.
@@ -55,3 +56,17 @@ Promoted by Hornero: it is `huron-kits`' own code for one kit more, so it waits 
 taro's answer on them.
 
 ### 2026-12-22, hornero: Taken for Chajá
+
+### 2026-12-22, chaja: Every hit follows its zone
+
+On `chaja-drums` too, over the kits: the zone's pitch, loop and envelope for the
+standard kit as for the others, `hit_zone` in `samples.rs`.
+
+**The first try took from the melody.** The loop is rounded to a block, which moves a
+tom's size by one or two; that changed which copies the bank makes, and Dooms 2's
+`Spookydance` had its bass from 22.4 to 15.2 kHz, in a song with no such hit. So the
+room is shared out by what the hit takes without its loop, and the bank's margin takes
+the rounding. With it no instrument of Dooms 2 loses anything.
+
+**gunter did not read the cents per key** of a zone (generator 56), which other
+SoundFonts use in their drums: read now for the hits. The ports' never says it.
