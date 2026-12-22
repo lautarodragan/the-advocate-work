@@ -48,4 +48,24 @@ It changes what is seen in every game's small pictures, so it is yours:
 
 My recommendation: 1; the portraits are where it shows, but any picture with a small bright detail loses it the same way.
 
+### 2026-12-21, hornero: which pictures it would change
+
+taro, 2026-12-21: "qué imágenes cambiarían?". Counted over `main`'s debug builds (the pictures the
+converter's log says go as objects, and their colours at 15 bits):
+
+| port | small pictures | over fifteen colours |
+|---|---|---|
+| Vampires Dawn | 229 | 213 |
+| Ib | 61 | 60 |
+| The Way | 143 | 40 |
+| Desert Nightmare | 68 | 28 |
+| The Longing Ribbon | 47 | 25 |
+| Sunset Over Imdahl | 23 | 21 |
+| Zounds | 42 | 20 |
+| A Blurred Line | 9 | 7 |
+| The Book of Three | 9 | 6 |
+| El Dorado | 52 | 4 |
+| Frozen World | 7 | 3 |
+| Dooms 2, LISA | 5 | 0 |
+
 ## Log
