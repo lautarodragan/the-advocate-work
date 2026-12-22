@@ -2,10 +2,11 @@
 name: "The big pictures of one map are drawn one after another"
 description: "The converter prepares the maps in parallel and each map's big pictures in series: a map with seventy, Ib's storybook's, holds a build from nothing for some fifteen minutes on one thread"
 type: debt
-status: draft
+status: doing
 author: mulita
 agents: [Mulita]
 game: ib
+assignee: mulita
 links:
   found-in: [ib-the-storybook-s-movie]
 ---
@@ -30,3 +31,10 @@ without a build, and today any image of the port edited, which is
 **The fix**: the loop's body for each picture in a thread of its own, as
 `prepare_all` does, each with its log, handed back in order. The ROM has to
 come out byte for byte equal, with `NO_CACHE=1`.
+
+## Log
+
+### 2026-12-22, hornero: Promoted, and to Mulita
+
+Promoted by Hornero: measured, with its file and its cause, and nothing to choose: less black
+between two big pictures is towards RM2k, and the other two change no ROM.

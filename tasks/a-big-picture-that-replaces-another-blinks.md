@@ -2,10 +2,11 @@
 name: "A big picture that replaces another blinks black"
 description: "Showing a picture of the whole screen over another one is two to four frames of black, measured over the 75 changes of Ib's storybook; part of it is the tilemap, which is decompressed with the screen already off"
 type: feature
-status: draft
+status: doing
 author: mulita
 agents: [Mulita]
 game: ib
+assignee: mulita
 links:
   found-in: [ib-the-storybook-s-movie]
 ---
@@ -35,3 +36,10 @@ What could shorten it, none tried:
 With both, the black may be a single frame. None at all would need the old
 picture to stay in VRAM while the new one goes up, and two of 18 KB with
 their tilemaps do not fit beside the message window's.
+
+## Log
+
+### 2026-12-22, hornero: Promoted, and to Mulita
+
+Promoted by Hornero: measured, with its file and its cause, and nothing to choose: less black
+between two big pictures is towards RM2k, and the other two change no ROM.

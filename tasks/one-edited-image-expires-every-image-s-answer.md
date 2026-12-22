@@ -2,10 +2,11 @@
 name: "Editing one image of a port expires the answer of every image"
 description: "The conversion cache keys an image by the directory it is in, whose name carries the content of all the port's images, so one PNG changed in data/ draws again every picture, face and title of the game: a quarter of an hour in Ib"
 type: debt
-status: draft
+status: doing
 author: mulita
 agents: [Mulita]
 game: ib
+assignee: mulita
 links:
   found-in: [ib-the-storybook-s-movie]
 ---
@@ -29,3 +30,10 @@ below, whose `cache::version_of` hashes only the bytes—, and the shortcut
 only for the directory itself. Every image answer of
 every game expires once when it is merged. The ROMs have to come out byte
 for byte equal.
+
+## Log
+
+### 2026-12-22, hornero: Promoted, and to Mulita
+
+Promoted by Hornero: measured, with its file and its cause, and nothing to choose: less black
+between two big pictures is towards RM2k, and the other two change no ROM.
