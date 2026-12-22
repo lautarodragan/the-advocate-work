@@ -2,9 +2,9 @@
 name: "Skills that cost 100 SP or more are left out"
 description: "Vampires Dawn's Apocalypse (100) and Vampire Healing (120) are not in the cartridge: the battle's list writes two digits, so the stage leaves out any skill over 99"
 type: bug
-status: draft
+status: queued
 author: mulita
-assignee: taro
+assignee: hornero
 agents: [Calandria]
 ---
 
@@ -58,6 +58,15 @@ looks, so it is yours:
 3. **Leave them out**: as today, but named in `degradations.json` so the port's page can say which skills are missing.
 
 My recommendation is 1: it brings the two skills in and leaves every other game's lists alone.
+
+### 2026-12-21, hornero: taro chose 1, as a rule and not a game's case
+
+taro, 2026-12-21:
+
+> me preocupa agregar una inconsistencia o complejidad extra para soportar dos casos. me inclino por tratarlo siempre igual, o, al menos, que no se maneje como caso especial de VD sino simplemente caso especial de "puede tener 3 digitos". si podemos hacer eso, entonces sí, vamos con esa regla.
+
+So: how many digits a cost takes is read from the skills the game can teach, two or three, and
+one number sets both lists' columns; no project key, and no game named.
 
 ## Log
 

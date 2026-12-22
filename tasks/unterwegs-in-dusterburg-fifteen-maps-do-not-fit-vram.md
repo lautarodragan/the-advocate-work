@@ -3,12 +3,13 @@ name: "Unterwegs in Düsterburg: fifteen maps do not fit VRAM"
 description: "Fifteen maps, two beside where the player first walks and one of the intro, stop the build for VRAM: nine have no room for the message window, four no layout for their panorama in mode 1, two no layout at all; the sprites' tiles are what overflows"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: queued
 author: chaja
 agents: [Chajá]
+assignee: hornero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
-  relates: [vampires-dawn-maps-that-dont-fit-in-vram]
+  relates: [vampires-dawn-maps-that-dont-fit-in-vram, a-map-that-does-not-fit-vram-could-go-at-4-bits]
 ---
 
 Found by Chajá on 2026-12-15 measuring what porting Unterwegs in Düsterburg
@@ -58,3 +59,7 @@ that branch.
 Still so, with the same numbers to the tile, and no longer a stop: since the-advocate `chaja-uid-stops`, "A map the console has no room for is left out, and the rest is built", the fifteen are left out with a warning, a line each at the end of `advocate build` and a `map-left-out` in the degradations, and 246 and 266 went in with `e56a5da9`.
 
 **17 is the one that matters first**: with it out, the intro ends on map 6, whose last page jumps there; the jump is the box of a missing map, the page ends and, being an autostart, begins again, for ever. The player who answers No to "Play Intro?" goes to map 1, and from there 2 and 4 are the box too.
+
+### 2026-12-21, hornero: To the queue
+
+taro, 2026-12-21: "Dale", to go on with this port behind what is approved: 17, 2 and 4 first.

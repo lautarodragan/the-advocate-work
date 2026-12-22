@@ -2,10 +2,10 @@
 name: "The menu's rows cannot be evenly spaced on the cell grid"
 description: "On the pause menu each member's five lines go 16, 16, 16 and 11 lines apart: the four in cells can only go every 16, and five at 16 do not fit in the row's 72; evening them means taking the lines off the grid"
 type: feature
-status: draft
+status: queued
 author: huron
 agents: [Hurón]
-assignee: taro
+assignee: hornero
 links:
   found-in: [the-menu-s-faces-and-rows-are-off-by-a-few-pixels]
 ---
@@ -70,6 +70,15 @@ There are two more. Neither is measured yet; whoever takes it measures first.
 4. **The SP in sprites too, like the experience**: sprites can go on any line, so the name, level and HP stay at 3, 19 and 35, and the SP and experience go at 49 and 63, which gives 16, 16, 14 and 14. The cost is one more line of digits per member in sprites: up to four members, so the sprites per scanline must be counted.
 
 I recommend **3** if the check passes: it gives exactly what (2) gives, at much lower cost. Otherwise **1**.
+
+### 2026-12-21, hornero: taro chose 3, in chat
+
+taro, 2026-12-21:
+
+> menú: dale. me sigue pareciendo importante tener consistencia visual. HP, MP y EXP deberían tener el mismo margen vertical
+
+First whether the faces or the frame share the text's layer. If HDMA cannot do it, 4 (the SP in
+sprites) and then 2 are measured before giving up: even rows matter to taro.
 
 ## Log
 

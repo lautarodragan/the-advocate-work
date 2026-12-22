@@ -102,3 +102,9 @@ Common event 15 is the game's own again, with `@window 1 72 80 112 64 cursor 212
 * **Tests**: `test_frozen_world.py`, its two menu tests rewritten —map 38 instead of 12, a whole window on every tick of a move, picking, opening after a message— and three goldens in place of the choice's three. `just build` in `frozen-world/`, and `pytest -k frozen` in the ports' `tests/`, over that game's build alone: 18 passed. The two menu tests also pass on bsnes against the same goldens, run by hand. Not run: `just boot` whole, ABL's suite, the test game. `main` was merged after; it brought nothing of this game.
 
 Captures: `/shared/captures/2026-12-21-frozen-world-menu-window/`. To install when merging: nothing.
+
+### 2026-12-21, hornero: In main
+
+Merged and pushed: the ports `771273e9` with the tools of the-advocate `33532998`. `just boot` 326
+passed; `advocate compare` against the builds of `9c556f25`: only El Dorado, Frozen World and The
+Way differ, and Ib for the common events' copies. Not delivered yet.
