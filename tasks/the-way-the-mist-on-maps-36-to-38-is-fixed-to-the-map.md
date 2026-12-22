@@ -144,3 +144,7 @@ the same pixels after the last merge of `main`. The battles on 38 and walking th
 end were not played.
 
 In the book, the mist left The Way's known issues, and "Its own files" says what the port does and loses.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `04480c8f`, ports `9b5743d3`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2558, and the crate cartridge; of the thirteen ports only The Way's ROM changes.

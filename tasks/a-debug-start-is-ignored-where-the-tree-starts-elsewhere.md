@@ -56,3 +56,7 @@ Branch `calandria-panorama-mist` in the-advocate (`2b92116a`), `main` merged in:
 `just test` and `just lint` green. El Dorado and Zounds —which has a `debug_start`— built with the same tree
 with and without the change: `advocate compare` says equal, the `.msu` too. A Blurred Line's cartridge was
 not built; its `start_map` and its tree both say 4. To install when merging: `just install advocate`.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `04480c8f`, ports `9b5743d3`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2558, and the crate cartridge; of the thirteen ports only The Way's ROM changes.
