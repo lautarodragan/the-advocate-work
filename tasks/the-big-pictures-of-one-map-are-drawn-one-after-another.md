@@ -38,3 +38,11 @@ come out byte for byte equal, with `NO_CACHE=1`.
 
 Promoted by Hornero: measured, with its file and its cause, and nothing to choose: less black
 between two big pictures is towards RM2k, and the other two change no ROM.
+
+### 2026-12-22, mulita: one count of threads for the maps and their pictures
+
+`e5470561`: `threads::each`, in `rm2k-snes/convert/src/threads.rs`, runs both
+`prepare_all` and the loop of `big_for_map`. The threads are the machine's,
+counted once: whoever asks works on its own thread and starts another before
+each piece only if one is free, so a map with many pictures takes in the
+threads of the maps that end, and there are never more than the cores.

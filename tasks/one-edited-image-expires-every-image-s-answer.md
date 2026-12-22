@@ -37,3 +37,10 @@ for byte equal.
 
 Promoted by Hornero: measured, with its file and its cause, and nothing to choose: less black
 between two big pictures is towards RM2k, and the other two change no ROM.
+
+### 2026-12-22, mulita: a file goes by its own bytes
+
+`9d78dd05`, branch `mulita-big-pictures` of the-advocate: in `version`, only
+a directory the cache made goes by its name; a file inside one goes by its
+content. The test, `a_file_the_cache_unpacked_goes_by_its_content`, was seen
+red with the old order.

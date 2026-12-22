@@ -43,3 +43,21 @@ their tilemaps do not fit beside the message window's.
 
 Promoted by Hornero: measured, with its file and its cause, and nothing to choose: less black
 between two big pictures is towards RM2k, and the other two change no ROM.
+
+### 2026-12-22, mulita: one black frame, on the test game
+
+What the change does, in `runtime/big_picture.s`:
+
+* the tilemap is decompressed, and the palette built with its tone, before
+  the screen goes off;
+* the screen goes off at the first line of a vblank and not wherever the beam
+  is, so what is left has the vblank and the whole next frame;
+* a picture that takes another's place leaves alone the window's tilemap, its
+  HDMA's table and the layer above. **Not whenever a picture is up**: a
+  battle, a shop or the slot screen load the map's VRAM again with the picture
+  still marked as up, so `BIG_SET` says whether they are in place, and
+  `anim_buf_clear`, which all of those call, clears it.
+
+The test, `test-game/tests/test_big_takes_its_place.py`, on both cores: three
+changes of a picture of some 700 tiles, one black frame each. With the
+palette still built in the black there were two.
