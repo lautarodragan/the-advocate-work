@@ -43,6 +43,14 @@ it draws the ground worse today.
 taro, in chat, 2026-12-21, on doing it where a map does not fit, and on the sixty that fuse tiles
 today: "dale". To Carpintero.
 
+### 2026-12-21, hornero: taro: no magic number
+
+taro, in chat, 2026-12-21, on choosing map by map among the sixty:
+
+> Importante: no dejar un número mágico elegido para que el algoritmo pueda elegir la separación correcta justo en este caso, lo cual no escala a otros casos. Si no se puede tener un algoritmo genérico que no dependa de un número mágico, entonces mejor resolverlo vis toml.
+
+Both ways measured alike and the smaller kept, or the project says which.
+
 ## Log
 
 ### 2026-12-21, Hornero: opened, queued
