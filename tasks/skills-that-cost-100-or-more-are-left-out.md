@@ -2,9 +2,9 @@
 name: "Skills that cost 100 SP or more are left out"
 description: "Vampires Dawn's Apocalypse (100) and Vampire Healing (120) are not in the cartridge: the battle's list writes two digits, so the stage leaves out any skill over 99"
 type: bug
-status: doing
+status: testing
 author: mulita
-assignee: tijereta
+assignee: taro
 agents: [Calandria, Tijereta]
 ---
 
@@ -87,3 +87,41 @@ changed in the code.
 It was in `doing` with nobody on it: it waits for taro's answer to the question above. Found when taro asked whether the queued tasks really are.
 
 ### 2026-12-22, hornero: Taken for Tijereta
+
+### 2026-12-22, tijereta: One number, read from the skills the party can have
+
+`cost_digits` in `rm2k-snes-battle`'s `rules.rs`: the digits of the dearest skill among the (actor,
+skill) pairs the event compiler knows of —levels and `ChangeSkills`— whose actor can be in the party,
+two at least. The converter works it out once and hands it to the battle's stage and the screens'; the
+battle's list, the skills screen's and the cost on the actor choice take their columns from it: the
+number ends where it did, and it is the name that gives the cell. `skill_usable` no longer asks for two
+digits, only for what the console's byte holds. Of the thirteen ports only Vampires Dawn has such
+skills; the other twelve stay at two.
+
+### 2026-12-22, tijereta: Done: Apocalypse and Vampire Healing are in, and are cast
+
+![The skills screen, the actor choice and the battle](images/skills-that-cost-100-or-more-are-left-out/vampires-dawn.png)
+
+`advocate compare` of the thirteen ports, before and with this change alone: twelve equal byte for byte but
+the build's id, and only Vampires Dawn differs. Its test casts Vampire Healing from the menu (120 SP, heals)
+and Apocalypse in battle (100 SP). The test game has a skill of 100 SP, Breath of Spring, with its tests on
+both cores.
+
+What it costs in Vampires Dawn: the names have ten cells in place of eleven, so Nature of the Wolf, Blood
+Concentration and Eyes of the Ghosts are cut in the lists; Summon Skeleton Mage already was. A skill over
+255 SP is still left out, the console keeping the cost in a byte; RM2k's editor goes up to 200.
+
+Captures: `/shared/captures/2026-12-22-costly-skills/`. Branches `tijereta-menus` in the-advocate, the
+ports and the book; when merging, `just install advocate`. The suites are in the next entry.
+
+### 2026-12-22, tijereta: The suites
+
+On the merged tree, with the audio without the MSU-1 already in `main`: `just test`, 41 passed; the tests of
+the crates battle, screens, mapdata and convert, 364 passed; `just lint`, clean; `just test-game`, 2542
+passed, 8 skipped, 1 xfailed and 10 failed, which were goldens of the menu not taken yet: taken, looked at,
+and those ten pass (`--lf`, not the whole run again); ABL's `just tests`, 660 passed and 2 skipped; the ports'
+`just boot`, 334 passed.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `d9cd19ff`, ports `5c08a5d2`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2552, and the crates battle, screens, mapdata and convert. The Way's menu was not seen, before nor after.

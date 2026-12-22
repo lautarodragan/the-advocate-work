@@ -3,9 +3,10 @@ name: "The Way: the mist on maps 36 to 38 is fixed to the map, and not drawn"
 description: "E1Map6, E1Map7 and E1Map8 show cloudsky fixed to the map, under two numbers that take turns fading at 135-195 %; a veil is fixed to the screen, and the part the map's scroll shows does not fit BG3, so no mist is drawn"
 type: bug
 game: the-way
-status: queued
+status: doing
 author: calandria
-assignee: hornero
+assignee: calandria
+agents: [Calandria]
 links:
   found-in: [the-way-the-mist-pictures-are-not-drawn]
   relates: [a-movepicture-does-not-move-a-picture-fixed-to-the-map]
@@ -91,3 +92,9 @@ only the fades and the growth. Nothing was changed here.
 ### 2026-12-21, hornero: taro chose 1, in chat
 
 taro, 2026-12-21: "dale". Drawn into the panorama.
+
+## Log
+
+### 2026-12-22, hornero: taken for Calandria
+
+Launched with Calandria.

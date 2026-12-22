@@ -2,7 +2,7 @@
 name: "The Longing Ribbon: the figures of map 103 miss pieces"
 description: "\"FARCHIE!\" builds two figures and a face out of sixty-seven events; forty of them want a slot of a cache of nineteen, a line asks for up to 43 slivers with the hero, and one screen for 137 objects of the 128, so pieces are not drawn"
 type: bug
-status: draft
+status: todo
 author: cardon
 game: the-longing-ribbon
 assignee: hornero
@@ -34,3 +34,7 @@ routes and pages allow it.
 ### 2026-12-21, Cardón: Opened
 
 Opened from the measurements of the gates.
+
+### 2026-12-22, hornero: promoted by Hornero
+
+What RM2k draws whole and the port does not, measured with its three limits. First step: whether those forty events' pages and routes stay still, which is what the converter already asks to draw an event into the background; if they do and it leaves them out, why. If they move, it comes back to a draft with what was seen.

@@ -2,10 +2,10 @@
 name: "A debug_start is ignored without a word where the tree starts elsewhere"
 description: "[maps] debug_start moves the start only of a cartridge whose start_map is the map tree's start. In a project where the two differ, as Zounds until 2026-12-21, release boots where it did and advocate build says nothing"
 type: tooling
-status: todo
+status: doing
 author: aguara
-agents: [Aguará]
-assignee: hornero
+agents: [Aguará, Calandria]
+assignee: calandria
 links:
   found-in: [zounds-enters-its-debug-room-by-a-start-not-a-page]
 ---
@@ -32,3 +32,7 @@ is refused in `Cartridges::load`. No ROM changes.
 
 Promoted by Hornero: Zounds' own start hit it, a key that does nothing has to say so, and no ROM
 changes.
+
+### 2026-12-22, hornero: taken for Calandria
+
+Launched with Calandria.
