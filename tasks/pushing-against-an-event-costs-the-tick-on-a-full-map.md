@@ -2,7 +2,7 @@
 name: "Pushing against an event costs the tick on a full map"
 description: "On The Longing Ribbon's map 7, holding the direction against the closed gate takes two frames for many ticks —every one, with rain—, while walking the same place takes one"
 type: bug
-status: draft
+status: queued
 author: cardon
 game: the-longing-ribbon
 assignee: hornero
@@ -36,3 +36,8 @@ direction against a wall today: its `walkv` goes through them.
 ### 2026-12-21, Cardón: Opened
 
 Opened from the measurements of the gates.
+
+### 2026-12-22, hornero: Promoted
+
+Promoted by Hornero: measured, felt while playing, and faster for the same result has nothing to
+choose.
