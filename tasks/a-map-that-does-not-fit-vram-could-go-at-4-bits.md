@@ -2,8 +2,8 @@
 name: "A map that does not fit VRAM could go at 4 bits"
 description: "A map without a panorama has its ground at 8 bits, 64 bytes a tile, whatever its colours; at 4 bits, in mode 1, it takes half. Unterwegs in Düsterburg's maps 2 and 4 pass the 64 KB by less than that, and maps of other ports fuse hundreds of tiles for room"
 type: feature
-status: doing
-assignee: carpintero
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]
 links:
@@ -135,3 +135,54 @@ The test game has the emporium, map 780, and the arcade, 781, which loops:
 Two findings, a draft each: the layer above that gets one palette at 8 bits loses its hues, which is
 what looked wrong on The Longing Ribbon's 7; and the maps with a veil, a panorama or shades that
 fuse, left out of this.
+
+### 2026-12-22, Carpintero: Done: ten maps at 4 bits, and five of Unterwegs' that did not fit
+
+**The comparison does not decide; the project does.** Maps that fuse tiles today and go at 4 bits
+now, with the mean of the squared Lab distance the log says, 8 bits first:
+
+| map | 8 bits | 4 bits | tiles fused, before and after |
+|---|---|---|---|
+| A Blurred Line 148 | 1.63 | 0.15 | 74, 0 |
+| The Longing Ribbon 7 | 33.24 | 12.08 | 379, 0 |
+| 10 | 27.63 | 10.39 | 407, 22 |
+| 18 | 34.74 | 12.16 | 404, 19 |
+| 19 | 22.96 | 7.45 | 57, 0 |
+| 41 | 22.14 | 8.00 | 40, 0 |
+| 42 | 34.03 | 10.93 | 390, 0 |
+| 44 | 3.77 | 1.69 | 351, 0 |
+| 50 | 22.75 | 8.49 | 55, 0 |
+| Vampires Dawn 249 | 47.49 | 17.86 | 194, 0; thirteen decorative events stay objects and the raindrops borrow a palette |
+
+**Nearer at 4 bits and not listed**, looked at: Vampires Dawn 169, whose waves become specks; The
+Longing Ribbon 12, whose wallpaper loses the pink; Lisa 34, a chair turned blue; Vampires Dawn 95,
+which loses events; A Blurred Line 250, 2.10 to 0.03, which loses the palettes that keep the layer
+above under the letters of a box without its background.
+
+**Nothing else changes**: with the lists empty, the thirteen ports' cartridges were equal byte for
+byte to `main`'s of then (the-advocate `43956659`, ports `3e90daa1`) but for the build's id, `.msu`
+included. With a map listed, 12 bytes of bank 0, some 70 of the far banks and one of far RAM; none
+in a cartridge without one.
+
+**Unterwegs**: 2, 4, 122, 99 and 231 fit; see
+[its task](unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram.md).
+
+**Checked on such a map**, in the test game and on both cores: the hero behind a crown and over the
+ground, a tile event above him, a translucent one, a box and a box without its background, a tint, a
+flash, `TileSubstitution`, a picture that covers the screen and a small one, the rain, the pause
+menu, a battle and back, animated water, a map that loops. **Not covered by a test**: the debug
+screen and the shadow windows, only read; `ChangeMapTileset`, whose maps are not offered 4 bits; the
+sandstorm, which has the rain's check and no case.
+
+Found and not fixed:
+[`a-face-over-a-big-picture-gives-back-the-map-s-colours`](a-face-over-a-big-picture-gives-back-the-map-s-colours.md),
+on 8-bit maps too.
+
+
+**Run**, on the-advocate `3f3fa1fa` and the ports' `8978dcd1`, branches `carpintero-4-bits`:
+`just rust-test` 1657 passed; `just test` 41; `just test-game` 2573, 8 skipped, 1 xfailed; `just
+lint` clean; the ports' `just boot` 334; A Blurred Line's `just tests` 660, 2 skipped. One golden of
+a port moved, The Longing Ribbon's first battle, whose street is a listed map.
+
+**Captures**: `/shared/captures/2026-12-21-ground-at-4-bits/`, the chosen maps, the ones kept, and the
+ROM.
