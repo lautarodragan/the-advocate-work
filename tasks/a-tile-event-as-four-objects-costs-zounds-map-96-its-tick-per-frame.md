@@ -2,11 +2,11 @@
 name: "A tile event as four objects costs Zounds' map 96 its tick per frame"
 description: "Drawing an event's tile as four 8x8 objects costs the CPU some 250 cycles more than one 32x32: Zounds' map 96, already at the edge with its fifty-six switches, goes from 120-123 frames per 120 ticks to 126-128, and its test asks for 122"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
 game: zounds
-assignee: cardon
+assignee: taro
 links:
   found-in: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
 ---
@@ -48,3 +48,31 @@ I recommend 1: the 8x8 objects pay off where lines or slots run out, and elsewhe
 
 taro, 2026-12-21: "dale". The 8x8 objects only on the maps that run out of slivers or of cache
 slots without them. To Cardón, in the same branch.
+
+## Log
+
+### 2026-12-21, Cardón: Small only on the maps that need it
+
+Branch `cardon-tile-events` in the-advocate, "An event drawn with a tile goes small only on a map
+that needs it". Wally converts the map with them as 32x32 objects, and again with the small ones
+if with the big ones a line with one of them passes 34 slivers —the hero's four among them—, if
+events could wait for a slot, or if the map fits no layout. Counted where they stand as the map
+loads, on whatever page, as the cache's peak is. `converter.log` says it for each map:
+
+    map 7: its 24 event(s) drawn with a tile go as 8x8 objects: as 32x32 ones a line would take
+    56 slivers with the hero, of the 34 the PPU draws
+
+On The Longing Ribbon 18 maps go small and 38 stay. The test game's maps 12, 15, 29, 32 and 69 stay,
+and the wicket and the pen go small.
+
+### 2026-12-21, Cardón: The big ones were not enough: the questions had to cost nothing
+
+With its ten tile events back as 32x32, map 96 still took 123 frames for 120 ticks on the ports'
+boot, one over the test's 122: `place_npc` asked each row whether it is a tile's, and the rain a few
+cycles a tick. Both are asked in passing now, and `rain_oam` looks at the weather first. On both cores,
+eight runs of 120 ticks in a row: 121, 124, 121, 121, 121, 122, 123, 121 — the same, count by count,
+as `main`. The test's limit is untouched.
+
+The other games, maps that stay with 32x32 objects and maps that go small: Desert Nightmare 37 and
+12, Doom's Day 2 5 and 0, El Dorado 4 and 4, The Frozen World 22 and 3, Ib 77 and 38, Lisa 3 and 1,
+The Book of Three 11 and 1, The Way 17 and 1, Vampires Dawn 62 and 17, Zounds 58 and 4.

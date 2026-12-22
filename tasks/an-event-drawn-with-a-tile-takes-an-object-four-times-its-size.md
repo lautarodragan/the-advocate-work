@@ -2,13 +2,14 @@
 name: "An event drawn with a tile takes an object four times its size"
 description: "A 16x16 tile of the chipset goes as a 32x32 object, mostly transparent: six in a row spend what twelve would, and two rows overlap. The Longing Ribbon's gates go past a line's slivers, and the heroine loses her head walking through"
 type: bug
-status: doing
+status: testing
 author: taro
 agents: [Hornero, Cardón]
 game: the-longing-ribbon
-assignee: cardon
+assignee: taro
 links:
   found: [the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects, a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame, a-title-band-with-no-background-palette-leaves-its-map-out]
+  relates: [the-longing-ribbon-s-map-103-figures-miss-pieces, pushing-against-an-event-costs-the-tick-on-a-full-map]
 ---
 
 taro, 2026-12-20, on The Longing Ribbon's map 7:
@@ -232,3 +233,62 @@ with the pad for 90 ticks:
 it is `cache_want`, called for the 31 events that ask for the cache's 18 slots. The gates' 24
 pieces are most of them; here they ask for none. Asking for rain did not change the numbers, but
 whether drops were on screen was not looked at.
+
+### 2026-12-21, Cardón: On today's main, and the lag, measured again
+
+`cardon-tile-events` has `main`, the title band's fix, the rain in front and "small only where
+needed". By hand in the merge: `oam.s`, where the translucent pictures now go after the
+characters —the tiles go with the characters, before them, and leave the OAM's counters as a
+character does—, and Wally's `extras`, which takes both the looks and the shadow's palettes.
+
+#### The lag at the gates
+
+The Longing Ribbon, map 7, snes9x, the debug build, which is the one delivered. After the scene at
+the gate, gates open and the game's own rain, the hero walked through and back
+(`~/scratch/cardon/titles/walk3.py`):
+
+| | standing | up, 160 ticks | left, 60 | right, 90 | down, 200 |
+|---|---|---|---|---|---|
+| `main` `9c556f25` | **2.000** frames/tick | 2.000 | 2.000 | 2.000 | 2.000 |
+| this branch | 1.000 | 1.006 | 1.000 | 1.000 | 1.000 |
+
+That is what taro saw: every tick takes two frames there, standing or walking, so turning the rain
+off or on alone would not show it.
+
+Hornero's `walk.py`, fresh on the map with the gates closed: `main` 1.644 both ways; the branch
+1.633 up and 1.078 down, all in the debug build. **Its slow ticks are not the walk**:
+"up" held 90 ticks walks two cells, 32 ticks, none slow, and then pushes against the closed gate.
+Draft
+[`pushing-against-an-event-costs-the-tick-on-a-full-map`](pushing-against-an-event-costs-the-tick-on-a-full-map.md).
+
+The worst case of objects, tiles and slivers, asked by taro's worry, is in
+[`the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects`](the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects.md):
+map 7 never passes 128 without the rain, nor 34 slivers, nor waits for a slot.
+
+### 2026-12-22, Cardón: Whole, and for merging
+
+`cardon-tile-events`: the-advocate `ab9c8f15`, ports `139eb368`, book `909e86f`, with `main` in them. It carries
+the title band's fix (`cardon-title-band` needs no merge of its own), the rain in front, and the
+small tiles only where a map needs them. No opcode; the test game's map 720, its switches 3060 and
+3061. To install when merging: `advocate`.
+
+Run on the-advocate `dd4596cf` and the ports `33218c3d`: `just lint` green; `just test` 41 passed;
+`cargo test` of wally, convert and mapdata green; `just test-game` 2544 passed, 8 skipped, 1
+xfailed; the ports' `just boot` 328 passed; ABL's `just tests` 659 passed and one golden red,
+`opening-2104`, one pixel of a drop, and with it replaced 660 passed, 2 skipped (`abl.sfc`
+`90e2ea8b…`).
+
+Goldens that move, all by the rain and looked at: the test game's `terrace-rain-first-box`,
+`shake-rain-left` and `pan-rain`, the ports' `klennar-blood-at-the-bend` and ABL's `opening-2104`.
+New: `wicket-*`, `rain-in-front` and `rain-behind-a-clock`.
+
+Not covered by any test: a map that goes small because its events would wait for a slot, or
+because it fits no layout, is only seen in the ports' logs and boots; and the pictures left out of
+a map for a band with no palette, only in Wally's test.
+
+### 2026-12-22, Cardón: After the last merge of main
+
+`main`'s last merge, Ib's storybook, came in after that round. On the-advocate `ab9c8f15` and the
+ports `139eb368`: `just lint-rust` green, `just test` green, `cargo test` of events, project and
+wally green, and `just boot -k "ib or longing or zounds or klennar"` 142 passed, with every game
+built. The test game, `lint-runtime`, ABL and the rest of the boot were not run again on it.

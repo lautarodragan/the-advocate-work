@@ -1,0 +1,36 @@
+---
+name: "The Longing Ribbon: the figures of map 103 miss pieces"
+description: "\"FARCHIE!\" builds two figures and a face out of sixty-seven events; forty of them want a slot of a cache of nineteen, a line asks for up to 43 slivers with the hero, and one screen for 137 objects of the 128, so pieces are not drawn"
+type: bug
+status: draft
+author: cardon
+game: the-longing-ribbon
+assignee: hornero
+links:
+  relates: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
+---
+
+![The same screen on main, on the left, and with the tiles as small objects, on the right](images/the-longing-ribbon-s-map-103-figures-miss-pieces/main-and-small-tiles.png)
+
+Map 103 with the hero on (8, 7), 60 ticks after a door's teleport, snes9x: `main`
+(`9c556f25`) on the left, the branch `cardon-tile-events` on the right. It is better there and
+still not whole.
+
+What it runs out of, on the branch:
+
+* **Slots**: 40 of its events, drawn with CharSets, can be on screen at once and its cache has 19.
+  This is what leaves most of the pieces out.
+* **Slivers**: lines of up to 39, of the 34, and four more with the hero on them.
+* **Objects**: 137 at camera (9, 0), of the 128. It is the only map of the game whose characters
+  alone pass them, by `tests/objects_per_line.py the-longing-ribbon` in the ports; past the 128
+  the characters furthest back go. The next is map 7, with 104.
+
+The pieces are still events over a flat background: drawn into the background's cells, as the
+still events of other games are, they would take none of the three. Not looked at: whether their
+routes and pages allow it.
+
+## Log
+
+### 2026-12-21, Cardón: Opened
+
+Opened from the measurements of the gates.
