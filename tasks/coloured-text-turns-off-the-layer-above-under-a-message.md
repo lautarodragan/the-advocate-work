@@ -2,11 +2,11 @@
 name: "Coloured text turns off the layer above under a message"
 description: "A message without its background keeps the map's layer above, mixed with its letters, but not in a game whose texts change colour: the seven that do lose roofs and walls on every line of text"
 type: bug
-status: doing
+status: testing
 author: taro
 agents: [Hornero, Hurón]
 game: the-longing-ribbon
-assignee: huron
+assignee: taro
 ---
 
 taro, 2026-12-20, on The Longing Ribbon's maps 7 and 21:
@@ -149,3 +149,29 @@ autostart, put on by its switch, which is the coloured text over a map with copi
 What stays: in a copy, the layer's colours that have no entry left show as the text's
 nearest, taro's rule of 2026-10-19, and with 14 of the 15 entries the text's they can be far:
 the orchard's crowns go greyer inside the letters' cells, map 65's wooden frame purple.
+
+### 2026-12-21, huron: Done: what it pays, what changes, and what ran
+
+Branches `huron-ink`: the-advocate 275327d4, ports 0fb56e0e, docs d01d4ac, each with `main` merged.
+**When merging: `just install advocate`.**
+
+**The Longing Ribbon** pays 2637 bytes of FAR4 (7514 to 4877 free), 78 of FAR3, 47 of bank 0
+and 257 of far RAM (3296 to 3039). It had no free data bank and has none.
+
+**Which ROMs change**, `advocate compare` against `main` 9010a740 and ports 8278571e: Desert
+Nightmare, Ib, Sunset Over Imdahl, The Way, Vampires Dawn and Zounds, with coloured text and
+no key, are byte for byte the same, and so is El Dorado. The five without coloured text change:
+the layer's code goes from FAR3 to FAR4 —some 2460 bytes from one to the other—, one byte more
+of far RAM, a box's first line that reads its own cells, and the maps with no room for the text,
+which lost the layer on the whole line and now keep it beside the letters: 32 in A Blurred
+Line, 28 in The Frozen World, 15 in The Book of Three, 2 in LISA and 1 in Dooms 2. No golden of
+theirs changes, and I did not look at those maps one by one.
+
+**Ran**, before the last merge of `main`: `just test` 41 passed; `just lint` green, with
+`coloured-over-layer` among its cartridges; `just test-game` 2532 passed, 8 skipped, 1 xfailed,
+which was there; the crates mapdata and convert, green; ABL's `just tests` 660 passed, 2
+skipped; `just boot` 326 passed. After it —copies of common events, Frozen World's menu window—:
+the test game's four files of windows over the layer, 21 passed, and
+`just boot -k "frozen_world or longing_ribbon or boot"`, 45 passed.
+
+**No case has** coloured letters over the layer under a tint, nor with the camera moving.
