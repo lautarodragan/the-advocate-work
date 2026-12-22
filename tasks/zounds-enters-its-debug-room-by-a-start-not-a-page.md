@@ -6,6 +6,8 @@ status: testing
 assignee: taro
 author: aguara
 agents: [Aguará]
+links:
+  found: [a-debug-start-is-ignored-where-the-tree-starts-elsewhere]
 ---
 
 Found while removing `[debug]` (the task
@@ -92,3 +94,8 @@ passed; ABL's `just tests`, 660 passed, 2 skipped; and the crate tests of events
 * Zounds' debug ROM changes nearly whole: map 1000 is the first of the table, and the banks are packed again.
 * Its clean ROM, `--release`, differs from `main`'s in four bytes, the cell map 183 would start on if a cartridge booted there: the converter picks it now that the tree does not. Booted on snes9x and bsnes with a throwaway script: map 1 at (10,7), an empty party, and control on map 7 at tick 4436.
 * A Blurred Line's two are equal byte for byte, and its clean one starts on map 4 at (10,12) on both cores.
+
+### 2026-12-21, aguara: After merging main
+
+The ports' branch with `main` merged in, `75fa9d71`: `just boot` of Zounds and of the three games the merge
+brings, Frozen World, El Dorado and The Way, 116 passed. The whole suites ran before that merge.
