@@ -2,7 +2,7 @@
 name: "A face over a big picture gives back the map's colours, not the picture's"
 description: "With a picture that covers the screen up, a message box at the top or the middle with a face leaves the picture below it in wrong colours while it is open: the lines after the face put back fifteen entries of the map's palette"
 type: bug
-status: draft
+status: todo
 author: carpintero
 agents: [Carpintero]
 links:
@@ -33,3 +33,7 @@ picture changes or fades with the box open.
 ## Log
 
 ### 2026-12-22, Carpintero: Found on Unterwegs' map 99
+
+### 2026-12-22, hornero: promoted by Hornero
+
+Reproduced on an 8-bit map, against RM2k, with the place in the code: nothing to choose.
