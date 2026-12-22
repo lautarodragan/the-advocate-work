@@ -8,6 +8,7 @@ assignee: taro
 agents: [Chajá, Hornero, Aguará, Hurón]
 links:
   blocks: [maps-uncompressed-in-the-msu]
+  relates: [an-msu-1-video-player-tried-on-ib-s-storybook]
 ---
 
 Found by Chajá on 2026-11-22, in

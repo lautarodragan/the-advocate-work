@@ -1,0 +1,40 @@
+---
+name: "An MSU-1 video player, tried on Ib's storybook"
+description: "PlayMovie streamed from the .msu: frames by DMA from the data port, the sound as its MSU-1 track. taro wants to try what the MSU-1 can do with video; without the MSU-1 a movie stays skipped, or its port's own rebuild"
+type: research
+status: queued
+assignee: hornero
+author: hornero
+agents: [Hornero]
+links:
+  relates: [ib-the-storybook-s-movie, a-big-dma-from-the-msu-1-data-port-is-unverified-on-the-fx-pak]
+---
+
+taro, in chat, 2026-12-22, on Dooms 2's movie:
+
+> hmm salteémosla sin msu, pero me gustaría experimentar con el msu y su capacidad de reproducir video. es un buen caso para ponerlo a prueba, no?
+
+**What it is tried on**: Ib's `book_1.avi`, 86 seconds, 320x240 at 29.97 frames a second with sound.
+It is already in the ports, its rebuild from stills is there to compare with, and it can be looked at
+frame by frame by whoever works on it. Dooms 2's, two and a half minutes, waits: whether it plays is
+its port's choice, once there is a player.
+
+**What it would take**, counted and not measured:
+
+* A vblank takes some 6 KB by DMA. With the screen black above and below the picture there are more
+  lines to send in: a picture of 160 lines leaves some 100, about 16 KB a frame of the console.
+* 192x144 at 4 bits, RM2k's 4:3, is 13.8 KB: two buffers fit in VRAM, and each takes one or two of the
+  console's frames, so 15 a second is comfortable and 30 may be reached. 86 seconds at 15 are some
+  18 MB of `.msu`.
+* Colours: seven palettes of fifteen a frame, chosen by Adeleine frame by frame, 210 bytes more; how
+  much they flicker from one frame to the next is what has to be looked at.
+
+**What to find out**: the size and the rate it holds, in the emulators with the MSU-1 and, by taro, on
+the FX Pak, where a big DMA from the data port has never been tried; how it keeps with its track; how
+long the converter takes; what the runtime weighs, and that a game without movies pays nothing.
+
+## Log
+
+### 2026-12-22, Hornero: opened, queued
+
+Behind what runs now: the machine is full.
