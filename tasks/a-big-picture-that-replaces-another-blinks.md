@@ -101,3 +101,18 @@ Three things seen and not fixed, all from before this change, are drafts:
 [a big picture after a battle](a-big-picture-is-gone-after-a-battle-and-the-map-comes-back-broken.md)
 and
 [the page carried from another map](a-big-picture-that-brings-the-sprites-back-overwrites-the-carried-page.md).
+
+### 2026-12-22, mulita: Ib's menu test, and every frame of the storybook
+
+`just boot` came out with one red, `test_the_menu_comes_on_whole` of
+`test_ib_ib_and_garry_s_menus.py`: it took any bit of `BIG_FLAGS` for the
+picture being up, and now `BIG_PENDING`, the palette ready, is set a frame
+before the map goes. Traced frame by frame on both cores, the menu comes on
+whole and stays the same, after three black frames. The test asks for `BIG_ON`
+now.
+
+The palette ready before the screen goes off could have shown the old picture in
+the new one's colours: it does not, since `flush_video` runs from the main
+loop and not in the wait of `big_dark`. Checked on the storybook, every lit
+frame of its 76 stretches between blacks: each is one single image, in snes9x
+and in bsnes. That check was a loose script, no test does it.
