@@ -2,11 +2,13 @@
 name: "Without the MSU-1 the six toms are the same tom"
 description: "The standard kit's toms are one sample at six pitches, and the SPC700 plays them all at the sample's own: a roll that goes down stays on one note. The cymbals and some percussion are off too"
 type: bug
-status: todo
+status: testing
 author: huron
-agents: [Hurón]
+agents: [Hurón, Chajá]
+assignee: taro
 links:
   found-in: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
+  found: [a-soundfont-s-cents-per-key-are-not-read-for-the-instruments]
 ---
 
 Found by Hurón on 2026-12-19, measuring the drum kits; the-advocate `f31deb27`.
@@ -52,3 +54,65 @@ Left out of the kits, which touch one song in five: this is another 104.
 
 Promoted by Hornero: it is `huron-kits`' own code for one kit more, so it waits for
 taro's answer on them.
+
+### 2026-12-22, hornero: Taken for Chajá
+
+### 2026-12-22, chaja: Every hit follows its zone
+
+On `chaja-drums` too, over the kits: the zone's pitch, loop and envelope for the
+standard kit as for the others, `hit_zone` in `samples.rs`.
+
+**The first try took from the melody.** The loop is rounded to a block, which moves a
+tom's size by one or two; that changed which copies the bank makes, and Dooms 2's
+`Spookydance` had its bass from 22.4 to 15.2 kHz, in a song with no such hit. So the
+room is shared out by what the hit takes without its loop, and the bank's margin takes
+the rounding. With it no instrument of Dooms 2 loses anything.
+
+**gunter did not read the cents per key** of a zone (generator 56), which other
+SoundFonts use in their drums: read now for the hits. The ports' never says it.
+
+### 2026-12-22, chaja: What it costs
+
+Against the kits and the places without it, on the thirteen ports:
+
+* **ARAM**: nothing; the six toms are still one sample. Its loop, rounded to a block, takes
+  up to 3% off a tom's rate, half a percent off the others', and up to 6.4% off the
+  metronome's bell. No effect is left out.
+* **Voices**: a cymbal rings for as long as its zone says, up to 1.8 s where it was cut at
+  0.4, and holds its voice until the note's end in the MIDI. The note-time lost for lack
+  of voices goes up by less than a thousandth on average; the worst, Vampires Dawn's `ToD-Evil
+  Leon`, 33.5 to 35.7%, and A Blurred Line's `T_ProjectJustice_DiscLoad`, 21.5 to 23.5.
+* **Streams**: a hit that goes round is released, which one that ran out was not: 29,838 B
+  more in A Blurred Line, 33,369 in Vampires Dawn.
+
+**What is not played**: the open hi-hat goes on under the closed one. The ports' SoundFont
+does not say that one cuts the other (generator 57, in none of its kits), so the track does the
+same.
+
+The whole of it, port by port and with the volumes, is in the logs of
+[the kits](without-the-msu-1-every-song-plays-the-standard-drum-kit.md) and
+[the places](without-the-msu-1-the-drums-all-sound-in-the-middle.md).
+
+### 2026-12-22, chaja: Run, and to listen
+
+On `chaja-drums` of the-advocate (`fbddfec3`), the ports (`8638e140`, `huron-kits`' wait) and
+the book, from `main`, which had not moved.
+
+* `just crate-test rm2k-snes-audio` and `gunter`, `just test`, `just lint` with FluidR3: green.
+* `just test-game` with FluidR3: 2,544 pass, 8 skipped, 1 xfailed. Its songs have no drums: it covers
+  the versions' upload and that nothing else broke.
+* the ports' `just boot`, which builds the thirteen: 332 pass.
+* `just tests` in `abl/`: 660 pass, 2 skipped. It compares what the ROM writes to the DSP with the
+  compiler's.
+* No golden changes. `advocate compare`: Desert Nightmare, Ib, LISA and The Longing Ribbon come
+  out the same byte for byte but for the build's id, and Sunset but for two bytes, the pitch of a
+  bass drum (key 35), 0.7 semitones up as its zone says.
+
+What no test covers: how it sounds. It was measured in the model of the DSP, and no song was
+recorded from the ROM; `irq_music`'s time was not measured either.
+
+When merging: `just install advocate`.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `d1584d06`, ports `7f52d601`, with the merged tree checked whole: `just test` 41, lint, boot 332, ABL 660, the test game 2544, and the crates rm2k-snes-audio and gunter. To listen to: `/shared/audio/2026-12-22-drums-and-packages`.

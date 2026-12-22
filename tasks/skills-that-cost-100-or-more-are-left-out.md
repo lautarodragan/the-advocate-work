@@ -2,10 +2,10 @@
 name: "Skills that cost 100 SP or more are left out"
 description: "Vampires Dawn's Apocalypse (100) and Vampire Healing (120) are not in the cartridge: the battle's list writes two digits, so the stage leaves out any skill over 99"
 type: bug
-status: queued
+status: doing
 author: mulita
-assignee: hornero
-agents: [Calandria]
+assignee: tijereta
+agents: [Calandria, Tijereta]
 ---
 
 Seen by Mulita on 2026-10-12, **reading the data and the code**, with the-advocate
@@ -85,3 +85,5 @@ changed in the code.
 ### 2026-12-17, Hornero: Back to draft
 
 It was in `doing` with nobody on it: it waits for taro's answer to the question above. Found when taro asked whether the queued tasks really are.
+
+### 2026-12-22, hornero: Taken for Tijereta
