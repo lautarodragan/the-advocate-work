@@ -69,3 +69,10 @@ converter's log says go as objects, and their colours at 15 bits):
 | Dooms 2, LISA | 5 | 0 |
 
 ## Log
+
+### 2026-12-21, hornero: Nine of them, side by side
+
+`/shared/captures/2026-12-21-fifteen-colours/sheet.png`: today's rule turns Vampires Dawn's
+`vampir1` and Zounds' Unamë into one hue, and loses the blue of Ib's `icon_m1`'s eyes and the red
+of ABL's `hovertram2`; merging the least visible keeps them. None of the nine looks worse to me.
+A script's drawing of both rules, not the console's.
