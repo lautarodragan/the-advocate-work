@@ -2,9 +2,9 @@
 name: "The first box after a battle shows three frames of garbage"
 description: "The message window opens over the map with what the battle left in its text tiles: red and white noise in the lines below the first, one line less each frame, for three frames"
 type: bug
-status: doing
+status: testing
 author: hornero
-assignee: cardon
+assignee: taro
 agents: [Hornero, Cardón]
 game: abl
 links:
@@ -71,3 +71,19 @@ and RM2k takes longer: its window opens with an animation of some eight frames.
 Test game: the case `boxes-around-screens`, at the end of the tester's board, and
 `test_boxes_around_screens.py`, which looks at every frame of the four openings. Red on both cores
 and the four screens before; green after. The custom menu is not in it.
+
+### 2026-12-22, Cardón: to testing
+
+Branches `cardon-box`, with `main` of 2026-12-22 merged: the-advocate `ee444f61`, the ports
+`2e6482a5`, the book `dc0d298`. To install when merging: `advocate`.
+
+Run on that tree, all green: `just lint`; `just test` 41 passed; `just test-game` 2560 passed, 8
+skipped, 1 xfailed, with FluidR3 GM; A Blurred Line's `just tests` 660 passed, 2 skipped (`abl.sfc`
+`9f65191d…`); the ports' `just boot` 336 passed. The crate rm2k-snes-mapdata's own tests, before
+the merge. No golden changed.
+
+A first round of the test game, before the merge, gave 13 reds in `test_music_package`,
+`test_msu_versions` and `test_shared_song`: it was built with Microsoft's SoundFont, whose samples
+are lighter, and those cases ask for a package that does not fit.
+
+Not covered by any test: a custom menu between two boxes, which goes through the same `scene_waits`.

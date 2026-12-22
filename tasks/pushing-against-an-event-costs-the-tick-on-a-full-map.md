@@ -2,10 +2,10 @@
 name: "Pushing against an event costs the tick on a full map"
 description: "On The Longing Ribbon's map 7, holding the direction against the closed gate takes two frames for many ticks —every one, with rain—, while walking the same place takes one"
 type: bug
-status: doing
+status: testing
 author: cardon
 game: the-longing-ribbon
-assignee: cardon
+assignee: taro
 agents: [Cardón]
 links:
   relates: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
@@ -79,3 +79,19 @@ What is left of the push are the two walks of every event's cell, `action_in_cel
 
 Test: `test_longing_ribbon.py`, sixty ticks against the gate, on both cores: 55 slow before, none
 after. Bytes on The Longing Ribbon: bank 0 gives back 50, FAR4 takes 100.
+
+### 2026-12-22, Cardón: to testing
+
+Branches `cardon-box`, with `main` of 2026-12-22 merged: the-advocate `ee444f61`, the ports
+`2e6482a5`, the book `dc0d298`. To install when merging: `advocate`.
+
+Run on that tree, all green: `just lint`; `just test` 41 passed; `just test-game` 2560 passed, 8
+skipped, 1 xfailed, with FluidR3 GM; A Blurred Line's `just tests` 660 passed, 2 skipped (`abl.sfc`
+`9f65191d…`); the ports' `just boot` 336 passed. The crate rm2k-snes-mapdata's own tests, before
+the merge. No golden changed.
+
+A first round of the test game, before the merge, gave 13 reds in `test_music_package`,
+`test_msu_versions` and `test_shared_song`: it was built with Microsoft's SoundFont, whose samples
+are lighter, and those cases ask for a package that does not fit.
+
+Not measured: how much other games gain. Only The Longing Ribbon was profiled.
