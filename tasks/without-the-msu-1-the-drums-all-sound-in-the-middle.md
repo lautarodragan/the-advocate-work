@@ -2,9 +2,9 @@
 name: "Without the MSU-1 the drums all sound in the middle"
 description: "A SoundFont's drum kits place each drum across the stage, and the SPC700's music leaves that pan out: the tom, the hi-hat and the cymbal come from the same place, where a track has them apart"
 type: research
-status: doing
+status: testing
 author: huron
-assignee: chaja
+assignee: taro
 agents: [Hurón, Chajá]
 links:
   found: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
@@ -204,3 +204,22 @@ against the track:
 | `a-blurred-line-brcklayr-map-217` | 6.5 -> 5.5 dB | one point -> -22.1 dB, -22.8 dB |
 
 In the eight the spectrum comes closer to the track's.
+
+### 2026-12-22, chaja: Run, and to listen
+
+On `chaja-drums` of the-advocate (`fbddfec3`), the ports (`28b04eab`, `huron-kits`' wait) and
+the book, from `main`, which had not moved.
+
+* `just crate-test rm2k-snes-audio` and `gunter`, `just test`, `just lint` with FluidR3: green.
+* `just test-game` with FluidR3: 2,544 pass, 8 skipped, 1 xfailed. Its songs have no drums: it covers
+  the versions' upload and that nothing else broke.
+* the ports' `just boot`, which builds the thirteen: 332 pass.
+* `just tests` in `abl/`: 660 pass, 2 skipped. It compares what the ROM writes to the DSP with the
+  compiler's.
+* No golden changes. The ports with no drums come out the same byte for byte but for the
+  build's id.
+
+What no test covers: how it sounds. It was measured in the model of the DSP, and no song was
+recorded from the ROM; `irq_music`'s time was not measured either.
+
+When merging: `just install advocate`.

@@ -2,10 +2,10 @@
 name: "Without the MSU-1 the six toms are the same tom"
 description: "The standard kit's toms are one sample at six pitches, and the SPC700 plays them all at the sample's own: a roll that goes down stays on one note. The cymbals and some percussion are off too"
 type: bug
-status: doing
+status: testing
 author: huron
 agents: [Hurón, Chajá]
-assignee: chaja
+assignee: taro
 links:
   found-in: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
   found: [a-soundfont-s-cents-per-key-are-not-read-for-the-instruments]
@@ -92,3 +92,22 @@ same.
 The whole of it, port by port and with the volumes, is in the logs of
 [the kits](without-the-msu-1-every-song-plays-the-standard-drum-kit.md) and
 [the places](without-the-msu-1-the-drums-all-sound-in-the-middle.md).
+
+### 2026-12-22, chaja: Run, and to listen
+
+On `chaja-drums` of the-advocate (`fbddfec3`), the ports (`28b04eab`, `huron-kits`' wait) and
+the book, from `main`, which had not moved.
+
+* `just crate-test rm2k-snes-audio` and `gunter`, `just test`, `just lint` with FluidR3: green.
+* `just test-game` with FluidR3: 2,544 pass, 8 skipped, 1 xfailed. Its songs have no drums: it covers
+  the versions' upload and that nothing else broke.
+* the ports' `just boot`, which builds the thirteen: 332 pass.
+* `just tests` in `abl/`: 660 pass, 2 skipped. It compares what the ROM writes to the DSP with the
+  compiler's.
+* No golden changes. The ports with no drums come out the same byte for byte but for the
+  build's id.
+
+What no test covers: how it sounds. It was measured in the model of the DSP, and no song was
+recorded from the ROM; `irq_music`'s time was not measured either.
+
+When merging: `just install advocate`.
