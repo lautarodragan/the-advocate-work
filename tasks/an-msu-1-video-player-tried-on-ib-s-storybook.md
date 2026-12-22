@@ -247,3 +247,17 @@ lines, and dots.
 
 **To try**: turn it on in the horizontal blank, waiting for bit 6 of `HVBJOY`. It costs a line at
 most, and 256x144 has one to spare: there it has to be measured. Only the console can say if it is gone.
+
+### 2026-12-22, hornero: So did the 256x144 one
+
+taro played it on the FX Pak too, the largest that fits at thirty a second: 1833 pictures of 1833, no
+field lost, no late transfer, no wrong row, first seek 0 lines, track load 108, the track ended at
+field 3606 as it should, drift 0. EVERYTHING CAME RIGHT. The lines used, 114 and 117 of 118, are the
+emulators'. So the card gives 1,124 KB a second from the data port with a track playing, and at this
+size what limits the player is the console's lines, not the card.
+
+**The white line does not show in this one**, taro says. Its screen comes back on around lines 37 and 40,
+and the picture starts at 41: either that falls between two lines, or the flaw is too close to the
+picture to be told apart. It neither proves nor rules out the cause above.
+
+Ib's clip on the console is not reported yet.
