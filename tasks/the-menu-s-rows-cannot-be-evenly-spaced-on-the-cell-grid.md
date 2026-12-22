@@ -2,10 +2,10 @@
 name: "The menu's rows cannot be evenly spaced on the cell grid"
 description: "On the pause menu each member's five lines go 16, 16, 16 and 11 lines apart: the four in cells can only go every 16, and five at 16 do not fit in the row's 72; evening them means taking the lines off the grid"
 type: feature
-status: doing
+status: testing
 author: huron
 agents: [Hurón, Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [the-menu-s-faces-and-rows-are-off-by-a-few-pixels]
 ---
@@ -89,3 +89,52 @@ Vampires Dawn's menu with Valnar, Asgar and Alaine; captures in
 `/shared/captures/2026-12-14-menu-alignment/`.
 
 ### 2026-12-22, hornero: Taken for Tijereta
+
+### 2026-12-22, tijereta: What shares the text's layer: the faces, the commands and the gold
+
+Everything of the menu but its bars and the experience is on BG2, so an HDMA over BG2VOFS alone would
+cut lines out of the faces and of the commands: their columns are beside the text's on the same lines
+of the screen. What does it is **mode 2's offset per tile**: BG3 is not drawn there, its tilemap holds a
+scroll per column, and an HDMA over BG3VOFS says which row of it holds from each line on. So only the
+text's columns are raised. It costs HDMA channel 7, three rows at the end of the menu's own tilemap that
+are never seen, and 4bpp tiles of their own for the two bars on BG1, which in mode 3 shared the actor
+choice's 8bpp ones; their colours go in BG2's palette 6, free on the menu.
+
+The spacing: a line in cells has two blank rows over its glyphs, so raising each line two more than the
+one before cuts nothing, and is the most that does not. That gives 14, 14, 14 and 14, and leaves the bar two lines of red
+over the name and two under the experience, with the bar as tall as the row. At 15 the experience would
+end a line from the bar's edge and be nearer the next member's name than its own SP.
+
+### 2026-12-22, tijereta: Done: 14, 14, 14 and 14
+
+taro's option 3, with mode 2's offset per tile in the place of BG2VOFS: the lines went 16, 16, 16 and 11
+apart and go 14, 14, 14 and 14. The 15, 15, 15 and 14 of the option would have left the experience a line
+from the bar's edge.
+
+![RM2k's menu, ours before and ours after](images/the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid/rm2k-before-after.png)
+
+What it costs: HDMA channel 7 while the menu is open, three rows of the menu's own tilemap that are never
+seen, the bars' tiles again in 4bpp and BG2's palette 6. In the ports, no data bank more; the tightest
+bank loses 4 bytes in ABL and up to 45 in Vampires Dawn, counting the other task of this branch.
+
+Looked at, before and after, in twelve ports: the menu at the start, four members with long names and
+HP of 999, 0, 7 and 88, the bar on the first, the third and the fourth with the scroll, the equipment
+screen and back, the slot screen and back, the map after. The equipment screen, the slot screen and the
+map are equal pixel by pixel. In the test game, also a member with a condition, one to four members, the
+renamed leader, the experience at the top level, the custom option, and a map with BG3 in use, which comes
+back as it was (a test of its own). ABL's menu, with and without its Console. In The Way the probe did not
+get the menu open, before nor after, so its menu was not looked at.
+
+Goldens: the pause menu's, in the test game and in ABL, each looked at; snes9x and bsnes give the same.
+Not seen on the console: mode 2 with an HDMA on BG3VOFS was run on snes9x, bsnes and Mesen2.
+
+Captures: `/shared/captures/2026-12-22-menu-rows/`. Branches `tijereta-menus` in the-advocate, the ports
+and the book; when merging, `just install advocate`. The suites are in the next entry.
+
+### 2026-12-22, tijereta: The suites
+
+On the merged tree, with the audio without the MSU-1 already in `main`: `just test`, 41 passed; the tests of
+the crates battle, screens, mapdata and convert, 364 passed; `just lint`, clean; `just test-game`, 2542
+passed, 8 skipped, 1 xfailed and 10 failed, which were goldens of the menu not taken yet: taken, looked at,
+and those ten pass (`--lf`, not the whole run again); ABL's `just tests`, 660 passed and 2 skipped; the ports'
+`just boot`, 334 passed.
