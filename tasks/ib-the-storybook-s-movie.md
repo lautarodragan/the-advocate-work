@@ -10,6 +10,7 @@ assignee: taro
 links:
   found-in: [ib-what-it-takes-to-port]
   found: [a-big-picture-that-replaces-another-blinks, dooms2-the-sacrifice-s-movie, the-big-pictures-of-one-map-are-drawn-one-after-another, one-edited-image-expires-every-image-s-answer]
+  relates: [an-msu-1-video-player-tried-on-ib-s-storybook]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for

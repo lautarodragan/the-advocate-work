@@ -2,10 +2,10 @@
 name: "Dooms 2: the sacrifice's movie is not played"
 description: "Dooms 2's one PlayMovie, on map 54: its page compiles since 2026-12-21 and goes on without the movie. Ib's was rebuilt out of its shots as pictures; whether this one is worth the same is taro's"
 type: feature
-status: draft
+status: done
 author: mulita
 agents: [Mulita]
-assignee: taro
+assignee: hornero
 game: dooms2
 links:
   found-in: [ib-the-storybook-s-movie]
@@ -33,3 +33,9 @@ What should Dooms 2 do where it plays its movie?
 
 I recommend **1**: it is a sexual and gory scene lifted from a film, the
 stills would tell it badly, and the dialogue around it says what happened.
+
+### 2026-12-22, hornero: taro: skipped; the video player is tried elsewhere
+
+taro, 2026-12-22: "salteémosla sin msu", and the MSU-1's video as an experiment. It stays skipped, the
+first option; the player is tried on Ib's movie, in
+[`an-msu-1-video-player-tried-on-ib-s-storybook`](an-msu-1-video-player-tried-on-ib-s-storybook.md).
