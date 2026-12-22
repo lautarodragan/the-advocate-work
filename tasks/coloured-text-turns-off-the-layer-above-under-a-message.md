@@ -126,3 +126,26 @@ room.
   to the sprites' palettes, the layer's own included, so 309 pixels of the crowns took the
   text's colour over the whole screen, and kept it with the box closed. Fixed: only the
   copies when there are some.
+
+### 2026-12-21, huron: Two more bugs, found looking at The Longing Ribbon
+
+Before and after, the last frame of each box without its background from New Game to the
+gate —30 boxes, maps 14, 21 and 7, every one on the same tick as before—, and map 65's
+autostart, put on by its switch, which is the coloured text over a map with copies. In
+`/shared/captures/2026-12-21-coloured-text-over-the-layer/`.
+
+* **Map 21, a black band across the room** under a box at the top: at the end of the box
+  before, at the bottom, `msg_layer_ahead` had read the rows of the next box's first line
+  where that one was. It was in `main` too, in every game that carries the layer, A Blurred
+  Line included. A box's first line reads its own now, a frame later that the box pays back.
+  The orchard's sign ends with a box at the bottom and one at the top for it: 661 pixels
+  before.
+* **Map 65, the black of the ceiling lilac behind the letters**: the layer's black had gone
+  to the box's ink, the nearest by the word the ROM has there, which is not what it shows.
+  No colour of the layer goes to the ink now, and a palette of fifteen colours leaves its
+  map with the layer beside the letters alone, 9, 40 and 66. So of The Longing Ribbon's
+  112 maps 11 carry it under the letters too, 74 beside them, and 27 have no layer above.
+
+What stays: in a copy, the layer's colours that have no entry left show as the text's
+nearest, taro's rule of 2026-10-19, and with 14 of the 15 entries the text's they can be far:
+the orchard's crowns go greyer inside the letters' cells, map 65's wooden frame purple.
