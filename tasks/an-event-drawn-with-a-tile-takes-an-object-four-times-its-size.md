@@ -285,3 +285,10 @@ New: `wicket-*`, `rain-in-front` and `rain-behind-a-clock`.
 Not covered by any test: a map that goes small because its events would wait for a slot, or
 because it fits no layout, is only seen in the ports' logs and boots; and the pictures left out of
 a map for a band with no palette, only in Wally's test.
+
+### 2026-12-22, Cardón: After the last merge of main
+
+`main`'s last merge, Ib's storybook, came in after that round. On the-advocate `ab9c8f15` and the
+ports `139eb368`: `just lint-rust` green, `just test` green, `cargo test` of events, project and
+wally green, and `just boot -k "ib or longing or zounds or klennar"` 142 passed, with every game
+built. The test game, `lint-runtime`, ABL and the rest of the boot were not run again on it.
