@@ -60,3 +60,14 @@ on a machine others were loading too, the "before" more than the "after":
 
 Every image's answer expires once with this: the first build of each game
 after the merge is a slow one.
+
+### 2026-12-22, mulita: Vampires Dawn is the same ROM without the cache
+
+Vampires Dawn built with `NO_CACHE=1` with the tools of `ef3e4466` and with
+those of `e5470561`: `advocate compare` finds the ROM and its `.msu` byte for
+byte equal but for the build's id, its letters and the checksum. Its time hardly
+moves, 45 min 30 s and 42 min 14 s: nearly all of it is Wally's maps, which this
+does not touch.
+
+In Ib's builds from nothing the cache's directory was deleted first: the
+answers "from the cache" they print are ones the same build repeats.
