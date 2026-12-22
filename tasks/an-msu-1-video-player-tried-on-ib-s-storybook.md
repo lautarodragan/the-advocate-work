@@ -8,6 +8,7 @@ author: hornero
 agents: [Hornero, Aguará]
 links:
   relates: [ib-the-storybook-s-movie, a-big-dma-from-the-msu-1-data-port-is-unverified-on-the-fx-pak, the-first-box-after-a-battle-shows-three-frames-of-garbage]
+  found: [playmovie-plays-the-movie-from-the-msu]
 ---
 
 taro, in chat, 2026-12-22, on Dooms 2's movie:
@@ -64,6 +65,15 @@ a Windows Media file, WMV2.
 
 I recommend **1**: it is already there for the sound, and it is the only one that reads the movie you
 wanted this for.
+
+### 2026-12-22, hornero: taro: ffmpeg
+
+taro, 2026-12-22:
+
+> ffmpeg me parece perfecto. Leí muy por arriba, pero si lo necesitamos para convertir video, me parece perfecto usarlo.
+
+The first option. Putting the player in the tools is
+[`playmovie-plays-the-movie-from-the-msu`](playmovie-plays-the-movie-from-the-msu.md), in `todo`.
 
 ## Log
 

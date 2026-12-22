@@ -9,6 +9,7 @@ assignee: hornero
 game: dooms2
 links:
   found-in: [ib-the-storybook-s-movie]
+  relates: [playmovie-plays-the-movie-from-the-msu]
 ---
 
 Map 54, event 2, plays `Movie/Sacrifice of virgin to Dooms.avi`. The console
