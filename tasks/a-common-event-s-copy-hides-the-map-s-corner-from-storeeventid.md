@@ -76,3 +76,9 @@ not change for this.
 The three tasks are one branch, `aguara-tidy`, with one verification, at the-advocate `d27964b5` and the ports `169ee306`:
 `just lint` and `just test` (41) green; `just test-game`, 2530 passed, 8 skipped, 1 expected failure; `just boot`, 328
 passed; ABL's `just tests`, 660 passed, 2 skipped; and the crate tests of events, convert, audio, cartridge and project.
+
+### 2026-12-22, hornero: In main
+
+Merged and pushed, the-advocate `e3cc6e3c`, the ports `04587f54`, with the whole verification green on
+the merged tree: `just test` 41, lint, `just boot` 328, ABL 660, the test game 2534, and the crates
+rm2k-snes-audio and events.

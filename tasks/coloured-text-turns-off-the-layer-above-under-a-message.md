@@ -175,3 +175,9 @@ the test game's four files of windows over the layer, 21 passed, and
 `just boot -k "frozen_world or longing_ribbon or boot"`, 45 passed.
 
 **No case has** coloured letters over the layer under a tint, nor with the camera moving.
+
+### 2026-12-22, hornero: In main
+
+Merged and pushed, the-advocate `e3cc6e3c`, the ports `04587f54`, with the whole verification green on
+the merged tree: `just test` 41, lint, `just boot` 328, ABL 660, the test game 2534, and the crates
+rm2k-snes-audio and events.

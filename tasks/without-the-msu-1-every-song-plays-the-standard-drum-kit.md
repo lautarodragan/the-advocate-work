@@ -2,10 +2,10 @@
 name: "Without the MSU-1 every song plays the standard drum kit"
 description: "A MIDI picks its drum kit with a program change on channel 10 —Power, Electronic, TR-808, Brush, Orchestra— and the SPC700's music always takes the standard one's samples: one in four of the songs with drums asks for another"
 type: research
-status: todo
+status: doing
 author: huron
-agents: [Hurón]
-assignee: hornero
+agents: [Hurón, Chajá]
+assignee: chaja
 links:
   found-in: [without-the-msu-1-the-drums-all-sound-in-the-middle]
   found: [without-the-msu-1-some-instruments-are-out-of-tune, without-the-msu-1-the-six-toms-are-the-same-tom]
@@ -218,3 +218,5 @@ larger beside `cd4`, and the look landed there.
 [`without-the-msu-1-some-instruments-are-out-of-tune`](without-the-msu-1-some-instruments-are-out-of-tune.md)
 and
 [`without-the-msu-1-the-six-toms-are-the-same-tom`](without-the-msu-1-the-six-toms-are-the-same-tom.md).
+
+### 2026-12-22, hornero: Taken for Chajá

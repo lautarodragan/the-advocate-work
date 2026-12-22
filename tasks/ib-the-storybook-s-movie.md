@@ -10,6 +10,7 @@ assignee: taro
 links:
   found-in: [ib-what-it-takes-to-port]
   found: [a-big-picture-that-replaces-another-blinks, dooms2-the-sacrifice-s-movie, the-big-pictures-of-one-map-are-drawn-one-after-another, one-edited-image-expires-every-image-s-answer]
+  relates: [an-msu-1-video-player-tried-on-ib-s-storybook]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for
@@ -148,3 +149,9 @@ With `main` of the three repos merged into the branches:
 To install when merging: `advocate`, before building the ports. The build of
 Ib after the merge drew the seventy pictures again, twenty minutes: what
 `main` brought had expired the images' answers.
+
+### 2026-12-22, hornero: In main
+
+Merged and pushed, the-advocate `31add718`, the ports `e658dbee`, with the whole verification green on
+the merged tree: `just test` 41, lint, `just boot` 332, ABL 660, the test game 2534, the crates
+project and events. Only Ib and Dooms 2 change.

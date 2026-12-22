@@ -2,9 +2,10 @@
 name: "Without the MSU-1 the six toms are the same tom"
 description: "The standard kit's toms are one sample at six pitches, and the SPC700 plays them all at the sample's own: a roll that goes down stays on one note. The cymbals and some percussion are off too"
 type: bug
-status: todo
+status: doing
 author: huron
-agents: [Hurón]
+agents: [Hurón, Chajá]
+assignee: chaja
 links:
   found-in: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
 ---
@@ -52,3 +53,5 @@ Left out of the kits, which touch one song in five: this is another 104.
 
 Promoted by Hornero: it is `huron-kits`' own code for one kit more, so it waits for
 taro's answer on them.
+
+### 2026-12-22, hornero: Taken for Chajá
