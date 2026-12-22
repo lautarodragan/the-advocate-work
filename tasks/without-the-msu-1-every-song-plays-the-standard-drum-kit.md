@@ -272,7 +272,7 @@ Dawn's `3`, its bass drum and its snare.
 
 ### 2026-12-22, chaja: Run, and to listen
 
-On `chaja-drums` of the-advocate (`fbddfec3`), the ports (`28b04eab`, `huron-kits`' wait) and
+On `chaja-drums` of the-advocate (`fbddfec3`), the ports (`8638e140`, `huron-kits`' wait) and
 the book, from `main`, which had not moved.
 
 * `just crate-test rm2k-snes-audio` and `gunter`, `just test`, `just lint` with FluidR3: green.
@@ -281,8 +281,9 @@ the book, from `main`, which had not moved.
 * the ports' `just boot`, which builds the thirteen: 332 pass.
 * `just tests` in `abl/`: 660 pass, 2 skipped. It compares what the ROM writes to the DSP with the
   compiler's.
-* No golden changes. The ports with no drums come out the same byte for byte but for the
-  build's id.
+* No golden changes. `advocate compare`: Desert Nightmare, Ib, LISA and The Longing Ribbon come
+  out the same byte for byte but for the build's id, and Sunset but for two bytes, the pitch of a
+  bass drum (key 35), 0.7 semitones up as its zone says.
 
 What no test covers: how it sounds. It was measured in the model of the DSP, and no song was
 recorded from the ROM; `irq_music`'s time was not measured either.
