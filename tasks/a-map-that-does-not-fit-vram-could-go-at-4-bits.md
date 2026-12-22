@@ -83,3 +83,32 @@ Ribbon has no bank free. Animated tiles, baked events and a diagonal step were n
 
 **What each gives**: at 4 bits map 2's ground goes from 39 KB to 20, streamed at 8 bits to 27, both to
 13. 4 bits is the smaller work, and saves ROM.
+
+### 2026-12-21, carpintero: Measured over the ports: the comparison does not decide well on its own
+
+Of the sixty maps that fuse tiles today, forty-five have nothing on a third layer nor a panorama in
+BG2; the other fifteen are under a veil, over a panorama or with shades, whose mode those decide.
+A scratch program converted the forty-five both ways, the ground alone with no events, and compared
+each with the game's own drawing pixel by pixel in CIE Lab, the layer above over the ground.
+
+At 4 bits the seven palettes after the window's are split between the ground and the layer above
+where the player sees less change, and reduced in Lab and not by luma. The stump of the mockup is
+no longer pink.
+
+| | 4 bits nearer | the maps |
+|---|---|---|
+| mean of the squared distance | 15 of 45 | A Blurred Line 148, 250; Lisa 34; The Longing Ribbon 7, 10, 12, 18, 19, 41, 42, 44, 50; Vampires Dawn 95, 169, 249 |
+| mean of the distance | 11 | the same less Lisa 34, The Longing Ribbon 12, Vampires Dawn 169 and 249 |
+
+**Looked at, raw and through composite, neither mean is right on all.** The squares send three to 4
+bits that look worse so: Vampires Dawn 169, whose lake loses its waves for specks; The Longing
+Ribbon 12, whose wallpaper loses the pink; Lisa 34, a chair turned blue where the fusion shows
+nothing. The plain mean keeps those three and also Vampires Dawn 249, whose ruins the fusion turns
+green and 4 bits draws right. A fusion is a few cells very wrong and the palettes many cells a
+little, and choosing between the two means by these maps would be tuning.
+
+So, by taro's condition of today —no number picked so that these come out right; if there is no
+rule without one, the project says it—: **a map that fits by fusing stays as it is, and
+`[graphics] four_bit_ground` lists the ones that go at 4 bits**. The converter converts each both
+ways and its log says both numbers. A map that fits no layout goes at 4 bits by itself if it fits
+so.
