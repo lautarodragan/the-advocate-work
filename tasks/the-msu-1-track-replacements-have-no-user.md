@@ -2,10 +2,10 @@
 name: "The MSU-1 track replacements have no user"
 description: "Since ABL stopped passing Gaden.mp3, no port passes --replacements: the tools' feature that takes a song's MSU-1 track from a recording is code nobody runs but its unit test. Keep it or remove it?"
 type: tooling
-status: queued
-assignee: hornero
+status: doing
+assignee: aguara
 author: chaja
-agents: [Chajá]
+agents: [Chajá, Aguará]
 links:
   found-in: [abl-s-gaden-is-a-rip-and-the-soundfont-lives-outside-the-repo]
 ---
@@ -43,3 +43,7 @@ My recommendation: **Remove it**. Code no port runs is a path no suite executes,
 ### 2026-12-21, hornero: taro chose 1, in chat
 
 taro, 2026-12-21: "dale". Removed.
+
+## Log
+
+### 2026-12-21, hornero: Taken for Aguará
