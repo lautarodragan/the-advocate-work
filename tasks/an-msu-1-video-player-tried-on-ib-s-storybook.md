@@ -51,3 +51,22 @@ whether the picture, the sound and the length hold.
 ### 2026-12-22, Hornero: opened, queued
 
 Behind what runs now: the machine is full.
+
+### 2026-12-22, hornero: A video that does it, on the FX Pak
+
+taro left a hack of a commercial SNES game with an MSU-1 opening video, from zeldix.net, and has
+played it on the FX Pak, where it runs perfectly, in Mesen and in Mednafen's faust module. It is not
+ours: nothing of it goes in any repository, and what is taken from it is what its files measure.
+
+* The picture: **224x144**, black around it, some 250 colours on a frame: the whole of an 8-bit
+  background's palette.
+* The `.msu`: 210,792,197 bytes, and its first word says **6,384 frames**. Its track lasts 212.98
+  seconds: **29.97 frames a second**, and some 33 KB a frame, what 504 tiles of 8 bits and 256
+  colours weigh (32,768) and little more.
+* So the FX Pak reads **967 KB a second** from the data port with a track playing, for three and a
+  half minutes.
+
+What was counted when this was opened, 192x144 with 105 colours at 15 a second, is well under that:
+the thing to aim at is 224x144, 8 bits, 30 a second. Ib's 86 seconds would be some 85 MB. Each
+frame is sent in the black lines of two of the console's; how its player orders it is not known, and
+is ours to work out.

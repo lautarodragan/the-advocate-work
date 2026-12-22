@@ -505,3 +505,10 @@ taro closed it, with eight others:
 > podemos cerrar estas, no?
 
 (taro: "we can close these, right?")
+
+### 2026-12-22, hornero: A sign that the card keeps up
+
+Not an answer: taro has seen, on the FX Pak, another game's MSU-1 video take 967 KB a second from
+the data port for three and a half minutes with a track playing, and saw nothing wrong
+([`an-msu-1-video-player-tried-on-ib-s-storybook`](an-msu-1-video-player-tried-on-ib-s-storybook.md)).
+Reading in order holds. What is still untested is a far seek and 32 KB or more in a single DMA.
