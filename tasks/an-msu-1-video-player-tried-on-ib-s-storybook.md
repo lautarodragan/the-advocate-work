@@ -222,3 +222,7 @@ goes twice to every delivery, since the copy without tracks carries the `.msu`. 
 rate in its `.toml`, and it is refused if it does not fit, like `build.py` does.
 
 **What is missing for it is the decoder**: the question is in the comments.
+
+### 2026-12-22, hornero: In main
+
+ports `043ff5dc`: an experiment on its own, nothing of the tools nor the runtime. Looked at: the clips' frames are clean. A noise in ABL's comes from the port, not from the player: `the-first-box-after-a-battle-shows-three-frames-of-garbage`.

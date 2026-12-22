@@ -2,10 +2,11 @@
 name: "Pushing against an event costs the tick on a full map"
 description: "On The Longing Ribbon's map 7, holding the direction against the closed gate takes two frames for many ticks —every one, with rain—, while walking the same place takes one"
 type: bug
-status: queued
+status: doing
 author: cardon
 game: the-longing-ribbon
-assignee: hornero
+assignee: cardon
+agents: [Cardón]
 links:
   relates: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
 ---
@@ -41,3 +42,7 @@ Opened from the measurements of the gates.
 
 Promoted by Hornero: measured, felt while playing, and faster for the same result has nothing to
 choose.
+
+### 2026-12-22, hornero: taken for Cardón
+
+Launched with Cardón, who measured it.
