@@ -186,3 +186,7 @@ a port moved, The Longing Ribbon's first battle, whose street is a listed map.
 
 **Captures**: `/shared/captures/2026-12-21-ground-at-4-bits/`, the chosen maps, the ones kept, and the
 ROM.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `88e9e867`, ports `eb62ea45`, with the merged tree checked whole: `just test` 41, lint, boot 336, ABL 660, and the crates wally, adeleine, mapdata and convert; the test game 2575, after two of its cases' sums left the meadow's bytecode (`88e9e867`), which the merge had sent to the cartridge.
