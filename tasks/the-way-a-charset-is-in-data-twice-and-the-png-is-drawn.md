@@ -2,7 +2,7 @@
 name: "The Way: a CharSet is in data/ twice, and the port draws the one RM2k does not"
 description: "CharSet/WayAuraIcons2 is in the game as .bmp and .png, which differ in one sword and a few pixels; RM2k looks for the .bmp first, and the port draws the .png, because a lookup takes whichever the directory lists first. LISA's CharSet/Diary is twice too, and nothing names it"
 type: bug
-status: draft
+status: todo
 author: chaja
 agents: [Chajá]
 game: [the-way]
@@ -36,3 +36,10 @@ out changes the ROM.
 
 `lisa-the-first/data/CharSet/Diary` is there as `.bmp` and `.png` too, also different; no map
 nor database record names it. No other port has an image twice.
+
+## Log
+
+### 2026-12-21, hornero: Promoted
+
+Promoted by Hornero: verified (map 51, event 23, and the ROM changes without the PNG), and it is
+what RPG_RT reads: BMP before PNG. It moves the picture towards RM2k with nothing to choose.
