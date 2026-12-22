@@ -89,3 +89,18 @@ Vampires Dawn's menu with Valnar, Asgar and Alaine; captures in
 `/shared/captures/2026-12-14-menu-alignment/`.
 
 ### 2026-12-22, hornero: Taken for Tijereta
+
+### 2026-12-22, tijereta: What shares the text's layer: the faces, the commands and the gold
+
+Everything of the menu but its bars and the experience is on BG2, so an HDMA over BG2VOFS alone would
+cut lines out of the faces and of the commands: their columns are beside the text's on the same lines
+of the screen. What does it is **mode 2's offset per tile**: BG3 is not drawn there, its tilemap holds a
+scroll per column, and an HDMA over BG3VOFS says which row of it holds from each line on. So only the
+text's columns are raised. It costs HDMA channel 7, three rows at the end of the menu's own tilemap that
+are never seen, and 4bpp tiles of their own for the two bars on BG1, which in mode 3 shared the actor
+choice's 8bpp ones; their colours go in BG2's palette 6, free on the menu.
+
+The spacing: a line in cells has two blank rows over its glyphs, so raising each line two more than the
+one before cuts nothing, and is the most that does not. That gives 14, 14, 14 and 14, and leaves the bar two lines of red
+over the name and two under the experience, with the bar as tall as the row. At 15 the experience would
+end a line from the bar's edge and be nearer the next member's name than its own SP.

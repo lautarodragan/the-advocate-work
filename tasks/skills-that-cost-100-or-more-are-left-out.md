@@ -87,3 +87,13 @@ changed in the code.
 It was in `doing` with nobody on it: it waits for taro's answer to the question above. Found when taro asked whether the queued tasks really are.
 
 ### 2026-12-22, hornero: Taken for Tijereta
+
+### 2026-12-22, tijereta: One number, read from the skills the party can have
+
+`cost_digits` in `rm2k-snes-battle`'s `rules.rs`: the digits of the dearest skill among the (actor,
+skill) pairs the event compiler knows of —levels and `ChangeSkills`— whose actor can be in the party,
+two at least. The converter works it out once and hands it to the battle's stage and the screens'; the
+battle's list, the skills screen's and the cost on the actor choice take their columns from it: the
+number ends where it did, and it is the name that gives the cell. `skill_usable` no longer asks for two
+digits, only for what the console's byte holds. Of the thirteen ports only Vampires Dawn has such
+skills; the other twelve stay at two.
