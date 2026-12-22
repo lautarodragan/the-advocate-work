@@ -2,11 +2,11 @@
 name: "Coloured text turns off the layer above under a message"
 description: "A message without its background keeps the map's layer above, mixed with its letters, but not in a game whose texts change colour: the seven that do lose roofs and walls on every line of text"
 type: bug
-status: doing
+status: testing
 author: taro
 agents: [Hornero, Hurón]
 game: the-longing-ribbon
-assignee: huron
+assignee: taro
 ---
 
 taro, 2026-12-20, on The Longing Ribbon's maps 7 and 21:
@@ -107,3 +107,71 @@ feature. The layer's routines, measured in Zounds: 2528 bytes, `msg_layer_vblank
 Room left per bank with the layer in FAR4 (FAR2, FAR3, FAR4, far RAM): ABL 1017/8361/7578/264,
 Zounds 1742/969/2461/1263, Vampires Dawn 1696/5226/3058/111; the test game, before, about
 1496/1407/1156. The local merge on ~/the-advocate main is not pushed.
+
+### 2026-12-21, huron: The key, a case of the test game's, and a colour the ink took from the map
+
+Branch `huron-ink` in the-advocate and the ports, from `hornero-ink` with today's `main`
+merged, without conflicts. The shadow and the layer do not meet: the shadow is HDMA on
+channel 7 and window 2, the layer's reads are DMA on channel 0, and both live in FAR4 with
+room.
+
+* **The key**: `[graphics] layer_under_coloured_text = true`, off when it is missing. A
+  game whose texts never change colour carries the layer as it did. For one cartridge,
+  `--layer-under-coloured-text`. The Longing Ribbon asks; Vampires Dawn's key is gone.
+* **The case**: the test game's `coloured-over-layer` cartridge, with the orchard (map
+  740, room for the text's copies) and the bazaar (741, `TILES_ONLY`), and
+  `tests/test_coloured_text_over_the_layer.py`. Without the flag, 866 and 697 pixels of the
+  map change outside the letters.
+* **A bug it found** in the branch: `layer_ink` wrote the box's ink from the first copy up
+  to the sprites' palettes, the layer's own included, so 309 pixels of the crowns took the
+  text's colour over the whole screen, and kept it with the box closed. Fixed: only the
+  copies when there are some.
+
+### 2026-12-21, huron: Two more bugs, found looking at The Longing Ribbon
+
+Before and after, the last frame of each box without its background from New Game to the
+gate —30 boxes, maps 14, 21 and 7, every one on the same tick as before—, and map 65's
+autostart, put on by its switch, which is the coloured text over a map with copies. In
+`/shared/captures/2026-12-21-coloured-text-over-the-layer/`.
+
+* **Map 21, a black band across the room** under a box at the top: at the end of the box
+  before, at the bottom, `msg_layer_ahead` had read the rows of the next box's first line
+  where that one was. It was in `main` too, in every game that carries the layer, A Blurred
+  Line included. A box's first line reads its own now, a frame later that the box pays back.
+  The orchard's sign ends with a box at the bottom and one at the top for it: 661 pixels
+  before.
+* **Map 65, the black of the ceiling lilac behind the letters**: the layer's black had gone
+  to the box's ink, the nearest by the word the ROM has there, which is not what it shows.
+  No colour of the layer goes to the ink now, and a palette of fifteen colours leaves its
+  map with the layer beside the letters alone, 9, 40 and 66. So of The Longing Ribbon's
+  112 maps 11 carry it under the letters too, 74 beside them, and 27 have no layer above.
+
+What stays: in a copy, the layer's colours that have no entry left show as the text's
+nearest, taro's rule of 2026-10-19, and with 14 of the 15 entries the text's they can be far:
+the orchard's crowns go greyer inside the letters' cells, map 65's wooden frame purple.
+
+### 2026-12-21, huron: Done: what it pays, what changes, and what ran
+
+Branches `huron-ink`: the-advocate 275327d4, ports 0fb56e0e, docs d01d4ac, each with `main` merged.
+**When merging: `just install advocate`.**
+
+**The Longing Ribbon** pays 2637 bytes of FAR4 (7514 to 4877 free), 78 of FAR3, 47 of bank 0
+and 257 of far RAM (3296 to 3039). It had no free data bank and has none.
+
+**Which ROMs change**, `advocate compare` against `main` 9010a740 and ports 8278571e: Desert
+Nightmare, Ib, Sunset Over Imdahl, The Way, Vampires Dawn and Zounds, with coloured text and
+no key, are byte for byte the same, and so is El Dorado. The five without coloured text change:
+the layer's code goes from FAR3 to FAR4 —some 2460 bytes from one to the other—, one byte more
+of far RAM, a box's first line that reads its own cells, and the maps with no room for the text,
+which lost the layer on the whole line and now keep it beside the letters: 32 in A Blurred
+Line, 28 in The Frozen World, 15 in The Book of Three, 2 in LISA and 1 in Dooms 2. No golden of
+theirs changes, and I did not look at those maps one by one.
+
+**Ran**, before the last merge of `main`: `just test` 41 passed; `just lint` green, with
+`coloured-over-layer` among its cartridges; `just test-game` 2532 passed, 8 skipped, 1 xfailed,
+which was there; the crates mapdata and convert, green; ABL's `just tests` 660 passed, 2
+skipped; `just boot` 326 passed. After it —copies of common events, Frozen World's menu window—:
+the test game's four files of windows over the layer, 21 passed, and
+`just boot -k "frozen_world or longing_ribbon or boot"`, 45 passed.
+
+**No case has** coloured letters over the layer under a tint, nor with the camera moving.

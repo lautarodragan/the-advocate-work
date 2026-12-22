@@ -1,0 +1,93 @@
+---
+name: "A map that does not fit VRAM could go at 4 bits"
+description: "A map without a panorama has its ground at 8 bits, 64 bytes a tile, whatever its colours; at 4 bits, in mode 1, it takes half. Unterwegs in Düsterburg's maps 2 and 4 pass the 64 KB by less than that, and maps of other ports fuse hundreds of tiles for room"
+type: feature
+status: doing
+assignee: carpintero
+author: hornero
+agents: [Hornero, Carpintero]
+links:
+  relates: [unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram]
+---
+
+taro, in chat, 2026-12-21, on Unterwegs in Düsterburg's fifteen maps:
+
+> Me interesa atacar de lleno los límites de VRAM. Por qué están limitados esos mapas? Tiles horneados? CharSets? ShowPicture? O el mismo tileset? Panorama?
+
+The fifteen, by what passes the limit, from the numbers of
+[`unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram`](unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram.md):
+
+* **The characters, on all fifteen but map 4**: 414 to 5662 sprite tiles, where the PPU names 512.
+  Events drawn with a tile of the ChipSet are among them (map 2's log names nine), and each takes
+  sixteen tiles for four: `cardon-tile-events` mends that part.
+* **The ground at 8 bits**: map 2's 625 tiles are 39 KB of the 64, map 4's 529 are 33 KB.
+* **The layer above**: 273 tiles on map 4 and up to 319, where the layouts leave 128 or 256.
+* **The panorama**: four maps, 564 to 752 tiles, already in mode 1; there it is the sprites too.
+* **Not the pictures**: they are the first to be left out.
+
+**What this would do**: a map that fits no layout, or that fuses tiles to fit, tried with its ground
+at 4 bits in mode 1, as the maps with a panorama on a third layer already go. Half of the ground's
+VRAM is free: some 19 KB on map 2, 16 KB on map 4. The price is colour: fifteen a cell of 8x8, out of
+the palettes the background has, where today they are 95 for the whole map. The pieces are there:
+`adeleine::thin_tiles` and the grouping of the panoramas and the painted maps.
+
+**To measure first**: the fifteen, and the maps of the thirteen ports that say "distinct background
+tiles were fused" (The Longing Ribbon's map 7 fuses 379): which fit, what the colours lose, seen in
+NTSC, and which layout each asks for. Then the rule: only where the map does not fit, or also where
+it draws the ground worse today.
+
+## Comments
+
+### 2026-12-21, hornero: taro: go on
+
+taro, in chat, 2026-12-21, on doing it where a map does not fit, and on the sixty that fuse tiles
+today: "dale". To Carpintero.
+
+### 2026-12-21, hornero: taro: no magic number
+
+taro, in chat, 2026-12-21, on choosing map by map among the sixty:
+
+> Importante: no dejar un número mágico elegido para que el algoritmo pueda elegir la separación correcta justo en este caso, lo cual no escala a otros casos. Si no se puede tener un algoritmo genérico que no dependa de un número mágico, entonces mejor resolverlo vis toml.
+
+Both ways measured alike and the smaller kept, or the project says which.
+
+## Log
+
+### 2026-12-21, Hornero: opened, queued
+
+Behind Cardón's tile events, which change how many sprite tiles these maps ask for.
+
+### 2026-12-21, hornero: Mockups, and what streaming the tiles would take
+
+taro asked for mockups, and whether the tiles could be streamed without lag.
+
+![RM2k, today, and at 4 bits](images/a-map-that-does-not-fit-vram-could-go-at-4-bits/original-today-and-4-bits.png)
+
+At 4 bits the ground looks close to the original on the five: 62 colours of 94 on The Longing
+Ribbon's 7, 57 of 166 and 66 of 145 on Unterwegs' 2 and 4; what shows is a tree stump that turns
+pink and some greys. Seven palettes there; a map keeps fewer if the layer above takes one.
+
+**Streaming**, measured by a scratch program over the maps drawn whole, mirrors counted as one, the
+screen with a row and a column to spare: distinct ground tiles in the map, on its worst screen, the
+new ones a step of a cell brings at most, and the slots a map needs if each tile has one **fixed
+beforehand** and no two that a screen can show together share it (greedy):
+
+| map | in the map | worst screen | new per step | fixed slots |
+|---|---|---|---|---|
+| The Longing Ribbon 7 | 762 | 265 | 25 | 311 |
+| 77 | 846 | 277 | 15 | 346 |
+| 12, 10, 18, 42 | 773-790 | 230-280 | 18-25 | 287-320 |
+| Vampires Dawn 170 | 703 | 329 | 19 | 409 |
+| 179, 181, 395, 372 | 389-636 | 244-272 | 15-24 | 275-340 |
+| Unterwegs 2 | 596 | 400 | 28 | 424 |
+| 4 | 494 | 347 | 13 | 368 |
+| 122, 178, 221, 312 | 535-933 | 255-352 | 17-24 | 293-431 |
+
+So it would fit with nothing fused and no colour lost: at most 28 tiles a step, 1.8 KB at 8 bits, of
+the some 6 KB a vblank takes, and with the slots fixed the runtime only asks, for the 30 to 34 cells
+that come in, whether their slot holds their tile. The price is ROM: those tiles have to be there
+uncompressed, up to 60 KB a map before sharing them between the maps of a ChipSet, and The Longing
+Ribbon has no bank free. Animated tiles, baked events and a diagonal step were not counted.
+
+**What each gives**: at 4 bits map 2's ground goes from 39 KB to 20, streamed at 8 bits to 27, both to
+13. 4 bits is the smaller work, and saves ROM.
