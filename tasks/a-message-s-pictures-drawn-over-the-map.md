@@ -673,3 +673,20 @@ golden of its did.
 and saying that the case exercised nothing: they were run with Microsoft's
 SoundFont, whose samples are smaller than those of FluidR3, CI's. The three
 files, built again with FluidR3, pass whole (39 with the portraits').
+
+### 2026-12-22, Mulita: With the ground at 4 bits merged: what was run, on which commit
+
+On branch `mulita-portraits`: the-advocate 9590acaf, ports 62231083, the book 4b7be4d3, with
+`main`'s ground at 4 bits merged, which the face's palette now asks each map.
+There, with FluidR3: `just test`, `just lint`, the tests of
+`rm2k-snes-mapdata` and `-convert`, the builds and the boot of Ib and Zounds,
+`test_message_frames.py`, the ship's and the signs' tests of Zounds, and the
+test game whole: 2,581 pass and two are red, `test_a_swap_keeps_the_carried_page`
+in both cores, the meadow's bytecode that no longer fits in WRAM, which
+Hornero fixed in `main` (`88e9e867`), not merged here.
+
+Ib counts the same: 19 maps with the picture and 67 with the face.
+
+**Missing**: that merge. The comparison of the thirteen ports, eleven equal, and
+the rest of Zounds' tests are from before the ground at 4 bits, on 2d08713a and
+76fa8ccc. The captures are from before it too.
