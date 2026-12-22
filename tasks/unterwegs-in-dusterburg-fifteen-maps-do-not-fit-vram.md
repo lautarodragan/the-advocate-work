@@ -63,3 +63,26 @@ Still so, with the same numbers to the tile, and no longer a stop: since the-adv
 ### 2026-12-21, hornero: To the queue
 
 taro, 2026-12-21: "Dale", to go on with this port behind what is approved: 17, 2 and 4 first.
+
+### 2026-12-22, Carpintero: Five of the fifteen fit with their ground at 4 bits
+
+Each of the fifteen built with map 41 and no other, with `carpintero-4-bits` and Cardón's tile
+events (the-advocate `9bafca6d`). **Five fit now, at 4 bits: 2, 4, 122, 99 and 231.**
+
+| map | what is left |
+|---|---|
+| 2, 4 | fit; their events' cache takes all they show at once |
+| 122 | fits; 31 events on screen at once by where they start, for a cache of 23: the furthest wait |
+| 99 | fits; 19 for a cache of 26 |
+| 231 | fits; 17 tiles still fused, and its twelve translucent decorative events are not drawn |
+| 178 | 926 ground, 1280 sprite, 280 upper: neither way |
+| 221 | 805, 1492, 319: no room for the window |
+| 312 | 917, 1408, 131 |
+| 313 | 720, 1536, 214 |
+| 314 | 588, 1596, 162: no room for the window |
+| 298 | 230, 5632, 31: the sprites alone pass the 64 KB |
+| 17, 205, 217, 220 | a panorama in mode 1, whose ground is already at 4 bits: this does nothing for them |
+
+What the last six ask for is sprites. 17, the one the intro loops without, is still out. The maps
+that turn out not to fit are slow to say so: 178 took 25 minutes on a busy machine, converted both
+ways, and 99, which fits, 13; the cache keeps the answer.
