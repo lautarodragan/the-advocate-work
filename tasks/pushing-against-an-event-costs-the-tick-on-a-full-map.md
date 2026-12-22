@@ -14,12 +14,14 @@ Found measuring the lag at the gates, the-advocate branch `cardon-tile-events`. 
 (30, 53), snes9x, `~/scratch/hornero/lag/walk.py`'s legs: "up" held for 90 ticks walks the hero two
 cells, 32 ticks, and then he pushes against the closed gate for the other 58.
 
-| | walking, 32 ticks | pushing, 58 ticks |
-|---|---|---|
-| `main` `9c556f25`, no rain | 0 slow | 58 slow |
-| branch, clean build, no rain | 0 | 11 |
-| branch, debug build, no rain | 0 | 35 |
-| branch, either build, 45 drops | 0 | 58 |
+| | walking up, 32 ticks | pushing up, 58 | pushing down, 58 |
+|---|---|---|---|
+| `main` `9c556f25`, debug build | 0 slow | 58 slow | 58 slow |
+| branch, debug build | 0 | 53 | 7 |
+| branch, debug build, 45 drops | 0 | 58 | 58 |
+
+The branch is right at the edge of a frame there: a few cycles in `build_oam` moved its count
+from 6 to 35 and to 53 between builds of the same day.
 
 Against a wall, elsewhere on the same map, pushing costs nothing: 0 slow of 80 on the branch, with the
 game's own rain.

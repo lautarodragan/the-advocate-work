@@ -255,8 +255,8 @@ the gate, gates open and the game's own rain, the hero walked through and back
 That is what taro saw: every tick takes two frames there, standing or walking, so turning the rain
 off or on alone would not show it.
 
-Hornero's `walk.py`, fresh on the map with the gates closed: `main` 1.644, the branch 1.433 up and
-1.078 down in the debug build, 1.122 and 1.067 in the clean one. **Its slow ticks are not the walk**:
+Hornero's `walk.py`, fresh on the map with the gates closed: `main` 1.644 both ways; the branch
+1.633 up and 1.078 down, all in the debug build. **Its slow ticks are not the walk**:
 "up" held 90 ticks walks two cells, 32 ticks, none slow, and then pushes against the closed gate.
 Draft
 [`pushing-against-an-event-costs-the-tick-on-a-full-map`](pushing-against-an-event-costs-the-tick-on-a-full-map.md).

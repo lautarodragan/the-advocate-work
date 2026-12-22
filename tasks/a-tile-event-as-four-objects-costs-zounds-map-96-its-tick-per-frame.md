@@ -69,7 +69,7 @@ and the wicket and the pen go small.
 
 With its ten tile events back as 32x32, map 96 still took 123 frames for 120 ticks on the ports'
 boot, one over the test's 122: `place_npc` asked each row whether it is a tile's, and the rain a few
-cycles a tick. Both are asked in passing now, and `rain_oam` looks at the weather first. On snes9x,
+cycles a tick. Both are asked in passing now, and `rain_oam` looks at the weather first. On both cores,
 eight runs of 120 ticks in a row: 121, 124, 121, 121, 121, 122, 123, 121 — the same, count by count,
 as `main`. The test's limit is untouched.
 
