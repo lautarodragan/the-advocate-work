@@ -2,10 +2,10 @@
 name: "A map that does not fit VRAM could go at 4 bits"
 description: "A map without a panorama has its ground at 8 bits, 64 bytes a tile, whatever its colours; at 4 bits, in mode 1, it takes half. Unterwegs in Düsterburg's maps 2 and 4 pass the 64 KB by less than that, and maps of other ports fuse hundreds of tiles for room"
 type: feature
-status: queued
-assignee: hornero
+status: doing
+assignee: carpintero
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Carpintero]
 links:
   relates: [unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram]
 ---
@@ -35,6 +35,13 @@ the palettes the background has, where today they are 95 for the whole map. The 
 tiles were fused" (The Longing Ribbon's map 7 fuses 379): which fit, what the colours lose, seen in
 NTSC, and which layout each asks for. Then the rule: only where the map does not fit, or also where
 it draws the ground worse today.
+
+## Comments
+
+### 2026-12-21, hornero: taro: go on
+
+taro, in chat, 2026-12-21, on doing it where a map does not fit, and on the sixty that fuse tiles
+today: "dale". To Carpintero.
 
 ## Log
 
