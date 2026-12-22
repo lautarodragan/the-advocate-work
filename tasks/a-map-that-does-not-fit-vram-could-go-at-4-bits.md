@@ -7,8 +7,8 @@ assignee: carpintero
 author: hornero
 agents: [Hornero, Carpintero]
 links:
-  relates: [unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram, the-layer-above-keeps-one-palette-and-loses-its-hues, a-veil-s-map-that-fuses-its-ground-could-go-at-4-bits]
-  found: [the-layer-above-keeps-one-palette-and-loses-its-hues, a-veil-s-map-that-fuses-its-ground-could-go-at-4-bits]
+  relates: [a-face-over-a-big-picture-gives-back-the-map-s-colours, unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram, the-layer-above-keeps-one-palette-and-loses-its-hues, a-veil-s-map-that-fuses-its-ground-could-go-at-4-bits]
+  found: [a-face-over-a-big-picture-gives-back-the-map-s-colours, the-layer-above-keeps-one-palette-and-loses-its-hues, a-veil-s-map-that-fuses-its-ground-could-go-at-4-bits]
 ---
 
 taro, in chat, 2026-12-21, on Unterwegs in Düsterburg's fifteen maps:
