@@ -2,10 +2,10 @@
 name: "Pushing against an event costs the tick on a full map"
 description: "On The Longing Ribbon's map 7, holding the direction against the closed gate takes two frames for many ticks —every one, with rain—, while walking the same place takes one"
 type: bug
-status: doing
+status: testing
 author: cardon
 game: the-longing-ribbon
-assignee: cardon
+assignee: taro
 agents: [Cardón]
 links:
   relates: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
@@ -46,3 +46,56 @@ choose.
 ### 2026-12-22, hornero: taken for Cardón
 
 Launched with Cardón, who measured it.
+
+### 2026-12-22, Cardón: the page table, halved
+
+`just profile the-longing-ribbon 7:30:51:holdup` —`hold<direction>` is new, in the ports' profiler—,
+against the same cell standing still, in frames per tick:
+
+| | standing | pushing, before | pushing, after |
+|---|---|---|---|
+| frames per tick | 1.000 | 1.967 | 1.000 |
+| the tick's work | 0.537 | 1.003 | 0.690 |
+| `move_hero` | 0.004 | 0.454 | 0.147 |
+| `active_layer`: does who is in front stop him | | 0.175 | 0.022 |
+| `seek_event_page`: does his page answer a touch | | 0.173 | 0.020 |
+
+Both walked the map's whole page table for one event's pages, on every tick; a step that starts
+onto a free cell asks for neither, and a wall has nobody in front. The table is in the order of the
+events, so `pages_of` (`runtime/action_key.s`) halves it to the event's first page and the walks go
+on from there. The pages and the conditions looked at are the same. A boot map with test cases has
+event 0's pages at the end; the order is counted from the first page's event, and `check_counts` in
+rm2k-snes-mapdata refuses a table in any other.
+
+What is left of the push are the two walks of every event's cell, `action_in_cell` 0.043 and
+`cell_blocked` 0.037, one compare a row, and the step's own checks.
+
+`walk.py`, snes9x, slow ticks, the same with rain and without:
+
+| | up, 90 | still by the gate, 60 | down, 90 | left, right |
+|---|---|---|---|---|
+| before | 53 | 1 | 7 | 0 |
+| after | 0 | 0 | 0 | 0 |
+
+Test: `test_longing_ribbon.py`, sixty ticks against the gate, on both cores: 55 slow before, none
+after. Bytes on The Longing Ribbon: bank 0 gives back 50, FAR4 takes 100.
+
+### 2026-12-22, Cardón: to testing
+
+Branches `cardon-box`, with `main` of 2026-12-22 merged: the-advocate `ee444f61`, the ports
+`2e6482a5`, the book `dc0d298`. To install when merging: `advocate`.
+
+Run on that tree, all green: `just lint`; `just test` 41 passed; `just test-game` 2560 passed, 8
+skipped, 1 xfailed, with FluidR3 GM; A Blurred Line's `just tests` 660 passed, 2 skipped (`abl.sfc`
+`9f65191d…`); the ports' `just boot` 336 passed. The crate rm2k-snes-mapdata's own tests, before
+the merge. No golden changed.
+
+A first round of the test game, before the merge, gave 13 reds in `test_music_package`,
+`test_msu_versions` and `test_shared_song`: it was built with Microsoft's SoundFont, whose samples
+are lighter, and those cases ask for a package that does not fit.
+
+Not measured: how much other games gain. Only The Longing Ribbon was profiled.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `317c2bf6`, ports `dc274b6f`, with the merged tree checked whole: the same tree, file by file, as the branch's, on which Cardón ran `just test` 41, lint, boot 336, ABL 660 and the test game 2560.

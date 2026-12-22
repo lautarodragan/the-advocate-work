@@ -2,10 +2,10 @@
 name: "A debug_start is ignored without a word where the tree starts elsewhere"
 description: "[maps] debug_start moves the start only of a cartridge whose start_map is the map tree's start. In a project where the two differ, as Zounds until 2026-12-21, release boots where it did and advocate build says nothing"
 type: tooling
-status: doing
+status: testing
 author: aguara
 agents: [Aguará, Calandria]
-assignee: calandria
+assignee: taro
 links:
   found-in: [zounds-enters-its-debug-room-by-a-start-not-a-page]
 ---
@@ -36,3 +36,27 @@ changes.
 ### 2026-12-22, hornero: taken for Calandria
 
 Launched with Calandria.
+
+### 2026-12-22, Calandria: Refused for release
+
+`read_cartridge` refuses it for `release`, naming both maps, if `release` carries the debug map and does
+not start where the tree does. In the clean build too, which leaves the map out: it reads the same project
+file, and one build accepting what the other refuses would only move the surprise. A test's cartridge that
+starts elsewhere still keeps its map, and a `release` that does not carry the debug map is let be.
+
+The test, `a_debug_start_release_would_never_reach_is_refused` in `rm2k-snes/cartridge/tests/cartridges.rs`,
+was seen red before the change. The small game of those tests was this very error —its tree started
+nowhere—, so its tree starts on 4 now, and its flags test expects a cartridge that boots on the debug map.
+
+The book says it beside the key, in "The pause menu".
+
+### 2026-12-22, Calandria: Verified, and for the merge
+
+Branch `calandria-panorama-mist` in the-advocate (`2b92116a`), `main` merged in: `just crate-test cartridge`,
+`just test` and `just lint` green. El Dorado and Zounds —which has a `debug_start`— built with the same tree
+with and without the change: `advocate compare` says equal, the `.msu` too. A Blurred Line's cartridge was
+not built; its `start_map` and its tree both say 4. To install when merging: `just install advocate`.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `04480c8f`, ports `9b5743d3`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2558, and the crate cartridge; of the thirteen ports only The Way's ROM changes.
