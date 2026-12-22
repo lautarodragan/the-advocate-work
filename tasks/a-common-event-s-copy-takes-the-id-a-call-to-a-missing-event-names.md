@@ -9,6 +9,7 @@ game: [frozen-world]
 assignee: calandria
 links:
   found-in: [frozen-world-the-original-b-menu-with-today-s-tools]
+  found: [a-common-event-s-copy-hides-the-map-s-corner-from-storeeventid]
 ---
 
 Found by Calandria on 2026-12-20 while doing
@@ -48,3 +49,48 @@ Promoted to todo: verified by Calandria on map 76 (the 5 `call-skipped` entries 
 the copy takes id 15), a bug against what RM2k does, nothing to choose, nothing visible changes.
 
 ### 2026-12-21, hornero: Taken for Calandria
+
+### 2026-12-21, calandria: The id is one no command names
+
+Worktrees from the-advocate `9c556f25` and the ports `34c612ca`.
+
+**What limits the id: nothing.** The console knows its events by index, and
+an RM2k id reaches it only as the words of two opcodes: `OP_CALL_BY`'s runs
+(a `CallEvent` by two variables) and `OP_EVENT_AT`'s list (`StoreEventID`).
+Every table is sized by how many events there are, not by the highest id.
+So the copy's id is `COPY_EVENT`, -1, one constant in rm2k-snes-events that
+rm2k-snes-convert uses too, instead of each working out the one after the
+highest. RM2k numbers events from 1 and its editor writes no negative one.
+
+**By a variable** it could still be reached, a variable can hold -1, so
+`OP_CALL_BY` no longer carries the copy at all, nor the test pages' event,
+number 0, which an unset variable named. `StoreEventID` carries 0, nobody,
+for both.
+
+**The test**: `a_copy_of_the_common_events_answers_to_no_number`, in the event
+compiler: for every number from 0 to 300, `CallEvent`, `MoveEvent`,
+`ChangeEventLocation` (constant and by variables), `TradeEventLocations` (each
+side), `FlashSprite`, `ShowBattleAnimation`, `ControlVars` of its cell and a
+branch on where it faces compile to the same bytes and the same losses with the
+copy on the map and without it. Red before, on `CallEvent` of the next id.
+
+### 2026-12-21, calandria: Reproduced, played, and what changes in the ports
+
+**Frozen World's own common event 15** put back in a worktree (copied into 133
+maps): with `main`'s tools map 76 has no `call-skipped` for event 15; with the
+fix, the five are back ("event 15 is not on the map, as in RM2k").
+
+**The test game**: `postcard-not-called`, in `test_shared_copies.py`. The card
+rack, map 380, has one event, and its page calls event 2 by its number and by
+two variables, and asks `StoreEventID` for (0, 0), where the copy stands. Red
+with `main`'s tools on snes9x and bsnes, green with the fix. Numbers used:
+switch 3020 and variables 3260 to 3263; no map and no common event of mine.
+
+**The ports**, each built with both tools and `advocate compare`: twelve of
+the thirteen the same byte for byte, `degradations.json` too in all. **Ib
+changes**: it has copies in its 65 maps and a `StoreEventID` in five —20,
+33, 42, 59 and 60—, and in each one's bytecode one byte changes, the copy's
+word in the list, from its old id to 0. The rest of what differs in the ROM is
+where their compressed code moves what comes after. Desert Nightmare and
+Sunset over Imdahl, which have copies too, do not change: the id did not
+reach the cartridge.
