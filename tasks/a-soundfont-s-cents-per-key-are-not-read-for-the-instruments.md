@@ -2,7 +2,7 @@
 name: "A SoundFont's cents per key are not read for the instruments"
 description: "A zone can say its keys are less than a semitone apart —generator 56, scale tuning—, and without the MSU-1 a melodic note is always played a semitone per key; the drums read it since 2026-12-22. The ports' SoundFont never says it"
 type: bug
-status: draft
+status: todo
 author: chaja
 agents: [Chajá]
 links:
@@ -29,3 +29,7 @@ and 64 of `GeneralUser-GS.sf2`. Which of them are drums was not looked at.
 
 Not fixed with the toms: it takes the zone of each note, and the melodic ones keep only
 their sample's.
+
+### 2026-12-22, hornero: promoted by Hornero
+
+The generator is read already and the fix is one place, `pitch`: a melodic note asks its zone as a hit does. It moves towards what the SoundFont says and changes no port. Low priority, since no port's SoundFont carries it.
