@@ -2,11 +2,11 @@
 name: "Ib: the storybook's movie"
 description: "Ib's one PlayMovie, the crayon storybook in the Small Room (map 28), leaves its page out, and both of its answers are what opens the room's door: without it the player is shut in. book_1.avi is 86 seconds of 320x240 Cinepak at 30 fps with stereo ADPCM"
 type: feature
-status: draft
+status: doing
 author: cardon
-agents: [Cardón]
+agents: [Cardón, Mulita]
 game: ib
-assignee: taro
+assignee: mulita
 links:
   found-in: [ib-what-it-takes-to-port]
 ---
@@ -60,3 +60,14 @@ I recommend **1** now, because it unblocks the game for a single
 compiler arm, and **2** later, if taro wants the story seen. The movie
 is a still theater with one caption per shot, so a slideshow loses
 little of it.
+
+### 2026-12-21, hornero: taro: the movie rebuilt from its shots
+
+taro, 2026-12-21:
+
+> ib: podemos usar el msu para reproducir la película? o, si el video original está armado de imágenes, unos pocos cuadros, podemos usar show picture y wait para reconstruirlo?
+
+It is some 25 still shots with a caption each, so the second: an edit of the port's `data/`, the
+shots as pictures of the whole screen, a `Wait` as long as each one lasts, and the movie's sound
+as a song. Ib has 44 free banks, so the shots go in the ROM and the story is seen without the
+MSU-1 too; the sound needs it. No new runtime screen. To Mulita.

@@ -2,11 +2,11 @@
 name: "An event drawn with a tile takes an object four times its size"
 description: "A 16x16 tile of the chipset goes as a 32x32 object, mostly transparent: six in a row spend what twelve would, and two rows overlap. The Longing Ribbon's gates go past a line's slivers, and the heroine loses her head walking through"
 type: bug
-status: queued
+status: doing
 author: taro
 agents: [Hornero, Cardón]
 game: the-longing-ribbon
-assignee: hornero
+assignee: cardon
 links:
   found: [the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects, a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame, a-title-band-with-no-background-palette-leaves-its-map-out]
 ---
@@ -40,6 +40,27 @@ events with tiles: the same would free them slots too.
 **taro's ideas, for what this does not mend**: taking off the screen an event nobody can
 see —the open gate is behind the wall—, and the gates in BG2 with the walls baked into
 BG1 in front.
+
+## Comments
+
+### 2026-12-21, hornero: taro: the gate in BG2, as an experiment
+
+taro, in chat, 2026-12-21:
+
+> Rejas: lol debería haberte leído todo — acababas de decir lo del lag. Creo que me gustaría probar usar bg2 para la reja en modo (4 era?). Para un experimento, podríamos no renderizar los tiles de bg2 en ese mapa, en lugar de buscar cómo resolverlo horneando tiles u otra manera.
+
+### 2026-12-21, hornero: The gate in BG2: left out
+
+taro, in chat, 2026-12-21:
+
+> no sé. por lo que contás, creo que no sirve, no? no lo había pensado, pero no podemos dividir la pantalla a la mitad verticalmente y hacer scroll en dos direcciones, y aún si pudiéramos, hacerlo de a 8px no sirve para esto...
+
+Scrolling BG2 cannot do it: the two leaves share their lines and move opposite ways, and the
+offset-per-tile modes move a column sideways only by whole tiles. What could, if it is ever
+needed: BG2 still, and the gate's tiles drawn beforehand at each pixel of a step, the current
+one's uploaded as it moves, the tilemap moving by whole tiles. It would free the gates' 96
+objects on South Face, at the price of the layer above on that map. With the 8x8 objects the
+lines fit and the lag is mostly gone, so it is not worth it now.
 
 ## Log
 
@@ -191,3 +212,23 @@ are not merged: its own boot run left Vampires Dawn without map 399
 the rain loses objects first on a full screen
 (`the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects`, a question for taro). Queued
 until the blocker is fixed and taro answers; then merged and verified on main.
+
+### 2026-12-21, hornero: The lag at the gates, measured
+
+taro, in chat, 2026-12-21, after playing the delivered builds, which do not carry this branch:
+
+> Tengo el vago recuerdo de observar mucho lag en The Longing Ribbon, en el mapa de las rejas, y creo que antes de los últimos cambios no había tanto lag. Creo que probé desactivar la lluvia y no cambió nada.
+
+It is there, and it is not new. Map 7 from (30, 53), snes9x, a door's teleport, the hero walked
+with the pad for 90 ticks:
+
+| build | standing | walking up or down |
+|---|---|---|
+| the-advocate `083631be` (2026-12-20, before the empty route) | 1.000 frames/tick | **1.644**, 58 of 90 ticks slow |
+| `main`, `9c556f25` | 1.000 | **1.644**, the same 58 |
+| this branch, as built on 2026-12-20 | 1.000 to 1.017 | **1.067**, 6 of 90 |
+
+`just profile` on `main`, standing at (30, 46): a tick's work is 0.93 of a frame, and a third of
+it is `cache_want`, called for the 31 events that ask for the cache's 18 slots. The gates' 24
+pieces are most of them; here they ask for none. Asking for rain did not change the numbers, but
+whether drops were on screen was not looked at.

@@ -2,10 +2,10 @@
 name: "The Frozen World: the original B menu with today's tools"
 description: "Since 2026-10-19 the B menu is a ShowChoice because the original's pictures did not fit on 22 maps; with today's tools, does the original menu fit, how many colours does it lose, and could its pictures go centred and unscaled instead of the port's redrawn ones"
 type: research
-status: doing
+status: testing
 assignee: taro
 author: hornero
-agents: [Calandria]
+agents: [Calandria, Mulita]
 game: frozen-world
 links:
   relates: [frozen-world-the-b-menu-is-blind-on-the-maps-without-room]
@@ -50,6 +50,10 @@ skips. Centred, three lines: about 112x64 at (72, 80). What it cannot do: be on 
 message box, and a transparent background (`plain` drops the frame, not the background). Not
 started: taro paused new work on 2026-12-20 until the weekly usage resets.
 
+### 2026-12-21, hornero: taro: let us try the centred window
+
+taro, 2026-12-21: "dale, probémoslo". To Mulita.
+
 ## Log
 
 ### 2026-12-20, calandria: Start: the original menu put back in a scratch branch
@@ -75,3 +79,26 @@ Three builds of Frozen World's `release` with the game's own common event 15 (Sh
 * **Found and not fixed**: the copy of common event 15 takes the id after a map's highest, and on map 76 that is the 15 its event 14 calls (RM2k skips that call): [`a-common-event-s-copy-takes-the-id-a-call-to-a-missing-event-names`](a-common-event-s-copy-takes-the-id-a-call-to-a-missing-event-names.md).
 
 Captures: `/shared/captures/2026-12-20-frozen-world-original-menu/`. Not done: RPG_RT under Wine (the picture is opaque and unzoomed, so the file is what it draws); playing each option of the original menu; the maps where a scene starts on arrival.
+
+### 2026-12-21, mulita: Start: the original event back, a window in front of each picture
+
+From the-advocate `9c556f25` (global tools) and the ports `34c612ca`, branch `mulita-fw-window` in the ports and the book.
+
+* **The original keeps no row variable.** Variable 80 is the key pressed, set to 0 before each `KeyInputProc`; the row is *where in the event* it is: labels 10, 11 and 12, each with its picture and its key wait. So the event gets one `ControlVars` after each of the three labels, setting variable 212 to 1, 2 or 3. 212 has no name in the database and no command of the game names it as a variable (checked over all of `data/`; the only 212s are a switch).
+* **Nine `ShowPicture`s, not three**: a key press shows the next row's picture and then jumps to its label, which shows it again. Each needs its `@window` comment, or the console would load that picture into the sprites. The nine comments are the same window, and `sw_show` does nothing when a window already up is asked for as it is, so the window stays up and only the cursor moves.
+* **The edit is only additions**: 9 comments and 3 `ControlVars` over the game's own event.
+
+### 2026-12-21, mulita: The window in place of the pictures: what was played
+
+Common event 15 is the game's own again, with `@window 1 72 80 112 64 cursor 212` in front of each of its nine `ShowPicture`s and variable 212 set at its three labels. The game's three pictures are back in `data/Picture/`, and `console_pictures` is gone from the port's `advocate.toml`.
+
+![RPG_RT, the choice, the window](images/frozen-world-the-original-b-menu-with-today-s-tools/window-beside-the-choice-and-rpg-rt.png)
+
+* **RPG_RT under Wine**, a scratch copy starting on the beach with the menu on, the original event against the edited one: opening, down three times, up, right, cancel, opening again and down, ten captures, identical pixel by pixel. "Item Management" picked goes to the same screen in both, its message caught at another letter.
+* **On the console** (snes9x; `release` built with the global tools at `9c556f25`), on maps 11, 12, 38, 65, 76, 88 and 122: it opens, each row lights, a move goes from one whole screen to the next with none in between, B closes it, "Party Stats" shows its message with the window gone, it opens again after it, "Equip Plates" leads to map 2 (2, 1) and "Item Management" to map 14 (2, 5) with variable 35 at 99. Opened while walking, on 65 and 76, it comes up whole. **155 was not tried**: its scene takes the hero to 88 on arrival, before a menu can be opened.
+* **Losses** (`degradations.json` against the port's at `34c612ca`): none new. Five `call-skipped` go, all of map 76's event 14, and that is not a gain: it is [the draft on a copy taking a missing event's id](a-common-event-s-copy-takes-the-id-a-call-to-a-missing-event-names.md), which **does show here**: the call to the missing event 15 finds the copy of the menu. Not fixed here; Calandria's branch has it.
+* **Room**: the same 49 free banks and 19 halves; the runtime's window code comes in, so the free gap goes from 35,744 to 30,750 bytes, bank 1 from 1,724 to 1,646, far RAM from 1,448 to 1,213.
+* **What it cannot do**: be on screen with a message (the original's never is), a transparent background, the lit bar —the row is marked with the System's cursor, this game's arrow— and the picture's gradient.
+* **Tests**: `test_frozen_world.py`, its two menu tests rewritten —map 38 instead of 12, a whole window on every tick of a move, picking, opening after a message— and three goldens in place of the choice's three. `just build` in `frozen-world/`, and `pytest -k frozen` in the ports' `tests/`, over that game's build alone: 18 passed. The two menu tests also pass on bsnes against the same goldens, run by hand. Not run: `just boot` whole, ABL's suite, the test game. `main` was merged after; it brought nothing of this game.
+
+Captures: `/shared/captures/2026-12-21-frozen-world-menu-window/`. To install when merging: nothing.

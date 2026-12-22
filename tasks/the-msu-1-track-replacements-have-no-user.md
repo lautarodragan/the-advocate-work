@@ -2,8 +2,8 @@
 name: "The MSU-1 track replacements have no user"
 description: "Since ABL stopped passing Gaden.mp3, no port passes --replacements: the tools' feature that takes a song's MSU-1 track from a recording is code nobody runs but its unit test. Keep it or remove it?"
 type: tooling
-status: draft
-assignee: taro
+status: queued
+assignee: hornero
 author: chaja
 agents: [Chajá]
 links:
@@ -39,3 +39,7 @@ No port uses `--replacements` any more. What to do with it in the tools?
 2. **Keep it**: it stays as a feature of the tools for a future port (or a recording of taro's) without a user today, guarded by its unit test.
 
 My recommendation: **Remove it**. Code no port runs is a path no suite executes, and nothing planned asks for it; bringing it back from git is cheap.
+
+### 2026-12-21, hornero: taro chose 1, in chat
+
+taro, 2026-12-21: "dale". Removed.

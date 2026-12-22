@@ -2,9 +2,9 @@
 name: "Without the MSU-1 the drums all sound in the middle"
 description: "A SoundFont's drum kits place each drum across the stage, and the SPC700's music leaves that pan out: the tom, the hi-hat and the cymbal come from the same place, where a track has them apart"
 type: research
-status: draft
+status: queued
 author: huron
-assignee: taro
+assignee: hornero
 agents: [Hurón]
 links:
   found: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
@@ -57,6 +57,11 @@ as they are now, with the change and as the track, in
 
 I recommend **1**: it is as wide as the track, it costs no speed that is
 noticed, and the hi-hat is half of what is heard at the sides.
+
+### 2026-12-21, hornero: taro chose 1, in chat
+
+taro, 2026-12-21: "sí, cada tambor donde va". With the packages' own samples and the drum kits, one
+audio agent for the three, one after the other.
 
 ## Log
 

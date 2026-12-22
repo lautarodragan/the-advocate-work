@@ -2,7 +2,7 @@
 name: "Zounds: the notebook's System darkens every message frame's grey line"
 description: "With Zounds_Notas in the cartridge, the starting System's message frame loses its inner grey, (49,48,49), to the near black (24,24,24), in every box and choice cursor"
 type: bug
-status: draft
+status: done
 author: aguara
 assignee: taro
 agents: [Aguará]
@@ -55,6 +55,10 @@ should be done?
 
 I recommend 1: the change is one shade on a thin line, and the notebook
 reads as the game drew it.
+
+### 2026-12-21, hornero: taro does not mind it: 1
+
+taro, 2026-12-21: "el cuaderno de zounds no me importa realmente". It stays as it is, the first option.
 
 ## Log
 

@@ -2,11 +2,11 @@
 name: "A tile event as four objects costs Zounds' map 96 its tick per frame"
 description: "Drawing an event's tile as four 8x8 objects costs the CPU some 250 cycles more than one 32x32: Zounds' map 96, already at the edge with its fifty-six switches, goes from 120-123 frames per 120 ticks to 126-128, and its test asks for 122"
 type: bug
-status: draft
+status: doing
 author: cardon
 agents: [Cardón]
 game: zounds
-assignee: taro
+assignee: cardon
 links:
   found-in: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
 ---
@@ -43,3 +43,8 @@ What to do with the frames a tile event's four objects cost?
 3. **Faster still**: look for the cycles elsewhere in `build_oam` on that map —its switches' rows are walked every frame too—.
 
 I recommend 1: the 8x8 objects pay off where lines or slots run out, and elsewhere a 32x32 is cheaper.
+
+### 2026-12-21, hornero: taro chose 1, in chat
+
+taro, 2026-12-21: "dale". The 8x8 objects only on the maps that run out of slivers or of cache
+slots without them. To Cardón, in the same branch.
