@@ -7,7 +7,8 @@ assignee: carpintero
 author: hornero
 agents: [Hornero, Carpintero]
 links:
-  relates: [unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram]
+  relates: [unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram, the-layer-above-keeps-one-palette-and-loses-its-hues, a-veil-s-map-that-fuses-its-ground-could-go-at-4-bits]
+  found: [the-layer-above-keeps-one-palette-and-loses-its-hues, a-veil-s-map-that-fuses-its-ground-could-go-at-4-bits]
 ---
 
 taro, in chat, 2026-12-21, on Unterwegs in Düsterburg's fifteen maps:
@@ -112,3 +113,17 @@ rule without one, the project says it—: **a map that fits by fusing stays as i
 `[graphics] four_bit_ground` lists the ones that go at 4 bits**. The converter converts each both
 ways and its log says both numbers. A map that fits no layout goes at 4 bits by itself if it fits
 so.
+
+### 2026-12-22, carpintero: Made: the ground at 4 bits, with its own layout and a list in the project
+
+The mode-1 path with nothing in BG3: `ground` in Wally's `background/mode1.rs`, `four_bits` in its
+`map.rs`, `[graphics] four_bit_ground` in the project, `ground4_ppu` in `runtime/pano.s`. The
+layouts are the same six, whose background goes in 64-byte units, and a seventh for these grounds
+alone: 512 sprite tiles, 704 of the ground and 256 of the layer above, `LAYOUT_GROUND4`.
+
+The test game has the emporium, map 780, and the arcade, 781, which loops:
+`tests/test_four_bit_ground.py`, in both cores. The variable is 3320; no switch, no common event.
+
+Two findings, a draft each: the layer above that gets one palette at 8 bits loses its hues, which is
+what looked wrong on The Longing Ribbon's 7; and the maps with a veil, a panorama or shades that
+fuse, left out of this.
