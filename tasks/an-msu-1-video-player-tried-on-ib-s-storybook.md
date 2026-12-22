@@ -2,12 +2,12 @@
 name: "An MSU-1 video player, tried on Ib's storybook"
 description: "PlayMovie streamed from the .msu: frames by DMA from the data port, the sound as its MSU-1 track. taro wants to try what the MSU-1 can do with video; without the MSU-1 a movie stays skipped, or its port's own rebuild"
 type: research
-status: doing
-assignee: aguara
+status: testing
+assignee: taro
 author: hornero
 agents: [Hornero, Aguará]
 links:
-  relates: [ib-the-storybook-s-movie, a-big-dma-from-the-msu-1-data-port-is-unverified-on-the-fx-pak]
+  relates: [ib-the-storybook-s-movie, a-big-dma-from-the-msu-1-data-port-is-unverified-on-the-fx-pak, the-first-box-after-a-battle-shows-three-frames-of-garbage]
 ---
 
 taro, in chat, 2026-12-22, on Dooms 2's movie:
@@ -46,6 +46,25 @@ player keeps up when every frame changes whole. So the measurement has a second 
 the time: a recording of one of our own ports being played, scrolling and in battle. Ib's says
 whether the picture, the sound and the length hold.
 
+### 2026-12-22, Aguará: a question for taro
+
+Our player holds 224x144 at thirty a second in every emulator, and up to 256x144. **First, please play
+the three clips on the FX Pak**: `/shared/captures/2026-12-22-msu-1-video/`, its `README.md` says what to look
+at. If they hold there, `PlayMovie` can go in the tools, and what is left to decide is who decodes the
+movie. Ib's is Cinepak in an `.avi`; Dooms 2's says `.avi` and is
+a Windows Media file, WMV2.
+
+1. **ffmpeg**: the program, as the tracks already use it for a game's MP3s and WAVs. Reads both movies
+   and any other; nothing new to install or audit. Only a game with a movie to convert needs it. It is one
+   more thing done by a process of someone else's.
+2. **A decoder of ours**: Cinepak and AVI in Rust, a small and old format. No process, and tests of our own;
+   but it reads Ib's and not Dooms 2's, whose format is not one to write.
+3. **Not in the tools**: the player stays an experiment, Ib keeps its storybook made of pictures, and
+   Dooms 2 its movie skipped.
+
+I recommend **1**: it is already there for the sound, and it is the only one that reads the movie you
+wanted this for.
+
 ## Log
 
 ### 2026-12-22, Hornero: opened, queued
@@ -74,3 +93,136 @@ is ours to work out.
 ### 2026-12-22, hornero: taken for Aguará
 
 Launched with Aguará, who made the MSU-1's DMA test ROM. What is asked is the measured limit and a prototype in a branch, not the final feature: whether the converter may depend on a decoder is taro's.
+
+### 2026-12-22, Aguará: a player that holds the target, in every emulator
+
+In the ports, branch `aguara-video`, `abl/experiments/msu-video/`: the ROM (`video.s`), what builds
+it, the colours and the measuring. The tools and the runtime are not touched.
+
+![A Blurred Line played back as a video, 224x144 at thirty a second](images/an-msu-1-video-player-tried-on-ib-s-storybook/abl-on-the-console.png)
+
+#### How a picture goes up
+
+A picture lasts two fields and goes up in two parts, each while there is no picture being drawn: from
+the line under it to the line above it. The first part goes to a place that is not on the screen; the
+second can go **over the picture that was there**, because the screen is off until the new one is
+whole. So VRAM holds a picture and a half and not two: at 224x144 two would leave 1 KB, less than one
+tilemap. The palette goes in the same gap as the second part; the tilemaps are two, never change and
+cost nothing: a write to `BG1SC` swaps them.
+
+Lines used, of the ones without picture, the most in any field:
+
+| | black lines | first part | second part and palette |
+|---|---|---|---|
+| 192x160, Ib | 102 | 96 | 99 |
+| 224x144, the target | 118 | 100 | 104 |
+| 256x144 | 118 | 114 | 117 |
+
+The palette is some three of those lines.
+
+#### What fits, and what breaks first
+
+| pictures a second | largest | what breaks first |
+|---|---|---|
+| 60 | 224x104, 176x120 | the lines |
+| 30 | **256x144**, 224x144, 192x160 | the lines |
+| 20 | 224x160, 192x184 | VRAM in the wide ones, the lines in the narrow |
+
+224x104 at 60, 256x144 at 30, 224x160 and 192x184 at 20 were built and played; the others are the same
+sum. Slower than 20 gains almost nothing: VRAM is full. All at 8 bits, 255 colours a picture and black.
+
+#### What was measured
+
+Three clips: Ib's movie whole at 192x160 —the console's pixels are wide, and that is nearly its 4:3;
+224x144 is 16:9 and would crop it or bend it—; A Blurred Line's Tangle Forest being played, 107
+seconds of walking, two battles and a fire, at 224x144; and a minute of it at 256x144.
+
+* **No field lost, no transfer late, no wrong row**, in snes9x, bsnes, bsnes with its accurate PPU,
+  mesen-s, Mesen2 and Mednafen. The accurate PPU counted no write the console would lose.
+* **Every field on the screen was compared with the picture that goes there**, pixel by pixel at 15
+  bits, in snes9x and bsnes: all equal. Nothing torn.
+* **Drift: none.** The track ends in the field its length says, one later in Mednafen; and the sound
+  found in the capture by correlation is at the same distance from the picture at a tenth of the clip
+  and at nine. It holds because the clip is converted at the console's 60.0988 fields a second and
+  not at the movie's rate: Ib's repeats a picture every twelve seconds or so.
+* A `.msu` with a wrong row, and one with a byte missing: the ROM says which picture and row, seeks
+  back in step and goes on. In Mednafen, whose seeks take almost two fields, each of those loses two
+  fields, and **the picture stays behind the sound**: a player for the games would have to skip
+  pictures there.
+
+**The S-DSP powers on muted, and that silences the MSU-1's track too**: the first ROM was silent in
+bsnes and sounded in snes9x. It now unmutes it.
+
+#### The colours
+
+`merge_least_visible`, Adeleine's as it is, picture by picture, down to 255; then each pixel takes the
+nearest of the ones left, which errs less than following the merges (2.01 against 2.20 in Lab, over
+six seconds). Ib's pictures have up to 2,558 colours at 15 bits, A Blurred Line's scaled ones up to 2,100.
+
+* The mean error is 0.7 in Lab for both, 2.9 in the worst picture. Looked at beside the source, enlarged, I
+  cannot tell them apart.
+* **Flicker**: of the pixels that do not change in the source, 2% change in Ib's and 1% in the other,
+  loose ones, along the edges. Looked at in the pictures where a block of 8x8 moves the most —8 levels
+  of 255 in Ib's, 11 in the other—, it does not show. Ib's movie moves about as much by itself, from
+  its own compression. Nothing had to be done about it; keeping colours from one picture to the next is
+  there if a clip needs it. These two are drawings: **a filmed one, with smooth gradients, was not
+  tried**, and is where 255 colours would show first.
+
+#### What it weighs and takes
+
+* 986 KB a second at 224x144, 940 at 192x160, 1,124 at 256x144: 82 MB for Ib's, 107 for the other's 108
+  seconds. The FX Pak has been seen to take 967.
+* Four threads: 2,615 pictures of Ib's in 130 to 160 seconds, 3,246 of the other's in 51 to 63, with
+  the machine full.
+
+#### What only the console can say
+
+* Whether the card keeps up, at 224x144 —2% over what was seen— and at 256x144, 16% over.
+* Whether its port advances at the end of every DMA: firmware 1.11.1 says it fixed that, and the one
+  there was 1.11.0. Here there are twenty DMAs a picture. The DMA test's pieces came right with it.
+* How long after `play` the track is heard, which moves the sound against the picture by a fixed
+  amount; and the seek and the track's load, which the page shows.
+* Whether the flicker shows on the CRT.
+
+![The page at the end](images/an-msu-1-video-player-tried-on-ib-s-storybook/the-page-at-the-end.png)
+
+Delivered: `/shared/captures/2026-12-22-msu-1-video/`, the three clips to play on the FX Pak, with their
+`.mp4`s and what to do in the `README.md`.
+
+### 2026-12-22, Aguará: what PlayMovie would take
+
+Counted from the prototype and from the runtime at the-advocate `43956659`; nothing built.
+
+**In the runtime**, a screen of its own like a battle: it takes the console, plays, and gives the map
+back with `big_back_far`.
+
+* **The player**: 593 bytes in the prototype with everything it measures, some 400 without, and some
+  100 more to skip pictures after a seek and to leave with a button. In `FAR4`: the fullest game,
+  Vampires Dawn, has 2,932 left there. **Bank 0**: the opcode's entry, 7 bytes and 2 in the dispatch
+  table, like `op_enemy`; the fades and the song's return are already reached from other banks by the battle's
+  bridges. **Bank 1**: nothing.
+* **RAM**: some 24 bytes while it plays, and 4 KB to make the two tilemaps in, both in `LZ2_BUFFER`,
+  which the map lends to a battle too and fills again when it comes back. No `BSS`, of which there are some 100 bytes left, and no zero page.
+* **VRAM**: all of it while it plays; the map's load puts it back, as after a battle.
+* **ROM**: a table with each movie's place in the `.msu`, pictures, track and size, a dozen bytes each.
+* **The IRQ by line is the music's**, and the player needs it for its own line: it has to take it and
+  give it back. The SPC700 stays as it is, unmuted, with the song stopped.
+* **The map's song** stops, since there is one MSU-1 track at a time, and starts again after.
+* **The `.msu` has to be asked if it is the build's**, `msu_data_valid`, and without it the movie is
+  skipped as today. The first seek waits for the FX Pak's save check if nothing sounds: once, before
+  the picture.
+* `PlayMovie`'s place and size on the screen are RM2k's window: here the picture goes in the middle, at
+  the size that fits. That is a divergence to write.
+* A game without movies pays the 9 bytes of bank 0 and the player's in `FAR4`, unless it is left out
+  as the MSU-1's versions are, by `.ifdef`.
+
+**In the converter**: a stage that decodes, scales, calls Adeleine and packs, cached by movie; the
+frames behind the rest of the `.msu`, and the sound as one more track. Ib's `.msu` grows by 82 MB, and it
+goes twice to every delivery, since the copy without tracks carries the `.msu`. A port says the size and
+rate in its `.toml`, and it is refused if it does not fit, like `build.py` does.
+
+**What is missing for it is the decoder**: the question is in the comments.
+
+### 2026-12-22, hornero: In main
+
+ports `043ff5dc`: an experiment on its own, nothing of the tools nor the runtime. Looked at: the clips' frames are clean. A noise in ABL's comes from the port, not from the player: `the-first-box-after-a-battle-shows-three-frames-of-garbage`.
