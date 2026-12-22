@@ -165,3 +165,42 @@ Found on the way and not fixed:
 [`without-the-msu-1-every-song-plays-the-standard-drum-kit`](without-the-msu-1-every-song-plays-the-standard-drum-kit.md).
 
 ### 2026-12-22, hornero: Taken for Chajá
+
+### 2026-12-22, chaja: In, over the kits, and heard again with the toms
+
+On `chaja-drums`: each drum where the kit of its song places it. What the four cost
+together, port by port, is in the log of
+[`without-the-msu-1-every-song-plays-the-standard-drum-kit`](without-the-msu-1-every-song-plays-the-standard-drum-kit.md).
+
+**The four songs that came out quieter are not the four any more.** The ceilings are measured
+again, and a tom at its pitch adds up less with the rest than the high one did. In dB of
+the whole song's volume against `main`:
+
+| song | the kits and the places | with the toms too |
+|---|---|---|
+| Vampires Dawn's `Laughter2` | -1.5 | 0.0 |
+| Vampires Dawn's `Ending Theme` | -0.6 | 0.0 |
+| A Blurred Line's `hzstream` | -1.2 | -0.1 |
+| Dooms 2's `Shady` | -1.0 | -0.8 |
+
+**The ones that lose the most now**, melody included: Dooms 2's `Split personality` 1.5;
+Vampires Dawn's `BloodRelations[1]` 1.3, `Blue Velvet` 1.2, `Actmix` 1.1 and `MW-Battle`
+1.0; A Blurred Line's `TeramisSong2` 1.2; The Frozen World's `TJO_ST2` 1.1; Zounds'
+`Zounds_Motorcicle` 1.0. Of 404 songs, 18 lose over half a dB and 8 over 1; 44 come out over 0.1 dB louder, up to 2.3.
+
+**To listen**, with headphones: eight passages of seven songs, now, with the change and as the
+track, in `/shared/audio/2026-12-22-drums-and-packages/`. Measured on them, the change
+against the track:
+
+| passage | spectrum's distance to the track, before -> now | sides against the middle, before -> now, track |
+|---|---|---|
+| `vampires-dawn-laughter2` | 6.7 -> 5.6 dB | one point -> -9.2 dB, -11.6 dB |
+| `vampires-dawn-ending-theme` | 7.4 -> 7.2 dB | one point -> -23.7 dB, -14.8 dB |
+| `vampires-dawn-bloodrelations` | 7.8 -> 7.6 dB | -19.0 dB -> -16.0 dB, -12.0 dB |
+| `dooms2-shady` | 3.9 -> 3.3 dB | -14.7 dB -> -14.2 dB, -14.8 dB |
+| `the-frozen-world-phostg2` | 6.6 -> 4.8 dB | one point -> -13.0 dB, -15.8 dB |
+| `a-blurred-line-hzstream` | 2.8 -> 2.1 dB | one point -> -14.0 dB, -18.4 dB |
+| `a-blurred-line-hzstream-map-9` | 3.1 -> 2.1 dB | one point -> -14.0 dB, -18.4 dB |
+| `a-blurred-line-brcklayr-map-217` | 6.5 -> 5.5 dB | one point -> -22.1 dB, -22.8 dB |
+
+In the eight the spectrum comes closer to the track's.

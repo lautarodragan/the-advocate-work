@@ -70,3 +70,25 @@ the rounding. With it no instrument of Dooms 2 loses anything.
 
 **gunter did not read the cents per key** of a zone (generator 56), which other
 SoundFonts use in their drums: read now for the hits. The ports' never says it.
+
+### 2026-12-22, chaja: What it costs
+
+Against the kits and the places without it, on the thirteen ports:
+
+* **ARAM**: nothing; the six toms are still one sample. Its loop, rounded to a block, takes
+  up to 3% off a tom's rate, half a percent off the others', and up to 6.4% off the
+  metronome's bell. No effect is left out.
+* **Voices**: a cymbal rings for as long as its zone says, up to 1.8 s where it was cut at
+  0.4, and holds its voice until the note's end in the MIDI. The note-time lost for lack
+  of voices goes up by less than a thousandth on average; the worst, Vampires Dawn's `ToD-Evil
+  Leon`, 33.5 to 35.7%, and A Blurred Line's `T_ProjectJustice_DiscLoad`, 21.5 to 23.5.
+* **Streams**: a hit that goes round is released, which one that ran out was not: 29,838 B
+  more in A Blurred Line, 33,369 in Vampires Dawn.
+
+**What is not played**: the open hi-hat goes on under the closed one. The ports' SoundFont
+does not say that one cuts the other (generator 57, in none of its kits), so the track does the
+same.
+
+The whole of it, port by port and with the volumes, is in the logs of
+[the kits](without-the-msu-1-every-song-plays-the-standard-drum-kit.md) and
+[the places](without-the-msu-1-the-drums-all-sound-in-the-middle.md).
