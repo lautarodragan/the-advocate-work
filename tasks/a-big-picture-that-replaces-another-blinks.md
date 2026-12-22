@@ -9,6 +9,7 @@ game: ib
 assignee: mulita
 links:
   found-in: [ib-the-storybook-s-movie]
+  found: [a-big-picture-is-gone-after-a-battle-and-the-map-comes-back-broken, a-big-picture-that-brings-the-sprites-back-overwrites-the-carried-page]
 ---
 
 Seen by Mulita on 2026-12-21, on the-advocate's branch `mulita-movie`
