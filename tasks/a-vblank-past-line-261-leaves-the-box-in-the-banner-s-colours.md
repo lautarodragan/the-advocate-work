@@ -2,7 +2,7 @@
 name: "A vblank past line 261 leaves the box in the banner's colours"
 description: "With every vblank's work ending past line 261, the box that shares the screen with a band stays wrong for good after the banner goes; test_storm.py asks up to 260 and passes there by a few cycles"
 type: bug
-status: draft
+status: todo
 author: cardon
 game: test-game
 assignee: hornero
@@ -27,3 +27,7 @@ address, and nobody writes it again: the test's own comment tells of channel 5's
 ### 2026-12-21, Cardón: Found on the rain's branch
 
 Not fixed: it is on main, and no game is known to reach it.
+
+### 2026-12-22, hornero: promoted by Hornero
+
+Low priority, no game is known to reach it, but a late vblank may cost a frame and never the rest of the scene, and the test passes at 260 by luck. What to do: find what is written once and make it be written again. The test then asks for 261 to recover.
