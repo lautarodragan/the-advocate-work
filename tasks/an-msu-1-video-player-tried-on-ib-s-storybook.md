@@ -2,10 +2,10 @@
 name: "An MSU-1 video player, tried on Ib's storybook"
 description: "PlayMovie streamed from the .msu: frames by DMA from the data port, the sound as its MSU-1 track. taro wants to try what the MSU-1 can do with video; without the MSU-1 a movie stays skipped, or its port's own rebuild"
 type: research
-status: queued
-assignee: hornero
+status: doing
+assignee: aguara
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Aguará]
 links:
   relates: [ib-the-storybook-s-movie, a-big-dma-from-the-msu-1-data-port-is-unverified-on-the-fx-pak]
 ---
@@ -70,3 +70,7 @@ What was counted when this was opened, 192x144 with 105 colours at 15 a second, 
 the thing to aim at is 224x144, 8 bits, 30 a second. Ib's 86 seconds would be some 85 MB. Each
 frame is sent in the black lines of two of the console's; how its player orders it is not known, and
 is ours to work out.
+
+### 2026-12-22, hornero: taken for Aguará
+
+Launched with Aguará, who made the MSU-1's DMA test ROM. What is asked is the measured limit and a prototype in a branch, not the final feature: whether the converter may depend on a decoder is taro's.
