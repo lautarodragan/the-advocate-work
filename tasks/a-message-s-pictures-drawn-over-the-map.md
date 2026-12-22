@@ -2,13 +2,13 @@
 name: "A message's pictures drawn over the map"
 description: "Ib, Unterwegs in Düsterburg, Desert Nightmare and Alter Aila frame their messages with pictures: a box and a portrait. To measure whether the engine can draw them as the original does: the frame as the message window's own graphic on BG2, and the portrait as sprites over the map while the message is up, borrowing sprite palettes"
 type: feature
-status: doing
+status: testing
 author: taro
 agents: [Hornero, Cardón, Calandria, Mulita]
-assignee: mulita
+assignee: taro
 links:
   relates: [ib-s-portraits-become-faces-in-its-data, ib-the-dialogue-box-and-its-portraits-are-not-drawn, unterwegs-in-dusterburg-the-message-window-is-two-pictures]
-  found: [a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones]
+  found: [a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones, a-panorama-is-black-beside-a-message-s-own-frame, ib-the-portraits-common-events-show-are-pictures-that-may-not-fit]
 ---
 
 **Why**: taro wants to explore showing the portrait as the original does
@@ -614,3 +614,55 @@ test game 2,281.
 ### 2026-12-22, hornero: taken for Mulita
 
 Launched with Mulita: the second half, a face where the portrait's picture does not fit.
+
+### 2026-12-22, Mulita: A portrait with no room is the message's face
+
+taro's choice of 2026-12-21, in the converter: a portrait keeps its size and
+place where its picture fits on the map, and is the message's face where it
+does not. The rule and its why are the book's decision
+`a-portrait-with-no-room-is-the-message-s-face`: a picture up while a message
+shows with a transparent window **and a face that draws nothing**, which covers
+that face's whole square and does not reach the text. No size or name of any
+game in it. The maps are converted with the pictures first, and those that
+did not draw theirs are converted again with faces, whole maps, so no
+conversation mixes the two.
+
+![Maps 1, 41 and 90: the original, before, now](images/a-message-s-pictures-drawn-over-the-map/ib-portraits-original-before-after.png)
+![Maps 59 and 60, before over now](images/a-message-s-pictures-drawn-over-the-map/ib-portraits-before-over-after.png)
+
+**In Ib**: of the 86 maps that show portraits, 19 keep the picture and 67 have
+the face; in messages of their pages, 92 and 2,298. 44 faces are in the
+cartridge, 52,008 bytes, where there were 13; it has as many free banks as
+before, 21. Map 1 goes back to the game's own data: its hand-made FaceSets are
+gone.
+
+**What it needed in the runtime.** The face's colours went in palette 1, which
+beside a frame is seen: Ib's corridors came out striped. Now a cartridge with
+frames of the game's borrows each map's least seen palette (`face_palette.rs`,
+`face_palettes`). Of the 67 maps, on 45 nothing is drawn with it; on 22 something is,
+and the build's log says how many pixels; twelve events on nine of those were looked
+at, and nothing shows. And the objects' mask covers the frame and the face, not
+the whole width: a door of map 60 was cut.
+
+**How it is shrunk**: Lanczos and `merge_least_visible`, looked at in composite
+and then raw against a box filter, Hamming's and a crop. It keeps the eyes'
+red and blue, which the others lose, and the edge of one pixel.
+
+The test game has the two cases, maps 761 and 762
+(`tests/test_message_portraits.py`); with the tools before, the second is red.
+The captures are in `/shared/captures/2026-12-22-ib-portraits/`.
+
+**What stays**: the portraits of four common events
+(`ib-the-portraits-common-events-show-are-pictures-that-may-not-fit`), and the
+panorama, black beside a frame since the frames came in
+(`a-panorama-is-black-beside-a-message-s-own-frame`).
+
+### 2026-12-22, Mulita: What was run
+
+With main merged in, in snes9x and bsnes: `just test`, `just lint`, the tests
+of `rm2k-snes-convert`, `-screens` and `-mapdata`; the thirteen ports built, and
+in the ports every `test_zounds*`, `test_message_frames.py` and the boot of Ib
+and of Zounds. **Eleven ports are byte for byte what they were** (`advocate
+compare`), so ABL's suite was not run: its cartridge has not changed. Ib changes,
+and so does Zounds, which frames its signs too and so carries the palettes; no
+golden of its did.
