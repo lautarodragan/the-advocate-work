@@ -4,7 +4,7 @@ description: "When a map's sprite palettes leave a picture one palette short, Wa
 type: bug
 status: todo
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Hurón]
 links:
   relates: [a-picture-cannot-share-a-palette-with-the-map-s-characters, a-small-picture-s-move-past-255-frames-is-not-done]
 ---
@@ -104,3 +104,14 @@ palettes.
   Of those one palette short with 192 tiles or fewer, which are the likely
   ones to fit, 25 are Vampires Dawn's, 6 Ib's, 2 The Way's, 1 Zounds' and 1 The
   Longing Ribbon's.
+
+### 2026-12-22, huron: Fewer colours are in; map 88 lacks tiles
+
+Branch `huron-pictures`, with
+[`a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones`](a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones.md):
+a map's pictures now go in as many palettes as its characters leave, down to one, with their colours chosen
+together. It has no cap: five of Valnar's portraits in a single palette are still nearer the file than
+`main` drew them with more.
+
+**What this task asked about map 88 is not fixed**: its four words get their palettes and are left out for
+tiles, as Tijereta measured on 2026-12-19. What is left here is that: the four taking turns in the same tiles.

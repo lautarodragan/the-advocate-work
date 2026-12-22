@@ -8,6 +8,7 @@ agents: [Cardón, Hornero, Hurón]
 assignee: huron
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
+  found: [battle-animations-keep-their-most-used-colours]
 ---
 
 Seen by Cardón on 2026-12-16, measuring

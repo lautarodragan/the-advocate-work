@@ -2,13 +2,13 @@
 name: "A small picture's fifteen colours lose a whole hue"
 description: "A face shown as a picture keeps its fifteen most used colours: Unamë's green hair and eyes on Zounds' skill screen come out orange, the skin's"
 type: bug
-status: todo
-assignee: hornero
-agents: [cardon]
+status: testing
+assignee: taro
+agents: [cardon, Hurón]
 author: calandria
 links:
   found-in: [small-pictures-under-a-big-one-are-hidden]
-  relates: [zounds-pictures-and-the-picture-made-screens]
+  relates: [zounds-pictures-and-the-picture-made-screens, battle-animations-keep-their-most-used-colours]
 ---
 
 Seen by Calandria on 2026-10-20, with the-advocate `3bc68ac4` plus the
@@ -78,3 +78,12 @@ Neither changes what this task does.
   within `NEAR`, two steps of 31, even when a later one has them exactly.
   Two steps are hardly seen. Whoever is in that function may try the exact
   ones first, and look at whether the map's pictures then need more palettes.
+
+### 2026-12-22, huron: Done with the small pictures' new colours
+
+Branch `huron-pictures`, with
+[`a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones`](a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones.md):
+Adeleine merges what shows the least, and Unamë's hair and eyes are green on the skill screen. The two
+goldens `zounds-skill-screen` moved. `share_palettes` and `NEAR`, of the second note above, are gone.
+Before and after: `/shared/captures/2026-12-22-small-pictures-colours/2-zounds-uname.png`.
+`animation.rs` and `scene.rs`, of the first note, still choose by use: not touched.
