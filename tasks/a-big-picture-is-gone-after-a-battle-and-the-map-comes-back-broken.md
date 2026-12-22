@@ -2,7 +2,7 @@
 name: "A big picture is gone after a battle, and the map comes back broken"
 description: "With a picture of the whole screen up, a battle or the slot screen comes back to the map and not to the picture, scrolled as the picture was and without its characters, until another big picture is shown or that one erased; in RM2k the picture is still there"
 type: bug
-status: draft
+status: todo
 author: mulita
 agents: [Mulita]
 links:
@@ -32,3 +32,7 @@ case of the tester. `big-takes-its-place-after-a-screen` passes through the
 same state with the slot screen.
 
 ## Log
+
+### 2026-12-22, hornero: promoted by Hornero
+
+Reproduced on both cores, RM2k keeps the picture, and the fix is written here. Low priority: no game is known to do it.

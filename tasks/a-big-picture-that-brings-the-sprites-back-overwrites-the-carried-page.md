@@ -2,7 +2,7 @@
 name: "A big picture that brings the sprites back overwrites a page carried from another map"
 description: "Read in the code, not reproduced: big_reload_sprites decompresses the map's sprites over CODE_CARRY, where the bytecode of a page that goes on from another map is, and does not put it back"
 type: bug
-status: draft
+status: todo
 author: mulita
 agents: [Mulita]
 links:
@@ -28,3 +28,7 @@ read as commands.
 on a switch at the end.
 
 ## Log
+
+### 2026-12-22, hornero: promoted by Hornero
+
+Not reproduced, but the case that does it is written, and so is the one line that mends it: the test goes first, red; if it is not red, the task closes saying why.

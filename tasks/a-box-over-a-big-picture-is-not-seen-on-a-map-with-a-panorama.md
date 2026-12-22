@@ -2,7 +2,7 @@
 name: "A box over a big picture is not seen on a map with a panorama"
 description: "With a picture of the whole screen up on the test game's lookout or haze, a ShowMessage opens and waits for its key but nothing of its window is drawn; on a map without a panorama it is"
 type: bug
-status: draft
+status: todo
 author: mulita
 agents: [Mulita]
 links:
@@ -29,3 +29,7 @@ and 60 %, `ShowMessage`, as a case of the tester; `big-over-a-panorama` is that
 without the message.
 
 ## Log
+
+### 2026-12-22, hornero: promoted by Hornero
+
+Reproduced on both cores and against RM2k: a message nobody can read, and a page that waits for a key. The cause is what there is to find. Look first at whether any port shows a message over a big picture on a map with a panorama.
