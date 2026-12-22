@@ -2,9 +2,10 @@
 name: "A debug_start is ignored without a word where the tree starts elsewhere"
 description: "[maps] debug_start moves the start only of a cartridge whose start_map is the map tree's start. In a project where the two differ, as Zounds until 2026-12-21, release boots where it did and advocate build says nothing"
 type: tooling
-status: draft
+status: todo
 author: aguara
 agents: [Aguará]
+assignee: hornero
 links:
   found-in: [zounds-enters-its-debug-room-by-a-start-not-a-page]
 ---
@@ -26,3 +27,8 @@ is refused in `Cartridges::load`. No ROM changes.
 `build/debug/mapdata.inc` is 1, not 1000.
 
 ## Log
+
+### 2026-12-21, hornero: Promoted
+
+Promoted by Hornero: Zounds' own start hit it, a key that does nothing has to say so, and no ROM
+changes.
