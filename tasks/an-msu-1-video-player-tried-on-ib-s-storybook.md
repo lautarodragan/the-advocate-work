@@ -271,3 +271,13 @@ and the picture starts at 41: either that falls between two lines, or the flaw i
 picture to be told apart. It neither proves nor rules out the cause above.
 
 Ib's clip on the console is not reported yet.
+
+### 2026-12-22, hornero: And Ib's: the three came right on the console
+
+Ib's storybook whole, 192x160, on the FX Pak: 2615 pictures of 2615, no field lost, no late transfer, no
+wrong row, first seek 0 lines, track load 103, the track ended at field 5170 as it should, drift 0. Lines
+used, 96 and 99 of 102.
+
+What the page cannot say is still to be looked at with time: taro had the clips on during a meeting.
+Whether the sound goes with the picture from the beginning, whether the colours flicker, whether the
+black around is a bother; and the white line, once there is a ROM with the fix.
