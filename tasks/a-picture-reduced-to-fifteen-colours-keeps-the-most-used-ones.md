@@ -2,13 +2,13 @@
 name: "A picture reduced to fifteen colours keeps the most used ones, and loses what is small"
 description: "A ShowPicture in sprites is reduced with keep_most_used: black and the fourteen most used colours. On a portrait the eyes are a few pixels each, so they go: Mary's blue eyes and Ib's red ones turn dark. Adeleine's merge_least_visible, which the backdrops and battlers already use, keeps them"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón, Hornero, Hurón]
-assignee: huron
+assignee: taro
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
-  found: [battle-animations-keep-their-most-used-colours]
+  found: [battle-animations-keep-their-most-used-colours, the-msu-effects-test-asks-bsnes-for-the-same-sample-twice]
 ---
 
 Seen by Cardón on 2026-12-16, measuring
@@ -163,3 +163,41 @@ as near, and eighteen of Ib's portraits take some two seconds. (`8baf624b`'s mes
 "the ones in the file".)
 
 Captures: `/shared/captures/2026-12-22-small-pictures-colours/`.
+
+### 2026-12-22, huron: Finished: what moved, what was run and what is missing
+
+**To merge**: branch `huron-pictures` in the-advocate, the ports and the book, with `main` merged on
+2026-12-22 at 06:30. Install `advocate`. The other two binaries do not change.
+
+**Newly drawn**: no map's own pictures; common events' ones on more maps —Ib's sets 5 and 6, Zounds' 40/42,
+and `Rec` on the test game's meadow, for which the map's ten pictures share fewer palettes—.
+**No longer drawn**: nothing.
+
+**Goldens that moved**, each looked at: 38 of the test game's, five of ABL's (the two captions' glow), and
+eight of the ports' —Zounds' skill screen, two; Ib's box with Garry; Desert Nightmare's start menu, three, and
+its epilogue; Tranak's title—. All before and after in the captures' `goldens/`. The digits of the test game get
+back the pink of their base; the worst is its bar, whose white cells are slightly cream on the meadow.
+
+**A new test**, `test_vampires_dawn_valnar_s_bite.py`: the five faces of the bite, which are the pictures the
+rule alone left out. It is red against `main`'s cartridge. The first one I wrote looked at Valnar's face beside
+his text, which is the message's own, a FaceSet, and was green with either: thrown away.
+`test_zounds.py`'s score board no longer takes `pictures-share-colors` for a number left out.
+
+**What no suite looks at**: the pictures of 90 of Vampires Dawn's maps share palettes and only the bite is
+compared on the console; the rest is the distances above. The lending of a character's palette after the
+shared colours, and a common event's set that yields palettes, are only in Wally's and mapdata's unit tests.
+
+**What was run, on which commit.** On the-advocate `8299fb26` and the ports with `main` merged at 06:30, all with
+that commit's tools: the thirteen ports built, and compared again with `main`'s losses; `just tests` in `abl/`,
+660 passed, 2 skipped; the ports' `just boot`, 335 passed; `just test`, 41 passed; `just lint`, clean; the tests of
+adeleine, wally, images, convert and mapdata, all pass; `just test-game`, 2557 passed, 8 skipped, 1 xfailed and
+**1 failed**, `test_msu_effects.py::test_with_another_builds_msu_the_effects_come_from_the_rom[bsnes]`. It is red
+one run in two with this branch and never on `main`: the draft
+[`the-msu-effects-test-asks-bsnes-for-the-same-sample-twice`](the-msu-effects-test-asks-bsnes-for-the-same-sample-twice.md)
+says why, and it will be in the way when merging.
+
+**Not run**: `huron-pictures` as it is now has one more merge of `main` on top (Calandria's and Cardón's, runtime
+and `debug_start`), clean and with no file in common, on which nothing was run.
+
+**With the ground at 4 bits**, `f42d6f94`, `huron-pictures` conflicts in `snes/adeleine/src/pack.rs`. The branch
+`huron-pictures-with-4-bits` has it resolved: the crates' tests and clippy pass, no cartridge was built with it.
