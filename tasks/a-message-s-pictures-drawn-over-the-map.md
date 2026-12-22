@@ -689,4 +689,6 @@ Ib counts the same: 19 maps with the picture and 67 with the face.
 
 **Missing**: that merge. The comparison of the thirteen ports, eleven equal, and
 the rest of Zounds' tests are from before the ground at 4 bits, on 2d08713a and
-76fa8ccc. The captures are from before it too.
+76fa8ccc. The captures are from before it too, and those of maps 1, 41, 59, 60
+and 90 from just before the objects' mask was narrowed: map 60's door is still
+cut in them, and it was not looked at again after.
