@@ -4,8 +4,8 @@ description: "A ShowPicture in sprites is reduced with keep_most_used: black and
 type: bug
 status: doing
 author: cardon
-agents: [Cardón, Hornero]
-assignee: hornero
+agents: [Cardón, Hornero, Hurón]
+assignee: huron
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
 ---
@@ -82,3 +82,13 @@ taro, 2026-12-21, with the nine pictures in front:
 `vampir1` and Zounds' Unamë into one hue, and loses the blue of Ib's `icon_m1`'s eyes and the red
 of ABL's `hovertram2`; merging the least visible keeps them. None of the nine looks worse to me.
 A script's drawing of both rules, not the console's.
+
+### 2026-12-22, hornero: The rule alone takes pictures away; to Hurón
+
+Branch `hornero-fifteen`: `down_to` in `rm2k-snes/images/src/show_picture.rs` merges by
+`least_visible`. Built over the ports (`~/scratch/hornero/fifteen/ports`) and compared with
+`main`'s `degradations.json`: nine of eleven games lose nothing, but Vampires Dawn's Valnar1 to 5,
+the same 122 colours between the five, no longer share a palette —`share_palettes` puts together only
+what fits in fifteen or lands two steps away— and go out on 34 maps, "they need 3 more"; and Ib's
+portraits on three more. The colours a picture keeps have to be chosen knowing how many palettes the
+map leaves: `adeleine::reduce_colors` does that for tiles. With no number picked for these cases.
