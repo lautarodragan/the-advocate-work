@@ -226,3 +226,24 @@ rate in its `.toml`, and it is refused if it does not fit, like `build.py` does.
 ### 2026-12-22, hornero: In main
 
 ports `043ff5dc`: an experiment on its own, nothing of the tools nor the runtime. Looked at: the clips' frames are clean. A noise in ABL's comes from the port, not from the player: `the-first-box-after-a-battle-shows-three-frames-of-garbage`.
+
+### 2026-12-22, hornero: The 224x144 clip came right on the FX Pak
+
+taro played A Blurred Line's clip, 224x144 at thirty a second, on the FX Pak and a CRT. The page at the
+end: 3246 pictures of 3246, no field lost, no late transfer, no wrong row, first seek 0 lines, track
+load 103, the track ended at field 6432 as it should, drift 0. EVERYTHING CAME RIGHT. The lines used
+are the emulators' too: 100 and 104 of 118. Ib's clip and the 256x144 one on the console are not
+reported yet.
+
+**One flaw, only on the console**: a short white line, some 16 pixels, that flickers in the black above
+the picture. taro did not see it in Mednafen.
+
+**The likely cause, read in the code and not proven**: measured on the photo, it is some 19 lines above
+the picture, about line 22, and the first part ends its DMA 100 lines after line 185, which is line 23.
+There `video.s` turns the screen back on wherever the beam is, trusting that all it can show is a blank
+tile. In the middle of a line the PPU has not fetched that line's tiles, and would draw what its
+registers held until the next ones arrive. It would flicker because the two parts end on different
+lines, and dots.
+
+**To try**: turn it on in the horizontal blank, waiting for bit 6 of `HVBJOY`. It costs a line at
+most, and 256x144 has one to spare: there it has to be measured. Only the console can say if it is gone.
