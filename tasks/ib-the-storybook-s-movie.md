@@ -132,3 +132,19 @@ ports' `main` with its tools.
 
 What to look at: `/shared/captures/2026-12-21-ib-storybook/`, a video of the
 whole scene with its sound, every shot, and the captions through composite.
+
+### 2026-12-22, mulita: main merged, and what ran
+
+With `main` of the three repos merged into the branches:
+
+* the-advocate: `just test`, `just lint`, and the crate tests of
+  `rm2k-project` and `rm2k-snes-events`; the whole `just rust-test` ran
+  before the merge. Not `just test-game`, nor A Blurred Line's suite: no
+  file of the runtime changes.
+* the ports, only Ib and Dooms 2 built: `test_ib_*`, `test_dooms2*`, and the
+  two games' part of `test_boot`, `test_title_first` and
+  `test_message_frames`.
+
+To install when merging: `advocate`, before building the ports. The build of
+Ib after the merge drew the seventy pictures again, twenty minutes: what
+`main` brought had expired the images' answers.
