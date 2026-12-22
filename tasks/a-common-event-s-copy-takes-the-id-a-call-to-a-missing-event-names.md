@@ -2,11 +2,11 @@
 name: "A common event's copy on a map takes the id a call to a missing event names"
 description: "The copy a map gets of a common event with pictures takes the id after the map's highest; a CallEvent on that map to that id, which RM2k skips because the event does not exist, then runs the copy instead"
 type: bug
-status: doing
+status: testing
 author: calandria
 agents: [Calandria]
 game: [frozen-world]
-assignee: calandria
+assignee: taro
 links:
   found-in: [frozen-world-the-original-b-menu-with-today-s-tools]
   found: [a-common-event-s-copy-hides-the-map-s-corner-from-storeeventid]
@@ -94,3 +94,21 @@ word in the list, from its old id to 0. The rest of what differs in the ROM is
 where their compressed code moves what comes after. Desert Nightmare and
 Sunset over Imdahl, which have copies too, do not change: the id did not
 reach the cartridge.
+
+### 2026-12-21, calandria: Verified, to testing
+
+Branch `calandria-copy-id` of the-advocate: `5d3e1a20`, and `d1f43bc3`, which
+merges `main` at `9010a740`. The ports have no commit of mine; run at `8278571e`.
+
+On the merged tree, with its own tools, all exit 0: the crates `events` and
+`convert`; `just test`, 41 passed; `just lint`; `just test-game`, 2530 passed,
+8 skipped, 1 xfailed; the ports' `just boot`, 326 passed; ABL's `just tests`,
+660 passed, 2 skipped. No golden changed. `abl.sfc` (debug), sha256
+`ed184edb…`. The `advocate compare` of the ports is from before that merge,
+from `9c556f25` to the fix alone.
+
+**When merging**: `just install advocate`. No book page changes. Nothing is
+seen in any port, so there is nothing to look for by playing.
+
+**Not covered**: Frozen World with its own common event 15 was built, not
+played; what was played is the test game's same case.
