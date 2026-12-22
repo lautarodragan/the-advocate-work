@@ -3,9 +3,9 @@ name: "El Dorado: the jaguar is lent another character's palette on map 6"
 description: "With its fifteen colours its own, the jaguar is still brown: map 6 has more characters than sprite palettes, and it is one of those drawn in someone else's. Giving it one costs the bone some of its white"
 type: improvement
 game: el-dorado
-status: queued
+status: testing
 author: cardon
-assignee: hornero
+assignee: taro
 agents: [Cardón]
 links:
   found-in: [el-dorado-the-jaguar-with-its-mouth-open-is-brown-and-blue]
@@ -52,3 +52,9 @@ taro, 2026-12-21: "dale". A palette of its own.
 ### 2026-12-19, Cardón: opened as a draft
 
 Built and played both ways.
+
+### 2026-12-21, hornero: In main
+
+Merged and pushed: the ports `771273e9` with the tools of the-advocate `33532998`. `just boot` 326
+passed; `advocate compare` against the builds of `9c556f25`: only El Dorado, Frozen World and The
+Way differ, and Ib for the common events' copies. Not delivered yet.
