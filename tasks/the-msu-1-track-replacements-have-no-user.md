@@ -2,8 +2,8 @@
 name: "The MSU-1 track replacements have no user"
 description: "Since ABL stopped passing Gaden.mp3, no port passes --replacements: the tools' feature that takes a song's MSU-1 track from a recording is code nobody runs but its unit test. Keep it or remove it?"
 type: tooling
-status: doing
-assignee: aguara
+status: testing
+assignee: taro
 author: chaja
 agents: [Chajá, Aguará]
 links:
@@ -47,3 +47,25 @@ taro, 2026-12-21: "dale". Removed.
 ## Log
 
 ### 2026-12-21, hornero: Taken for Aguará
+
+### 2026-12-21, aguara: Removed
+
+Branch `aguara-tidy` in the-advocate, the ports and the docs. Gone: the flag and its value in
+`environment.rs`, `replacements` of `Tracks` and its lookup, the mentions in the READMEs, `LAYOUT.md`
+and the book, and the one ABL's justfile still had. The project file and `machine.just` said nothing of
+it.
+
+Two tests of `tracks.rs` gave their audio through a replacement: the track shared by two worktrees, and
+the level a recording keeps. They stay, and take it from the game's `Music/`, the path a game's own
+recording goes by.
+
+**Every MSU-1 track is rendered again once**, on the first build with `TRACKS=1`: the source of
+`tracks.rs` is in the key of the tracks' cache. The bytes do not depend on what went.
+
+### 2026-12-21, aguara: Verified
+
+The three tasks are one branch, `aguara-tidy`, with one verification, at the-advocate `d27964b5` and the ports `169ee306`:
+`just lint` and `just test` (41) green; `just test-game`, 2530 passed, 8 skipped, 1 expected failure; `just boot`, 328
+passed; ABL's `just tests`, 660 passed, 2 skipped; and the crate tests of events, convert, audio, cartridge and project.
+
+No ROM changes for this one: of the thirteen ports, the nine without copies or a debug-room change are byte for byte equal. No track was rendered in this verification: the ports' builds go without them. The test game's `release` carries its own, rendered again.
