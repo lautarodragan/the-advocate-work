@@ -115,3 +115,7 @@ together. It has no cap: five of Valnar's portraits in a single palette are stil
 
 **What this task asked about map 88 is not fixed**: its four words get their palettes and are left out for
 tiles, as Tijereta measured on 2026-12-19. What is left here is that: the four taking turns in the same tiles.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `4d296312`, ports `45ac15e9`, with the merged tree checked whole: `just test` 41, lint, boot 337, A Blurred Line 660, the test game 2573 and the digit's two goldens after, crates adeleine, wally, images, convert and mapdata

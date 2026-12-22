@@ -281,3 +281,18 @@ used, 96 and 99 of 102.
 What the page cannot say is still to be looked at with time: taro had the clips on during a meeting.
 Whether the sound goes with the picture from the beginning, whether the colours flicker, whether the
 black around is a bother; and the white line, once there is a ROM with the fix.
+
+### 2026-12-22, hornero: The dash above the picture is gone
+
+Ports `73840f7c`. **Mesen2 and mesen-s draw it as the console does** —taro found it in Mesen—, so it could be
+measured: in one field of every two, always on the line the screen went back on at, in the delivered ROMs; in
+none of the first 900 of the fixed ones. It was in the 256x144 clip too, nearly black, four lines above the picture.
+
+* The screen goes back on in the horizontal blank. At 256x144 that took the one line to spare; what can be
+  worked out before the gap now is, and it is 117 of 118 again.
+* `measure.py` asks every core for nothing outside the picture: the old 256x144 ROM fails with 1082 fields.
+  It had not been seen because only snes9x's and bsnes' screens were compared, and they do not draw it.
+* The page at the end says at which dots the screen goes on: 289 to 304 in the emulators.
+
+On the console, taro sees it no longer in the 224x144 clip; the other two are still to be looked at.
+Delivered: `/shared/captures/2026-12-22-msu-1-video-without-the-dash/`.

@@ -201,3 +201,7 @@ and `debug_start`), clean and with no file in common, on which nothing was run.
 
 **With the ground at 4 bits**, `f42d6f94`, `huron-pictures` conflicts in `snes/adeleine/src/pack.rs`. The branch
 `huron-pictures-with-4-bits` has it resolved: the crates' tests and clippy pass, no cartridge was built with it.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `4d296312`, ports `45ac15e9`, with the merged tree checked whole: `just test` 41, lint, boot 337, A Blurred Line 660, the test game 2573 and the digit's two goldens after, crates adeleine, wally, images, convert and mapdata

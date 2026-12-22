@@ -87,3 +87,7 @@ Adeleine merges what shows the least, and Unamë's hair and eyes are green on th
 goldens `zounds-skill-screen` moved. `share_palettes` and `NEAR`, of the second note above, are gone.
 Before and after: `/shared/captures/2026-12-22-small-pictures-colours/2-zounds-uname.png`.
 `animation.rs` and `scene.rs`, of the first note, still choose by use: not touched.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `4d296312`, ports `45ac15e9`, with the merged tree checked whole: `just test` 41, lint, boot 337, A Blurred Line 660, the test game 2573 and the digit's two goldens after, crates adeleine, wally, images, convert and mapdata
