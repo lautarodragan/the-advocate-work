@@ -49,3 +49,14 @@ I recommend 1: it moves towards RM2k, and the pieces it would lose on South Face
 
 taro, 2026-12-21, on the rain in front of every character: "coincido". It goes in Cardón's branch,
 with the tile events that fill the OAM.
+
+### 2026-12-21, hornero: The rain in front, and still the one that gives
+
+taro, in chat, 2026-12-21:
+
+> Me preocupa igualmente que no alcancen los tiles de objetos. No hay casos en los cuales no se pueden renderizar las rejas completas? O que desaparezca un pedazo de npc?
+
+There is one, by the numbers of the tile events' task: with the gates closed and both in view the
+characters take 104 objects, and the rain some 40 more. If the rain never gave way, pieces of a
+closed gate would go. So the drops are drawn in front, as RM2k does, but only as many as the
+characters leave room for. Cardón measures the worst case of the map too.
