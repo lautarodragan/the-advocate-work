@@ -41,3 +41,38 @@ it draws the ground worse today.
 ### 2026-12-21, Hornero: opened, queued
 
 Behind Cardón's tile events, which change how many sprite tiles these maps ask for.
+
+### 2026-12-21, hornero: Mockups, and what streaming the tiles would take
+
+taro asked for mockups, and whether the tiles could be streamed without lag.
+
+![RM2k, today, and at 4 bits](images/a-map-that-does-not-fit-vram-could-go-at-4-bits/original-today-and-4-bits.png)
+
+At 4 bits the ground looks close to the original on the five: 62 colours of 94 on The Longing
+Ribbon's 7, 57 of 166 and 66 of 145 on Unterwegs' 2 and 4; what shows is a tree stump that turns
+pink and some greys. Seven palettes there; a map keeps fewer if the layer above takes one.
+
+**Streaming**, measured by a scratch program over the maps drawn whole, mirrors counted as one, the
+screen with a row and a column to spare: distinct ground tiles in the map, on its worst screen, the
+new ones a step of a cell brings at most, and the slots a map needs if each tile has one **fixed
+beforehand** and no two that a screen can show together share it (greedy):
+
+| map | in the map | worst screen | new per step | fixed slots |
+|---|---|---|---|---|
+| The Longing Ribbon 7 | 762 | 265 | 25 | 311 |
+| 77 | 846 | 277 | 15 | 346 |
+| 12, 10, 18, 42 | 773-790 | 230-280 | 18-25 | 287-320 |
+| Vampires Dawn 170 | 703 | 329 | 19 | 409 |
+| 179, 181, 395, 372 | 389-636 | 244-272 | 15-24 | 275-340 |
+| Unterwegs 2 | 596 | 400 | 28 | 424 |
+| 4 | 494 | 347 | 13 | 368 |
+| 122, 178, 221, 312 | 535-933 | 255-352 | 17-24 | 293-431 |
+
+So it would fit with nothing fused and no colour lost: at most 28 tiles a step, 1.8 KB at 8 bits, of
+the some 6 KB a vblank takes, and with the slots fixed the runtime only asks, for the 30 to 34 cells
+that come in, whether their slot holds their tile. The price is ROM: those tiles have to be there
+uncompressed, up to 60 KB a map before sharing them between the maps of a ChipSet, and The Longing
+Ribbon has no bank free. Animated tiles, baked events and a diagonal step were not counted.
+
+**What each gives**: at 4 bits map 2's ground goes from 39 KB to 20, streamed at 8 bits to 27, both to
+13. 4 bits is the smaller work, and saves ROM.
