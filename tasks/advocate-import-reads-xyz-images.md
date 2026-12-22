@@ -8,6 +8,7 @@ author: hornero
 agents: [Hornero, Chajá]
 links:
   relates: [the-tools-do-not-read-xyz-images, a-conversion-decision-is-named-in-the-toml-and-the-build-lists-the-pending-ones]
+  found: [the-way-a-charset-is-in-data-twice-and-the-png-is-drawn]
 ---
 
 [`the-tools-do-not-read-xyz-images`](the-tools-do-not-read-xyz-images.md) was closed on
@@ -109,6 +110,6 @@ first, and stops with the file's name.
 [`the-way-a-charset-is-in-data-twice-and-the-png-is-drawn`](the-way-a-charset-is-in-data-twice-and-the-png-is-drawn.md),
 and a line in its Known issues.
 
-**To install when merging**: `just install advocate`. `rm2k-project` changed, which `goombario`
-and `fxpak` may link, but nothing they do did. Branches `chaja-xyz` in the-advocate, the ports and
-the docs. The stages' cache starts over: `rm2k-project`'s code is in every stage's key.
+**To install when merging**: `just install advocate` alone; `goombario` and `fxpak` do not link
+`rm2k-project`. Branches `chaja-xyz` in the-advocate, the ports and the docs. The stages' cache
+starts over once: a new crate changes `Cargo.lock`, which is in every stage's key.
