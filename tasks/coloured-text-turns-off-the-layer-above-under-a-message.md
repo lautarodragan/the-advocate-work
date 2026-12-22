@@ -107,3 +107,22 @@ feature. The layer's routines, measured in Zounds: 2528 bytes, `msg_layer_vblank
 Room left per bank with the layer in FAR4 (FAR2, FAR3, FAR4, far RAM): ABL 1017/8361/7578/264,
 Zounds 1742/969/2461/1263, Vampires Dawn 1696/5226/3058/111; the test game, before, about
 1496/1407/1156. The local merge on ~/the-advocate main is not pushed.
+
+### 2026-12-21, huron: The key, a case of the test game's, and a colour the ink took from the map
+
+Branch `huron-ink` in the-advocate and the ports, from `hornero-ink` with today's `main`
+merged, without conflicts. The shadow and the layer do not meet: the shadow is HDMA on
+channel 7 and window 2, the layer's reads are DMA on channel 0, and both live in FAR4 with
+room.
+
+* **The key**: `[graphics] layer_under_coloured_text = true`, off when it is missing. A
+  game whose texts never change colour carries the layer as it did. For one cartridge,
+  `--layer-under-coloured-text`. The Longing Ribbon asks; Vampires Dawn's key is gone.
+* **The case**: the test game's `coloured-over-layer` cartridge, with the orchard (map
+  740, room for the text's copies) and the bazaar (741, `TILES_ONLY`), and
+  `tests/test_coloured_text_over_the_layer.py`. Without the flag, 866 and 697 pixels of the
+  map change outside the letters.
+* **A bug it found** in the branch: `layer_ink` wrote the box's ink from the first copy up
+  to the sprites' palettes, the layer's own included, so 309 pixels of the crowns took the
+  text's colour over the whole screen, and kept it with the box closed. Fixed: only the
+  copies when there are some.
