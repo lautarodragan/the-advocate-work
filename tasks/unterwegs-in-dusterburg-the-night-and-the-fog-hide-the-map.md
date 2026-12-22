@@ -3,10 +3,10 @@ name: "Unterwegs in Düsterburg: the night and the fog hide the map"
 description: "The game lays its night over 43 maps and its fogs over a dozen more as big translucent pictures; each is a big picture on the console, which hides the map: on the first one the player walks there is only fog"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
+status: queued
 author: chaja
 agents: [Chajá]
-assignee: taro
+assignee: hornero
 links:
   found-in: [unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge]
 ---
@@ -53,3 +53,12 @@ How the game's night and its fogs are drawn, which is how 60 of its maps look:
 3. **Not shown**: the map whole and clear, day on every map.
 
 Chajá recommends 1, measured on a few maps first: it is what Sunset and Desert Nightmare have, and its cost is only the tiles.
+
+### 2026-12-21, hornero: taro: not shown, taken out of data/
+
+taro, in chat, 2026-12-21:
+
+> En los mapas que una imagen tapa todo, simplifiquemos para destrabar: no la mostremos. Podemos editar /data y eliminar los ShowPicture/MovePicture/etc directamente. Imagino que cambia la estética y ambientación, pero no el juego en sí.
+
+So 3, by an edit of the port's `data/`: the nights' and the fogs' `ShowPicture`, `MovePicture` and
+`ErasePicture` go, map by map, and the scenes keep theirs. Queued with the port's other stops.
