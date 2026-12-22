@@ -692,3 +692,13 @@ the rest of Zounds' tests are from before the ground at 4 bits, on 2d08713a and
 76fa8ccc. The captures are from before it too, and those of maps 1, 41, 59, 60
 and 90 from just before the objects' mask was narrowed: map 60's door is still
 cut in them, and it was not looked at again after.
+
+### 2026-12-22, hornero: Looked at on the merge
+
+With the small pictures' colours in, the count is the same: 19 maps with the picture and 67 with the face, 22 of
+them with something drawn in the face's palette. Map 60's door, looked at again: whole. The two goldens of the test
+game's portrait as a picture moved, towards their files.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `94e742b0`, ports `55fbfaae`, with the merged tree checked whole: `just test` 41, lint, boot 337, A Blurred Line 660, the test game 2581 and the portraits' four cases after their goldens, crates convert, screens and mapdata; eleven ports equal, Ib and Zounds change

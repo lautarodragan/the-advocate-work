@@ -2,7 +2,7 @@
 name: "A panorama is black beside a message's own frame"
 description: "On a map whose panorama is BG2 —mode 3—, the lines of a message framed by the game's pictures lose the panorama across the whole screen, not only under the frame: Ib's crayon maps go black around the portrait"
 type: bug
-status: draft
+status: todo
 author: mulita
 agents: [Mulita]
 game: ib
@@ -31,3 +31,9 @@ would take the window's cells beside the frame to carry the panorama's, as
 `message_layer.s` does for the layer above of a bare window.
 
 ## Log
+
+### 2026-12-22, hornero: promoted by Hornero: first whether it can be done
+
+Against what RM2k shows, and seen on five maps. First it is measured whether the window's cells beside the
+frame can carry the panorama's, as `message_layer.s` does with the layer above; if it costs something to be
+chosen, it goes back to taro.
