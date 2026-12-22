@@ -2,9 +2,9 @@
 name: "Skills that cost 100 SP or more are left out"
 description: "Vampires Dawn's Apocalypse (100) and Vampire Healing (120) are not in the cartridge: the battle's list writes two digits, so the stage leaves out any skill over 99"
 type: bug
-status: doing
+status: testing
 author: mulita
-assignee: tijereta
+assignee: taro
 agents: [Calandria, Tijereta]
 ---
 
@@ -97,3 +97,27 @@ battle's list, the skills screen's and the cost on the actor choice take their c
 number ends where it did, and it is the name that gives the cell. `skill_usable` no longer asks for two
 digits, only for what the console's byte holds. Of the thirteen ports only Vampires Dawn has such
 skills; the other twelve stay at two.
+
+### 2026-12-22, tijereta: Done: Apocalypse and Vampire Healing are in, and are cast
+
+![The skills screen, the actor choice and the battle](images/skills-that-cost-100-or-more-are-left-out/vampires-dawn.png)
+
+`advocate compare` of the thirteen ports, before and with this change alone: twelve equal byte for byte but
+the build's id, and only Vampires Dawn differs. Its test casts Vampire Healing from the menu (120 SP, heals)
+and Apocalypse in battle (100 SP). The test game has a skill of 100 SP, Breath of Spring, with its tests on
+both cores.
+
+What it costs in Vampires Dawn: the names have ten cells in place of eleven, so Nature of the Wolf, Blood
+Concentration and Eyes of the Ghosts are cut in the lists; Summon Skeleton Mage already was. A skill over
+255 SP is still left out, the console keeping the cost in a byte; RM2k's editor goes up to 200.
+
+Captures: `/shared/captures/2026-12-22-costly-skills/`. Branches `tijereta-menus` in the-advocate, the
+ports and the book; when merging, `just install advocate`. The suites are in the next entry.
+
+### 2026-12-22, tijereta: The suites
+
+On the merged tree, with the audio without the MSU-1 already in `main`: `just test`, 41 passed; the tests of
+the crates battle, screens, mapdata and convert, 364 passed; `just lint`, clean; `just test-game`, 2542
+passed, 8 skipped, 1 xfailed and 10 failed, which were goldens of the menu not taken yet: taken, looked at,
+and those ten pass (`--lf`, not the whole run again); ABL's `just tests`, 660 passed and 2 skipped; the ports'
+`just boot`, 334 passed.
