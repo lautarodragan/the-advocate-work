@@ -142,3 +142,7 @@ and those ten pass (`--lf`, not the whole run again); ABL's `just tests`, 660 pa
 ### 2026-12-22, hornero: In main
 
 the-advocate `d9cd19ff`, ports `5c08a5d2`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2552, and the crates battle, screens, mapdata and convert. The Way's menu was not seen, before nor after.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `4a9c63c9`, ports `5307ffad`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2558, and the crate convert.

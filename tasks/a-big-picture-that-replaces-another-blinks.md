@@ -125,3 +125,7 @@ tree, with its own tools: `just test`, `just lint`, `just test-game` (2550
 passed, 8 skipped, 1 xfailed), the ports' `just boot` (332 passed) and ABL's
 `just tests` (660 passed, 2 skipped). `main` moved again after it, with the
 pause menu: it merges without conflicts, and nothing was run on that merge.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `4a9c63c9`, ports `5307ffad`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2558, and the crate convert.
