@@ -2,10 +2,10 @@
 name: "A picture reduced to fifteen colours keeps the most used ones, and loses what is small"
 description: "A ShowPicture in sprites is reduced with keep_most_used: black and the fourteen most used colours. On a portrait the eyes are a few pixels each, so they go: Mary's blue eyes and Ib's red ones turn dark. Adeleine's merge_least_visible, which the backdrops and battlers already use, keeps them"
 type: bug
-status: draft
+status: doing
 author: cardon
-agents: [Cardón]
-assignee: taro
+agents: [Cardón, Hornero]
+assignee: hornero
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
 ---
@@ -48,4 +48,37 @@ It changes what is seen in every game's small pictures, so it is yours:
 
 My recommendation: 1; the portraits are where it shows, but any picture with a small bright detail loses it the same way.
 
+### 2026-12-21, hornero: which pictures it would change
+
+taro, 2026-12-21: "qué imágenes cambiarían?". Counted over `main`'s debug builds (the pictures the
+converter's log says go as objects, and their colours at 15 bits):
+
+| port | small pictures | over fifteen colours |
+|---|---|---|
+| Vampires Dawn | 229 | 213 |
+| Ib | 61 | 60 |
+| The Way | 143 | 40 |
+| Desert Nightmare | 68 | 28 |
+| The Longing Ribbon | 47 | 25 |
+| Sunset Over Imdahl | 23 | 21 |
+| Zounds | 42 | 20 |
+| A Blurred Line | 9 | 7 |
+| The Book of Three | 9 | 6 |
+| El Dorado | 52 | 4 |
+| Frozen World | 7 | 3 |
+| Dooms 2, LISA | 5 | 0 |
+
+### 2026-12-21, hornero: taro chose 1, in chat
+
+taro, 2026-12-21, with the nine pictures in front:
+
+> Sip. Viendo la imagen que pasaste, no hay duda de que mejora mucho. La columna de la derecha es mucho mejor que la del medio en todos los casos.
+
 ## Log
+
+### 2026-12-21, hornero: Nine of them, side by side
+
+`/shared/captures/2026-12-21-fifteen-colours/sheet.png`: today's rule turns Vampires Dawn's
+`vampir1` and Zounds' Unamë into one hue, and loses the blue of Ib's `icon_m1`'s eyes and the red
+of ABL's `hovertram2`; merging the least visible keeps them. None of the nine looks worse to me.
+A script's drawing of both rules, not the console's.

@@ -2,10 +2,10 @@
 name: "A message's pictures drawn over the map"
 description: "Ib, Unterwegs in Düsterburg, Desert Nightmare and Alter Aila frame their messages with pictures: a box and a portrait. To measure whether the engine can draw them as the original does: the frame as the message window's own graphic on BG2, and the portrait as sprites over the map while the message is up, borrowing sprite palettes"
 type: feature
-status: todo
+status: queued
 author: taro
 agents: [Hornero, Cardón, Calandria]
-assignee: taro
+assignee: hornero
 links:
   relates: [ib-s-portraits-become-faces-in-its-data, ib-the-dialogue-box-and-its-portraits-are-not-drawn, unterwegs-in-dusterburg-the-message-window-is-two-pictures]
   found: [a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones]
@@ -99,6 +99,14 @@ You chose that portraits become faces, before anyone had seen this. A face is 48
 3. **Picture or nothing**: leave it as it is now, with no portrait where it does not fit.
 
 I recommend 1. Cardón measured on 2026-12-16 that a portrait alone can fit on 42 of the 86 maps that have them, so about half would look as in the original.
+
+### 2026-12-21, hornero: taro chose 1, in chat
+
+taro, 2026-12-21:
+
+> retratos de ib: lo estuve pensando. me inclinaba por favorecer la consistencia, pero, ahora que lo pienso, esa inconsistencia no es tan llamativa. vamos con tu sugerencia — original donde se pueda, ShowMessage con FaceSet donde no.
+
+Waits for room among the agents.
 
 ## Log
 

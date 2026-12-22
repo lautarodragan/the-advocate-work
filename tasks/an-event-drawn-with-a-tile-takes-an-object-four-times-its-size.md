@@ -2,11 +2,11 @@
 name: "An event drawn with a tile takes an object four times its size"
 description: "A 16x16 tile of the chipset goes as a 32x32 object, mostly transparent: six in a row spend what twelve would, and two rows overlap. The Longing Ribbon's gates go past a line's slivers, and the heroine loses her head walking through"
 type: bug
-status: queued
+status: doing
 author: taro
 agents: [Hornero, Cardón]
 game: the-longing-ribbon
-assignee: hornero
+assignee: cardon
 links:
   found: [the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects, a-tile-event-as-four-objects-costs-zounds-map-96-its-tick-per-frame, a-title-band-with-no-background-palette-leaves-its-map-out]
 ---
@@ -48,6 +48,19 @@ BG1 in front.
 taro, in chat, 2026-12-21:
 
 > Rejas: lol debería haberte leído todo — acababas de decir lo del lag. Creo que me gustaría probar usar bg2 para la reja en modo (4 era?). Para un experimento, podríamos no renderizar los tiles de bg2 en ese mapa, en lugar de buscar cómo resolverlo horneando tiles u otra manera.
+
+### 2026-12-21, hornero: The gate in BG2: left out
+
+taro, in chat, 2026-12-21:
+
+> no sé. por lo que contás, creo que no sirve, no? no lo había pensado, pero no podemos dividir la pantalla a la mitad verticalmente y hacer scroll en dos direcciones, y aún si pudiéramos, hacerlo de a 8px no sirve para esto...
+
+Scrolling BG2 cannot do it: the two leaves share their lines and move opposite ways, and the
+offset-per-tile modes move a column sideways only by whole tiles. What could, if it is ever
+needed: BG2 still, and the gate's tiles drawn beforehand at each pixel of a step, the current
+one's uploaded as it moves, the tilemap moving by whole tiles. It would free the gates' 96
+objects on South Face, at the price of the layer above on that map. With the 8x8 objects the
+lines fit and the lag is mostly gone, so it is not worth it now.
 
 ## Log
 

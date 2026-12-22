@@ -2,8 +2,8 @@
 name: "Each package's own samples share its room evenly, and some songs lose against the bank"
 description: "With samples_per_package_in_msu, a package's music is allocated alone by progressive filling, which shares the room evenly among its samples; today's bank gives its spare room in two rounds of copies to the samples that lose the most, so 127 of ABL's 899 (song, entry) go down in their worst package —brcklayr in package 217, 23.3 to 13.3 kHz on one sample—"
 type: improvement
-status: draft
-assignee: taro
+status: queued
+assignee: hornero
 author: chaja
 agents: [Chajá]
 links:
@@ -64,6 +64,14 @@ Options:
 Recommendation: 2 —a version is then never worse than what is heard
 without the key, so the option can only add—; but it is decided by ear
 on the songs that go down, `brcklayr` first.
+
+### 2026-12-21, hornero: taro chose 2, in chat
+
+taro, 2026-12-21:
+
+> audio por paquete: no recuerdo de qué trata esto, pero tu propuesta suena razonable
+
+Never below the bank.
 
 ## Log
 
