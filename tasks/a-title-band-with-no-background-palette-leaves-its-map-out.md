@@ -71,3 +71,9 @@ merged into `cardon-tile-events`, where the whole round is run.
 On `cardon-tile-events` Vampires Dawn has map 399, and no port's build leaves a map out for a band's
 palette. Now that its six tile events stay 32x32, its bank is as on `main`, so it goes without its
 title for lack of VRAM and does not reach the palette's question; the test is what covers it.
+
+### 2026-12-22, hornero: In main
+
+Merged and pushed, the-advocate `43956659`, the ports `3e90daa1`, with the whole verification green on
+the merged tree: `just test` 41, lint, `just boot` 332, ABL 660, the test game 2544, the crates
+wally, convert and mapdata.

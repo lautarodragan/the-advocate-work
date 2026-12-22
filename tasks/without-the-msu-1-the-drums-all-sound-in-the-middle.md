@@ -2,10 +2,10 @@
 name: "Without the MSU-1 the drums all sound in the middle"
 description: "A SoundFont's drum kits place each drum across the stage, and the SPC700's music leaves that pan out: the tom, the hi-hat and the cymbal come from the same place, where a track has them apart"
 type: research
-status: queued
+status: doing
 author: huron
-assignee: hornero
-agents: [Hurón]
+assignee: chaja
+agents: [Hurón, Chajá]
 links:
   found: [without-the-msu-1-every-song-plays-the-standard-drum-kit]
 ---
@@ -163,3 +163,5 @@ nor Goombario: nothing of the runtime changed.
 
 Found on the way and not fixed:
 [`without-the-msu-1-every-song-plays-the-standard-drum-kit`](without-the-msu-1-every-song-plays-the-standard-drum-kit.md).
+
+### 2026-12-22, hornero: Taken for Chajá

@@ -292,3 +292,9 @@ a map for a band with no palette, only in Wally's test.
 ports `139eb368`: `just lint-rust` green, `just test` green, `cargo test` of events, project and
 wally green, and `just boot -k "ib or longing or zounds or klennar"` 142 passed, with every game
 built. The test game, `lint-runtime`, ABL and the rest of the boot were not run again on it.
+
+### 2026-12-22, hornero: In main
+
+Merged and pushed, the-advocate `43956659`, the ports `3e90daa1`, with the whole verification green on
+the merged tree: `just test` 41, lint, `just boot` 332, ABL 660, the test game 2544, the crates
+wally, convert and mapdata.

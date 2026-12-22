@@ -76,3 +76,9 @@ as `main`. The test's limit is untouched.
 The other games, maps that stay with 32x32 objects and maps that go small: Desert Nightmare 37 and
 12, Doom's Day 2 5 and 0, El Dorado 4 and 4, The Frozen World 22 and 3, Ib 77 and 38, Lisa 3 and 1,
 The Book of Three 11 and 1, The Way 17 and 1, Vampires Dawn 62 and 17, Zounds 58 and 4.
+
+### 2026-12-22, hornero: In main
+
+Merged and pushed, the-advocate `43956659`, the ports `3e90daa1`, with the whole verification green on
+the merged tree: `just test` 41, lint, `just boot` 332, ABL 660, the test game 2544, the crates
+wally, convert and mapdata.

@@ -104,3 +104,9 @@ missed pieces for lack of slots: draft
 The test game's pen, map 720: two fences, 96 objects, under the heaviest rain; on every tick with
 the OAM full no character loses an object. Two goldens, and both cores draw the same. Captures in
 `/shared/captures/2026-12-21-rain-in-front-and-the-gates/`.
+
+### 2026-12-22, hornero: In main
+
+Merged and pushed, the-advocate `43956659`, the ports `3e90daa1`, with the whole verification green on
+the merged tree: `just test` 41, lint, `just boot` 332, ABL 660, the test game 2544, the crates
+wally, convert and mapdata.
