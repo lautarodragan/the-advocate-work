@@ -95,3 +95,7 @@ A first round of the test game, before the merge, gave 13 reds in `test_music_pa
 are lighter, and those cases ask for a package that does not fit.
 
 Not measured: how much other games gain. Only The Longing Ribbon was profiled.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `317c2bf6`, ports `dc274b6f`, with the merged tree checked whole: the same tree, file by file, as the branch's, on which Cardón ran `just test` 41, lint, boot 336, ABL 660 and the test game 2560.
