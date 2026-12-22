@@ -3,9 +3,10 @@ name: "The .msu effects' test asks bsnes for the same start twice"
 description: "test_with_another_builds_msu_the_effects_come_from_the_rom compares two recordings sample by sample; on bsnes the same case starts at one of two points 62 microseconds apart, by the cartridge, and with huron-pictures it is red one run in two"
 type: bug
 game: test-game
-status: draft
+status: done
 author: huron
-agents: [Hurón]
+agents: [Hurón, Hornero]
+assignee: hornero
 links:
   found-in: [a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones]
 ---
@@ -33,3 +34,12 @@ What the test wants to know, that nothing came from the other `.msu`, is whether
 ROM's sound and not the negated one, which is far more than 28 away. How to ask it without a number chosen for
 this case is what there is to decide: each input recorded until its two starts are seen and the sets
 compared, or the bytes the ROM uploaded to ARAM compared instead of the sound, which has no start at all.
+
+## Log
+
+### 2026-12-22, hornero: Fixed: the same sound, not the same samples
+
+The two recordings have to be no further apart than the recording is from itself one sample later, the
+finest step it can tell: no number chosen for this case. 24 runs on the merged tree, green on both cores.
+The control, a `.msu` the ROM accepts, is red: 55126 away where a sample is 4482. Which wait of the ROM or
+the SPC700 has the edge was not looked for: 62 microseconds in when an effect starts is not heard.
