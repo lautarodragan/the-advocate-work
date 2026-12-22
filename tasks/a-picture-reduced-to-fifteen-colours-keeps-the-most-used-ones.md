@@ -121,3 +121,44 @@ each pixel from its original (a script over the crates, not the ROM):
 So the worst way, all in one palette, is nearer the original than `main`'s is with one each. With the
 luma distance the same choice gives 7.3 and 8.5 in one palette, and Mary's skin goes to the hair's
 hue: that is why it measures in Lab.
+
+### 2026-12-22, huron: Measured on the thirteen ports: nothing stops being drawn
+
+the-advocate `e9239003` against `main` at `43956659`, ports `3e90daa1`, by each cartridge's
+`degradations.json`: **no map of any port loses a picture**, and none gains its own; what changes is why
+some still lack them (Vampires Dawn 27 and 88, El Dorado 5, Ib 72, 104 and 128: tiles now, no longer
+palettes). Pictures' colours are chosen together on 90 maps of Vampires Dawn, 6 of Ib, 1 of Zounds and
+1 of The Longing Ribbon. The rule alone lost 34 of Vampires Dawn's.
+
+The common events' pictures do gain maps: Ib's set 5 goes from 52 to 59, its set 6 from 31 to 47, Zounds'
+40/42 from 110 to 111. One thing goes the other way: in Ib, the message's arrow has no palette of its
+own on 66 maps, where it was 61, and stays in the window's.
+
+Mean CIE Lab distance of each pixel from the file's, over the pictures drawn with more than fifteen
+colours (a script over the crates, not the ROM):
+
+| | `main` | the rule alone | together |
+|---|--:|--:|--:|
+| ABL | 10.03 | 4.51 | 4.51 |
+| Book of Three | 3.23 | 0.88 | 0.88 |
+| Desert Nightmare | 5.88 | 3.93 | 3.79 |
+| El Dorado | 4.67 | 2.59 | 2.59 |
+| Frozen World | 8.19 | 6.18 | 6.18 |
+| Ib | 9.46 | 4.86 | 4.67 |
+| LISA | 20.63 | 10.18 | 10.18 |
+| Sunset | 6.02 | 4.78 | 4.78 |
+| The Longing Ribbon | 9.11 | 5.55 | 5.55 |
+| The Way | 8.58 | 4.04 | 4.04 |
+| Vampires Dawn | 12.18 | 6.69 | 6.26 |
+| Zounds | 8.18 | 4.52 | 4.52 |
+
+Dooms 2 has none. "The rule alone" gives every picture a palette, also where there is none to give.
+Eight pictures end further than on `main`: six by 0.2 at the most, and Vampires Dawn's `totenk`, a small
+skull, on 321 and 356 (6.96 to 7.70 and 8.56), which shares one palette with the map's title. Looked
+at on the console: it is still a red skull.
+
+The colours to choose from are the ones each picture keeps by itself, not the whole file's: the result is
+as near, and eighteen of Ib's portraits take some two seconds. (`8baf624b`'s message still says
+"the ones in the file".)
+
+Captures: `/shared/captures/2026-12-22-small-pictures-colours/`.
