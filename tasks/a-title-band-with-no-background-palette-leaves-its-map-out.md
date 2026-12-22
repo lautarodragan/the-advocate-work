@@ -58,3 +58,10 @@ nowhere. A ground of one palette, with 3 to 6 free, got none. Now it counts pale
 is as far as keeping the title goes cheaply: map 399's ground takes palettes 2 to 6 and its layer
 above 7, so it has none to give; keeping it would mean squeezing the ground into four palettes, or
 going without the shades.
+
+### 2026-12-21, Cardón: Checked alone: no ROM changes
+
+`cardon-title-band` alone (`825a2823`): `just test` 41 passed, `just lint-rust` green, and
+`advocate compare` of the thirteen cartridges, ABL's and the twelve ports', against `main`'s
+builds: byte for byte equal, all thirteen, so no suite can come out different with it. It is
+merged into `cardon-tile-events`, where the whole round is run.

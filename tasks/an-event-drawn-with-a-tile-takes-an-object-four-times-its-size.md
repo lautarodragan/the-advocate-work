@@ -233,3 +233,34 @@ with the pad for 90 ticks:
 it is `cache_want`, called for the 31 events that ask for the cache's 18 slots. The gates' 24
 pieces are most of them; here they ask for none. Asking for rain did not change the numbers, but
 whether drops were on screen was not looked at.
+
+### 2026-12-21, Cardón: On today's main, and the lag, measured again
+
+`cardon-tile-events` has `main`, the title band's fix, the rain in front and "small only where
+needed". By hand in the merge: `oam.s`, where the translucent pictures now go after the
+characters —the tiles go with the characters, before them, and leave the OAM's counters as a
+character does—, and Wally's `extras`, which takes both the looks and the shadow's palettes.
+
+#### The lag at the gates
+
+The Longing Ribbon, map 7, snes9x, the debug build, which is the one delivered. After the scene at
+the gate, gates open and the game's own rain, the hero walked through and back
+(`~/scratch/cardon/titles/walk3.py`):
+
+| | standing | up, 160 ticks | left, 60 | right, 90 | down, 200 |
+|---|---|---|---|---|---|
+| `main` `9c556f25` | **2.000** frames/tick | 2.000 | 2.000 | 2.000 | 2.000 |
+| this branch | 1.000 | 1.006 | 1.000 | 1.000 | 1.000 |
+
+That is what taro saw: every tick takes two frames there, standing or walking, so turning the rain
+off or on alone would not show it.
+
+Hornero's `walk.py`, fresh on the map with the gates closed: `main` 1.644, the branch 1.433 up and
+1.078 down in the debug build, 1.122 and 1.067 in the clean one. **Its slow ticks are not the walk**:
+"up" held 90 ticks walks two cells, 32 ticks, none slow, and then pushes against the closed gate.
+Draft
+[`pushing-against-an-event-costs-the-tick-on-a-full-map`](pushing-against-an-event-costs-the-tick-on-a-full-map.md).
+
+The worst case of objects, tiles and slivers, asked by taro's worry, is in
+[`the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects`](the-rain-is-the-first-to-go-when-a-screen-runs-out-of-objects.md):
+map 7 never passes 128 without the rain, nor 34 slivers, nor waits for a slot.
