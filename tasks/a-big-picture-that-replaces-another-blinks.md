@@ -62,3 +62,42 @@ What the change does, in `runtime/big_picture.s`:
 The test, `test-game/tests/test_big_takes_its_place.py`, on both cores: three
 changes of a picture of some 700 tiles, one black frame each. With the
 palette still built in the black there were two.
+
+### 2026-12-22, mulita: the storybook, and what else goes through big_load
+
+**The storybook's 75 changes**, in black frames, the same on snes9x and bsnes:
+
+| black frames | before | after |
+|---|---|---|
+| 1 | 0 | 74 |
+| 2 | 41 | 1 |
+| 3 | 33 | 0 |
+| 4 | 1 | 0 |
+
+The one with two is the first that needs the map's sprites moved out of its
+way. The tilemap goes up before that move now, so it is decompressed once.
+
+A change takes two frames in all, half a frame more than before: the old
+picture stays up while the new one is made ready. So the `Wait`s of Ib's page
+are counted again, and its start: against the sound, on snes9x with the MSU-1,
+no shot is more than 0.07 s off.
+
+**What else was compared**, the test game with the old runtime and the new, on
+both cores, every still screen equal at 15 bits:
+
+* a tint in progress under three changes of picture, and the map tinted after;
+* a battle with a picture up, another shown after it, a box over it, and the
+  map after;
+* changes of picture on the lookout and the haze, the two layouts whose
+  panorama is where the picture's tilemap goes.
+
+Those cases were for this and are not in the test game. The slot screen and a
+box open while the picture changes are, in `test_big_takes_its_place.py`; the
+pieces, in `test_pieces.py`. The third case of the new test is red if
+`anim_buf_clear` does not clear `BIG_SET`.
+
+Three things seen and not fixed, all from before this change, are drafts:
+[a box over a big picture on a map with a panorama](a-box-over-a-big-picture-is-not-seen-on-a-map-with-a-panorama.md),
+[a big picture after a battle](a-big-picture-is-gone-after-a-battle-and-the-map-comes-back-broken.md)
+and
+[the page carried from another map](a-big-picture-that-brings-the-sprites-back-overwrites-the-carried-page.md).

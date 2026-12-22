@@ -44,3 +44,19 @@ between two big pictures is towards RM2k, and the other two change no ROM.
 a directory the cache made goes by its name; a file inside one goes by its
 content. The test, `a_file_the_cache_unpacked_goes_by_its_content`, was seen
 red with the old order.
+
+### 2026-12-22, mulita: Ib with one picture edited: 67 minutes, now a minute and a half
+
+Ib built from an empty cache, and then with a square painted on one of the
+storybook's pictures, with the tools of `ef3e4466` and with those of `e5470561`,
+which are this change and
+[`the-big-pictures-of-one-map-are-drawn-one-after-another`](the-big-pictures-of-one-map-are-drawn-one-after-another.md),
+on a machine others were loading too, the "before" more than the "after":
+
+* the edited picture: 67 min 22 s, 2783 of 3240 answers from the cache; now
+  1 min 36 s, 3078 of 3240;
+* the ROM of the build from nothing, before and after: byte for byte equal by
+  `advocate compare`, but for the build's id, and its `.msu` too.
+
+Every image's answer expires once with this: the first build of each game
+after the merge is a slow one.

@@ -46,3 +46,11 @@ between two big pictures is towards RM2k, and the other two change no ROM.
 counted once: whoever asks works on its own thread and starts another before
 each piece only if one is free, so a map with many pictures takes in the
 threads of the maps that end, and there are never more than the cores.
+
+### 2026-12-22, mulita: Ib from nothing: 75 minutes, now eight
+
+Ib built from an empty cache, on a machine others were loading too, the
+"before" more than the "after": 75 min 17 s, 70 of them preparing the maps, with
+the tools of `ef3e4466`; 8 min 4 s, four and a half of them preparing the maps,
+with those of `e5470561`. On a quieter machine the "before" was some twenty
+minutes. The ROM and its `.msu` are byte for byte equal but for the build's id.
