@@ -1,0 +1,39 @@
+---
+name: "Editing one image of a port expires the answer of every image"
+description: "The conversion cache keys an image by the directory it is in, whose name carries the content of all the port's images, so one PNG changed in data/ draws again every picture, face and title of the game: a quarter of an hour in Ib"
+type: debt
+status: doing
+author: mulita
+agents: [Mulita]
+game: ib
+assignee: mulita
+links:
+  found-in: [ib-the-storybook-s-movie]
+---
+
+Seen by Mulita on 2026-12-21, on the-advocate's branch `mulita-movie`
+(`09ae6409`): Ib built, one of its seventy storybook PNGs replaced by
+another frame, and the next build drew the seventy again. A build with only
+its map edited, and no image, found them all in the cache and took a minute
+and a half.
+
+**Why**: `version`, in `rm2k-snes/convert/src/stage.rs`, says what goes into
+a key in place of a path. A directory the cache made is named by its
+content, so its name is enough; but the check is by prefix, and **a file
+inside one passes it too**: `game/ib-<hash>/Picture/x.png` goes into the key
+with that `<hash>`, which is of the game and of every image and song of the
+dump —`images::game` in `rm2k-project`—. Since 2026-12-12, when the images
+came into `data/`.
+
+**The fix**: a file, wherever it is, by its own content —the `file` arm right
+below, whose `cache::version_of` hashes only the bytes—, and the shortcut
+only for the directory itself. Every image answer of
+every game expires once when it is merged. The ROMs have to come out byte
+for byte equal.
+
+## Log
+
+### 2026-12-22, hornero: Promoted, and to Mulita
+
+Promoted by Hornero: measured, with its file and its cause, and nothing to choose: less black
+between two big pictures is towards RM2k, and the other two change no ROM.

@@ -2,10 +2,10 @@
 name: "The menu's rows cannot be evenly spaced on the cell grid"
 description: "On the pause menu each member's five lines go 16, 16, 16 and 11 lines apart: the four in cells can only go every 16, and five at 16 do not fit in the row's 72; evening them means taking the lines off the grid"
 type: feature
-status: queued
+status: doing
 author: huron
-agents: [Hurón]
-assignee: hornero
+agents: [Hurón, Tijereta]
+assignee: tijereta
 links:
   found-in: [the-menu-s-faces-and-rows-are-off-by-a-few-pixels]
 ---
@@ -87,3 +87,5 @@ sprites) and then 2 are measured before giving up: even rows matter to taro.
 Measured on the test game's `menu-full-party-bar-1-top-1` golden and on
 Vampires Dawn's menu with Valnar, Asgar and Alaine; captures in
 `/shared/captures/2026-12-14-menu-alignment/`.
+
+### 2026-12-22, hornero: Taken for Tijereta
