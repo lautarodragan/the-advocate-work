@@ -1,0 +1,32 @@
+---
+name: "The big pictures of one map are drawn one after another"
+description: "The converter prepares the maps in parallel and each map's big pictures in series: a map with seventy, Ib's storybook's, holds a build from nothing for some fifteen minutes on one thread"
+type: debt
+status: draft
+author: mulita
+agents: [Mulita]
+game: ib
+links:
+  found-in: [ib-the-storybook-s-movie]
+---
+
+Measured by Mulita on 2026-12-21, on the-advocate's branch `mulita-movie`
+(`09ae6409`), building Ib with the storybook's seventy pictures on map 28
+and none of them in the cache: "built in 20 min 21 s: preparing the maps 18
+min 39 s", with the machine loaded, one thread busy nearly all of it. The
+next builds find them in the cache and take a minute and a half.
+
+One of those pictures takes 5 to 17 s by itself, in `reduce_colors_by` of
+Adeleine: a drawing scaled from 320x240 has some 2,000 colours for its seven
+palettes. `prepare_all`, in `rm2k-snes/convert/src/maps.rs`, spreads the maps
+over the machine's threads since 2026-12-04, for this same reason, but the
+loop of `big_for_map`, in `pictures.rs`, draws a map's one by one.
+
+It comes back whenever the answers are not in the cache: a change in
+`rm2k-snes-images` or in Adeleine, a machine that never built Ib, four days
+without a build, and today any image of the port edited, which is
+[`one-edited-image-expires-every-image-s-answer`](one-edited-image-expires-every-image-s-answer.md).
+
+**The fix**: the loop's body for each picture in a thread of its own, as
+`prepare_all` does, each with its log, handed back in order. The ROM has to
+come out byte for byte equal, with `NO_CACHE=1`.
