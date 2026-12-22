@@ -112,3 +112,10 @@ seen in any port, so there is nothing to look for by playing.
 
 **Not covered**: Frozen World with its own common event 15 was built, not
 played; what was played is the test game's same case.
+
+### 2026-12-21, hornero: In main
+
+Merged and pushed. The whole verification is Calandria's, on the tree with both changes: `just
+test` 41 passed, lint, the test game 2530, `just boot` 326, ABL 660. With the XYZ import alone,
+Hornero's: the thirteen ports byte for byte equal, `just boot` 326, ABL, lint, and the crates
+xyz, project, cartridge and convert.

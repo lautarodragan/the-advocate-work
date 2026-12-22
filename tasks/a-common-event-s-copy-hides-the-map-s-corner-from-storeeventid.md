@@ -2,9 +2,10 @@
 name: "A common event's copy hides who stands on the map's corner from StoreEventID"
 description: "The copy a map gets of a common event with pictures stands at (0, 0), last in the table, and StoreEventID looks from the last event to the first: on such a map, asked for the corner, it finds the copy and stores 0 although an event of the game stands there"
 type: bug
-status: draft
+status: todo
 author: calandria
 agents: [Calandria]
+assignee: hornero
 links:
   found-in: [a-common-event-s-copy-takes-the-id-a-call-to-a-missing-event-names]
 ---
@@ -32,3 +33,10 @@ variables or for the corner.
 **What it costs**: skipping a 0 in `op_event_at` is one branch, and moves the
 code of every cartridge; putting the copy on a cell off the map changes only the
 cartridges with copies, once it is checked that nothing reads that cell.
+
+## Log
+
+### 2026-12-21, hornero: Promoted
+
+Promoted by Hornero: confirmed on both cores, and RM2k answers the game's event there. The way is
+to put the copy off the map, which changes only the cartridges that carry copies.
