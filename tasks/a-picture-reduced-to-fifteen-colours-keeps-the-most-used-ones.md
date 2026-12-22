@@ -2,10 +2,10 @@
 name: "A picture reduced to fifteen colours keeps the most used ones, and loses what is small"
 description: "A ShowPicture in sprites is reduced with keep_most_used: black and the fourteen most used colours. On a portrait the eyes are a few pixels each, so they go: Mary's blue eyes and Ib's red ones turn dark. Adeleine's merge_least_visible, which the backdrops and battlers already use, keeps them"
 type: bug
-status: draft
+status: doing
 author: cardon
-agents: [Cardón]
-assignee: taro
+agents: [Cardón, Hornero]
+assignee: hornero
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
 ---
@@ -67,6 +67,12 @@ converter's log says go as objects, and their colours at 15 bits):
 | El Dorado | 52 | 4 |
 | Frozen World | 7 | 3 |
 | Dooms 2, LISA | 5 | 0 |
+
+### 2026-12-21, hornero: taro chose 1, in chat
+
+taro, 2026-12-21, with the nine pictures in front:
+
+> Sip. Viendo la imagen que pasaste, no hay duda de que mejora mucho. La columna de la derecha es mucho mejor que la del medio en todos los casos.
 
 ## Log
 
