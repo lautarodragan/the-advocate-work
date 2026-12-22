@@ -69,3 +69,9 @@ The three tasks are one branch, `aguara-tidy`, with one verification, at the-adv
 passed; ABL's `just tests`, 660 passed, 2 skipped; and the crate tests of events, convert, audio, cartridge and project.
 
 No ROM changes for this one: of the thirteen ports, the nine without copies or a debug-room change are byte for byte equal. No track was rendered in this verification: the ports' builds go without them. The test game's `release` carries its own, rendered again.
+
+### 2026-12-22, hornero: In main
+
+Merged and pushed, the-advocate `e3cc6e3c`, the ports `04587f54`, with the whole verification green on
+the merged tree: `just test` 41, lint, `just boot` 328, ABL 660, the test game 2534, and the crates
+rm2k-snes-audio and events.

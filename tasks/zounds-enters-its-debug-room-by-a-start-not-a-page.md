@@ -99,3 +99,9 @@ passed; ABL's `just tests`, 660 passed, 2 skipped; and the crate tests of events
 
 The ports' branch with `main` merged in, `75fa9d71`: `just boot` of Zounds and of the three games the merge
 brings, Frozen World, El Dorado and The Way, 116 passed. The whole suites ran before that merge.
+
+### 2026-12-22, hornero: In main
+
+Merged and pushed, the-advocate `e3cc6e3c`, the ports `04587f54`, with the whole verification green on
+the merged tree: `just test` 41, lint, `just boot` 328, ABL 660, the test game 2534, and the crates
+rm2k-snes-audio and events.
