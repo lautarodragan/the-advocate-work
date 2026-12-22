@@ -2,7 +2,7 @@
 name: "A band past BG2's reach leaves its map out"
 description: "When a map's place title fits the VRAM only where BG2 does not reach its tiles, the emission refuses it and the whole map is left out, instead of the map going in without the title. Read in the code; no port hits it today"
 type: bug
-status: draft
+status: todo
 author: cardon
 assignee: hornero
 links:
@@ -30,3 +30,7 @@ tile, which the request does not carry.
 ### 2026-12-21, Cardón: Found while fixing the palette's
 
 Not fixed there: no map hits it, and the check it needs asks the converter for one more number.
+
+### 2026-12-22, hornero: promoted by Hornero
+
+Its twin was fixed the same way and the fix is written here: without the title, never without the map. Low priority: no port hits it. It needs a made-up map that does, red first.
