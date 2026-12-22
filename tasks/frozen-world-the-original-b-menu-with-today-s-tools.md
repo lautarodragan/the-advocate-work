@@ -79,3 +79,11 @@ Three builds of Frozen World's `release` with the game's own common event 15 (Sh
 * **Found and not fixed**: the copy of common event 15 takes the id after a map's highest, and on map 76 that is the 15 its event 14 calls (RM2k skips that call): [`a-common-event-s-copy-takes-the-id-a-call-to-a-missing-event-names`](a-common-event-s-copy-takes-the-id-a-call-to-a-missing-event-names.md).
 
 Captures: `/shared/captures/2026-12-20-frozen-world-original-menu/`. Not done: RPG_RT under Wine (the picture is opaque and unzoomed, so the file is what it draws); playing each option of the original menu; the maps where a scene starts on arrival.
+
+### 2026-12-21, mulita: Start: the original event back, a window in front of each picture
+
+From the-advocate `9c556f25` (global tools) and the ports `34c612ca`, branch `mulita-fw-window` in the ports and the book.
+
+* **The original keeps no row variable.** Variable 80 is the key pressed, set to 0 before each `KeyInputProc`; the row is *where in the event* it is: labels 10, 11 and 12, each with its picture and its key wait. So the event gets one `ControlVars` after each of the three labels, setting variable 212 to 1, 2 or 3. 212 has no name in the database and no command of the game names it as a variable (checked over all of `data/`; the only 212s are a switch).
+* **Nine `ShowPicture`s, not three**: a key press shows the next row's picture and then jumps to its label, which shows it again. Each needs its `@window` comment, or the console would load that picture into the sprites. The nine comments are the same window, and `sw_show` does nothing when a window already up is asked for as it is, so the window stays up and only the cursor moves.
+* **The edit is only additions**: 9 comments and 3 `ControlVars` over the game's own event.
