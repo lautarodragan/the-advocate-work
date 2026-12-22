@@ -2,11 +2,11 @@
 name: "A tile event as four objects costs Zounds' map 96 its tick per frame"
 description: "Drawing an event's tile as four 8x8 objects costs the CPU some 250 cycles more than one 32x32: Zounds' map 96, already at the edge with its fifty-six switches, goes from 120-123 frames per 120 ticks to 126-128, and its test asks for 122"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
 game: zounds
-assignee: cardon
+assignee: taro
 links:
   found-in: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
 ---

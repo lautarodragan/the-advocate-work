@@ -2,11 +2,11 @@
 name: "The rain is the first to go when a screen runs out of objects"
 description: "The drops are drawn last, behind every character, so when a screen asks for more than the 128 objects they are what is left out; since the events drawn with a tile take up to four each, The Longing Ribbon's South Face with both gates in view loses about half of them"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
 game: the-longing-ribbon
-assignee: cardon
+assignee: taro
 links:
   found-in: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
 ---

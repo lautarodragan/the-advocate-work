@@ -2,11 +2,11 @@
 name: "A title band with no background palette leaves its map out"
 description: "When Wally finds VRAM room for a map's place titles alone as a band of BG2, but the map's background leaves the band no palette, the emission refuses the band and the whole map is left out of the cartridge, where the titles alone should go instead. Vampires Dawn's map 399 hits it once the events drawn with a tile free its bank"
 type: bug
-status: doing
+status: testing
 author: cardon
 agents: [Cardón]
 game: vampires-dawn
-assignee: cardon
+assignee: taro
 links:
   found-in: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
   relates: [a-band-past-bg2-s-reach-leaves-its-map-out]
