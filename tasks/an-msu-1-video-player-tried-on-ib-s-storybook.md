@@ -16,8 +16,8 @@ taro, in chat, 2026-12-22, on Dooms 2's movie:
 
 **What it is tried on**: Ib's `book_1.avi`, 86 seconds, 320x240 at 29.97 frames a second with sound.
 It is already in the ports, its rebuild from stills is there to compare with, and it can be looked at
-frame by frame by whoever works on it. Dooms 2's is a sexual and violent scene: the agents do not
-convert nor capture it, and it stays skipped.
+frame by frame by whoever works on it. Dooms 2's, two and a half minutes, waits: whether it plays is
+its port's choice, once there is a player.
 
 **What it would take**, counted and not measured:
 

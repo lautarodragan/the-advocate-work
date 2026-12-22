@@ -39,3 +39,11 @@ stills would tell it badly, and the dialogue around it says what happened.
 taro, 2026-12-22: "salteémosla sin msu", and the MSU-1's video as an experiment. It stays skipped, the
 first option; the player is tried on Ib's movie, in
 [`an-msu-1-video-player-tried-on-ib-s-storybook`](an-msu-1-video-player-tried-on-ib-s-storybook.md).
+
+### 2026-12-22, hornero: taro: it is not a sexual scene
+
+taro, 2026-12-22, correcting how the draft described it:
+
+> No es sexual — solo aparece la virgen desnuda sobre una especie de altar, y la "sacrifican" - le clavan un cuchillo, y ni se ve. Es bastante clase B.
+
+Skipped for now all the same. If the MSU-1 player works, the port can ask for it.
