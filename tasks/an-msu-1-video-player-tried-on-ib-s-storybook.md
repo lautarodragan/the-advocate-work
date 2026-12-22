@@ -33,6 +33,19 @@ its port's choice, once there is a player.
 the FX Pak, where a big DMA from the data port has never been tried; how it keeps with its track; how
 long the converter takes; what the runtime weighs, and that a game without movies pays nothing.
 
+## Comments
+
+### 2026-12-22, hornero: taro: Ib's hardly moves
+
+taro, 2026-12-22:
+
+> Mi preferencia por convertir la de Dooms es porque es un video, imposible de lograr con ShowPicture, mientras que, sospecho, el video de Ib no va a estar muy lejos del armado casero con ShowPicture. Pero me parece bien el orden que proponés: empezamos por el de Ib, y, si anda bien, luego podemos probar el de Dooms.
+
+True: 76 stills say nothing of how the colours hold from one frame to the next, nor whether the
+player keeps up when every frame changes whole. So the measurement has a second clip that moves all
+the time: a recording of one of our own ports being played, scrolling and in battle. Ib's says
+whether the picture, the sound and the length hold.
+
 ## Log
 
 ### 2026-12-22, Hornero: opened, queued
