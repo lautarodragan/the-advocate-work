@@ -2,11 +2,11 @@
 name: "A big picture that replaces another blinks black"
 description: "Showing a picture of the whole screen over another one is two to four frames of black, measured over the 75 changes of Ib's storybook; part of it is the tilemap, which is decompressed with the screen already off"
 type: feature
-status: doing
+status: testing
 author: mulita
 agents: [Mulita]
 game: ib
-assignee: mulita
+assignee: taro
 links:
   found-in: [ib-the-storybook-s-movie]
   found: [a-box-over-a-big-picture-is-not-seen-on-a-map-with-a-panorama, a-big-picture-is-gone-after-a-battle-and-the-map-comes-back-broken, a-big-picture-that-brings-the-sprites-back-overwrites-the-carried-page]
@@ -116,3 +116,12 @@ the new one's colours: it does not, since `flush_video` runs from the main
 loop and not in the wait of `big_dark`. Checked on the storybook, every lit
 frame of its 76 stretches between blacks: each is one single image, in snes9x
 and in bsnes. That check was a loose script, no test does it.
+
+### 2026-12-22, mulita: What ran, and where it is
+
+Branch `mulita-big-pictures`: the-advocate `255f4a5f`, the ports `51ab1672`,
+the book `b7021f1`, each with `main` merged as of 4:36 that morning. On that
+tree, with its own tools: `just test`, `just lint`, `just test-game` (2550
+passed, 8 skipped, 1 xfailed), the ports' `just boot` (332 passed) and ABL's
+`just tests` (660 passed, 2 skipped). `main` moved again after it, with the
+pause menu: it merges without conflicts, and nothing was run on that merge.

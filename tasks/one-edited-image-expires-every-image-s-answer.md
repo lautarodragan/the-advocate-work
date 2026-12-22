@@ -2,11 +2,11 @@
 name: "Editing one image of a port expires the answer of every image"
 description: "The conversion cache keys an image by the directory it is in, whose name carries the content of all the port's images, so one PNG changed in data/ draws again every picture, face and title of the game: a quarter of an hour in Ib"
 type: debt
-status: doing
+status: testing
 author: mulita
 agents: [Mulita]
 game: ib
-assignee: mulita
+assignee: taro
 links:
   found-in: [ib-the-storybook-s-movie]
 ---
@@ -71,3 +71,12 @@ does not touch.
 
 In Ib's builds from nothing the cache's directory was deleted first: the
 answers "from the cache" they print are ones the same build repeats.
+
+### 2026-12-22, mulita: What ran, and where it is
+
+Branch `mulita-big-pictures`: the-advocate `255f4a5f`, the ports `51ab1672`,
+the book `b7021f1`, each with `main` merged as of 4:36 that morning. On that
+tree, with its own tools: `just test`, `just lint`, `just test-game` (2550
+passed, 8 skipped, 1 xfailed), the ports' `just boot` (332 passed) and ABL's
+`just tests` (660 passed, 2 skipped). `main` moved again after it, with the
+pause menu: it merges without conflicts, and nothing was run on that merge.
