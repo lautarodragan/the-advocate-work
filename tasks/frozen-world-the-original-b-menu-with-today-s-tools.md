@@ -3,9 +3,9 @@ name: "The Frozen World: the original B menu with today's tools"
 description: "Since 2026-10-19 the B menu is a ShowChoice because the original's pictures did not fit on 22 maps; with today's tools, does the original menu fit, how many colours does it lose, and could its pictures go centred and unscaled instead of the port's redrawn ones"
 type: research
 status: doing
-assignee: taro
+assignee: mulita
 author: hornero
-agents: [Calandria]
+agents: [Calandria, Mulita]
 game: frozen-world
 links:
   relates: [frozen-world-the-b-menu-is-blind-on-the-maps-without-room]
@@ -49,6 +49,10 @@ own `KeyInputProc` loop: the original common event 15 with three comments added,
 skips. Centred, three lines: about 112x64 at (72, 80). What it cannot do: be on screen with a
 message box, and a transparent background (`plain` drops the frame, not the background). Not
 started: taro paused new work on 2026-12-20 until the weekly usage resets.
+
+### 2026-12-21, hornero: taro: let us try the centred window
+
+taro, 2026-12-21: "dale, probémoslo". To Mulita.
 
 ## Log
 
