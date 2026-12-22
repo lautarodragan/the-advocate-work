@@ -2,8 +2,8 @@
 name: "Each package's own samples share its room evenly, and some songs lose against the bank"
 description: "With samples_per_package_in_msu, a package's music is allocated alone by progressive filling, which shares the room evenly among its samples; today's bank gives its spare room in two rounds of copies to the samples that lose the most, so 127 of ABL's 899 (song, entry) go down in their worst package —brcklayr in package 217, 23.3 to 13.3 kHz on one sample—"
 type: improvement
-status: doing
-assignee: chaja
+status: testing
+assignee: taro
 author: chaja
 agents: [Chajá]
 links:
@@ -78,3 +78,66 @@ Never below the bank.
 - 2026-12-06, Hornero: to taro by Hornero when merging: it changes what is heard. Hornero looked at the worst case, package 217 (below, in the comments).
 
 ### 2026-12-22, hornero: Taken for Chajá
+
+### 2026-12-22, chaja: Never below the bank, and what it costs the rest
+
+On `chaja-drums` of the-advocate, `versions.rs`: each sample starts with the bytes the
+bank gave it, which fit in every package, and what is left is shared out evenly among
+the ones that would get more (`fill`). One that does not come out above the bank's is
+the bank's own, and does not go to the `.msu`. No number is chosen: the least is the
+bank's.
+
+A package with a drum kit is shared out twice, the second time over the first: the
+standard hits the kit replaces had been given room the kit's could not take, 3.4 KB in
+the battle's.
+
+**Measured on A Blurred Line**, 250 (song, package) and 2,214 (song, instrument,
+package) in both, against `main`:
+
+| | `main` | now |
+|---|---|---|
+| songs with an instrument below the bank | 39 | 0 |
+| instruments below the bank | 174 | 0 |
+| mean rate | 20,611 Hz | 20,573 Hz |
+| versions in the `.msu` | 953,289 B | 565,686 B |
+
+`brcklayr` on map 217: its electric piano from 13.3 to 23.3 kHz, xylophone 14.0 to 19.5,
+bells 12.9 to 21.0 and sax 12.6 to 21.0; the other ten, 12.7 to 12.0.
+
+**What it takes away.** The room is the same, so what those keep the others lose, down
+to the bank's rate at worst: 288 of the 2,214 go down over 2% and 183 up; by song's mean, 19 go
+down, 14 up and 217 stay. The packages with the least room are the ones where nothing is left
+to share, and there the `.msu` sounds as the `.sfc`:
+
+* map 9, `hzstream`: the bass 16.5 to 7.9 kHz, the saw 17.0 to 9.6, the toms 17.0 to
+  8.1; its conga and its ocarina go up from 16.7 to 21.7 and 25.1;
+* the battle: `T_VGFighterMAX_Masako`, `KW-robot`, `Deathmod` and `3D-Galax`, 9 to 12%
+  lower on average, a snare 20.1 to 9.5;
+* map 157, `cruel`, 22% on average.
+
+Both sides are to listen to, `brcklayr` on 217 and `hzstream` on 9, in
+`/shared/audio/2026-12-22-drums-and-packages/`.
+
+### 2026-12-22, chaja: Run, and to listen
+
+On `chaja-drums` of the-advocate (`fbddfec3`), the ports (`8638e140`, `huron-kits`' wait) and
+the book, from `main`, which had not moved.
+
+* `just crate-test rm2k-snes-audio` and `gunter`, `just test`, `just lint` with FluidR3: green.
+* `just test-game` with FluidR3: 2,544 pass, 8 skipped, 1 xfailed. Its songs have no drums: it covers
+  the versions' upload and that nothing else broke.
+* the ports' `just boot`, which builds the thirteen: 332 pass.
+* `just tests` in `abl/`: 660 pass, 2 skipped. It compares what the ROM writes to the DSP with the
+  compiler's.
+* No golden changes. `advocate compare`: Desert Nightmare, Ib, LISA and The Longing Ribbon come
+  out the same byte for byte but for the build's id, and Sunset but for two bytes, the pitch of a
+  bass drum (key 35), 0.7 semitones up as its zone says.
+
+What no test covers: how it sounds. It was measured in the model of the DSP, and no song was
+recorded from the ROM; `irq_music`'s time was not measured either.
+
+When merging: `just install advocate`.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `d1584d06`, ports `7f52d601`, with the merged tree checked whole: `just test` 41, lint, boot 332, ABL 660, the test game 2544, and the crates rm2k-snes-audio and gunter. To listen to: `/shared/audio/2026-12-22-drums-and-packages`.

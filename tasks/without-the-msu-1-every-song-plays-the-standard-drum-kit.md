@@ -2,10 +2,10 @@
 name: "Without the MSU-1 every song plays the standard drum kit"
 description: "A MIDI picks its drum kit with a program change on channel 10 —Power, Electronic, TR-808, Brush, Orchestra— and the SPC700's music always takes the standard one's samples: one in four of the songs with drums asks for another"
 type: research
-status: doing
+status: testing
 author: huron
 agents: [Hurón, Chajá]
-assignee: chaja
+assignee: taro
 links:
   found-in: [without-the-msu-1-the-drums-all-sound-in-the-middle]
   found: [without-the-msu-1-some-instruments-are-out-of-tune, without-the-msu-1-the-six-toms-are-the-same-tom]
@@ -220,3 +220,76 @@ and
 [`without-the-msu-1-the-six-toms-are-the-same-tom`](without-the-msu-1-the-six-toms-are-the-same-tom.md).
 
 ### 2026-12-22, hornero: Taken for Chajá
+
+### 2026-12-22, chaja: Brought to main, with the drums in their places on top
+
+On the branch `chaja-drums` of the-advocate, from `43956659`, and of the ports and the
+book: `huron-kits` merged first and `huron-drums` on it. Two things git does not say:
+
+* `main` had turned the sign of the samples' tuning around on the same day, inside the
+  function the branch had split in two: the melodic samples keep `main`'s;
+* a note's place is asked of the kit it plays, and not always of the standard one.
+
+### 2026-12-22, chaja: The four together, measured on the thirteen ports
+
+`main` (`43956659`, ports `3e90daa1`) against `chaja-drums`, from each build's audio job.
+
+**The kits and the places together do what each did alone**: of the 4,119 (song,
+instrument) of the thirteen ports, 149 are a standard hit a kit's takes the place of and
+the other 3,970 keep their rate to the last hertz; no sound effect is left out, and
+no package loses a song. A Blurred Line's streams take 40,854 B more, what the two were
+worked out at.
+
+**With the toms too**, the only rates that go down are of the hits that got their loop,
+which is rounded to a block: a tom 3% at most, the cymbals and the rest half a percent, and
+the metronome's bell (key 34) up to 6.4%, in ten songs. No melodic instrument goes down.
+
+| port | streams | free banks | gaps |
+|---|---|---|---|
+| A Blurred Line | +70,692 | 1 -> 0 | 20,585 -> 21,082 |
+| Vampires Dawn | +57,635 | 0; its `.msu` 104 KB larger | 1,683 -> 1,377 |
+| The Frozen World | +33,366 | 49 -> 48 | 30,496 -> 62,734 |
+| Zounds | +29,996 | 49 | 49,675 -> 18,505 |
+| Dooms 2 | +21,844 | 72 -> 71 | 64,761 -> 56,589 |
+| El Dorado | +7,144 | 93 | 19,874 -> 12,748 |
+| The Way | +5,189 | 64 | 23,077 -> 15,485 |
+| The Book of Three | +5,036 | 67 | 41,484 -> 36,394 |
+| the other five | 0 | the same | the same |
+
+In A Blurred Line it is two banks more and one of the halves, 18 to 17: **it has no
+whole bank left**, and what grows next has to go in the halves or the gaps. The
+other five are Desert Nightmare, Ib, LISA, Sunset and The Longing Ribbon.
+
+**A map's package**, 1.45 frames a kilobyte: the most, Dooms 2's credits, map 87, 28,269
+B or 40 frames; Zounds' map 2, 6,570 B, 9; the others under 3.6 KB, 5.
+
+**Writes to the DSP**: 5.3% more over all the songs, and the song that gains the most,
+Vampires Dawn's `F1k`, 66 a second. The busiest frame of all has the same, 59; a song's
+own gains 12 at the most. `irq_music`'s time was not measured.
+
+Two hits do not fit and play as the standard kit's, where the first branch had more: Vampires
+Dawn's `3`, its bass drum and its snare.
+
+### 2026-12-22, chaja: Run, and to listen
+
+On `chaja-drums` of the-advocate (`fbddfec3`), the ports (`8638e140`, `huron-kits`' wait) and
+the book, from `main`, which had not moved.
+
+* `just crate-test rm2k-snes-audio` and `gunter`, `just test`, `just lint` with FluidR3: green.
+* `just test-game` with FluidR3: 2,544 pass, 8 skipped, 1 xfailed. Its songs have no drums: it covers
+  the versions' upload and that nothing else broke.
+* the ports' `just boot`, which builds the thirteen: 332 pass.
+* `just tests` in `abl/`: 660 pass, 2 skipped. It compares what the ROM writes to the DSP with the
+  compiler's.
+* No golden changes. `advocate compare`: Desert Nightmare, Ib, LISA and The Longing Ribbon come
+  out the same byte for byte but for the build's id, and Sunset but for two bytes, the pitch of a
+  bass drum (key 35), 0.7 semitones up as its zone says.
+
+What no test covers: how it sounds. It was measured in the model of the DSP, and no song was
+recorded from the ROM; `irq_music`'s time was not measured either.
+
+When merging: `just install advocate`.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `d1584d06`, ports `7f52d601`, with the merged tree checked whole: `just test` 41, lint, boot 332, ABL 660, the test game 2544, and the crates rm2k-snes-audio and gunter. To listen to: `/shared/audio/2026-12-22-drums-and-packages`.
