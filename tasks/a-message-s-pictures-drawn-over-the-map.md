@@ -666,3 +666,10 @@ and of Zounds. **Eleven ports are byte for byte what they were** (`advocate
 compare`), so ABL's suite was not run: its cartridge has not changed. Ib changes,
 and so does Zounds, which frames its signs too and so carries the palettes; no
 golden of its did.
+
+### 2026-12-22, Mulita: The test game's suite, whole
+
+2,553 passed in snes9x and bsnes. Thirteen were red, all of the music's packages
+and saying that the case exercised nothing: they were run with Microsoft's
+SoundFont, whose samples are smaller than those of FluidR3, CI's. The three
+files, built again with FluidR3, pass whole (39 with the portraits').
