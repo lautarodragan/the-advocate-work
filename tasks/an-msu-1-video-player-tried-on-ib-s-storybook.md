@@ -7,7 +7,7 @@ assignee: taro
 author: hornero
 agents: [Hornero, Aguará]
 links:
-  relates: [ib-the-storybook-s-movie, a-big-dma-from-the-msu-1-data-port-is-unverified-on-the-fx-pak]
+  relates: [ib-the-storybook-s-movie, a-big-dma-from-the-msu-1-data-port-is-unverified-on-the-fx-pak, the-first-box-after-a-battle-shows-three-frames-of-garbage]
 ---
 
 taro, in chat, 2026-12-22, on Dooms 2's movie:
