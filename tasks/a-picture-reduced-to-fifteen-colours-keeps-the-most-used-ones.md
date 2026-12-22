@@ -92,3 +92,32 @@ the same 122 colours between the five, no longer share a palette —`share_palet
 what fits in fifteen or lands two steps away— and go out on 34 maps, "they need 3 more"; and Ib's
 portraits on three more. The colours a picture keeps have to be chosen knowing how many palettes the
 map leaves: `adeleine::reduce_colors` does that for tiles. With no number picked for these cases.
+
+### 2026-12-22, huron: The palettes chosen together, by how many the map leaves
+
+Branch `huron-pictures`, on top of `hornero-fifteen`. How it goes:
+
+- `rm2k-snes-images`' new `together` takes a map's small pictures with every colour they have and
+  answers **the ways of drawing them**, from the most palettes to the fewest: first each one down to
+  its own fifteen with taro's rule, sharing only what fits as it is; then a palette fewer each time,
+  down to one (and one for each number the map tones), which pictures share and which fifteen
+  colours chosen over all of them from the file's, by Adeleine (`reduce_drawings`: `reduce_colors`
+  with each drawing's own pixels), measured in CIE Lab.
+- Wally gets them all in the request and takes the first that goes in (`picture_way`): as they
+  asked; lending a character's palette, which loses no colour; the most palettes the map leaves;
+  those lending; and only then the join of two characters' palettes, the titles alone, or none.
+  A map whose pictures share says so: `pictures-share-colors`.
+- `share_palettes` and its `NEAR` go: nothing is sent to a near colour while there is room, and where
+  there is none the colours are chosen for that.
+
+Tried first over five of Vampires Dawn's Valnar and six of Ib's portraits, mean distance in Lab of
+each pixel from its original (a script over the crates, not the ROM):
+
+| | `main` | each at its best | together, 2 palettes | together, 1 palette |
+|---|--:|--:|--:|--:|
+| Valnar1 to 5 | 13.4 | 6.9 | 6.4 | 6.4 |
+| Ib's g1, g4, g9, m1, m3, ibm1 | 9.0 | 5.6 | 5.2 | 6.1 |
+
+So the worst way, all in one palette, is nearer the original than `main`'s is with one each. With the
+luma distance the same choice gives 7.3 and 8.5 in one palette, and Mary's skin goes to the hair's
+hue: that is why it measures in Lab.
