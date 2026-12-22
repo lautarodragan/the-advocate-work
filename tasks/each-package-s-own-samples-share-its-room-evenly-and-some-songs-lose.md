@@ -137,3 +137,7 @@ What no test covers: how it sounds. It was measured in the model of the DSP, and
 recorded from the ROM; `irq_music`'s time was not measured either.
 
 When merging: `just install advocate`.
+
+### 2026-12-22, hornero: In main
+
+the-advocate `d1584d06`, ports `7f52d601`, with the merged tree checked whole: `just test` 41, lint, boot 332, ABL 660, the test game 2544, and the crates rm2k-snes-audio and gunter. To listen to: `/shared/audio/2026-12-22-drums-and-packages`.
