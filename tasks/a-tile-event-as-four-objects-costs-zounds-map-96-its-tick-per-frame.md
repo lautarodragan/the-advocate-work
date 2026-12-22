@@ -64,3 +64,15 @@ loads, on whatever page, as the cache's peak is. `converter.log` says it for eac
 
 On The Longing Ribbon 18 maps go small and 38 stay. The test game's maps 12, 15, 29, 32 and 69 stay,
 and the wicket and the pen go small.
+
+### 2026-12-21, Cardón: The big ones were not enough: the questions had to cost nothing
+
+With its ten tile events back as 32x32, map 96 still took 123 frames for 120 ticks on the ports'
+boot, one over the test's 122: `place_npc` asked each row whether it is a tile's, and the rain a few
+cycles a tick. Both are asked in passing now, and `rain_oam` looks at the weather first. On snes9x,
+eight runs of 120 ticks in a row: 121, 124, 121, 121, 121, 122, 123, 121 — the same, count by count,
+as `main`. The test's limit is untouched.
+
+The other games, maps that stay with 32x32 objects and maps that go small: Desert Nightmare 37 and
+12, Doom's Day 2 5 and 0, El Dorado 4 and 4, The Frozen World 22 and 3, Ib 77 and 38, Lisa 3 and 1,
+The Book of Three 11 and 1, The Way 17 and 1, Vampires Dawn 62 and 17, Zounds 58 and 4.

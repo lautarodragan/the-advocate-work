@@ -65,3 +65,9 @@ going without the shades.
 `advocate compare` of the thirteen cartridges, ABL's and the twelve ports', against `main`'s
 builds: byte for byte equal, all thirteen, so no suite can come out different with it. It is
 merged into `cardon-tile-events`, where the whole round is run.
+
+### 2026-12-21, Cardón: Map 399 is in
+
+On `cardon-tile-events` Vampires Dawn has map 399, and no port's build leaves a map out for a band's
+palette. Now that its six tile events stay 32x32, its bank is as on `main`, so it goes without its
+title for lack of VRAM and does not reach the palette's question; the test is what covers it.
