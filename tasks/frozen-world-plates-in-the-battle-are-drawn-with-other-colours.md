@@ -8,6 +8,7 @@ agents: [Carpintero, cardon, Chajá]
 assignee: chaja
 links:
   found-in: [frozen-world-the-cursor-keeps-the-wrong-graphic]
+  found: [the-longing-ribbon-some-maps-draw-the-hero-s-looks-in-others-colours, ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer]
 ---
 
 Seen by Carpintero on 2026-10-19 in an emulator, with the-advocate
@@ -49,3 +50,27 @@ finding why those thirteen graphics do not get colours of their own on map
 1 and giving them those; if it turns out map 1's palettes are full and
 another graphic would lose colours instead, that trade is a question for
 taro then.
+
+### 2026-12-23, Chajá: why, and no palette is missing
+
+Measured again on the-advocate `249556c3`: map 1 asks for the colours of some
+sixty graphics with seven sprite palettes, and lends thirty-nine, fourteen
+plates among them. Two reasons, neither a palette that is missing:
+
+* **The cursor's plates had no slot.** A graphic only the hero shows goes in
+  the leaders' slot, with colours of its own the console uploads. On this map
+  every leader is an event too —Lutine, Borto and the wizard stand in the
+  fight—, each with a palette of the map's, and there is no slot: the plates
+  went last, among the map's, when the seven were full. But the wizard has
+  five colours, and a plate three to nine: each one fits beside his.
+* **Eight of them counted also as events' that nobody ever sees.** `Wyrm's
+  Flame Breath`, `Wizard1'sFireSpell` and the rest wear a plate on their
+  first page and have a second with no condition and no graphic, which always
+  hides it. In RM2k the plate is a mark for the editor.
+
+So nobody has to lose colours: a page that can never show draws nothing, and
+the hero's looks go beside a leader that leaves room, or in a slot of their
+own, only where nobody of the map pays. It is not this game's alone: The
+Longing Ribbon lent the girl's nightgown and her other shapes on some forty
+maps, and The Way the hero's poses. Branch `chaja-plates` in the-advocate, the
+ports and the book.
