@@ -2,8 +2,8 @@
 name: "Frozen World: plates in the battle are drawn with other colours"
 description: "On the battle screen, map 1, thirteen of the plates —Fire's among them— are drawn with another graphic's palette: on the cursor after picking them in the grid, and on the battle's events that show them; Fire's flame comes out grey instead of orange"
 type: bug
-status: testing
-status-changed: 2026-12-23T09:15:51-03:00
+status: done
+status-changed: 2026-12-23T17:39:31-03:00
 created: 2026-10-19T19:06:32-03:00
 author: carpintero
 agents: [Carpintero, cardon, Chajá]

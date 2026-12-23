@@ -2,8 +2,8 @@
 name: "Pushing against an event costs the tick on a full map"
 description: "On The Longing Ribbon's map 7, holding the direction against the closed gate takes two frames for many ticks —every one, with rain—, while walking the same place takes one"
 type: bug
-status: testing
-status-changed: 2026-12-22T07:47:10-03:00
+status: done
+status-changed: 2026-12-23T17:39:31-03:00
 created: 2026-12-21T21:33:44-03:00
 author: cardon
 game: the-longing-ribbon
