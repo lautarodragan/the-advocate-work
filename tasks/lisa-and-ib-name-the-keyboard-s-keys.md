@@ -2,12 +2,12 @@
 name: "LISA and Ib name the keyboard's Escape and Enter"
 description: "LISA's tapes say \"Press ESC for the inventory.\" and Ib's pamphlets \"Enter Key\" and \"Escape/X\", keys the console's pad does not have; beside them, SHIFT already names SELECT"
 type: improvement
-status: draft
-status-changed: 2026-12-23T16:17:37-03:00
+status: coded
+status-changed: 2026-12-23T18:17:58-03:00
 created: 2026-12-23T16:17:37-03:00
 author: calandria
-assignee: taro
-agents: [Calandria]
+assignee: hornero
+agents: [Calandria, Hornero]
 links:
   found-in: [select-is-shift-or-phasing-in-a-debug-build]
 ---
@@ -41,3 +41,13 @@ have. Should they name the console's buttons?
 
 I recommend **1**: with SELECT right beside them, a line that says ESC looks
 forgotten.
+
+### 2026-12-23, taro: yes, in the chat: (1)
+
+> dale
+
+## Log
+
+### 2026-12-23, hornero: Done
+
+Four texts, in the ports' `94774049`: "A - Talk, Check, Confirm" and "B - Check Inventory" in Ib, "Press B for the inventory." on LISA's three events. Read on the console in both games; their tests, 235, pass.
