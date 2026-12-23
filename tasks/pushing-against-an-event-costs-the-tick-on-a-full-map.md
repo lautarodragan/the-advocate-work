@@ -138,3 +138,52 @@ plays in Mesen: its core is being measured.
 The rain costs 0.12 of a frame a tick, 0.546 to 0.669 at (30, 53). Not measured on this core: the map
 after its scene, with the gates open, and walking left and right. What is left to know from taro is
 which build it was —the push's fix is in the one of 2026-12-22— and when the lag is felt.
+
+### 2026-12-22, hornero: taro's capture: today's build, map 3
+
+taro sent a capture of the debug screen: build `94e7 42b0 / 55fb faae`, today's, on map 3, "First
+Floor", at (23, 102). So it is not an old build. Nothing written with it: whether the lag is there or
+the capture only shows the build is still to be asked.
+
+That cell, dry and with 45 drops, standing and walking each way: snes9x and bsnes take one slow tick of
+90 walking down, the same with rain and without. On Mesen2's core:
+
+    == 3:23:102: 15719 lines = 60.00 frames over 60 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.376, median 0.374, p90 0.378, max 0.405; over one frame: 0 of 59
+    == 3:23:102:w=1,1,45,52,18: 15719 lines = 60.00 frames over 60 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.622, median 0.622, p90 0.634, max 0.656; over one frame: 0 of 59
+    == 3:23:102:walkv40:w=1,1,45,52,18: 16243 lines = 62.00 frames over 60 ticks = 1.033 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.578, median 0.538, p90 0.672, max 1.260; over one frame: 2 of 59
+    == 3:23:102:walkh40:w=1,1,45,52,18: 15719 lines = 60.00 frames over 60 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.545, median 0.531, p90 0.634, max 0.656; over one frame: 0 of 59
+
+The rain costs twice what it does on map 7, 0.25 of a frame a tick, 0.376 to 0.622, and still fits.
+
+### 2026-12-22, hornero: taro's cells on map 7, not reproduced yet
+
+taro, in chat, counting with Mesen's lag counter, on that build:
+
+> en el tercer save estoy en una posición en la cual el lag aumenta constantemente, sin moverme. es justo en una de las filas de las rejas.
+>
+> en ese mapa, fuera de algunos lugares específicos, no hay frames de lag contados por Mesen si no _camino_.... pero los hay incluso si camino contra algo, como una pared,  y algunas paredes causan más lag que otras, por alguna razón. `(35,44)`, por ejemplo, tiene 100% de lag mientras intento caminar hacia arriba.`(36,44)`, caminando contra la pared de la derecha, causa menos lag. Es medio impredecible (no es constante cuántos frames de lag entran por frame sin lag), pero parece oscilar entre 1 frame de lag cada 2 a 5 frames sin lag.
+
+> Caminando libremente (sin chocar contra cosas), parece haber 1-2 frames de lag por tile caminado...
+
+Mesen counts a frame in which the ROM does not read the pad, and the ROM reads it once a tick, so its lag
+frames are our slow ticks.
+
+At those cells with 45 drops, by a teleport from a new game and after the scene that opens the gates:
+snes9x and bsnes take a frame a tick, with 2 slow of 90 at the worst. On Mesen2's core:
+
+    == 7:35:44:holdup:w=1,1,45,52,18: 20959 lines = 80.00 frames over 80 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.734, median 0.733, p90 0.744, max 0.779; over one frame: 0 of 79
+    == 7:36:44:holdright:w=1,1,45,52,18: 20959 lines = 80.00 frames over 80 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.754, median 0.752, p90 0.763, max 0.794; over one frame: 0 of 79
+    == 7:35:44:w=1,1,45,52,18: 20959 lines = 80.00 frames over 80 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.658, median 0.656, p90 0.664, max 0.691; over one frame: 0 of 79
+    == 7:30:46:walkh40:w=1,1,45,52,18: 21483 lines = 82.00 frames over 80 ticks = 1.025 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.814, median 0.836, p90 0.866, max 1.473; over one frame: 2 of 79
+
+So the core alone does not explain it, and what is left is the state of taro's game. The `.srm` that came does
+not have those saves: its first slot, of today's build, is on map 102, the second is an old build's, and the
+third is empty. taro is looking for the right one.

@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: taro
 agents: [Carpintero]
+links:
+  relates: [vampires-dawn-a-debug-map]
 ---
 
 Asked by taro on 2026-10-19, to play the parts of Zounds they are testing
