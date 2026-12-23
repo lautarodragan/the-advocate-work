@@ -104,3 +104,7 @@ branch of the same name: the optimization's entry, and the stutter off The Longi
 
 What no test covers: a character at rest through a battle or a big picture in a map with a cache of slots, whose
 pose comes back by comparing (`POSE_OWED`), and an event with no graphic whose slot goes to another that has one.
+
+### 2026-12-23, hornero: In main
+
+the-advocate `e8129a4b`, a fast-forward: the tree is the one Carpintero ran whole. Read; it goes in the morning's delivery.
