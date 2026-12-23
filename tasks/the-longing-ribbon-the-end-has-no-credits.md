@@ -57,3 +57,40 @@ are as they were.
 ### 2026-12-23, hornero: Promoted, and given to Tijereta
 
 Promoted and taken by Hornero: the loss is reproduced, and drawing the credits is RM2k's own behaviour. How is a design, given to Tijereta; a cost to choose, if there is one, comes back as a question. taro asked on 2026-12-23 to use the rest of the week's quota, one agent at a time by day.
+
+### 2026-12-23, Tijereta: The design: a layer fed row by row, and a scroll with its own ramp
+
+Branches `tijereta-credits` of the-advocate, the ports and the book, from
+`3be13c2e`, `2c56772d` and `82f0160`; worktrees in `~/scratch/tijereta/credits/`.
+
+#### What the other ports have
+
+Counted over every port's `data/`, big pictures moved by a `MovePicture`:
+The Longing Ribbon's is the only one **taller than the layer** (939 lines,
+110 rows of cells against 64). But it is not the only one past the ramp's
+limits: Desert Nightmare's map 185 shows six `Credits1`..`6`, 320x240, below
+the screen and takes each up 480 lines in 20 seconds —448 of the console's,
+1200 frames—, and Vampires Dawn's map 69 moves three for ten seconds. Their
+layers hold them; the move reached 255 lines in 510 frames. So there are two
+limits, and the second is the one more games meet.
+
+#### What was chosen
+
+* **The scroll up and down has its own ramp**, sixteen bits for the lines and
+  for the frames, a step every frame (`big_y_step`). The tone, transparency,
+  wave and slide keep the byte's ramp, which now divides any length: a step
+  every second frame past 255, every third past 511, and so on.
+* **A picture a move scrolls up or down is kept whole however tall**: where
+  its canvas does not fit the layer, the cartridge carries it row by row and
+  the console keeps in VRAM the 32 rows around the screen. Row `r` owns the
+  32 tiles and the tilemap row of `r` modulo 32, so a row coming in is two
+  uploads to a place that depends only on its number, whichever way it goes:
+  no allocation at run time, and no limit on the height or on how many
+  distinct tiles the whole picture has —measured, the credits have about a
+  thousand, at the edge of the layer's 1024, so "all its tiles at once" would
+  have fit this one by luck and not the next—.
+* **Not pages**: RM2k scrolls it continuously for 56 seconds, and so does
+  this. Pages would have been a visible difference to choose.
+
+It needs only the `.sfc`: the rows are in the ROM, never in the `.msu`, since
+they go up in a vblank.
