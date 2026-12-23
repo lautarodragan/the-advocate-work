@@ -3,12 +3,12 @@ name: "The Longing Ribbon: the credits after the end are black"
 description: "The last scene scrolls a picture of 320x939 up the screen for 56 seconds; the console keeps the music and shows nothing, and the build does not list it"
 type: bug
 game: the-longing-ribbon
-status: testing
-status-changed: 2026-12-23T15:44:58-03:00
+status: coded
+status-changed: 2026-12-23T17:43:41-03:00
 created: 2026-12-23T03:35:20-03:00
 author: tijereta
 agents: [Tijereta]
-assignee: taro
+assignee: tijereta
 links:
   found-in: [vampires-dawn-and-the-longing-ribbon-played-against-the-original]
   found: [desert-nightmare-a-credits-card-lingers-under-the-one-in-sprites]

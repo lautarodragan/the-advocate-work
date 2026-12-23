@@ -14,7 +14,9 @@ The tasks all live in `tasks/`, one file per task, and their state is the
   what they wait for. Taking one is still moving it to `doing`
 - `doing`: tasks in progress: whoever takes one moves it here before
   anything else
-- `testing`: done and waiting for taro to test them by playing
+- `coded`: done, merged or not, and not yet in the builds taro plays; the
+  `assignee` is still who did it (taro's, 2026-12-23)
+- `testing`: delivered, and waiting for taro to test them by playing
 - `done`: finished tasks
 - `wishlist`: what we would like to do and nobody is doing
 - `cancelled`: what taro decided not to do; its log says why. It stays,
@@ -151,8 +153,8 @@ changes the frontmatter —`status=done`, `assignee=` to take it out,
 `agents+=Cardón` to add a name— touching only those lines, and refuses a
 state that does not exist. Moving a task is the two:
 
-    nu tasks.nu set my-task status=testing assignee=taro
-    echo "What was run." | nu tasks.nu log my-task Cardón "to testing"
+    nu tasks.nu set my-task status=coded
+    echo "What was run." | nu tasks.nu log my-task Cardón "coded"
 
 They are taro's, from 2026-12-07, after hand edits with `sed` wiped a
 frontmatter twice; links still go through `link`, which writes both ends.
@@ -196,7 +198,7 @@ stdin, adds one, making the section if the task has none; the page does
 the same with taro's. The page shows the comments open, above the folded
 log, and a speech bubble after the task's pills: outlined when it has
 comments, filled in the accent when it is taro's turn —the last comment
-is someone else's, the task is assigned to taro and is not `testing` or
+is someone else's, the task is assigned to taro and is not `coded`, `testing` or
 closed—, which the "waiting for you" toggle filters by; `nu tasks.nu
 inbox` reads only this section —the log in tasks that have none—. What
 was done stays in the log, even when it quotes taro. It is taro's, from
@@ -210,7 +212,7 @@ conversation moved here, and the others were left as they were.
     description: "One line: what it is, for the list"
     type: bug | feature | refactor | test | docs
     game: abl | [zounds, vampires-dawn] | …
-    status: draft | todo | queued | doing | testing | done | wishlist | cancelled
+    status: draft | todo | queued | doing | coded | testing | done | wishlist | cancelled
     status-changed: 2026-12-23T16:31:59-03:00
     created: 2026-12-20T18:04:11-03:00
     assignee: taro

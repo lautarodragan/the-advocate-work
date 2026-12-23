@@ -161,7 +161,7 @@ def print_task [] {
 }
 
 # The tasks all live in this folder, and their state is the `status` in
-# the frontmatter: draft, todo, queued, doing, testing, done, wishlist or
+# the frontmatter: draft, todo, queued, doing, coded, testing, done, wishlist or
 # cancelled. With
 # `--status "*"`, all of them, grouped by state.
 #
@@ -312,7 +312,7 @@ def "main check" [
   let tasks = all_tasks
 
   let found = $tasks
-    | where { |t| if $status == "*" { $t.status not-in [testing done cancelled] } else { $t.status == $status } }
+    | where { |t| if $status == "*" { $t.status not-in [coded testing done cancelled] } else { $t.status == $status } }
     | each { |t|
       let lines = $t.raw | lines
       mut fence = false
@@ -608,7 +608,7 @@ def check_prose_links [tasks: list, status: string, docs?: string] {
   } else { [] }
 
   let found = $tasks
-    | where { |t| if $status == "*" { $t.status not-in [testing done cancelled] } else { $t.status == $status } }
+    | where { |t| if $status == "*" { $t.status not-in [coded testing done cancelled] } else { $t.status == $status } }
     | each { |t|
       let body = $t.raw | str replace --regex '(?s)\A---\n.*?\n---\n' ''
         | str replace --all --regex '(?ms)^[ \t]*```.*?^[ \t]*```' ''
@@ -770,15 +770,20 @@ def "main log" [
   who: string    # who writes it: Hornero, Cardón…
   title: string  # what the entry says happened
 ] {
-  let text = ^cat | str trim
+  ^cat | add_log $task $who $title
+  # Said every time on purpose: a question for taro written here does not
+  # reach the page as one (see `check_questions`).
+  print "log: what happened goes here; a question for taro goes in ## Comments, with `nu tasks.nu comment <task> <who> \"a question for taro\"`."
+}
+
+# The entry itself, its text on the pipe.
+def add_log [task: string, who: string, title: string] {
+  let text = $in | str trim
   let file = task_file $task
   let raw = open --raw $file | str trim --right | with_log_heading
   let head = $"### (date now | format date '%Y-%m-%d'), ($who): ($title)"
   let entry = if $text == "" { $head } else { $"($head)\n\n($text)" }
   $"($raw)\n\n($entry)\n" | save --raw --force $file
-  # Said every time on purpose: a question for taro written here does not
-  # reach the page as one (see `check_questions`).
-  print "log: what happened goes here; a question for taro goes in ## Comments, with `nu tasks.nu comment <task> <who> \"a question for taro\"`."
 }
 
 # A task's text with a `## Log` heading: as it is if it has one; else
@@ -798,7 +803,7 @@ def with_log_heading [] {
 }
 
 # The states a task's `status` may take, as `ls` documents them.
-const STATES = [draft todo queued doing testing done wishlist cancelled]
+const STATES = [draft todo queued doing coded testing done wishlist cancelled]
 
 # Changes fields of a task's frontmatter, touching only their lines, in
 # place and in their order (taro's, 2026-12-07: hand edits with `sed` had
@@ -923,6 +928,27 @@ def "main new" [
   print $id
 }
 
+# The builds are delivered: the `coded` tasks —or only the ones given— go to
+# `testing`, taro's, with an entry in their log. Run after `just deliver`;
+# with some of the games delivered, name the tasks of those.
+#
+#     nu tasks.nu delivered "the-advocate 3f7f4e5b, the ports d03ca5b0"
+def "main delivered" [
+  build: string      # what was delivered: its commits
+  ...tasks: string   # the tasks' file names; all the `coded` ones without them
+  --by: string = "hornero"
+] {
+  let coded = all_tasks | where status == coded | get id
+  let given = $tasks | each { path basename | str replace --regex '\.md$' '' }
+  let wrong = $given | where { $in not-in $coded }
+  if ($wrong | is-not-empty) { error make --unspanned {msg: $"Not in `coded`: ($wrong | str join ', ')."} }
+  for id in (if ($given | is-empty) { $coded } else { $given }) {
+    main set $id status=testing assignee=taro
+    $"In the builds to play: ($build)." | add_log $id $by "delivered"
+    print $id
+  }
+}
+
 # The frontmatter's lines with `line` added before `links`, or at the end.
 def insert_field [line: string] {
   let fm = $in
@@ -1009,7 +1035,7 @@ def "main html" [
   --out (-o): string = "_site"
 ] {
   let root = $env.FILE_PWD
-  let order = [doing testing queued todo draft wishlist done cancelled]
+  let order = [doing coded testing queued todo draft wishlist done cancelled]
 
   let changed = last_changes $root
   let tasks = all_tasks | each { |t|
@@ -1174,7 +1200,7 @@ def comments_of [] {
 # play, not to answer —unless its last comment is still a question for
 # them (taro's, 2026-12-15)—.
 def waits_for_taro [t: record, c: record] {
-  $c.count > 0 and ($t.assignee | normalize) == "taro" and $c.last != "taro" and ($t.status not-in [testing done cancelled] or ($t.status == "testing" and $c.asks))
+  $c.count > 0 and ($t.assignee | normalize) == "taro" and $c.last != "taro" and ($t.status not-in [coded testing done cancelled] or ($t.status in [coded testing] and $c.asks))
 }
 
 # The comments' mark on a task's summary, after its pills: a speech

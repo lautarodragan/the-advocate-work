@@ -2,13 +2,13 @@
 name: "LISA The First: the \"mart tea time\" tape has no way out without Shift"
 description: "The mart tape at the lobby's TV leads to map 44, which has no door: in the original one leaves it with Shift, \"Return to the lobby?\", and the pad has no Shift, so the game can only be reset, losing what was done since the last save"
 type: bug
-status: testing
-status-changed: 2026-12-23T16:31:59-03:00
+status: coded
+status-changed: 2026-12-23T17:43:40-03:00
 created: 2026-12-23T01:10:47-03:00
 author: chaja
 agents: [Chajá, Calandria]
 game: lisa-the-first
-assignee: taro
+assignee: calandria
 links:
   found-in: [frozen-world-and-lisa-played-against-the-original]
   relates: [select-is-shift-or-phasing-in-a-debug-build]
