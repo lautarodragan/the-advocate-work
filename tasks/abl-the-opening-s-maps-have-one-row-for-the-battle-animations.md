@@ -3,8 +3,8 @@ name: "ABL's opening maps have one row of blocks for the battle animations"
 description: "Maps 2 and 3 fill their sprite tiles, so 78, 62, 79 and 82 are still shrunk there: 85, 47, 69 and 47 %"
 type: improvement
 game: abl
-status: queued
-status-changed: 2026-12-23T19:28:36-03:00
+status: doing
+status-changed: 2026-12-23T20:30:34-03:00
 created: 2026-12-23T18:08:49-03:00
 author: carpintero
 assignee: carpintero

@@ -3,12 +3,12 @@ name: "Desert Nightmare: a credits card lingers when the next one goes in sprite
 description: "Map 185 shows its cards one after another under number 2; the third is a small picture, and the second, a big one, is not taken down by it: its tail creeps on for some seconds"
 type: bug
 game: desert-nightmare
-status: todo
-status-changed: 2026-12-23T15:49:31-03:00
+status: doing
+status-changed: 2026-12-23T20:30:34-03:00
 created: 2026-12-23T15:44:58-03:00
 author: tijereta
-agents: [Tijereta]
-assignee: hornero
+agents: [Tijereta, Mulita]
+assignee: mulita
 links:
   found-in: [the-longing-ribbon-the-end-has-no-credits]
 ---
