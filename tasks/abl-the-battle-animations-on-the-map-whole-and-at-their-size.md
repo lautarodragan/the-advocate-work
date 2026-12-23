@@ -234,3 +234,7 @@ Not `testing` yet: nothing of this is in a build taro has, so the task waits as 
 ### 2026-12-23, Carpintero: The ports' branch with main merged
 
 The ports' `main` had moved —LISA's and Ib's key names—: merged into the branch, now at 711a1546, and `just boot` run again on it: 646 passed. ABL's suite was not run again after that merge, which touches only `ib/` and `lisa-the-first/`.
+
+### 2026-12-23, hornero: merged
+
+Read, with its captures against the original's, and merged into `main` of the four repos. What is left of taro's two goals is in the three drafts it opened.

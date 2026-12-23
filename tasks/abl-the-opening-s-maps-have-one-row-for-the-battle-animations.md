@@ -3,10 +3,12 @@ name: "ABL's opening maps have one row of blocks for the battle animations"
 description: "Maps 2 and 3 fill their sprite tiles, so 78, 62, 79 and 82 are still shrunk there: 85, 47, 69 and 47 %"
 type: improvement
 game: abl
-status: draft
-status-changed: 2026-12-23T18:08:49-03:00
+status: queued
+status-changed: 2026-12-23T19:28:36-03:00
 created: 2026-12-23T18:08:49-03:00
 author: carpintero
+assignee: carpintero
+agents: [Carpintero]
 ---
 
 Left by [`abl-the-battle-animations-on-the-map-whole-and-at-their-size`](abl-the-battle-animations-on-the-map-whole-and-at-their-size.md), which draws a battle animation at its size where the map has the rows of sprite tiles for its biggest drawing.
@@ -26,3 +28,9 @@ A map's room for the animations is the row of blocks in its sprite bank plus the
 * **Fewer tiles in the bank**: map 2's bank is full; a pose nobody shows while an animation plays could lend its tiles. Not measured.
 
 The same wall keeps four of ABL's animations —6, 13, 14 and 18, on map 157— not drawn at all: the map has no sprite palette left for them, which the plan's lent palette was for.
+
+## Log
+
+### 2026-12-23, hornero: promoted by Hornero: it is what is left of taro's two goals
+
+taro asked for every animation, at its size, before anything else. This is the rest of it, towards RM2k: 78, 62, 79 and 82 on maps 2, 3 and 105, and the four of map 157 that are not drawn. First the measure of each way —how many tiles each layout leaves for the sprites' second table, on those maps—, then the cheapest that reaches them. Queued for Carpintero.

@@ -40,3 +40,9 @@ ABL's animation 142 —the tutorial's detect aura, map 58— is 50 % transparent
 4. **Left as it is**: not drawn; it stays in the port's known issues.
 
 Recommended: 2, looked at through the NTSC filter first, since it needs nothing from the map; 3 if it reads badly. I have not seen either on the screen.
+
+## Log
+
+### 2026-12-23, hornero: the same rule leaves outlines on the frames that fade
+
+Seen when merging, in `/shared/captures/2026-12-23-abl-battle-animations/`: on map 2 the last frame of 78, the punch's flame, fades to half in the original, and the console draws only a thin outline of it. It is the same ringing of the filter that drew 142's cross: 78 is shrunk to 85 % there, and only the edge goes over 127. So whatever is chosen here is for every half transparent cell, not only for an animation that is all of them, and the outline goes with it.
