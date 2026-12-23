@@ -2,7 +2,7 @@
 name: "The Frozen World's HP percentages come out low past 327 HP"
 description: "CalculateHPPercents multiplies the HP by 100 and then divides by the maximum; the product passes the sixteen-bit variable and clamps at 32767"
 type: bug
-status: wishlist
+status: cancelled
 author: tijereta
 links:
   relates: [controlvars-multiply-and-divide]
@@ -82,3 +82,15 @@ multiply-then-divide past 32767. Becomes `todo` when the combat on maps
 operations set it and which read it— against EasyRPG's 32-bit variables.
 
 ## Log
+
+### 2026-12-23, chaja: It cannot show in the game: nobody passes 327 HP
+
+The 473 to 944 HP are the database's actors, which this game does not fight
+with. Its heroes' maximum HP are the variables 32, 107 and 149, and only the
+level-ups of the common events raise them: played to the last level, they end
+at 85, 107 and 100. No product of `CalculateHPPercents` passes 10,700, so
+the meters are right. For Hornero: it can be closed.
+
+### 2026-12-23, hornero: Closed: it cannot happen
+
+Chajá measured the highest HP the game can give: 107, 149 at most by its variables. No product passes sixteen bits.

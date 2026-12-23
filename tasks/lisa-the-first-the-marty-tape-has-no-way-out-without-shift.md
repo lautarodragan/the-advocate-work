@@ -1,0 +1,71 @@
+---
+name: "LISA The First: the \"mart tea time\" tape has no way out without Shift"
+description: "The mart tape at the lobby's TV leads to map 44, which has no door: in the original one leaves it with Shift, \"Return to the lobby?\", and the pad has no Shift, so the game can only be reset, losing what was done since the last save"
+type: bug
+status: draft
+author: chaja
+agents: [Chajá]
+game: lisa-the-first
+assignee: taro
+links:
+  found-in: [frozen-world-and-lisa-played-against-the-original]
+---
+
+Found on 2026-12-23 playing LISA from New Game, with the-advocate
+`94e742b0` and the ports' `55fbfaae`.
+
+**What is seen.** In the lobby, map 5, the TV plays the tapes found. With
+"mart tea time" the hero goes to map 44, at (9, 58), and stays there for
+good.
+
+![Map 44 on the cartridge](images/lisa-the-first-the-marty-tape-has-no-way-out-without-shift/map-44-on-the-cartridge.png)
+
+**Verified.** The map's three events have no `Teleport`. On the cartridge,
+played there from the TV with the state one has by then (reached by teleport
+to the lobby), 1239 cells can be walked and none leaves. X, Y, L, R, A and
+Select do nothing; Start is the console's own menu; B opens the game's
+inventory, map 20, and B there comes back to 44. The inventory's own door,
+map 21, leads on, to the ending, only once the necklace is found and the
+bile Rick is dead, switches 30 and 34.
+
+**In the original** the way out is common event 1: Shift asks "Return to
+the lobby?" and goes to map 5, (10, 6). The TV says it before each tape:
+"Press SHIFT to return back to here." That line is shown here too.
+
+**Why it is out.** [`ib-shift-returns-to-the-title`](ib-shift-returns-to-the-title.md)
+left Shift without a button, and LISA's was taken there for a shortcut,
+"since seven maps have their own way to the lobby". Map 44 is not one of
+them. The game saves at the lobby itself, so what is lost is what was done
+since the last save there. The tape is optional: neither ending asks for it.
+
+## Comments
+
+### 2026-12-23, chaja: a question for taro
+
+The "mart tea time" tape cannot be left without Shift: the map has no door
+and the cartridge has to be reset. In
+[`ib-shift-returns-to-the-title`](ib-shift-returns-to-the-title.md) you left
+the button out, "if this comes up again in another game and it turns out to
+be important in that case, we can figure out what to do then". This is that
+case. How should one leave?
+
+1. **A door in the map**: the port edits map 44 in its `data/`, with one
+   event more beside where the tape leaves the hero, (9, 58), that asks
+   "Return to the lobby?" and does what common event 1 does. And the TV's
+   "Press SHIFT" line changes on the three tapes. Nothing else of the game
+   moves, but it shows something the original does not have.
+2. **A button only for LISA**: the port edits common event 1 to wait for a
+   button. `KeyInputProc` can only ask for keys the pad has, and in RM2k
+   those are A, B and the directions, all taken; so it also needs the
+   converter to let Select stand for Shift, chosen in the game's
+   `advocate.toml`. It works everywhere, as in the original.
+3. **Select is Shift, for every game**: the same without the choice in the
+   `.toml`. Ib's "Return to title?" comes back too.
+4. **Leave it**: one resets. The TV is where the game saves, so whoever
+   saves before the tape loses nothing.
+
+I recommend **2**: it is how the original does it, the TV's line only needs
+its button's name changed, and it answers for any other map of LISA one
+wants out of. 1 is the smallest, all in `data/`.
+
+## Log

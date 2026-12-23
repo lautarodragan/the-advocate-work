@@ -8,6 +8,7 @@ assignee: taro
 agents: [Cardón]
 links:
   found-in: [the-hub-s-graphicless-events-wander]
+  relates: [own-route-walkers-keep-their-slot-out-of-sight]
 ---
 
 Seen by Mulita on 2026-12-17, with the-advocate `25b0b3d9` (the runtime of
