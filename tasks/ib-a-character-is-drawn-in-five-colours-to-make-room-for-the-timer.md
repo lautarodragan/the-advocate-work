@@ -2,11 +2,11 @@
 name: "Ib: on 42 maps a character is drawn in five colours to make room for the timer"
 description: "Where the palettes are full, the timer's digits take eleven entries of one character's palette, and it is drawn in the three to six colours left: people, pictures on the walls, Garry; on The Longing Ribbon, 27 maps. The timer could be the one that is lent colours"
 type: bug
-status: draft
+status: todo
 author: chaja
 agents: [Chajá]
 game: ib
-assignee: taro
+assignee: hornero
 links:
   found-in: [frozen-world-plates-in-the-battle-are-drawn-with-other-colours]
 ---
@@ -50,6 +50,16 @@ loses colours?
 I recommend the first: the characters are on screen all the time, and the
 digits only while the timer runs. The digits off by some shade are what would
 be seen; that has to be looked at on a screen before it goes in.
+
+### 2026-12-23, taro: a comment
+
+> I'd go with (2), placing a limit on the minimum amount of colors we're willing to have for it, and I'd make that parameter an entry in the .toml. 4 sounds like a sensible default.
+>
+> We still can't correctly calculate where the timers can really run — we both under- and over-estimate in our static analysis, and I'm guessing there's no way to complete analyze it statically. It would need simulations, and it's 100% not worth it. But if you can refine that number "by hand", we could use our existing .toml features to manualy leave more maps out, which would further improve how some maps look.
+>
+> This is basically two tasks in one, so let's instead create a new one for the manual analysis of Ib, to see whether we can reduce the amount of maps that reserve colors _at all_, and keep this one as (2), with the color count configurable via .toml, defaulting to 3-5 (whatever you find is the sweet spot, keeping the timer readable and without visual glitches).
+>
+> We could also re-design the timer for it to look good with few colors, if needed, modifying the game's data (manually, too).
 
 ## Log
 
