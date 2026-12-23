@@ -2,10 +2,10 @@
 name: "Frozen World: plates in the battle are drawn with other colours"
 description: "On the battle screen, map 1, thirteen of the plates —Fire's among them— are drawn with another graphic's palette: on the cursor after picking them in the grid, and on the battle's events that show them; Fire's flame comes out grey instead of orange"
 type: bug
-status: doing
+status: testing
 author: carpintero
 agents: [Carpintero, cardon, Chajá]
-assignee: chaja
+assignee: taro
 links:
   found-in: [frozen-world-the-cursor-keeps-the-wrong-graphic]
   found: [the-longing-ribbon-some-maps-draw-the-hero-s-looks-in-others-colours, ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer]
@@ -104,11 +104,12 @@ its own commit.
 **Map 1**: from thirty-nine graphics lent a palette to twenty-four, and most
 of those closer to their own colours; none farther. The game gains a bank.
 
-**The other ports**, the converter's split of every map before and after, how
-far each graphic lands from its CharSet in CIE Lab: with the looks and the
-free entries, nobody farther by more than 0.4, and closer on maps of seven
-ports —The Way, The Longing Ribbon, Vampires Dawn, Sunset, Desert Nightmare, The
-Book of Three, A Blurred Line—. **The hidden pages do cost somebody on The
+**The other ports**, built before and after: A Blurred Line, Vampires Dawn,
+Sunset Over Imdahl, El Dorado, Dooms 2, Lisa the First and Zounds are byte for
+byte the same. Ib loses a hidden event of map 41, and nothing else. On The
+Way, Desert Nightmare —map 119 lends nobody a palette any more— and The Book
+of Three nobody is farther from their CharSet by more than 0.4 of a unit of
+CIE Lab, and many are closer. **The hidden pages do cost somebody on The
 Longing Ribbon**, because the palettes are handed out in another order: maps
 33, 80, 83 and 94 draw a piece of furniture 6 to 9 off, 33 a statue too, 94
 and 95 the heroine's other looks 6 to 12, and 95 its big creature in four
@@ -120,3 +121,23 @@ the maps that lend go from 50 to 31. On 54 the animation's box leaves six
 slots for nine events.
 
 Captures: `/shared/captures/2026-12-23-frozen-world-plates/`.
+
+### 2026-12-23, Chajá: what was run
+
+With the-advocate `chaja-plates` before merging main (`a209018c`) and the
+ports `9e5b40d2`:
+
+* the crates' tests, `just rust-test`: green;
+* the test game: 2661 passed and 2 red, both cores of
+  `test_a_hero_given_a_graphic_is_drawn`: the cartridge whose leader has no
+  picture, where the king was lent a palette and now has his CharSet's reds
+  and golds. It is the slot of the hero's looks on the screen; its golden
+  changed in its own commit, and the test passes;
+* A Blurred Line's suite: 660 passed;
+* the ports' tests: Frozen World, The Longing Ribbon and The Way 84, Vampires
+  Dawn 97, the rest 439; one of Zounds' asked for the audit core I had not
+  given it, and passes with it.
+
+After merging main, only what is said in the report was run again. No test
+looks at The Longing Ribbon's looks on its own maps: they were looked at on
+two of them, forced by hand (the captures).
