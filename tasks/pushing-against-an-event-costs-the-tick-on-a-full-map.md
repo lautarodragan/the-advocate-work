@@ -119,3 +119,22 @@ On today's build (the-advocate `94e742b0`, ports `55fbfaae`), with drops, debug 
 (30, 46) and (30, 40), standing and holding each direction, snes9x and bsnes take a frame a tick,
 one slow tick of 70 at most, the same as dry; after the scene, too. **So taro's lag is not reproduced on these two cores.** taro
 plays in Mesen: its core is being measured.
+
+### 2026-12-22, hornero: Measured on Mesen2's core too
+
+`tests/profiler.py`, the same build, 40 ticks a state, 45 drops where it says rain:
+
+    == 7:30:53: 10479 lines = 40.00 frames over 40 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.546, median 0.542, p90 0.576, max 0.580; over one frame: 0 of 39
+    == 7:30:53:w=1,1,45,52,18: 10479 lines = 40.00 frames over 40 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.669, median 0.668, p90 0.691, max 0.698; over one frame: 0 of 39
+    == 7:30:46:w=1,1,45,52,18: 10479 lines = 40.00 frames over 40 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.708, median 0.706, p90 0.733, max 0.752; over one frame: 0 of 39
+    == 7:30:46:holddown:w=1,1,45,52,18: 10479 lines = 40.00 frames over 40 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.747, median 0.821, p90 0.828, max 0.851; over one frame: 0 of 39
+    == 7:30:51:holdup:w=1,1,45,52,18: 10479 lines = 40.00 frames over 40 ticks = 1.000 frames/tick
+       work per tick (frames, without the wait and the pump): mean 0.816, median 0.813, p90 0.844, max 0.855; over one frame: 0 of 39
+
+The rain costs 0.12 of a frame a tick, 0.546 to 0.669 at (30, 53). Not measured on this core: the map
+after its scene, with the gates open, and walking left and right. What is left to know from taro is
+which build it was —the push's fix is in the one of 2026-12-22— and when the lag is felt.
