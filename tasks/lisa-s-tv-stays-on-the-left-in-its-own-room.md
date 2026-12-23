@@ -122,5 +122,5 @@ and ABL's suite (660 passed, 2 skipped). No golden changed.
 `lint` has 2,324 bytes of `FAR4` left with this in it.
 
 **To install when merging**: `advocate`. LISA's tracks are the ones it had.
-Saves of before load. Not heard: bsnes and the console play LISA's walk only
+This adds no RAM; saves of before were not tried. Not heard: bsnes and the console play LISA's walk only
 through the engine's tests; the walk is in snes9x.
