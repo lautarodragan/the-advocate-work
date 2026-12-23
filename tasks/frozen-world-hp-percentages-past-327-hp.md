@@ -82,3 +82,11 @@ multiply-then-divide past 32767. Becomes `todo` when the combat on maps
 operations set it and which read it— against EasyRPG's 32-bit variables.
 
 ## Log
+
+### 2026-12-23, chaja: It cannot show in the game: nobody passes 327 HP
+
+The 473 to 944 HP are the database's actors, which this game does not fight
+with. Its heroes' maximum HP are the variables 32, 107 and 149, and only the
+level-ups of the common events raise them: played to the last level, they end
+at 85, 107 and 100. No product of `CalculateHPPercents` passes 10,700, so
+the meters are right. For Hornero: it can be closed.
