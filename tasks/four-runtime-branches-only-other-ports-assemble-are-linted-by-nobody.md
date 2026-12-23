@@ -39,6 +39,8 @@ ports' root), and compare the four symbols in each `.sfc.dbg`
 (`name="paint_table"`…): only the ports define them, or give them a
 non-zero value.
 
+## Log
+
 ### 2026-12-01, Hornero: wishlist, by taro
 
 taro, the same day:
@@ -51,3 +53,12 @@ taro, the same day:
 So it waits, as part of the test game carrying every lossy optimisation
 the runtime has —see
 [`the-lossy-optimisations-offered-as-decisions`](the-lossy-optimisations-offered-as-decisions.md)—.
+
+### 2026-12-23, Carpintero: What is left of it, in a test
+
+Two of the four are the test game's now, painted maps and `ShowWindow`, and so is `WIDE_VARIABLES`. The sandstorm is
+still Zounds' alone. The list is no longer written here: `test-game/tests/test_every_branch_is_assembled.py` in
+the-advocate reads every conditional of the runtime and is red on a branch no cartridge assembles, and its `NOT_HERE`
+names the ones it lets by, with why: the sandstorm, A Blurred Line's shadow, and a dozen lines on the side of a game
+that has none of something. Found while doing
+[`the-runtime-s-code-banks-are-nearly-full`](the-runtime-s-code-banks-are-nearly-full.md).
