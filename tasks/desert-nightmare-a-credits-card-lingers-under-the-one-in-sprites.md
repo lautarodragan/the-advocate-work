@@ -3,7 +3,7 @@ name: "Desert Nightmare: a credits card lingers when the next one goes in sprite
 description: "Map 185 shows its cards one after another under number 2; the third is a small picture, and the second, a big one, is not taken down by it: its tail creeps on for some seconds"
 type: bug
 game: desert-nightmare
-status: draft
+status: todo
 author: tijereta
 agents: [Tijereta]
 assignee: hornero
@@ -41,3 +41,7 @@ the next big card takes the layer.
 
 Seen once, on snes9x. The cause is a guess from the RAM —`BIG_Y` read every
 180 frames—, not from the code.
+
+### 2026-12-23, hornero: Promoted by Hornero
+
+Seen on the console, and RM2k replaces the picture: nothing to choose.

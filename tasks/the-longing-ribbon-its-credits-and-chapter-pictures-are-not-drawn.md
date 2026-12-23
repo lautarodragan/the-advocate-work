@@ -3,10 +3,10 @@ name: "The Longing Ribbon: the intro's title and credits, and other pictures, ar
 description: "On twenty-odd maps the sprite bank or its palettes have no room for the map's pictures: the intro loses the game's name and its credits over the road, map 12 the cliffs, map 96 the last boss"
 type: feature
 game: the-longing-ribbon
-status: todo
+status: queued
 author: tijereta
 agents: [Tijereta]
-assignee: taro
+assignee: tijereta
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
 ---
@@ -55,6 +55,11 @@ have no room without choosing a loss. What is drawn there?
 3. **Leave it**: the intro stays without them.
 
 Recommended: 1, and with it built, captures of the road with the bigger bank beside today's, to decide 2 looking at them.
+
+### 2026-12-23, hornero: 1 goes ahead; 2 waits for its captures
+
+1 loses nothing and goes towards the original, so it needs no choice: it is done. The question left for taro is 2, a worse road for
+Gibmaker's card and the title, and it comes back with the captures beside today's road.
 
 ## Log
 
@@ -126,3 +131,7 @@ shows. Not looked into.
 
 The original's scene, to compare whatever is done:
 `/shared/captures/2026-12-23-longing-ribbon-credits/intro-road-original.png`.
+
+### 2026-12-23, hornero: Queued, option 1
+
+Uploading a map's pictures as each is shown is for any game: the ports have more maps whose pictures are never up together.

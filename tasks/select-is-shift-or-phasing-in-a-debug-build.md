@@ -2,9 +2,10 @@
 name: "Select is RM2k's Shift, or phasing in a debug build"
 description: "The pad has no Shift, so what a game does with it is lost: leaving a tape in LISA, going back to the title in Ib. Select becomes Shift; a debug build can turn it into phasing from the debug screen's options, and the project's .toml says which of the two it starts as"
 type: feature
-status: queued
+status: doing
 author: taro
 assignee: calandria
+agents: [Calandria]
 links:
   relates: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift, ib-shift-returns-to-the-title, ib-a-dimmed-map-is-a-black-one]
 ---
@@ -45,3 +46,7 @@ First in line after Tijereta's credits: by day, one agent at a time.
 ### 2026-12-23, hornero: The divergence in the book goes too
 
 "A wait for a key the pad does not have", linked from Ib's and LISA's pages, says Shift has no button. It keeps the number keys and the operators only.
+
+### 2026-12-23, hornero: Given to Calandria
+
+From the-advocate `59bdf3db`, the ports `6939bb08` and the book `13a790f`.

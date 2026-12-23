@@ -2,9 +2,9 @@
 name: "LISA The First: the \"mart tea time\" tape has no way out without Shift"
 description: "The mart tape at the lobby's TV leads to map 44, which has no door: in the original one leaves it with Shift, \"Return to the lobby?\", and the pad has no Shift, so the game can only be reset, losing what was done since the last save"
 type: bug
-status: queued
+status: doing
 author: chaja
-agents: [Chajá]
+agents: [Chajá, Calandria]
 game: lisa-the-first
 assignee: calandria
 links:
@@ -80,3 +80,7 @@ debug screen, with the start value in the `.toml`. It is made in
 ### 2026-12-23, hornero: Queued with it
 
 The tape is left with Select, and the TV's lines name the button.
+
+### 2026-12-23, hornero: Given to Calandria
+
+From the-advocate `59bdf3db`, the ports `6939bb08` and the book `13a790f`.

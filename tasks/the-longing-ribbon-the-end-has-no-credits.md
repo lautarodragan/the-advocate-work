@@ -158,3 +158,7 @@ also named, was not looked at on screen.
 
 **To see it**: map 44 at (31, 64), switch 246 on and the timer running,
 walk down and A through the scene; or play to the end.
+
+### 2026-12-23, hornero: Merged
+
+the-advocate `59bdf3db`, the ports `6939bb08`, the book `13a790f`: the same trees Tijereta ran every suite on. The commit `a10b0ee8` says Desert Nightmare's cards were in their layers before; nobody checked that, and the converter's old log says five of the six were left out.
