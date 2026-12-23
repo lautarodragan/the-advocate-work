@@ -2,11 +2,11 @@
 name: "LISA and Ib name the keyboard's Escape and Enter"
 description: "LISA's tapes say \"Press ESC for the inventory.\" and Ib's pamphlets \"Enter Key\" and \"Escape/X\", keys the console's pad does not have; beside them, SHIFT already names SELECT"
 type: improvement
-status: coded
-status-changed: 2026-12-23T18:17:58-03:00
+status: testing
+status-changed: 2026-12-23T20:11:40-03:00
 created: 2026-12-23T16:17:37-03:00
 author: calandria
-assignee: hornero
+assignee: taro
 agents: [Calandria, Hornero]
 links:
   found-in: [select-is-shift-or-phasing-in-a-debug-build]
@@ -55,3 +55,7 @@ taro's yes came by the chat and is done: the ports' `94774049`.
 ### 2026-12-23, hornero: Done
 
 Four texts, in the ports' `94774049`: "A - Talk, Check, Confirm" and "B - Check Inventory" in Ib, "Press B for the inventory." on LISA's three events. Read on the console in both games; their tests, 235, pass.
+
+### 2026-12-23, hornero: delivered
+
+In the builds to play: the-advocate 18f58258, the ports 711a1546.

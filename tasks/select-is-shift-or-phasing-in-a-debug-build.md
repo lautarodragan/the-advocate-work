@@ -2,11 +2,11 @@
 name: "Select is RM2k's Shift, or phasing in a debug build"
 description: "The pad has no Shift, so what a game does with it is lost: leaving a tape in LISA, going back to the title in Ib. Select becomes Shift; a debug build can turn it into phasing from the debug screen's options, and the project's .toml says which of the two it starts as"
 type: feature
-status: coded
-status-changed: 2026-12-23T17:43:40-03:00
+status: testing
+status-changed: 2026-12-23T20:11:40-03:00
 created: 2026-12-23T15:07:45-03:00
 author: taro
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 links:
   relates: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift, ib-shift-returns-to-the-title, ib-a-dimmed-map-is-a-black-one]
@@ -101,3 +101,11 @@ played; and a cartridge with phasing and without the debug screen, which no proj
 ### 2026-12-23, hornero: Merged
 
 the-advocate `3f7f4e5b`, the ports `d03ca5b0`, the book `058db99`: the trees Calandria handed back. The ports' whole boot runs again on them before the push.
+
+### 2026-12-23, hornero: delivered
+
+In the builds to play: the-advocate 18f58258, the ports 711a1546.
+
+### 2026-12-23, hornero: what the delivered builds start as
+
+What is delivered is the debug build of every game, so Select starts as phasing in all but Ib and LISA the First, whose `advocate.toml` says `shift`; the debug screen's settings change it.

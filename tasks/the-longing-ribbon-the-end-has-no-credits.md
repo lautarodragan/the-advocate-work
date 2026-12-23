@@ -3,12 +3,12 @@ name: "The Longing Ribbon: the credits after the end are black"
 description: "The last scene scrolls a picture of 320x939 up the screen for 56 seconds; the console keeps the music and shows nothing, and the build does not list it"
 type: bug
 game: the-longing-ribbon
-status: coded
-status-changed: 2026-12-23T17:43:41-03:00
+status: testing
+status-changed: 2026-12-23T20:11:40-03:00
 created: 2026-12-23T03:35:20-03:00
 author: tijereta
 agents: [Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [vampires-dawn-and-the-longing-ribbon-played-against-the-original]
   found: [desert-nightmare-a-credits-card-lingers-under-the-one-in-sprites]
@@ -164,3 +164,7 @@ walk down and A through the scene; or play to the end.
 ### 2026-12-23, hornero: Merged
 
 the-advocate `59bdf3db`, the ports `6939bb08`, the book `13a790f`: the same trees Tijereta ran every suite on. The commit `a10b0ee8` says Desert Nightmare's cards were in their layers before; nobody checked that, and the converter's old log says five of the six were left out.
+
+### 2026-12-23, hornero: delivered
+
+In the builds to play: the-advocate 18f58258, the ports 711a1546.
