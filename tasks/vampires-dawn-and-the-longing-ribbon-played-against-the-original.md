@@ -42,3 +42,32 @@ battles are fair, only that they start, end and lead on.
 * **Where it stopped**: five places, all fixed: 106, 36, 77, and two on 31 —the chest, and the
   way out over the dead bats, which has a case in the test game and none in the ports—. What is lost and seen: the credits
   after the end, `the-longing-ribbon-the-end-has-no-credits`.
+
+### 2026-12-23, Tijereta: The models walked, and no way into them in the game's data
+
+Entered by a jump to 54 (46, 23), the models go through whole by their own transfers: 54, 59, 61,
+55, 56, 58, 57, 62, 63, the chapter map 102 and the vault, 33. So the vault's entry is no longer by
+a jump.
+
+**What leads from 37 to 54 is not in the game's pages, as far as they were read**: the only
+transfer to 54 from outside the models is in the first page of map 20's event 13, whose second page
+has no condition either and so always wins, and what calls that event by number asks for page 2.
+Chapter 6 (`Actual Chapter` = 6) is set on map 63 alone, past the models. It would stop the original
+the same way; **read in the data, not seen in EasyRPG**.
+
+### 2026-12-23, Tijereta: Vampires Dawn: its hinges and its four ends
+
+On snes9x, with the tools of `tijereta-vampires`. **Hinges, not a walk**: each scene is entered by a
+teleport with its own switch on, and played by its own pages from there.
+
+* **Played**: the twelve chapters the black room (27) tells, each to its next map; Aysha's end, 140
+  to 27 to 94; the game's own menu; the book of 231, four ways; Asgar's floors —the eight pages of
+  event 12 of the room—; the last scenes after each last battle, 241, 244, 456 and 250, each
+  through 27 and the credits to 70; 247, 248, 249 and 250, and 457, 455 and 456, by themselves.
+* **Not walked**: everything between those —the world, the dungeons, the errands— and every battle,
+  the four last ones too: what was entered is the scene after them.
+* **Where it stopped**: three places, all fixed: 140, the book of 231 and the credits. And the
+  game's own menu did not open.
+* **By reading the build**: nothing else left out of it stops the story that was seen; an event of
+  the world map that goes to 402 or 403, which are not in the cartridge, stays out
+  (`vampires-dawn-maps-that-dont-fit-in-vram`).
