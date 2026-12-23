@@ -8,6 +8,7 @@ assignee: taro
 agents: [Calandria]
 links:
   relates: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift, ib-shift-returns-to-the-title, ib-a-dimmed-map-is-a-black-one]
+  found: [lisa-and-ib-name-the-keyboard-s-keys]
 ---
 
 taro's, 2026-12-23, about LISA's tape and any other task it answers:
