@@ -2,10 +2,10 @@
 name: "A face over a big picture gives back the map's colours, not the picture's"
 description: "With a picture that covers the screen up, a message box at the top or the middle with a face leaves the picture below it in wrong colours while it is open: the lines after the face put back fifteen entries of the map's palette"
 type: bug
-status: doing
+status: testing
 author: carpintero
 agents: [Carpintero, Hurón]
-assignee: huron
+assignee: taro
 links:
   found-in: [a-map-that-does-not-fit-vram-could-go-at-4-bits]
   relates: [a-map-that-does-not-fit-vram-could-go-at-4-bits]
@@ -42,3 +42,18 @@ Reproduced on an 8-bit map, against RM2k, with the place in the code: nothing to
 ### 2026-12-23, hornero: Taken by Hurón
 
 Seen on Ib's map 92, at the chest, while going through what its build leaves out.
+
+### 2026-12-23, Hurón: Fixed
+
+the-advocate, branch `huron-ib-left-out`, `a0a58534`: with a big picture up, the fifteen colours given back are the
+picture's, as it is on screen.
+
+**A box at the bottom does not hide it**, against what the body says: what the last lines put back is what the next frame
+starts with, so the picture above the box is the wrong one, as in Ib's toy box, map 92. The two cases are both, `face-over-a-big-picture-top` and `-bottom`, in the test game, on both cores: four
+failures with the old runtime, none with the new.
+
+### 2026-12-23, hornero: In main
+
+the-advocate `4c2b6398`, ports `4ab30121`, with the rest of the night's branches. Run on the merged tree: the
+test game, 2633; ABL's suite, 660; just test, rust-test and lint; and the ports' boot, 599 of 601, whose two reds, one
+chapter of Ib's walk on both cores, were fixed and all of Ib's 200 run again.

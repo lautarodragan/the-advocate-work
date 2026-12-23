@@ -7,6 +7,7 @@ author: hornero
 agents: [Hornero]
 links:
   found-in: [vampires-dawn-asgar-is-not-drawn]
+  relates: [ib-mary-changes-colours-in-her-bad-ending]
 ---
 
 The cost of [`vampires-dawn-asgar-is-not-drawn`](vampires-dawn-asgar-is-not-drawn.md),

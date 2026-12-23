@@ -64,3 +64,9 @@ name takes the dry load off The Longing Ribbon's known issues.
 
 What no test covers: The Longing Ribbon's own map saved under its rain, and that RPG_RT itself, played, brings the
 weather back, which is read in liblcf. A weather forced off with a sandstorm underneath neither.
+
+### 2026-12-23, hornero: In main
+
+the-advocate `4c2b6398`, ports `4ab30121`, with the rest of the night's branches. Run on the merged tree: the
+test game, 2633; ABL's suite, 660; just test, rust-test and lint; and the ports' boot, 599 of 601, whose two reds, one
+chapter of Ib's walk on both cores, were fixed and all of Ib's 200 run again.
