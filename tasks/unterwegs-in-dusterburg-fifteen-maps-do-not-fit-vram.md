@@ -86,3 +86,9 @@ events (the-advocate `9bafca6d`). **Five fit now, at 4 bits: 2, 4, 122, 99 and 2
 What the last six ask for is sprites. 17, the one the intro loops without, is still out. The maps
 that turn out not to fit are slow to say so: 178 took 25 minutes on a busy machine, converted both
 ways, and 99, which fits, 13; the cache keeps the answer.
+
+### 2026-12-22, hornero: What it waits for: the batch
+
+Nothing technical holds it. It waits for taro to say the batch starts, in chat, 2026-12-22:
+
+> No arranquemos nada aún. Quiero juntar pruebas y cositas, y luego podemos arrancar todo junto.

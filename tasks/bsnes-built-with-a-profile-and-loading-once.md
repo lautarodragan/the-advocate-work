@@ -60,3 +60,9 @@ Recommendation: 1. It is the larger part, and no line of the emulator changes.
 taro, 2026-12-21: "dale". The profile, no patch. Waits for the suites running now: a core changed under them, or timed beside them, says nothing.
 
 ## Log
+
+### 2026-12-22, hornero: What it waits for: the batch
+
+Nothing technical holds it. It waits for taro to say the batch starts, in chat, 2026-12-22:
+
+> No arranquemos nada aún. Quiero juntar pruebas y cositas, y luego podemos arrancar todo junto.

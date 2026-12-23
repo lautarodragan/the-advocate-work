@@ -62,3 +62,11 @@ taro, in chat, 2026-12-21:
 
 So 3, by an edit of the port's `data/`: the nights' and the fogs' `ShowPicture`, `MovePicture` and
 `ErasePicture` go, map by map, and the scenes keep theirs. Queued with the port's other stops.
+
+## Log
+
+### 2026-12-22, hornero: What it waits for: the batch
+
+Nothing technical holds it. It waits for taro to say the batch starts, in chat, 2026-12-22:
+
+> No arranquemos nada aún. Quiero juntar pruebas y cositas, y luego podemos arrancar todo junto.
