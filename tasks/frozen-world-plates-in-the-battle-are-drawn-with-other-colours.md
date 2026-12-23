@@ -74,3 +74,49 @@ own, only where nobody of the map pays. It is not this game's alone: The
 Longing Ribbon lent the girl's nightgown and her other shapes on some forty
 maps, and The Way the hero's poses. Branch `chaja-plates` in the-advocate, the
 ports and the book.
+
+### 2026-12-23, Chajá: every plate in its colours, and what it does to the rest
+
+![Each plate in EasyRPG, before and after](images/frozen-world-plates-in-the-battle-are-drawn-with-other-colours/the-cursor-s-plates.png)
+
+Four changes, in the-advocate's `chaja-plates`:
+
+* **A page RM2k can never show looks like the page that hides it**
+  (`looks_of`, in `rm2k/rules`): no row, slot, palette or pose bank for it.
+  Two of the thirteen ports have such pages by the dozen, this game and The
+  Longing Ribbon.
+* **The hero's looks, where no leader's slot is free for them, go beside a
+  leader that leaves room, or share a slot of their own** (`Looks` in Wally's
+  split), if nobody of the map is drawn farther from its colours by more than
+  is not seen, nobody is left out and no palette more is taken.
+* **The entries the palettes leave free go to the colours the lent ones miss
+  most** (`fill`), where no timer, rain, sand, picture or gold window may want
+  them.
+* **A leader that shares a palette with another uploads the two's colours**;
+  no port has such a pair today.
+
+Shown red first: the four tests of the split and of the events, and
+`test_the_battle_shows_every_plate_in_its_colours` in the ports, thirteen
+plates of thirteen wrong by 133 to 256 of 256 pixels. Now all are their
+CharSet's, pixel for pixel. The golden of the Fight plate changed with it, in
+its own commit.
+
+**Map 1**: from thirty-nine graphics lent a palette to twenty-four, and most
+of those closer to their own colours; none farther. The game gains a bank.
+
+**The other ports**, the converter's split of every map before and after, how
+far each graphic lands from its CharSet in CIE Lab: with the looks and the
+free entries, nobody farther by more than 0.4, and closer on maps of seven
+ports —The Way, The Longing Ribbon, Vampires Dawn, Sunset, Desert Nightmare, The
+Book of Three, A Blurred Line—. **The hidden pages do cost somebody on The
+Longing Ribbon**, because the palettes are handed out in another order: maps
+33, 80, 83 and 94 draw a piece of furniture 6 to 9 off, 33 a statue too, 94
+and 95 the heroine's other looks 6 to 12, and 95 its big creature in four
+colours, 16 off, which is the timer's doing and has its draft. Over the whole
+game, by one unit or more, ninety-four graphics land closer and those fifteen
+farther. In
+exchange 54, 59, 65, 76, 86, 96 and 97 get back their battle animations, and
+the maps that lend go from 50 to 31. On 54 the animation's box leaves six
+slots for nine events.
+
+Captures: `/shared/captures/2026-12-23-frozen-world-plates/`.
