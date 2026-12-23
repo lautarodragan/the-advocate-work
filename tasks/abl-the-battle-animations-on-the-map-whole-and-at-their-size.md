@@ -3,11 +3,11 @@ name: "ABL: the battle animations on the map, all of them and at their size"
 description: "Every battle animation A Blurred Line shows on a map is shrunk to a 64x64 box, down to 11 % for the biggest, and on five maps some are not drawn at all; its cinematic scenes should show every one, at RM2k's size"
 type: feature
 game: abl
-status: doing
-status-changed: 2026-12-23T16:34:16-03:00
+status: testing
+status-changed: 2026-12-23T19:16:27-03:00
 created: 2026-12-23T15:43:56-03:00
 author: taro
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 links:
   relates: [battle-animations-keep-their-most-used-colours, battle-animations]
@@ -222,3 +222,7 @@ Before, every one was shrunk into 64x64: 78 at 36 %, 62 at 17 %, 79 and 82 at 12
 **Left, as drafts**: [`abl-the-opening-s-maps-have-one-row-for-the-battle-animations`](abl-the-opening-s-maps-have-one-row-for-the-battle-animations.md) —maps 2, 3 and 105 are not at 100 %, and map 157's four are not drawn—; [`a-battle-animation-s-drawing-of-three-rows-shows-late`](a-battle-animation-s-drawing-of-three-rows-shows-late.md), with a question for taro; and 142's. The plan's lent palette and its BG2 band are not built.
 
 **A video with sound was not made**: the walkthrough's plays, which `just video` records, do not reach these scenes in a clip. The captures' folder has three silent clips of the frames with an animation on.
+
+### 2026-12-23, Carpintero: The whole boot, green
+
+The ports' `just boot`, run whole on the branches' heads (the-advocate 18f58258, ports 89668341) with the branch's tools: 646 passed, none failed. When merging, `just install advocate` from the-advocate: the change reaches the pipeline and the runtime, not Goombario nor fxpak.
