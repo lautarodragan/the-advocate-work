@@ -2,9 +2,9 @@
 name: "Ib, played from start to end"
 description: "The cartridge played through as a player does, chapter by chapter to its endings, to find where it gets stuck or shows something that keeps one from going on"
 type: test
-status: doing
+status: testing
 author: taro
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 game: ib
 links:
@@ -65,3 +65,13 @@ it (74); the museum's other wing (6, 7), and maps 80, 100 and 103.
 `test_ib_second_round.py`, `test_ib_side_rooms.py` and
 `test_ib_save_and_game_over.py`, in the ports: a chapter a test, each from
 the state the one before leaves, on both cores.
+
+### 2026-12-23, Mulita: to testing
+
+Run with the branch's tools, one at a time, all green: the-advocate's
+`just test`, `just test-game` and `just lint`; ABL's `just tests`; and the
+ports' `just boot`, which builds every game and includes all of Ib's walk.
+
+**Branches**, all `mulita-ib-played` and with `main` merged: the-advocate
+(`1e0f7297`), the ports (`566101ea`) and the book (`1b43c73`).
+**When merging, `just install advocate`**: the fix is in `runtime/`.
