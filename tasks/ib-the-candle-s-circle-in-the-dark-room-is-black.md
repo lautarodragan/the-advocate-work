@@ -2,10 +2,11 @@
 name: "Ib: the candle's circle in the dark room is black"
 description: "In the pitch-black room of the second round (map 122) RM2k shows a full-screen black picture at 5 % with a hole in it, the lit circle around the player; on the console the picture hides the map and the whole screen is black, the player included"
 type: bug
-status: draft
+status: doing
 author: mulita
-agents: [Mulita]
+agents: [Mulita, Cardón]
 game: ib
+assignee: cardon
 links:
   found-in: [ib-played-from-start-to-end]
   relates: [ib-what-the-build-leaves-out, desert-nightmare-light-masks-placed-by-an-anchor]
@@ -43,3 +44,8 @@ The 5 % that is seen outside would be lost, or be the colour math's. It
 would hold for any full-screen picture of a single colour with one hole.
 
 ## Log
+
+### 2026-12-23, hornero: Promoted, and taken by Cardón
+
+promoted by Hornero: seen beside EasyRPG, and Ib's second round is played blind there. taro asked for Ib to be
+completely playable. What the 5 % outside the circle becomes is said, not chosen, if it cannot be kept.
