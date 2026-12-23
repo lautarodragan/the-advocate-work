@@ -2,10 +2,10 @@
 name: "The runtime's code banks are nearly full"
 description: "On the test game's `lint`, which turns every feature on, FAR2, FAR3 and FAR4 have a few hundred bytes left each and far RAM a few dozen: two branches that link alone may not link together"
 type: chore
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Carpintero]
-assignee: carpintero
+assignee: taro
 ---
 
 On the night of 2026-12-22 five branches that linked, each on its own, did not together: `FAR4` went 143 bytes past
@@ -93,7 +93,7 @@ What is left after, where it was tightest; the ports' are the debug builds:
 | Desert Nightmare | 1586 → 5038 | 2395 → 5301 | 6549 → 3643 | 2621 → 2926 |
 
 **What is tightest now** is bank 0 on the test game's `release` and `lint`, some 500 bytes, and on Vampires Dawn, 831;
-the BSS, some 100 bytes everywhere; and `FAR2` in A Blurred Line, 856, which has several kilobytes in `FAR3` and
+the BSS, some 100 bytes everywhere; and `FAR2` in A Blurred Line, 850, which has several kilobytes in `FAR3` and
 `FAR4`.
 
 #### A sixth code bank
@@ -103,3 +103,21 @@ Not asked of taro: there is no need for one now. What it would take, for when th
 Line, The Longing Ribbon and Vampires Dawn have no whole bank free. The converter sends what does not fit in the ROM
 to the `.msu`, so in those 32 KB more would go there and load slower. That is read off the builds' `space.json` and
 logs, and not tried.
+
+### 2026-12-23, Carpintero: Verified, and handed back
+
+On the-advocate `carpintero-banks`, over `249556c3`; the ports without changes, at `08d83f38`.
+
+* `just lint-runtime`, green on the seventeen cartridges; and Goombario by hand on Zounds', Ib's, Vampires Dawn's and
+  Desert Nightmare's debug, which are the side with no custom menu: no finding.
+* `just test-game` with FluidR3: 2665 passed, 8 skipped, 1 xfailed, on the first five commits. The sixth, the custom
+  menus, leaves `release`, `lint`, `lint-debug` and `study` byte for byte as they were, with `advocate compare`.
+* The ports' `just boot`, 641 passed, and A Blurred Line's `just tests`, 660 passed and 2 skipped, on the six. No
+  golden changed.
+* `just test`, 41 passed. No crate was touched, so their tests were not run.
+
+**What no test executes**: `ChangeMonsterCondition` from a common event run on the map, which `ba_st_change` now
+ignores. And the clean builds of the ports were not built: the same code with less in it.
+
+To install when merging: `just install advocate`. No crate changes, but the runtime is read from the checkout. The
+book's `carpintero-banks` has the page of the tools.
