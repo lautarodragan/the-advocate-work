@@ -2,11 +2,11 @@
 name: "A panorama is black beside a message's own frame"
 description: "On a map whose panorama is BG2 —mode 3—, the lines of a message framed by the game's pictures lose the panorama across the whole screen, not only under the frame: Ib's crayon maps go black around the portrait"
 type: bug
-status: doing
+status: testing
 author: mulita
 agents: [Mulita, Calandria]
 game: ib
-assignee: calandria
+assignee: taro
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
   relates: [a-panorama-is-black-behind-a-message-without-its-background]
@@ -39,3 +39,26 @@ would take the window's cells beside the frame to carry the panorama's, as
 Against what RM2k shows, and seen on five maps. First it is measured whether the window's cells beside the
 frame can carry the panorama's, as `message_layer.s` does with the layer above; if it costs something to be
 chosen, it goes back to taro.
+
+### 2026-12-23, Calandria: the panorama goes on beside the frame
+
+The window's cells beside the frame carry the panorama's own entries: both
+tilemaps are BG2's and name the same tiles, so it costs no VRAM, no tile and
+no colour. Two vblanks read them while the box's lines go up blanked, a third
+writes them, and the box opens on the frame it did, on Ib's map 90 and on the
+test game's easel, in snes9x and in bsnes with the vblank probe.
+`runtime/message_beside.s`, in the-advocate.
+
+![Map 90, before and after](images/a-panorama-is-black-beside-a-message-s-own-frame/ib-map-90-before-and-after.png)
+
+**What it cannot carry stays black**: a panorama that scrolls on its own or
+stops between two cells —in Ib, some places of the doll room, 107—, a veil, a
+big picture up, a box over an inn's gold; and the pixels of a cell the frame
+covers in part, three columns at the right of Ib's frame and two lines over it
+beside a face. While the camera moves under an open box the cells stand still,
+and follow when it stops.
+
+Seen on 88, 90, 92 and 94, and 90 beside the original in EasyRPG. On 134 the
+boxes looked at were the System's window, the whole width: not one of its frames.
+**When merging, install `advocate`.** Captures, before, after and difference:
+`captures/2026-12-23-panorama-behind-messages/`.

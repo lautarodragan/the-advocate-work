@@ -33,3 +33,15 @@ without the message.
 ### 2026-12-22, hornero: promoted by Hornero
 
 Reproduced on both cores and against RM2k: a message nobody can read, and a page that waits for a key. The cause is what there is to find. Look first at whether any port shows a message over a big picture on a map with a panorama.
+
+### 2026-12-23, Calandria: not reproduced on today's tools
+
+With the-advocate at `94e742b0`, on snes9x, the lookout and the haze with
+`Sunrise` opaque —`ShowPicture`'s transparent colour off— at 60 % and the box
+typed at once and a second after: the window is drawn, over the picture, on
+both maps, and on a third with the same layout, the easel. The capture above
+has the sun black, which is the picture with its transparent colour on; with it
+on, on these tools, it is no big picture any more (`BIG_FLAGS` 0), the map is
+seen, and **the picture is not on the screen while the box is up**, at 60 % and
+at 140 %. Whether that is the band giving its place to the window was not
+looked into. What changed since `ef3e4466` was not bisected.
