@@ -2,9 +2,10 @@
 name: "A face over a big picture gives back the map's colours, not the picture's"
 description: "With a picture that covers the screen up, a message box at the top or the middle with a face leaves the picture below it in wrong colours while it is open: the lines after the face put back fifteen entries of the map's palette"
 type: bug
-status: todo
+status: doing
 author: carpintero
-agents: [Carpintero]
+agents: [Carpintero, Hurón]
+assignee: huron
 links:
   found-in: [a-map-that-does-not-fit-vram-could-go-at-4-bits]
   relates: [a-map-that-does-not-fit-vram-could-go-at-4-bits]
@@ -37,3 +38,7 @@ picture changes or fades with the box open.
 ### 2026-12-22, hornero: promoted by Hornero
 
 Reproduced on an 8-bit map, against RM2k, with the place in the code: nothing to choose.
+
+### 2026-12-23, hornero: Taken by Hurón
+
+Seen on Ib's map 92, at the chest, while going through what its build leaves out.
