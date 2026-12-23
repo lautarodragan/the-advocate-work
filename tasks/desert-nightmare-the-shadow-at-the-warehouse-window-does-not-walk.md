@@ -3,7 +3,7 @@ name: "Desert Nightmare: the shadow at the warehouse's window does not walk"
 description: "On map 21 a person's shadow should walk past the window, behind the wall; on the console it shows over the wall, jumps to the middle of the window, and stays there until the scene ends"
 type: bug
 game: desert-nightmare
-status: testing
+status: done
 assignee: taro
 author: taro
 agents: [Hornero, Tijereta]
@@ -184,3 +184,9 @@ the-advocate `331d05ac`, ports `c11f4fda`, with the whole verification
 green on the merged tree: boot 311, A Blurred Line 660, the test game 2,190. All
 thirteen ROMs change, since the move is in the runtime they share. It goes in
 the delivery of today.
+
+### 2026-12-22, hornero: Played by taro, and closed
+
+taro, in chat, naming this task among five:
+
+> Acabo de probar un poco de DN. Creo que podemos cerrar todas estas

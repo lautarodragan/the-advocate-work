@@ -2,7 +2,7 @@
 name: "A call counts as erasing a still event"
 description: "posed_events keeps as an object every still event drawn past its cell whose pages call a common event, as if the call could erase it; in Desert Nightmare the pages call the message box and no common event erases: 194 events on 25 maps"
 type: feature
-status: testing
+status: done
 assignee: taro
 author: cardon
 game: desert-nightmare
@@ -122,3 +122,11 @@ installed in `.local-tools`:
 Not covered by any suite: a still event freed by this change and drawn
 past its cell, since no port built today has one. Desert Nightmare with
 `baked_events = true` would, and does not link.
+
+### 2026-12-22, hornero: Closed by taro
+
+taro, in chat:
+
+> no sé cómo probarla, pero imagino que podemos cerrarla, también.
+
+There is nothing to play: every port's cartridge came out the same with it. Its unit test in `posed.rs` was seen red with the old rule.

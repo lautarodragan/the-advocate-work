@@ -2,7 +2,7 @@
 name: "Desert Nightmare: the warehouse's silhouette comes down beside the skylight"
 description: "On map 28 the silhouette before the monster's battle is drawn since 2026-12-05, but some twenty pixels left of and above the skylight RPG_RT puts it on: the console scales a screen picture four fifths across, and on a map of one screen RM2k's screen is the map"
 type: bug
-status: testing
+status: done
 assignee: taro
 agents: [Aguará]
 author: aguara
@@ -160,3 +160,9 @@ delivered builds show the same scene, so nothing is delivered again. taro, in ch
 > Ambas solucionan el problema. Podemos pasarlo al .toml más tarde, así tenemos algo que prueba ese sistema
 
 So it moves to the `.toml` with the pending decisions, as their first case.
+
+### 2026-12-22, hornero: Played by taro, and closed
+
+taro, in chat, naming this task among five:
+
+> Acabo de probar un poco de DN. Creo que podemos cerrar todas estas

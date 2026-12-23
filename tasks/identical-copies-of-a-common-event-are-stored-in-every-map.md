@@ -2,7 +2,7 @@
 name: "Identical copies of a common event are stored in every map"
 description: "A copied automatic common event is the same bytecode in every map it goes into, and each map carries its own: Desert Nightmare's common 14 is 7,317 bytes, one copy in each of 181 maps, and copied with 12 it pushes every map past what decompresses into WRAM"
 type: feature
-status: testing
+status: done
 author: carpintero
 game: desert-nightmare
 agents: [Carpintero, Tijereta]
@@ -128,3 +128,9 @@ and 3 maps, are still run by no test.
 ### 2026-12-18, hornero: Delivered
 
 In `/shared/builds/` since 2026-12-18, the thirteen games, the-advocate `b0341441` and the ports `b86b2001`; every ROM and `.msu` compared with the build byte for byte.
+
+### 2026-12-22, hornero: Played by taro, and closed
+
+taro, in chat, naming this task among five:
+
+> Acabo de probar un poco de DN. Creo que podemos cerrar todas estas

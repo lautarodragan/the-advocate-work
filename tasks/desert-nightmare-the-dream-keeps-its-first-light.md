@@ -2,7 +2,7 @@
 name: "Desert Nightmare: the dream keeps its first light"
 description: "On map 34 the original changes the picture under number 1 twice as it changes the background: a light comes in under the door, and then the open door lights the room. The console has only the first picture drawn into the map: the door opens, with the figure in it, and the room stays dark"
 type: bug
-status: testing
+status: done
 author: aguara
 agents: [Aguará]
 game: desert-nightmare
@@ -129,3 +129,9 @@ the-advocate (`bbd4aac5`), the ports (`bc251b05`) and the docs.
 ### 2026-12-18, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate 14eb605b, ports 61d4d20e, docs 06664a2. Cardón's and Aguará's branches changed the same lines and were joined by Hornero, with a test of the two together. Run whole on the joined tree: just lint, every game's build with its tracks, the ports' just boot (298 passed), ABL's suite (660 passed) and just test-game. Delivered on 2026-12-18.
+
+### 2026-12-22, hornero: Played by taro, and closed
+
+taro, in chat, naming this task among five:
+
+> Acabo de probar un poco de DN. Creo que podemos cerrar todas estas

@@ -3,7 +3,7 @@ name: "Desert Nightmare: two of the intro's titles cover the road with black"
 description: "On map 9, \"Nova Productions\" and \"a game by\" show over a black screen, where the other three titles show over the road: they pass the sixteen objects a picture that draws little may take, so they go as big pictures, which hide the map"
 type: bug
 game: desert-nightmare
-status: testing
+status: done
 assignee: taro
 author: taro
 agents: [Hornero, Calandria]
@@ -144,3 +144,9 @@ the-advocate `d9ce0f58`, ports `a064de12`, with the whole verification
 green on the merged tree: of the thirteen builds only Desert Nightmare and
 Zounds change; boot 310, A Blurred Line 660, the test game 2,182. Not in the
 builds of `/shared/builds/` yet.
+
+### 2026-12-22, hornero: Played by taro, and closed
+
+taro, in chat, naming this task among five:
+
+> Acabo de probar un poco de DN. Creo que podemos cerrar todas estas
