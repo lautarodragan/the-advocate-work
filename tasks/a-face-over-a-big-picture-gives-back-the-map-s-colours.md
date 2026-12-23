@@ -48,6 +48,6 @@ Seen on Ib's map 92, at the chest, while going through what its build leaves out
 the-advocate, branch `huron-ib-left-out`, `a0a58534`: with a big picture up, the fifteen colours given back are the
 picture's, as it is on screen.
 
-**A box at the bottom does not hide it**, as the body says: what the last lines put back is what the next frame
+**A box at the bottom does not hide it**, against what the body says: what the last lines put back is what the next frame
 starts with, so the picture above the box is the wrong one, as in Ib's toy box, map 92. The two cases are both, `face-over-a-big-picture-top` and `-bottom`, in the test game, on both cores: four
 failures with the old runtime, none with the new.
