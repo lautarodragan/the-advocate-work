@@ -9,7 +9,7 @@ game: ib
 assignee: taro
 links:
   found-in: [ib-played-from-start-to-end]
-  relates: [ib-what-the-build-leaves-out, desert-nightmare-light-masks-placed-by-an-anchor]
+  relates: [ib-what-the-build-leaves-out, desert-nightmare-light-masks-placed-by-an-anchor, ib-a-dimmed-map-is-a-black-one]
 ---
 
 Seen by Mulita on 2026-12-23, playing the second round, on the ports

@@ -4,8 +4,9 @@ description: "Common events 24 and 27 to 29, Mary's lines while she explores, sh
 type: bug
 status: todo
 author: mulita
-agents: [Mulita]
+agents: [Mulita, Hurón]
 game: ib
+assignee: taro
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
   relates: [ib-what-the-build-leaves-out]
@@ -26,9 +27,45 @@ Two ways out, not tried: a face in every map, which shows the speaker always
 and gives up the picture where it did fit; or the common event compiled twice
 and the map saying which, which is the runtime's.
 
+## Comments
+
+### 2026-12-23, Hurón: a question for taro
+
+Mary's lines while she explores the gallery alone show no portrait on the console, on any of the seven maps
+where she can say them. How should she get it?
+
+1. **A face on every map**: the common events' portraits become the message's face, as the maps' that do not
+   fit already are. In Ib nothing is lost: the picture fits on none of the seven, so there is no map where
+   the face would replace it. The converter alone, small.
+2. **Compiled twice**: the picture where it fits and the face where it does not. In Ib it would look the
+   same as 1, and costs an opcode and room in the runtime.
+3. **Leave it**: her lines go on without a portrait.
+
+I recommend 1. A game where they do fit on some maps could ask for 2 when there is one.
+
 ## Log
 
 ### 2026-12-22, hornero: promoted by Hornero: first on which maps it shows
 
 Which maps those four events can speak on, and on which the picture is not drawn, comes first and is only
 measuring. If they are none, it closes; if some, which of the two ways out is taro's.
+
+### 2026-12-23, Hurón: On none of the maps where they speak does the portrait show
+
+Measured with the-advocate `94e742b0` and the ports' `55fbfaae`.
+
+**Where they can speak: maps 1, 4, 5, 6, 7, 8 and 9**, the gallery. Common event 23 starts them, and it runs
+with switch 532, "Lights out", which only map 1's event 4 turns on, when Mary walks out of the gallery alone
+after the ending where she takes Ib's place. The seven are closed: their only other doors ask for a switch
+or a variable of another part of the game —map 5's to map 10, map 7's to map 56—. Common event 24, the last
+to speak, turns 532 off.
+
+**On none of the seven does the picture fit.** The set of common event 24 fits on none of the cartridge's
+146 maps; those of 27 and 29 on 58 and that of 28 on 46, none of them these: the gallery's maps have their
+eight sprite palettes taken, and 1 and 9 no tiles either.
+
+Seen on the console on maps 5, 6, 7 and 9, beside the original in EasyRPG: the frame, the line, and
+nothing where Mary's portrait goes. The first of her lines is `.....?`, and the last one is said in the dark,
+so nothing says who speaks. It loses a part of the story and stops nobody.
+
+![Common event 27 on map 5: the console and the original](images/ib-the-portraits-common-events-show-are-pictures-that-may-not-fit/mary-line-1.png)
