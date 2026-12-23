@@ -9,6 +9,7 @@ game: ib
 assignee: hornero
 links:
   found-in: [ib-what-it-takes-to-port]
+  relates: [select-is-shift-or-phasing-in-a-debug-build]
 ---
 
 Seen by Cardón on 2026-12-15, measuring Ib for

@@ -2,13 +2,14 @@
 name: "LISA The First: the \"mart tea time\" tape has no way out without Shift"
 description: "The mart tape at the lobby's TV leads to map 44, which has no door: in the original one leaves it with Shift, \"Return to the lobby?\", and the pad has no Shift, so the game can only be reset, losing what was done since the last save"
 type: bug
-status: draft
+status: queued
 author: chaja
 agents: [Chajá]
 game: lisa-the-first
-assignee: taro
+assignee: calandria
 links:
   found-in: [frozen-world-and-lisa-played-against-the-original]
+  relates: [select-is-shift-or-phasing-in-a-debug-build]
 ---
 
 Found on 2026-12-23 playing LISA from New Game, with the-advocate
@@ -68,4 +69,14 @@ I recommend **2**: it is how the original does it, the TV's line only needs
 its button's name changed, and it answers for any other map of LISA one
 wants out of. 1 is the smallest, all in `data/`.
 
+### 2026-12-23, hornero: Select is Shift
+
+taro's, 2026-12-23, in the chat: Select is Shift in every game, and in a debug build it can be phasing instead, chosen in the
+debug screen, with the start value in the `.toml`. It is made in
+[`select-is-shift-or-phasing-in-a-debug-build`](select-is-shift-or-phasing-in-a-debug-build.md), and this tape is its first case.
+
 ## Log
+
+### 2026-12-23, hornero: Queued with it
+
+The tape is left with Select, and the TV's lines name the button.
