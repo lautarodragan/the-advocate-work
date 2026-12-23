@@ -346,7 +346,10 @@ and one more `includeIf`.
 builds, the captures and the audio for taro go (see "Sub-agents"). It
 shares that disk with `~`. Until then it was taro's NAS, which keeps what
 there was. The container has a limit of 48 GB of memory, without swap,
-and of 8192 threads.
+and of 8192 threads. **When several agents work at once, Hornero launches
+`timeout 24h .claude/hooks/watch-memory.py`** with `run_in_background`: it
+marks what Claude launches as the first thing the kernel kills, and exits,
+which wakes Hornero, past 36 GB; its header says how.
 
 **The tools are consumed from the PATH**: `just install`, from
 `~/the-advocate`, installs them into `/usr/local/bin`. **The runtime is
