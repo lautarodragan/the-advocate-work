@@ -7,6 +7,8 @@ author: taro
 assignee: chaja
 agents: [Chajá]
 game: [frozen-world, lisa-the-first]
+links:
+  found: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift]
 ---
 
 taro thinks The Frozen World may be complete already. What is asked: say whether it is, and LISA the First too,
