@@ -1,0 +1,41 @@
+---
+name: "Ib: a door's password is told by three colours, and one is drawn"
+description: "Map 21's locked door asks X x X + X, each X of the colour of the painting that holds its number; the console's message has one colour of its own, so two of the three are white and the order has to be guessed"
+type: bug
+status: draft
+author: huron
+assignee: taro
+game: ib
+links:
+  found-in: [ib-what-the-build-leaves-out]
+  relates: [message-colours-and-speed]
+---
+
+Map 21's yellow door, event 20: `"\c[18]X\c[0] x \c[11]X\c[0] + \c[1]X\c[0] = ?"` and three digits. The colours say
+which number goes where; two of the three give 166, what opens it, or 81. A message box on the console has
+one ink of its own, and any other takes the nearest of the window's colours, here white.
+
+![The console and the original](images/ib-a-door-s-password-is-told-by-three-colours/door.png)
+
+Until 2026-12-23 the three were white —an `InputNumber`'s message drew no colour at all—; since
+the-advocate's `huron-ib-left-out` the first one is green, which leaves two ways to try. A wrong answer costs
+nothing, so it stops nobody.
+
+Map 139's sentence, event 5, has two: `XXX Crows and Five XXX`, the first word in one colour and the last in
+another, and only one of them is seen. No other box of Ib asks for more than one.
+
+## Comments
+
+### 2026-12-23, Hurón: a question for taro
+
+1. **The colour's name in the door's text**, in Ib's `data/`: `"X (green) x X (red) + X (blue) = ?"`, or as you
+   word it. Nothing in the tools; the puzzle asks the same.
+2. **Several inks in a box**: the converter gives a box as many inks as it asks for, taking them from the
+   window frame's shades. Every game gets it, and the frame of those boxes loses shades. Not measured.
+3. **Leave it**: the first X is green and there are two orders to try.
+
+I recommend 1, and the same on map 139: they are two boxes in the whole game.
+
+## Log
+
+### 2026-12-23, Hurón: Found going through what Ib's build leaves out

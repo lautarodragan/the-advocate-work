@@ -61,3 +61,17 @@ blocker moved: since 9329f602 (2026-10-20) own routes carry the switch
 commands' operands (`Page::route_switches`), the precedent for a 34's.
 The forced routes' `route_graphics` does not help: it reads only forced
 `OP_ROUTE`s.
+
+### 2026-12-23, Hurón: Ib has two, and a sound
+
+Counted on 2026-12-23 over Ib's `data/`, ports `55fbfaae`, the-advocate `94e742b0`: **two pages more**.
+
+* **Map 57, event 2**, a ball that falls off a painting with six knocks and turns on a switch at the end: it hung on
+  the wall. Its page is parallel and had no commands, so Ib's `data/` gives it the same route in a `MoveEvent` of its
+  own (the ports' `huron-ib-left-out`); it can go back when this is done.
+* **Map 104, event 15**, the Ib of a hallucination that walks away nine cells and turns to `black`: she stands still,
+  and does not vanish. Not moved to a `MoveEvent`: the scene's own `ProceedWithMovement` would wait for her, and in
+  RM2k it does not wait for a page's route.
+
+**The sound of order 35 has the same hole** and could go in the same change: on Ib's map 63 Mary tries a door's
+knob in her page's route, and it is not heard.

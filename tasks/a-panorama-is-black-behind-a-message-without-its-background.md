@@ -2,13 +2,14 @@
 name: "A panorama is black behind a message without its background"
 description: "On a map whose panorama is BG2 —mode 3—, a line of text without its window takes the panorama off the whole width of the screen and leaves a black band: A Blurred Line's farewell to Lashe City, map 64"
 type: bug
-status: doing
+status: testing
 author: taro
 agents: [Hornero, Calandria]
 game: abl
-assignee: calandria
+assignee: taro
 links:
   relates: [a-panorama-is-black-beside-a-message-s-own-frame]
+  found: [the-letters-of-a-bare-message-go-on-black-over-a-panorama]
 ---
 
 Reported by taro on 2026-12-22, playing A Blurred Line in Mesen: map 64, "Leaving Lashe City
@@ -45,3 +46,18 @@ Ib's: they are better done together.
 ### 2026-12-22, hornero: Opened, straight to todo
 
 Verified, and towards RM2k with nothing to choose yet. Not started.
+
+### 2026-12-23, Calandria: the sky goes on beside the letters
+
+The same as [`a-panorama-is-black-beside-a-message-s-own-frame`](a-panorama-is-black-beside-a-message-s-own-frame.md):
+the cells without letters carry the panorama's, through what already carried
+the layer above, `runtime/message_layer.s`. The second half, the cells with
+letters, breaks, and is a question for taro in
+[`the-letters-of-a-bare-message-go-on-black-over-a-panorama`](the-letters-of-a-bare-message-go-on-black-over-a-panorama.md).
+
+Seen on map 64, "They're probably already dead...": the black is as wide as the
+words. 205's camera and sky stop on the grid too, computed and not played. On
+13, 241 and 303 the panorama scrolls on its own and the line is as it was.
+Vampires Dawn's "Skip Intro ?" too: it is a choice, and its boxes type colours.
+
+A `ChangePBG` with such a box up leaves its lines black until the next box.
