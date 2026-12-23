@@ -42,8 +42,7 @@ is built by `nu tasks.nu html`, which fills the `<!-- TASKS -->` of
 push. It is taro's, from 2026-10-11.
 
 **In `testing`, "group by week"** puts the tasks under this week, the last
-one, the two before it, and the rest, by the day each last went to
-`testing`, which the build reads from git: nothing is written in the task
+one, the two before it, and the rest, by each one's `status-changed`
 (taro's, 2026-12-23). `?status=testing&group=week` is its address.
 
 **The page also writes**, with a fine-grained GitHub token for this repo
@@ -212,12 +211,25 @@ conversation moved here, and the others were left as they were.
     type: bug | feature | refactor | test | docs
     game: abl | [zounds, vampires-dawn] | …
     status: draft | todo | queued | doing | testing | done | wishlist | cancelled
+    status-changed: 2026-12-23T16:31:59-03:00
+    created: 2026-12-20T18:04:11-03:00
     assignee: taro
     author: taro | hornero | chaja | …
     links:
       blocked-by: [other-task]
       part-of: [a-bigger-task]
     ---
+
+**The dates are the script's**: `created`, and `status-changed`, when the
+task got to the state it is in. `nu tasks.nu new` makes a task with both, `nu
+tasks.nu set` writes the second with each new `status`, and so does the
+page; `set` refuses them by hand, and `check` is red for a task without
+them or with a `status` changed and not its date —`set <task>
+status-changed=now` mends it—. They are taro's, from 2026-12-23, in place of
+asking git, whose dates move with a merge or an edit of many tasks; that day
+every task got its own from the history, when the state was a folder
+included. The page's "changed", which orders the list, is still git's: the last
+commit that touched the file, whoever and whatever it was for.
 
 `type` and `status` are always there. **`game` is where it was seen and
 where it has to be played to close it**: the game's directory in the ports

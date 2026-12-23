@@ -976,7 +976,7 @@
       }
       t.status = s;
       // Queued for testing just now, or not in it any more.
-      t.since = s === 'testing' ? t.el.dataset.since || new Date().toISOString() : t.el.dataset.since;
+      t.since = s === t.el.dataset.status ? t.el.dataset.since : new Date().toISOString();
       if (arranged) arranged = null;
       const sec = sectionFor(s);
       sec.querySelector('h2').after(t.el);
@@ -1227,6 +1227,12 @@
     const v = l ? l[1].trim() : '';
     return /^(["']).*\1$/.test(v) ? v.slice(1, -1) : v;
   }
+  // Now, as the frontmatter's dates have it: 2026-12-23T16:31:59-03:00.
+  function stamp() {
+    const d = new Date(), two = n => String(Math.trunc(n)).padStart(2, '0'), z = -d.getTimezoneOffset();
+    return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`
+      + `${z < 0 ? '-' : '+'}${two(Math.abs(z) / 60)}:${two(Math.abs(z) % 60)}`;
+  }
   function setField(text, k, v) {
     const m = front(text);
     let y = m[1];
@@ -1274,7 +1280,11 @@
             const now = field(text, c.kind);
             if (now === c.value) already.push(c);
             else if (now !== c.base) flagged.push([c, now]);
-            else { text = setField(text, c.kind, c.value); going.push(c); }
+            else {
+              // A new state carries its date, as `nu tasks.nu set` writes it.
+              if (c.kind === 'status' && field(text, 'status') !== c.value) text = setField(text, 'status-changed', stamp());
+              text = setField(text, c.kind, c.value); going.push(c);
+            }
           }
           if (text !== was) files.push({id, text});
         }

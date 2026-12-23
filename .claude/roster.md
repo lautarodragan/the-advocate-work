@@ -130,7 +130,8 @@ same thing before, start from there and do not measure it again.
   this repo.
 * **What you found and did not fix is a draft**, one file per finding:
   what was seen, in which game, at which commit and how to reproduce it
-  —see this repo's README—, and, when it can be seen, a capture of it in
+  —see this repo's README—, made with `nu tasks.nu new`, which writes its
+  dates: they do not go by hand, and `check` is red without them. And, when it can be seen, a capture of it in
   `tasks/images/<draft>/`, shown in the draft, so taro tells it apart at a
   glance. **If what to do about it is taro's to decide** —it changes what
   is seen or heard, it has a cost to choose; AGENTS.md, "Hornero decides

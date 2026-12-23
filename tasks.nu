@@ -27,6 +27,9 @@ def parse_file [file: string] {
   # its own drafts—, lowercase and ASCII as in the trailers' addresses. Not
   # who wrote the file: git says that.
   let author = $yml | get -o author | default ""
+  # `created` and `status-changed`: written by `new`, `set` and the page.
+  let created = $yml | get -o created | default "" | stamp_text
+  let status_changed = $yml | get -o status-changed | default "" | stamp_text
   # `assignee` is who has it now —taro, when it moves to testing—, and
   # `agents` everyone who worked on it, which is never erased.
   let agents = $yml | get -o agents | default [] | append $assignee | where { $in != "" }
@@ -50,6 +53,8 @@ def parse_file [file: string] {
     name: $name,
     task_type: $task_type,
     status: $status,
+    created: $created,
+    status_changed: $status_changed,
     description: $task_description,
     assignee: $assignee,
     author: $author,
@@ -59,6 +64,15 @@ def parse_file [file: string] {
     links: $links,
     bad_links: ($links_yml != null and not ($links_yml | describe | str starts-with record)),
   }
+}
+
+# The time as the frontmatter's dates have it: `2026-12-23T16:31:59-03:00`.
+def stamp_now [] { date now | format date '%Y-%m-%dT%H:%M:%S%:z' }
+
+# A date `from yml` may have read as one, back in that form.
+def stamp_text [] {
+  let v = $in
+  if ($v | describe) =~ '^(date|datetime)$' { $v | format date '%Y-%m-%dT%H:%M:%S%:z' } else { $v | into string }
 }
 
 # The relations between tasks, each with its inverse (README, "A task's
@@ -408,9 +422,51 @@ def "main check" [
     print $"($authorless | length) tasks."
   }
 
-  let bad = ($authorless | length) + (check_relations $tasks) + (check_prose_links $tasks $status $docs) + (check_questions $tasks) + (check_options $tasks)
+  let bad = ($authorless | length) + (check_relations $tasks) + (check_prose_links $tasks $status $docs) + (check_questions $tasks) + (check_options $tasks) + (check_dates $tasks)
   warn_inbox
   if $strict and $bad > 0 { exit 1 }
+}
+
+# Each task's `created` and `status-changed`, which only the script and the
+# page write (README, "A task's frontmatter"; taro's, 2026-12-23): one
+# that lacks them or has something else there; and a `status` changed
+# without its date, which is what an edit by hand leaves. That is read from
+# git —and from what is not committed yet—: the newest change to either line
+# has to have written the date. A shallow clone sees only its own commits.
+def check_dates [tasks: list] {
+  let re = '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}([+-]\d{2}:\d{2}|Z)$'
+  let missing = $tasks | each { |t|
+    [[field value]; [created $t.created] [status-changed $t.status_changed]]
+    | where { $in.value !~ $re }
+    | each { |f| {file: $t.id, why: $"`($f.field)` is (if ($f.value | is-empty) { 'missing' } else { 'not a date' })"} }
+  } | flatten
+  let root = $env.FILE_PWD
+  let pending = git -C $root diff HEAD --unified=0 -M -- tasks
+  let log = git -C $root log --format= '-G^status(-changed)?:' -p --unified=0 -M -- tasks
+  # One row per file and change, the newest first: which lines it wrote.
+  let last = [$pending $log] | str join "\n" | lines
+    | where { |l| $l =~ '^(\+\+\+ b/tasks/|\+status(-changed)?:)' }
+    | reduce --fold {id: "", seen: {}, bad: {}} { |l, acc|
+        if ($l | str starts-with "+++") {
+          let id = $l | path parse | get stem
+          # A second change to a file already seen is an older one.
+          $acc | update id (if $id in $acc.seen { "" } else { $id })
+        } else if $acc.id == "" { $acc
+        } else if ($l | str starts-with "+status-changed:") {
+          $acc | update seen ($acc.seen | upsert $acc.id true) | update bad ($acc.bad | reject --optional $acc.id)
+        } else {
+          $acc | update seen ($acc.seen | upsert $acc.id true) | update bad ($acc.bad | upsert $acc.id true)
+        }
+      }
+  let undated = $tasks | where { $in.id in $last.bad } | each { |t| {file: $t.id, why: "`status` was changed without `status-changed`"} }
+  let problems = $missing | append $undated
+  if ($problems | is-not-empty) {
+    print ''
+    print $"(ansi yellow)Dates that do not hold:(ansi reset)"
+    $problems | each { |p| print $"  ($p.file).md: ($p.why)" }
+    print $"($problems | length). `nu tasks.nu set <task> status=…` writes them, and `set <task> status-changed=now` mends one; neither goes by hand."
+  }
+  $problems | length
 }
 
 # The open tasks waiting on taro without a question for them. A task in
@@ -751,6 +807,10 @@ const STATES = [draft todo queued doing testing done wishlist cancelled]
 # —`agents`— if it is not there yet. A new field goes at the end of the
 # frontmatter, before `links`. `status` must be one of `STATES`.
 #
+# **It writes the dates** (taro's, 2026-12-23): `status-changed` when the
+# state is another one, and `created` if the task has none. They are not
+# set by hand: only `status-changed=now`, for a state that was.
+#
 #     nu tasks.nu set my-task status=done
 #     nu tasks.nu set my-task status=doing assignee=cardon agents+=Cardón
 def "main set" [
@@ -762,13 +822,19 @@ def "main set" [
   let raw = open --raw $file
   let m = $raw | parse --regex '(?s)\A---\n(?<fm>.*?)\n---\n(?<rest>.*)\z'
   if ($m | is-empty) { error make --unspanned {msg: $"($file) has no frontmatter."} }
+  let now = stamp_now
+  let was = $m.0.fm | lines | dates_of
   let fm = $changes | reduce --fold ($m.0.fm | lines) { |change, fm|
+    if $change == "status-changed=now" { return ($fm | put_date status-changed $now) }
     let c = $change | parse --regex '^(?<field>[\w-]+)(?<op>\+?=)(?<value>.*)$'
     if ($c | is-empty) {
       error make --unspanned {msg: $"`($change)` is not field=value, field= or field+=value."}
     }
     let field = $c.0.field
     let value = $c.0.value | str trim
+    if $field in [created status-changed] {
+      error make --unspanned {msg: $"`($field)` is written by the script: `status=…`, or `status-changed=now`."}
+    }
     if $field == "links" { error make --unspanned {msg: "Links go through `link`, which writes both ends."} }
     if $field == "status" and $value not-in $STATES {
       error make --unspanned {msg: $"Unknown status `($value)`: one of ($STATES | str join ', ')."}
@@ -796,7 +862,65 @@ def "main set" [
       if $at == null { $fm | insert_field $"($field): ($v)" } else { $fm | update $at $"($field): ($v)" }
     }
   }
+  let is = $fm | dates_of
+  let fm = if $is.status != $was.status or $is.changed == "" { $fm | put_date status-changed $now } else { $fm }
+  let fm = if $is.created == "" { $fm | put_date created $now } else { $fm }
   $"---\n($fm | str join "\n")\n---\n($m.0.rest)" | save --force --raw $file
+}
+
+# Of a frontmatter's lines: its state and its two dates, as written.
+def dates_of [] {
+  let fm = $in
+  let of = { |k| $fm | where { str starts-with $"($k):" } | get -o 0 | default "" | str replace --regex '^[^:]*:\s*' '' | str trim }
+  {status: (do $of status), changed: (do $of status-changed), created: (do $of created)}
+}
+
+# The frontmatter's lines with a date in them: in its line, or else right
+# under `status`.
+def put_date [field: string, date: string] {
+  let fm = $in
+  let line = $"($field): ($date)"
+  let at = $fm | enumerate | where item =~ $"^($field):" | get -o 0.index
+  if $at != null { return ($fm | update $at $line) }
+  let status = $fm | enumerate | where item =~ '^status:' | get -o 0.index
+  if $status == null { $fm | insert_field $line } else { $fm | insert ($status + 1) $line }
+}
+
+# Makes a task, with its dates: the frontmatter from the flags, and the body
+# from stdin. The file's name comes from the title when it has none given
+# (lowercase, hyphens). Prints the name.
+#
+#     echo "Seen on map 3…" | nu tasks.nu new "The door stays open" "What it is, in a line" bug hornero
+def "main new" [
+  name: string            # the title
+  description: string     # one line, for the list
+  type: string            # bug, feature, refactor…
+  author: string          # who it comes from: taro, hornero, chaja…
+  --status (-s): string = "draft"
+  --assignee (-a): string
+  --game (-g): string     # when the file's name does not say it
+  --file (-f): string     # the file's name, if not the title's
+] {
+  let body = ^cat | str trim
+  if $status not-in $STATES { error make --unspanned {msg: $"Unknown status `($status)`: one of ($STATES | str join ', ')."} }
+  let id = $file | default $name | str replace --regex '\.md$' '' | normalize
+    | str replace --all --regex '[^a-z0-9]+' '-' | str trim --char '-'
+  let path = $env.FILE_PWD | path join tasks $"($id).md"
+  if ($path | path exists) { error make --unspanned {msg: $"There is a task `($id)` already."} }
+  let now = stamp_now
+  let fm = [
+    $"name: ($name | to json)"
+    $"description: ($description | to json)"
+    $"type: ($type)"
+    (if $game != null { $"game: ($game)" })
+    $"status: ($status)"
+    $"status-changed: ($now)"
+    $"created: ($now)"
+    $"author: ($author | normalize)"
+    (if $assignee != null { $"assignee: ($assignee)" })
+  ] | compact
+  $"---\n($fm | str join "\n")\n---\n\n($body)\n" | save --raw $path
+  print $id
 }
 
 # The frontmatter's lines with `line` added before `links`, or at the end.
@@ -888,10 +1012,8 @@ def "main html" [
   let order = [doing testing queued todo draft wishlist done cancelled]
 
   let changed = last_changes $root
-  let tested = to_testing $root
   let tasks = all_tasks | each { |t|
     $t | insert body (task_body $t.raw) | insert changed ($changed | get -o $t.id | default "")
-      | insert testing_since (if $t.status == testing { $tested | get -o $t.id | default "" } else { "" })
   }
   # Each task's name and state, for the other tasks' list of links.
   let index = $tasks | reduce --fold {} { |t, acc| $acc | insert $t.id {name: $t.name, status: $t.status} }
@@ -1003,28 +1125,17 @@ def filter_button [attr: string, value: string, label: string, count: int, press
 # the workflow checks out with `fetch-depth: 0` for that. The folder and not
 # `tasks/*.md`, which nushell expands: git takes half a second with the one and
 # most of a minute with a list of every task.
+# The commits of `.git-blame-ignore-revs`, which touched every task and
+# changed none, do not count.
 def last_changes [root: string] {
-  git -C $root log --format=@%cI --name-only -- tasks
+  let skip = $root | path join .git-blame-ignore-revs
+    | if ($in | path exists) { open --raw $in | lines | where $it =~ '^[0-9a-f]{40}$' } else { [] }
+  git -C $root log --format=@%H»%cI --name-only -- tasks
   | split row "@" | where $it != ""
-  | each { |c| let l = $c | lines | where $it != ""; $l | skip 1 | where { $in ends-with ".md" } | each { |f| {id: ($f | path parse | get stem), date: $l.0} } }
+  | where { ($in | split row "»" | first) not-in $skip }
+  | each { |c| let l = $c | str replace --regex '^[^»]*»' '' | lines | where $it != ""; $l | skip 1 | where { $in ends-with ".md" } | each { |f| {id: ($f | path parse | get stem), date: $l.0} } }
   | flatten | uniq-by id
   | reduce --fold {} { |r, acc| $acc | insert $r.id $r.date }
-}
-
-# When each task last went to `testing`, from git: `{<stem>: <ISO date>}`, the
-# newest commit that wrote that state in it. The page groups `testing` by it
-# (see `arrange` in `site/index.html`); a later change to the task does not
-# move it. `-M`, so a rename is not a change of state.
-def to_testing [root: string] {
-  git -C $root log --format=@%cI '-G^status: testing' -p --unified=0 -M -- tasks
-  | lines | where { |l| $l =~ '^(@\d{4}-|\+\+\+ b/|\+status: testing\s*$)' }
-  | reduce --fold {date: "", id: "", out: {}} { |l, acc|
-      if ($l | str starts-with "@") { $acc | update date ($l | str substring 1..)
-      } else if ($l | str starts-with "+++") { $acc | update id ($l | path parse | get stem)
-      } else if $acc.id in $acc.out { $acc
-      } else { $acc | update out ($acc.out | insert $acc.id $acc.date) }
-    }
-  | get out
 }
 
 # A task's body as HTML, with cmark-gfm —GitHub's own Markdown, so the page
@@ -1180,7 +1291,7 @@ def task_html [index: record, shown: bool] {
   let body = $t.body | body_html ($t.links | links_html $index)
     | str replace --all --regex '(?i)<(/?script)' '&lt;$1'
   [
-    $"<details class=\"task\" id=\"($id | escape)\" data-status=\"($t.status | escape)\" data-type=\"($t.task_type | escape)\" data-game=\"($t.games | str join ' ' | escape)\" data-author=\"($t.author | escape)\" data-assignee=\"($t.assignee | escape)\"(if ($t.testing_since | is-empty) { '' } else { $" data-since=\"($t.testing_since)\"" })(if $waiting { ' data-waiting' } else { '' })(if $shown { '' } else { ' hidden' })>"
+    $"<details class=\"task\" id=\"($id | escape)\" data-status=\"($t.status | escape)\" data-type=\"($t.task_type | escape)\" data-game=\"($t.games | str join ' ' | escape)\" data-author=\"($t.author | escape)\" data-assignee=\"($t.assignee | escape)\"(if ($t.status_changed | is-empty) { '' } else { $" data-since=\"($t.status_changed)\"" })(if $waiting { ' data-waiting' } else { '' })(if $shown { '' } else { ' hidden' })>"
     $"<summary><button type=\"button\" class=\"copy\" data-copy=\"($id | escape)\" title=\"Copy the task's file name\">copy</button><button type=\"button\" class=\"pick\" data-id=\"($id | escape)\" aria-pressed=\"false\" title=\"Add the task to the selection, to copy several at once\">select</button><span class=\"type\">($t.task_type | escape)</span>($games)($talk)<span class=\"name\">($t.name | escape)</span>"
     $"<span class=\"desc\">($t.description | escape)</span></summary>"
     $"<p class=\"meta\"><a href=\"#($id)\">#</a> · <a href=\"($source)\">($id).md</a>($changed)($author)($assignee)($agents)</p>"
