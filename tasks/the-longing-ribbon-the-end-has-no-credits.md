@@ -3,12 +3,13 @@ name: "The Longing Ribbon: the credits after the end are black"
 description: "The last scene scrolls a picture of 320x939 up the screen for 56 seconds; the console keeps the music and shows nothing, and the build does not list it"
 type: bug
 game: the-longing-ribbon
-status: doing
+status: testing
 author: tijereta
 agents: [Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [vampires-dawn-and-the-longing-ribbon-played-against-the-original]
+  found: [desert-nightmare-a-credits-card-lingers-under-the-one-in-sprites]
 ---
 
 Found by Tijereta on 2026-12-23, walking the game to its end at the-advocate
@@ -127,3 +128,33 @@ reads the scroll through the scene.
 any test, here or in the test game: nothing of this touches it, and the
 scene's test only sees that the game goes on to the title. And a fed layer
 with another big picture under it, which no game has.
+
+### 2026-12-23, Tijereta: Verified, and handed to taro
+
+`main` did not move in any of the four repos while this was done, so the
+branches are still on top of it: the-advocate `tijereta-credits` at
+`36bcda1a`, the ports' at `135a1d90`, the book's at `47045ca`.
+
+Run once at the end, with `advocate` installed from the branch into its own
+`.local-tools`, one thing at a time:
+
+* the test game, both cores: 2683 passed;
+* the-advocate's `just lint`, `just test` (41 passed) and `just rust-test`:
+  green;
+* A Blurred Line's suite: 660 passed;
+* the ports' `just boot`, which builds the other twelve: 643 passed;
+* and the thirteen release cartridges, `just build --release`: all link.
+
+**Merging it asks for** `just install advocate`, and nothing else: the
+change reaches no other binary.
+
+**Desert Nightmare's credits scroll too**, map 185, looked at every three
+seconds: five of its six cards were left out until now, and they go up the
+screen. Playing them showed the second card's tail lingering under the
+third, which goes in sprites: the draft
+`desert-nightmare-a-credits-card-lingers-under-the-one-in-sprites`, and a
+line in that port's known issues. Vampires Dawn's map 69, which the count
+also named, was not looked at on screen.
+
+**To see it**: map 44 at (31, 64), switch 246 on and the timer running,
+walk down and A through the scene; or play to the end.
