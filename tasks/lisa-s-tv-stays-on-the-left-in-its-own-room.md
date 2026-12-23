@@ -2,11 +2,11 @@
 name: "LISA: the TV stays on the left in its own room"
 description: "With the MSU-1 a song that plays keeps its track, so the TV that starts on the left in the hall of the first house is still on the left in front of it, where the game asks for it in the middle"
 type: bug
-status: doing
+status: testing
 author: huron
 game: lisa-the-first
 agents: [Hurón, Calandria]
-assignee: calandria
+assignee: taro
 links:
   found-in: [with-the-msu-1-a-song-s-balance-is-ignored]
 ---
@@ -89,8 +89,9 @@ balance is a warning, and does nothing. Without the MSU-1 nothing changes.
 **Where**: `song_playing`, in `runtime/bgm_level.s`, which every way of asking
 for a song goes through. 40 bytes of `FAR4` and a byte per song in the data
 banks, only in a cartridge that carries one of the songs: `.ifdef
-SONGS_STARTING_OVER`. No opcode, no RAM. The test game's `lint` has 136 bytes
-of `FAR4` left with it.
+SONGS_STARTING_OVER`. No opcode, no RAM. Of the other games, the eleven
+besides A Blurred Line were compared, before merging `7dcdd9d5`: byte for byte
+the ones of before, but for the build's id.
 
 **LISA, walked from New Game in snes9x**, the RMS of each side over four
 seconds:
@@ -107,5 +108,19 @@ after, to hear: `/shared/audio/2026-12-23-lisa-tv/`.
 **The tests**, red before: the listening room and the den, maps 840 and 841 of
 the test game, `test_msu_balance_starts_over.py`, on both cores; and
 `tests/test_lisa_tv.py` in the ports, the walk with a tone for each track. The
-test game names `Estro6-1`, which the rehearsal plays at five tempos, so
-`test_msu_tempos.py` still says that those start nothing over.
+test game names `Estro5-1`, which not every cartridge carries, so that the
+runtime is assembled with this and without it. The red was seen with
+`Estro6-1`, the song the maps played first.
+
+### 2026-12-23, Calandria: to testing
+
+On the-advocate `e9625b73`, with main at `7dcdd9d5`, and the ports `7749a2ca`:
+`just test` (41), `just lint`, `just rust-test` (1694), `just test-game` (2679
+passed, 8 skipped, 1 xfailed), the ports' `just build` and `just boot` (642)
+and ABL's suite (660 passed, 2 skipped). No golden changed.
+
+`lint` has 2,324 bytes of `FAR4` left with this in it.
+
+**To install when merging**: `advocate`. LISA's tracks are the ones it had.
+Saves of before load. Not heard: bsnes and the console play LISA's walk only
+through the engine's tests; the walk is in snes9x.
