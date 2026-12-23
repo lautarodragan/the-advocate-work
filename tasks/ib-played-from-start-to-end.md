@@ -26,3 +26,42 @@ taro's, on 2026-12-22, going to sleep:
 > Apuntaría a que Ib sea completamente jugable. Me enfocaría en las tareas más simples primero, sobre todo las que no requieren input mío.
 >
 > Pueden comparar el build de The Advocate contra el original en Wine o EasyRPG Player, "jugarlo", ver dónde probablemente se traba, qué páginas o mapas no entran, etc?
+
+### 2026-12-23, Mulita: the whole game played, both rounds
+
+Played with the ports' harness, by the events and not by teleport.
+
+**The first round, in one go from reset**, on snes9x and on bsnes: the
+gallery, every coloured area, the dolls' room, the storybook, the sketched
+stretch and the last room. **Every ending is reached and closes**, back to
+the title or on to the second round. Each one starts from the state the
+walk leaves, with the switches and counters that ending asks for, which
+the tests name.
+
+**The second round**, from map 98's stairs to the black key, the
+exhibition behind it and back to the museum. It begins from the first
+round's state with one round written in variable 92.
+
+**Fixed on the way, a blocker**: on map 31 the lady in blue held the
+player until the petals ran out. A route the event itself gives the player
+kept them from walking off; the-advocate's `event_routes.s`, with its case
+on the test game's map 800.
+
+**Compared with EasyRPG Player**: map 122, whose lit circle is black on
+the console. It is
+[`ib-the-candle-s-circle-in-the-dark-room-is-black`](ib-the-candle-s-circle-in-the-dark-room-is-black.md);
+the room is still crossed.
+
+**Left to Huron**, who had them already: the black endings and credits,
+the portraits of common events, the rose in the corner, the wrong colours
+under a face over a big picture.
+
+**The rooms off the walk**: the three of map 18's die (17, 19, 52) and the
+four of the dolls' door (58, 67, 105, 106), each asked for by its seed and
+each left again; being out of time with the dolls, and the way back from
+it (74); the museum's other wing (6, 7), and maps 80, 100 and 103.
+
+**The tests** are `test_ib_played.py`, `test_ib_endings.py`,
+`test_ib_second_round.py`, `test_ib_side_rooms.py` and
+`test_ib_save_and_game_over.py`, in the ports: a chapter a test, each from
+the state the one before leaves, on both cores.
