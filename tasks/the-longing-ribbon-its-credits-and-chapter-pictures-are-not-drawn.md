@@ -3,9 +3,10 @@ name: "The Longing Ribbon: the intro's title and credits, and other pictures, ar
 description: "On twenty-odd maps the sprite bank or its palettes have no room for the map's pictures: the intro loses the game's name and its credits over the road, map 12 the cliffs, map 96 the last boss"
 type: feature
 game: the-longing-ribbon
-status: todo
+status: doing
 author: tijereta
 agents: [Tijereta]
+assignee: tijereta
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
 ---
@@ -57,3 +58,7 @@ Promoted by Hornero, as research: seen or counted, and towards RM2k, but where t
 2026-12-20, on map 1, event 1: of its pictures only `TitleBack` is seen; `Title`,
 `Credits1` to `Credits4` are not. It is this task's first point. They are small pictures
 over a map, and the one that is seen is a full screen, which goes another way.
+
+### 2026-12-23, hornero: Given to Tijereta, map 1 first
+
+Only its first point for now, the credits' road of map 1, after the end's credits. The other maps stay as they are.

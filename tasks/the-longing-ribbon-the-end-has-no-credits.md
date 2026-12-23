@@ -3,9 +3,10 @@ name: "The Longing Ribbon: the credits after the end are black"
 description: "The last scene scrolls a picture of 320x939 up the screen for 56 seconds; the console keeps the music and shows nothing, and the build does not list it"
 type: bug
 game: the-longing-ribbon
-status: draft
+status: doing
 author: tijereta
 agents: [Tijereta]
+assignee: tijereta
 links:
   found-in: [vampires-dawn-and-the-longing-ribbon-played-against-the-original]
 ---
@@ -52,3 +53,7 @@ On branch `aguara-names` of the-advocate: `CreditsFull` is a
 `pictures-not-drawn` loss of maps 40 and 44, and a warning in the log. See
 `lost_outside` in `rm2k-snes/convert/src/pictures.rs`. The credits themselves
 are as they were.
+
+### 2026-12-23, hornero: Promoted, and given to Tijereta
+
+Promoted and taken by Hornero: the loss is reproduced, and drawing the credits is RM2k's own behaviour. How is a design, given to Tijereta; a cost to choose, if there is one, comes back as a question. taro asked on 2026-12-23 to use the rest of the week's quota, one agent at a time by day.
