@@ -61,3 +61,9 @@ words. 205's camera and sky stop on the grid too, computed and not played. On
 Vampires Dawn's "Skip Intro ?" too: it is a choice, and its boxes type colours.
 
 A `ChangePBG` with such a box up leaves its lines black until the next box.
+
+### 2026-12-23, hornero: In main
+
+the-advocate `4c2b6398`, ports `4ab30121`, with the rest of the night's branches. Run on the merged tree: the
+test game, 2633; ABL's suite, 660; just test, rust-test and lint; and the ports' boot, 599 of 601, whose two reds, one
+chapter of Ib's walk on both cores, were fixed and all of Ib's 200 run again.

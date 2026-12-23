@@ -75,3 +75,9 @@ ports' `just boot`, which builds every game and includes all of Ib's walk.
 **Branches**, all `mulita-ib-played` and with `main` merged: the-advocate
 (`1e0f7297`), the ports (`566101ea`) and the book (`1b43c73`).
 **When merging, `just install advocate`**: the fix is in `runtime/`.
+
+### 2026-12-23, hornero: In main
+
+the-advocate `4c2b6398`, ports `4ab30121`, with the rest of the night's branches. Run on the merged tree: the
+test game, 2633; ABL's suite, 660; just test, rust-test and lint; and the ports' boot, 599 of 601, whose two reds, one
+chapter of Ib's walk on both cores, were fixed and all of Ib's 200 run again.
