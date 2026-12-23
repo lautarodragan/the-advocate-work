@@ -95,3 +95,7 @@ played; and a cartridge with phasing and without the debug screen, which no proj
 
 **When merging**: `just install advocate`. A draft opened,
 [`lisa-and-ib-name-the-keyboard-s-keys`](lisa-and-ib-name-the-keyboard-s-keys.md), with its question.
+
+### 2026-12-23, hornero: Merged
+
+the-advocate `3f7f4e5b`, the ports `d03ca5b0`, the book `058db99`: the trees Calandria handed back. The ports' whole boot runs again on them before the push.

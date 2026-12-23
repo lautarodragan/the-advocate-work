@@ -91,3 +91,7 @@ In the debug build LISA starts with Select as Shift, and in the clean one it alw
 lobby?": No, and one stays; Yes, and one is at the lobby, map 5, (10, 6), where common event 1 goes. The three lines before
 a tape say SELECT, in `data/`. `test_select_leaves_the_marty_tape`, in the ports' `tests/test_lisa_played.py`, plays it from
 the TV, in snes9x as the rest of that file.
+
+### 2026-12-23, hornero: Merged
+
+the-advocate `3f7f4e5b`, the ports `d03ca5b0`, the book `058db99`: the trees Calandria handed back. The ports' whole boot runs again on them before the push.

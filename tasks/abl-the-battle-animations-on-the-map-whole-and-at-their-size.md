@@ -3,9 +3,10 @@ name: "ABL: the battle animations on the map, all of them and at their size"
 description: "Every battle animation A Blurred Line shows on a map is shrunk to a 64x64 box, down to 11 % for the biggest, and on five maps some are not drawn at all; its cinematic scenes should show every one, at RM2k's size"
 type: feature
 game: abl
-status: queued
+status: doing
 author: taro
 assignee: carpintero
+agents: [Carpintero]
 links:
   relates: [battle-animations-keep-their-most-used-colours, battle-animations]
 ---
@@ -61,3 +62,7 @@ that says which ones go whole and what is left for the others, before building.
 ### 2026-12-23, hornero: Opened from taro's words, and queued right after Select
 
 It goes before everything else but Select, which is small. The count of where it stands is Hornero's, read from the build and not yet seen on the screen.
+
+### 2026-12-23, hornero: Given to Carpintero
+
+From the-advocate `3f7f4e5b`, the ports `d03ca5b0` and the book `058db99`. First the measure and the design, then building.
