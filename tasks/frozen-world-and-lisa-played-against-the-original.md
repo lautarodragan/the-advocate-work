@@ -91,3 +91,16 @@ difference explained by chance or by where the wandering ones stood.
 and the fights at the game's own numbers: the heroes were made stronger at
 each part. In LISA, the spiders of map 35 in EasyRPG. Neither walk was made
 in bsnes, or on the console.
+
+### 2026-12-23, chaja: The walks are tests now, and the captures
+
+In the ports, on `chaja-played`: `tests/walked.py`, a player that finds its
+own way from door to door, and with it `test_frozen_world_played.py`
+—fourteen parts to the credits, the 23 plates, a fight lost— and
+`test_lisa_played.py` —nine parts to the two endings, over the spiders'
+rooms with a jump, and the three fixes—. Each part starts from the state the
+one before leaves, so any one runs alone. LISA's needs the fixes in
+the-advocate.
+
+The milestones beside EasyRPG:
+`/shared/captures/2026-12-23-lisa-and-frozen-world-beside-easyrpg/`.
