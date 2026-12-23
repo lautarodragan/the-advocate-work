@@ -3,9 +3,10 @@ name: "The Longing Ribbon: the second wilderness leaves out twelve events that d
 description: "Map 77 has 414 events for the console's 120: 276 decorations that do not fit painted, and twelve with pages that run, among them a slime monster that talks and a secret door"
 type: feature
 game: the-longing-ribbon
-status: todo
+status: doing
 author: tijereta
 agents: [Tijereta]
+assignee: tijereta
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
 ---
@@ -43,3 +44,13 @@ might fit.
 ### 2026-12-18, Hornero: Promoted to todo, as research
 
 Promoted by Hornero, as research: seen or counted, and towards RM2k, but where the room comes from is a design.
+
+### 2026-12-23, Tijereta: The strip that starts the last scene is whole
+
+the-advocate `eeb644f3`. One of the twelve is on the player's way: the last scene starts on a
+strip of three cells across the road, (15, 16) to (15, 18), and the event of the first was left
+out, so along that row she walked by and nothing happened. Two events that do the same on their
+cells and that an empty parallel page puts out now share a row. Before, on the ROM: rows 17 and
+18 start it and 16 does not; after, the three (`test_longing_ribbon_story.py`, both cores).
+
+The 276 decorations are still not painted.

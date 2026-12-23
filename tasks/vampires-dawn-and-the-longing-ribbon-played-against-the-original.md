@@ -7,6 +7,8 @@ author: taro
 assignee: tijereta
 agents: [Tijereta]
 game: [vampires-dawn, the-longing-ribbon]
+links:
+  found: [an-event-drawn-with-a-tile-that-blocks-never-leaves-its-cell, a-placement-after-a-recall-leaves-its-page-out, a-forced-route-is-lost-when-the-walkers-hold-every-slot]
 ---
 
 Both are long: the main path first, by its scenes, and the places where one can get stuck; what the builds'
