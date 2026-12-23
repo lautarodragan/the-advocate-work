@@ -2,11 +2,11 @@
 name: "A panorama is black beside a message's own frame"
 description: "On a map whose panorama is BG2 —mode 3—, the lines of a message framed by the game's pictures lose the panorama across the whole screen, not only under the frame: Ib's crayon maps go black around the portrait"
 type: bug
-status: doing
+status: testing
 author: mulita
 agents: [Mulita, Calandria]
 game: ib
-assignee: calandria
+assignee: taro
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
   relates: [a-panorama-is-black-behind-a-message-without-its-background]
@@ -39,3 +39,45 @@ would take the window's cells beside the frame to carry the panorama's, as
 Against what RM2k shows, and seen on five maps. First it is measured whether the window's cells beside the
 frame can carry the panorama's, as `message_layer.s` does with the layer above; if it costs something to be
 chosen, it goes back to taro.
+
+### 2026-12-23, Calandria: the panorama goes on beside the frame
+
+The window's cells beside the frame carry the panorama's own entries: both
+tilemaps are BG2's and name the same tiles, so it costs no VRAM, no tile and
+no colour. Two vblanks read them while the box's lines go up blanked, a third
+writes them, and the box opens on the frame it did, on Ib's map 90 and on the
+test game's easel, in snes9x and in bsnes with the vblank probe.
+`runtime/message_beside.s`, in the-advocate.
+
+![Map 90, before and after](images/a-panorama-is-black-beside-a-message-s-own-frame/ib-map-90-before-and-after.png)
+
+**What it cannot carry stays black**: a panorama that scrolls on its own or
+stops between two cells —in Ib, some places of the doll room, 107—, a veil, a
+big picture up, a box over an inn's gold; and the pixels of a cell the frame
+covers in part, three columns at the right of Ib's frame and two lines over it
+beside a face. While the camera moves under an open box the cells stand still,
+and follow when it stops.
+
+Seen on 88, 90, 92 and 94, and 90 beside the original in EasyRPG. On 134 the
+boxes looked at were the System's window, the whole width: not one of its frames.
+**When merging, install `advocate`.** Captures, before, after and difference:
+`captures/2026-12-23-panorama-behind-messages/`.
+
+### 2026-12-23, Calandria: the suites, and a box that opened a frame late
+
+The first version made some boxes **without** a frame open one frame late,
+with letters already typed: after the shop or the save menu, on bsnes, 7 of 24
+over six phases of the frame. That vblank may end right at the last line the
+HDMA may be turned on in, and two calls for nothing put it past. A box without
+a frame does not make them now, and none of the 24 does it. That vblank had no
+room to spare before this either.
+
+Run on the-advocate's `calandria-panorama`, `a0d6158e`: `just test-game`, `just
+lint`, `just test`, the ports' `just build` and `just boot`, and ABL's `just
+tests`, green but for Ib's golden `ib-frame`, which changes as wanted and is
+its own commit. `just rust-test` ran on an earlier commit of the branch, with
+the same Rust. The test game's music tests need FluidR3_GM in `SOUNDFONT`, CI's:
+with Microsoft's, thirteen are red.
+
+**No test covers** a veil, a gold window over a framed box, nor the camera
+moving under one.
