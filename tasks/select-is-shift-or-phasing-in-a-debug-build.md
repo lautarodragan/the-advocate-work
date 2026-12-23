@@ -6,7 +6,7 @@ status: queued
 author: taro
 assignee: calandria
 links:
-  relates: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift, ib-shift-returns-to-the-title]
+  relates: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift, ib-shift-returns-to-the-title, ib-a-dimmed-map-is-a-black-one]
 ---
 
 taro's, 2026-12-23, about LISA's tape and any other task it answers:
@@ -41,3 +41,7 @@ is said of the keys the pad lacks.
 ### 2026-12-23, hornero: Opened from what taro decided, and queued
 
 First in line after Tijereta's credits: by day, one agent at a time.
+
+### 2026-12-23, hornero: The divergence in the book goes too
+
+"A wait for a key the pad does not have", linked from Ib's and LISA's pages, says Shift has no button. It keeps the number keys and the operators only.

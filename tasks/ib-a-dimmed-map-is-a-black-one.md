@@ -2,12 +2,14 @@
 name: "Ib: a dimmed map is a black one"
 description: "Ib darkens the map with a black picture, translucent or fading in: the question of going back to the title and a scene of map 74; the console shows the black and not the map under it"
 type: bug
-status: draft
+status: queued
 author: huron
 game: ib
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [ib-what-the-build-leaves-out]
-  relates: [ib-the-candle-s-circle-in-the-dark-room-is-black]
+  relates: [ib-the-candle-s-circle-in-the-dark-room-is-black, select-is-shift-or-phasing-in-a-debug-build]
 ---
 
 `black`, a full-screen picture, over the map:
@@ -29,3 +31,9 @@ The-advocate `94e742b0`, ports `55fbfaae`. Nothing is lost but the look.
 ## Log
 
 ### 2026-12-23, Hurón: Found going through what Ib's build leaves out
+
+### 2026-12-23, hornero: Promoted, and queued right after Select
+
+taro's priority, 2026-12-23. With Select as Shift, "Return to title?" can be opened again, so its black screen is what the
+player would see. It is towards RM2k, which shows the map very dark behind the question. The first
+thing to look at is why a common event's translucent full screen is not taken as a veil; map 74's fade is the second case.
