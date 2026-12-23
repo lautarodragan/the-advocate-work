@@ -71,3 +71,14 @@ teleport with its own switch on, and played by its own pages from there.
 * **By reading the build**: nothing else left out of it stops the story that was seen; an event of
   the world map that goes to 402 or 403, which are not in the cartridge, stays out
   (`vampires-dawn-maps-that-dont-fit-in-vram`).
+
+### 2026-12-23, Tijereta: Vampires Dawn: what turns each chapter on, and a stretch walked
+
+* **Each chapter's own trigger**, the event that turns its switch on, played from the cell beside it:
+  14, 61 twice, 99, 95, 120, 125, 135, 184 and 219. The ten turn it on, and those that lead
+  on do. In 184 and 219 it takes winning a battle, Aysha's and Abraxas', **won with the
+  party's and the monster's numbers written in RAM**.
+* **Walked from a new game** by the script, on its own transfers: the opening, 3, 4, 6, 7, 8,
+  10 —its rope, by hand—, 11, 12, 13, 14, Valnar's end, 27, 16, 17, 15, and about twenty-five maps
+  of the castle and its grounds, 24 to 87. It hung nowhere; it wandered there without finding
+  what the story wants next.
