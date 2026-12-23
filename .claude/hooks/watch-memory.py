@@ -6,10 +6,13 @@
 launched by Hornero with the Bash tool's run_in_background when several agents
 work at once. Every five seconds it does two things:
 
-* Marks every process Claude launched as the first to go if the container runs
-  out of memory (`oom_score_adj`, 800 against Claude's 0): the kernel then
-  kills a build or a test and not the session. A process can raise its own
-  user's mark without privileges, and what it launches inherits it.
+* Marks every process started after Claude as the first to go if the container
+  runs out of memory (`oom_score_adj`, 800 against Claude's 0): the kernel then
+  kills a build or a test and not the session. Raising it needs no privileges,
+  and what a process launches inherits it. After Claude and not below it: the
+  sccache server, which runs every rustc, lets go of its parent. What was there
+  before is the container's own —its init and the `sleep infinity` that keeps it
+  up, which must not go first— and the shell Claude runs in.
 * Adds up what cannot be given back —`anon` and `shmem`; the files' cache is
   let go by the kernel on its own, and `memory.current` counts it—, and past
   the limit, 36 GB of the container's 48 by default, on two looks in a row, it
@@ -56,15 +59,20 @@ def claude_above(pid, all_):
     return None
 
 
+def started(pid):
+    """When it started, in clock ticks since the boot."""
+    return int(read(f"/proc/{pid}/stat").rsplit(")", 1)[1].split()[19])
+
+
 def mark(all_, claude):
+    since = started(claude)
     for pid, (_, name, _) in all_.items():
-        if name == "claude" or claude_above(pid, all_) != claude:
-            continue
         try:
             path = f"/proc/{pid}/oom_score_adj"
-            if int(read(path)) < int(FIRST_TO_GO):
-                with open(path, "w") as f:
-                    f.write(FIRST_TO_GO)
+            if name == "claude" or started(pid) <= since or int(read(path)) >= int(FIRST_TO_GO):
+                continue
+            with open(path, "w") as f:
+                f.write(FIRST_TO_GO)
         except OSError:
             pass
 
