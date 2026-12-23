@@ -2,8 +2,8 @@
 name: "Vampires Dawn: a debug map"
 description: "A room of the port's own where the debug build starts, with a door to the game's start and one to Valnar's room in the castle, map 87, as in a saved game of taro's"
 type: tooling
-status: testing
-status-changed: 2026-12-22T23:56:08-03:00
+status: done
+status-changed: 2026-12-23T17:31:47-03:00
 created: 2026-12-22T23:20:09-03:00
 assignee: taro
 author: taro
