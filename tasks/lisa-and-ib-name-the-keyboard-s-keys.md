@@ -46,6 +46,10 @@ forgotten.
 
 > dale
 
+### 2026-12-23, hornero: done
+
+taro's yes came by the chat and is done: the ports' `94774049`.
+
 ## Log
 
 ### 2026-12-23, hornero: Done
