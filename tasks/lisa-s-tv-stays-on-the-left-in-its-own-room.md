@@ -2,11 +2,11 @@
 name: "LISA: the TV stays on the left in its own room"
 description: "With the MSU-1 a song that plays keeps its track, so the TV that starts on the left in the hall of the first house is still on the left in front of it, where the game asks for it in the middle"
 type: bug
-status: doing
+status: testing
 author: huron
 game: lisa-the-first
 agents: [Hurón, Calandria]
-assignee: calandria
+assignee: taro
 links:
   found-in: [with-the-msu-1-a-song-s-balance-is-ignored]
 ---
@@ -73,3 +73,58 @@ Measured in the port, walking from the start of the game.
 ### 2026-12-19, hornero: Decided: start over, for the songs a project names
 
 taro chose (1) on 2026-12-19. To todo; not started.
+
+### 2026-12-23, Calandria: at the door it starts over in the middle
+
+From the-advocate `249556c3` and the ports `08d83f38`; on `calandria-tv` in the
+three repos.
+
+**The key**: `[music] balance_starts_over`, a list of the game's songs. LISA
+names `TV`. Asked for at another balance while its track plays, such a song
+starts over on that side with the fade-in asked for, by a `PlayBGM` or as the
+song of the map being entered; another volume or tempo alone starts nothing
+over. A name nothing in the game plays stops the build; one played at a single
+balance is a warning, and does nothing. Without the MSU-1 nothing changes.
+
+**Where**: `song_playing`, in `runtime/bgm_level.s`, which every way of asking
+for a song goes through. 40 bytes of `FAR4` and a byte per song in the data
+banks, only in a cartridge that carries one of the songs: `.ifdef
+SONGS_STARTING_OVER`. No opcode, no RAM. Of the other games, the eleven
+besides A Blurred Line were compared, before merging `7dcdd9d5`: byte for byte
+the ones of before, but for the build's id.
+
+**LISA, walked from New Game in snes9x**, the RMS of each side over four
+seconds:
+
+| where | asked for | before, left and right | now |
+|---|---|---|---|
+| the hall | 50 at 10 | 864, 56 | 864, 56 |
+| the corridor | 80 at 10 | 3196, 196 | 3196, 196 |
+| the TV's room | 100 at 50 | 6947, 358 | 3406, 3430 |
+
+The room's two are different moments of the broadcast. The walk, before and
+after, to hear: `/shared/audio/2026-12-23-lisa-tv/`.
+
+**The tests**, red before: the listening room and the den, maps 840 and 841 of
+the test game, `test_msu_balance_starts_over.py`, on both cores; and
+`tests/test_lisa_tv.py` in the ports, the walk with a tone for each track. The
+test game names `Estro5-1`, which not every cartridge carries, so that the
+runtime is assembled with this and without it. The red was seen with
+`Estro6-1`, the song the maps played first.
+
+### 2026-12-23, Calandria: to testing
+
+On the-advocate `e9625b73`, with main at `7dcdd9d5`, and the ports `7749a2ca`:
+`just test` (41), `just lint`, `just rust-test` (1694), `just test-game` (2679
+passed, 8 skipped, 1 xfailed), the ports' `just build` and `just boot` (642)
+and ABL's suite (660 passed, 2 skipped). No golden changed.
+
+`lint` has 2,324 bytes of `FAR4` left with this in it.
+
+**To install when merging**: `advocate`. LISA's tracks are the ones it had.
+This adds no RAM; saves of before were not tried. Not heard: bsnes and the console play LISA's walk only
+through the engine's tests; the walk is in snes9x.
+
+### 2026-12-23, hornero: In main
+
+the-advocate `e9625b73`, ports `7749a2ca`, fast-forwards on the trees Calandria ran whole.
