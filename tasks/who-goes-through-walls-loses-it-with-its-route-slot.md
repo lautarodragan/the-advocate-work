@@ -2,9 +2,9 @@
 name: "Who goes through walls loses it with its route slot"
 description: "RM2k keeps a route's through flag until the map is loaded again; on the ROM it lived in the route slot, which another event takes. The dead bats of The Longing Ribbon's cave, map 31, shut the hero in"
 type: bug
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 game: the-longing-ribbon
 links:
@@ -35,3 +35,10 @@ the-advocate `66a1232e`. The two flags go to `ev_flags` when the slot is given u
 with the next one; `event_crossable` looks there for who has no slot. The test game's Novice
 (rookery, map 816) was red before —he stood in the way once a flyer had his slot— and green
 after, on snes9x and bsnes.
+
+### 2026-12-23, Tijereta: Handed over
+
+the-advocate `tijereta-played`, last commit `66a1232e`, with `origin/main` at `e8129a4b` merged in. The
+whole test game, on both cores: 13 audio cases red, by the SoundFont I had given it, and green in a
+second run of the audio and save cases with the one CI uses; the rest green in the first.
+`just test` and `just lint`, and `test_longing_ribbon_story.py` in the ports. ABL's suite was not run.

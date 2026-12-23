@@ -3,10 +3,9 @@ name: "The Longing Ribbon: the second wilderness leaves out twelve events that d
 description: "Map 77 has 414 events for the console's 120: 276 decorations that do not fit painted, and twelve with pages that run, among them a slime monster that talks and a secret door"
 type: feature
 game: the-longing-ribbon
-status: doing
+status: todo
 author: tijereta
 agents: [Tijereta]
-assignee: tijereta
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
 ---
@@ -54,3 +53,7 @@ cells and that an empty parallel page puts out now share a row. Before, on the R
 18 start it and 16 does not; after, the three (`test_longing_ribbon_story.py`, both cores).
 
 The 276 decorations are still not painted.
+
+### 2026-12-23, Tijereta: The strip is handed over; the decorations stay
+
+Back to todo: what was in the player's way is in `eeb644f3`, and what is left is the looks.

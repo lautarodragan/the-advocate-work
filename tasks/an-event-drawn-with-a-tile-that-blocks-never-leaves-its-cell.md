@@ -2,9 +2,9 @@
 name: "An event drawn with a tile that blocks never leaves its cell"
 description: "Its own tile's passage held it. The Longing Ribbon stops on map 36: the chair Sara shoves stays in the door, and the player is walled off from her"
 type: bug
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 game: the-longing-ribbon
 links:
@@ -38,3 +38,10 @@ hero's layer, whom it would otherwise walk under. Not when it jumps.
 the-advocate `5f746a09`. Before, on the ROM: map 36's chair on (17, 17) after Sara's scene and
 the door shut. After: on (17, 18), and through the door (`test_longing_ribbon_story.py`, both
 cores). The storeroom, map 815 of the test game, has the rule by itself.
+
+### 2026-12-23, Tijereta: Handed over
+
+the-advocate `tijereta-played`, last commit `66a1232e`, with `origin/main` at `e8129a4b` merged in. The
+whole test game, on both cores: 13 audio cases red, by the SoundFont I had given it, and green in a
+second run of the audio and save cases with the one CI uses; the rest green in the first.
+`just test` and `just lint`, and `test_longing_ribbon_story.py` in the ports. ABL's suite was not run.

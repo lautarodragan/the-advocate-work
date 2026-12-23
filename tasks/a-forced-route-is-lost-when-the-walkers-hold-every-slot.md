@@ -2,9 +2,9 @@
 name: "A forced route is lost when the random walkers hold every route slot"
 description: "The four slots kept for MoveEvent go to walkers one by one, and none gives its own back. In The Longing Ribbon's cave, map 31, the chest that falls from the wall never does, and the story stops"
 type: bug
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 game: the-longing-ribbon
 links:
@@ -46,3 +46,10 @@ and the bell still on (10, 4); the port's map 31 with the chest on (10, 0) after
 the bell on (10, 7), the chest on (10, 3), she takes it, and Sara's scene plays to S98 with it.
 Both tests red before and green after on snes9x and bsnes. The ended routes at rest of
 `a-route-that-ended-goes-on-costing-the-tick` are merged in: they are still taken first.
+
+### 2026-12-23, Tijereta: Handed over
+
+the-advocate `tijereta-played`, last commit `66a1232e`, with `origin/main` at `e8129a4b` merged in. The
+whole test game, on both cores: 13 audio cases red, by the SoundFont I had given it, and green in a
+second run of the audio and save cases with the one CI uses; the rest green in the first.
+`just test` and `just lint`, and `test_longing_ribbon_story.py` in the ports. ABL's suite was not run.

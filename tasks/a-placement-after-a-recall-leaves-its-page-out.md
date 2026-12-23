@@ -2,9 +2,9 @@
 name: "A ChangeEventLocation after a RecallToLocation leaves its page out"
 description: "The compiler does not know the map after a recall, and gave the whole page up. The Longing Ribbon's coffee dream, map 106, has its only exit in one, and nobody leaves it"
 type: bug
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 game: the-longing-ribbon
 links:
@@ -32,3 +32,10 @@ pushed is where the map puts it.
 the-advocate `8a711972`. Before, on the ROM: she stays on map 106 whatever she does. After: the
 strip takes her back to the kitchen, map 4, and the menu is hers again
 (`test_longing_ribbon_story.py`, red before and green after on both cores).
+
+### 2026-12-23, Tijereta: Handed over
+
+the-advocate `tijereta-played`, last commit `66a1232e`, with `origin/main` at `e8129a4b` merged in. The
+whole test game, on both cores: 13 audio cases red, by the SoundFont I had given it, and green in a
+second run of the audio and save cases with the one CI uses; the rest green in the first.
+`just test` and `just lint`, and `test_longing_ribbon_story.py` in the ports. ABL's suite was not run.
