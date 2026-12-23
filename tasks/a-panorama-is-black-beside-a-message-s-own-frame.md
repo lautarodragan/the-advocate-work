@@ -8,6 +8,7 @@ agents: [Mulita]
 game: ib
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
+  relates: [a-panorama-is-black-behind-a-message-without-its-background]
 ---
 
 On the window's lines BG2 is the window, edge to edge. Under a frame narrower
