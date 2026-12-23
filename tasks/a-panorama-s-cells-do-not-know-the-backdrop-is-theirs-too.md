@@ -2,7 +2,7 @@
 name: "A panorama's cells do not know the backdrop's colour is theirs too"
 description: "In mode 1 the screen's backdrop is a fourth colour of every cell of the panorama, and the colours are shared out without it: only its exact pixels get it. Offering it to each pixel takes most of the blocks off The Frozen World's clouds, with no dithering"
 type: bug
-status: testing
+status: done
 author: taro
 agents: [Hornero]
 game: frozen-world
@@ -183,3 +183,11 @@ The thirteen builds, with tracks and without, from the-advocate `6418d5ee`. CI g
 In chat, 2026-12-20:
 
 > Probé algunos panoramas de ABL (cielo nocturno con nubes en el primer mapa, el del emitter, el warehouse con cielo anaranjado, el puente con los guardias de la agencia, debajo del puente) y la intro de The Way hasta el tutorial de pelea, y creo que están bien. A simple vista no noto diferencia, lo cual indica que, al menos, nada empeoró.
+
+### 2026-12-22, hornero: Closed by taro, with what is left of The Frozen World
+
+taro, in chat, of The Frozen World's tasks still in testing:
+
+> Sospecho que todo el resto de las de TFW que quedan en `testing` podrían pasar a `done`. Todas lucen como internas, y como que habría notado algo en el juego a estas alturas. Jugué todo Coast Road sin problemas.
+
+And, with the debug screen's switches and variables, as far as the market and the wizard's tower, map 122.

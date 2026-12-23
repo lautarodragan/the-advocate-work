@@ -106,3 +106,7 @@ Merged as the-advocate bc6599ec, ports 0471e3e8; main had not moved, so the merg
 ### 2026-12-22, hornero: The rows are done; the face and the bar wait for taro
 
 taro saw the rows even in A Blurred Line and closed `the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid`. The other half of the report, the face's top against the selection bar's, was not mentioned.
+
+### 2026-12-22, hornero: The tasks in testing, sorted for taro
+
+Asked for by taro in chat. What is left in testing, split into what needs no playing and what is to be looked at, by game, is in `/shared/captures/2026-12-22-tasks-to-close/`. This task heads Vampires Dawn's.

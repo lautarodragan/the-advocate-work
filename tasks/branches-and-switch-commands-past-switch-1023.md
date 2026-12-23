@@ -3,7 +3,7 @@ name: "Branches and switch commands past switch 1023"
 description: "ControlSwitches on a switch past the ROM's 1024 compiles and writes outside the switch table (Frozen World 78 commands, Vampires Dawn 1,014); the branch on one is refused and leaves pages out (63 and 39)"
 type: bug
 game: [frozen-world, vampires-dawn]
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [Tijereta, Carpintero]
@@ -142,3 +142,11 @@ In the captures the hero is not drawn: the harness jumps there from the
 opening's map 9, before the point where Chajá's market captures show her.
 Not looked into; if Lutine is missing on these maps while playing, that
 is a finding of its own.
+
+### 2026-12-22, hornero: Closed by taro, with what is left of The Frozen World
+
+taro, in chat, of The Frozen World's tasks still in testing:
+
+> Sospecho que todo el resto de las de TFW que quedan en `testing` podrían pasar a `done`. Todas lucen como internas, y como que habría notado algo en el juego a estas alturas. Jugué todo Coast Road sin problemas.
+
+And, with the debug screen's switches and variables, as far as the market and the wizard's tower, map 122.

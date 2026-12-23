@@ -2,7 +2,7 @@
 name: "Frozen World's turn audio test passes only with the tracks"
 description: "test_with_the_msu_too, in the ports' boot suite, is green when Frozen World's build/release holds its MSU-1 tracks —as after a delivery— and red when it was built without them, as the tests build it: Holy5 has already gone up 30 ticks after arriving at the battle"
 type: bug
-status: testing
+status: done
 author: hornero
 assignee: taro
 agents: [Hornero, Chajá, Carpintero]
@@ -117,3 +117,11 @@ new to see or play here. What the player notices of the turn's audio is
 tried as
 [`frozen-world-every-turn-re-uploads-the-battle-screens-audio`](frozen-world-every-turn-re-uploads-the-battle-screens-audio.md)
 says.
+
+### 2026-12-22, hornero: Closed by taro, with what is left of The Frozen World
+
+taro, in chat, of The Frozen World's tasks still in testing:
+
+> Sospecho que todo el resto de las de TFW que quedan en `testing` podrían pasar a `done`. Todas lucen como internas, y como que habría notado algo en el juego a estas alturas. Jugué todo Coast Road sin problemas.
+
+And, with the debug screen's switches and variables, as far as the market and the wizard's tower, map 122.

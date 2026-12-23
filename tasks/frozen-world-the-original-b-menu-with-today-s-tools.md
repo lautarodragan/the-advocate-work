@@ -2,7 +2,7 @@
 name: "The Frozen World: the original B menu with today's tools"
 description: "Since 2026-10-19 the B menu is a ShowChoice because the original's pictures did not fit on 22 maps; with today's tools, does the original menu fit, how many colours does it lose, and could its pictures go centred and unscaled instead of the port's redrawn ones"
 type: research
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Calandria, Mulita]
@@ -108,3 +108,9 @@ Captures: `/shared/captures/2026-12-21-frozen-world-menu-window/`. To install wh
 Merged and pushed: the ports `771273e9` with the tools of the-advocate `33532998`. `just boot` 326
 passed; `advocate compare` against the builds of `9c556f25`: only El Dorado, Frozen World and The
 Way differ, and Ib for the common events' copies. Not delivered yet.
+
+### 2026-12-22, hornero: Played by taro, and closed
+
+taro, in chat, of this task:
+
+> está perfecta

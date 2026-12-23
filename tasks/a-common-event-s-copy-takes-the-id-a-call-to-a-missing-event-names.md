@@ -2,7 +2,7 @@
 name: "A common event's copy on a map takes the id a call to a missing event names"
 description: "The copy a map gets of a common event with pictures takes the id after the map's highest; a CallEvent on that map to that id, which RM2k skips because the event does not exist, then runs the copy instead"
 type: bug
-status: testing
+status: done
 author: calandria
 agents: [Calandria]
 game: [frozen-world]
@@ -119,3 +119,11 @@ Merged and pushed. The whole verification is Calandria's, on the tree with both 
 test` 41 passed, lint, the test game 2530, `just boot` 326, ABL 660. With the XYZ import alone,
 Hornero's: the thirteen ports byte for byte equal, `just boot` 326, ABL, lint, and the crates
 xyz, project, cartridge and convert.
+
+### 2026-12-22, hornero: Closed by taro, with what is left of The Frozen World
+
+taro, in chat, of The Frozen World's tasks still in testing:
+
+> Sospecho que todo el resto de las de TFW que quedan en `testing` podrían pasar a `done`. Todas lucen como internas, y como que habría notado algo en el juego a estas alturas. Jugué todo Coast Road sin problemas.
+
+And, with the debug screen's switches and variables, as far as the market and the wizard's tower, map 122.
