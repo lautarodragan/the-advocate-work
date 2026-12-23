@@ -94,3 +94,36 @@ limits, and the second is the one more games meet.
 
 It needs only the `.sfc`: the rows are in the ROM, never in the `.msu`, since
 they go up in a vblank.
+
+### 2026-12-23, Tijereta: The credits go by, as in the original
+
+Built and played with the-advocate's branch `tijereta-credits` (`a10b0ee8`
+the change, `dd275880` the test game's reel, `36bcda1a` its goldens), the
+ports' `135a1d90` and the book's `87137ad`.
+
+**What is seen.** The whole picture, 939 lines, going up from below the
+screen for the game's 3360 frames, a line at a time, "THE END" stopping
+where the original stops it, and the fade to black eight seconds later.
+Beside RPG_RT under Wine —a copy of the game whose first event runs the
+credits' commands, in the scratch— at eight moments: the same lines at the
+same time, the two a constant distance apart from the first pair to the
+last. bsnes and snes9x draw the same at 15 bits on the 144 frames captured.
+In `/shared/captures/2026-12-23-longing-ribbon-credits/`.
+
+**What it cost**, on this game's cartridge, read from `build/advocate.json`
+before and after: bank 0 the same; bank 1 gains 102 B, the scroll's
+arithmetic having left it; FAR4 loses 550 B; BSS 8 B. The picture's rows are
+some 54 KB of ROM that are never in the `.msu`, and this cartridge was full,
+so that much of something else went to the `.msu` instead, which the game
+requires already. The test game's `lint`, the tightest on bank 0, is where
+it was.
+
+**Tests.** The test game's `test_fed_picture.py`, seen red with the tools of
+`3be13c2e` and green on both cores; the compiler's, the images' and the
+mapdata's own; and this game's `test_the_escape_leads_to_the_end_and_the_title`
+reads the scroll through the scene.
+
+**What no test covers.** The music under the credits is not listened to by
+any test, here or in the test game: nothing of this touches it, and the
+scene's test only sees that the game goes on to the title. And a fed layer
+with another big picture under it, which no game has.
