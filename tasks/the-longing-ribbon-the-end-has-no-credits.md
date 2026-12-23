@@ -45,3 +45,10 @@ credits as pages—. What can be done on its own is that the build says it.
 ### 2026-12-23, Tijereta: Found, and left as a draft
 
 Reproduced on snes9x; the original's side is its picture, not a capture.
+
+### 2026-12-23, Aguará: The build says it now
+
+On branch `aguara-names` of the-advocate: `CreditsFull` is a
+`pictures-not-drawn` loss of maps 40 and 44, and a warning in the log. See
+`lost_outside` in `rm2k-snes/convert/src/pictures.rs`. The credits themselves
+are as they were.
