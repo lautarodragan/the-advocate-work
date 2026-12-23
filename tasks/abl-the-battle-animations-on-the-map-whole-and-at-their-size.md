@@ -230,3 +230,7 @@ The ports' `just boot`, run whole on the branches' heads (the-advocate 18f58258,
 ### 2026-12-23, Carpintero: Coded, not delivered
 
 Not `testing` yet: nothing of this is in a build taro has, so the task waits as `coded` for the merge and `just deliver`, as AGENTS.md has asked since today.
+
+### 2026-12-23, Carpintero: The ports' branch with main merged
+
+The ports' `main` had moved —LISA's and Ib's key names—: merged into the branch, now at 711a1546, and `just boot` run again on it: 646 passed. ABL's suite was not run again after that merge, which touches only `ib/` and `lisa-the-first/`.
