@@ -100,3 +100,8 @@ not opened; and the ports' whole boot, which was not run.
 Numbers used: map 835, switch 3180. No opcode.
 
 **To install when merging**: `advocate`.
+
+### 2026-12-23, hornero: In main
+
+the-advocate `249556c3`, ports `08d83f38`, with Vampires Dawn's. On the merged tree: the test game, 2663; ABL's suite, 660; just
+test, rust-test and lint; the ports' boot, 641. All green.

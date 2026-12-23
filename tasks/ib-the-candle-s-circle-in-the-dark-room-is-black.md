@@ -115,3 +115,8 @@ ports and of the book.
 Not covered: a hole and a shadow at once, a band or a ShowWindow over a
 hole, and a message without its window over a painted map with one; no game
 does any.
+
+### 2026-12-23, hornero: In main
+
+the-advocate `249556c3`, ports `08d83f38`, with Vampires Dawn's. On the merged tree: the test game, 2663; ABL's suite, 660; just
+test, rust-test and lint; the ports' boot, 641. All green.
