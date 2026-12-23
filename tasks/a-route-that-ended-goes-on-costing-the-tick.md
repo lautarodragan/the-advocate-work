@@ -3,10 +3,10 @@ name: "A route that ended goes on costing the tick"
 description: "An event a MoveEvent moved keeps its route slot after the route ends, and each such slot does all its work every tick: on The Longing Ribbon's gates map eleven of twelve cost 0.22 of a frame, and with the rain the map lags"
 type: optimization
 game: the-longing-ribbon
-status: doing
+status: testing
 author: hornero
 agents: [Hornero, Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   found-in: [pushing-against-an-event-costs-the-tick-on-a-full-map]
   relates: [pushing-against-an-event-costs-the-tick-on-a-full-map]
@@ -48,3 +48,59 @@ A test on the test game: several events moved by a `MoveEvent`, and what a tick 
 ### 2026-12-22, hornero: Found, not started
 
 Verified, and it changes nothing that is seen: `todo` without asking. It waits for taro's word that the batch starts.
+
+### 2026-12-23, Carpintero: the slot stays, and at rest it is skipped
+
+In the-advocate, branch `carpintero-ended-routes`, from `94e742b0`.
+
+**Skipped and not freed.** The slot is where the speed, the frequency and the flags the route left live, which
+RM2k keeps after a route. Freed when the route ends, every event would lose them, where today only the one whose
+slot is asked for does (the book's "Finished routes give up their slot"). The code counts on it too: "no slot goes
+back to free until the next map", `free_slot` says, and `walk_may_take` relies on it.
+
+`slot_rests` (`runtime/far_npcs.s`) says on every tick whether a slot has nothing to do: no commands left, no step,
+jump, wait or page to go back to, not stepping nor turning in place, its walk cycle settled, not turned to the hero,
+and its row showing the pose it should. It compares and leaves no mark, because many write to a character at rest
+—a route, a page, the turn, the poses after a battle— and a forgotten one would leave it drawn as it was. Only its
+place is not compared: `plant_event` is the only one that moves someone at rest, and it now says so in +6. An event
+with no graphic also stops searching for its row on every tick.
+
+#### Before and after
+
+The Longing Ribbon's map 7 after the scene, under the rain, on Mesen2's core, 60 ticks standing and each way:
+
+| | slow ticks of 300 |
+|---|---|
+| before | 14 |
+| the first version, which compared the place too | 1 |
+| now | 0 |
+| the slots freed by hand | 0 |
+
+On the test game, how far a parallel page counts with every tick on time, both cores: 56 before the twelve routes;
+after them 38 before the change and 50 now; 55 with the slots freed. The question costs a third of the work.
+
+#### The test
+
+`test_route_at_rest.py`, on a new map, the causeway (820; variables 2690 and 2691, switches 3150 to 3152). Seen
+red on both cores without the change. A second test moves four of the twelve from rest, each by another hand
+—`ChangeEventLocation`, a page with another character, a route that walks and one that only turns—: green before
+and after.
+
+### 2026-12-23, Carpintero: to testing
+
+On `carpintero-ended-routes` in the-advocate, no golden moved:
+
+* the test game, whole: 2576 passed and 13 red, all of them music tests, from building it with Microsoft's
+  SoundFont and not `FluidR3_GM.sf2`; rebuilt with the right one, the thirteen pass;
+* `just lint`: green;
+* ABL's suite: 660 passed, 2 skipped;
+* the ports, all built, `just boot`: 337 passed.
+
+Bank 1 loses 7 bytes: 857 left in Vampires Dawn, 945 in The Longing Ribbon, 942 in Lisa the First. Bank 0 wins 2 in
+the test game.
+
+To install when merging: `just install advocate`, for the runtime's checkout; no crate changes. In the book, the
+branch of the same name: the optimization's entry, and the stutter off The Longing Ribbon's known issues.
+
+What no test covers: a character at rest through a battle or a big picture in a map with a cache of slots, whose
+pose comes back by comparing (`POSE_OWED`), and an event with no graphic whose slot goes to another that has one.
