@@ -2,9 +2,11 @@
 name: "Ib: Mary's colours are wrong on maps 63 and 73, and TRASH is not drawn in her bad ending"
 description: "For lack of a palette Mary's dress is white on map 63, and on 73 some of her drawings are in Ib's colours; and in the ending of map 107 the five letters that appear over the scene are not drawn. Her hair changing colour there is fixed"
 type: bug
-status: draft
+status: queued
 author: huron
 game: ib
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [ib-what-the-build-leaves-out]
   relates: [a-possible-leader-takes-a-palette-from-the-scenery]
@@ -38,3 +40,9 @@ Only looks. Other story characters are lent a palette too —Garry on 4, 30, 62,
 Seen red in a unit test and on the console, before and after:
 `/shared/captures/2026-12-23-ib-left-out/mary-map-107.png`; map 73's is beside it. The draft stays for 73, the
 dress on 63 and the letters.
+
+### 2026-12-23, hornero: Promoted, and queued after the rose
+
+taro does not want to be asked about this one, which tells the story: what can be done towards the original without a cost to choose goes in, and the
+rest waits until they have played the game. It waits for the timer's colours and the rose, which change how many palettes these maps
+have: measured again after them, some of it may be gone on its own. The letters of 107 are looked at first: a slot, not a colour.

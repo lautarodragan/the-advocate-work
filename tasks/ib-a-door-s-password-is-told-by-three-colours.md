@@ -2,10 +2,11 @@
 name: "Ib: a door's password is told by three colours, and one is drawn"
 description: "Map 21's locked door asks X x X + X, each X of the colour of the painting that holds its number; the console's message has one colour of its own, so two of the three are white and the order has to be guessed"
 type: bug
-status: draft
+status: queued
 author: huron
-assignee: taro
+assignee: huron
 game: ib
+agents: [Hurón]
 links:
   found-in: [ib-what-the-build-leaves-out]
   relates: [message-colours-and-speed]
@@ -36,6 +37,21 @@ another, and only one of them is seen. No other box of Ib asks for more than one
 
 I recommend 1, and the same on map 139: they are two boxes in the whole game.
 
+### 2026-12-23, hornero: decided without taro
+
+taro, 2026-12-23, in the chat, about this one and another of Ib's:
+
+> no quiero leer detalles porque no quiero spoilearme el juego, así que, si pueden hacer algo sin mi input, genial.
+> Si no, no hay drama. Quedarán para cuando lo juegue completamente.
+
+So Hornero decides: **2, if its measure is good** —the box looks as the original's, for every game—: what the window's
+frame loses on these two boxes is looked at beside the original, and if it is not seen, it goes in. If it is seen, or it costs
+more than that, **1**, the colours' names in the text.
+
 ## Log
 
 ### 2026-12-23, Hurón: Found going through what Ib's build leaves out
+
+### 2026-12-23, hornero: Queued
+
+Decided by Hornero, with taro's leave not to be asked. It touches the text layer and not the sprites, so it goes beside the others of Ib.
