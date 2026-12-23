@@ -102,3 +102,7 @@ To install when merging: `advocate`.
 ### 2026-12-14, Hornero: Merged and verified
 
 Merged as the-advocate bc6599ec, ports 0471e3e8; main had not moved, so the merged trees are the branches' byte for byte (checked) and Hurón's run stands: test game and ports boot green after their goldens, ABL 659. Looked at Vampires Dawn's menu with the bar on Asgar. Delivered.
+
+### 2026-12-22, hornero: The rows are done; the face and the bar wait for taro
+
+taro saw the rows even in A Blurred Line and closed `the-menu-s-rows-cannot-be-evenly-spaced-on-the-cell-grid`. The other half of the report, the face's top against the selection bar's, was not mentioned.

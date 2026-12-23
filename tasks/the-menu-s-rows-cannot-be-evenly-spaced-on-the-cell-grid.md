@@ -2,7 +2,7 @@
 name: "The menu's rows cannot be evenly spaced on the cell grid"
 description: "On the pause menu each member's five lines go 16, 16, 16 and 11 lines apart: the four in cells can only go every 16, and five at 16 do not fit in the row's 72; evening them means taking the lines off the grid"
 type: feature
-status: testing
+status: done
 author: huron
 agents: [Hurón, Tijereta]
 assignee: taro
@@ -146,3 +146,11 @@ the-advocate `d9cd19ff`, ports `5c08a5d2`, with the merged tree checked whole: `
 ### 2026-12-22, hornero: In main
 
 the-advocate `4a9c63c9`, ports `5307ffad`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2558, and the crate convert.
+
+### 2026-12-22, hornero: Seen by taro, and closed
+
+taro, in chat, on A Blurred Line in Mesen:
+
+> lo olvidé completamente 🙈 pero sí, se ven perfectos!
+
+Not yet seen on the TV, nor The Way's menu.

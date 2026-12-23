@@ -2,7 +2,7 @@
 name: "The first box after a battle shows three frames of garbage"
 description: "The message window opens over the map with what the battle left in its text tiles: red and white noise in the lines below the first, one line less each frame, for three frames"
 type: bug
-status: testing
+status: done
 author: hornero
 assignee: taro
 agents: [Hornero, Cardón]
@@ -91,3 +91,11 @@ Not covered by any test: a custom menu between two boxes, which goes through the
 ### 2026-12-22, hornero: In main
 
 the-advocate `317c2bf6`, ports `dc274b6f`, with the merged tree checked whole: the same tree, file by file, as the branch's, on which Cardón ran `just test` 41, lint, boot 336, ABL 660 and the test game 2560.
+
+### 2026-12-22, hornero: Played by taro, and closed
+
+taro, in chat, on A Blurred Line in Mesen:
+
+> No vi el error. Acabo de probarlo, por si las dudas, en los Back Alleys que llevan a los Rat Tracks, y no hubo glitches visuales luego de la batalla, al hablar con el Bum que funciona de Inn.
+
+That last battle does not meet the bug's condition, a box right before the battle. The Hover Tram's scene does, map 311 event 1 —"There he is! Get him!", the battle, "Bring us up!"—, and taro had just played it too and saw nothing wrong. `test_boxes_around_screens.py` looks at every frame of it in the test game.

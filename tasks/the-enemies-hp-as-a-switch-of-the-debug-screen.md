@@ -2,7 +2,7 @@
 name: "The enemies' HP as a switch of the debug screen"
 description: "--enemy-hp still works: the target window shows each enemy's HP. taro would put it on the debug screen beside the tint and the weather, but the State page has had no free row since 2026-12-14"
 type: feature
-status: testing
+status: done
 assignee: taro
 author: aguara
 agents: [Aguará, Tijereta]
@@ -160,3 +160,9 @@ taro, in chat, playing A Blurred Line in Mesen from the debug map's "After the D
 > El toggle de invencibilidad anda perfecto
 
 Enemy HP, the other half, was not mentioned: it stays in testing.
+
+### 2026-12-22, hornero: Enemy HP played by taro, and closed
+
+taro, in chat, of Enemy HP in A Blurred Line on Mesen:
+
+> Ah, sí! Eso también anda perfecto.
