@@ -28,4 +28,4 @@ bytecode, in the flash's counter and in the wait.
 * **Before, on Vampires Dawn's cartridge**: on map 140 she stays on her knees after the spell and
   nothing more happens, on both cores. **After**: the flash, S296 on, map 27, and its tenth chapter
   leads on to 94 (`test_aysha_s_end_leads_back_to_the_castle` in the ports).
-* In the test game, `flash-long`, on both cores.
+* In the test game, `lightning-long`, on both cores.
