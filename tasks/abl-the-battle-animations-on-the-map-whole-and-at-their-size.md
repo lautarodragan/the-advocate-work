@@ -66,3 +66,103 @@ It goes before everything else but Select, which is small. The count of where it
 ### 2026-12-23, hornero: Given to Carpintero
 
 From the-advocate `3f7f4e5b`, the ports `d03ca5b0` and the book `058db99`. First the measure and the design, then building.
+
+### 2026-12-23, Carpintero: Measured, and the design: a box that follows the drawing, in as many rows as the map leaves
+
+At the-advocate `3f7f4e5b` and the ports `d03ca5b0`, from the game's `data/` —every frame of every animation a map shows, composed at RM2k's size with a throwaway script— and from the runtime's and the converter's code. The original beside the console is being captured apart; this entry is the numbers and the design.
+
+#### What a frame is, measured
+
+388 `ShowBattleAnimation` on 81 maps, of 42 animations, as Hornero counted. **The box of an animation is big because its cells move, not because they are big**: number 62, the lightning, is one 96x96 cell that travels over 384x384. What a frame *draws* is small. Per animation: its box in RM2k's pixels —the console shows the map at RM2k's size, a pixel a pixel, so that is its size here too—, what today's 64x64 box shrinks it to, its cells, how many 8x8 tiles one frame draws (the most, and the mean), the widest run of drawn pixels on a line, its colours at 15 bits, and the fades its cells ask for.
+
+| # | sheet | scope | frames | box in RM2k | today | cells: distinct / most in a frame | 8x8 tiles drawn in a frame: most / mean | widest line, px | colours | fades | maps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | hit | target | 15 | 112x128 | 50 % | 4 / 1 | 28 / 16 | 18 | 5 | none | 11, 19, 20, 26, 96, 157 and 2 more |
+| 2 | hit | target | 8 | 156x156 | 41 % | 7 / 2 | 35 / 16 | 27 | 9 | none | 19, 96 |
+| 3 | hit | target | 11 | 144x190 | 33 % | 9 / 2 | 57 / 25 | 38 | 7 | none | 2, 19, 96, 157, 165, 203 |
+| 6 | Sword1 | target | 6 | 160x160 | 40 % | 3 / 1 | 26 / 13 | 14 | 5 | none | 157 |
+| 8 | Sword1 | target | 6 | 160x160 | 40 % | 3 / 1 | 26 / 13 | 14 | 5 | none | 142, 157 |
+| 9 | Spear | target | 10 | 120x120 | 53 % | 4 / 1 | 12 / 7 | 9 | 5 | none | 11 |
+| 13 | Axe | target | 5 | 192x192 | 33 % | 3 / 1 | 22 / 14 | 21 | 5 | none | 157 |
+| 14 | Axe | target | 7 | 144x224 | 28 % | 4 / 1 | 21 / 13 | 29 | 5 | none | 157 |
+| 18 | fang | target | 16 | 240x224 | 26 % | 4 / 1 | 22 / 15 | 15 | 4 | none | 157 |
+| 20 | fang | target | 9 | 200x200 | 32 % | 6 / 1 | 24 / 17 | 22 | 5 | none | 142, 157 |
+| 35 | etc | screen, global | 25 | 504x336 | 12 % | 6 / 4 | 885 / 574 | 184 | 5 | 25 to 80 % | 206 |
+| 38 | absorption | target | 23 | 208x216 | 29 % | 8 / 7 | 43 / 18 | 46 | 10 | 25 to 50 % | 159, 166, 318 |
+| 42 | Hit | target | 7 | 216x96 | 29 % | 5 / 2 | 28 / 15 | 56 | 10 | none | 165 |
+| 62 | paralysis | target | 24 | 384x384 | 16 % | 16 / 1 | 148 / 41 | 68 | 3 | none | 2, 99, 105, 147 |
+| 72 | Barrier | target | 27 | 96x96 | 66 % | 17 / 1 | 144 / 133 | 96 | 16 | 35 to 75 % | 172, 276 |
+| 77 | Fire1 | target | 20 | 192x192 | 33 % | 16 / 2 | 45 / 20 | 52 | 8 | none | 3, 99, 153, 154, 155, 156 and 5 more |
+| 78 | Fire1 | target | 24 | 144x176 | 36 % | 18 / 1 | 104 / 34 | 55 | 8 | 25 to 50 % | 2, 3, 212, 215, 306 |
+| 79 | Fire1 | target | 28 | 512x384 | 12 % | 36 / 2 | 144 / 62 | 124 | 9 | 10 to 80 % | 3 |
+| 81 | Fire1 | screen | 25 | 408x280 | 15 % | 36 / 6 | 172 / 106 | 137 | 9 | 25 to 50 % | 215 |
+| 82 | Fire1 | screen, global | 28 | 536x416 | 11 % | 12 / 3 | 179 / 68 | 147 | 9 | 25 to 50 % | 3, 311 |
+| 90 | explosion | target | 22 | 192x192 | 33 % | 16 / 1 | 63 / 24 | 88 | 15 | 25 to 85 % | 285 |
+| 91 | explosion | target | 28 | 272x240 | 23 % | 16 / 1 | 104 / 24 | 130 | 15 | 5 to 50 % | 209, 212, 261 |
+| 93 | explosion | screen | 22 | 384x260 | 16 % | 28 / 7 | 230 / 117 | 106 | 15 | 5 to 50 % | 212 |
+| 96 | Water | target | 22 | 192x192 | 33 % | 4 / 1 | 399 / 145 | 176 | 10 | 10 to 50 % | 159 |
+| 101 | earth | target | 18 | 192x316 | 20 % | 5 / 5 | 22 / 18 | 34 | 13 | none | 11, 233 |
+| 124 | dark | screen, global | 30 | 304x216 | 21 % | 7 / 4 | 233 / 140 | 181 | 9 | 25 to 50 % | 217, 312 |
+| 132 | Poison | target | 20 | 96x96 | 66 % | 6 / 1 | 51 / 12 | 55 | 5 | none | 9, 11, 14, 133, 134, 135 and 6 more |
+| 133 | Dark | target | 20 | 96x96 | 66 % | 4 / 1 | 26 / 7 | 30 | 7 | none | 147 |
+| 136 | Spear | target | 20 | 112x112 | 57 % | 2 / 1 | 5 / 1 | 5 | 4 | none | 26 |
+| 137 | Cold | target | 20 | 376x336 | 17 % | 10 / 7 | 50 / 14 | 34 | 13 | none | 19, 46, 96 |
+| 139 | hit | target | 11 | 144x190 | 33 % | 9 / 2 | 57 / 25 | 38 | 7 | none | 45, 46, 98 |
+| 140 | absorption | target | 23 | 208x216 | 29 % | 6 / 7 | 43 / 15 | 46 | 10 | 25 to 50 % | 142 |
+| 141 | Fire1 | target | 24 | 144x152 | 42 % | 20 / 3 | 104 / 51 | 55 | 8 | 25 to 50 % | 49, 52, 54, 64 |
+| 142 | Holy | target | 26 | 144x144 | 44 % | 3 / 1 | 42 / 13 | 87 | 3 | 50 to 50 % | 58 |
+| 143 | Wind | target | 17 | 200x120 | 32 % | 10 / 2 | 82 / 30 | 53 | 13 | none | 58 |
+| 144 | hit | target | 15 | 104x128 | 50 % | 4 / 1 | 28 / 11 | 18 | 5 | none | 61 |
+| 145 | launch.png | target | 15 | 104x208 | 30 % | 3 / 2 | 10 / 5 | 11 | 12 | none | 92 |
+| 146 | FortAnims | target | 20 | 96x144 | 44 % | 5 / 1 | 38 / 7 | 26 | 6 | none | 95 |
+| 147 | FortAnims | target | 20 | 96x144 | 44 % | 5 / 1 | 38 / 8 | 26 | 6 | none | 95 |
+| 148 | etc | screen | 30 | 432x304 | 14 % | 10 / 8 | 311 / 163 | 110 | 1 | 10 to 50 % | 99 |
+| 168 | Explosion | target | 20 | 96x96 | 66 % | 4 / 1 | 26 / 6 | 44 | 15 | none | 281, 282, 283, 324, 325, 326 and 16 more |
+| 169 | Absorption | target | 20 | 96x96 | 66 % | 2 / 1 | 24 / 21 | 44 | 4 | none | 266 |
+
+What it says:
+
+* **32 of the 42 draw 64 tiles or fewer in their biggest frame**, which is exactly what today's box uploads: 2 KB, one row of blocks. They are shrunk only because the box is fixed to the target and holds the whole travel of the cells.
+* **Six more draw up to 148** (62, 72, 78, 79, 91 and 141, and 143 with 82): two or three rows of blocks in their worst frame, one in most.
+* **Six are big**: 81 (172), 82 (179), 93 (230), 124 (233), 148 (311), 96 (399), and 35, a translucent sheet over the whole screen, 885.
+* **No animation has more than 16 colours, and 37 have 15 or fewer**: one sprite palette is enough for each, as today.
+* **A frame stays two console frames**, all of them (`BattleAnimation`'s `num_frames = GetRealFrames() * 2`). Between a third and all of an animation's frames repeat the drawing of the one before, only moved.
+* 16 animations fade their cells, from 5 to 85 %. An object is opaque or absent, and its colour math is the palette's, not the pixel's: that stays the cut at half it is today.
+
+#### What the console has
+
+* **The sprite bank**: Wally reserves the box's 64 tiles in it, last or nearly. Past the bank and up to the layout's sprite tiles there is room nobody draws from but the message's arrow, the inn's gold window and a common event's set of pictures (`common_room` in rm2k-snes-mapdata): on map 105 the bank ends at tile 192 of 384, three rows of blocks more; the build says it per map.
+* **A vblank**: the box's 2 KB are four of the five poses a vblank's budget counts, and it yields to a window's line, a substitution's layer and a tint. So one row of blocks a vblank, and two in the time a frame stays.
+* **A line**: 34 slivers. A 96-pixel cell is 12; the widest frame of the six big ones, 17 to 32 of 8 pixels, more cut in 32x32 objects.
+* **BG2** is the layer above and the window, at 4 bits, behind the objects of priority 2 and 3. A band of it over the animation's lines, as the wide pictures', would hold the big six with colour math for their fades; it takes the layer above off those lines, a background palette the map may not have, and a tilemap and tiles written every frame. Not in this round: see below.
+
+#### The paths, and where each breaks
+
+1. **The box that follows the drawing** (objects, one row of blocks). Each frame composed at its size, cut to what it draws, and the box placed where that is. Breaks at 64 tiles a frame: 32 animations whole, the rest not.
+2. **More rows of blocks, past the bank**. The same, with as many rows as the map leaves, a row a vblank. Breaks at the map's room (one to four rows more), at 34 slivers a line with the characters, and at the frame's time: a drawing of three rows shows a tick late, one of four runs at half the frames.
+3. **Cells kept in VRAM and reused**. A 96x96 cell is 144 tiles; the room holds one or two, and an animation has 3 to 36 distinct ones (zoomed, toned, faded each count). It saves the upload only where a frame repeats the drawing of the one before, which path 1 already does by moving the objects without uploading. Not taken.
+4. **Frames streamed over several vblanks into a second copy** (double buffer). Needs twice the room; the maps that have it are few. Instead each row of blocks switches to the new drawing in the vblank its tiles go up, so the screen never shows new tiles in old objects.
+5. **BG2 with colour math**, for the big six and the fades. Left as a plan.
+
+#### The design
+
+**An animation is drawings, and a frame is a drawing and where it goes.** The converter composes each frame at RM2k's size, drops what a 256x224 screen cannot show of a `screen` one, cuts it to what it draws, and cuts that into 32x32 objects and, where a block is sparse, 8x8 ones, as the small pictures are cut. Two frames with the same pixels are one drawing. A drawing is laid out in rows of blocks, 64 tiles each; each row has its objects —where, which tile, which size—, plain in the cartridge, and its tiles, compressed as today's frames.
+
+**A map has a room**: the box's row in its bank, as today, and as many rows as fit past the bank —under the layout's sprite tiles, past the arrow, the gold window and the largest common set that fits there, which keep what they had—. Wally is not touched: no map's bank, layout or colours change.
+
+**An animation goes whole, at 100 %, on a map whose room holds its biggest drawing**, and otherwise shrunk, whole, by the largest percent whose drawings fit that room —not to a box: to the room—. So the converter makes one version of an animation per room its maps have, and no more. No threshold: the percent is searched.
+
+**The console** uploads a row of blocks a vblank, as it does the box, and each row's objects change to the new drawing's with the vblank that brings its tiles: until then the row shows the old one where it was. A drawing that takes more rows than its frame has vblanks is finished, and the next one to go up is the frame's that is due then: the clock, the sounds and the flashes do not wait. The frame that only moves the drawing uploads nothing.
+
+**Not hidden any more**: the *global* ones (35 on 206, 82 on 311, 124 on 312) are the same drawing at every point of a 320x160 grid fixed to the map, as `BattleAnimationMap::DrawGlobal` does; the console repeats the objects. Maps 9 and 157, which have no palette for it, are the last step: the animation drawn in the nearest colours of a palette the characters have, which costs them nothing.
+
+**What is left for the others**: the big six where the room is short, shrunk by what it asks; the fades, a cut at half; the flash on a target that shares its palette, as today. And as a plan, the band of BG2.
+
+**In the cartridge**: more bytes of frames, since they are no longer 64 tiles at most; the build says how many. Only objects and tiles: nothing in the `.msu`.
+
+#### Order of building
+
+1. The converter's cut and the console's rows, with the room of one row: every animation that fits a row goes at 100 %. The intro's 77 and 78 and map 105's 62 for most of their frames... which is why step 2 comes with it:
+2. The rows past the bank.
+3. The global ones.
+4. The lent palette, for maps 9 and 157.
