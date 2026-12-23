@@ -2,7 +2,7 @@
 name: "An actor with no parameter curves boots at 0 HP"
 description: "The test game's Hero, whose database entry has no parameter curves, starts the game at 0 HP where his maximum is 1: `FullHeal` gives him 1, and the battle rules say 1, but the reset leaves 0, and a ChangeHP that is not lethal leaves him at 0 instead of RM2k's 1"
 type: bug
-status: testing
+status: done
 agents: [tijereta, Mulita]
 author: tijereta
 assignee: taro
@@ -80,3 +80,9 @@ Nobody (14) boot with 1 HP. It was red before this, with
 ### 2026-12-16, Hornero: Merged and verified
 
 Mulita's series is merged into main: the-advocate d037a8b3, ports 138dd61b. Verified on the merged tree, together with Carpintero's series, with the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores, with Carpintero's patched bsnes core (1752 passed; one bsnes flake, the-name-box-and-items-screen-test-is-flaky-in-bsnes, which passed alone four times); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). The book's divergence on a 2003 game's battle commands now describes each actor's own list.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

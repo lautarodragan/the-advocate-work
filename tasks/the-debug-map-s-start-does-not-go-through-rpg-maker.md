@@ -2,7 +2,7 @@
 name: "The debug map's start does not go through RPG Maker"
 description: "ABL's Map1000.json carries a `start`, a field of ours RPG Maker's files have no place for: exported with `advocate export` and imported again, data/ loses it"
 type: tooling
-status: testing
+status: done
 assignee: taro
 author: mulita
 agents: [Mulita]
@@ -109,3 +109,9 @@ To install when merging: `just install advocate` (rm2k-project, rm2k-snes-cartri
 ### 2026-12-13, Hornero: merged and verified
 
 Merged: the-advocate bf871fc0, ports ac2e1928, docs be3f76e. Verified on the merged tree with its advocate installed: cargo fmt --check, just test, crate tests of project, convert and cartridge, just lint, just test-game (1689 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (262), ABL's just tests (659, 2 skipped).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

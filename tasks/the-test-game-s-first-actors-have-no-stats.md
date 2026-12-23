@@ -3,7 +3,7 @@ name: "The test game's first actors have no stats, and the menu shows them dead"
 description: "Actors 1 to 3 of the test game's database —the Hero, Alda and Bram— carry no parameter curves, so their maximum HP is 1 and their HP 0: the pause menu writes them as Death, HP 0 / 1, and the slot screen and every golden of the menu show it"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [calandria, Mulita]
 author: calandria
@@ -117,3 +117,9 @@ install when merging: the only change outside `test-game/` and the ports'
 tests is comments, in `runtime/encounters.s` and
 `rm2k-snes/events/src/compile.rs`. ABL's whole suite green; the test
 game's whole suite once with every change, at the end.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "An autostart page a refresh activates starts in that frame"
 description: "The refresh marks an autostart page the moment it becomes active, so one activated by another page's last command starts in that page's frame, before a parallel common event of the next frame can turn it off; RPG_RT marks it on the next frame's CheckEventAutostart. Taking the mark out broke ten of Desert Nightmare's tests"
 type: bug
-status: testing
+status: done
 author: huron
 agents: [Hurón]
 assignee: taro
@@ -91,3 +91,9 @@ RM2k keeps it. No game seen to do it.
 ### 2026-12-17, Hornero: Merged and verified
 
 Merged into main: the-advocate 406db83c, ports 08d4c3dd, docs 74b71c5. Verified on the merged tree with its tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores; the ports' just build and just boot; and ABL's suite, all green. The goldens looked at by Hornero: steps of phase.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

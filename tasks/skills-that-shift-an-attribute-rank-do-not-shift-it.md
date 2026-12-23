@@ -3,7 +3,7 @@ name: "Skills that shift an attribute rank do not shift it"
 description: "A skill with affect_attr_defence —Heat Barrier, Cold Barrier— should move its target's rank in its attributes for the rest of the battle; the battle does its damage or healing and the ranks stay"
 type: bug
 game: abl
-status: testing
+status: done
 assignee: taro
 author: chaja
 agents: [Chajá, Aguará, Cardón]
@@ -133,3 +133,9 @@ Kersh. And the change is a damage number, not a look. Nothing to see in
 ABL's play. If it is checked by hand, it is with that case: Kersh casts Heat
 Barrier and the Dragon's Flame Field then does about half (30 where it was
 ~57).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

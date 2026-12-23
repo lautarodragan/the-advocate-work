@@ -3,7 +3,7 @@ name: "`just culprits` reads the dump without the project's common events"
 description: "The ports' `just culprits` passes the game's data/ to `rm2k-snes-events culprits`, but the converter compiles the dump with the project's own common events forked in, so in a game that brings its own the commons' report is not the cartridge's"
 type: bug
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [calandria]
 author: calandria
@@ -65,3 +65,9 @@ Checked on The Frozen World, ports branch `calandria-step4`: the build's
 replace; the printed table is the same for both, since it shows only the
 commands that leave a page out or are skipped, and none of the four does.
 ABL's table, through the new recipe, equal to the old one's.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

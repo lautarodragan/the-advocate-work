@@ -2,7 +2,7 @@
 name: "The suites take considerably less, covering the same"
 description: "The test game runs in one process unless told otherwise: 1 h 24 min in series, 13 to 26 in parallel. That first, and then where the time of the whole verification goes, measured, without losing a case, a core or a golden"
 type: test
-status: testing
+status: done
 author: taro
 agents: [Hornero, Carpintero]
 assignee: taro
@@ -257,3 +257,9 @@ be read.
 Run 50401590689, on the-advocate `38928622`: green in 18 min 40 s, where it
 took 51 min 25 s before this task. Its test game step is 890 s; it was 2,681
 in series, and 1,724 with only the processes.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

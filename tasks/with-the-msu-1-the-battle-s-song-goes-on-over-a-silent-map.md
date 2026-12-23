@@ -2,7 +2,7 @@
 name: "With the MSU-1, the battle's song goes on over a silent map"
 description: "battle_bgm's silence turns the SPC700's stream off and not the MSU-1's track: after a battle won on a map where nothing played, the battle's track plays on until the next song"
 type: bug
-status: testing
+status: done
 author: calandria
 agents: [Calandria]
 game: test-game
@@ -129,3 +129,9 @@ runtime; no opcode, no RAM, no new song.
 ### 2026-12-18, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate d7fe4e21, docs 32570072. Run whole on the merged tree, with The Longing Ribbon in: just lint, every game's build with its tracks, the ports' just boot (296 passed), ABL's suite (660 passed) and just test-game (2043 passed).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

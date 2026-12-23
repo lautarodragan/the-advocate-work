@@ -2,7 +2,7 @@
 name: "The flash check reads a route's sound as a graphic change"
 description: "The converter's walk over a route on the hero, to know its graphic when a flash comes, steps over command 35 without its two operand bytes"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [Calandria, Hurón]
@@ -126,3 +126,9 @@ byte is 34 before a flash, and Calandria rebuilt ABL, Zounds and Frozen
 World before and after with the `.sfc` and `.msu` byte for byte equal.
 It is checked by the converter's and the events crate's unit tests (`just
 crate-test convert`, `just crate-test events` in the-advocate).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

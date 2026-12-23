@@ -99,3 +99,11 @@ Not measured: how much other games gain. Only The Longing Ribbon was profiled.
 ### 2026-12-22, hornero: In main
 
 the-advocate `317c2bf6`, ports `dc274b6f`, with the merged tree checked whole: the same tree, file by file, as the branch's, on which Cardón ran `just test` 41, lint, boot 336, ABL 660 and the test game 2560.
+
+### 2026-12-22, hornero: taro: there is still lag, with the rain
+
+taro, in chat, of The Longing Ribbon's map 7:
+
+> solo hay lag en ese mapa si el clima está prendido (la lluvia). Si lo apago con el debug menu, no hay lag.
+
+It is against what was measured here, no slow tick with rain or without. To be measured again.

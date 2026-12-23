@@ -2,7 +2,7 @@
 name: "The book cites, in the present, A Blurred Line tests that left"
 description: "Seven book pages say a test of ABL's suite covers something, and that test file no longer exists: it moved to the test game or was deleted with its test page"
 type: docs
-status: testing
+status: done
 author: calandria
 assignee: taro
 agents: [Tijereta]
@@ -76,3 +76,9 @@ The book's `ee2c0dc`, on `tijereta-docs-batch`. Each file checked by name agains
 - `internals/events.md` and ABL's camera decision: the test game's `test_jumps.py` and `test_camera.py` (`abad94c6`, 2026-11-22).
 
 The seventh line, `internals/the-msu-file.md`'s debug screen tests, had already been fixed: it names the test game's `test_debug_screen.py`. Relative links of the touched pages checked with a script, and `mdbook build` passes.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

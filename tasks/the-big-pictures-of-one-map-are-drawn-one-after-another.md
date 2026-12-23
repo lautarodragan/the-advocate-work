@@ -2,7 +2,7 @@
 name: "The big pictures of one map are drawn one after another"
 description: "The converter prepares the maps in parallel and each map's big pictures in series: a map with seventy, Ib's storybook's, holds a build from nothing for some fifteen minutes on one thread"
 type: debt
-status: testing
+status: done
 author: mulita
 agents: [Mulita]
 game: ib
@@ -78,3 +78,9 @@ pause menu: it merges without conflicts, and nothing was run on that merge.
 ### 2026-12-22, hornero: In main
 
 the-advocate `4a9c63c9`, ports `5307ffad`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2558, and the crate convert.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -3,7 +3,7 @@ name: "A skill rolls past where vExecute returns"
 description: "Once a skill's damage kills, or once one against enemies missed the HP or SP it touches, RM2k stops rolling and applying; the battle and its model still roll and apply the parameters and the attribute ranks after it"
 type: bug
 game: abl
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [Cardón]
@@ -119,3 +119,9 @@ MinorFire also lowers agility. The change shows only in randomness and
 in a parameter of a dead or missed target, and neither is on screen.
 There is nothing to play-test here. What covers it is the model's
 `tests/skill_results.rs` and `test_a_kill_lowers_nothing_after_it`.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

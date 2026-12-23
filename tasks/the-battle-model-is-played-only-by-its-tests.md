@@ -3,7 +3,7 @@ name: "The battle model is played only by its own tests"
 description: "With the battle's JSON questions gone, rm2k-snes-battle's simulate.rs —the battle played with the console's rules, some 2,700 lines— and field.rs are reached only by the crate's tests; only the constants screen.rs reads are the converter's"
 type: refactor
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [calandria, Tijereta]
 author: calandria
@@ -212,3 +212,9 @@ runtime's changes are comments only).
 ### 2026-12-15, hornero: Merged and verified
 
 Merged into main with Calandria's, Carpintero's and Tijereta's batches together (the-advocate 6abd879c, ports f11ed804, docs 905b17b) and verified on the merged tree: just test, lint, rust tests with DITTO_CORPUS, the test game on both cores with the frame-skip bsnes (1740 passed), the ports' boot (269 passed) and ABL's suite (659 passed). The patched bsnes is now the machine's global core.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

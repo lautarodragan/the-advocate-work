@@ -2,7 +2,7 @@
 name: "A tile event as four objects costs Zounds' map 96 its tick per frame"
 description: "Drawing an event's tile as four 8x8 objects costs the CPU some 250 cycles more than one 32x32: Zounds' map 96, already at the edge with its fifty-six switches, goes from 120-123 frames per 120 ticks to 126-128, and its test asks for 122"
 type: bug
-status: testing
+status: done
 author: cardon
 agents: [Cardón]
 game: zounds
@@ -82,3 +82,9 @@ The Book of Three 11 and 1, The Way 17 and 1, Vampires Dawn 62 and 17, Zounds 58
 Merged and pushed, the-advocate `43956659`, the ports `3e90daa1`, with the whole verification green on
 the merged tree: `just test` 41, lint, `just boot` 332, ABL 660, the test game 2544, the crates
 wally, convert and mapdata.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

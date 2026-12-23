@@ -2,7 +2,7 @@
 name: "ABL's suite is not green without the debug map"
 description: "advocate.toml says the suite does not depend on [debug] debug_map, but with it off two tests fail, on main too: the opening playthrough's golden was taken through the room's door, and map 1000's versioned patch is left over"
 type: bug
-status: testing
+status: done
 assignee: taro
 agents: [carpintero, Carpintero]
 author: carpintero
@@ -62,3 +62,9 @@ Ports `carpintero-fixes`, commit `ea04fea0`, as taro answered on 2026-12-02.
 * Gone, since they only ran without the map: the `skipif`s of `test_debug_map.py` and `test_hover_tram_scene.py`, the opening playthrough's path from map 4, and `test_video.py`'s condition on the debug-map request.
 
 Not a test of its own: the only way to see it is building the clean delivery, which the suite does not do.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

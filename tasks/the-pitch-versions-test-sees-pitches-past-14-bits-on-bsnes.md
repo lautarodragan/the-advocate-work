@@ -2,7 +2,7 @@
 name: "The pitch-versions test sees pitches past 14 bits on bsnes"
 description: "test_the_pitch_is_the_bank_s_times_the_version_s_factor[bsnes] fails about one run in five with a pitch no voice can hold (17896, 40594, 63539): flaky, on main, not on snes9x so far"
 type: bug
-status: testing
+status: done
 author: hornero
 assignee: taro
 agents: [Aguará]
@@ -145,3 +145,9 @@ On the-advocate `dcc70de8` (main had not moved from d5f62523, so no merge):
 ### 2026-12-08, Hornero: merged and verified
 
 Merged in the-advocate as the merge of aguara-pitch on d5f62523. Verified on the merged tree: just test, and just test-game 1610 passed with no red, the bsnes case included. Only a test changed: nothing to rebuild or deliver.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "ABL: two comments cite tests that moved to the test game"
 description: "test_scenes_golden.py's docstring says the talk family is in tests/rpgmaker/test_talk_golden.py, and test_debug_map.py sends to test_map_permissions.py: both files left ABL on 2026-11-30 for the test game"
 type: docs
-status: testing
+status: done
 author: calandria
 assignee: taro
 agents: [Tijereta]
@@ -49,3 +49,9 @@ The search: every `test_*.py` named in `abl/tests` and the ports' `tests/`, agai
 - `9950dc48`: the ports' root `tests/test_walkers.py` said ABL's `tests/abl/test_walkers.py` "walks" the pacers; it went in `8594bfe1`, now said in the past.
 
 Verified: ABL's `just tests` in this worktree of the ports, with the global tools (nothing of the-advocate reaches ABL here), 659 passed and 2 skipped; `abl.sfc` sha256 `bcb4b34b…`. The ports' root tests were not run: only a docstring changed there.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

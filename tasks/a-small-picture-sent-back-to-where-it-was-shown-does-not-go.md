@@ -2,7 +2,7 @@
 name: "A small picture sent back to where it was shown does not go"
 description: "A MovePicture whose place is its ShowPicture's compiles to one with no place, so a picture drawn with objects that another move took elsewhere stays there: a menu's bar that slides in and out again does not slide out"
 type: bug
-status: testing
+status: done
 author: tijereta
 agents: [Tijereta]
 game: advocate
@@ -98,3 +98,9 @@ the thirteen builds, `just boot` 314 and A Blurred Line's suite 660, all green.
 
 the-advocate `b279c860`, with the whole verification green on the merged tree: the
 thirteen builds, boot 314, A Blurred Line 660, the test game 2,287.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

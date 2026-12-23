@@ -3,7 +3,7 @@ name: "The test game's MSU-1 effects break bsnes late in the suite"
 description: "Run whole, the test game's suite crashes bsnes with a segfault, or fails an envelope, in test_msu_effects.py; the file alone, or the test_m* files together, pass"
 type: bug
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [chaja, tijereta]
 author: chaja
@@ -256,3 +256,9 @@ To merge: the-advocate `tijereta-msu` (two commits and the merge of
 main), the ports' `tijereta-msu` (two commits, `test_cores.py`'s
 docstring and `test_video.py`). Nothing to reinstall: the harness is a
 link to `~/the-advocate`'s tree, so it changes when the merge lands.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "The suites keep every console they opened"
 description: "A worker of the suites grows with each console it opens, to 1.8 GB in ABL's: the old ones wait for Python's cycle collector, and glibc keeps what they free. A trial took ABL's suite from 4.9 GB to 3.0 GB at its peak"
 type: optimization
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Carpintero]
 assignee: taro
@@ -170,3 +170,9 @@ checkout, so the merge is enough.
 ### 2026-12-17, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate ab6edc01, ports fcb579b0. The merged trees are Carpintero's branches', so his runs hold.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

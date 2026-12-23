@@ -2,7 +2,7 @@
 name: "The MSU-1 track replacements have no user"
 description: "Since ABL stopped passing Gaden.mp3, no port passes --replacements: the tools' feature that takes a song's MSU-1 track from a recording is code nobody runs but its unit test. Keep it or remove it?"
 type: tooling
-status: testing
+status: done
 assignee: taro
 author: chaja
 agents: [Chajá, Aguará]
@@ -75,3 +75,9 @@ No ROM changes for this one: of the thirteen ports, the nine without copies or a
 Merged and pushed, the-advocate `e3cc6e3c`, the ports `04587f54`, with the whole verification green on
 the merged tree: `just test` 41, lint, `just boot` 328, ABL 660, the test game 2534, and the crates
 rm2k-snes-audio and events.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

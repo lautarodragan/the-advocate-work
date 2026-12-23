@@ -2,7 +2,7 @@
 name: "Without the MSU-1, a song the map and the battle share starts over"
 description: "A battle whose song is the one the map plays goes on with it in RM2k, and here with the MSU-1; on the SPC700 the battle's package is uploaded in silence, so the song starts over on the way in and on the way back"
 type: bug
-status: testing
+status: done
 author: calandria
 game: test-game
 agents: [Hurón]
@@ -168,3 +168,9 @@ No golden changed. **To install when merging**: `just install advocate`.
 the-advocate `f31deb27`, with the whole verification green on the merged tree: boot
 326, A Blurred Line 660, the test game 26
 2487. Not in the builds delivered on 2026-12-19.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

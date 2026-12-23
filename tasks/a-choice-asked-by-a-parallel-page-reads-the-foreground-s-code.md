@@ -2,7 +2,7 @@
 name: a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code
 description: "A ShowChoice from a parallel event, common or the map's, is drawn and answered with the foreground page's code pointer: its options show text from anywhere, and the answer moves the foreground's cursor and not the parallel's. LISA's \"Exit Game?\" and Düsterburg's first question"
 type: bug
-status: testing
+status: done
 author: Hornero
 agents: [Calandria]
 assignee: taro
@@ -148,3 +148,9 @@ Before and after: `/shared/captures/2026-12-17-a-parallels-choice/`.
 ### 2026-12-17, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate 74458a1d, ports 3ef9cfe8, docs 54a28932. Verified on the merged tree with its tools, all green: cargo fmt, just test, the screens, mapdata, convert, wally and events crates' tests, just lint, just test-game on both cores (1884 passed), the ports' just build and just boot (281 passed) and ABL's suite (660 passed). The new goldens looked at by Hornero.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

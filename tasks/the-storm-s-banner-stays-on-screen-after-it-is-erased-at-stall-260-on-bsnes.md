@@ -3,7 +3,7 @@ name: "The storm's banner stays on screen after it is erased, at stall 260 on bs
 description: "test_storm.py's stall 260 on bsnes: with one arrival timing the banner and its colours stay drawn after BAND_KIND goes to none, for good; red on every run with the loads' polling, green with a Wait before the case's jump"
 type: bug
 game: test-game
-status: testing
+status: done
 author: huron
 assignee: taro
 agents: [Hurón]
@@ -106,3 +106,9 @@ Merged into main and pushed (the-advocate dc2d6352, ports 814eebb4, docs fa480c1
 ### 2026-12-15, hornero: What is left
 
 Left a draft for the two paths Hurón named as still uncovered: a-band-leaving-late-after-a-full-vblank-on-two-more-paths.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "Zounds enters its debug room by a page, not by a start"
 description: "Zounds still goes into its debug room by page 0, a test case that teleports there and adds Uname and Kazar; ABL moved to a start position on 2026-12-02. Moving Zounds too changes its ROM, its harness and its room's data"
 type: refactor
-status: testing
+status: done
 assignee: taro
 author: aguara
 agents: [Aguará]
@@ -105,3 +105,9 @@ brings, Frozen World, El Dorado and The Way, 116 passed. The whole suites ran be
 Merged and pushed, the-advocate `e3cc6e3c`, the ports `04587f54`, with the whole verification green on
 the merged tree: `just test` 41, lint, `just boot` 328, ABL 660, the test game 2534, and the crates
 rm2k-snes-audio and events.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

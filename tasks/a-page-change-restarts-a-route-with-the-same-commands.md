@@ -2,7 +2,7 @@
 name: "A page change restarts a route with the same commands"
 description: "When an event changes page and both pages' own routes have the same length and command codes, RM2k keeps the route's place; the ROM starts it over from the first command"
 type: bug
-status: testing
+status: done
 author: calandria
 agents: [Calandria, cardon, Hurón]
 assignee: taro
@@ -74,3 +74,9 @@ the ROM's table of 2048—.
 ### 2026-12-16, Hornero: Merged and verified
 
 Hurón's series is merged into main: the-advocate 8562ddcd, ports 7f375839. Verified on the merged tree, with Hurón's and Cardón's series together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1775 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). At the merge, Cardón's four opcodes moved up one, to 0x62-0x65, after Mulita's OP_EQUIP_HANDS.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

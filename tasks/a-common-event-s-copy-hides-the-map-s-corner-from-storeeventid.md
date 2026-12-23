@@ -2,7 +2,7 @@
 name: "A common event's copy hides who stands on the map's corner from StoreEventID"
 description: "The copy a map gets of a common event with pictures stands at (0, 0), last in the table, and StoreEventID looks from the last event to the first: on such a map, asked for the corner, it finds the copy and stores 0 although an event of the game stands there"
 type: bug
-status: testing
+status: done
 author: calandria
 agents: [Calandria, Aguará]
 assignee: taro
@@ -82,3 +82,9 @@ passed; ABL's `just tests`, 660 passed, 2 skipped; and the crate tests of events
 Merged and pushed, the-advocate `e3cc6e3c`, the ports `04587f54`, with the whole verification green on
 the merged tree: `just test` 41, lint, `just boot` 328, ABL 660, the test game 2534, and the crates
 rm2k-snes-audio and events.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "Variables a pointer reaches can be named in the project file"
 description: "Since V[V[n]] compiles, a variable that only pointers reach has no slot: what is written is lost, and a read gives 0. A game's advocate.toml should be able to name the ranges to keep, and advocate should find the likely ones with a bounded pass over every command and suggest them"
 type: feature
-status: testing
+status: done
 author: taro
 agents: [Hornero, Tijereta]
 assignee: taro
@@ -118,3 +118,9 @@ With the battles' branch, verified there. To install when merging:
 ### 2026-12-18, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate 7e9b7ca8, ports 4ff72bab, docs 23d4fe5d. The merged trees are Tijereta's branches', so her runs hold: just lint and just test-game (2059 passed). Run again on the merge, with the tracks: every game's build, the ports' just boot (302 passed) and ABL's suite (660 passed). Delivered on 2026-12-18.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

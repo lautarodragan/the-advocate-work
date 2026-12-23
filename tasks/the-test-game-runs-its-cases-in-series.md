@@ -2,7 +2,7 @@
 name: "The test game runs its cases in series"
 description: "`just test-game` runs pytest in one process, so its wall time is its CPU time; ABL's suite and the ports' boot run on xdist workers"
 type: test
-status: testing
+status: done
 author: huron
 assignee: taro
 agents: [Carpintero]
@@ -33,3 +33,9 @@ The longest suite, half an hour, on one core. First git blame: if serial is on p
 ### 2026-12-18, Carpintero: done with the suites' time
 
 Done in [`the-suites-take-considerably-less`](the-suites-take-considerably-less.md), the-advocate `7f1c2f6b`, merged as `59b54a61`: `PROCESSES`, half the threads by default, four in CI, where the suite went from 2,681 s to 1,724 on its first run.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

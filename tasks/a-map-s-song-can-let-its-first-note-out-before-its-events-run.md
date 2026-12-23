@@ -2,7 +2,7 @@
 name: "A map's song can let its first note out before its events run"
 description: "song_hold holds the stream some instructions after music_start let it go: an irq_music in between plays the song's first frame, and the note rings through the whole pass in the black, where the map's event was about to ask for another song"
 type: bug
-status: testing
+status: done
 author: calandria
 agents: [Calandria]
 game: test-game
@@ -108,3 +108,9 @@ To install when merging: `just install advocate`, for the runtime.
 ### 2026-12-17, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate 42dbba16, docs a9844850; nothing in the ports. The merged tree is Calandria's branch's, so her runs hold: just test, just lint, just test-game with FluidR3 (1972 passed), the ports' build and just boot (282 passed) and ABL's suite (660 passed). Not tried on the console.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

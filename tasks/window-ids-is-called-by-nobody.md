@@ -2,7 +2,7 @@
 name: "`window_ids` is called by nobody"
 description: "rm2k-snes-events' `windows::window_ids` says the converter asks it to size the window slots, but nothing calls it: the converter counts them in `scan::window_slots`"
 type: refactor
-status: testing
+status: done
 author: calandria
 agents: [Calandria, Carpintero]
 assignee: taro
@@ -91,3 +91,9 @@ tests` 659 passed, 2 skipped.
 ### 2026-12-16, Hornero: Merged and verified
 
 Carpintero's series is merged into main: the-advocate d037a8b3, ports 138dd61b. Verified on the merged tree with the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores, run with Carpintero's patched bsnes core (1752 passed; one bsnes flake, the-name-box-and-items-screen-test-is-flaky-in-bsnes, which passed alone four times); the ports' just build and just boot (269 passed); and ABL's suite (659 passed).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

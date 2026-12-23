@@ -2,7 +2,7 @@
 name: "The ports edit data/ instead of patching it"
 description: "taro's direction, 2026-12-12: a change to a game's maps or events is made in data/, Ditto's output, tracked and diffed by git, instead of a patch beside it; reverting is importing again and reading the diff"
 type: tooling
-status: testing
+status: done
 author: hornero
 assignee: taro
 agents: [Cardón]
@@ -130,3 +130,9 @@ Not covered: the depot's ChipSet of the test game was not opened in RPG_RT; the 
 ### 2026-12-12, Hornero: merged to main
 
 Cardón's branches merged into the-advocate, the ports and the book; AGENTS.md takes Cardón's wording. Verified on the merged tree with its `advocate`: `cargo fmt --check`, `just test`, `just crate-test` of convert, events and project, `just lint`, the test game on both cores (1689 passed), the ports' `just build` and `just boot` (262 passed), ABL's whole `just tests` (659 passed: six fewer than before, the fork guards that went with `patches/manual/`, the draft cancelled). Not delivered: every ROM compares equal to main's.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

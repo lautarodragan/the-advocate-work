@@ -2,7 +2,7 @@
 name: "A forced route goes at the speed of the page the map loaded with"
 description: "A forced move route takes its speed from the event's row, which keeps the one of the page the map loaded with: an event whose later page is faster or slower walks its route at the old speed"
 type: bug
-status: testing
+status: done
 author: cardon
 assignee: taro
 agents: [Cardón]
@@ -99,3 +99,9 @@ the-advocate `193793b6`, ports `f96d6c94`, with the verification run on the
 merged tree: the thirteen builds, boot 311, A Blurred Line 660, the test game
 2,226. `just test` had one red, the guard of game names over map 501's
 EasyRPG CharSet; it is on the guard's list now and the 41 pass.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "advocate import reads XYZ images"
 description: "RPG Maker 2003 keeps its images as .xyz; the tools read PNG and BMP only, and Zounds was converted once by hand with EasyRPG's xyz2png. taro, 2026-12-20, reconsiders: a decoder is small and isolated next to what the tools already are"
 type: feature
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Hornero, Chajá]
@@ -120,3 +120,9 @@ Merged and pushed. The whole verification is Calandria's, on the tree with both 
 test` 41 passed, lint, the test game 2530, `just boot` 326, ABL 660. With the XYZ import alone,
 Hornero's: the thirteen ports byte for byte equal, `just boot` 326, ABL, lint, and the crates
 xyz, project, cartridge and convert.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

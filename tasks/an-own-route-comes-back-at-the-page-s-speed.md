@@ -2,7 +2,7 @@
 name: "A page's own route comes back at the page's speed after a forced one"
 description: "When a forced move route that changed an event's speed ends, the event goes back to walking its page's route at the page's speed; RM2k restores the frequency and not the speed"
 type: bug
-status: testing
+status: done
 author: cardon
 assignee: taro
 agents: [Cardón]
@@ -75,3 +75,9 @@ The three tasks together give bank 0 106 bytes and take 243 of `FAR4`, and bank
 the-advocate `82912e35`, ports `ea18dcb3`, with the whole verification
 green on the merged tree: the thirteen builds, boot 314, A Blurred Line 660, the
 test game 2,281.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

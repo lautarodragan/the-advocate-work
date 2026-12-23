@@ -3,7 +3,7 @@ name: "The hub's graphicless events wander"
 description: "Event pages of the test game that do not say how they move take RM2k's default, random, so the hub's chain, every-frame and jump-away events walk off their cells unseen; the camp's did the same and broke a save test"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [calandria, Mulita]
 author: calandria
@@ -92,3 +92,9 @@ the-advocate `63348ed5`, the ports `13d1720c`, the book `f6ff719`, all
 ### 2026-12-17, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate f87f0f63, ports 5784b294, docs 572b5cf1. The merged trees are Mulita's branches', so her runs hold; the test game's whole run had test_flight.py's two reds, fixed after it and run alone, and CI plays it whole on this push.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

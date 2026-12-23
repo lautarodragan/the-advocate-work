@@ -2,7 +2,7 @@
 name: "A diagonal of wrong tiles crosses the first background layer"
 description: "In The Frozen World's intro (map 10) and Vampires Dawn's map 66 a staircase of 8x8 cells, one column further each row, shows the wrong tile in BG1: black in Frozen World, a dull purple in Vampires Dawn. Mesen's tilemap viewer shows it in the tilemap itself"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: taro
 agents: [Carpintero]
@@ -138,3 +138,11 @@ Merged and pushed. Verified on the merged tree with its tools installed: `just t
 `just lint` green, the thirteen ports build, `just boot` 326 passed, ABL 660 passed, the test game
 2527 passed. Every ROM differs from main's, as a change to the runtime's streaming does. Not
 delivered to `/shared/builds/` (taro paused new work on 2026-12-20).
+
+### 2026-12-22, hornero: Seen by taro, and closed
+
+taro, in chat, of The Frozen World's intro:
+
+> True! Eso anda bien.
+
+Vampires Dawn's map 66 was not mentioned.

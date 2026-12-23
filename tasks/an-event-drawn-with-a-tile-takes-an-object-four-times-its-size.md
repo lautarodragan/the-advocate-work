@@ -2,7 +2,7 @@
 name: "An event drawn with a tile takes an object four times its size"
 description: "A 16x16 tile of the chipset goes as a 32x32 object, mostly transparent: six in a row spend what twelve would, and two rows overlap. The Longing Ribbon's gates go past a line's slivers, and the heroine loses her head walking through"
 type: bug
-status: testing
+status: done
 author: taro
 agents: [Hornero, Cardón]
 game: the-longing-ribbon
@@ -298,3 +298,11 @@ built. The test game, `lint-runtime`, ABL and the rest of the boot were not run 
 Merged and pushed, the-advocate `43956659`, the ports `3e90daa1`, with the whole verification green on
 the merged tree: `just test` 41, lint, `just boot` 332, ABL 660, the test game 2544, the crates
 wally, convert and mapdata.
+
+### 2026-12-22, hornero: The gates played by taro, and closed
+
+taro, in chat, of The Longing Ribbon:
+
+> las rejas andan perfectamente ahora, y solo hay lag en ese mapa si el clima está prendido (la lluvia). Si lo apago con el debug menu, no hay lag.
+
+The lag with the rain goes on in `pushing-against-an-event-costs-the-tick-on-a-full-map`, which stays open.

@@ -2,7 +2,7 @@
 name: "A ChangePBG after a Teleport keeps the picture"
 description: "The Frozen World's encounters jump to its battle map and then name the backdrop; the console keeps the battle map's picture on those, because a page that jumped no longer knows which map's records to number"
 type: feature
-status: testing
+status: done
 author: aguara
 agents: [Aguará, Cardón]
 assignee: taro
@@ -87,3 +87,9 @@ Branches `cardon-ib-pictures`: the-advocate 2a095214, the ports df0d3ea7, the do
 ### 2026-12-18, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate 14eb605b, ports 61d4d20e, docs 06664a2. Cardón's and Aguará's branches changed the same lines and were joined by Hornero, with a test of the two together. Run whole on the joined tree: just lint, every game's build with its tracks, the ports' just boot (298 passed), ABL's suite (660 passed) and just test-game. Delivered on 2026-12-18.
+
+### 2026-12-22, hornero: Seen by taro, and closed
+
+taro, in chat:
+
+> Y también lo de los fondos de pelea.

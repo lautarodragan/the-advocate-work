@@ -2,7 +2,7 @@
 name: "MemorizeBGM in silence keeps the last song that played"
 description: "MemorizeBGM reads song_current, which a stopped song leaves behind: memorized after a battle on a silent map, PlayMemorizedBGM puts the battle's song on, where RM2k memorizes (OFF) and goes silent"
 type: bug
-status: testing
+status: done
 author: calandria
 game: test-game
 assignee: taro
@@ -90,3 +90,9 @@ the-advocate `cfb7038f`, ports `69c98489`, with the whole verification
 green on the merged tree: boot 326, A Blurred Line 660, the test game 26
 2423.
 Saves of before do not load. Not in the builds delivered on 2026-12-19.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

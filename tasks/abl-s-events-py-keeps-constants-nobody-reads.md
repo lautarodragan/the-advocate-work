@@ -2,7 +2,7 @@
 name: "ABL's events.py keeps constants and a function nobody reads"
 description: "Most of the command codes in ABL's tests/harness/events.py, and index_animations with its ANIMATIONS, have no reader since the event compiler went to Rust"
 type: refactor
-status: testing
+status: done
 assignee: taro
 author: huron
 agents: [Hurón, Mulita]
@@ -84,3 +84,9 @@ outside `abl/` touched, so no `just boot`. Ports main had not moved past
 
 Nothing seen or heard changes: only Python of the tests, and the ROMs
 come from the converter.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

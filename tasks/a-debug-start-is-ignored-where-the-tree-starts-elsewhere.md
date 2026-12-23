@@ -2,7 +2,7 @@
 name: "A debug_start is ignored without a word where the tree starts elsewhere"
 description: "[maps] debug_start moves the start only of a cartridge whose start_map is the map tree's start. In a project where the two differ, as Zounds until 2026-12-21, release boots where it did and advocate build says nothing"
 type: tooling
-status: testing
+status: done
 author: aguara
 agents: [Aguará, Calandria]
 assignee: taro
@@ -60,3 +60,9 @@ not built; its `start_map` and its tree both say 4. To install when merging: `ju
 ### 2026-12-22, hornero: In main
 
 the-advocate `04480c8f`, ports `9b5743d3`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2558, and the crate cartridge; of the thirteen ports only The Way's ROM changes.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

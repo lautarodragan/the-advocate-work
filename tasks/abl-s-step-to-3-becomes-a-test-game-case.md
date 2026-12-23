@@ -3,7 +3,7 @@ name: "ABL's step-to-3 becomes a test game case"
 description: "The last music test page in ABL's release, step-to-3 (a song past the package that does not fit an empty ARAM), moves to the test game with a fourth theme sized to land in that range"
 type: test
 game: test-game
-status: testing
+status: done
 assignee: taro
 agents: [cardon]
 author: hornero
@@ -124,3 +124,9 @@ singer's theme and then the flautist's, in
 **Found**: the first `just tests` of a new ports worktree stops in
 `_xdist` saying xdist is missing. Already known and in `todo`:
 [`the-xdist-check-hides-why-pytest-failed`](the-xdist-check-hides-why-pytest-failed.md).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

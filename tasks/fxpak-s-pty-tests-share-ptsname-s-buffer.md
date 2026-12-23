@@ -3,7 +3,7 @@ name: "fxpak's pty tests share ptsname's buffer"
 description: "openpt() in snes/fxpak/tests/pty.rs names each fake FX Pak with ptsname, whose buffer is static: tests running in parallel threads can read each other's name and open the same pty, which the tool then refuses as another client's"
 type: bug
 game: advocate
-status: testing
+status: done
 agents: [cardon, Carpintero]
 author: carpintero
 assignee: taro
@@ -69,3 +69,9 @@ On the-advocate `carpintero-fixes` (from `26846bf1`), commit `9734a611`.
 * `cargo test -p fxpak --test pty` 40 times in a row with the machine's load between 20 and 26 (other agents' suites): 40 green, 14 tests each.
 
 The "no response to Ls in 2s" of the closed `fxpak-s-pty-tests-fail-under-load` did not show in those 40 runs, so the fake's timeouts stay as they are: a client that opened another test's pty asked a fake that was not answering it, which is the same race.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

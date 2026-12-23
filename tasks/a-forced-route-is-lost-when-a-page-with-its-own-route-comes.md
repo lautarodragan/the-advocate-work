@@ -2,7 +2,7 @@
 name: "A forced route is lost when a page with a route of its own comes"
 description: "An event walking a forced move route whose active page changes to one that walks by itself drops the forced route halfway and starts the page's; RM2k finishes the forced one first"
 type: bug
-status: testing
+status: done
 author: cardon
 assignee: taro
 agents: [Cardón]
@@ -117,3 +117,9 @@ The three tasks together give bank 0 106 bytes and take 243 of `FAR4`, and bank
 the-advocate `82912e35`, ports `ea18dcb3`, with the whole verification
 green on the merged tree: the thirteen builds, boot 314, A Blurred Line 660, the
 test game 2,281.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

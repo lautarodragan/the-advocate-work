@@ -3,7 +3,7 @@ name: "The runtime cites events.py, a file of ABL's harness"
 description: "Some thirty comments in the-advocate's runtime/, the emission's header and the audio's emit.rs send the reader to `X in events.py` for a why: that file is `abl/tests/harness/events.py` in the private ports, and four of the names cited are not in it any more"
 type: docs
 game: advocate
-status: testing
+status: done
 author: carpintero
 assignee: taro
 agents: [Tijereta]
@@ -71,3 +71,9 @@ The ports' `events.py` keeps its notes: its docstring says they stay "until thos
 ### 2026-12-15, Tijereta: Verified, and what to install
 
 Verified on the-advocate's `tijereta-docs-batch` (`7e063e35`): `just test` 31 passed; `just rust-test` 1443 passed, 0 failed; `just lint` green (rustfmt, clippy and Goombario over the test game's cartridges, built with this worktree's `advocate`, one amend before the last: a reworded `.inc` comment line in `header.rs`, which `test_no_game_names.py`'s line exception holds to). The first `just test` was red on that line, `A Blurred Line's Lashe City` in an emitted string: the wording went back to the exception's. **To install when merging: `advocate`** (mapdata, events, convert, cartridge and the audio are compiled into it). Nothing seen or heard changes.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

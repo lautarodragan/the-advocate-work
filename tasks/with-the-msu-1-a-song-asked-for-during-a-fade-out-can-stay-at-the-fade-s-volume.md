@@ -2,7 +2,7 @@
 name: "With the MSU-1, a song asked for during a fade-out can stay at the fade's volume"
 description: "Between msu_start turning the new track on and music_start_level's sei, an irq_music applies the previous song's fade-out to the new track: it stays that quiet until the next song, or is cut if it was the fade's last frame"
 type: bug
-status: testing
+status: done
 author: calandria
 agents: [Calandria]
 game: test-game
@@ -122,3 +122,9 @@ To install when merging: `just install advocate`, for the runtime.
 ### 2026-12-17, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate 42dbba16, docs a9844850; nothing in the ports. The merged tree is Calandria's branch's, so her runs hold: just test, just lint, just test-game with FluidR3 (1972 passed), the ports' build and just boot (282 passed) and ABL's suite (660 passed). Not tried on the console.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

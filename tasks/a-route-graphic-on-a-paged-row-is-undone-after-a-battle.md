@@ -2,7 +2,7 @@
 name: "A route's graphic on a row its pages draw is undone after a battle"
 description: "After a battle or a big picture every row is set up from its page again, and a row whose page draws something gets the page's graphic back over the one a route's command 34 gave it"
 type: bug
-status: testing
+status: done
 author: calandria
 agents: [Calandria, Cardón]
 assignee: taro
@@ -101,3 +101,9 @@ the-advocate `193793b6`, ports `f96d6c94`, with the verification run on the
 merged tree: the thirteen builds, boot 311, A Blurred Line 660, the test game
 2,226. `just test` had one red, the guard of game names over map 501's
 EasyRPG CharSet; it is on the guard's list now and the 41 pass.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

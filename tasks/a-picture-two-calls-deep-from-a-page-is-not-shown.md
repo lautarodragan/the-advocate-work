@@ -2,7 +2,7 @@
 name: "A picture shown two calls deep from a page is not shown"
 description: "A page that calls a common event that calls another one, only called: the second one's pictures are not shown, big or small, though its body runs; Sunset, The Way and Vampires Dawn have common events that could be hit"
 type: bug
-status: testing
+status: done
 author: cardon
 agents: [cardon, Calandria]
 assignee: taro
@@ -103,3 +103,9 @@ change. To install when merging: `advocate`.
 the-advocate `2b84a805`, with the whole verification green on the merged tree:
 of the thirteen builds only Vampires Dawn changes, in the order of its effects;
 boot 311, A Blurred Line 660, the test game 2,196.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

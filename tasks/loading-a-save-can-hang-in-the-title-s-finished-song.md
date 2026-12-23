@@ -3,7 +3,7 @@ name: "Loading a save can hang in the title's finished song"
 description: "Continue gives the save's music_off back with interrupts on, some routines before the save's song has its pointer: an irq_music in that gap reads on past the end of the title's stream and never returns. Every time on bsnes loading the test game's bandstand, never seen on snes9x"
 type: bug
 game: test-game
-status: testing
+status: done
 author: mulita
 agents: [Mulita, Calandria]
 assignee: taro
@@ -161,3 +161,9 @@ To install when merging: `just install advocate`, for the runtime.
 ### 2026-12-17, Hornero: Merged and verified
 
 Merged into main and pushed: the-advocate e5461dfc; nothing in the ports or the book. The merged tree is the same as Calandria's branch, so her runs hold: just test, just lint, just test-game with FluidR3 (1948 passed), the ports' just build and just boot (282 passed) and ABL's suite (660 passed). Not tried on the console. Not in the builds delivered on 2026-12-17, which are of eb11b58d.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "Common events that never run carry their big pictures"
 description: "The small pictures of a common event nothing can start left the cartridge on 2026-12-18; the big ones stay: A Blurred Line carries 6 of its 19 for that, a whole bank of a cartridge with none free"
 type: refactor
-status: testing
+status: done
 author: cardon
 agents: [cardon, Hornero]
 assignee: taro
@@ -110,3 +110,9 @@ the-advocate `ce9642b2`, with the whole verification green on the merged tree: t
 thirteen builds, of which only A Blurred Line changes, with one free data bank
 from none; boot 308, A Blurred Line 660, the test game 2,174. Not in the builds
 of `/shared/builds/` yet.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

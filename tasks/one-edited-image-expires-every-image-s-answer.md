@@ -2,7 +2,7 @@
 name: "Editing one image of a port expires the answer of every image"
 description: "The conversion cache keys an image by the directory it is in, whose name carries the content of all the port's images, so one PNG changed in data/ draws again every picture, face and title of the game: a quarter of an hour in Ib"
 type: debt
-status: testing
+status: done
 author: mulita
 agents: [Mulita]
 game: ib
@@ -84,3 +84,9 @@ pause menu: it merges without conflicts, and nothing was run on that merge.
 ### 2026-12-22, hornero: In main
 
 the-advocate `4a9c63c9`, ports `5307ffad`, with the merged tree checked whole: `just test` 41, lint, boot 334, ABL 660, the test game 2558, and the crate convert.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

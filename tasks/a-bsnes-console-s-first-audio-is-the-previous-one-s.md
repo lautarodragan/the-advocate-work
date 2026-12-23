@@ -2,7 +2,7 @@
 name: "A bsnes console's first audio is the previous one's"
 description: "The first chunk of audio a bsnes console hands the harness carries up to 799 frames of the previous console's last samples: bsnes-libretro's static audio buffer is not emptied by a load"
 type: bug
-status: testing
+status: done
 author: tijereta
 assignee: taro
 agents: [Carpintero]
@@ -61,3 +61,9 @@ New test `test_a_bsnes_console_hears_only_its_own_audio` in `test-game/tests/tes
 ### 2026-12-16, Hornero: The global core rebuilt
 
 The patched core, built with bsnes-audio-queue.patch, is installed as this machine's global bsnes core, and `just audit-core` has rebuilt the audit core with the same patch. Both test_retro cases that asked for it pass with no BSNES_CORE override.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "Releases wait for macOS runners that never come"
 description: "Three releases in a row (03be4d07, 944a23f3, 8f60d94b) were not published: GitHub never handed their macOS builds a runner, the jobs were cancelled, and the publish step needs every build"
 type: bug
-status: testing
+status: done
 author: hornero
 agents: [Hornero]
 assignee: taro
@@ -65,3 +65,9 @@ Verified on its own run, 49408011446: both macOS builds were cancelled again, Pu
 > respecto a los releases de mac: hagamos lo que sugerís,  que sean opcionales y no bloqueen el build
 
 Done: macOS now builds in its own workflow, release-macos.yml, after the release is published, and the inbox watch ignores its runs. Release runs are red no more for want of a macOS runner. It is verified when the next release is green and build-N comes out.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

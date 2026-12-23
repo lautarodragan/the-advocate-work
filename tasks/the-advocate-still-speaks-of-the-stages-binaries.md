@@ -3,7 +3,7 @@ name: "the-advocate still speaks of the stages' gone binaries"
 description: "LAYOUT.md says rm2k-snes-audio has an `msu` subcommand, gone on 2026-11-25, and several `stage.rs` doc comments still speak of the binary, its flags and its `--help`, which went on 2026-11-27"
 type: docs
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [chaja]
 author: chaja
@@ -115,3 +115,9 @@ What no test covers: prose. It was read, not run.
 * [`the-converter-leaves-an-events-request-nothing-reads`](the-converter-leaves-an-events-request-nothing-reads.md)
 
 To install when merging: `just install advocate`.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

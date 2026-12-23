@@ -2,7 +2,7 @@
 name: "An MP3 song is not in the fingerprint of a game given as a directory"
 description: "GAME_EXTENSIONS, the extensions whose files go into a cartridge's fingerprint when GAME_DIR is a directory, lacks mp3 since MP3s in Music/ became songs: changing one does not make the cartridge stale"
 type: bug
-status: testing
+status: done
 author: mulita
 assignee: taro
 agents: [Tijereta]
@@ -62,3 +62,9 @@ has no MP3, so no port shows the difference.
 ### 2026-12-17, Hornero: Merged
 
 Merged into main and pushed: the-advocate eb11b58d, docs 6af2e1e4; nothing in the ports. On the merged tree: cargo fmt, just test, the rm2k-snes-audio crate's tests (with the real SoundFont), the cartridge and advocate ones, and just lint, all green. The test game was not run again: Tijereta compared the ports' ROMs and .msu before and after, equal but for the build's id.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

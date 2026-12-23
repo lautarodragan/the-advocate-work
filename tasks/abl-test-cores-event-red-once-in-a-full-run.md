@@ -2,7 +2,7 @@
 name: "ABL's test_cores test_event went red once in a full run"
 description: "bsnes drew an empty message box over the event case and snes9x did not; alone the test passes"
 type: bug
-status: testing
+status: done
 agents: [cardon, Carpintero]
 author: carpintero
 assignee: taro
@@ -73,3 +73,9 @@ On the-advocate `carpintero-fixes` (tools from `591d23fb`) and ports `carpintero
 So in 116 power-ons it did not show. The three sightings (2026-10-17, 10-19 and the big picture's on 10-19) were all in full runs, before that harness fix, which also stopped bsnes keeping every console's `Program` alive; nothing ties them to it beyond the timing, and the runtime has changed a great deal since. Not seen in any task since 2026-10-19.
 
 To testing: with the case looking at map 4 again, the full runs from here on are the measurement; if it shows again, its captures stay in `tests/snapshots/cores/` and this reopens.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

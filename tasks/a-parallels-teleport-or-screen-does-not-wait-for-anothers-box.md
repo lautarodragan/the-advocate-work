@@ -2,7 +2,7 @@
 name: "A parallel's teleport, battle, shop or save does not wait for another's box"
 description: "RPG_RT holds a `Teleport`, a battle, a shop, an inn or a save menu asked by a parallel while any box is open; the console runs it at once, and the map changes under an unanswered question"
 type: bug
-status: testing
+status: done
 author: calandria
 agents: [Calandria, Cardón]
 assignee: taro
@@ -104,3 +104,9 @@ advocate`. Captures in `/shared/captures/2026-12-19-boxes-of-parallels/`.
 the-advocate `80256ab8`, with the whole verification green on the merged tree: boot
 326, A Blurred Line 660, the test game 26
 2461. Not in the builds delivered on 2026-12-19.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

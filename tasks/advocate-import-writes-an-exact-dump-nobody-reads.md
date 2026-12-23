@@ -2,7 +2,7 @@
 name: "advocate import writes an exact dump nobody reads"
 description: "Since export packs data/ itself, build/exact/ serves only import's own round-trip check; taro: drop both, and let a test do the round trip"
 type: tooling
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Mulita]
@@ -161,3 +161,9 @@ For the three import tasks, when merging `mulita-import`: `just install advocate
 ### 2026-12-12, Hornero: merged and verified
 
 Merged: the-advocate a6656ba8, ports 6afb7b34, docs 8375821. Verified on the merged tree with its advocate installed: cargo fmt --check, just test, crate tests of ditto, project and advocate, just lint, just test-game (1689 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (262), ABL's just tests (659, 2 skipped).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

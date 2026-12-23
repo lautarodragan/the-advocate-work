@@ -2,7 +2,7 @@
 name: "The battle greys switch items and medicines RM2k lets use"
 description: "Since the battle's item list carries every held item, a switch item marked usable in battle and a medicine that heals nothing are listed grey, while RPG_RT lets both be chosen and spent"
 type: bug
-status: testing
+status: done
 author: tijereta
 agents: [Tijereta, Cardón]
 assignee: taro
@@ -91,3 +91,9 @@ install advocate`. Captures in `/shared/captures/2026-12-19-items-in-battle/`.
 the-advocate `7df4affd`, ports `bb12af12`, with the whole verification
 green on the merged tree: boot 326, A Blurred Line 660, the test game 2509.
 Not in the builds delivered on 2026-12-19.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

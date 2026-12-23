@@ -3,7 +3,7 @@ name: "The cartridges' fingerprint hashes the PATH's builder, not the running on
 description: "Since rm2k-snes-cartridges assembles in-process, the code that packs the banks is the running binary, but the fingerprint still hashes the rm2k-snes-cartridges it finds on the PATH: run from anywhere else, a stamp can name a binary that did not build"
 type: bug
 game: advocate
-status: testing
+status: done
 author: mulita
 assignee: taro
 agents: [mulita, cardon, calandria]
@@ -61,3 +61,9 @@ converter is a library of the running binary since that step—. The
 crate's test gives the field a stand-in and checks that an
 `rm2k-snes-cartridges` on its PATH is not hashed. Every stamp changed
 once. See [`one-advocate-command`](one-advocate-command.md)'s log.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "A route that unlocks the facing unlocks a page that fixes it too"
 description: "Command 27 on an event whose page always faces one way leaves it locked in RM2k; the console unlocks it, and the next step turns it"
 type: bug
-status: testing
+status: done
 author: cardon
 agents: [Cardón]
 assignee: taro
@@ -87,3 +87,9 @@ Captures in `/shared/captures/2026-12-19-moved-by-another-map-s-page/`.
 the-advocate `4dd5b901`, with the whole verification green on the merged tree: boot
 326, A Blurred Line 660, the test game 26
 2362. Not in the builds delivered on 2026-12-19.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "advocate import asks for a project it does not need"
 description: "Given --game-dir, --data and --exact, `advocate import` still refuses to run without an advocate.toml above the current directory, though it reads nothing else from it"
 type: tooling
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Mulita]
@@ -61,3 +61,9 @@ The third task takes `--exact` away, so after it the flags are
 ### 2026-12-12, Hornero: merged and verified
 
 Merged: the-advocate a6656ba8, ports 6afb7b34, docs 8375821. Verified on the merged tree with its advocate installed: cargo fmt --check, just test, crate tests of ditto, project and advocate, just lint, just test-game (1689 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (262), ABL's just tests (659, 2 skipped).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

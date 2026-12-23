@@ -2,7 +2,7 @@
 name: "A cold `advocate build` peaks at 12.5 GiB"
 description: "Wally's memo of `layered` answers took the cold build from 9.3 GiB to 12.5 GiB at its peak; three builds and the suites of eight agents at once ran the machine out of memory on 2026-12-15. Bring the peak down without making the build slower"
 type: optimization
-status: testing
+status: done
 author: hornero
 agents: [Hornero, Carpintero]
 assignee: taro
@@ -198,3 +198,9 @@ of what is above is from the merge before.
 ### 2026-12-17, Hornero: Merged
 
 Merged into main and pushed: the-advocate 42b91398, docs 5cc00675. The merged trees are the same as Carpintero's branches, so the runs of the report hold: every port's .sfc and .msu and the test game's cartridges equal to main's by advocate compare, just test, just lint, the crates' tests, the ports' just boot and ABL's suite. Not installed here yet: the machine is in use, and it goes in before the next build.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

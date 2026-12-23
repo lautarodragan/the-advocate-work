@@ -2,7 +2,7 @@
 name: "rm2k-snes-events depends on rm2k-project for nothing"
 description: "The event compiler's Cargo.toml lists rm2k-project, for its log macros, and nothing in the crate uses it"
 type: chore
-status: testing
+status: done
 assignee: taro
 agents: [cardon, Hurón]
 author: cardon
@@ -56,3 +56,9 @@ no `install-local` either.
 ### 2026-12-12, Hornero: merged and verified
 
 Merged: the-advocate 707b6bac. Verified on the merged tree: cargo fmt --check, cargo check of the workspace, just crate-test events (260), just test (31). No code changed, so no ROM ran.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

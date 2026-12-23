@@ -2,7 +2,7 @@
 name: "Culprits counts empty troop pages as a bad trigger"
 description: "A troop page with no condition and no command is counted under 'a trigger the ROM cannot look at', which says The Frozen World compiles 0 of 80 troop pages and The Book of Three leaves out 95 for a trigger; nothing is lost, an RM2k page without a condition never runs"
 type: bug
-status: testing
+status: done
 author: calandria
 assignee: taro
 agents: [Carpintero]
@@ -64,3 +64,9 @@ the-advocate `carpintero-fixes` `591d23fb`, ports `494bae37` (`culprits.py`), bo
 * Book: El Dorado's and The Frozen World's pages say what the 0 of 80 is, and the progress page marks cause 13 fixed.
 
 The other games' dumps, for whoever reads a report: Vampires Dawn 336 of 362 troop pages are such pages, Desert Nightmare 100 of 100, Dooms 2 78 of 82, Zounds 28 of 105, The Way 12 of 60, Sunset 1 of 1.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

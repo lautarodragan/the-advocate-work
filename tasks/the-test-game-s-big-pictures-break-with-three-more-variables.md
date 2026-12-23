@@ -2,7 +2,7 @@
 name: The test game's big pictures break with a window on a map release leaves out
 description: "A @window on a map a cartridge leaves out made the compiler emit OP_WINDOW_COVER after every big picture in that cartridge, which did not assemble it: the page ended there and the picture stayed. Found with Aguará's study; not the variables"
 type: bug
-status: testing
+status: done
 author: aguara
 agents: [Aguará, Calandria]
 assignee: taro
@@ -161,3 +161,9 @@ stops being true when the study lands.
 ### 2026-12-14, Hornero: Merged and verified
 
 Merged with main, then `just install advocate` and the full chain on the merged tree: fmt, `just test`, the convert/wally/events crate tests, lint, `just test-game` on both cores, the ports' build and boot, and ABL's suite. All green (CHAIN-OK). Pushed.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

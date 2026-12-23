@@ -2,7 +2,7 @@
 name: "Four ports tests read build/release, which the debug build does not write"
 description: "Since the debug build went to build/debug/, `test_zounds.py`, `test_zounds_skill_screen.py` and `test_invisible_walls.py` open `<game>/build/release/…` after `build(game)`: in a fresh worktree they fail with FileNotFoundError, and in an old checkout they read a stale release build"
 type: bug
-status: testing
+status: done
 author: tijereta
 agents: [Tijereta, Hornero]
 assignee: taro
@@ -40,3 +40,9 @@ The three tests (`test_invisible_walls.py`, `test_zounds.py`, `test_zounds_skill
 `build/release/`. Verified on the merged tree with every stale `build/release/` deleted first, as
 CI's clean checkout has none: `just boot` 326 passed; also `just test`, lint, the test game 2528
 passed, ABL 660 passed.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

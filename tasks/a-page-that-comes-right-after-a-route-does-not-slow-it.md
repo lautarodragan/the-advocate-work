@@ -2,7 +2,7 @@
 name: "A page that comes right after a route, on the same tick, does not give it its frequency"
 description: "When a page sends an event on a route and on the same tick turns on the switch of its next page, RM2k walks the route at that page's frequency; the console keeps the route's"
 type: bug
-status: testing
+status: done
 author: cardon
 agents: [Cardón]
 assignee: taro
@@ -87,3 +87,9 @@ Captures in `/shared/captures/2026-12-19-a-page-right-after-a-route/`.
 the-advocate `4fd90771`, ports `9fba8733`, with the whole verification
 green on the merged tree: boot 326, A Blurred Line 660, the test game 26
 2346.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -3,7 +3,7 @@ name: "A page that stops the animation does not stop a still character"
 description: "Whether a character that stands still steps in place is decided once, from the page it has as the map loads; a page that changes it later is not looked at. In The Frozen World time stops on map 9 and its people keep stepping"
 type: bug
 game: frozen-world
-status: testing
+status: done
 assignee: taro
 author: taro
 agents: [Hornero, Cardón]
@@ -184,3 +184,9 @@ To see: in The Frozen World, wait on the Bazaar, map 9, for the flash: its five 
 the-advocate `0f9cb086`, ports `b9e128be`, with the whole verification
 green on the merged tree: the thirteen builds, boot 311, A Blurred Line 660, the
 test game 2208. Not in the builds of `/shared/builds/` yet.
+
+### 2026-12-22, hornero: Seen by taro, and closed
+
+taro, in chat, of the Bazaar's five people when time stops, map 9:
+
+> Eso también anda bien!

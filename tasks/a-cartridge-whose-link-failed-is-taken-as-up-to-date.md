@@ -3,7 +3,7 @@ name: "A cartridge whose link failed is taken as up to date"
 description: "After a build whose link fails, going back to the inputs of the last good build leaves the cartridge's directory mixed —the failed build's mapdata.inc and raw/, the good build's ROM— and rm2k-snes-cartridges does not rebuild it"
 type: bug
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: mulita
 agents: [Mulita, cardon, tijereta]
@@ -68,3 +68,9 @@ the five maps it carried twice; ABL's `just tests`: 1625 passed, 2
 skipped, and the one red was the new `test_justfile.py` missing from the
 tests' index, added; no golden moved. The root's `just boot` was not run:
 the other games' ROMs are byte for byte the base's.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

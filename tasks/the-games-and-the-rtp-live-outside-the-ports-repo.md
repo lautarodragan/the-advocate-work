@@ -2,7 +2,7 @@
 name: "The games and the RTP live outside the ports repo"
 description: "Each port's original .zip and Don Miguel's RTP are read from this machine's ~/juegos and ~/assets; taro: commit them to the-advocate-ports, so a fresh clone builds and a CI can"
 type: tooling
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [Chajá]
@@ -134,3 +134,9 @@ GitHub will warn about `vampires-dawn.zip` (67.6 MB, over 50 MB).
 ### 2026-12-12, Hornero: merged and verified
 
 Merged: ports 02552389, docs ef5f488. Verified on the merged tree (with El Dorado's maps 2 and 3 from main): the ports' just build, just boot (262), ABL's just tests (659, 2 skipped); build/advocate.json reads abl/abl.zip and rtp.zip from the repo. GitHub warned on vampires-dawn.zip (64.5 MB), and took it.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

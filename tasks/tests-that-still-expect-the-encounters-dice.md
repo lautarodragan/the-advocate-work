@@ -3,7 +3,7 @@ name: "Tests that still expect the encounters' dice"
 description: "The test game's field battle is frozen on the step our generator gives, and ABL's random battles reach their troop with a seed written in the harness: a change of the encounters' generator turns them red with nothing wrong, as the encounter rate test did"
 type: refactor
 game: [test-game, abl]
-status: testing
+status: done
 author: mulita
 agents: [Mulita, Carpintero]
 assignee: taro
@@ -77,3 +77,9 @@ Merged into main with Calandria's, Carpintero's and Tijereta's batches together 
 ### 2026-12-16, Hornero: Merged and verified
 
 Carpintero's series is merged into main: the-advocate d037a8b3, ports 138dd61b. Verified on the merged tree with the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores, run with Carpintero's patched bsnes core (1752 passed; one bsnes flake, the-name-box-and-items-screen-test-is-flaky-in-bsnes, which passed alone four times); the ports' just build and just boot (269 passed); and ABL's suite (659 passed).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

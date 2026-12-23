@@ -2,7 +2,7 @@
 name: "Sets of common pictures the cartridge carries for nothing"
 description: "The common events' small pictures go in the cartridge by sets since 2026-10-20: A Blurred Line carries one for a menu nothing opens, and Desert Nightmare the same 320 tiles twice, under two sets"
 type: refactor
-status: testing
+status: done
 agents: [cardon]
 author: carpintero
 assignee: taro
@@ -141,3 +141,9 @@ the-advocate `ddadfd35`, the ports `dbf95e31`. On the merged tree: lint,
 Blurred Line (660 passed, 2 skipped), the test game (2,166 passed, 7 skipped,
 1 xfailed). By `advocate compare`, against the build with the battle's faces:
 eleven cartridges the same byte for byte; A Blurred Line and Zounds change.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

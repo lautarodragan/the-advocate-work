@@ -3,7 +3,7 @@ name: "The event's touch from another layer does not fire"
 description: "A trigger-2 page on a layer other than the hero's fires when the hero steps onto it, but not when the event steps onto the hero, nor while he stands on it: Zounds' Kuak-Man (map 178), whose birds on the layer above chase the hero, never catches him; 44 such pages in Vampires Dawn, 1 in Desert Nightmare"
 type: bug
 game: zounds
-status: testing
+status: done
 author: aguara
 assignee: taro
 agents: [Hurón]
@@ -92,3 +92,9 @@ Kuak-Man itself, which is not in a test.
 ### 2026-12-16, Hornero: Merged and verified
 
 Hurón's series is merged into main: the-advocate 8562ddcd, ports 7f375839. Verified on the merged tree, with Hurón's and Cardón's series together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1775 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). At the merge, Cardón's four opcodes moved up one, to 0x62-0x65, after Mulita's OP_EQUIP_HANDS.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

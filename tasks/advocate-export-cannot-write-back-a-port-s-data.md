@@ -2,7 +2,7 @@
 name: "advocate export cannot write back a port's data/"
 description: "export writes .lmu/.ldb/.lmt only from the exact dump, which import leaves in build/; since the ports edit data/ —the resolved view— a port with edits cannot be opened in RPG Maker with them"
 type: tooling
-status: testing
+status: done
 author: hornero
 assignee: taro
 agents: [Mulita]
@@ -109,3 +109,9 @@ Branches `mulita-export`: the-advocate at `67c6eb1c`, the ports at `d083082a`, t
 ### 2026-12-12, Hornero: merged and verified
 
 Merged: the-advocate 4023d3b1, ports 83498637, docs 116c797. Verified on the merged tree with the merge's advocate installed: cargo fmt --check, just test (31), crate tests of ditto, advocate and project, just lint, just test-game (1689 passed, 53 skipped, 1 xfailed), the ports' just build and just boot (262), ABL's just tests (659, 2 skipped). Not covered: opening the exported game in RPG Maker or EasyRPG, which is taro's to try.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

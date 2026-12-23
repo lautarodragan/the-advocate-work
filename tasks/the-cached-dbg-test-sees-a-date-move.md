@@ -3,7 +3,7 @@ name: "The cached .dbg test sees a date move"
 description: "a_cached_object_gives_the_dbg_a_fresh_one_gives failed once: the fresh build's .dbg gave mapdata.inc a modification time one second later than the cached one's, though the test writes the file once"
 type: bug
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: hornero
 agents: [cardon]
@@ -89,3 +89,9 @@ On the merged tree, with `advocate` reinstalled: `just lint` clean,
 bsnes battle test red once and green in six runs after, a draft of its
 own), `just boot` 209, ABL 1662; the nine release ROMs byte for byte
 equal to `/shared/builds`.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

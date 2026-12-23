@@ -3,7 +3,7 @@ name: "The test game draws almost every frame it runs"
 description: "Only `Session.run` asks the cores not to draw the ticks before its last; `until`, `advance` and every `console.run` of the test game's helpers draw, so a core that skips the frames nobody looks at —snes9x, and bsnes since its frame skip patch— saves about 2% of the test game's CPU"
 type: optimization
 game: [test-game]
-status: testing
+status: done
 author: carpintero
 agents: [Carpintero]
 assignee: taro
@@ -48,3 +48,9 @@ Promoted by Hornero: measured with its numbers and its files, the fix (draw only
 ### 2026-12-18, Carpintero: done with the suites' time
 
 Done in [`the-suites-take-considerably-less`](the-suites-take-considerably-less.md): `Console.unseen` around the way to each case, and `Session.until` undrawn unless it says `seen`. The evidence that nothing is looked at less is in its log.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

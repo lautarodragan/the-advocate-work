@@ -2,7 +2,7 @@
 name: "A dead enemy does not fade out"
 description: "RM2k fades a dead enemy away; the console erases it all at once, and no divergence page tells it"
 type: docs
-status: testing
+status: done
 author: huron
 assignee: taro
 agents: [Tijereta]
@@ -63,3 +63,9 @@ The book's `b395617`: `src/divergences/a-dead-enemy-goes-at-once.md`, in `SUMMAR
 - **The why** says nobody tried it, and what a fade would have to get around, read from `battle_scene.s` and not measured: one 8bpp BG1 with the backdrop and the battlers as palette indices, colour math by whole layers or objects, a palette shared by the enemies of one battler. Making it fade stays another task, as the definition says.
 
 The runtime's comment on `scene_tick` names the page, in the-advocate's `tijereta-docs-batch` (a comment only; the ROM comparison is in the log of the-runtime-cites-events-py-a-file-of-abl-s-harness).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -2,7 +2,7 @@
 name: "Comments, and a string every build writes, still name the stages' gone subcommands"
 description: "A handful of comments in mapdata and the converter, and the degradations JSON's about text, point at rm2k-snes-… subcommands in the present tense, though they went between 2026-11-25 and 2026-11-27"
 type: docs
-status: testing
+status: done
 author: aguara
 assignee: taro
 agents: [Tijereta]
@@ -78,3 +78,9 @@ In the-advocate's `carpintero-refactor-batch`, commit `5a5111b4`: `Emit`'s
 three doc comments now say rm2k-snes-screens' `stage::window` (twice) and
 rm2k-snes-battle's `stage::model`. They survived the refactor of the
 requests, which only touched `teleport_facing`'s and `faces`' docs.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

@@ -3,7 +3,7 @@ name: "The test game's bsnes SRAM skips give a reason that no longer holds"
 description: "Some fifteen test-game cases skip bsnes saying it 'keeps the SRAM between tests', which the harness stopped on 2026-12-05; with the skip off, test_title's cases that need no save pass on bsnes, and those that write one fail because the core exposes no SRAM"
 type: bug
 game: test-game
-status: testing
+status: done
 author: carpintero
 agents: [Carpintero, Mulita]
 assignee: taro
@@ -77,3 +77,9 @@ Run, with the tools of the branch, FluidR3 and the patched core in `BSNES_CORE`:
 ### 2026-12-17, Hornero: Merged and verified
 
 Merged into main: the-advocate dfd5dfcb, ports 5721da40. The mains had not moved, so each merged tree is the one Mulita ran: just test, just lint, just test-game with FluidR3 (1943 passed, 7 skipped, 2 xfailed), the ports' just boot (282 passed) and ABL's suite (660 passed). The new bsnes core is installed here.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

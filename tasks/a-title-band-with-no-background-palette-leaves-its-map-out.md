@@ -2,7 +2,7 @@
 name: "A title band with no background palette leaves its map out"
 description: "When Wally finds VRAM room for a map's place titles alone as a band of BG2, but the map's background leaves the band no palette, the emission refuses the band and the whole map is left out of the cartridge, where the titles alone should go instead. Vampires Dawn's map 399 hits it once the events drawn with a tile free its bank"
 type: bug
-status: testing
+status: done
 author: cardon
 agents: [Cardón]
 game: vampires-dawn
@@ -77,3 +77,9 @@ title for lack of VRAM and does not reach the palette's question; the test is wh
 Merged and pushed, the-advocate `43956659`, the ports `3e90daa1`, with the whole verification green on
 the merged tree: `just test` 41, lint, `just boot` 332, ABL 660, the test game 2544, the crates
 wally, convert and mapdata.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

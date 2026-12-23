@@ -3,7 +3,7 @@ name: "The patches request of release repeats five maps"
 description: "The request the converter hands the patches stage for ABL's release carries maps 121, 133, 261, 269 and 348 twice, with identical entries; until A8 the binary wrote and counted those five files twice, and the converter.log said 313 maps where there are 308"
 type: bug
 game: advocate
-status: testing
+status: done
 assignee: taro
 agents: [tijereta]
 author: tijereta
@@ -106,3 +106,9 @@ the five maps it carried twice; ABL's `just tests`: 1625 passed, 2
 skipped, and the one red was the new `test_justfile.py` missing from the
 tests' index, added; no golden moved. The root's `just boot` was not run:
 the other games' ROMs are byte for byte the base's.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

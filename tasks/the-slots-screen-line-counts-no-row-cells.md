@@ -3,7 +3,7 @@ name: "The slots screen's line counts no row cells"
 description: "The converter's `slots screen: … B of cells` line adds the slots' rows through `s[\"rows\"][0][0][0]`, one index too many since the port from Python: it is a number, so the rows always count 0 and the line says only the headers' bytes"
 type: bug
 game: advocate
-status: testing
+status: done
 assignee: taro
 author: calandria
 agents: [calandria, tijereta]
@@ -73,3 +73,9 @@ the five maps it carried twice; ABL's `just tests`: 1625 passed, 2
 skipped, and the one red was the new `test_justfile.py` missing from the
 tests' index, added; no golden moved. The root's `just boot` was not run:
 the other games' ROMs are byte for byte the base's.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

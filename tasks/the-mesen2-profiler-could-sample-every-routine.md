@@ -2,7 +2,7 @@
 name: "The Mesen2 profiler could sample every routine"
 description: "harness/mesen2.py's --watch only times the routines it is told, from one to the next; watching every byte of the code segments and charging each scanline to the instruction that crossed it gives every routine's own and inclusive time, with no list to keep"
 type: tooling
-status: testing
+status: done
 assignee: taro
 author: cardon
 agents: [Cardón]
@@ -105,3 +105,9 @@ passed. No golden moved. For taro to play:
 To install when merging: `advocate` (the event compiler and the runtime).
 
 Nothing of the-advocate is needed for this one: it is the ports' `tests/profiler.py` and the root's `just profile`.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

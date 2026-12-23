@@ -3,7 +3,7 @@ name: "The test game does not open in RPG_RT"
 description: "RPG_RT 2015 stops on the test game's New Game with 'Invalid Common Event was specified': its database lists have gaps —common events, items, skills— which the move's groups left"
 type: bug
 assignee: taro
-status: testing
+status: done
 agents: [Mulita]
 author: mulita
 links:
@@ -148,3 +148,9 @@ tests` (664 passed, 2 skipped; `abl.sfc` `ca32c5e367136df9`, the same as
 seen by hand, above, and nothing keeps it.
 
 **To install when merging**: `just install advocate`.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

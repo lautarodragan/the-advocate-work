@@ -2,7 +2,7 @@
 name: "ChangeGold by a variable does not give its variable a slot"
 description: "The variable sweep of the event compiler does not name ChangeGold's variable, so a page whose variable only ChangeGold names is left out"
 type: bug
-status: testing
+status: done
 assignee: taro
 agents: [Cardón, Hurón]
 author: chaja
@@ -117,3 +117,9 @@ before and after and the `.sfc` and `.msu` came out byte for byte equal,
 so no screen of any game changes. It is checked by its four unit tests in
 the events crate (`just crate-test events`) and by `just culprits` in each
 game listing the same pages.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

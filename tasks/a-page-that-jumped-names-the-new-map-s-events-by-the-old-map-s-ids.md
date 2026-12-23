@@ -2,7 +2,7 @@
 name: "A page that jumped to another map names that map's events by the old map's ids"
 description: "After a Teleport to another map, a page that goes on there and names an event —MoveEvent, ControlVars of a character, ChangeEventLocation, FlashSprite— reaches the event that has that id's index on the map the page came from, not the event with that id on the new one, as RM2k does"
 type: bug
-status: testing
+status: done
 assignee: taro
 agents: [tijereta, Cardón]
 author: tijereta
@@ -75,3 +75,9 @@ The new runtime code (`op_var_range`, `op_switch_range`, `op_var_at`, `var_slot_
 ### 2026-12-16, Hornero: Merged and verified
 
 Cardón's series is merged into main: the-advocate 8562ddcd, ports 7f375839. Verified on the merged tree, with Hurón's and Cardón's series together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1775 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed). At the merge, Cardón's four opcodes moved up one, to 0x62-0x65, after Mulita's OP_EQUIP_HANDS.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

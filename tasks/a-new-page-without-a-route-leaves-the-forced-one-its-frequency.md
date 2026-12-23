@@ -2,7 +2,7 @@
 name: "A new page without a route of its own does not give a forced one its frequency"
 description: "When an event walking a forced route gets a page that does not walk by itself, RM2k sets the page's frequency, facing lock and layer at once; the console sets only the speed and the animation"
 type: bug
-status: testing
+status: done
 author: cardon
 agents: [Cardón]
 assignee: taro
@@ -90,3 +90,9 @@ advocate`: mapdata changes too.
 
 the-advocate `b68de748`, with the whole verification green on the merged tree: the
 thirteen builds, boot 314, A Blurred Line 660, the test game 2,327.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

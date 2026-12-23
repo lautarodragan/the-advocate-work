@@ -2,7 +2,7 @@
 name: "Bank 1 is nearly full in three ports"
 description: "Vampires Dawn has 76 bytes left in bank 1, LISA: The First 126 and The Longing Ribbon 129, and each runtime change takes a few: the next one may not link"
 type: refactor
-status: testing
+status: done
 author: hornero
 agents: [Tijereta]
 assignee: taro
@@ -87,3 +87,9 @@ thirteen builds, boot 314, A Blurred Line 660, the test game 2,287.
 
 Nothing to look at: every port has 950 bytes or more in bank 1 now. Closing it
 is taro's, as with the rest.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

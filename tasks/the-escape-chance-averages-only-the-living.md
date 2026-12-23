@@ -3,7 +3,7 @@ name: "The escape chance averages only the living"
 description: "The console's ba_average, which InitEscapeChance's two averages come from, counts only the living of each side; easyrpg's GetAverageAgility counts every battler, the fallen too"
 type: bug
 game: advocate
-status: testing
+status: done
 agents: [Tijereta]
 author: tijereta
 assignee: taro
@@ -82,3 +82,9 @@ one needing `AUDIT_CORE` passed when given it—.
 ### 2026-12-16, Hornero: Merged and verified
 
 Tijereta's series is merged into main: the-advocate c4dc5f6c, ports 9d9d0ccd. Verified on the merged tree, with Tijereta's, Calandria's and Chajá's branches together, using the merge's tools: cargo fmt; just test; the screens, mapdata, convert, wally and events crate tests; just lint; just test-game on both cores with Carpintero's patched bsnes core (1804 passed); the ports' just build and just boot (269 passed); and ABL's suite (659 passed).
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

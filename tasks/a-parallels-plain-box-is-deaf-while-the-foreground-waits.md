@@ -2,7 +2,7 @@
 name: "A parallel's plain box does not take A while the foreground's page waits"
 description: "With the foreground in the middle of a `Wait`, a box opened by a parallel does not close with A until the wait runs out; in RPG_RT it closes at once, and the wait stands still under the box"
 type: bug
-status: testing
+status: done
 author: calandria
 agents: [Calandria, Cardón]
 assignee: taro
@@ -100,3 +100,9 @@ advocate`. Captures in `/shared/captures/2026-12-19-boxes-of-parallels/`.
 the-advocate `80256ab8`, with the whole verification green on the merged tree: boot
 326, A Blurred Line 660, the test game 26
 2461. Not in the builds delivered on 2026-12-19.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

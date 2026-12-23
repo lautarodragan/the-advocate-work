@@ -2,7 +2,7 @@
 name: "`rm2k_rules::reach` does not read a route that turns a switch off"
 description: "The switches a page above an autostart scene asks for are taken as never going off when no ControlSwitches turns them off; a move route's Switch OFF can, and reach does not look at routes for it"
 type: bug
-status: testing
+status: done
 assignee: taro
 agents: [tijereta]
 author: tijereta
@@ -108,3 +108,9 @@ the five maps it carried twice; ABL's `just tests`: 1625 passed, 2
 skipped, and the one red was the new `test_justfile.py` missing from the
 tests' index, added; no golden moved. The root's `just boot` was not run:
 the other games' ROMs are byte for byte the base's.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale

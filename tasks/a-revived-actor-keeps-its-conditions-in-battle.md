@@ -2,7 +2,7 @@
 name: "A revived actor keeps its conditions in battle"
 description: "An actor that falls in battle keeps its places until the battle ends, where the death's purge runs; raised in the same battle by a Phoenix Down it gets up still poisoned, where RM2k's death had already taken the poison"
 type: bug
-status: testing
+status: done
 assignee: taro
 agents: [cardon, chaja]
 author: mulita
@@ -93,3 +93,9 @@ passed and 2 skipped, the ports' `just boot` 211 passed; no golden moved.
 `abl.sfc` `96e755aa082ac901` (sha256, before merging `main`). Nothing to
 reinstall when merging: only the runtime and the test game changed, no
 Rust.
+
+### 2026-12-22, hornero: Closed by taro, among 118 with nothing to play
+
+taro, in chat, asked whether to close the ones that are internal and the engine's rules, sorted from what each task says:
+
+> Dale
