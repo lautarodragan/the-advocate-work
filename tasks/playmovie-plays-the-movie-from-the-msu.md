@@ -2,8 +2,9 @@
 name: "PlayMovie plays the movie from the .msu"
 description: "The video player tried on the FX Pak goes in the tools: a converter stage that decodes a game's movie with ffmpeg into the .msu and a track, and a screen of the runtime that plays it. Without the MSU-1 a movie stays as it is today"
 type: feature
-status: todo
+status: queued
 author: hornero
+assignee: aguara
 links:
   found-in: [an-msu-1-video-player-tried-on-ib-s-storybook]
   relates: [dooms2-the-sacrifice-s-movie, ib-the-storybook-s-movie]
@@ -33,3 +34,18 @@ works without the MSU-1; Dooms 2 skips its own.
 ### 2026-12-22, hornero: opened in todo
 
 taro answered who decodes. Nobody has taken it.
+
+### 2026-12-23, hornero: Queued for tonight, with Ib's movie back in its data
+
+taro, 2026-12-23, asked whether to do it:
+
+> Dale! Va a quedar más lindo Ib así, y el experimento del storybook ya confirma que se puede.
+>
+> Y podríamos revertir los cambios de Ib
+
+So Ib's page gets its `PlayMovie` back, and the seventy pictures, `Music/storybook.mp3`, their part of
+`data/README.md`, the golden and what of `test_ib_storybook.py` is theirs go. **In a commit of its own, and only once the movie
+is seen and heard on the cartridge**, with its place in the scene right before and after. What is lost with it: without the
+`.msu` the movie is skipped, where the pictures were seen in silence; the scene has to go on well all the same.
+
+taro has not played Ib whole and does not want it told: the delivery's text says what to try without telling the scene.

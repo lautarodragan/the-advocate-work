@@ -155,3 +155,7 @@ Ib after the merge drew the seventy pictures again, twenty minutes: what
 Merged and pushed, the-advocate `31add718`, the ports `e658dbee`, with the whole verification green on
 the merged tree: `just test` 41, lint, `just boot` 332, ABL 660, the test game 2534, the crates
 project and events. Only Ib and Dooms 2 change.
+
+### 2026-12-23, hornero: Its pictures go when PlayMovie plays the movie
+
+taro's, 2026-12-23; the why and how are in [`playmovie-plays-the-movie-from-the-msu`](playmovie-plays-the-movie-from-the-msu.md).
