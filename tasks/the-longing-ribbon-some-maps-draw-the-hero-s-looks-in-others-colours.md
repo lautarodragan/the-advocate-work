@@ -1,6 +1,6 @@
 ---
-name: "The Longing Ribbon: on 20 maps the hero's other looks are drawn in others' colours"
-description: "Jeannine's nightgown and the rest of what a ChangeSpriteAssociation turns her into still borrow a palette on 20 maps, where a slot of their own would take one from somebody of the map; first, on which of them she can be wearing one"
+name: "The Longing Ribbon: on 19 maps the hero's other looks are drawn in others' colours"
+description: "Jeannine's nightgown and the rest of what a ChangeSpriteAssociation turns her into still borrow a palette on 19 maps, where a slot of their own would take one from somebody of the map; first, on which of them she can be wearing one"
 type: bug
 status: draft
 author: chaja
@@ -12,8 +12,8 @@ links:
 
 Until 2026-12-23 it was 39 maps: the graphics only the hero shows had no slot
 where every leader is an event too, and Jeannine is an event on most maps. Now
-they share one wherever nobody of the map pays for it. On the 20 left —7, 10, 14,
-18, 20, 33, 39, 45, 46, 52, 57, 66, 77, 80, 83, 84, 88, 94, 95 and 104— the
+they share one wherever nobody of the map pays for it. On the 19 left —7, 10, 14,
+18, 20, 33, 39, 45, 46, 52, 57, 66, 77, 80, 83, 84, 88, 95 and 104— the
 map's own characters fill the eight palettes, and a slot for her looks would lend one of
 them somebody else's. The Way has some too, 44 the worst.
 
