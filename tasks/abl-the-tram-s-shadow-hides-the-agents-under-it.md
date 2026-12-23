@@ -2,7 +2,7 @@
 name: "ABL: the tram's shadow hides the agents under it"
 description: "On map 311, Clearing, the hover tram's shadow is a picture at 50 % transparency, which RM2k draws over the events and through which they show darkened; the console mixes a picture's objects with the background layers only, so the agents under it are covered instead"
 type: bug
-status: testing
+status: done
 assignee: taro
 author: taro
 agents: [Hornero, Mulita]
@@ -200,3 +200,11 @@ To install when merging: `advocate` (the convert, Wally and mapdata crates, and 
 
 Merged and pushed with the whole verification green on the merged tree: `just test`, lint, the
 thirteen ports build, `just boot` 326 passed, ABL 660 passed, the test game 2527-2528 passed.
+
+### 2026-12-22, hornero: Played by taro, and closed
+
+taro, in chat, playing A Blurred Line in Mesen from the debug map's "After the Director is shot" to Paradise:
+
+> La sombra del Hover Tram está espectacular
+
+Not yet seen on the TV. The case the test game lacks stays in its own draft, `a-shadow-has-no-case-in-the-test-game`.

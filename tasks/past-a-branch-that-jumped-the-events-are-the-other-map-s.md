@@ -2,7 +2,7 @@
 name: "Past a branch that jumped, a page names the other map's events"
 description: "The compiler walks a page straight down, so after a Teleport inside a branch everything below it, the else too, names the events of the map the branch jumped to. Where the page did not jump, another event moves, the command is skipped, or the page is left out: 45 pages of El Dorado, 10 of Vampires Dawn, 7 of A Blurred Line"
 type: bug
-status: testing
+status: done
 author: tijereta
 agents: [Tijereta, Cardón]
 assignee: taro
@@ -187,3 +187,11 @@ the-advocate `2a757517`, docs `c796c47`. The whole verification runs on the merg
 the-advocate `2a757517`, ports `ddc61b14`, pushed: lint; `just test`, 38; the
 ports' boot, 302; A Blurred Line's suite, 660 passed and 2 skipped; the test
 game, 2,065 passed.
+
+### 2026-12-22, hornero: Played by taro in A Blurred Line, and closed
+
+taro, in chat, playing A Blurred Line in Mesen from the debug map's "After the Director is shot" to Paradise:
+
+> Los guardias caminaron hacia Talan en el techo del warehouse
+
+It is map 33, event 10. The other games' pages were not played by taro: El Dorado's river and The Longing Ribbon's courtyard were compared with EasyRPG when it was fixed.

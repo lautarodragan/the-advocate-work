@@ -152,3 +152,11 @@ run again after this merge.
 
 Merged and pushed with the whole verification green on the merged tree: `just test`, lint, the
 thirteen ports build, `just boot` 326 passed, ABL 660 passed, the test game 2527-2528 passed.
+
+### 2026-12-22, hornero: Invincible played by taro
+
+taro, in chat, playing A Blurred Line in Mesen from the debug map's "After the Director is shot" to Paradise:
+
+> El toggle de invencibilidad anda perfecto
+
+Enemy HP, the other half, was not mentioned: it stays in testing.
