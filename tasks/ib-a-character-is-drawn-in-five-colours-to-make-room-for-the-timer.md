@@ -2,13 +2,14 @@
 name: "Ib: on 42 maps a character is drawn in five colours to make room for the timer"
 description: "Where the palettes are full, the timer's digits take eleven entries of one character's palette, and it is drawn in the three to six colours left: people, pictures on the walls, Garry; on The Longing Ribbon, 27 maps. The timer could be the one that is lent colours"
 type: bug
-status: todo
+status: queued
 author: chaja
 agents: [Chajá]
 game: ib
-assignee: hornero
+assignee: chaja
 links:
   found-in: [frozen-world-plates-in-the-battle-are-drawn-with-other-colours]
+  found: [ib-the-timer-keeps-colours-on-maps-it-cannot-run-on]
 ---
 
 ![What RM2k draws, fifteen colours, and what the port draws today](images/ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer/the-characters.png)
@@ -61,6 +62,16 @@ be seen; that has to be looked at on a screen before it goes in.
 >
 > We could also re-design the timer for it to look good with few colors, if needed, modifying the game's data (manually, too).
 
+### 2026-12-23, hornero: taken as (2)
+
+Going with (2): the timer is always the one that gives up colours, down to a minimum the game's `advocate.toml` can
+set. The default is 4, or whatever between 3 and 5 turns out to read best, looked at on the screen.
+
+The analysis by hand of Ib is its own task,
+[`ib-the-timer-keeps-colours-on-maps-it-cannot-run-on`](ib-the-timer-keeps-colours-on-maps-it-cannot-run-on.md), and goes first.
+
+If the digits do not look good in so few colours, a redrawn timer in Ib's `data/` comes back to you as captures before it goes in.
+
 ## Log
 
 ### 2026-12-23, Chajá: found while giving Frozen World's plates their colours
@@ -69,3 +80,7 @@ Counted with the-advocate `chaja-plates`. Which one yields hangs on who else is
 there: on The Longing Ribbon's map 95, one version of that branch brought down
 `Characters` 6, the big one, instead of `Nightgowns` 5. The choice does not
 look at how much of the screen each one is.
+
+### 2026-12-23, hornero: Queued
+
+It waits for the analysis by hand of Ib's timer, which changes which maps it touches.

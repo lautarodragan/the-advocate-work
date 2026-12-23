@@ -2,9 +2,9 @@
 name: "Ib: the rose in the corner shows on 58 of the 146 maps"
 description: "The rose with its number of petals, Ib's health, and Garry's, are pictures two common events keep in the corner: the rose fits on 58 maps and Garry's on 46, and on the rest nothing says how much life is left without opening the menu"
 type: bug
-status: todo
+status: queued
 author: huron
-assignee: hornero
+assignee: huron
 game: ib
 links:
   found-in: [ib-what-the-build-leaves-out]
@@ -51,6 +51,11 @@ ones. 2 can be added later on top of it.
 ### 2026-12-23, taro: an answer: (1)
 
 > (1)
+
+### 2026-12-23, hornero: taken as (1)
+
+Going with (1): a palette kept for the rose, and one rose loaded at a time, for the common events the game's
+`advocate.toml` names. (2) stays written here, in case the maps still without it bother you.
 
 ## Log
 
@@ -117,3 +122,7 @@ screen's first 48 lines, with one background palette of fifteen. An empty layer 
 constant place, fixed to the screen and never moved— but not that one is worth a character's colours, and in the other ports
 Zounds, Desert Nightmare, The Longing Ribbon and Vampires Dawn have sets like it, of which I did not look at what they are. So a line of the game's
 `advocate.toml` that names the common events that come first, `hud = [5, 6]` here, and nothing changes for who does not write it.
+
+### 2026-12-23, hornero: Queued, for Hurón
+
+It waits for the timer's two tasks: all three change who gets a sprite palette, and the timer taking less leaves the rose more.
