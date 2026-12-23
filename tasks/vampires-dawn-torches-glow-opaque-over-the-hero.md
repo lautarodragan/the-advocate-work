@@ -3,6 +3,8 @@ name: "Vampires Dawn: the torches' glow is opaque, over the hero"
 description: "84 Torch events, translucent above the hero and animated, cannot go into the layer above, which does not animate: they stay objects, drawn opaque over the hero"
 type: bug
 status: draft
+status-changed: 2026-12-04T06:45:25-03:00
+created: 2026-12-04T06:45:25-03:00
 author: cardon
 links:
   found-in: [vampires-dawn-lights-and-shadows-over-the-hero]

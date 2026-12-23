@@ -3,6 +3,8 @@ name: "Rust: the image domain"
 description: "The scaling and colour reduction of images (palette, picture, title, Game Over, battle backgrounds) and, on top of that, the battle drawings (scene, battle_scenes, animation, battle_animations) to Rust, with the ROMs byte-for-byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T14:28:37-03:00
 assignee: taro
 author: taro
 ---

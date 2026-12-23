@@ -3,6 +3,8 @@ name: "Test ROM: the menu in mode 5, on the SNES"
 description: "A minimal ROM that shows the mockup of the menu in mode 5 (×1.5) as a still image, so taro can see on the SNES with the FX Pak whether high resolution reads well through its video output"
 type: research
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-30T20:09:32-03:00
 assignee: taro
 author: taro
 ---

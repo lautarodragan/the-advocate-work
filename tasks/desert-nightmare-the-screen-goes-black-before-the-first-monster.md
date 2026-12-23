@@ -3,6 +3,8 @@ name: "Desert Nightmare: the screen goes black before the first monster"
 description: "In the first dungeon, when the first monster shows up, the screen stays black for about 363 frames and comes back in pieces over four frames; RM2k does not go black there"
 type: bug
 status: done
+status-changed: 2026-11-21T18:43:58-03:00
+created: 2026-11-21T00:56:28-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

@@ -4,6 +4,8 @@ description: "taro left Ib v1.07 (kouri, vgperson's English translation, RPG Mak
 type: research
 game: ib
 status: done
+status-changed: 2026-12-17T01:40:26-03:00
+created: 2026-12-15T12:59:38-03:00
 author: hornero
 agents: [Hornero, Cardón]
 links:

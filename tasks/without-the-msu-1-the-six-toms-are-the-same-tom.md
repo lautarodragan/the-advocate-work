@@ -3,6 +3,8 @@ name: "Without the MSU-1 the six toms are the same tom"
 description: "The standard kit's toms are one sample at six pitches, and the SPC700 plays them all at the sample's own: a roll that goes down stays on one note. The cymbals and some percussion are off too"
 type: bug
 status: testing
+status-changed: 2026-12-22T03:30:50-03:00
+created: 2026-12-19T19:36:04-03:00
 author: huron
 agents: [Hurón, Chajá]
 assignee: taro

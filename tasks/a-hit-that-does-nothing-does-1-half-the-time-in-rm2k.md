@@ -4,6 +4,8 @@ description: "In the legacy RM2k 2000 a normal attack or a skill whose effect co
 type: bug
 game: advocate
 status: draft
+status-changed: 2026-11-27T14:25:51-03:00
+created: 2026-11-27T14:25:51-03:00
 assignee: hornero
 agents: [cardon]
 author: cardon

@@ -3,6 +3,8 @@ name: "Mock-up: the menu in high resolution"
 description: "Before touching the ROM, how the pause menu would look in mode 5 (512 wide) with RM2k's font scaled ×1.6, next to two cheap alternatives, so that taro chooses by looking"
 type: research
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-30T19:14:34-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "game.rs keeps the volume ceilings table's reader"
 description: "Game::ceilings, Game::ceilings_path and the free ceilings_path in rm2k-snes-audio's game.rs read patches/auto/music/ceilings.toml, which nothing writes or reads any more; removing them renders every MSU-1 track of every game again, because game.rs is in the tracks' cache key"
 type: refactor
 status: done
+status-changed: 2026-11-28T12:46:01-03:00
+created: 2026-11-28T04:10:12-03:00
 author: mulita
 links:
   found-in: [the-volume-ceilings-are-measured-without-a-rom]

@@ -3,6 +3,8 @@ name: "A common event's copy hides who stands on the map's corner from StoreEven
 description: "The copy a map gets of a common event with pictures stands at (0, 0), last in the table, and StoreEventID looks from the last event to the first: on such a map, asked for the corner, it finds the copy and stores 0 although an event of the game stands there"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-21T21:29:36-03:00
 author: calandria
 agents: [Calandria, Aguará]
 assignee: taro

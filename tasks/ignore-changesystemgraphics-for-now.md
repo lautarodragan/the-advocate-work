@@ -3,6 +3,8 @@ name: "Ignore ChangeSystemGraphics, for now"
 description: "Keep ChangeSystemGraphics from leaving out the page that uses it: accept it doing nothing, as debt, until it is implemented (changesystemgraphics.md, in todo)"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-05T23:31:33-03:00
 agents: [Mulita]
 assignee: taro
 author: taro

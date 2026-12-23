@@ -4,6 +4,8 @@ description: "The mapdata binary's `maps` subcommand writes offsets.inc, maps.in
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T19:02:25-03:00
 assignee: taro
 agents: [Calandria]
 author: calandria

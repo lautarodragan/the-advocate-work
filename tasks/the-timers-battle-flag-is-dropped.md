@@ -3,6 +3,8 @@ name: "The timer's battle flag is dropped"
 description: "TimerOperation's 'also in battle' flag is compiled and ignored, on the comment that there are no battles; there are"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:41:20-03:00
+created: 2026-10-14T19:42:48-03:00
 author: cardon
 ---
 

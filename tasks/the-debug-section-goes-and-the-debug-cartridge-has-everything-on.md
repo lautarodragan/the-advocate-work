@@ -3,6 +3,8 @@ name: "The [debug] section goes, and the debug cartridge has everything on"
 description: "Each port's [debug] switches the debug map, the debug screen, phasing and the enemies' HP on and off; taro wants release to say only which maps it leaves out, and a debug cartridge with every debugging aid always on. And [maps] test, empty in every project, goes"
 type: feature
 status: testing
+status-changed: 2026-12-20T22:18:04-03:00
+created: 2026-12-20T20:45:55-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Aguará]

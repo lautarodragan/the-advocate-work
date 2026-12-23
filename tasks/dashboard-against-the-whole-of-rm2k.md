@@ -3,6 +3,8 @@ name: "The dashboard against the whole of RM2k"
 description: "An artifact with the state of the engine relative to everything RM2k has: event commands, database tabs, asset types, screens; each one done, partial, degraded or missing"
 type: feature
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-06T12:55:46-03:00
 agents: [Aguará]
 assignee: taro
 author: taro

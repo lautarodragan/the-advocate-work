@@ -3,6 +3,8 @@ name: "A window system for RM games"
 description: "Extend what was built for ABL's console into a window system any RM game can use, the feature RM2k lacked and that many games built by hand out of ShowPicture"
 type: feature
 status: wishlist
+status-changed: 2026-10-16T21:28:54-03:00
+created: 2026-10-16T21:28:54-03:00
 author: taro
 links:
   relates: [show-window-a-window-command-of-our-own, custom-menu-of-our-own-not-made-of-pictures, zounds-pictures-and-the-picture-made-screens, zounds-the-notebook-is-a-window-of-our-own]

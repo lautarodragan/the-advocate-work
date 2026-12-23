@@ -3,6 +3,8 @@ name: "Desert Nightmare: the intro's menu, the intro, and the file screen"
 description: "The start menu's options move with the arrows but nothing shows which is chosen; the intro has broken letters over its first message and goes black; the file screen's cursor is a few brown bits"
 type: bug
 status: done
+status-changed: 2026-11-24T14:05:24-03:00
+created: 2026-11-20T18:47:45-03:00
 assignee: taro
 author: taro
 game: desert-nightmare

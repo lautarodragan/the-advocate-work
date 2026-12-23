@@ -3,6 +3,8 @@ name: "All of release's backgrounds in the ROM"
 description: "Every background a battle in the cartridge asks for goes in the ROM, at 128x64 with 16 colours and enlarged by the console; the replacement is kept for what can't be known when converting"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-27T16:05:07-03:00
 author: taro
 ---
 

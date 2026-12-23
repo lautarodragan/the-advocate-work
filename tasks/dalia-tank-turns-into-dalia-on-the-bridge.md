@@ -3,6 +3,8 @@ name: "Dalia's tank turns into Dalia on the bridge"
 description: "Playing as Dalia, in the agency vehicle that takes her to the military base, the tank's graphic becomes Dalia's halfway —I think when crossing the bridge— and continues on foot, with a walking animation"
 type: bug
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-10T14:50:31-03:00
 agents: [Hurón]
 assignee: taro
 author: taro

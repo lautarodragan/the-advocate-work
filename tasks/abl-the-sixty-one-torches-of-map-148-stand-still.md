@@ -3,6 +3,8 @@ name: "A Blurred Line: the sixty-one torches of map 148 stand still"
 description: "Map 148's Crown7 flames animate in RM2k and stand still in the port: with its ground already fused to fit, the converter gives up their two slots before fusing more"
 type: bug
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-15T18:46:47-03:00
 assignee: taro
 author: calandria
 agents: [Calandria]

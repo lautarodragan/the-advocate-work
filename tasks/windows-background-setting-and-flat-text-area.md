@@ -3,6 +3,8 @@ name: "The windows' background setting, and the text area from one cell"
 description: "Steps 1 and 2 of cheaper-windows: [windows] background in the project, drawn by the converter over one CGRAM entry, and the message window's text area filled from one cell when the background is flat"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-12T01:58:43-03:00
 agents: [Cardón]
 assignee: taro
 author: taro

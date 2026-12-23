@@ -3,6 +3,8 @@ name: "Map 3's PlayBGM freezes in silence"
 description: "Without MSU-1, when map 3 appears the game stays frozen and silent for 86 frames uploading TF3_1_awe, and half of it is uploading again what was already there"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-26T20:11:33-03:00
 assignee: taro
 author: hornero
 ---

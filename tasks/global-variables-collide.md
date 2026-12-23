@@ -3,6 +3,8 @@ name: "Global variables collide"
 description: "Two branches that add a variable at the end of pagina_cero.s, ram_baja.s or ram_lejana.s always collide"
 type: refactor
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-09-25T12:49:27-03:00
 agents: [Carpintero]
 assignee: taro
 author: hornero

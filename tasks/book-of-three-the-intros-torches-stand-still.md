@@ -3,6 +3,8 @@ name: "The Book of Three: the intro's torches stand still"
 description: "Map 3, the opening's hall, has six still events that animate in RM2k; the console animates four at most, and here none"
 type: bug
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-15T12:47:40-03:00
 assignee: taro
 author: mulita
 agents: [Mulita, Calandria]

@@ -3,6 +3,8 @@ name: "Ib: the candle's circle in the dark room is black"
 description: "In the pitch-black room of the second round (map 122) RM2k shows a full-screen black picture at 5 % with a hole in it, the lit circle around the player; on the console the picture hides the map and the whole screen is black, the player included"
 type: bug
 status: testing
+status-changed: 2026-12-23T05:55:56-03:00
+created: 2026-12-23T01:52:14-03:00
 author: mulita
 agents: [Mulita, Cardón]
 game: ib

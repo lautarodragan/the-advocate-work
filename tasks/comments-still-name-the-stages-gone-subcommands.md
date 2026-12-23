@@ -3,6 +3,8 @@ name: "Comments, and a string every build writes, still name the stages' gone su
 description: "A handful of comments in mapdata and the converter, and the degradations JSON's about text, point at rm2k-snes-… subcommands in the present tense, though they went between 2026-11-25 and 2026-11-27"
 type: docs
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:35:16-03:00
 author: aguara
 assignee: taro
 agents: [Tijereta]

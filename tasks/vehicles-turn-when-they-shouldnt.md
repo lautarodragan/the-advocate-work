@@ -3,6 +3,8 @@ name: "Vehicles turn when they shouldn't"
 description: "The hover tram, the agency ships and the race car have charsets made not to rotate, and in the ROM they face where they walk"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T23:45:36-03:00
 assignee: taro
 author: taro
 ---

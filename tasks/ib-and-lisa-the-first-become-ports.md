@@ -3,6 +3,8 @@ name: "Ib and LISA: The First become ports"
 description: "Both surveys built a cartridge as the game comes; taro asked for builds to play, so each becomes a port in the-advocate-ports like the others: its .zip in its directory, its data/ dumped, in the root's build, boot tests and deliveries"
 type: feature
 status: done
+status-changed: 2026-12-17T01:40:26-03:00
+created: 2026-12-16T16:47:20-03:00
 author: taro
 agents: [Hornero, Mulita]
 links:

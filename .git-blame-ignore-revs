@@ -1,0 +1,5 @@
+# Commits that touched every task and changed none of them: `git blame
+# --ignore-revs-file` skips them, and so does the page for a task's "changed".
+
+# created and status-changed, in every task (2026-12-23)
+299d26c39c4ba59ba4cd09729bd5d9c07d187be9

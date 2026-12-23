@@ -4,6 +4,8 @@ description: "`a_sweep_takes_what_nobody_used_in_two_weeks`, in rm2k-project's t
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:36:09-03:00
 author: carpintero
 assignee: taro
 agents: [Carpintero]

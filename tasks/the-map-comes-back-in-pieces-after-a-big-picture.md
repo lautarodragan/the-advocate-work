@@ -3,6 +3,8 @@ name: "The map comes back in pieces after a big picture"
 description: "When a big picture is erased the map is reloaded with the screen off, but the characters' poses are uploaded over the next frames: for three or four frames they show as black boxes or other characters' tiles"
 type: bug
 status: testing
+status-changed: 2026-12-19T18:28:20-03:00
+created: 2026-11-21T01:52:09-03:00
 author: aguara
 agents: [Aguará, Carpintero, Hornero]
 assignee: taro

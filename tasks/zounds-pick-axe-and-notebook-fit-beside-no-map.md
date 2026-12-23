@@ -3,6 +3,8 @@ name: "Zounds: the pick-axe screen and the notebook fit beside no map"
 description: "The common events' small pictures go up when shown since 2026-10-20, beside the loaded map's characters; Zounds' pick-axe screen (400 object tiles, seven sprite palettes) and notebook (704 tiles) fit on none of its maps, so using the items still shows nothing"
 type: bug
 status: todo
+status-changed: 2026-12-07T03:01:21-03:00
+created: 2026-10-20T17:26:17-03:00
 author: carpintero
 agents: [cardon, mulita]
 links:

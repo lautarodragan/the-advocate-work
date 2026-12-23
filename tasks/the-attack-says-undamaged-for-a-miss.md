@@ -3,6 +3,8 @@ name: "The attack says undamaged for a miss"
 description: "A missed normal attack writes the target's undamaged line instead of RM2k's dodge one, and a hit of zero writes '0 health lost' instead of the undamaged one"
 type: bug
 status: done
+status-changed: 2026-12-13T01:27:33-03:00
+created: 2026-10-20T16:38:34-03:00
 assignee: taro
 author: cardon
 agents: [Cardón, Calandria]

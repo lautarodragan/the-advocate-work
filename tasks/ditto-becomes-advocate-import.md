@@ -4,6 +4,8 @@ description: "Ditto's binary goes: what a port's just dump asks it —RM2k's .ld
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-27T19:09:24-03:00
 assignee: taro
 agents: [calandria]
 author: taro

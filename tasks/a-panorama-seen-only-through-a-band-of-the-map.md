@@ -3,6 +3,8 @@ name: "A panorama seen only through a band of the map"
 description: "A map with a panorama goes in mode 1, with 4-bit ground, even when the panorama only shows through a band of transparent cells, like Asgars Schloss' top ten rows. Which maps are like that, and whether an HDMA split —mode 1 for the band, mode 3 for the rest— fits in VRAM and CGRAM"
 type: research
 status: done
+status-changed: 2026-12-07T02:09:22-03:00
+created: 2026-12-04T11:20:41-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Chajá]

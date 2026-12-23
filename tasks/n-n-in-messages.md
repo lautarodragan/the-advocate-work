@@ -3,6 +3,8 @@ name: "\\N[n] in messages"
 description: "A box with \\N[n] (an actor's name) leaves its page out; in The Frozen World that cuts the opening cutscene to black (map 4). Cheap: bake the default name when no ChangeHeroName changes it"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-05T23:23:48-03:00
 agents: [Aguará, Carpintero]
 assignee: taro
 author: taro

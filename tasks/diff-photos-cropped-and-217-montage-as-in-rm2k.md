@@ -3,6 +3,8 @@ name: "The Diff photos cropped, and 217's montage as in RM2k"
 description: "217's montage as in RM2k: each Diff photo at 50 % over black with a white flash on top; the crop of the photos, the other half of this task, is done"
 type: feature
 status: todo
+status-changed: 2026-10-02T11:17:16-03:00
+created: 2026-10-02T11:17:16-03:00
 author: taro
 links:
   has-part: [cropping-a-picture-instead-of-scaling-it]

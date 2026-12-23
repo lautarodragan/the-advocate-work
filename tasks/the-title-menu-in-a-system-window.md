@@ -3,6 +3,8 @@ name: "The title menu in a System window"
 description: "The title's Begin the Story / Resume the Story menu is drawn as bare text with a mark over the picture; RPG_RT draws it in a window of the game's System, with its cursor"
 type: feature
 status: done
+status-changed: 2026-10-13T13:52:03-03:00
+created: 2026-10-13T11:20:28-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

@@ -3,6 +3,8 @@ name: "Optimise parallel events when compiling"
 description: "Detect patterns in the parallel pages and generate something cheaper: run less often, or only when something moves"
 type: refactor
 status: wishlist
+status-changed: 2026-09-26T14:00:06-03:00
+created: 2026-09-26T14:00:06-03:00
 author: taro
 links:
   relates: [the-partys-conditions]

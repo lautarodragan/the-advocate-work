@@ -4,6 +4,8 @@ description: "reduce_colors refines one starting grouping to its local minimum; 
 type: research
 game: advocate
 status: done
+status-changed: 2026-11-30T18:20:07-03:00
+created: 2026-11-16T18:34:18-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero, cardon]

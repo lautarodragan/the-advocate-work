@@ -4,6 +4,8 @@ description: "test_screen_letters.py::test_the_battle[bsnes] went red once in a 
 type: bug
 game: advocate
 status: draft
+status-changed: 2026-11-28T00:41:52-03:00
+created: 2026-11-28T00:41:52-03:00
 author: hornero
 links:
   relates: [the-name-box-and-items-screen-test-is-flaky-in-bsnes]

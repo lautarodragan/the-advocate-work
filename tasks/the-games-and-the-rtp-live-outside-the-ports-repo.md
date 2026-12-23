@@ -3,6 +3,8 @@ name: "The games and the RTP live outside the ports repo"
 description: "Each port's original .zip and Don Miguel's RTP are read from this machine's ~/juegos and ~/assets; taro: commit them to the-advocate-ports, so a fresh clone builds and a CI can"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-12T19:25:08-03:00
 assignee: taro
 author: hornero
 agents: [Chajá]

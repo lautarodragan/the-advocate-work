@@ -3,6 +3,8 @@ name: "The wrap hooks jump through a pointer to hide from Goombario"
 description: "The far wrap code is reached and returns through WRAP_JUMP, a pointer in BSS, so the linter does not walk that path; taro wants Goombario improved instead, and the runtime direct"
 type: tooling
 status: done
+status-changed: 2026-11-02T18:39:31-03:00
+created: 2026-10-20T00:03:36-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

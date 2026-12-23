@@ -3,6 +3,8 @@ name: "A start shared as a savestate"
 description: "The way to each case is still 48% of the test game's suite; taking it once and starting the rest from a savestate would save most of it, and would hide part of what bsnes is there for: not recommended"
 type: research
 status: cancelled
+status-changed: 2026-12-18T19:09:24-03:00
+created: 2026-12-18T17:15:05-03:00
 author: carpintero
 agents: [Carpintero, Hornero]
 links:

@@ -3,6 +3,8 @@ name: "The fingerprint: the game's files, the .zip and --force"
 description: "The game's resources go into the fingerprint by content; the game and the RTP can be a .zip, unpacked into the cache and into the fingerprint by content; the RTP as a directory and the SoundFont, by their path; and a --force"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T02:15:08-03:00
 assignee: taro
 author: cardon
 agents: [Cardón]

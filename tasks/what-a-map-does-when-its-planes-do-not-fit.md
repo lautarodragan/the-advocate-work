@@ -3,6 +3,8 @@ name: "What a map does when its planes do not fit"
 description: "A map can need more planes than the console's layers: the ground, what goes above the hero, a panorama, a fog or veil; each way out (flattening above into BG1, objects, mode 1, baking the panorama, dropping the fog) costs something seen. Which costs what, map by map, and new ways out: an object mask behind BG1 that hides the hero where something is in front of him"
 type: research
 status: done
+status-changed: 2026-12-04T23:48:32-03:00
+created: 2026-12-04T22:59:19-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

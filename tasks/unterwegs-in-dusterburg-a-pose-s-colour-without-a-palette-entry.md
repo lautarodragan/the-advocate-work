@@ -4,6 +4,8 @@ description: "On maps 246 (Zanns Zimmer) and 266 (Mutter mit Kind) Wally stops w
 type: bug
 game: unterwegs-in-dusterburg
 status: cancelled
+status-changed: 2026-12-16T11:02:21-03:00
+created: 2026-12-15T14:41:28-03:00
 author: chaja
 agents: [Chajá]
 links:

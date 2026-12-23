@@ -3,6 +3,8 @@ name: "Vampires Dawn's intro, broken"
 description: "VD's map 3 ('Intro') builds alone, but instead of the panorama with the title it shows still stripes and red blocks; it isn't BOOT_FRAMES"
 type: bug
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T01:56:06-03:00
 assignee: taro
 author: huron
 agents: [Hurón]

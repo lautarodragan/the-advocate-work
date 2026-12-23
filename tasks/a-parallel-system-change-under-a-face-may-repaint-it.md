@@ -3,6 +3,8 @@ name: "A parallel System change under a face may repaint it"
 description: "A ChangeSystemGraphics from a parallel page while a box with a face is up would likely still stamp the window over the face's cells, putting them in the window's palette; deduced from the code, not reproduced, and not seen in any game"
 type: bug
 status: draft
+status-changed: 2026-12-04T23:02:26-03:00
+created: 2026-12-04T23:02:26-03:00
 author: chaja
 links:
   found-in: [vampires-dawn-a-face-in-the-wrong-palette-on-the-graveyard]

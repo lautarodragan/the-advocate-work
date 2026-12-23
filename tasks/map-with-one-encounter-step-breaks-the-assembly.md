@@ -3,6 +3,8 @@ name: "A map with one encounter step breaks the assembly"
 description: "encounter_steps = 1 gives enc_base 65536, which does not fit in a .word: --test-encounters 1 does not build"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T19:02:03-03:00
 assignee: taro
 author: surubi
 ---

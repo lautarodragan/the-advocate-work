@@ -3,6 +3,8 @@ name: "The inn of ABL's map 200 shows no gold window"
 description: "The gold window goes in objects past the sprite bank and in a free sprite palette, and map 200 has its eight palettes taken"
 type: bug
 status: done
+status-changed: 2026-11-30T18:26:37-03:00
+created: 2026-10-19T12:11:23-03:00
 assignee: taro
 author: huron
 agents: [Hurón, cardon]

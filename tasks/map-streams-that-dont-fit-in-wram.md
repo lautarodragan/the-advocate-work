@@ -3,6 +3,8 @@ name: "A map's streams that don't fit in WRAM"
 description: "A map's code (map_code) or its grid (map_cells) going over their LZ2 reserve in WRAM stops the build: it leaves out map 2 of The Frozen World and map 1 of Vampires Dawn, the world map"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 author: calandria
 agents: [Carpintero]

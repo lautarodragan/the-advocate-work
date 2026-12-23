@@ -3,6 +3,8 @@ name: "Rust: the converter's music"
 description: "What the converter decides about the music and the .msu (music.py, msu_data.py) to rm2k-snes-audio, with the ROMs and the .msu byte-for-byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T15:50:09-03:00
 assignee: taro
 author: taro
 ---

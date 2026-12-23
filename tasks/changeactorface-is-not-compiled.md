@@ -3,6 +3,8 @@ name: "ChangeActorFace is not compiled"
 description: "ChangeActorFace (the actor's database face) has no arm and leaves out its whole page, while ChangeFaceGraphic is accepted as nothing because faces are not drawn: Frozen World 13 uses on 7 pages, Vampires Dawn 5, Dooms 2 1"
 type: feature
 status: done
+status-changed: 2026-10-17T03:43:49-03:00
+created: 2026-10-14T20:30:28-03:00
 assignee: taro
 author: calandria
 agents: [Tijereta]

@@ -3,6 +3,8 @@ name: "A battle's box draws no colour and does no wait"
 description: "A troop page's ShowMessage goes up whole and in one colour: its \\c[n], \\s[n], \\. and \\! are dropped, where RM2k's battle types it as the map's. Vampires Dawn's bosses have 270 colours and 152 waits, Zounds' stealing says its items in colours"
 type: feature
 status: todo
+status-changed: 2026-12-18T21:41:46-03:00
+created: 2026-12-18T21:13:54-03:00
 author: calandria
 agents: [Calandria, Hornero]
 game: [vampires-dawn, zounds, dooms2, unterwegs-in-dusterburg]

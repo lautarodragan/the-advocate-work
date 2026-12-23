@@ -3,6 +3,8 @@ name: "An event drawn with a tile takes an object four times its size"
 description: "A 16x16 tile of the chipset goes as a 32x32 object, mostly transparent: six in a row spend what twelve would, and two rows overlap. The Longing Ribbon's gates go past a line's slivers, and the heroine loses her head walking through"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-20T17:05:00-03:00
 author: taro
 agents: [Hornero, Cardón]
 game: the-longing-ribbon

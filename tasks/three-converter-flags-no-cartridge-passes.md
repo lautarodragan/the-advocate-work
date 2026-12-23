@@ -3,6 +3,8 @@ name: "Three converter flags no cartridge passes"
 description: "--text-padding, --test-encounters and --test-events-max were test-special's, test-encounter-every-step's and test-twins'/test-exits'; since those cartridges went no cartridge, test or recipe passes them, and the code behind them runs in nothing"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:36:05-03:00
 author: calandria
 assignee: taro
 agents: [Carpintero]

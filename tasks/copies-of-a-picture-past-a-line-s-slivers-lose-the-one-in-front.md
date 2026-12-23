@@ -4,6 +4,8 @@ description: "When \"Desert Nightmare\" leaves with six faint copies of itself, 
 type: bug
 game: desert-nightmare
 status: wishlist
+status-changed: 2026-12-19T20:09:56-03:00
+created: 2026-12-18T23:16:21-03:00
 author: calandria
 agents: [Calandria]
 links:

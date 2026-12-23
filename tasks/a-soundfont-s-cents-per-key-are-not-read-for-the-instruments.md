@@ -3,6 +3,8 @@ name: "A SoundFont's cents per key are not read for the instruments"
 description: "A zone can say its keys are less than a semitone apart —generator 56, scale tuning—, and without the MSU-1 a melodic note is always played a semitone per key; the drums read it since 2026-12-22. The ports' SoundFont never says it"
 type: bug
 status: todo
+status-changed: 2026-12-22T03:32:51-03:00
+created: 2026-12-22T02:39:45-03:00
 author: chaja
 agents: [Chajá]
 links:

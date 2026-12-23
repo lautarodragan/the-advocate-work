@@ -3,6 +3,8 @@ name: "Cancel caught by a parallel event still opens the menu"
 description: "When a parallel common event waits for cancel with KeyInputProc and answers with a message, RPG_RT shows only the message; the console opens the pause menu first and runs the message when it closes. LISA: The First's B asks 'Exit Game?' in the original, and opens the menu here"
 type: bug
 status: done
+status-changed: 2026-12-17T01:47:39-03:00
+created: 2026-12-16T18:53:24-03:00
 author: hornero
 agents: [Hornero, Tijereta]
 game: lisa-the-first

@@ -3,6 +3,8 @@ name: "Maps uncompressed in the .msu"
 description: "Could each map's streams be stored compressed or not, per map, in the ROM and in the .msu? With MSU-1 a map uncompressed in the .msu goes up by DMA instead of through LZ2: faster loads without committing ROM"
 type: research
 status: done
+status-changed: 2026-11-24T14:05:24-03:00
+created: 2026-11-22T16:07:12-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Chajá, Carpintero]

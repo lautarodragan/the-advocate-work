@@ -3,6 +3,8 @@ name: "The FX Pak reaches the container without recreating it"
 description: "Passed with --device, the FX Pak kept the container from starting with the console off, so taro took it out; a way for it to show up inside when plugged in, without recreating the container and without leaving the SNES always on"
 type: feature
 status: todo
+status-changed: 2026-12-05T00:43:58-03:00
+created: 2026-12-05T00:43:58-03:00
 author: taro
 links:
   relates: [the-console-seen-and-driven-from-here, exit-game-could-take-the-fx-pak-back-to-its-menu]

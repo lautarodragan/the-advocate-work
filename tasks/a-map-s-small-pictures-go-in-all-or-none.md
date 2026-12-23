@@ -3,6 +3,8 @@ name: "A map's small pictures go in all or none"
 description: "Wally takes a map's small pictures as one bank of tiles: when they do not fit, every one is lost. In Desert Nightmare the two message box pictures, 270 tiles, take with them the green marks on what can be used, on dozens of rooms"
 type: bug
 status: draft
+status-changed: 2026-12-19T04:34:59-03:00
+created: 2026-11-21T01:52:09-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, cardon, Tijereta]

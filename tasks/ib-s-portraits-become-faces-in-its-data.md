@@ -3,6 +3,8 @@ name: "Ib's portraits become faces in its data"
 description: "A first option for Ib's dialogue: a one-off script turns its 49 icon_* portraits into four FaceSets at 48x48, and each ShowPicture of a portrait before a message into a ChangeFaceGraphic, so the map stays on screen and every line has its face in the System's window"
 type: feature
 status: done
+status-changed: 2026-12-17T01:47:39-03:00
+created: 2026-12-16T18:19:39-03:00
 author: taro
 agents: [Hornero, Mulita]
 game: ib

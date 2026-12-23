@@ -3,6 +3,8 @@ name: "Vampires Dawn: the windows' beams of light stay opaque, over the hero"
 description: "126 VDlicht events —daylight through a window, translucent above the hero in RM2k— have two more pages for night and indoor rain, so they are not decorations: they stay objects, drawn opaque over the hero"
 type: bug
 status: draft
+status-changed: 2026-12-04T06:45:25-03:00
+created: 2026-12-04T06:45:25-03:00
 author: cardon
 links:
   found-in: [vampires-dawn-lights-and-shadows-over-the-hero]

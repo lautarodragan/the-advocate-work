@@ -4,6 +4,8 @@ description: "On Gang links 2 (map 43) the top of one of the barrels is drawn al
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-06T23:42:38-03:00
+created: 2026-12-04T01:34:40-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Cardón]

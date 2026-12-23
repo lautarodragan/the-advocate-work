@@ -3,6 +3,8 @@ name: "An autostart page a refresh activates starts in that frame"
 description: "The refresh marks an autostart page the moment it becomes active, so one activated by another page's last command starts in that page's frame, before a parallel common event of the next frame can turn it off; RPG_RT marks it on the next frame's CheckEventAutostart. Taking the mark out broke ten of Desert Nightmare's tests"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-16T09:36:28-03:00
 author: huron
 agents: [Hurón]
 assignee: taro

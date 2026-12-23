@@ -3,6 +3,8 @@ name: "The map-by-id rule"
 description: "release carries the maps with id below 65, minus a short exclusion, plus the additions: it stops being a hand-written list"
 type: refactor
 status: done
+status-changed: 2026-09-27T03:01:25-03:00
+created: 2026-09-27T03:01:25-03:00
 author: hornero
 ---
 

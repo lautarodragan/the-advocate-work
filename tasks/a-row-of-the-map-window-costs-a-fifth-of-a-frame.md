@@ -3,6 +3,8 @@ name: "A row of the map's window costs a fifth of a frame"
 description: "When the camera moves down or up into a new row of cells, build_row builds it whole in that tick: some 0.2 frames, against ~0.07 for a column. On a map already near a frame of work (Vampires Dawn's Shannar) the tick the camera crosses a row goes over and the picture stutters while walking; taro saw it in Mesen2"
 type: improvement
 status: todo
+status-changed: 2026-12-06T22:02:51-03:00
+created: 2026-12-06T22:02:51-03:00
 author: hornero
 agents: [Hornero]
 links:

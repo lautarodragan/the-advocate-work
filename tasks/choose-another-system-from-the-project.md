@@ -3,6 +3,8 @@ name: "Choose another System from the project"
 description: "A knob in rm2k-snes.toml that says which System to use instead of the one the database names: one from the game, from the RTP or from the project"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-05T21:49:33-03:00
 agents: [Calandria]
 assignee: taro
 author: taro

@@ -3,6 +3,8 @@ name: "One quantization per character for the poses"
 description: "A character quantized differently in another map carries its own pose bank: in VD that's 420 of 1,239 banks, and the poses (4.26 MB) can't go into the .msu"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T13:19:15-03:00
 agents: [Mulita]
 assignee: taro
 author: mulita

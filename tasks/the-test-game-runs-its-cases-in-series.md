@@ -3,6 +3,8 @@ name: "The test game runs its cases in series"
 description: "`just test-game` runs pytest in one process, so its wall time is its CPU time; ABL's suite and the ports' boot run on xdist workers"
 type: test
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-06T00:17:52-03:00
 author: huron
 assignee: taro
 agents: [Carpintero]

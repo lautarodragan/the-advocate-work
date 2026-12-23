@@ -4,6 +4,8 @@ description: "test_with_another_builds_msu_the_effects_come_from_the_rom compare
 type: bug
 game: test-game
 status: done
+status-changed: 2026-12-22T11:56:20-03:00
+created: 2026-12-22T08:35:13-03:00
 author: huron
 agents: [Hurón, Hornero]
 assignee: hornero

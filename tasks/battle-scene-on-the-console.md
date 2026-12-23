@@ -3,6 +3,8 @@ name: "The battle scene on the console"
 description: "Background and enemies composed when the battle starts; the dead disappear"
 type: feature
 status: done
+status-changed: 2026-09-21T21:19:10Z
+created: 2026-09-21T19:06:30Z
 author: hornero
 ---
 

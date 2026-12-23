@@ -3,6 +3,8 @@ name: "The action key stops at the event under the hero"
 description: "RPG_RT fires the action pages of the hero's own cell and of the one in front, both; the runtime stops at the first that queues, so a rock whose top half is an empty event above the hero cannot be mined from above"
 type: bug
 status: done
+status-changed: 2026-11-02T18:12:27-03:00
+created: 2026-11-02T12:32:37-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

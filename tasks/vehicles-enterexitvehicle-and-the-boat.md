@@ -4,6 +4,8 @@ description: "Zounds starts its boat on map 187 'Fishing Game' and boards it wit
 type: feature
 game: zounds
 status: wishlist
+status-changed: 2026-10-16T20:41:56-03:00
+created: 2026-10-15T15:10:02-03:00
 author: aguara
 ---
 

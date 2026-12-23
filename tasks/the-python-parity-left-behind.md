@@ -4,6 +4,8 @@ description: "Twelve test files pin the tools' output to hashes taken from the P
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T15:45:21-03:00
 author: taro
 assignee: taro
 agents: [carpintero]

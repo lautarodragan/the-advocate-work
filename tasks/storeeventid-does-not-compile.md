@@ -3,6 +3,8 @@ name: "StoreEventID does not compile"
 description: "RM2k's 'store the id of the event at a cell' (10920) has no opcode, so the page that asks leaves out whole: in Ib, the five pages that check whether a pushed statue or doll stands on its switch, and with them the doors those puzzles open"
 type: feature
 status: testing
+status-changed: 2026-12-16T08:47:51-03:00
+created: 2026-12-15T13:27:36-03:00
 author: cardon
 agents: [Cardón]
 game: ib

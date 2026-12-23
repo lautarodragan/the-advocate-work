@@ -3,6 +3,8 @@ name: "Without the MSU-1 every song plays the standard drum kit"
 description: "A MIDI picks its drum kit with a program change on channel 10 —Power, Electronic, TR-808, Brush, Orchestra— and the SPC700's music always takes the standard one's samples: one in four of the songs with drums asks for another"
 type: research
 status: testing
+status-changed: 2026-12-22T03:30:50-03:00
+created: 2026-12-19T17:28:42-03:00
 author: huron
 agents: [Hurón, Chajá]
 assignee: taro

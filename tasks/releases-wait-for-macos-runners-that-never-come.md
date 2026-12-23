@@ -3,6 +3,8 @@ name: "Releases wait for macOS runners that never come"
 description: "Three releases in a row (03be4d07, 944a23f3, 8f60d94b) were not published: GitHub never handed their macOS builds a runner, the jobs were cancelled, and the publish step needs every build"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-14T16:02:06-03:00
 author: hornero
 agents: [Hornero]
 assignee: taro

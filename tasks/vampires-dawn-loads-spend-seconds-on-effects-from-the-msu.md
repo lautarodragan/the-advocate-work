@@ -3,6 +3,8 @@ name: "Vampires Dawn's loads spend seconds on effects from the .msu"
 description: "A door in Vampires Dawn adds 78 frames to the fade on average, up to 215: most of it uploading sound effects read from the .msu, which go up whole and do not fit in the fade's frozen ticks"
 type: refactor
 status: done
+status-changed: 2026-12-16T19:58:40-03:00
+created: 2026-10-18T23:54:10-03:00
 author: cardon
 agents: [cardon, Hurón]
 links:

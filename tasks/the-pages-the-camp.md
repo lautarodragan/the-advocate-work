@@ -4,6 +4,8 @@ description: "ABL's potion-menu, potions-and-key, save-198, in-10 and the debug 
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-07T02:28:54-03:00
+created: 2026-11-30T14:54:14-03:00
 assignee: taro
 agents: [calandria]
 author: hornero

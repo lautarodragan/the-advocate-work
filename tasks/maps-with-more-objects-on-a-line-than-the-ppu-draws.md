@@ -3,6 +3,8 @@ name: "Maps with more objects on a line than the PPU draws"
 description: "Nothing tells today when a map puts more than 32 objects or 34 slivers on a line; a sweep in the harness over every map of every game, and the PPU's own flags counted in the debug screen"
 type: feature
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-17T23:56:45-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

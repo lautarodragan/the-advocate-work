@@ -3,6 +3,8 @@ name: "Desert Nightmare: the cartridge has no room left"
 description: "Since the painted pieces the ROM is 126 of 126 data banks with a 1,395-byte gap, and what cannot go to the .msu no longer fits: one more common event that compiles was enough to stop the build"
 type: bug
 status: done
+status-changed: 2026-11-20T22:29:10-03:00
+created: 2026-11-20T01:08:03-03:00
 assignee: taro
 author: chaja
 game: desert-nightmare

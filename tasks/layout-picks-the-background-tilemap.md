@@ -3,6 +3,8 @@ name: "The layout picks the background's tilemap"
 description: "A fourth VRAM layout that moves BG1's tilemap down to $1800 and makes room for map 38"
 type: refactor
 status: done
+status-changed: 2026-09-25T21:38:00-03:00
+created: 2026-09-25T21:38:00-03:00
 author: hornero
 ---
 

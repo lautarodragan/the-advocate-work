@@ -4,6 +4,8 @@ description: "Every worktree of the ports rebuilds every game's cartridges from 
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-22T20:53:36-03:00
 assignee: taro
 agents: [Hornero, Hurón]
 author: taro

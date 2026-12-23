@@ -3,6 +3,8 @@ name: "The .inc's constants are format strings with their values far below"
 description: "mapdata's emission writes ~480 `NAME = value` constants as format strings: 105 header arguments that only repeat a constant's name, ~250 positional `{}` whose value is twenty lines below, 77 geometry numbers passed through under their own name"
 type: refactor
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T19:02:25-03:00
 assignee: taro
 author: calandria
 agents: [cardon, Carpintero]

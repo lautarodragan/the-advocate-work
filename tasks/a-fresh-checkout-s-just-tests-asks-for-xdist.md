@@ -3,6 +3,8 @@ name: "A fresh checkout's `just tests` asks for pytest-xdist"
 description: "In a ports checkout with no build yet, ABL's `just tests` stops before building, saying pytest-xdist is missing when it is installed: `_xdist` asks pytest for its help, and the conftest refuses without `build/advocate.json`"
 type: bug
 status: cancelled
+status-changed: 2026-11-30T16:17:47-03:00
+created: 2026-11-30T15:47:23-03:00
 assignee: taro
 agents: [huron]
 author: huron

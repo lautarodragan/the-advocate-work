@@ -3,6 +3,8 @@ name: "A second event on a cell is never asked"
 description: "The action button, a bump and a step look at the first event standing on the cell and stop there; RM2k fires every one whose trigger matches. Desert Nightmare's box puzzle on map 12 cannot be climbed, and the middle of the gate on map 2 leads nowhere"
 type: bug
 status: done
+status-changed: 2026-11-20T22:29:10-03:00
+created: 2026-11-19T15:25:43-03:00
 assignee: taro
 author: huron
 game: desert-nightmare

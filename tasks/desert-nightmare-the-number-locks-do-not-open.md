@@ -3,6 +3,8 @@ name: "Desert Nightmare: the number locks do not open"
 description: "Four locks are left out: an InputNumber with no message of its own, which the ROM does not do, and two codes past sixteen bits —71456, the warehouse's safe that ends day 1, and 136264—"
 type: bug
 status: testing
+status-changed: 2026-11-20T09:25:47-03:00
+created: 2026-11-19T15:25:43-03:00
 assignee: taro
 author: huron
 game: desert-nightmare

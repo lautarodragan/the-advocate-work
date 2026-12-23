@@ -3,6 +3,8 @@ name: "A big picture that replaces another blinks black"
 description: "Showing a picture of the whole screen over another one is two to four frames of black, measured over the 75 changes of Ib's storybook; part of it is the tilemap, which is decompressed with the screen already off"
 type: feature
 status: testing
+status-changed: 2026-12-22T05:50:01-03:00
+created: 2026-12-21T23:41:49-03:00
 author: mulita
 agents: [Mulita]
 game: ib

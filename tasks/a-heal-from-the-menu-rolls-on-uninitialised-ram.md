@@ -4,6 +4,8 @@ description: "`sk_heal_use` seeds the battle's randomness with BATTLE_SEED only 
 type: bug
 game: test-game
 status: done
+status-changed: 2026-12-07T02:46:40-03:00
+created: 2026-11-30T09:53:53-03:00
 assignee: taro
 agents: [calandria]
 author: calandria

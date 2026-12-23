@@ -3,6 +3,8 @@ name: "The Book of Three: a night's rest in a scene has no fade or music"
 description: "The game uses ShowInn as the night passing in several scenes; the port heals on the spot, without the inn's fade to black and its jingle"
 type: bug
 status: testing
+status-changed: 2026-10-19T10:32:48-03:00
+created: 2026-10-15T12:47:40-03:00
 assignee: taro
 author: mulita
 agents: [Tijereta, Mulita]

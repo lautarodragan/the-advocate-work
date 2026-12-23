@@ -3,6 +3,8 @@ name: "A route that unlocks the facing unlocks a page that fixes it too"
 description: "Command 27 on an event whose page always faces one way leaves it locked in RM2k; the console unlocks it, and the next step turns it"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-19T11:43:32-03:00
 author: cardon
 agents: [Cardón]
 assignee: taro

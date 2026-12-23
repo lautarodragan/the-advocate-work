@@ -4,6 +4,8 @@ description: "test_encounter_rates.py holds the ROM, step by step, to events.Enc
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-27T19:35:16-03:00
 assignee: taro
 agents: [cardon, Mulita]
 author: cardon

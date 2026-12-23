@@ -3,6 +3,8 @@ name: "The quality of the music"
 description: "Why escape_newyork sounds bad through the SPC700, eleven versions recorded to compare, and in what order to fix it"
 type: feature
 status: done
+status-changed: 2026-09-26T16:03:56-03:00
+created: 2026-09-25T22:24:29-03:00
 author: taro
 ---
 

@@ -3,6 +3,8 @@ name: "A 2003 game's main menu shows RM2000's commands"
 description: "RPG Maker 2003 lets a game choose its menu's commands (System.menu_commands); the console's menu shows RM2000's five whatever the game chose: LISA's is Item and Quit, and ours offers Skill, Equip and Save too"
 type: bug
 status: done
+status-changed: 2026-12-17T01:47:39-03:00
+created: 2026-12-15T13:47:34-03:00
 author: mulita
 game: [lisa-the-first, zounds]
 agents: [Mulita]

@@ -3,6 +3,8 @@ name: "A veil's map that fuses its ground could go at 4 bits"
 description: "Twelve maps whose panorama or veil goes in BG2, in mode 3, fuse their ground's tiles to fit, up to 1235 on Vampires Dawn's 179: with the ground at 4 bits in mode 1 and BG2 as it is they would fuse few or none"
 type: feature
 status: todo
+status-changed: 2026-12-22T07:48:56-03:00
+created: 2026-12-22T01:09:45-03:00
 author: carpintero
 agents: [Carpintero]
 game: vampires-dawn

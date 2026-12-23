@@ -3,6 +3,8 @@ name: "ABL: the moved tests' cases leave its maps"
 description: "The ten M1 tests moved to the test game, but their 16 cases are still pages in ABL's release; taking them out gives maps 17, 199, 307 and 315 more colours, and moves a golden of the factory's pump"
 type: feature
 status: done
+status-changed: 2026-11-30T17:41:41-03:00
+created: 2026-11-22T02:55:41-03:00
 assignee: taro
 agents: [Tijereta]
 author: taro

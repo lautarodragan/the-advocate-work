@@ -4,6 +4,8 @@ description: "Since special items cast their skill, the ones whose skill poisons
 type: bug
 game: zounds
 status: testing
+status-changed: 2026-11-01T20:07:39-03:00
+created: 2026-10-19T01:54:50-03:00
 assignee: taro
 author: tijereta
 agents: [Tijereta, Mulita, Hurón]

@@ -3,6 +3,8 @@ name: "The Frozen World: the original B menu with today's tools"
 description: "Since 2026-10-19 the B menu is a ShowChoice because the original's pictures did not fit on 22 maps; with today's tools, does the original menu fit, how many colours does it lose, and could its pictures go centred and unscaled instead of the port's redrawn ones"
 type: research
 status: done
+status-changed: 2026-12-22T22:40:38-03:00
+created: 2026-12-20T20:54:07-03:00
 assignee: taro
 author: hornero
 agents: [Calandria, Mulita]

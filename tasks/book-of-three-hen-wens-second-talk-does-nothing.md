@@ -3,6 +3,8 @@ name: "The Book of Three: talking to Hen Wen a second time does nothing"
 description: "Map 4's Hen Wen page that turns the hero away stops at a MoveEvent with route command 22, so the whole page is left out"
 type: bug
 status: done
+status-changed: 2026-10-14T21:45:00-03:00
+created: 2026-10-12T18:11:45-03:00
 author: calandria
 agents: [Hurón]
 ---

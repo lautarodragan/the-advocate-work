@@ -3,6 +3,8 @@ name: "The audio after Lashe City"
 description: "Recover the quality that the packages of Lashe City's new maps take away from the instruments without MSU-1"
 type: bug
 status: done
+status-changed: 2026-09-27T12:58:32-03:00
+created: 2026-09-27T00:20:56-03:00
 author: hornero
 ---
 

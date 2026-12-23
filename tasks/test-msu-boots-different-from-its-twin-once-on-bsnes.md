@@ -3,6 +3,8 @@ name: "test-msu boots different from its twin, once, on bsnes"
 description: "In a whole run of ABL's suite, test_msu_twins.py's boot case on bsnes was red in 116 of 120 frames from frame 4; five runs of the file alone right after were green"
 type: test
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-10-20T16:57:04-03:00
 author: huron
 agents: [Hurón, cardon]
 ---

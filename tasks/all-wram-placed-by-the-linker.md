@@ -3,6 +3,8 @@ name: "All WRAM placed by the linker"
 description: "Move what is still at hand-written addresses in WRAM to segments the linker places, subsystem by subsystem, each move byte for byte the same ROM; what has a real reason to be fixed —the grid's halves, overlays, alignment— becomes a declared memory area, not a number"
 type: refactor
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-16T22:38:57-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

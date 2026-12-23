@@ -3,6 +3,8 @@ name: "Changing the map's tiles lags"
 description: "The commands that change the map's tiles —TileSubstitution and the like— take visibly longer to show than RPG_RT"
 type: bug
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-02T06:53:37-03:00
 agents: [cardon]
 author: taro
 links:

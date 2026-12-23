@@ -3,6 +3,8 @@ name: "The battle texts"
 description: "Battle messages cut at 31 characters or running past the edge"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-22T04:32:46Z
 assignee: taro
 author: hornero
 ---

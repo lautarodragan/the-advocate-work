@@ -3,6 +3,8 @@ name: "Three texts that went stale"
 description: "internals/events.md says the converter is Python, internals/vram.md says 'four' layouts and lists five, and the header of rm2k-rules' tests names a Python and a test that don't exist"
 type: docs
 status: done
+status-changed: 2026-10-13T10:16:54-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 author: calandria
 agents: [Hurón]

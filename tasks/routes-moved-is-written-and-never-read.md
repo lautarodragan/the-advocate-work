@@ -3,6 +3,8 @@ name: "routes_moved is written and never read"
 description: "A byte of bank 0's BSS whose comment promises a skipped sort that no code does"
 type: bug
 status: done
+status-changed: 2026-11-17T10:43:44-03:00
+created: 2026-10-18T01:54:18-03:00
 assignee: taro
 author: huron
 agents: [Hurón, Tijereta, Carpintero]

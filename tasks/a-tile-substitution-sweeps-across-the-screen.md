@@ -3,6 +3,8 @@ name: "A tile substitution sweeps across the screen"
 description: "When a map's tiles are substituted —Zounds' spikes going up and down— the screen changes one column of 8x8 cells a frame, right to left, over 15 frames; RM2k changes it all in one frame"
 type: bug
 status: done
+status-changed: 2026-11-21T00:20:03-03:00
+created: 2026-11-20T22:22:38-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

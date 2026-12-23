@@ -3,6 +3,8 @@ name: "ABL's events.py keeps constants and a function nobody reads"
 description: "Most of the command codes in ABL's tests/harness/events.py, and index_animations with its ANIMATIONS, have no reader since the event compiler went to Rust"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-09T13:23:56-03:00
 assignee: taro
 author: huron
 agents: [Hurón, Mulita]

@@ -3,6 +3,8 @@ name: "\\N[0] and renamed actors in messages"
 description: "A box with \\N[0] (the leader) or with the \\N[n] of an actor that some ChangeHeroName renames leaves out its whole page"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 author: calandria
 agents: [Carpintero, Mulita]

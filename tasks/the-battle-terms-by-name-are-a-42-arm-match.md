@@ -4,6 +4,8 @@ description: "emit.rs's term() maps each liblcf term name to its field of ditto'
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T19:02:25-03:00
 assignee: taro
 agents: [Calandria]
 author: calandria

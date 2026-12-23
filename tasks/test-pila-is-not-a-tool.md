@@ -3,6 +3,8 @@ name: "test_stack is not a tool"
 description: "tooling/test_stack.py runs the ROM, and tooling/ are the tests that don't"
 type: test
 status: done
+status-changed: 2026-09-26T20:02:18-03:00
+created: 2026-09-25T12:49:27-03:00
 author: hornero
 ---
 

@@ -3,6 +3,8 @@ name: The objects-per-line sweep skips the map after one that opens a box
 description: Since go_to_map refuses to jump with a message box open, `tests/objects_per_line.py` jumps from map to map without closing the box an arrival opens, and the next map is not counted; in Vampires Dawn about half of them
 type: bug
 status: done
+status-changed: 2026-12-07T16:22:25-03:00
+created: 2026-12-07T14:50:00-03:00
 author: chaja
 assignee: hornero
 agents: [Hornero]

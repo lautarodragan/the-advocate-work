@@ -3,6 +3,8 @@ name: "An event with no graphic on the hero's layer stops blocking the hero"
 description: "On the test game's meadow, a graphic-less event on the hero's layer stops the hero right after the boot, and lets them walk through it once the game has idled thirty ticks"
 type: bug
 status: cancelled
+status-changed: 2026-12-16T07:03:27-03:00
+created: 2026-11-22T16:55:43-03:00
 agents: [cardon, Hurón]
 author: tijereta
 game: test-game

@@ -3,6 +3,8 @@ name: "ChangeEventLocation's facing is not applied"
 description: "RPG Maker 2003's ChangeEventLocation says which way the event faces where it is placed; the console keeps the facing it had"
 type: bug
 status: testing
+status-changed: 2026-12-16T07:03:27-03:00
+created: 2026-11-03T03:29:46-03:00
 author: mulita
 agents: [Mulita, cardon, Hurón]
 assignee: taro

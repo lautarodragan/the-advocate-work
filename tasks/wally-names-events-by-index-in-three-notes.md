@@ -3,6 +3,8 @@ name: "Wally names events by index in three notes"
 description: "Three of Wally's notes print an event's index plus one, not its RM2k id: on a map with gaps in its numbering they name another event"
 type: bug
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-15T11:21:37-03:00
 assignee: taro
 author: huron
 agents: [Hurón]

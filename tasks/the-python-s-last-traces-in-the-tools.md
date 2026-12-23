@@ -4,6 +4,8 @@ description: "Code that still imitates how the deleted Python wrote, rounded or 
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-05T23:43:35-03:00
+created: 2026-11-23T17:06:40-03:00
 author: taro
 assignee: taro
 agents: [carpintero]

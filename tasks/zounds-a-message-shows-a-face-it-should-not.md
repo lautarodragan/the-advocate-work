@@ -3,6 +3,8 @@ name: "Zounds: a message shows a face it should not"
 description: "Sometimes a message or a choice shows the face of an earlier message, as if an erase-face that RM2k runs was skipped; it depends on the game's state, not on the command: the save point's choice shows Uname's face after a chest's message and not other times"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-19T00:54:44-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

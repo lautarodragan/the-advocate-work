@@ -3,6 +3,8 @@ name: "Desert Nightmare: the dream keeps its first light"
 description: "On map 34 the original changes the picture under number 1 twice as it changes the background: a light comes in under the door, and then the open door lights the room. The console has only the first picture drawn into the map: the door opens, with the figure in it, and the room stays dark"
 type: bug
 status: done
+status-changed: 2026-12-22T22:31:37-03:00
+created: 2026-12-18T00:15:00-03:00
 author: aguara
 agents: [Aguará]
 game: desert-nightmare

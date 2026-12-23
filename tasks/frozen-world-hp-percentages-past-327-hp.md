@@ -3,6 +3,8 @@ name: "The Frozen World's HP percentages come out low past 327 HP"
 description: "CalculateHPPercents multiplies the HP by 100 and then divides by the maximum; the product passes the sixteen-bit variable and clamps at 32767"
 type: bug
 status: cancelled
+status-changed: 2026-12-23T03:50:56-03:00
+created: 2026-10-14T22:44:50-03:00
 author: tijereta
 links:
   relates: [controlvars-multiply-and-divide]

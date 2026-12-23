@@ -3,6 +3,8 @@ name: "Identical pages stored once"
 description: "Pages whose compiled bytecode is identical are stored once per map and shared through the page table, which already points with 24 bits: Frozen World's map 1 drops from 90 KB to 69 KB, measured"
 type: refactor
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-15T02:23:17-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

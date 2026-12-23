@@ -4,6 +4,8 @@ description: "Only `Session.run` asks the cores not to draw the ticks before its
 type: optimization
 game: [test-game]
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-15T07:49:39-03:00
 author: carpintero
 agents: [Carpintero]
 assignee: taro

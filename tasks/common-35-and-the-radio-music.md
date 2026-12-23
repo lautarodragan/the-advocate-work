@@ -3,6 +3,8 @@ name: "Common 35 and the radio's music"
 description: "What Yarará left open in the battle systems: ResetAfterBattles, so that the summon gives Lerle back, and the three Play Radio themes in battle"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-30T17:42:02-03:00
 assignee: taro
 author: taro
 ---

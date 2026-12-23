@@ -3,6 +3,8 @@ name: "Sunset over Imdahl: pages still left out"
 description: "`just culprits` still leaves out map pages of Sunset —nine after GateStreet's fixes, four on 2026-10-20—; one is the autostart of the ruined plains, on the story's way, which would stop the game the way GateStreet's man and the statue did"
 type: bug
 status: cancelled
+status-changed: 2026-12-15T16:57:55-03:00
+created: 2026-10-16T20:27:29-03:00
 author: tijereta
 assignee: calandria
 agents: [Calandria]

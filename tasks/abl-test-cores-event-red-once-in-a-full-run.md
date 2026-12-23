@@ -3,6 +3,8 @@ name: "ABL's test_cores test_event went red once in a full run"
 description: "bsnes drew an empty message box over the event case and snes9x did not; alone the test passes"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-17T23:56:00-03:00
 agents: [cardon, Carpintero]
 author: carpintero
 assignee: taro

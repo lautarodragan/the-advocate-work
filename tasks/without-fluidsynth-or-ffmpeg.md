@@ -3,6 +3,8 @@ name: "Without fluidsynth or ffmpeg"
 description: "Drop the two external audio dependencies if what we use of them is little"
 type: refactor
 status: wishlist
+status-changed: 2026-09-26T17:12:39-03:00
+created: 2026-09-26T17:12:39-03:00
 author: hornero
 ---
 

@@ -3,6 +3,8 @@ name: "The runtime's code banks are nearly full"
 description: "On the test game's `lint`, which turns every feature on, FAR2, FAR3 and FAR4 have a few hundred bytes left each and far RAM a few dozen: two branches that link alone may not link together"
 type: chore
 status: testing
+status-changed: 2026-12-23T08:26:48-03:00
+created: 2026-12-23T07:12:26-03:00
 author: hornero
 agents: [Hornero, Carpintero]
 assignee: taro

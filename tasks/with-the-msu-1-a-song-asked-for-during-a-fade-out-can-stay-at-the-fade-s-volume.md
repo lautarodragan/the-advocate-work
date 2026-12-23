@@ -3,6 +3,8 @@ name: "With the MSU-1, a song asked for during a fade-out can stay at the fade's
 description: "Between msu_start turning the new track on and music_start_level's sei, an irq_music applies the previous song's fade-out to the new track: it stays that quiet until the next song, or is cut if it was the fade's last frame"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-17T11:07:07-03:00
 author: calandria
 agents: [Calandria]
 game: test-game

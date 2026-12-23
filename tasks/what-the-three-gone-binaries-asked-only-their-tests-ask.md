@@ -4,6 +4,8 @@ description: "With rm2k-snes-battle's, wally's and rm2k-snes-events' binaries go
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-27T19:35:16-03:00
 assignee: taro
 agents: [cardon, calandria]
 author: cardon

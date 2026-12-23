@@ -4,6 +4,8 @@ description: "Several stages write their JSON answer through `serde_json::to_val
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-04T20:46:30-03:00
+created: 2026-11-28T10:58:12-03:00
 assignee: taro
 agents: [chaja, aguara]
 author: chaja

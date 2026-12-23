@@ -3,6 +3,8 @@ name: "Two more doors in the debug map"
 description: "A door that drops you in Distant Paradise right when you take control of Talan after the arrival cutscenes, and another after the Fortitude minigame, when the talk with Dr. Vago ends"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-10T14:50:31-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

@@ -3,6 +3,8 @@ name: "`rm2k_rules::reach::standing` does not know a scene runs once"
 description: "An autostart scene that turns on the switch of the page above it runs once, from where the hero first arrives; reach takes it as starting wherever a recall can put him, and on ABL's Hover-Tram that keeps four seated people out of the background"
 type: feature
 status: done
+status-changed: 2026-11-30T18:26:37-03:00
+created: 2026-11-18T02:36:03-03:00
 assignee: taro
 agents: [cardon, tijereta]
 author: cardon

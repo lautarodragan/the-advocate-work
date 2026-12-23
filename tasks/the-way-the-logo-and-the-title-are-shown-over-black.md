@@ -4,6 +4,8 @@ description: "The Crestfallen logo on map 15 and the title on map 32 are big pic
 type: bug
 game: the-way
 status: draft
+status-changed: 2026-12-11T12:58:15-03:00
+created: 2026-12-11T12:58:15-03:00
 author: calandria
 assignee: taro
 links:

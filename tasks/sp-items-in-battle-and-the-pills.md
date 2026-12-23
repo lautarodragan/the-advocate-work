@@ -3,6 +3,8 @@ name: "SP items in battle and the pills"
 description: "In battle the items that recover SP can't be used, and the Agility Pill can't be used anywhere: medicines with SP and type 8 items (the ones that raise attributes)"
 type: bug
 status: done
+status-changed: 2026-10-13T13:52:03-03:00
+created: 2026-10-04T19:51:39-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

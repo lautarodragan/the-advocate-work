@@ -3,6 +3,8 @@ name: "Zounds: the spelling of its Spanish text"
 description: "The game's messages, choices and names carry many spelling mistakes —\"save\" for \"sabe\", missing h's, \"uy\"/\"ay\" written wrong—; fixed in the game's own data"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-20T11:08:02-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

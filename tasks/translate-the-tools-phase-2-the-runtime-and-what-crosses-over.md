@@ -3,6 +3,8 @@ name: "Translate the tools, phase 2: the runtime and what crosses over"
 description: "The runtime's symbols, labels and files into English, together with what the converter writes into the .inc files, the tests that read symbols by name, and the data that had stayed in Spanish"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T11:39:08-03:00
 assignee: taro
 author: hornero
 ---

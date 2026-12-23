@@ -3,6 +3,8 @@ name: "Still pieces painted into a painted map"
 description: "A converter feature behind a project knob: the still events of one appearance standing on a panorama fixed to the map are painted into the painted map, in RM2k's order, and lose their row; first for Desert Nightmare's towns"
 type: feature
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-19T20:21:22-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

@@ -3,6 +3,8 @@ name: "ABL: Lazer Teeth's rock lags"
 description: "In the Lazer Teeth mini-game on map 11, while the rock flies and when it hits a lamp or a computer, Mesen counts ~35 lag frames: frames the main loop missed"
 type: bug
 status: done
+status-changed: 2026-11-17T14:02:38-03:00
+created: 2026-11-17T02:24:02-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

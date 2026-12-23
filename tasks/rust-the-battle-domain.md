@@ -3,6 +3,8 @@ name: "Rust: the battle domain"
 description: "The battle's model, its scenes, its animations and its text screen (battle, battle_scenes, scene, animation, battle_animations, battle_screen) to the rm2k-snes-battle crate, with the ROMs byte for byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T11:55:56-03:00
 assignee: taro
 author: taro
 ---

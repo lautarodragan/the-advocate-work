@@ -3,6 +3,8 @@ name: "Troop events"
 description: "The characters' 32 battle systems, besides Talan's"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-21T17:08:15Z
 assignee: taro
 author: hornero
 ---

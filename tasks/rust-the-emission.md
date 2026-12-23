@@ -3,6 +3,8 @@ name: "Rust: the emission"
 description: "What writes mapdata.inc (mapdata, map_record, materials, blocks, vram, map_layers, compress) to Rust, with mapdata.inc identical line by line and the ROMs byte for byte"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-01T11:34:56-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "A fresh ports worktree's `just tests` says pytest-xdist is missing"
 description: "In a worktree of the ports where ABL was never built, `just tests` stops at `_xdist` saying the pytest has no xdist: the probe loads ABL's conftest, which refuses without `build/advocate.json`, and the recipe takes the failure for a missing plugin"
 type: bug
 status: cancelled
+status-changed: 2026-12-08T23:13:11-03:00
+created: 2026-12-03T21:47:58-03:00
 assignee: taro
 agents: [Aguará]
 author: aguara

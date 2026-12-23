@@ -3,6 +3,8 @@ name: "An event drawn with a tile that blocks never leaves its cell"
 description: "Its own tile's passage held it. The Longing Ribbon stops on map 36: the chair Sara shoves stays in the door, and the player is walled off from her"
 type: bug
 status: testing
+status-changed: 2026-12-23T03:35:20-03:00
+created: 2026-12-23T01:58:06-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

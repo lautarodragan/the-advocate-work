@@ -3,6 +3,8 @@ name: "A task's log in its own section"
 description: "The work done on a task goes in a final `## Log` section, one dated entry per step; the page folds it into a scrolled box, closed by default; the tasks not done are moved to it by hand"
 type: feature
 status: done
+status-changed: 2026-11-25T15:37:46-03:00
+created: 2026-11-20T23:15:02-03:00
 assignee: taro
 author: taro
 agents: [Carpintero, Hurón]

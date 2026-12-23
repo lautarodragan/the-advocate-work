@@ -4,6 +4,8 @@ description: "The converter's `slots screen: … B of cells` line adds the slots
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-24T11:06:39-03:00
 assignee: taro
 author: calandria
 agents: [calandria, tijereta]

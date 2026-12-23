@@ -3,6 +3,8 @@ name: "Vampires Dawn: the execution's message has black letters"
 description: "With the Mayor's box up at the execution on Shannar Hinrichtung (map 57), six tiles of its last line draw black: their tilemap entries carry palette 1 where the rest of the box carries 0. taro left a Mesen savestate on the frame"
 type: bug
 status: done
+status-changed: 2026-12-08T19:08:24-03:00
+created: 2026-12-08T01:59:40-03:00
 assignee: taro
 author: taro
 agents: [Hornero, Calandria]

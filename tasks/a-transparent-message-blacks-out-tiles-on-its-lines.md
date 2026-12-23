@@ -3,6 +3,8 @@ name: "A transparent message blacks out tiles on its lines"
 description: "In Zounds, a sign shown with the message window's transparent background turns part of the map black on the scanlines its text covers, and back when it closes"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-11-02T00:12:02-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

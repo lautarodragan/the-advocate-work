@@ -3,6 +3,8 @@ name: "Translate the tools into English, phase 1: the rest of port"
 description: "Comments, docstrings, messages and prose into English, without touching code names: tools/port/, everything but snes_convert.py"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T06:39:41-03:00
 assignee: taro
 author: taro
 ---

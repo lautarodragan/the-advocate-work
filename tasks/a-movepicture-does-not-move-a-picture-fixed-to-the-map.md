@@ -3,6 +3,8 @@ name: "A MovePicture does not move a picture fixed to the map"
 description: "The compiler drops the place a MovePicture asks for if the picture goes with the map, after EasyRPG's rule for old RM2k; taro's EasyRPG moves Desert Nightmare's, and four games ask for such moves 39 times: the original runtime has to say"
 type: bug
 status: testing
+status-changed: 2026-12-19T01:40:07-03:00
+created: 2026-12-18T22:45:19-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Tijereta]

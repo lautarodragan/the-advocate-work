@@ -3,6 +3,8 @@ name: "the-advocate's prose into English"
 description: "README, LAYOUT, GLOSSARY, the justfile's comments, the tests' prose and the few Spanish comments left in runtime/: what changes no byte of any build"
 type: chore
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-12T00:19:18-03:00
 agents: [Tijereta]
 assignee: taro
 author: taro

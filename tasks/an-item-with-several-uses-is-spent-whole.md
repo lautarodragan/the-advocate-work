@@ -4,6 +4,8 @@ description: "An item whose `uses` is above 1 —The Book of Three's bags of fiv
 type: bug
 game: book-of-three
 status: testing
+status-changed: 2026-10-20T15:49:10-03:00
+created: 2026-10-19T01:54:50-03:00
 assignee: taro
 author: tijereta
 agents: [Tijereta, Aguará, Mulita]

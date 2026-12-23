@@ -3,6 +3,8 @@ name: "A walker at frequency 8 out of sight keeps its route slot"
 description: "A walker by a movement type that does not wait between steps is never found standing, so walk_victim never takes its slot and one in sight stands still"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-17T17:12:29-03:00
 author: mulita
 assignee: taro
 agents: [Cardón]

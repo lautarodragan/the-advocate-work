@@ -3,6 +3,8 @@ name: "The harness's callbacks run on bsnes's 32 KB stacks"
 description: "bsnes calls the harness's Python audio, video and input callbacks from inside its cothreads, whose stacks are 32 KB with no guard page; a callback that goes some 30 C calls deep overflows silently into the heap"
 type: bug
 status: draft
+status-changed: 2026-12-05T01:27:03-03:00
+created: 2026-12-05T01:27:03-03:00
 author: tijereta
 links:
   found-in: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]

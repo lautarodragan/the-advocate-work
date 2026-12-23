@@ -4,6 +4,8 @@ description: "On the build of 2026-12-01, with the clouds left out of the maps w
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-02T13:01:53-03:00
+created: 2026-12-01T22:16:54-03:00
 assignee: taro
 agents: [cardon]
 author: taro

@@ -3,6 +3,8 @@ name: "Zounds' map 96 has too many switches for the sprites"
 description: "Map 96 (Arriba del Cuartito) carries 58 floor-switch events drawn from a CharSet: it lags, a switch is drawn by half, the hero loses everything below the head on some rows, and an opened chest's graphic vanishes until the hero walks"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-02T00:20:02-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

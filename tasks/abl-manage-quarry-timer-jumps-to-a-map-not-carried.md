@@ -3,6 +3,8 @@ name: "ABL's ManageQuarryTimer jumps to a map the cartridge does not carry"
 description: "Parallel common event 36 does not compile: its Teleport goes to map 150, which is not among release's maps"
 type: bug
 status: done
+status-changed: 2026-10-16T18:02:37-03:00
+created: 2026-10-12T17:20:23-03:00
 author: aguara
 links:
   relates: [the-timer-s-reach-does-not-look-at-switches]

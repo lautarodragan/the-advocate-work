@@ -3,6 +3,8 @@ name: "The Longing Ribbon's cold build waits for a picture or two on one core"
 description: "From nothing it takes fifteen minutes, twelve of them with one or two cores busy: one map's preparation, 348 s, and one common event's pictures, 374 s; converting the common events in parallel gained nothing"
 type: optimization
 status: todo
+status-changed: 2026-12-18T19:09:24-03:00
+created: 2026-12-18T17:15:05-03:00
 author: carpintero
 agents: [Carpintero, Hornero]
 game: the-longing-ribbon

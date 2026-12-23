@@ -4,6 +4,8 @@ description: "The test game's screen-letters-name golden went red on bsnes in a 
 type: bug
 game: test-game
 status: draft
+status-changed: 2026-12-15T18:57:28-03:00
+created: 2026-12-15T18:57:28-03:00
 author: carpintero
 agents: [Carpintero]
 links:

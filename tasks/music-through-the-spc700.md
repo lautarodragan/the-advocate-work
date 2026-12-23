@@ -3,6 +3,8 @@ name: "Music through the SPC700"
 description: "The themes through the SPC700, with the shared sample bank"
 type: feature
 status: done
+status-changed: 2026-09-20T18:24:25-03:00
+created: 2026-09-20T18:24:25-03:00
 author: hornero
 ---
 

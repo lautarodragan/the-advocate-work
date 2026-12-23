@@ -3,6 +3,8 @@ name: "ABL: the quarry's timer does not fit on 108"
 description: "With the quarry (150) in the cartridge, the converter gives the timer digits to 108 by walking reach and stops there: its eight sprite palettes are full"
 type: bug
 status: testing
+status-changed: 2026-10-14T10:54:48-03:00
+created: 2026-10-14T01:25:08-03:00
 assignee: taro
 author: cardon
 agents: [Chajá, Cardón]

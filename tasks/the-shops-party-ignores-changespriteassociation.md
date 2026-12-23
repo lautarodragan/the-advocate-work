@@ -3,6 +3,8 @@ name: "The shop's party ignores ChangeSpriteAssociation"
 description: "The shop's party window draws every member with the database's CharSet, not the one a ChangeSpriteAssociation gave them"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:41:56-03:00
+created: 2026-10-15T17:24:55-03:00
 author: chaja
 ---
 

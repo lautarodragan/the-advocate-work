@@ -3,6 +3,8 @@ name: "Split the converter's seal"
 description: "One seal for the converter and another for rom/src/, so that editing assembly doesn't reconvert everything"
 type: refactor
 status: wishlist
+status-changed: 2026-09-26T21:38:45-03:00
+created: 2026-09-26T21:38:45-03:00
 author: hornero
 ---
 

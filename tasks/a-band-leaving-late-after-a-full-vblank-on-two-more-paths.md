@@ -4,6 +4,8 @@ description: "band_with_window's `lose` path —a banner that leaves for a pick 
 type: bug
 game: advocate
 status: draft
+status-changed: 2026-12-15T10:57:57-03:00
+created: 2026-12-15T10:57:57-03:00
 author: hornero
 agents: [Hornero]
 links:

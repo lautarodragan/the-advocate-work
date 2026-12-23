@@ -4,6 +4,8 @@ description: "Move the debug screen's data (its precomposed font and the rest, ~
 type: feature
 game: abl
 status: done
+status-changed: 2026-11-17T04:45:05-03:00
+created: 2026-11-16T20:40:35-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

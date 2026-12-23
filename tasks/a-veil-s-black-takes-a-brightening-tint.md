@@ -3,6 +3,8 @@ name: "A veil's black takes a brightening tint"
 description: "Under a veil the map is drawn over black so that BG1 is opaque; a TintScreen that brightens brightens that black too, where RM2k leaves it black: Zounds' dream comes out some 16 levels of 255 lighter around its corridor"
 type: bug
 status: testing
+status-changed: 2026-12-17T07:57:50-03:00
+created: 2026-11-29T00:57:28-03:00
 author: mulita
 agents: [mulita, Hurón]
 game: zounds

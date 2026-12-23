@@ -4,6 +4,8 @@ description: "With decorative_events on, Asgars Schloss (28) and Klennar lag muc
 type: bug
 game: vampires-dawn
 status: cancelled
+status-changed: 2026-12-04T19:57:30-03:00
+created: 2026-12-04T10:22:08-03:00
 author: hornero
 agents: [Hornero, Cardón]
 links:

@@ -3,6 +3,8 @@ name: "Poses only when an event can show them"
 description: "Every character on a map carries its twelve poses in the cartridge and gets a VRAM slot sized for them, also the NPCs that never move: Dooms 2's map 1 has 16 still NPCs facing down and '31 with their twelve poses'"
 type: feature
 status: done
+status-changed: 2026-11-17T10:43:44-03:00
+created: 2026-10-16T02:37:13-03:00
 assignee: taro
 author: taro
 agents: [Calandria, Hurón, Mulita]

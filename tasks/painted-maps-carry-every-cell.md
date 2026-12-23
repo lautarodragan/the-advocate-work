@@ -3,6 +3,8 @@ name: "Painted maps carry every cell"
 description: "A painted map stores each of its 8x8 cells in the cartridge, repeated or not: Desert Nightmare's 135 maps that could go painted take 86.5 banks of cells, and only 29.5% of those cells are distinct"
 type: feature
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-19T18:42:54-03:00
 assignee: taro
 author: cardon
 game: desert-nightmare

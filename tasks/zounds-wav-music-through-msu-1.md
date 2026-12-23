@@ -3,6 +3,8 @@ name: "Zounds: the .wav music through the MSU-1"
 description: "Zounds plays five .wav songs —the title, battle and victory themes and two the map tree sets—; their MSU-1 tracks are built, and without MSU-1 they are silent"
 type: feature
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-15T15:10:02-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

@@ -3,6 +3,8 @@ name: "The book cites, in the present, A Blurred Line tests that left"
 description: "Seven book pages say a test of ABL's suite covers something, and that test file no longer exists: it moved to the test game or was deleted with its test page"
 type: docs
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:36:05-03:00
 author: calandria
 assignee: taro
 agents: [Tijereta]

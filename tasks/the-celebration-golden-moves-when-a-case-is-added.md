@@ -3,6 +3,8 @@ name: "The celebration's golden moves when a case is added"
 description: "Adding one test case to ABL's test cartridge turns paradise-127-celebration red: two People4 farmers of map 127 come out with other sleeve colours, a palette that depends on the cartridge's layout"
 type: bug
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-10-20T12:13:04-03:00
 author: cardon
 agents: [Cardón]
 links:

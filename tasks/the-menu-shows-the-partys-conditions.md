@@ -4,6 +4,8 @@ description: "Since the party holds conditions, the main menu's status line and 
 type: feature
 game: abl
 status: testing
+status-changed: 2026-11-02T02:31:21-03:00
+created: 2026-11-01T23:27:41-03:00
 assignee: taro
 author: hornero
 agents: [Tijereta, Cardón]

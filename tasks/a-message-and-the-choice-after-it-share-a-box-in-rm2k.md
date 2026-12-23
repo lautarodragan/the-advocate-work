@@ -4,6 +4,8 @@ description: "A ShowMessage followed by a ShowChoice whose options fit under its
 type: bug
 game: zounds
 status: done
+status-changed: 2026-11-17T10:43:44-03:00
+created: 2026-10-19T20:50:50-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero, Chajá]

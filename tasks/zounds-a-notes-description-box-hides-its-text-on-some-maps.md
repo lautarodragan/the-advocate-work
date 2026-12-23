@@ -3,6 +3,8 @@ name: "Zounds: a note's description box hides its text on some maps"
 description: "On map 47, by the crack, the description's box picture covers the transparent message's letters once its fade-in ends; in the debug room the letters stay above it, in both cores"
 type: bug
 status: testing
+status-changed: 2026-12-15T05:37:19-03:00
+created: 2026-12-15T00:46:21-03:00
 author: aguara
 assignee: taro
 agents: [Aguará]

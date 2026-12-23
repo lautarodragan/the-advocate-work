@@ -3,6 +3,8 @@ name: "Rust: the converter's pilot, the battle tables"
 description: "The converter's first domain in Rust: the rm2k-snes-battle crate with the experience and encounter tables (battle_tables.py), called by the Python from the PATH, with the ROMs byte for byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T18:38:39-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "Zounds: the Death Desert has no sandstorm"
 description: "From map 34 into the Death Desert (50, 14, 111, 112, 113) RM2k blows a sandstorm over the screen; the port shows clear sand"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-02T14:12:06-03:00
 assignee: taro
 author: mulita
 agents: [Tijereta]

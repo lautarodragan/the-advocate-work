@@ -3,6 +3,8 @@ name: "A route's graphic on a row its pages draw is undone after a battle"
 description: "After a battle or a big picture every row is set up from its page again, and a row whose page draws something gets the page's graphic back over the one a route's command 34 gave it"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-19T11:19:25-03:00
 author: calandria
 agents: [Calandria, Cardón]
 assignee: taro

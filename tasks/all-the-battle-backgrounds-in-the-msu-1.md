@@ -3,6 +3,8 @@ name: "All the battle backgrounds in the MSU-1"
 description: "Every background of the game in the .msu in high quality; in the ROM only those that fit, and the rest share a low-quality replacement"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-27T12:39:25-03:00
 author: taro
 ---
 

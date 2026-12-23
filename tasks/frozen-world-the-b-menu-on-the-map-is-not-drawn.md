@@ -3,6 +3,8 @@ name: "Frozen World: the menu B opens on the map is not drawn"
 description: "Pressing B on the map opens something with three options that works blind —equipment, items, a stats message— but nothing is drawn"
 type: bug
 status: done
+status-changed: 2026-10-17T16:15:04-03:00
+created: 2026-10-17T02:02:37-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

@@ -3,6 +3,8 @@ name: "rm2k-render draws everything from RPG Maker"
 description: "Move into rm2k-render what the converter draws in Python today: CharSets, battle animations, enemies and backgrounds, FaceSets, System and the ShowPicture sign"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T18:30:38-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "rm2k-render draws the battle"
 description: "Another part of rm2k-render drawing everything RPG Maker draws: the battle animations (battle_animations.py, animation.py), the enemies and the battle backgrounds (battle_scenes.py, scene.py)"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T01:25:27-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "With the MSU-1 a song's balance is ignored"
 description: "A PlayBGM's balance moves the song to a side on the SPC700, but the MSU-1 has one volume for both and its track always plays centred: LISA's TV, Vampires Dawn's MW-Battle, and a song each of A Blurred Line and The Way"
 type: bug
 status: done
+status-changed: 2026-12-20T00:01:11-03:00
+created: 2026-12-17T08:54:49-03:00
 author: hornero
 agents: [Hornero, Hurón]
 assignee: taro

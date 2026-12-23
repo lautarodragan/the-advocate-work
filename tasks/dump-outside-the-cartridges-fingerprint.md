@@ -3,6 +3,8 @@ name: "The dump, outside the cartridges' fingerprint"
 description: "just cartridges said 'up to date' with Sunset's data/maps/Map0022.json edited by hand: the dump isn't in the fingerprint, on purpose; it remains to confirm that a change in the original game does rebuild"
 type: chore
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-11T00:54:20-03:00
 assignee: taro
 author: cardon
 agents: [Hornero, Cardón]

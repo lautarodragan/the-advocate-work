@@ -4,6 +4,8 @@ description: "A room whose light changes under one picture number keeps one of t
 type: feature
 game: desert-nightmare
 status: draft
+status-changed: 2026-12-19T00:23:39-03:00
+created: 2026-12-19T00:23:39-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

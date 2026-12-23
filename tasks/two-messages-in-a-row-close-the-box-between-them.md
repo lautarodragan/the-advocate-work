@@ -3,6 +3,8 @@ name: "Two messages in a row close the box between them"
 description: "In RM2k two ShowMessage in a row keep the box open and only change the text; ours hides it and shows it again"
 type: bug
 status: done
+status-changed: 2026-12-10T22:53:31-03:00
+created: 2026-12-09T21:38:48-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]

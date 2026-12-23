@@ -3,6 +3,8 @@ name: "A line that starts at LINE_LATEST ends inside the margin"
 description: "A box's line that goes up on the last lines `upload_line` allows, 245 and 246, ends its vblank writes on 259 and 260, inside the vblank but past the three lines of margin the test game's vblank tests ask for; `test_face_sides.py` stops its stalls at 244"
 type: bug
 status: draft
+status-changed: 2026-12-10T03:06:02-03:00
+created: 2026-12-10T03:06:02-03:00
 author: carpintero
 agents: [Carpintero]
 links:

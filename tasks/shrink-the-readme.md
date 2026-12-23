@@ -3,6 +3,8 @@ name: "Shrink the README"
 description: "A much shorter README.md: out with the narrative and the duplicated, the rest to docs/ and decisiones/"
 type: docs
 status: done
+status-changed: 2026-09-26T17:18:14-03:00
+created: 2026-09-25T12:49:27-03:00
 assignee: taro
 author: hornero
 ---

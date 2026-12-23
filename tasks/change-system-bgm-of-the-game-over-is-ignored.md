@@ -3,6 +3,8 @@ name: "ChangeSystemBGM of the Game Over is ignored"
 description: "Dooms 2 gives the Game Over screen another song once; the port keeps the database's"
 type: bug
 status: testing
+status-changed: 2026-12-16T07:03:27-03:00
+created: 2026-10-19T10:36:58-03:00
 author: carpintero
 assignee: taro
 agents: [Hurón]

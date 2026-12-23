@@ -3,6 +3,8 @@ name: "The test game, playable by hand"
 description: "A playable build of the test game in /shared/builds/test-game/, where every map and every case the tests reach through the harness can be reached in play, from a hub, without the harness"
 type: feature
 status: done
+status-changed: 2026-11-23T03:35:49-03:00
+created: 2026-11-22T16:19:59-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Tijereta]

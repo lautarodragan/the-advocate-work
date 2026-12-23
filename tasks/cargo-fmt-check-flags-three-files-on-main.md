@@ -3,6 +3,8 @@ name: "cargo fmt --check flags three files on main"
 description: "At the-advocate 3f3eede3, rustfmt wants to rewrap lines in convert/src/chipsets.rs, mapdata/src/layer_text.rs and mapdata/tests/python.rs; CI's lint job runs it"
 type: bug
 status: done
+status-changed: 2026-11-22T06:05:49-03:00
+created: 2026-11-16T20:40:26-03:00
 author: chaja
 agents: [Chajá]
 ---

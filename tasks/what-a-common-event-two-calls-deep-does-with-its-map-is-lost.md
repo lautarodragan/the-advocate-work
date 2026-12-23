@@ -3,6 +3,8 @@ name: "What a common event two calls deep does with its map is lost"
 description: "A page calls a common event that calls another one that moves an event of the map, or sounds an effect's other sample: the second one runs compiled without a map, and that part is not done; The Way's battle is the one seen"
 type: research
 status: todo
+status-changed: 2026-12-19T03:56:04-03:00
+created: 2026-12-19T03:55:17-03:00
 author: calandria
 agents: [Calandria]
 links:

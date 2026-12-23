@@ -3,6 +3,8 @@ name: "Vampires Dawn's summons don't compile"
 description: "Parallel common events 1, 2, 5, 6, 8 and 9 (the summons), 30, 48 and 49 stop at ControlVars and branches the compiler leaves out, and 52 is on a switch past 1023"
 type: bug
 status: done
+status-changed: 2026-12-15T02:04:20-03:00
+created: 2026-10-12T17:20:23-03:00
 author: aguara
 assignee: taro
 agents: [Aguará]

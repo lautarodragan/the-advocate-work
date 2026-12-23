@@ -3,6 +3,8 @@ name: "A panorama swap goes black for four frames"
 description: "A ChangePBG that swaps the picture mid-map leaves the screen black while the ring of its tilemap is built one cell at a time; behind a fade it does not show"
 type: feature
 status: wishlist
+status-changed: 2026-10-20T11:49:07-03:00
+created: 2026-10-19T04:28:37-03:00
 author: aguara
 agents: [Aguará]
 ---

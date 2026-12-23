@@ -4,6 +4,8 @@ description: "Map 3 lays cloudsky over its forest at 260-290 %, 70 % transparent
 type: bug
 game: the-way
 status: draft
+status-changed: 2026-12-11T18:29:01-03:00
+created: 2026-12-11T18:29:01-03:00
 author: calandria
 assignee: taro
 links:

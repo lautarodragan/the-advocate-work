@@ -4,6 +4,8 @@ description: "A tile event under the hero whose tile closes everything imposes $
 type: bug
 game: abl
 status: done
+status-changed: 2026-11-17T04:45:05-03:00
+created: 2026-10-10T14:14:09-03:00
 assignee: taro
 author: taro
 agents: [Hornero]

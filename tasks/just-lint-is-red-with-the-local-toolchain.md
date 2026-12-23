@@ -3,6 +3,8 @@ name: "`just lint` is red with this machine's toolchain"
 description: "On the-advocate a83c4a12, clippy 1.96 refuses mapdata's layer_text.rs:274 (useless_vec) and rustfmt wants convert's chipsets.rs and game.rs changed: none of it from the change that found it"
 type: chore
 status: done
+status-changed: 2026-11-22T06:06:52-03:00
+created: 2026-11-16T22:26:07-03:00
 author: tijereta
 ---
 

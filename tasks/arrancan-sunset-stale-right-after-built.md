@@ -3,6 +3,8 @@ name: "The other games' boot test once found Sunset stale right after building i
 description: "`just boot` failed once on sunset-over-imdahl with 'recién armado y el que arma lo da por viejo: was built with other sources, other flags or other cases'; the same tools passed it twice after"
 type: bug
 status: todo
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-10-12T15:41:53-03:00
 agents: [cardon]
 author: chaja
 links:

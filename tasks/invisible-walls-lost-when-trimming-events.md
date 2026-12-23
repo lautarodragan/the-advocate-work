@@ -4,6 +4,8 @@ description: "When a map goes past 120 events, the trim also leaves out invisibl
 type: bug
 game: desert-nightmare
 status: done
+status-changed: 2026-12-15T03:05:52-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 author: calandria
 agents: [Aguará, Carpintero]

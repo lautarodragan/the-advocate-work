@@ -3,6 +3,8 @@ name: "Goombario reads widths from an untaken .if branch"
 description: "The test game's linter test is red on main: in `tl_glyph_hi` Goombario takes the `.a8` of the `.if ::DEBUG_SCREEN` branch the test game does not assemble, and flags the `.else` branch's 16-bit `and #$0007` as an immediate the widths do not explain"
 type: bug
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-17T03:59:12-03:00
 assignee: taro
 author: chaja
 agents: [Chajá, Calandria]

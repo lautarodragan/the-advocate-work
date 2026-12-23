@@ -3,6 +3,8 @@ name: "A battle message box empties two frames late"
 description: "When A closes a troop page's message, the battle's message window still shows its text for two frames; RM2k empties it at once. Seen next to a FlashScreen, which starts on the first of those frames"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:42:09-03:00
+created: 2026-10-12T03:28:43-03:00
 author: chaja
 ---
 

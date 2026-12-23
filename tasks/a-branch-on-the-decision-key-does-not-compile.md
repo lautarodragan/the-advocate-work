@@ -4,6 +4,8 @@ description: "ConditionalBranch type 8 —was this event started by the decision
 type: feature
 game: alter-aila
 status: testing
+status-changed: 2026-12-16T10:13:20-03:00
+created: 2026-12-15T14:41:01-03:00
 author: calandria
 assignee: taro
 agents: [Calandria]

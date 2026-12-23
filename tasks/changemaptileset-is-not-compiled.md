@@ -3,6 +3,8 @@ name: "ChangeMapTileset is not compiled"
 description: "A page that changes the map's tileset at run time is left out whole: Frozen World 10 uses on 8 pages (maps 9, 47, 99, 129, 149), Vampires Dawn 10"
 type: feature
 status: done
+status-changed: 2026-10-17T16:29:50-03:00
+created: 2026-10-14T20:30:28-03:00
 assignee: taro
 author: calandria
 agents: [Calandria, Mulita]

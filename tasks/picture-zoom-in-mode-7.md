@@ -3,6 +3,8 @@ name: "Picture zoom in mode 7"
 description: "A large picture that shrinks or grows with ShowPicture/MovePicture is done in mode 7, with the texture of 255 similar tiles (vq); when still it stays in mode 1 at full resolution"
 type: feature
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-03T03:05:27-03:00
 assignee: taro
 author: taro
 links:

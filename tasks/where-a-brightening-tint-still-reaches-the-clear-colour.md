@@ -3,6 +3,8 @@ name: "Where a brightening tint still reaches the clear colour"
 description: "The entry of its own that RM2k's clear colour got does not exist in mode 1, nor on a map with every palette entry taken that also draws a black, nor over a panorama that only a later ChangePBG puts; of the twelve games, only two cells of Zounds' beach can show it"
 type: bug
 status: draft
+status-changed: 2026-12-17T06:53:25-03:00
+created: 2026-12-17T06:53:25-03:00
 author: huron
 agents: [Hurón]
 game: zounds

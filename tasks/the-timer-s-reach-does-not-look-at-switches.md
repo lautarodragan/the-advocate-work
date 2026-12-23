@@ -3,6 +3,8 @@ name: "The timer's reach does not look at switches"
 description: "timer_reach walks each page in order without its branches or page conditions, so it errs both ways: ABL needs timer_never_runs_in = [66] and timer_stays_in = [108] by hand, the latter leaves Paradise's houses without the timer during the quarry job, and the code's comment says it can only err one way"
 type: feature
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-06T02:07:17-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Hurón]

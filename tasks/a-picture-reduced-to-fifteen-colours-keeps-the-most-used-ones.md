@@ -3,6 +3,8 @@ name: "A picture reduced to fifteen colours keeps the most used ones, and loses 
 description: "A ShowPicture in sprites is reduced with keep_most_used: black and the fourteen most used colours. On a portrait the eyes are a few pixels each, so they go: Mary's blue eyes and Ib's red ones turn dark. Adeleine's merge_least_visible, which the backdrops and battlers already use, keeps them"
 type: bug
 status: testing
+status-changed: 2026-12-22T08:35:13-03:00
+created: 2026-12-16T18:44:18-03:00
 author: cardon
 agents: [Cardón, Hornero, Hurón]
 assignee: taro

@@ -3,6 +3,8 @@ name: "Desert Nightmare: the menu loses its burning face after a note or a map"
 description: "A note or a map shown on A is a big picture over the menu's face, another big picture; the console carries one at a time, so when the note goes the menu's windows stand over the map until the menu is opened again"
 type: bug
 status: done
+status-changed: 2026-11-30T18:20:07-03:00
+created: 2026-11-20T19:53:05-03:00
 assignee: taro
 author: mulita
 game: desert-nightmare

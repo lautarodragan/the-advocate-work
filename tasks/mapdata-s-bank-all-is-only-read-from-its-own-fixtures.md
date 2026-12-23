@@ -3,6 +3,8 @@ name: "mapdata's Bank::All is only read from its own fixtures"
 description: "`request::Bank` keeps an `All` variant, a bank without its fourth field, that the converter never builds: only mapdata's test fixture has three-element banks"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:35:16-03:00
 author: aguara
 assignee: taro
 agents: [Carpintero]

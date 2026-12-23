@@ -3,6 +3,8 @@ name: "A debug_start is ignored without a word where the tree starts elsewhere"
 description: "[maps] debug_start moves the start only of a cartridge whose start_map is the map tree's start. In a project where the two differ, as Zounds until 2026-12-21, release boots where it did and advocate build says nothing"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-21T23:42:06-03:00
 author: aguara
 agents: [Aguará, Calandria]
 assignee: taro

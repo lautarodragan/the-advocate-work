@@ -3,6 +3,8 @@ name: "The getaway car isn't visible"
 description: "With an autorun running, the full refresh only looks at autoruns"
 type: bug
 status: done
+status-changed: 2026-09-26T14:31:50-03:00
+created: 2026-09-23T22:17:44Z
 author: taro
 ---
 

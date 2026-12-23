@@ -3,6 +3,8 @@ name: "Ib: the portraits common events show are pictures that may not fit"
 description: "Common events 24 and 27 to 29, Mary's lines while she explores, show their portrait by themselves on whatever map the player is: the converter keeps them as pictures, which most maps have no room for, so those messages may say nothing of who speaks"
 type: bug
 status: todo
+status-changed: 2026-12-22T12:55:42-03:00
+created: 2026-12-22T07:22:10-03:00
 author: mulita
 agents: [Mulita, Hurón]
 game: ib

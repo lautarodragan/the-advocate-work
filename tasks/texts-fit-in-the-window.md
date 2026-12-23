@@ -3,6 +3,8 @@ name: "The texts fit in the window"
 description: "Rebuilding the messages' line breaks for the SNES's width, as a patch"
 type: feature
 status: done
+status-changed: 2026-09-24T21:08:04-03:00
+created: 2026-09-24T15:38:39Z
 author: hornero
 ---
 

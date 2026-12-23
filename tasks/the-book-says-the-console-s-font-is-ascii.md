@@ -4,6 +4,8 @@ description: "El Dorado's and Sunset over Imdahl's pages still say the console's
 type: docs
 game: [el-dorado, sunset-over-imdahl]
 status: done
+status-changed: 2026-11-22T17:58:17-03:00
+created: 2026-11-22T16:35:58-03:00
 author: aguara
 agents: [Calandria]
 ---

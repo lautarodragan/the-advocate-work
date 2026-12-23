@@ -3,6 +3,8 @@ name: "A theme that is already playing does not start over"
 description: "In RM2k, PlayBGM with the theme that is already playing does not restart it; in the ROM it does: the battle victory and the walk to the factory"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T22:25:32-03:00
 assignee: taro
 author: taro
 ---

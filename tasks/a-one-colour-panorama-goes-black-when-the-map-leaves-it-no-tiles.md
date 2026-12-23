@@ -3,6 +3,8 @@ name: "A one-colour panorama goes black when the map leaves it no tiles"
 description: "A panorama of a single flat colour is dropped to black when the map's own tiles leave no room in VRAM, though it needs no tile at all: LISA: The First's map 32, Bile, loses its red sky"
 type: bug
 status: testing
+status-changed: 2026-12-19T06:33:16-03:00
+created: 2026-12-15T13:47:34-03:00
 author: mulita
 game: lisa-the-first
 assignee: taro

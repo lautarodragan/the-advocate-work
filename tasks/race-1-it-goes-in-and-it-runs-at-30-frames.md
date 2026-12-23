@@ -3,6 +3,8 @@ name: "Race 1: it goes in and it runs, at 30 frames"
 description: "The car chase (49 to 54) and 64 in release, the end of the demo at the end of 64, the Teleport from a parallel page and the steering wheel with IsPressed"
 type: feature
 status: done
+status-changed: 2026-09-27T15:32:11-03:00
+created: 2026-09-27T02:51:45-03:00
 assignee: taro
 author: hornero
 ---

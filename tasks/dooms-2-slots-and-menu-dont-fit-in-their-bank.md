@@ -3,6 +3,8 @@ name: "Dooms 2's slots and menu don't fit in their bank"
 description: "With Dooms 2's map 1 (choose a character) in the cartridge, the slot screen and the menu gather more tiles than the 448 of their bank; the map is left out and the game starts on map 2"
 type: bug
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 author: calandria
 agents: [Calandria]

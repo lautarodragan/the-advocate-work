@@ -3,6 +3,8 @@ name: "Victory announces the experience"
 description: "Make the battle say N EXP received and Level up"
 type: feature
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-22T04:32:46Z
 assignee: taro
 author: hornero
 ---

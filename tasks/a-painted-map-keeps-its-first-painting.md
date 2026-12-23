@@ -3,6 +3,8 @@ name: "A painted map keeps its first painting"
 description: "Sunset Over Imdahl's door that opens (26, 36) and its grass field (34) swap their painting with ChangePBG; a painted map carries only its first"
 type: feature
 status: testing
+status-changed: 2026-12-18T00:15:00-03:00
+created: 2026-10-19T04:28:37-03:00
 author: aguara
 agents: [Aguará]
 assignee: taro

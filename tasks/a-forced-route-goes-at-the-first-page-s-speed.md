@@ -3,6 +3,8 @@ name: "A forced route goes at the speed of the page the map loaded with"
 description: "A forced move route takes its speed from the event's row, which keeps the one of the page the map loaded with: an event whose later page is faster or slower walks its route at the old speed"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-19T04:11:58-03:00
 author: cardon
 assignee: taro
 agents: [Cardón]

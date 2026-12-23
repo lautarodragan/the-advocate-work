@@ -3,6 +3,8 @@ name: "Pause menu"
 description: "B opens the menu, which is RM2k's Scene_Menu"
 type: feature
 status: done
+status-changed: 2026-09-20T18:24:25-03:00
+created: 2026-09-20T18:24:25-03:00
 author: hornero
 ---
 

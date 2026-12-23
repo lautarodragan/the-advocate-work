@@ -3,6 +3,8 @@ name: "ABL: what still blocks playing it to the end"
 description: "A fresh count of what stops A Blurred Line from being played from the start to the ending today: pages left out on the story's path, maps not carried, commands not done, and anything else"
 type: research
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-14T00:43:59-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

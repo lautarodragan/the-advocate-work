@@ -3,6 +3,8 @@ name: "Terrains do what RM2k does"
 description: "A terrain in the database says more than its battle background: damage while walking on it, its encounter rate, a half-hidden character in a bush, which vehicles pass; the console reads only the background and StoreTerrainID"
 type: feature
 status: done
+status-changed: 2026-11-02T06:13:43-03:00
+created: 2026-10-20T16:50:39-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

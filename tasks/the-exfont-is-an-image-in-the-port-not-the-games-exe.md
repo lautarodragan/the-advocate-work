@@ -3,6 +3,8 @@ name: "The ExFont is an image in the port, not the game's exe"
 description: "`[text] exfont` names a PNG in the port's directory; the tools stop reading `RPG_RT.exe`; each game that has icons today keeps them from a sheet extracted once; without the key, the codes are dropped"
 type: feature
 status: done
+status-changed: 2026-11-02T18:12:27-03:00
+created: 2026-11-02T12:18:04-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

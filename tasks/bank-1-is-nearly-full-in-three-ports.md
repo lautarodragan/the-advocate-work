@@ -3,6 +3,8 @@ name: "Bank 1 is nearly full in three ports"
 description: "Vampires Dawn has 76 bytes left in bank 1, LISA: The First 126 and The Longing Ribbon 129, and each runtime change takes a few: the next one may not link"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-19T07:03:56-03:00
 author: hornero
 agents: [Tijereta]
 assignee: taro

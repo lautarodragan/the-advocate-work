@@ -3,6 +3,8 @@ name: "Without the MSU-1 the drums all sound in the middle"
 description: "A SoundFont's drum kits place each drum across the stage, and the SPC700's music leaves that pan out: the tom, the hi-hat and the cymbal come from the same place, where a track has them apart"
 type: research
 status: testing
+status-changed: 2026-12-22T03:30:50-03:00
+created: 2026-12-19T15:59:03-03:00
 author: huron
 assignee: taro
 agents: [Hurón, Chajá]

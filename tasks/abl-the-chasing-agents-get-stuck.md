@@ -3,6 +3,8 @@ name: "ABL: the chasing agents get stuck"
 description: "In the scene where the agents chase the hero down the wooden scaffolding, they get stuck easily, and on the upper stretch they seem unable to reach the hero; to compare with the original"
 type: bug
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-18T16:02:27-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

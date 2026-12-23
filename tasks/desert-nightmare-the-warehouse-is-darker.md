@@ -3,6 +3,8 @@ name: "Desert Nightmare: the warehouse is darker than the original's"
 description: "Map 21's light is drawn into the map as the picture the opening scene leaves, not the one the map shows each time it is entered: the room comes out a third darker"
 type: bug
 status: testing
+status-changed: 2026-12-19T00:18:26-03:00
+created: 2026-11-20T20:21:40-03:00
 author: cardon
 game: desert-nightmare
 agents: [Cardón, Tijereta]

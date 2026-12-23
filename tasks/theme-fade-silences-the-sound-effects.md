@@ -3,6 +3,8 @@ name: "The theme's fade silences the sound effects"
 description: "Without MSU-1, a FadeOutBGM leaves the DSP's master volume at zero and the sound effects stay mute until the next theme"
 type: bug
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T19:36:22-03:00
 author: hornero
 ---
 

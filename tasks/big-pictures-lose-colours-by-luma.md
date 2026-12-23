@@ -3,6 +3,8 @@ name: "The big pictures lose their colours by a distance that barely sees blue"
 description: "Adeleine's luma distance weighs blue 11 of 100: on Ib's menu, with two palettes, Garry's skin went light blue and a rose's green stem grey. By Lab both keep their hue. The pieces over a big picture use Lab since 2026-12-18; the rest of the big pictures still go by luma, and how many it would help was not measured"
 type: research
 status: todo
+status-changed: 2026-12-18T12:50:06-03:00
+created: 2026-12-18T11:43:17-03:00
 author: tijereta
 agents: [Tijereta]
 game: advocate

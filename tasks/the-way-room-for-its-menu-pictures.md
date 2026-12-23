@@ -3,6 +3,8 @@ name: "The Way: room for its menu's pictures"
 description: "Research: what it takes for a game's picture menu to be drawn on any map, by taking the map's sprites off while it is open, against redoing it as a ShowChoice"
 type: research
 status: testing
+status-changed: 2026-12-11T10:20:24-03:00
+created: 2026-12-11T10:06:15-03:00
 author: hornero
 assignee: taro
 agents: [Hurón]

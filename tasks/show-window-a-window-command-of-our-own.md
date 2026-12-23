@@ -3,6 +3,8 @@ name: "ShowWindow: a window command of our own"
 description: "An RPG Maker 2000 PLUS command like ShowPicture that draws a window from the System and composes its text at run time, so a menu made of pictures can be a window that fits every map"
 type: feature
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-10-19T14:45:28-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

@@ -3,6 +3,8 @@ name: "EraseEvent for real"
 description: "EraseEvent for real in map pages: the event that runs it disappears until the map is reloaded, and a parallel one is cut there; in a common event it does nothing"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T12:52:32-03:00
 agents: [Aguará, Hurón]
 assignee: taro
 author: aguara

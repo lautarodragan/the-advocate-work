@@ -4,6 +4,8 @@ description: "Six PNGs in ABL's tests/golden/suite/ are compared by no test: men
 type: test
 game: abl
 status: todo
+status-changed: 2026-12-05T23:39:58-03:00
+created: 2026-12-05T23:36:05-03:00
 author: calandria
 ---
 

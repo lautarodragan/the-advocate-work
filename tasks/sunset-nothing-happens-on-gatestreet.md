@@ -3,6 +3,8 @@ name: "Sunset over Imdahl: GateStreet's messages come out without their letters"
 description: "On GateStreet (map 10) the scene ran but its transparent messages were hidden behind the painted map's cells in front of the hero; then the man (PanScreen lock), the statue (a six-second flash) and the statue in spring (a big picture over the map) stopped the story"
 type: bug
 status: done
+status-changed: 2026-10-17T16:25:29-03:00
+created: 2026-10-16T18:44:11-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

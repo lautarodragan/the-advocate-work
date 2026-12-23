@@ -3,6 +3,8 @@ name: "The meadow's Guide and Tester walk at random"
 description: "The test game's hub events with no graphic have no move_type in src, so liblcf's default, random, makes them wander off their cells"
 type: bug
 status: todo
+status-changed: 2026-12-16T09:37:32-03:00
+created: 2026-12-16T07:03:27-03:00
 author: huron
 agents: [Hurón]
 game: test-game

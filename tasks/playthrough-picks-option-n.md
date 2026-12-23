@@ -3,6 +3,8 @@ name: "The playthrough picks option N"
 description: "Let Recorrido move a ShowChoice's cursor before confirming"
 type: test
 status: done
+status-changed: 2026-09-26T20:13:10-03:00
+created: 2026-09-25T19:59:37-03:00
 author: hornero
 ---
 

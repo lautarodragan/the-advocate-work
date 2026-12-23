@@ -4,6 +4,8 @@ description: "On map 83 the pump's red light is drawn grey: Forem, whom a scene 
 type: bug
 game: abl
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-17T04:45:23-03:00
 agents: [cardon]
 author: hornero
 links:

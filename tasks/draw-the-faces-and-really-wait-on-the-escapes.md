@@ -3,6 +3,8 @@ name: "Draw the faces and really wait on the escapes"
 description: "Today ChangeFaceGraphic is accepted without drawing the face, and the escapes \\. \\! \\| in the middle of a box are discarded without waiting. Do them for real"
 type: feature
 status: done
+status-changed: 2026-10-12T14:18:42-03:00
+created: 2026-10-05T23:49:50-03:00
 author: tijereta
 agents: [Tijereta]
 ---

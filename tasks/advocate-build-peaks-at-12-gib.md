@@ -3,6 +3,8 @@ name: "A cold `advocate build` peaks at 12.5 GiB"
 description: "Wally's memo of `layered` answers took the cold build from 9.3 GiB to 12.5 GiB at its peak; three builds and the suites of eight agents at once ran the machine out of memory on 2026-12-15. Bring the peak down without making the build slower"
 type: optimization
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-16T07:03:04-03:00
 author: hornero
 agents: [Hornero, Carpintero]
 assignee: taro

@@ -3,6 +3,8 @@ name: "Zounds: a camera pan on map 27 starts with a jump"
 description: "Right after the fade-in on map 27, the camera jumps about a tile, horizontally and vertically, in one frame, then scrolls diagonally for a few frames and then horizontally"
 type: bug
 status: done
+status-changed: 2026-11-23T03:35:49-03:00
+created: 2026-11-22T20:30:03-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Hurón]

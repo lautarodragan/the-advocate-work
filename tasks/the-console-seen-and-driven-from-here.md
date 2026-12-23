@@ -3,6 +3,8 @@ name: "The console, seen and driven from here"
 description: "A USB capture card for the console's picture and sound, next to the FX Pak's USB, so tests on the real console can be loaded, watched and read from the container without taro; buttons would need a controller emulator on the controller port"
 type: feature
 status: done
+status-changed: 2026-12-04T20:54:52-03:00
+created: 2026-11-23T00:17:58-03:00
 author: taro
 links:
   has-part: [a-capture-card-to-see-the-console-from-here]

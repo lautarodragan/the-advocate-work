@@ -3,6 +3,8 @@ name: "the-advocate's Spanish identifiers into English"
 description: "The Spanish names left in runtime/ and in the tools' tests —labels, constants, test names—: renames that change no ROM byte but do change the symbols the ports read"
 type: refactor
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-12T00:19:18-03:00
 agents: [Hurón]
 assignee: taro
 author: taro

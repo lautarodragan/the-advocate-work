@@ -4,6 +4,8 @@ description: "In the prologue's ability introductions on map 259, a box whose la
 type: bug
 game: alter-aila
 status: cancelled
+status-changed: 2026-12-16T07:03:27-03:00
+created: 2026-12-15T14:41:01-03:00
 author: calandria
 agents: [Hurón]
 links:

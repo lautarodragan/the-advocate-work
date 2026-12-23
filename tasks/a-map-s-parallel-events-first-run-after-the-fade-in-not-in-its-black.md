@@ -3,6 +3,8 @@ name: a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black
 description: "On entering a map, RM2k runs its parallel events once in the black, before the fade-in; the console runs them only when the map already shows, 37 frames after its song starts in Vampires Dawn's escape, so a song the event replaces at once is heard for 0.6 s"
 type: bug
 status: testing
+status-changed: 2026-12-17T01:12:29-03:00
+created: 2026-12-16T23:35:56-03:00
 author: Hornero
 agents: [Hurón]
 assignee: taro

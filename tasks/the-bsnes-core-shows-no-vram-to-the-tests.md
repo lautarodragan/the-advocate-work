@@ -4,6 +4,8 @@ description: "The test game's last skips of bsnes that are a core's limit are th
 type: task
 game: test-game
 status: cancelled
+status-changed: 2026-12-17T09:14:39-03:00
+created: 2026-12-17T08:19:57-03:00
 author: mulita
 agents: [Mulita]
 links:

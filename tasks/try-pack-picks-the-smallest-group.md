@@ -4,6 +4,8 @@ description: "try_pack's comment says each tile goes to the group that grows the
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-20T22:43:26-03:00
+created: 2026-11-22T05:52:21-03:00
 assignee: taro
 agents: [Hurón]
 author: huron

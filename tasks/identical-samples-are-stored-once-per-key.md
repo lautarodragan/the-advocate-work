@@ -3,6 +3,8 @@ name: "Identical samples are stored once per key"
 description: "The sample bank carries the same BRR —same rate, same loop— several times, once per key that uses it: 205 KB of the whole ABL"
 type: bug
 status: done
+status-changed: 2026-11-15T17:18:16-03:00
+created: 2026-10-14T09:51:12-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero]

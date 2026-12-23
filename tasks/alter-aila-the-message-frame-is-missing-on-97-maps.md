@@ -4,6 +4,8 @@ description: "Every box of the game is a transparent window over two pictures, M
 type: feature
 game: alter-aila
 status: draft
+status-changed: 2026-12-15T14:41:01-03:00
+created: 2026-12-15T14:41:01-03:00
 author: calandria
 assignee: taro
 links:

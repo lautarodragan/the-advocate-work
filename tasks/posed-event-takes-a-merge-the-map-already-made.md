@@ -3,6 +3,8 @@ name: "A still event drawn into the background takes a colour merge the map alre
 description: "The colour check of baked_events compares which colours merge, not whose pixels: a pose whose colour is already a victim of the map's merges comes out a shade off. Seen on A Blurred Line's map 3, mode 1"
 type: bug
 status: todo
+status-changed: 2026-12-14T18:18:19-03:00
+created: 2026-11-28T12:16:25-03:00
 assignee: hornero
 author: aguara
 agents: [Aguará]

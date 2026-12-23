@@ -3,6 +3,8 @@ name: "The slot screen's reference draws a lent face with its own palette"
 description: "screens.slot_screen builds its bank with the parties it is given, so a face the cartridge draws with another's palette —Royal Dalia's in ABL— comes out in its own colours, and comparing the ROM against it is red"
 type: test
 status: cancelled
+status-changed: 2026-11-24T05:14:16-03:00
+created: 2026-10-20T16:57:04-03:00
 author: huron
 agents: [Hurón, cardon]
 links:

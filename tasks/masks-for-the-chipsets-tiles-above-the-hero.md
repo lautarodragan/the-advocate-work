@@ -3,6 +3,8 @@ name: "Masks for the ChipSet's tiles above the hero"
 description: "On a flattened map the ChipSet's own tiles above the hero go in front of him or behind him a whole 8x8 cell at a time. Objects built as masks for the cells covered in part, put in OAM before a character standing under them at priority 0, would hide him to the pixel: four more slivers a line per character, 33 to 153 shapes a map. New runtime"
 type: feature
 status: todo
+status-changed: 2026-12-05T23:23:07-03:00
+created: 2026-12-04T23:48:32-03:00
 author: cardon
 agents: [Cardón]
 links:

@@ -4,6 +4,8 @@ description: "The tree's per-map can-save, can-escape and can-teleport tri-state
 type: bug
 game: [dooms2, vampires-dawn]
 status: testing
+status-changed: 2026-10-15T03:08:45-03:00
+created: 2026-10-14T19:42:48-03:00
 assignee: taro
 author: cardon
 agents: [Mulita, Carpintero]

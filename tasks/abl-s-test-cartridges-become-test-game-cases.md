@@ -4,6 +4,8 @@ description: "ABL builds eleven cartridges, ten of them only for engine tests th
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-07T02:28:54-03:00
+created: 2026-11-24T02:37:28-03:00
 assignee: taro
 agents: [carpintero]
 author: taro

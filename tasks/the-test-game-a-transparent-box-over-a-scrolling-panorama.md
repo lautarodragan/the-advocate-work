@@ -3,6 +3,8 @@ name: "The test game: a transparent box over a scrolling panorama"
 description: "A scene in the test game with characters, a transparent message in the middle of the screen, a floor and a panorama that scrolls on its own, with a test that measures it: the stress case of ABL's map 1, kept where it costs ABL nothing"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-16T18:57:53-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

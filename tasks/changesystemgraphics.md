@@ -3,6 +3,8 @@ name: "ChangeSystemGraphics"
 description: "Sunset Over Imdahl changes the System in its startup event (map 11), which therefore does not run: white map and the menu with the wrong colors. Medium: the window with the System changed on the fly; cheap: ignore it"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-05T23:23:48-03:00
 assignee: taro
 author: taro
 agents: [Aguará, Cardón]

@@ -4,6 +4,8 @@ description: "convert reads Wally's map answer, the compiler's scan and the pict
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T19:02:25-03:00
 assignee: taro
 author: calandria
 agents: [cardon, aguara, mulita]

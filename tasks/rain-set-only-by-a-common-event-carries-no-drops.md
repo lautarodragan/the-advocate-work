@@ -3,6 +3,8 @@ name: "Rain set only by a common event carries no drops"
 description: "scan::has_rain looks at the maps' pages and the test pages but not at the common events, unlike has_sandstorm, so a game whose only rain comes from a common event would build without the drops and its rain would not be drawn"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-28T12:43:16-03:00
 author: hornero
 assignee: taro
 agents: [Hurón]

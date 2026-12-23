@@ -3,6 +3,8 @@ name: "advocate import asks for a project it does not need"
 description: "Given --game-dir, --data and --exact, `advocate import` still refuses to run without an advocate.toml above the current directory, though it reads nothing else from it"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-12T19:11:00-03:00
 assignee: taro
 author: hornero
 agents: [Mulita]

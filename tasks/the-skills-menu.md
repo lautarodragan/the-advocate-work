@@ -3,6 +3,8 @@ name: "The skills menu"
 description: "Tech Skill in the pause menu is always greyed out: show the skills, their descriptions and the selector first, and using them on the map in a second phase"
 type: feature
 status: done
+status-changed: 2026-10-13T15:17:48-03:00
+created: 2026-10-12T17:43:59-03:00
 author: taro
 agents: [Mulita]
 links:

@@ -3,6 +3,8 @@ name: "A transparent window over a flattened panorama shows striped edges"
 description: "On ABL's map 1 (Night1 panorama, mode 3, flattened) a transparent message in the middle shows a red-and-white striped column at both screen edges on its text lines, where the panorama's night sky is with the window closed"
 type: bug
 status: todo
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-16T18:40:03-03:00
 agents: [cardon]
 author: aguara
 links:

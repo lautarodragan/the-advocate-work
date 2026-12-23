@@ -3,6 +3,8 @@ name: "The 2003 battle commands: CallCommonEvent and ForceFlee"
 description: "The only RM2k3-only commands Zounds uses, both in troop pages: CallCommonEvent (19, the steal mechanic) is a call to a common body, which the compiler already does on maps; ForceFlee (36, the custom Escape command) ends the battle as an escape that cannot fail"
 type: feature
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-15T15:10:02-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

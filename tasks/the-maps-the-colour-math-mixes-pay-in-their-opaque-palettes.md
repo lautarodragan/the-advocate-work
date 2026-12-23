@@ -3,6 +3,8 @@ name: "The maps the colour math mixes pay in their opaque palettes"
 description: "Leaving sprite palettes 4 to 7 to the translucent events that move joins opaque palettes on 15 of the 18 maps, up to 43% of a pair's pixels in another colour, and lends the rain or the timer one of 0 to 3"
 type: feature
 status: draft
+status-changed: 2026-12-13T08:22:35-03:00
+created: 2026-12-13T08:22:35-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

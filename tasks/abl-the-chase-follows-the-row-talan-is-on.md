@@ -3,6 +3,8 @@ name: "ABL: the chase follows the row Talan is on"
 description: "Patch map 105 so event 6 turns the other switch off, and the guard's page follows Talan's row during the whole chase, as the event seems meant to"
 type: feature
 status: done
+status-changed: 2026-11-30T18:20:07-03:00
+created: 2026-11-15T15:10:48-03:00
 assignee: taro
 author: taro
 agents: [Calandria, Cardón]

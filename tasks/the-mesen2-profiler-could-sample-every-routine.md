@@ -3,6 +3,8 @@ name: "The Mesen2 profiler could sample every routine"
 description: "harness/mesen2.py's --watch only times the routines it is told, from one to the next; watching every byte of the code segments and charging each scanline to the instruction that crossed it gives every routine's own and inclusive time, with no list to keep"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-06T18:19:14-03:00
 assignee: taro
 author: cardon
 agents: [Cardón]

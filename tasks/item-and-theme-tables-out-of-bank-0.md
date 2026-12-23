@@ -3,6 +3,8 @@ name: "The item and theme tables, out of bank 0"
 description: "Bank 0 of release was down to 95 B: the tables that grow with each new map (items, themes) move out, as the world plan says"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-01T19:12:06-03:00
 assignee: taro
 author: hornero
 ---

@@ -3,6 +3,8 @@ name: "The items screen's bar runs ahead of its text"
 description: "Moving the cursor on the items screen, the bar is on the new item two frames before the description and the list say so; the equipment screen had the same and was fixed"
 type: bug
 status: done
+status-changed: 2026-12-16T16:42:10-03:00
+created: 2026-11-17T04:14:19-03:00
 author: calandria
 agents: [Calandria, cardon, Mulita]
 links:

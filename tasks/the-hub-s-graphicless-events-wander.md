@@ -4,6 +4,8 @@ description: "Event pages of the test game that do not say how they move take RM
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-30T06:56:23-03:00
 assignee: taro
 agents: [calandria, Mulita]
 author: calandria

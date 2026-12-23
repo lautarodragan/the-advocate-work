@@ -3,6 +3,8 @@ name: "The ports' build with tracks passes the container's thread limit, and a r
 description: "The ports' root `just build` builds every game at once; with TRACKS=1, which `just deliver` asks for, their parallel renders passed the container's 2048 pids, so ffmpeg and fluidsynth failed to make threads, and one fluidsynth waited on a futex for four hours, with no CPU and no output, until it was killed"
 type: bug
 status: todo
+status-changed: 2026-12-16T16:31:39-03:00
+created: 2026-12-16T16:31:39-03:00
 assignee:
 author: hornero
 agents: [Hornero, Carpintero]

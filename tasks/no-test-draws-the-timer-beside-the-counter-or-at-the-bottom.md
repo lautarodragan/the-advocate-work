@@ -4,6 +4,8 @@ description: "Since the timer writes OAM itself and leaves oam_slot, high_ptr an
 type: test
 game: test-game
 status: todo
+status-changed: 2026-12-05T23:41:23-03:00
+created: 2026-12-05T23:36:09-03:00
 author: carpintero
 links:
   found-in: [the-on-screen-timer-is-expensive-to-draw]

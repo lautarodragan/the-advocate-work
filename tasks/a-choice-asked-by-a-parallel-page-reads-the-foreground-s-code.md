@@ -3,6 +3,8 @@ name: a-choice-asked-by-a-parallel-page-reads-the-foreground-s-code
 description: "A ShowChoice from a parallel event, common or the map's, is drawn and answered with the foreground page's code pointer: its options show text from anywhere, and the answer moves the foreground's cursor and not the parallel's. LISA's \"Exit Game?\" and Düsterburg's first question"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-17T00:35:31-03:00
 author: Hornero
 agents: [Calandria]
 assignee: taro

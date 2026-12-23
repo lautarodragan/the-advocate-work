@@ -3,6 +3,8 @@ name: "The menu like RM2k"
 description: "The experience in the menu, the enemies' HP in battle and the colour of the number that changes when equipping"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T01:57:59-03:00
 assignee: Tero
 author: taro
 ---

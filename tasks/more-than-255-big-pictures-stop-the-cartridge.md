@@ -4,6 +4,8 @@ description: "Seraphic Blue's maps show 492 distinct pictures past the plane of 
 type: bug
 game: seraphic-blue
 status: testing
+status-changed: 2026-12-19T09:57:02-03:00
+created: 2026-12-15T15:22:26-03:00
 author: aguara
 assignee: taro
 links:

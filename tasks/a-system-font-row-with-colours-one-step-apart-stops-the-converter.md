@@ -4,6 +4,8 @@ description: "Alter Aila's two Systems have font rows whose pixels differ by one
 type: bug
 game: alter-aila
 status: testing
+status-changed: 2026-12-17T17:12:29-03:00
+created: 2026-12-15T14:21:26-03:00
 author: calandria
 assignee: taro
 agents: [Mulita]

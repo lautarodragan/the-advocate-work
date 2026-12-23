@@ -3,6 +3,8 @@ name: "The map shifted after returning from a cutscene"
 description: "The drawn tiles end up one or two cells above the collision"
 type: bug
 status: done
+status-changed: 2026-09-23T01:09:53Z
+created: 2026-09-22T22:03:39Z
 author: taro
 ---
 

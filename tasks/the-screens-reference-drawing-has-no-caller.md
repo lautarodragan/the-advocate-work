@@ -4,6 +4,8 @@ description: "With rm2k-snes-screens' binary gone, render.rs's screens drawn as 
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-27T12:19:52-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero]

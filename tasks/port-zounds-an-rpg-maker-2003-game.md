@@ -3,6 +3,8 @@ name: "Port Zounds, an RPG Maker 2003 game"
 description: "A study of how much of Zounds —taro's game, made in RPG Maker 2003— works today with the tools: the project, Ditto with the 2003 fields, what compiles, which commands are missing, and what 2003 battles and .wav music would need"
 type: research
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-05T15:19:10-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

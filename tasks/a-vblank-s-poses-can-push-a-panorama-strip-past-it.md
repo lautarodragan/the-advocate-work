@@ -3,6 +3,8 @@ name: "A vblank's poses can push a panorama strip past it"
 description: "With five poses to upload, each with its slot's zeroing, vram_drain runs to line 257-261 and the panorama's row that pano_vblank uploads after it lands on the screen's lines, where VRAM ignores it: bands of the wrong panorama across The Way's E1Map1 on Mesen2 and, by the same rule, on the console"
 type: bug
 status: done
+status-changed: 2026-12-15T02:15:01-03:00
+created: 2026-12-11T10:35:29-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

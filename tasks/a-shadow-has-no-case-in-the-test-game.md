@@ -3,6 +3,8 @@ name: "A shadow has no case in the test game"
 description: "`runtime/shadow.s`, a picture the console darkens with through a window of the PPU, is assembled only in a cartridge with a shadow, and the test game has none: CI and Goombario's `lint` never see it; only A Blurred Line's `scene-311` goldens do"
 type: test
 status: draft
+status-changed: 2026-12-20T22:18:15-03:00
+created: 2026-12-20T22:18:15-03:00
 author: mulita
 agents: [Mulita]
 links:

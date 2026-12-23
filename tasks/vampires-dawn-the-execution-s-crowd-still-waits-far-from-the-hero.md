@@ -4,6 +4,8 @@ description: "On map 57 about ten villagers still wait for a sprite slot through
 type: bug
 game: vampires-dawn
 status: todo
+status-changed: 2026-12-14T18:18:19-03:00
+created: 2026-12-08T06:34:36-03:00
 author: Calandria
 assignee: hornero
 agents: [Calandria]

@@ -3,6 +3,8 @@ name: "The world and what follows"
 description: "Plan: the world map (66) in release, the Lashe Area chapter up to the tunnel to Paradise, and the space still missing to fit it whole"
 type: feature
 status: done
+status-changed: 2026-10-12T05:24:09-03:00
+created: 2026-09-27T12:05:44-03:00
 author: hornero
 ---
 

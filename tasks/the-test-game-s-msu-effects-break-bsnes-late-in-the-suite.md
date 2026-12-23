@@ -4,6 +4,8 @@ description: "Run whole, the test game's suite crashes bsnes with a segfault, or
 type: bug
 game: test-game
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-30T21:01:45-03:00
 assignee: taro
 agents: [chaja, tijereta]
 author: chaja

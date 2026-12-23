@@ -4,6 +4,8 @@ description: "An enemy's weakness or resistance to an attribute never changes th
 type: bug
 game: abl
 status: testing
+status-changed: 2026-10-15T02:06:33-03:00
+created: 2026-10-14T19:42:48-03:00
 assignee: taro
 author: cardon
 agents: [Chajá, Cardón]

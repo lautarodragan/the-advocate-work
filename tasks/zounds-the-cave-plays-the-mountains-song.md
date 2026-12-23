@@ -3,6 +3,8 @@ name: "Zounds: the cave under the crack plays the Mountains' song, in the origin
 description: "Past map 59 the cave's maps say \"the parent's\" all the way up to map 33, Mountains, so walking on from the dungeon's PlayBGM brings back 18 - Desert flower; RPG_RT 2003 does the same, so it is the game's data, not the port"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-19T22:51:34-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

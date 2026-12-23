@@ -3,6 +3,8 @@ name: "Frozen World's map 1: its audio package does not fit in the ARAM"
 description: "With map 1 (\"Battle Screen\") brought back into The Frozen World, the build stopped at the audio: its 41 sound effects alone are ~89 KB against ~63 KB of ARAM. The audio stage now relieves a package that does not fit even at the minimum instead of stopping, records what it loses in degradations.json, and map 1 is in"
 type: bug
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-15T04:13:01-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero, Aguará]

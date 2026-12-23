@@ -3,6 +3,8 @@ name: "A missing external dependency fails its test"
 description: "A test whose external dependency is not found —SOUNDFONT, DITTO_CORPUS, SuperFamiconv, ca65 and ld65— passes or skips today with a message nobody reads; taro's direction is that it fails, loudly, saying what is missing and how to give it, so nobody has to remember or document which test needs what"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:48:28-03:00
 author: taro
 agents: [Hornero, Carpintero]
 assignee: taro

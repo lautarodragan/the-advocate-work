@@ -4,6 +4,8 @@ description: "The three tramway goldens show the translucent ghost differently, 
 type: test
 game: test-game
 status: draft
+status-changed: 2026-11-30T23:46:54-03:00
+created: 2026-11-30T23:46:54-03:00
 assignee: hornero
 agents: [tijereta]
 author: tijereta

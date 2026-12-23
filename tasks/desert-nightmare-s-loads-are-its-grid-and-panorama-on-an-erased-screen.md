@@ -4,6 +4,8 @@ description: "A door in Desert Nightmare adds some 20 frames of black to what RM
 type: refactor
 game: desert-nightmare
 status: draft
+status-changed: 2026-12-15T07:01:30-03:00
+created: 2026-12-15T07:01:30-03:00
 author: huron
 assignee: taro
 links:

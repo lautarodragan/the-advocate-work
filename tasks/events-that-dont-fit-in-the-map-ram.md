@@ -3,6 +3,8 @@ name: "The events that don't fit in the map's RAM"
 description: "EV_MAX: a map with more than 120 events cuts the build; make the ones that matter fit, and warn"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-10T21:07:59-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero]

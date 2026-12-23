@@ -3,6 +3,8 @@ name: "A GitHub workflow for the tools"
 description: "the-advocate checked on every push to main by GitHub Actions: the Rust workspace and its tests, the Python tests, and then the test game's cartridge, its ROM tests and Goombario over it"
 type: tooling
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-18T18:44:32-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

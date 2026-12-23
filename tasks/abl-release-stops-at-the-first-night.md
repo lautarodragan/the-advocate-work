@@ -3,6 +3,8 @@ name: "ABL: release stops at the first night in Paradise"
 description: "About 180 maps of the story, from the next day in Paradise to the teaser that closes the game, are not in release; carrying them stops at five limits of the build"
 type: feature
 status: done
+status-changed: 2026-12-15T03:05:52-03:00
+created: 2026-10-14T01:25:08-03:00
 assignee: taro
 agents: [Cardón]
 author: cardon

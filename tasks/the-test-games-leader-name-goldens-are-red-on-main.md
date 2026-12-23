@@ -3,6 +3,8 @@ name: "The test game's leader-name goldens are red on main"
 description: "test_leader_name.py fails three captures —renamed-menu on both cores, rename-slot on snes9x— by the cursor's frame around the slot's number, with c9860b49's tools"
 type: bug
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-16T17:26:47-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, Calandria]

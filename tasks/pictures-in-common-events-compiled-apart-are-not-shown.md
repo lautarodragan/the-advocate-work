@@ -4,6 +4,8 @@ description: "An automatic or parallel common event, or one a page calls as a sh
 type: bug
 game: zounds
 status: done
+status-changed: 2026-11-17T10:43:44-03:00
+created: 2026-10-16T23:15:36-03:00
 assignee: taro
 author: tijereta
 agents: [Carpintero]

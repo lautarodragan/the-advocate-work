@@ -3,6 +3,8 @@ name: "rm2k-render draws the CharSets"
 description: "The first part of rm2k-render drawing everything of RPG Maker: the poses of a CharSet and the ones made with a tile, which today the converter draws in Python"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T00:40:48-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "Switches past 1023, tested in the test game"
 description: "The switches-past-1023 ROM test leaves ABL —its fork of map 348 goes— for a map of the test game"
 type: chore
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-15T09:37:26-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

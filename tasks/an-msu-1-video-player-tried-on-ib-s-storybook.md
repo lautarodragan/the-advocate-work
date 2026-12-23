@@ -3,6 +3,8 @@ name: "An MSU-1 video player, tried on Ib's storybook"
 description: "PlayMovie streamed from the .msu: frames by DMA from the data port, the sound as its MSU-1 track. taro wants to try what the MSU-1 can do with video; without the MSU-1 a movie stays skipped, or its port's own rebuild"
 type: research
 status: testing
+status-changed: 2026-12-22T04:28:06-03:00
+created: 2026-12-22T00:38:58-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Aguará]

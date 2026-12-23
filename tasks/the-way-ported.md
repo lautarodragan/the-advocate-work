@@ -4,6 +4,8 @@ description: "Lun Calsari's (Luke Wacholtz's) The Way, Episode 1, an RM2k freewa
 type: feature
 game: the-way
 status: done
+status-changed: 2026-12-10T22:53:31-03:00
+created: 2026-12-10T18:57:45-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Tijereta]

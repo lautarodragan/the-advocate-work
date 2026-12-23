@@ -4,6 +4,8 @@ description: "RM2k lets the action key reach an event up to three counter tiles 
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-10T22:53:31-03:00
+created: 2026-12-09T21:28:27-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Mulita]

@@ -3,6 +3,8 @@ name: "The bytecodes, declared in Rust"
 description: "The two bytecodes in a crate in tools/rm2k-snes/ with a macro, the .inc written by rm2k-snes-assemble when building, and out go protocol, its TOML files and the four generated files"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T18:25:34-03:00
 assignee: taro
 author: taro
 ---

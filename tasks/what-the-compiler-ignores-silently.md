@@ -3,6 +3,8 @@ name: "What the compiler ignores silently"
 description: "Every page field and command parameter ABL uses with a non-default value that the converter never reads: the features that compile but are not there, like trigger 2 and the movement types were"
 type: research
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-14T18:24:40-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

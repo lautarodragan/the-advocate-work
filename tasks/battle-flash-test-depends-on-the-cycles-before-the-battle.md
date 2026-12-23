@@ -3,6 +3,8 @@ name: "The battle flash test depends on the cycles before the battle"
 description: "test_the_flash_lasts_what_the_page_says saw the flash's first level twice when the map's frames before the battle cost a few more scan lines"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:42:09-03:00
+created: 2026-10-12T17:20:23-03:00
 author: aguara
 ---
 

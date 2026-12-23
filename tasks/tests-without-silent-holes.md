@@ -3,6 +3,8 @@ name: "Tests without silent holes"
 description: "A missing playthrough golden is declared instead of passing green, and the helpers imported from other test_* move to the harness"
 type: test
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-29T04:00:17-03:00
 assignee: taro
 author: hornero
 ---

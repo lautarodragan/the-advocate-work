@@ -3,6 +3,8 @@ name: "A build does not say which it is"
 description: "The ROM carries the two commits it was built from —the-advocate's and the port's—, copies them to WRAM at boot so every savestate has them, writes them in each save's header so an .srm says which build wrote it, and the debug screen shows them"
 type: feature
 status: done
+status-changed: 2026-12-12T12:35:00-03:00
+created: 2026-12-11T14:14:48-03:00
 author: hornero
 assignee: taro
 agents: [Carpintero]

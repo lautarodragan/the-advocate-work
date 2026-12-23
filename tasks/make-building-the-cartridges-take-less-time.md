@@ -3,6 +3,8 @@ name: "Make building the cartridges take less time"
 description: "Optimize the time of `just cartridges` without refactors: memoizing, parallelizing and numpy, with the ROMs byte for byte identical"
 type: refactor
 status: done
+status-changed: 2026-09-26T18:20:02-03:00
+created: 2026-09-26T18:20:02-03:00
 author: taro
 ---
 

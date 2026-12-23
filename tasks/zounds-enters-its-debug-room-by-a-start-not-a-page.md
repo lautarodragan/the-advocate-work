@@ -3,6 +3,8 @@ name: "Zounds enters its debug room by a page, not by a start"
 description: "Zounds still goes into its debug room by page 0, a test case that teleports there and adds Uname and Kazar; ABL moved to a start position on 2026-12-02. Moving Zounds too changes its ROM, its harness and its room's data"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-20T22:08:12-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

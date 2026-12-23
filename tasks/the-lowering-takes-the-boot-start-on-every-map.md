@@ -3,6 +3,8 @@ name: "The lowering takes the boot start on every map"
 description: "`layers::below` adds where the ROM would put the hero if it booted on the map to where he can be, on every map; the still events drawn past their cells take it only on the boot map"
 type: feature
 status: todo
+status-changed: 2026-11-24T05:14:16-03:00
+created: 2026-11-18T02:36:03-03:00
 author: cardon
 agents: [cardon]
 links:

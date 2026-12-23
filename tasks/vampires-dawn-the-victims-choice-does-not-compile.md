@@ -3,6 +3,8 @@ name: "Vampires Dawn: the victims' choice does not compile"
 description: "The choice 'Talk / Suck Blood / Convert / Leave', whose options carry leading spaces and a \\_, refuses 210 pages on 48 maps, with no other culprit in them"
 type: bug
 status: done
+status-changed: 2026-10-20T11:49:07-03:00
+created: 2026-10-14T21:21:41-03:00
 author: chaja
 links:
   blocked-by: [variables-are-capped-at-256-slots]

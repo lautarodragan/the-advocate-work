@@ -3,6 +3,8 @@ name: "ABL to its own repo"
 description: "Phase 1 of the test game: everything of ABL's —rom/, its justfile, its tests and goldens, its patches, its part of docs/ and workflow/— to a separate repo, born from scratch; this repo keeps the tools and the runtime"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T19:51:02-03:00
 assignee: taro
 author: taro
 ---

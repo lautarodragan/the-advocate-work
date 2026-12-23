@@ -3,6 +3,8 @@ name: "Where a cold build spends its time"
 description: "A build with an empty cache —Vampires Dawn's takes long— has never been timed by stage nor profiled: which stages cost what, and what in the two or three dearest is intrinsic and what can be made cheaper"
 type: research
 status: done
+status-changed: 2026-12-06T00:19:09-03:00
+created: 2026-12-04T02:49:33-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]

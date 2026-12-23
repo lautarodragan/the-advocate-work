@@ -4,6 +4,8 @@ description: "ABL's test-vblank measures the heaviest vblanks a real game gave â
 type: test
 game: test-game
 status: done
+status-changed: 2026-11-30T06:50:05-03:00
+created: 2026-11-29T21:03:59-03:00
 assignee: hornero
 agents: [aguara]
 author: hornero

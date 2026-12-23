@@ -3,6 +3,8 @@ name: "Opaque events into the map"
 description: "An event that is a fixed opaque tile is baked into the map"
 type: feature
 status: done
+status-changed: 2026-09-20T22:14:56Z
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 ---
 

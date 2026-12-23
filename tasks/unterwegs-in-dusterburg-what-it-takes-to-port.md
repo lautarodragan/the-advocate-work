@@ -4,6 +4,8 @@ description: "taro left Unterwegs in Düsterburg 1.3 in English (Grandy; Aranael
 type: research
 game: unterwegs-in-dusterburg
 status: testing
+status-changed: 2026-12-16T11:02:21-03:00
+created: 2026-12-15T13:00:32-03:00
 author: hornero
 agents: [Hornero, Chajá]
 assignee: taro

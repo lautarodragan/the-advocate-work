@@ -3,6 +3,8 @@ name: "Three divergences, against RM2k"
 description: "Verify with RPG_RT under Wine three divergences that were measured against the Python reference and not against RM2k"
 type: test
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T04:08:19-03:00
 assignee: taro
 author: guayabo
 ---

@@ -3,6 +3,8 @@ name: "Desert Nightmare: the motel's other trash cans blink while they open"
 description: "Opening the two trash cans left of the motel's door in Dusty Creek, the left one loses its body for two frames and its lid floats alone, before both show open; the same kind of blink as the can fixed in desert-nightmare-the-trash-can-s-lid-goes-missing-while-it-opens"
 type: bug
 status: done
+status-changed: 2026-11-23T03:35:49-03:00
+created: 2026-11-22T19:45:12-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Cardón]

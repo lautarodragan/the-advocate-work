@@ -3,6 +3,8 @@ name: "ABL's test_cores big-picture-return-240 went red once in a full run"
 description: "bsnes drew the map back after the big picture without its lower rows of trees and the person on them, and with a message arrow at the bottom; alone the test passes"
 type: bug
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-10-19T22:38:46-03:00
 agents: [cardon]
 author: tijereta
 links:

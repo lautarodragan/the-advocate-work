@@ -3,6 +3,8 @@ name: "The test page table filled up"
 description: "The test page number was a byte and release already had 256: one more case did not assemble. Now 2048 pages fit per map, counting the map's own"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-01T16:45:52-03:00
 assignee: taro
 author: tacuarita
 ---

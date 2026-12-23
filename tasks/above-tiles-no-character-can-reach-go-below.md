@@ -3,6 +3,8 @@ name: "Above tiles no character can reach go below"
 description: "A tile marked to be drawn above the hero goes to the layer above (BG2) even where no character can ever stand beside it, like a cave's ceiling; drawn below, the transparent message stops blacking it out and BG2 is freed"
 type: feature
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-11-02T00:43:17-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

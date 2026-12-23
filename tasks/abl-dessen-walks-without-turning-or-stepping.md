@@ -3,6 +3,8 @@ name: "ABL: Dessen walks without turning or stepping"
 description: "Arriving at Delcentric Factory (map 17), RunFactoryScene walks Dessen to Talan: he moves, but keeps one pose, no turn and no step animation; talking to him afterwards turns him fine. It used to work"
 type: bug
 status: done
+status-changed: 2026-11-20T22:29:10-03:00
+created: 2026-11-18T17:49:47-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

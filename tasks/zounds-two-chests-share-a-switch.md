@@ -3,6 +3,8 @@ name: "Zounds: two secret chests share a switch"
 description: "The Chest 2 of MiniCave 177 turns on and reads switch 129, Secret- Cofre 1, which is MiniCave 89's chest's: opening either shows the other open without its items"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-20T19:03:01-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

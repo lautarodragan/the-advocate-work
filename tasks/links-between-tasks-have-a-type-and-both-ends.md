@@ -3,6 +3,8 @@ name: "Links between tasks have a type and both ends"
 description: "The 938 links between tasks are prose: nothing checks they resolve, and the other end does not show them. Typed relations in the frontmatter —blocks, part-of, duplicates, relates—, written on both ends and checked by `tasks.nu check`, shown on the page as a list before the log; and `check` catches broken links"
 type: feature
 status: done
+status-changed: 2026-11-24T03:25:53-03:00
+created: 2026-11-24T02:52:38-03:00
 assignee: taro
 agents: [huron]
 author: taro

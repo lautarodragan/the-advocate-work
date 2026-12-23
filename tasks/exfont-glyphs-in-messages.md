@@ -3,6 +3,8 @@ name: "ExFont glyphs in messages"
 description: "RM2k draws `$` plus a letter as an icon from the System's ExFont; the converter prints it as text. Seen in Vampires Dawn: a sign reads \"$s Graveyard\""
 type: bug
 status: done
+status-changed: 2026-11-02T18:12:27-03:00
+created: 2026-10-12T06:44:25-03:00
 assignee: taro
 author: hornero
 agents: [Hornero]

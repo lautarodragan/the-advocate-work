@@ -3,6 +3,8 @@ name: "The game saved with MSU-1 starts silent"
 description: "Saving while an MSU-1 track plays saves music_apagada as 1, and on loading the game nothing plays"
 type: bug
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T20:07:20-03:00
 author: hornero
 ---
 

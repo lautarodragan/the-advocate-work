@@ -4,6 +4,8 @@ description: "On the skills screen's status line, \"Bartholomew\" is wider than 
 type: bug
 game: test-game
 status: draft
+status-changed: 2026-11-30T09:54:05-03:00
+created: 2026-11-30T09:54:05-03:00
 assignee: hornero
 agents: [calandria]
 author: calandria

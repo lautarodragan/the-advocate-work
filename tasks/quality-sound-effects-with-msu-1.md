@@ -3,6 +3,8 @@ name: "Quality sound effects with MSU-1"
 description: "With MSU-1, the sound effects at whatever rate fits, in full, from the .msu, and the DSP's eight voices when the SPC700 isn't playing music"
 type: feature
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T22:10:09-03:00
 assignee: taro
 author: taro
 ---

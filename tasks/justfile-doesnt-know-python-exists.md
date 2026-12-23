@@ -3,6 +3,8 @@ name: "The justfile doesn't know Python exists"
 description: "The justfile only calls executables from the PATH; the .py files that get executed become real executables, and a grep test makes sure ABL's side doesn't name tools/"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T23:25:03-03:00
 assignee: taro
 author: taro
 ---

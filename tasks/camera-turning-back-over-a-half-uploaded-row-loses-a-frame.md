@@ -3,6 +3,8 @@ name: "The camera turning back over a half-uploaded row loses a frame"
 description: "On a painted map, if the camera turns around while a row of the painting is being uploaded ahead, it uploads it whole in that tick and a frame is lost"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:42:09-03:00
+created: 2026-10-11T16:18:13-03:00
 author: calandria
 ---
 

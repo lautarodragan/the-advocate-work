@@ -3,6 +3,8 @@ name: "An actor with no parameter curves boots at 0 HP"
 description: "The test game's Hero, whose database entry has no parameter curves, starts the game at 0 HP where his maximum is 1: `FullHeal` gives him 1, and the battle rules say 1, but the reset leaves 0, and a ChangeHP that is not lethal leaves him at 0 instead of RM2k's 1"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-30T08:23:53-03:00
 agents: [tijereta, Mulita]
 author: tijereta
 assignee: taro

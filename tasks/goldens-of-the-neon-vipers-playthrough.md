@@ -3,6 +3,8 @@ name: "The goldens of the Neon Vipers playthrough"
 description: "The shots of the vipers playthrough have no golden: a part of playthrough-pending-goldens, which is where they are done"
 type: test
 status: done
+status-changed: 2026-10-20T11:49:07-03:00
+created: 2026-09-25T12:49:27-03:00
 author: hornero
 links:
   duplicates: [playthrough-pending-goldens]

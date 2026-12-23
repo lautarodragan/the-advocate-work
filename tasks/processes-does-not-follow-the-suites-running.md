@@ -3,6 +3,8 @@ name: "PROCESSES does not follow the suites already running"
 description: "ABL's `just tests` and the ports' `just boot` start 8 pytest workers whatever else runs; with two suites at once, 4 each ended sooner and spent 40% less CPU than 8 each"
 type: test
 status: draft
+status-changed: 2026-12-06T00:17:52-03:00
+created: 2026-12-06T00:17:52-03:00
 author: huron
 links:
   found-in: [how-much-of-a-test-is-the-emulator-drawing]

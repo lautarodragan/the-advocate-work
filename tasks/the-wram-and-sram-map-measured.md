@@ -3,6 +3,8 @@ name: "The WRAM and SRAM map, measured"
 description: "How much of the 128 KB of WRAM and the 8 KB of SRAM is really used, by what, in release and in the whole game; and what it costs that the linker places everything instead of the hand-made map of bank $7E"
 type: research
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-14T12:15:55-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

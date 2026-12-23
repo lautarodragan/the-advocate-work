@@ -3,6 +3,8 @@ name: "Each map's theme"
 description: "On entering a map, the theme it carries in its properties plays"
 type: feature
 status: done
+status-changed: 2026-09-22T04:17:19Z
+created: 2026-09-21T16:20:14Z
 author: taro
 ---
 

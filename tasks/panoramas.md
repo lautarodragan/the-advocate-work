@@ -3,6 +3,8 @@ name: "The panoramas"
 description: "RM2k's parallax backgrounds on the SNES: the study, the prototype on the bridge, and every map with the path the converter picks on its own"
 type: research
 status: done
+status-changed: 2026-10-05T13:52:23-03:00
+created: 2026-10-05T01:20:37-03:00
 agents: [Cardón]
 assignee: taro
 author: taro

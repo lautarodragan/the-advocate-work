@@ -3,6 +3,8 @@ name: "`window_ids` is called by nobody"
 description: "rm2k-snes-events' `windows::window_ids` says the converter asks it to size the window slots, but nothing calls it: the converter counts them in `scan::window_slots`"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-14T17:12:43-03:00
 author: calandria
 agents: [Calandria, Carpintero]
 assignee: taro

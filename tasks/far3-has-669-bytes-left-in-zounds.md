@@ -3,6 +3,8 @@ name: "FAR3 has 669 bytes left in Zounds"
 description: "After the screens and the reset's init left bank 0 for FAR3, Zounds' release has 669 B of $C1 left; the next cold code that moves out of bank 0 needs another bank"
 type: feature
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-17T10:40:32-03:00
 author: carpintero
 agents: [Carpintero, cardon]
 links:

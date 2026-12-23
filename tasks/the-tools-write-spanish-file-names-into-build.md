@@ -3,6 +3,8 @@ name: "The tools write Spanish file names into a port's build/"
 description: "memory.cfg, music.json, effects.json, crudos/, patches/uses.json and stamp.txt come out of the already-English projects with Spanish names, and the ports' harness opens them by name"
 type: refactor
 status: done
+status-changed: 2026-10-16T17:50:14-03:00
+created: 2026-10-12T00:37:19-03:00
 author: huron
 ---
 

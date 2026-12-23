@@ -3,6 +3,8 @@ name: "The test game's CI job went red once"
 description: "on the ci branch, run 39199346132, the test game's suite failed and the same tree passed on the next run; which test is unknown"
 type: bug
 status: cancelled
+status-changed: 2026-11-28T03:11:56-03:00
+created: 2026-10-19T01:55:44-03:00
 author: mulita
 agents: [cardon]
 links:

@@ -3,6 +3,8 @@ name: "The music weighs 789 KB"
 description: "The stream was raw DSP writes; the per-note format (done) brought it down to 29% without changing a single write, the jumps (done) a further 23.5%, and 3 and 4 remain"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-25T21:17:56-03:00
 assignee: taro
 author: hornero
 ---

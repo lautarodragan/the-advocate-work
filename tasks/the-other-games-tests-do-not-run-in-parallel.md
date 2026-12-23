@@ -3,6 +3,8 @@ name: "The other games' tests do not run in parallel"
 description: "`just boot -n 8` in the ports builds the same game from several workers at once and they step on each other"
 type: test
 status: done
+status-changed: 2026-11-21T18:56:36-03:00
+created: 2026-10-18T04:55:41-03:00
 author: chaja
 ---
 

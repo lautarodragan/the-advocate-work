@@ -4,6 +4,8 @@ description: "openpt() in snes/fxpak/tests/pty.rs names each fake FX Pak with pt
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-24T04:38:44-03:00
 agents: [cardon, Carpintero]
 author: carpintero
 assignee: taro

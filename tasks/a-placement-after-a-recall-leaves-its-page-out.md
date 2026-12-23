@@ -3,6 +3,8 @@ name: "A ChangeEventLocation after a RecallToLocation leaves its page out"
 description: "The compiler does not know the map after a recall, and gave the whole page up. The Longing Ribbon's coffee dream, map 106, has its only exit in one, and nobody leaves it"
 type: bug
 status: testing
+status-changed: 2026-12-23T03:35:20-03:00
+created: 2026-12-23T01:58:06-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

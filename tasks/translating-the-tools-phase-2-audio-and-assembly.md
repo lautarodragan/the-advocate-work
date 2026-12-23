@@ -3,6 +3,8 @@ name: "Translating the tools, phase 2: audio and assembly"
 description: "The code names of tools/audio and tools/ensamblado into English, and the recipes of tools/justfile"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T08:42:04-03:00
 assignee: taro
 author: hornero
 ---

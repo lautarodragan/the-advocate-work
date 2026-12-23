@@ -3,6 +3,8 @@ name: "Doom's Day 2 starts without its opening"
 description: "Map 1's automatic page —the warning, Will's introduction, the question about the player's name— is left out whole for its one EnterHeroName: the game starts with the hero standing in the room"
 type: bug
 status: testing
+status-changed: 2026-12-18T13:57:23-03:00
+created: 2026-12-18T09:56:04-03:00
 author: calandria
 agents: [Calandria]
 game: dooms2

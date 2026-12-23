@@ -3,6 +3,8 @@ name: "A 2003 game's menu leaves out Status, Row, Order and Wait"
 description: "RPG Maker 2003's System.menu_commands can ask for Status, Row, Order and Wait; the console's menu follows the list since 2026-12-15 but has none of the four, so it leaves them out: Zounds asks for Status and Wait"
 type: feature
 status: draft
+status-changed: 2026-12-15T19:07:52-03:00
+created: 2026-12-15T19:07:52-03:00
 author: mulita
 agents: [Mulita]
 game: [zounds]

@@ -3,6 +3,8 @@ name: "Zounds' map 96 keeps its ceiling above for its statue"
 description: "On Zounds' map 96 the sign's message still blacks out the cave's ceiling on its lines: the analysis of where characters can be does not follow variables, and the statue the hero pushes walks through walls when its own coordinates, copied into two variables, say so"
 type: feature
 status: todo
+status-changed: 2026-11-24T05:14:16-03:00
+created: 2026-11-02T02:33:08-03:00
 author: aguara
 agents: [cardon]
 links:

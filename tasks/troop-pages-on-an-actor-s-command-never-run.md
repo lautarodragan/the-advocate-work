@@ -4,6 +4,8 @@ description: "RPG Maker 2003 runs a troop page when an actor uses a given battle
 type: feature
 game: alter-aila
 status: draft
+status-changed: 2026-12-15T14:21:26-03:00
+created: 2026-12-15T14:21:26-03:00
 author: calandria
 assignee: taro
 links:

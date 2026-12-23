@@ -3,6 +3,8 @@ name: "Vampires Dawn: the tree tops in Asgar's forest are drawn under the hero"
 description: "On map 91, Asgars Wald, the tops of the trees are drawn under the hero where RM2k draws them over him, as if they had been baked into the layer below"
 type: bug
 status: testing
+status-changed: 2026-12-15T02:26:14-03:00
+created: 2026-12-13T15:31:39-03:00
 author: hornero
 agents: [Hornero, Aguará]
 assignee: taro

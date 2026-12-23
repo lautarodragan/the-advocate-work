@@ -4,6 +4,8 @@ description: "The converter builds each map's Wally request as a `json!` of some
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-24T20:38:09-03:00
 assignee: taro
 agents: [aguara]
 author: calandria

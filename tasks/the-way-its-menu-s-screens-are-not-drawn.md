@@ -3,6 +3,8 @@ name: "The Way: its menu's screens are not drawn"
 description: "The sword notches, auras and stats screens the main menu opens stack two big pictures under numbers 8 and 9, carry 19 to 22 palettes of small ones, and name 131 picture files the game does not have: none of it is drawn on any map, whatever the main menu becomes"
 type: bug
 status: todo
+status-changed: 2026-12-11T10:51:57-03:00
+created: 2026-12-11T10:20:24-03:00
 author: huron
 assignee: hornero
 agents: [Hurón, Chajá]

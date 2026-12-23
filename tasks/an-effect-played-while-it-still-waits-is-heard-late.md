@@ -3,6 +3,8 @@ name: "An effect played while it still waits for its upload is heard late"
 description: "Since a teleport's sound effects go up after the fade, one played before its turn goes up in the tick that plays it: the picture freezes while it does, and with the .msu it was heard some thirteen frames after the ROM started it"
 type: bug
 status: wishlist
+status-changed: 2026-12-14T23:34:26-03:00
+created: 2026-11-22T07:08:30-03:00
 assignee: hornero
 agents: [cardon]
 author: chaja

@@ -3,6 +3,8 @@ name: "The Elixir in battle"
 description: "Use in battle an item that only works on a fallen ally"
 type: feature
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-22T03:22:24Z
 assignee: taro
 author: hornero
 ---

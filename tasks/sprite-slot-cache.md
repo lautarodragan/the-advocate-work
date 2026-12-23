@@ -3,6 +3,8 @@ name: "The sprite slot cache"
 description: "Each event asks for a VRAM slot when it comes on screen and releases it when it leaves, instead of having a fixed one for the whole map; with helpers to reduce the peak, and ABL's farm (127) as the first case"
 type: feature
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-03T03:03:57-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "A song faded out before a battle does not come back after it"
 description: "RM2k keeps the name of a song a FadeOutBGM cut, and the way back from a battle plays it again from the start; the ROM notes silence and the map stays silent, and so does the inn"
 type: bug
 status: testing
+status-changed: 2026-12-19T14:28:53-03:00
+created: 2026-12-17T15:43:03-03:00
 author: calandria
 game: test-game
 assignee: taro

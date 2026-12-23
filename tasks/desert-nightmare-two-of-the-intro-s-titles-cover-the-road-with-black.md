@@ -4,6 +4,8 @@ description: "On map 9, \"Nova Productions\" and \"a game by\" show over a black
 type: bug
 game: desert-nightmare
 status: done
+status-changed: 2026-12-22T22:31:37-03:00
+created: 2026-12-18T22:00:35-03:00
 assignee: taro
 author: taro
 agents: [Hornero, Calandria]

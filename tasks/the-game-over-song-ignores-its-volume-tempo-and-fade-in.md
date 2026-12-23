@@ -3,6 +3,8 @@ name: "The Game Over's song ignores its volume, tempo and fade-in"
 description: "The database gives the Game Over's song a volume, a tempo and a fade-in like any other, and the screen plays it at 100, 100 and none: LISA's is at volume 70, tempo 150 and 3 s of fade-in, Ib's at 1 s of fade-in"
 type: bug
 status: draft
+status-changed: 2026-12-17T00:02:07-03:00
+created: 2026-12-17T00:02:07-03:00
 author: tijereta
 agents: [Tijereta]
 links:

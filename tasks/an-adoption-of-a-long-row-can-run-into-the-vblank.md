@@ -3,6 +3,8 @@ name: "An adoption can run into the vblank and lose two frames"
 description: "The text layer checks the line once before resolving, choosing and adopting a row; on the items' and skills' lists that run sometimes ends past the vblank's start, the screen's loop misses the pad's read and that frame and the next typeset nothing"
 type: bug
 status: cancelled
+status-changed: 2026-12-14T18:18:19-03:00
+created: 2026-11-29T07:12:13-03:00
 assignee: hornero
 agents: [mulita]
 author: mulita

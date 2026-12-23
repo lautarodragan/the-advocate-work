@@ -3,6 +3,8 @@ name: "Translate the tasks repo into English"
 description: "the-advocate-work goes entirely into English, like the book, its commits included: first the README, tasks.nu, AGENTS.md and .claude/; then the tasks that aren't done; then the done ones"
 type: docs
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-11T16:24:27-03:00
 agents: [Hornero, Chajá, Carpintero, Aguará, Cardón, Hurón, Mulita, Calandria, Tijereta]
 assignee: taro
 author: taro

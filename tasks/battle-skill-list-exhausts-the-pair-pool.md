@@ -3,6 +3,8 @@ name: "The battle's skill list exhausts the pair pool"
 description: "With a full page of skills, the battle's text layer runs out of tile pairs: one row comes out halfway and the first row of the commands does not come out, already with letter_spacing at 0"
 type: bug
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-03T18:24:24-03:00
 assignee: taro
 author: hornero
 ---

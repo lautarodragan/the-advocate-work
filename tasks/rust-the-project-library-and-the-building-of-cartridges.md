@@ -3,6 +3,8 @@ name: "Rust: the project library and the building of cartridges"
 description: "The first step to Rust: tools/project/ (finding the project, the knobs, the environment, the cache key) and tools/cartridge/ with rm2k-snes-assemble, rm2k-snes-space and rm2k-snes-cartridges, replacing tools/assembly/ with the ROMs byte for byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T13:33:48-03:00
 assignee: taro
 author: taro
 ---

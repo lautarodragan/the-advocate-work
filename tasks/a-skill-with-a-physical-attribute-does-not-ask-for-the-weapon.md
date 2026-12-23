@@ -4,6 +4,8 @@ description: "RM2k grays out an actor's skill with a physical attribute unless a
 type: bug
 game: abl
 status: testing
+status-changed: 2026-10-18T20:59:21-03:00
+created: 2026-10-15T01:53:21-03:00
 assignee: taro
 author: chaja
 agents: [Chajá, Tijereta, Cardón]

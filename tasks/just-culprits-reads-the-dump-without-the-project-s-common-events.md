@@ -4,6 +4,8 @@ description: "The ports' `just culprits` passes the game's data/ to `rm2k-snes-e
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-25T02:49:02-03:00
 assignee: taro
 agents: [calandria]
 author: calandria

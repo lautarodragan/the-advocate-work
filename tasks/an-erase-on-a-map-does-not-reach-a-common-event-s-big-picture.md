@@ -3,6 +3,8 @@ name: "An ErasePicture on a map does not reach a common event's big picture"
 description: "A map's page that erases a number only a common event shows as a big picture compiles to nothing, since the page only knows its own map's big pictures; in RM2k the number is the whole game's. Read in the code; no game was seen to need it"
 type: bug
 status: draft
+status-changed: 2026-12-18T11:43:17-03:00
+created: 2026-12-18T11:43:17-03:00
 author: tijereta
 agents: [Tijereta]
 game: advocate

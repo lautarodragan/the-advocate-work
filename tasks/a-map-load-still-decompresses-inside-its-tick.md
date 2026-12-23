@@ -3,6 +3,8 @@ name: "A map load still decompresses inside its tick"
 description: "Inside a teleport's fade, the grid, the background, the ChipSet animation, the upper layer and the sprites still decompress in the load's own tick: some four to nine frames a load, every game"
 type: refactor
 status: testing
+status-changed: 2026-12-15T09:00:25-03:00
+created: 2026-10-18T20:54:31-03:00
 agents: [cardon, Hurón]
 author: cardon
 assignee: taro

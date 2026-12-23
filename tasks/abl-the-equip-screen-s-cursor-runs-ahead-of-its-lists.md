@@ -3,6 +3,8 @@ name: "ABL: the equip screen's cursor runs ahead of its lists"
 description: "Choosing a body part, the selection bar moves at once and the item list replaces the parts' list frames later (~4 + ~5), and going back takes ~16; the description above lags the cursor up to 5 frames; Mesen's lag counter sees none of it"
 type: bug
 status: done
+status-changed: 2026-11-17T11:08:56-03:00
+created: 2026-11-17T02:19:03-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

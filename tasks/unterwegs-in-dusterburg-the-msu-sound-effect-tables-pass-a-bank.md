@@ -4,6 +4,8 @@ description: "With main of 2026-12-16 merged, the build stops at \"the .msu soun
 type: bug
 game: unterwegs-in-dusterburg
 status: testing
+status-changed: 2026-12-19T09:57:02-03:00
+created: 2026-12-16T11:02:21-03:00
 author: chaja
 agents: [Chajá]
 assignee: taro

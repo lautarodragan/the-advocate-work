@@ -3,6 +3,8 @@ name: "Zounds: a debug door to the first dungeon"
 description: "One more door in Zounds' debug map, to the start of the first dungeon —the cave inside the crack—, with the switches, variables, items and party the game has there"
 type: tooling
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-11-01T18:16:20-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

@@ -4,6 +4,8 @@ description: "Choosing a switch skill on the map turns its switch on, as RM2k do
 type: feature
 game: abl
 status: testing
+status-changed: 2026-10-12T20:09:35-03:00
+created: 2026-10-12T18:22:42-03:00
 assignee: taro
 author: hornero
 agents: [Mulita, Cardón]

@@ -3,6 +3,8 @@ name: "Race 3: what is seen and heard"
 description: "The race's controls card as a message, and the sound effects inside forced routes"
 type: feature
 status: done
+status-changed: 2026-09-27T15:32:11-03:00
+created: 2026-09-27T03:04:48-03:00
 assignee: taro
 author: hornero
 ---

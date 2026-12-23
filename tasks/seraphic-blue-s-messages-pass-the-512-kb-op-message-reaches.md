@@ -4,6 +4,8 @@ description: "The game's text block passes the 524,288 bytes a 16-bit operand co
 type: bug
 game: seraphic-blue
 status: draft
+status-changed: 2026-12-15T17:03:08-03:00
+created: 2026-12-15T17:03:08-03:00
 author: aguara
 assignee: taro
 links:

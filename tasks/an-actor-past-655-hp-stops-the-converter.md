@@ -4,6 +4,8 @@ description: "The ROM's healing multiplies a rate by the maximum HP in sixteen b
 type: feature
 game: alter-aila
 status: todo
+status-changed: 2026-12-15T15:48:39-03:00
+created: 2026-12-15T14:41:01-03:00
 author: calandria
 links:
   found-in: [alter-aila-what-it-takes-to-port]

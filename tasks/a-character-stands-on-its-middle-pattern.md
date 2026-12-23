@@ -3,6 +3,8 @@ name: "A character stands on its middle pattern"
 description: "RM2k draws an event on its page's pattern only with a fixed graphic or spinning; any other stands on the middle one, and the ROM draws the page's pattern: a step where RM2k shows feet together"
 type: bug
 status: done
+status-changed: 2026-12-01T16:58:36-03:00
+created: 2026-11-18T12:34:19-03:00
 assignee: taro
 agents: [cardon, tijereta]
 author: cardon

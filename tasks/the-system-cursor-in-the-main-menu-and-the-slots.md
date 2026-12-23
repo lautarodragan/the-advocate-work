@@ -3,6 +3,8 @@ name: "The System's cursor in the main menu and the save slots"
 description: "The main menu's command list and the Save/Load screen mark the selection with a two-cell mark of their own instead of the System's cursor, the rectangle the items, equipment, shop, targets and choices already use"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-16T01:52:33-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

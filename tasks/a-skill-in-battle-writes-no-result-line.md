@@ -4,6 +4,8 @@ description: "A skill —or a special item that casts one— shows only its usin
 type: bug
 game: abl
 status: testing
+status-changed: 2026-10-20T16:38:34-03:00
+created: 2026-10-19T01:54:50-03:00
 assignee: taro
 author: tijereta
 agents: [Tijereta, Cardón]

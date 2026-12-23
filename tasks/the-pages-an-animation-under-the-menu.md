@@ -4,6 +4,8 @@ description: "ABL's animation-drawing becomes a test game situation: a battle an
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-30T14:54:14-03:00
 assignee: taro
 agents: [tijereta]
 author: hornero

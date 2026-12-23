@@ -3,6 +3,8 @@ name: "A map of the ROM's data by field"
 description: "From an offset in the ROM to which field of what it is —the trigger of page 2 of event 12 of map 8—, written by the table writers in the same pass: so a red test or a pointer read from RAM says which piece of data it is. A wish, kept so it is not forgotten"
 type: feature
 status: wishlist
+status-changed: 2026-12-06T00:30:33-03:00
+created: 2026-12-06T00:30:33-03:00
 author: taro
 agents: [Hornero]
 links:

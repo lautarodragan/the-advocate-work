@@ -3,6 +3,8 @@ name: "An enemy with 32-bit numbers breaks the assembler"
 description: "Zounds' debug troop has 99,999 HP and gives 9,999,999 experience: the converter refuses the experience with a message but writes the HP into a .word and ca65 fails with a range error on mapdata.inc"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-15T15:10:02-03:00
 author: aguara
 assignee: taro
 agents: [Tijereta]

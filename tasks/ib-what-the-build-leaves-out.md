@@ -3,6 +3,8 @@ name: "Ib: what the build leaves out, and whether it matters"
 description: "Every page, command, picture, sound and map the converter gives up in Ib, each one looked at beside the original and sorted by whether it keeps the player from going on"
 type: research
 status: testing
+status-changed: 2026-12-23T01:18:23-03:00
+created: 2026-12-22T23:34:04-03:00
 author: taro
 assignee: taro
 agents: [Hurón]

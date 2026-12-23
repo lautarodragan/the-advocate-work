@@ -3,6 +3,8 @@ name: "ABL: the chase on the lower path"
 description: "Compare the guard of map 105 against the original with Talan walking, along the lower path too, and make the ROM test check the page that the parallel event 6 picks"
 type: bug
 status: done
+status-changed: 2026-11-15T17:18:16-03:00
+created: 2026-11-15T14:22:43-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

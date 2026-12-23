@@ -3,6 +3,8 @@ name: "Zounds: four maps have more events than the console's 120"
 description: "Maps 47 (284 events), 51 (214), 57 (131) and 178 (327) lose 155, 88, 8 and 206 pages that run; they are grids of identical info/coin/rock events the twin folding does not catch because each carries its own commands"
 type: bug
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-15T15:10:02-03:00
 assignee: taro
 author: aguara
 agents: [Carpintero]

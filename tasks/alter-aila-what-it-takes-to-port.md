@@ -4,6 +4,8 @@ description: "taro left Alter Aila (RPG Maker 2003, English) to see what porting
 type: research
 game: alter-aila
 status: testing
+status-changed: 2026-12-15T15:47:53-03:00
+created: 2026-12-15T13:29:35-03:00
 author: hornero
 agents: [Hornero, Calandria]
 assignee: taro

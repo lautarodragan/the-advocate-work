@@ -3,6 +3,8 @@ name: "Lashe City's transitions lag"
 description: "Going from one sector of Lashe City to another, or into and out of a house, costs many frames of lag; measure where they go —the audio package, the map's tiles, events, graphics— before choosing what to fix"
 type: bug
 status: done
+status-changed: 2026-11-24T14:05:24-03:00
+created: 2026-11-22T12:04:51-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Chajá, Cardón]

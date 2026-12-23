@@ -3,6 +3,8 @@ name: "Race 2: at 60 frames"
 description: "The race's three laps (49, 52, 54) without dropping frames while driving: profile where the time goes and measure the limit of each path"
 type: refactor
 status: done
+status-changed: 2026-09-27T15:32:11-03:00
+created: 2026-09-27T04:50:17-03:00
 assignee: taro
 author: hornero
 ---

@@ -3,6 +3,8 @@ name: "Unknown message escapes are dropped, with a warning"
 description: "A box with an escape the console cannot show leaves its whole page out today; it should drop the escape, compile the box, and say so in degradations.json, so the game can be played without solving each escape first"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-15T20:49:02-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

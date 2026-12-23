@@ -3,6 +3,8 @@ name: "A paid inn shows no gold window, and \"Yes\" can be picked without the go
 description: "ShowInn with a price: the greeting comes without the gold window, and Yes is not greyed out when the party cannot pay"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-19T10:14:09-03:00
 assignee: taro
 author: tijereta
 agents: [Tijereta, Hurón]

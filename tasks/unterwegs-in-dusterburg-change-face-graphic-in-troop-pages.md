@@ -4,6 +4,8 @@ description: "1,348 ChangeFaceGraphic in the game's troop pages, the battle's ta
 type: feature
 game: unterwegs-in-dusterburg
 status: testing
+status-changed: 2026-12-18T21:41:00-03:00
+created: 2026-12-16T10:14:19-03:00
 assignee: taro
 author: chaja
 agents: [Chajá, Calandria]

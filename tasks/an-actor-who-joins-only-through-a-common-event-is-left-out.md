@@ -3,6 +3,8 @@ name: "An actor who joins only through a common event is left out"
 description: "The converter sweeps the maps' pages for ChangePartyMembers to know who can be in the party and who can lead, and not the common events': an actor only a common event adds has no name in the battle's band and walks undrawn when it leads"
 type: bug
 status: testing
+status-changed: 2026-12-10T03:25:26-03:00
+created: 2026-11-29T22:04:59-03:00
 assignee: taro
 agents: [chaja, Chajá]
 author: chaja

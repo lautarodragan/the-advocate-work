@@ -3,6 +3,8 @@ name: "Zounds: EasyRPG crashes on map 189"
 description: "taro sees EasyRPG crash on map 189 every time; EasyRPG Player 0.8.1.1 in here, with the same game, does not"
 type: bug
 status: done
+status-changed: 2026-11-02T18:45:42-03:00
+created: 2026-10-17T22:41:42-03:00
 author: taro
 ---
 

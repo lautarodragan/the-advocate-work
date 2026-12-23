@@ -3,6 +3,8 @@ name: "El Dorado: the timer's box is painted on the map"
 description: "Every map of El Dorado is 20x15, RM2k's screen, with no scroll; the box the timer sits in is painted on the map's top-left corner, so on the console's 256x224, where the camera follows the hero, the box slides away from the timer"
 type: bug
 status: todo
+status-changed: 2026-12-12T13:00:35-03:00
+created: 2026-12-12T12:42:14-03:00
 author: hornero
 assignee: hornero
 links:

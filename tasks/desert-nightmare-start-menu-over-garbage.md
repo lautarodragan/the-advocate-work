@@ -3,6 +3,8 @@ name: "Desert Nightmare: the start menu over garbage"
 description: "Map 1's menu ('With Intro / No Intro / Quit') shows its three pictures over a repeated 8x8 pattern instead of the Introauswahl panorama; not EraseScreen"
 type: bug
 status: done
+status-changed: 2026-11-20T19:42:56-03:00
+created: 2026-10-11T22:03:32-03:00
 author: calandria
 agents: [Calandria, Aguará]
 links:

@@ -3,6 +3,8 @@ name: "Vampires Dawn: decorations that do not fit painted stay objects"
 description: "With decorative_events on, 43 maps keep some decorations as objects because painted they cost the map more merged colours than GROUND_LOST_MAX: the houses' shadows of map 57 among them, still opaque over the hero"
 type: bug
 status: draft
+status-changed: 2026-12-04T06:45:25-03:00
+created: 2026-12-04T06:45:25-03:00
 author: cardon
 links:
   found-in: [vampires-dawn-tops-of-towers-trees-and-graves-are-not-drawn]

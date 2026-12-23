@@ -3,6 +3,8 @@ name: "just culprits counts out a page of The Frozen World that the cartridge ha
 description: "Map 1 event 25 page 1 is \"stopped at the page as a whole\" with 202 culprits that are elses and ends: the report pastes the bodies of the common events it calls, which go past 64 KB, where the cartridge calls them. The page is in the cartridge and runs"
 type: bug
 status: todo
+status-changed: 2026-12-18T12:42:08-03:00
+created: 2026-12-18T11:00:53-03:00
 author: cardon
 agents: [Cardón]
 game: frozen-world

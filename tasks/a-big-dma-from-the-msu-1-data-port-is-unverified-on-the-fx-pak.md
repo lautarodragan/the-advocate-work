@@ -3,6 +3,8 @@ name: "A big DMA from the MSU-1's data port is unverified on the FX Pak"
 description: "The battle backdrops already DMA 32 KB from $2001 in one go, and raw maps from the .msu would DMA up to 64 KB: nobody checked that the FX Pak refills its 16 KB buffer from the SD card as fast as a DMA drains it"
 type: research
 status: done
+status-changed: 2026-11-23T03:35:49-03:00
+created: 2026-11-22T16:35:26-03:00
 author: chaja
 assignee: taro
 agents: [Chajá, Hornero, Aguará, Hurón]

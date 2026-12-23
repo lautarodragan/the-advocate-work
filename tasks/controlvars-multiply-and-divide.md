@@ -4,6 +4,8 @@ description: "The compiler does set, add and subtract; multiply, divide and modu
 type: feature
 game: book-of-three
 status: testing
+status-changed: 2026-10-14T22:44:50-03:00
+created: 2026-10-14T20:30:28-03:00
 assignee: taro
 author: calandria
 agents: [Tijereta, Mulita]

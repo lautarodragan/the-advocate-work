@@ -3,6 +3,8 @@ name: "Everything in English: the ports"
 description: "The ports repo goes in English like the other three: directories, files, recipes, identifiers, comments, docs and commits; the history stays"
 type: chore
 status: done
+status-changed: 2026-10-13T10:16:54-03:00
+created: 2026-10-12T20:01:03-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

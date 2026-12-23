@@ -4,6 +4,8 @@ description: "A cartridge built with `--no-title` loads the saved game in slot 0
 type: test
 game: test-game
 status: draft
+status-changed: 2026-11-29T22:01:38-03:00
+created: 2026-11-29T22:01:38-03:00
 assignee: hornero
 agents: [calandria]
 author: calandria

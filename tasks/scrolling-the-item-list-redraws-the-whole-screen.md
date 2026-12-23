@@ -3,6 +3,8 @@ name: "Scrolling the item list redraws the whole screen"
 description: "Going down the item list the screen goes black for a frame and the window borders get redrawn too, not just the text"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T22:25:32-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "A debug screen cartridge moves with the build's id"
 description: "With the debug screen on, the id's letters go into the screen's block in the .msu, so two commits' builds differ past the id —the .msu shifts and the ROM's addresses into it change— and `advocate compare` cannot show a mechanical change harmless on them; every port has it on"
 type: tooling
 status: done
+status-changed: 2026-12-12T12:41:19-03:00
+created: 2026-12-11T16:38:20-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, Hurón]

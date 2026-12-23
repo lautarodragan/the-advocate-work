@@ -3,6 +3,8 @@ name: "The name box and items screen test is flaky in bsnes"
 description: "test_screen_letters.py::test_a_name_in_a_box_and_the_items_screen[bsnes] went red in two full test-game runs on 2026-12-16 —the screen after differed from the one before— and passes alone; bsnes starts WRAM with garbage, so it may be the ROM reading memory it never set"
 type: bug
 status: cancelled
+status-changed: 2026-12-16T11:20:07-03:00
+created: 2026-12-16T10:06:47-03:00
 author: hornero
 agents: [Hornero]
 game: test-game

@@ -3,6 +3,8 @@ name: "A vblank past line 261 leaves the box in the banner's colours"
 description: "With every vblank's work ending past line 261, the box that shares the screen with a band stays wrong for good after the banner goes; test_storm.py asks up to 260 and passes there by a few cycles"
 type: bug
 status: todo
+status-changed: 2026-12-22T05:45:51-03:00
+created: 2026-12-21T22:22:54-03:00
 author: cardon
 game: test-game
 assignee: hornero

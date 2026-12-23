@@ -3,6 +3,8 @@ name: "Zounds: the ship's transparent messages come out broken"
 description: "On the ship (map 21), the boss's speech about Unamë's donation is shown in transparent boxes in the middle of the screen, and the text comes out torn in bands over the map; the choice after it too"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-20T19:25:59-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

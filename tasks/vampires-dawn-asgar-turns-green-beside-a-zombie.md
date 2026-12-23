@@ -4,6 +4,8 @@ description: "On Inneres Schloß (map 50) Asgar and the zombie EV0023 share spri
 type: feature
 game: vampires-dawn
 status: done
+status-changed: 2026-12-10T22:53:31-03:00
+created: 2026-12-08T19:32:23-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

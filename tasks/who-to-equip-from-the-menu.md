@@ -3,6 +3,8 @@ name: "Who to equip, from the menu"
 description: "Choose who to equip on the main menu, like Scene_Menu, and not on the actor choice screen with the left half empty"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T19:49:39-03:00
 assignee: taro
 author: hornero
 ---

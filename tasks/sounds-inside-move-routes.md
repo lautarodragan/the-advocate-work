@@ -3,6 +3,8 @@ name: "The sounds inside move routes"
 description: "The converter drops the sound effects a forced move route asks for between steps"
 type: feature
 status: done
+status-changed: 2026-09-27T03:42:19-03:00
+created: 2026-09-26T20:11:33-03:00
 author: hornero
 ---
 

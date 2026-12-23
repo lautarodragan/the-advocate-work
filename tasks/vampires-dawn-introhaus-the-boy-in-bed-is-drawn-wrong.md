@@ -4,6 +4,8 @@ description: "On map 27, Introhaus, an 8x8 tile covers the lower left quarter of
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-05T22:11:46-03:00
+created: 2026-12-04T20:23:39-03:00
 assignee: taro
 agents: [Cardón]
 author: taro

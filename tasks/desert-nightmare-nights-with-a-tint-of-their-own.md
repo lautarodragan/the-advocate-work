@@ -3,6 +3,8 @@ name: "Desert Nightmare: nights with a tint of their own"
 description: "The night maps (59, 61, 62, 66…) show as day on the console: their night is two full-map pictures. Patches that make the night an RM2k tint, and a study of how to light it within the console's limits"
 type: feature
 status: testing
+status-changed: 2026-11-19T22:57:08-03:00
+created: 2026-11-19T22:27:11-03:00
 assignee: taro
 author: taro
 agents: [Hurón, Carpintero]

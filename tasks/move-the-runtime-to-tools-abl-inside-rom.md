@@ -3,6 +3,8 @@ name: "The move: the runtime to tools/, ABL inside rom/"
 description: "rom/src becomes tools/runtime; data/, patches/, tests/, pytest.ini and ABL's justfile move inside rom/, with the ROMs byte for byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T02:20:01-03:00
 assignee: taro
 author: taro
 ---

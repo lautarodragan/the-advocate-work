@@ -3,6 +3,8 @@ name: "Desert Nightmare: the menu's burning face is lost on a painted map"
 description: "On a painted map the menu's face shows behind the options, but the inventory, keys, notes and maps screens show black where the face should be, with a sliver of it at the right edge"
 type: bug
 status: done
+status-changed: 2026-12-01T16:58:36-03:00
+created: 2026-11-22T01:30:54-03:00
 assignee: taro
 author: huron
 game: desert-nightmare

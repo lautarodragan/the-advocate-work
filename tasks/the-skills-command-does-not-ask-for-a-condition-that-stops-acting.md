@@ -3,6 +3,8 @@ name: "The skills command does not ask for a condition that stops acting"
 description: "The pause menu's Skills refuses only an actor at 0 HP; RM2k's CanAct also refuses one holding a condition whose restriction is 'does nothing', which the party can hold on the map since 2026-11-01"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-02T01:40:09-03:00
 author: chaja
 agents: [cardon, Tijereta]
 assignee: taro

@@ -4,6 +4,8 @@ description: "rm2k-snes-convert's `screens.rs` builds the screens' four requests
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-24T20:38:09-03:00
 assignee: taro
 agents: [carpintero]
 author: calandria

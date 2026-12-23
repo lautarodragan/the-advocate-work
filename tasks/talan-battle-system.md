@@ -3,6 +3,8 @@ name: "Talan's battle system"
 description: "Detect Aura and Absorb Aura run their troop's pages"
 type: feature
 status: done
+status-changed: 2026-09-22T04:17:19Z
+created: 2026-09-21T17:10:35Z
 author: hornero
 ---
 

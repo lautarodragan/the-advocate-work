@@ -3,6 +3,8 @@ name: "Rust: Adeleine"
 description: "tools/port/adeleine.py (which colours are lost and how they are grouped into palettes) as its own crate in tools/snes/, next to Voodoo, with the ROMs byte-for-byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T22:59:15-03:00
 assignee: taro
 author: taro
 ---

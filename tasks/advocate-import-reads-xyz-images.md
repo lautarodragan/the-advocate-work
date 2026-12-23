@@ -3,6 +3,8 @@ name: "advocate import reads XYZ images"
 description: "RPG Maker 2003 keeps its images as .xyz; the tools read PNG and BMP only, and Zounds was converted once by hand with EasyRPG's xyz2png. taro, 2026-12-20, reconsiders: a decoder is small and isolated next to what the tools already are"
 type: feature
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-20T20:28:55-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Chajá]

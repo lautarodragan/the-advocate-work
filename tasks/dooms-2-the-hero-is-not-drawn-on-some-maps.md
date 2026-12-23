@@ -3,6 +3,8 @@ name: "Dooms 2: the hero is not drawn on some maps"
 description: "On some maps the hero's graphic is not drawn, as the adult and as the child; the hero walks and interacts, so only the sprite is missing"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-16T18:35:37-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

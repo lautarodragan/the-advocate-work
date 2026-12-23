@@ -3,6 +3,8 @@ name: "The storm's banner is wrong on one frame in bsnes, now and then"
 description: "test_storm.py's stall 258 on bsnes fails about one run in five with a single banner frame wrong, frame 84; the storm cartridge is byte for byte the same before and after the debug screen's merge, so it predates it"
 type: bug
 status: testing
+status-changed: 2026-12-11T20:33:18-03:00
+created: 2026-12-11T13:14:05-03:00
 author: hornero
 assignee: taro
 agents: [Tijereta]

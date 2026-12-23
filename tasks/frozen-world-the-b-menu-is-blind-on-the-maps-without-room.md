@@ -3,6 +3,8 @@ name: "Frozen World: the B menu is still blind on the maps without room for it"
 description: "On the maps whose sprites have no room for the menu's three pictures besides their own, B opens the menu and nothing is drawn, as before"
 type: bug
 status: done
+status-changed: 2026-11-02T18:33:43-03:00
+created: 2026-10-17T03:06:11-03:00
 assignee: taro
 author: mulita
 agents: [Mulita, Aguará]

@@ -3,6 +3,8 @@ name: "A Blurred Line: Paradise and Emily left out at the Northern Surl Camp"
 description: "Map 246 leaves out the two characters a route dresses, events 5 and 6, because with them the rain's colours are lent: the scene goes on without them"
 type: bug
 status: done
+status-changed: 2026-11-22T01:30:45-03:00
+created: 2026-10-20T17:00:29-03:00
 author: chaja
 agents: [Chajá]
 links:

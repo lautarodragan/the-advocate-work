@@ -4,6 +4,8 @@ description: "ABL's walking, routes, jumps and pictures tests move to the test g
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-07T02:28:54-03:00
+created: 2026-11-29T21:13:55-03:00
 assignee: taro
 agents: [mulita]
 author: hornero

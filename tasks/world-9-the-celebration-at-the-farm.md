@@ -3,6 +3,8 @@ name: "World 9: the celebration at the farm"
 description: "The farm (127) and the grove (128) in release: the celebration fits thanks to the VRAM slot cache, and the end of the demo moves to the night of the celebration"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-10T14:50:31-03:00
 assignee: taro
 author: taro
 ---

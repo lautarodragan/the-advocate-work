@@ -3,6 +3,8 @@ name: "Vampires Dawn: the world goes black under its night clouds"
 description: "Since the big picture under the one shown (Aguará, 2026-11-29), the world's parallel page that fades picture 19, Night1, in from transparency 100 to 60 and out again puts it up as a big picture: the map is replaced by clouds over black about three quarters of the time"
 type: bug
 status: done
+status-changed: 2026-12-07T01:56:08-03:00
+created: 2026-11-29T13:01:41-03:00
 assignee: taro
 agents: [cardon, mulita]
 author: cardon

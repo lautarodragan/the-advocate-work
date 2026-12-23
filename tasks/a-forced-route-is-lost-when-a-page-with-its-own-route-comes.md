@@ -3,6 +3,8 @@ name: "A forced route is lost when a page with a route of its own comes"
 description: "An event walking a forced move route whose active page changes to one that walks by itself drops the forced route halfway and starts the page's; RM2k finishes the forced one first"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-19T05:15:45-03:00
 author: cardon
 assignee: taro
 agents: [Cardón]

@@ -3,6 +3,8 @@ name: "screens keeps its own cgram_word"
 description: "`message_window.rs` in rm2k-snes-screens still writes a colour-memory word by hand, though screens already depends on Voodoo, whose `cgram_word` mapdata now uses"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:35:16-03:00
 author: aguara
 assignee: taro
 agents: [Carpintero]

@@ -4,6 +4,8 @@ description: "`just lint` in the-advocate is red on main: clippy's wrong_self_co
 type: bug
 game: advocate
 status: done
+status-changed: 2026-11-24T02:57:14-03:00
+created: 2026-11-23T15:50:43-03:00
 author: tijereta
 agents: [Tijereta]
 links:

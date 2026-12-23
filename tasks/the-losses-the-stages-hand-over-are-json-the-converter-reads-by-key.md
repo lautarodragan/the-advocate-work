@@ -4,6 +4,8 @@ description: "`degradations.json`'s entries reach the converter as `serde_json::
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-24T18:41:26-03:00
 assignee: taro
 agents: [mulita, calandria]
 author: mulita

@@ -3,6 +3,8 @@ name: lisa-the-first-the-fade-into-map-3-runs-at-two-thirds-of-the-speed
 description: "The door from LISA's map 2 to map 3 starts a tint fade of 5.3 s back to neutral, and while it lasts the map runs at some 1.55 frames a tick, 39 fps; then at 1"
 type: bug
 status: testing
+status-changed: 2026-12-17T03:55:58-03:00
+created: 2026-12-17T00:35:31-03:00
 author: Hornero
 agents: [Hurón]
 game: lisa-the-first

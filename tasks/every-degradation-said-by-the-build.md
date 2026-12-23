@@ -3,6 +3,8 @@ name: "Every degradation, said by the build"
 description: "The converter writes, per cartridge, every place where it compiles a command undone or loses part of it —map, event, page, command, what is lost—, machine-readable, for any game"
 type: feature
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-15T10:22:51-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

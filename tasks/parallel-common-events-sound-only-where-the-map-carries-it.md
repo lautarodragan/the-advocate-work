@@ -3,6 +3,8 @@ name: "A parallel common event's sound effect plays only where the map carries i
 description: "ABL's Raining runs on map 20 with switch 94 on, but its Rain1 every three seconds is silent: a common event's effects are noted in no map's audio package"
 type: bug
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-12T17:20:23-03:00
 assignee: taro
 author: aguara
 agents: [Mulita]

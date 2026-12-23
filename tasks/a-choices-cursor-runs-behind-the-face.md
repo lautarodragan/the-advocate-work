@@ -3,6 +3,8 @@ name: "A choice's cursor runs behind the face"
 description: "When a choice is shown with a face on the left, the selection bar starts at the window's left edge, behind the face; RM2k starts it right of the face and shortens it as much"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-11-02T00:09:24-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

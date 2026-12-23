@@ -4,6 +4,8 @@ description: "ABL's release still carries 107 cases of tests/cases/ as test page
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-07T02:28:54-03:00
+created: 2026-11-30T14:37:13-03:00
 assignee: taro
 agents: [carpintero]
 author: hornero

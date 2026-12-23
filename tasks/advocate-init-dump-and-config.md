@@ -4,6 +4,8 @@ description: "advocate gets the subcommands of a port's path besides build: init
 type: feature
 game: advocate
 status: todo
+status-changed: 2026-11-25T00:31:36-03:00
+created: 2026-11-25T00:31:36-03:00
 author: taro
 links:
   blocked-by: [one-advocate-command]

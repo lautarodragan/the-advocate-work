@@ -4,6 +4,8 @@ description: "After a build whose link fails, going back to the inputs of the la
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-17T00:38:03-03:00
 assignee: taro
 author: mulita
 agents: [Mulita, cardon, tijereta]

@@ -3,6 +3,8 @@ name: "SP in the menu and in the item target picker"
 description: "The main menu's and the item target picker's party boxes show HP and Ex but not SP, so an SP item cannot be aimed; the selection rectangle leaves a pixel of the text out on top; and the debug map needs a full party to try it"
 type: feature
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-11-01T18:05:44-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

@@ -3,6 +3,8 @@ name: "The empty party at the start"
 description: "RM2k starts with nobody in the party and no visible hero; the converter asks for a leader to draw, and Sunset and Desert need party = [1]"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-10T21:07:59-03:00
 assignee: taro
 author: mulita
 agents: [Mulita]

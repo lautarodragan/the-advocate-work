@@ -3,6 +3,8 @@ name: "The other transitions"
 description: "RM2k's screen transitions the console does not do yet —border to center, blinds, stripes, scrolls, divisions, random blocks, wave, zoom—, what each would take, and which games ask for them"
 type: feature
 status: wishlist
+status-changed: 2026-09-20T15:59:10-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 ---
 

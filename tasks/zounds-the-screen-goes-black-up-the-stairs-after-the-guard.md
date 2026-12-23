@@ -3,6 +3,8 @@ name: "Zounds: the screen goes black up the stairs after the guard"
 description: "In the intro, after Uname knocks out a guard, takes his uniform and hides the body, going north up the stairs to the next map leaves the screen black; the music goes on and the menu opens"
 type: bug
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-16T18:15:10-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

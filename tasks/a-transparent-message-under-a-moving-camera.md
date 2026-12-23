@@ -3,6 +3,8 @@ name: "A transparent message under a moving camera keeps the layer above"
 description: "A window without its background carries the map's layer above only with the camera still on the 8-pixel grid; one that opens while the camera moves takes the layer off its lines, and one under which it moves keeps a stale copy"
 type: feature
 status: wishlist
+status-changed: 2026-11-14T16:36:00-03:00
+created: 2026-11-14T16:36:00-03:00
 author: taro
 ---
 

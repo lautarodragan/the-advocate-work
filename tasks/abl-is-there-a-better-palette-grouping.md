@@ -3,6 +3,8 @@ name: "ABL: is there a better palette grouping?"
 description: "A short study: whether Adeleine's grouping of colours into palettes has obvious room left, starting from map 3 where Core's blood comes out brown; if not, ABL keeps targeted fixes"
 type: research
 status: done
+status-changed: 2026-11-20T13:07:03-03:00
+created: 2026-11-16T18:10:50-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

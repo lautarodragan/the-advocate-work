@@ -3,6 +3,8 @@ name: "The on-screen timer is expensive to draw"
 description: "While a timer is shown, `timer_oam` takes ~18 of the frame's 262 lines on every frame for its five 8x8 glyphs, and on a busy map that is what tips a tick over the frame"
 type: refactor
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-17T12:57:24-03:00
 assignee: taro
 author: aguara
 agents: [cardon, Calandria]

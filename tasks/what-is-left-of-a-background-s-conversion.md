@@ -3,6 +3,8 @@ name: "What is left of a background's conversion"
 description: "Inside Wally's `layered`, the time is Voodoo (30%), `Grid::quantize` (19%), drawing the layers (11%) and the panorama's mode 3 (10%); quantize hashes each 8x8 cell, 64 `Option<[u8; 3]>`, with the standard library's SipHash, and is redone for the same layers on every call"
 type: optimization
 status: draft
+status-changed: 2026-12-04T11:04:30-03:00
+created: 2026-12-04T11:04:30-03:00
 author: carpintero
 links:
   found-in: [where-a-cold-build-spends-its-time]

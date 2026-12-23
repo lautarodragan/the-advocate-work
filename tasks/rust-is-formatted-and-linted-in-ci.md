@@ -3,6 +3,8 @@ name: "Rust is formatted and linted in CI"
 description: "cargo fmt was never run on the workspace (it would rewrite 259 of 362 files) and clippy reports 98 warnings; both go into the GitHub workflow as checks, and the build fails on any compiler warning"
 type: tooling
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-19T00:14:49-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

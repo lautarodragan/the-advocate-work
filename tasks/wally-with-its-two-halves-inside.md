@@ -3,6 +3,8 @@ name: "Wally with its two halves inside"
 description: "map-background and map-sprites stop being crates: they become Wally modules, with a test that makes sure the background does not use the sprites nor the other way round; mapdata moves to using Wally's library"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T20:46:53-03:00
 assignee: taro
 author: taro
 ---

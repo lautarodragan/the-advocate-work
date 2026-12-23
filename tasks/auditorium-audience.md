@@ -3,6 +3,8 @@ name: "The Auditorium audience"
 description: "The NPCs that are decoration, baked into a ChipSet of their own"
 type: feature
 status: done
+status-changed: 2026-09-21T13:06:28Z
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 ---
 

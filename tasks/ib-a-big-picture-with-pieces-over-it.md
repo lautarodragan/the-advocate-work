@@ -3,6 +3,8 @@ name: "Ib: a big picture with pieces over it, for Ib's and Garry's menu"
 description: "Ib's and Garry's menu is a screen-wide backdrop with a rose and up to four items over it, each a picture of its own; the console's background layer holds one picture, so cancel is an invisible pause. Measured: it fits whole, if the pieces can go up in the backdrop's own layer"
 type: feature
 status: testing
+status-changed: 2026-12-18T12:48:54-03:00
+created: 2026-12-18T01:04:50-03:00
 author: cardon
 agents: [Cardón, Tijereta]
 assignee: taro

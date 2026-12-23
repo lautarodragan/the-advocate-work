@@ -3,6 +3,8 @@ name: "ABL: the slot screen has no room for the last leaders' names"
 description: "With every map of ABL, the leaders' names the slot screen composes ask for 48 tiles and the menu's bank leaves 44: rm2k-snes-screens stops the cartridge"
 type: bug
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-14T01:25:08-03:00
 assignee: taro
 author: cardon
 agents: [Chajá]

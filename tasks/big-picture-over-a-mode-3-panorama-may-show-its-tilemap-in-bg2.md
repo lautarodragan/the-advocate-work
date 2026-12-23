@@ -3,6 +3,8 @@ name: "A big picture over a mode-3 panorama may show its own tilemap in BG2"
 description: "In the 'panorama' VRAM layout BG2's base is $4000, where a big picture puts its tilemap; the emptied layer above points at BG2's tile 0, which would be that tilemap. Suspected by reading, not reproduced"
 type: bug
 status: cancelled
+status-changed: 2026-12-04T22:29:46-03:00
+created: 2026-10-12T14:26:33-03:00
 author: huron
 links:
   relates: [book-of-three-the-map-item-shows-nothing]

@@ -3,6 +3,8 @@ name: "ChangeExp and ChangeLevel"
 description: "The compiler has neither ChangeExp nor ChangeLevel, and a page with a command that doesn't compile drops entirely: the debug map's doors can't give experience"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-04T20:31:41-03:00
 agents: [Hurón, Carpintero]
 assignee: taro
 author: huron

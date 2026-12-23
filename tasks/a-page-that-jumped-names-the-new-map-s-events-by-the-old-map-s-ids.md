@@ -3,6 +3,8 @@ name: "A page that jumped to another map names that map's events by the old map'
 description: "After a Teleport to another map, a page that goes on there and names an event —MoveEvent, ControlVars of a character, ChangeEventLocation, FlashSprite— reaches the event that has that id's index on the map the page came from, not the event with that id on the new one, as RM2k does"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-29T22:20:46-03:00
 assignee: taro
 agents: [tijereta, Cardón]
 author: tijereta

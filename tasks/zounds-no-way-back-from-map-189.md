@@ -3,6 +3,8 @@ name: "Zounds: no way back from map 189"
 description: "Map 44's event 7 teleports to map 189 (5 > Arriba), whose exits back to 44 do not work on the console; EasyRPG crashes on that map"
 type: bug
 status: done
+status-changed: 2026-10-19T00:41:20-03:00
+created: 2026-10-17T21:53:12-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

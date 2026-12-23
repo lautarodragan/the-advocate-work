@@ -3,6 +3,8 @@ name: "Cheaper windows"
 description: "Build what 'The windows, made cheaper' measured: a background of the project's own by setting, its gradient through HDMA, the cursor in sprites, windows drawn by the runtime and the faces out of BG1, in seven small steps"
 type: feature
 status: todo
+status-changed: 2026-10-12T01:42:04-03:00
+created: 2026-10-12T01:42:04-03:00
 author: taro
 links:
   has-part: [draw-the-faces, windows-background-setting-and-flat-text-area]

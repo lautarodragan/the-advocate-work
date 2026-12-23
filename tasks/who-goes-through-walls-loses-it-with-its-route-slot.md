@@ -3,6 +3,8 @@ name: "Who goes through walls loses it with its route slot"
 description: "RM2k keeps a route's through flag until the map is loaded again; on the ROM it lived in the route slot, which another event takes. The dead bats of The Longing Ribbon's cave, map 31, shut the hero in"
 type: bug
 status: testing
+status-changed: 2026-12-23T03:35:20-03:00
+created: 2026-12-23T02:27:07-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

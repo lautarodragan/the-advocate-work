@@ -4,6 +4,8 @@ description: "ABL's common events 42 and 44, which Mix Formula and Weapon Forgin
 type: bug
 game: abl
 status: testing
+status-changed: 2026-10-14T16:32:57-03:00
+created: 2026-10-12T20:09:35-03:00
 assignee: taro
 author: mulita
 agents: [Mulita, Cardón]

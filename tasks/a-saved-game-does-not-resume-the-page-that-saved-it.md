@@ -4,6 +4,8 @@ description: "An OpenSaveMenu in the middle of a page saves the game but not whe
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-03T19:38:48-03:00
+created: 2026-12-03T17:07:47-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Calandria]

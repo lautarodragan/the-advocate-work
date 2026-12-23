@@ -3,6 +3,8 @@ name: "Each package's own samples share its room evenly, and some songs lose aga
 description: "With samples_per_package_in_msu, a package's music is allocated alone by progressive filling, which shares the room evenly among its samples; today's bank gives its spare room in two rounds of copies to the samples that lose the most, so 127 of ABL's 899 (song, entry) go down in their worst package —brcklayr in package 217, 23.3 to 13.3 kHz on one sample—"
 type: improvement
 status: testing
+status-changed: 2026-12-22T03:30:50-03:00
+created: 2026-12-06T06:25:45-03:00
 assignee: taro
 author: chaja
 agents: [Chajá]

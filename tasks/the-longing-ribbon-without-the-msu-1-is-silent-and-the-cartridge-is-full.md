@@ -4,6 +4,8 @@ description: "Its 32 songs are WAVs, so the SPC700 plays none; and with 110 of i
 type: feature
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-18T01:54:34-03:00
+created: 2026-12-15T14:40:33-03:00
 assignee: taro
 author: tijereta
 agents: [Tijereta]

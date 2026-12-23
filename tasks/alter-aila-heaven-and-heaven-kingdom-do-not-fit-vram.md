@@ -4,6 +4,8 @@ description: "Maps 226 \"Heaven\" (280x200 cells) and 228 \"Heaven Kingdom\" sto
 type: bug
 game: alter-aila
 status: draft
+status-changed: 2026-12-15T14:21:26-03:00
+created: 2026-12-15T14:21:26-03:00
 author: calandria
 links:
   found-in: [alter-aila-what-it-takes-to-port]

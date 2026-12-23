@@ -4,6 +4,8 @@ description: "Seraphic Blue's map 710 stops the whole build in Wally: \"colour [
 type: bug
 game: seraphic-blue
 status: draft
+status-changed: 2026-12-15T15:22:26-03:00
+created: 2026-12-15T15:22:26-03:00
 author: aguara
 links:
   found-in: [seraphic-blue-what-it-takes-to-port]

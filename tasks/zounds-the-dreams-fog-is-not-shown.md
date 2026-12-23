@@ -3,6 +3,8 @@ name: "Zounds: the dream's fog is not shown"
 description: "Map 30's autostart shows fog2 at 110% zoom, and the console only shrinks pictures, so the dream plays without its reddish fog"
 type: bug
 status: done
+status-changed: 2026-12-01T16:58:36-03:00
+created: 2026-10-17T17:14:33-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, cardon, mulita]

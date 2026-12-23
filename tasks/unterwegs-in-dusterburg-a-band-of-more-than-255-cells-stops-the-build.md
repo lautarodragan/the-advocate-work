@@ -4,6 +4,8 @@ description: "The game's window pictures (xrahmen, xfarbe) go as a band of BG2 o
 type: bug
 game: unterwegs-in-dusterburg
 status: cancelled
+status-changed: 2026-12-19T09:57:02-03:00
+created: 2026-12-15T16:50:38-03:00
 author: chaja
 agents: [Chajá]
 links:

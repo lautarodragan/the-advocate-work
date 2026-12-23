@@ -3,6 +3,8 @@ name: "Decorative events, into the background"
 description: "Events that are only aesthetic —one page, no commands, nobody moves them— are baked into the background as animated tiles, blended against their cell if they are translucent, instead of spending sprites"
 type: feature
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-06T18:37:17-03:00
 agents: [Calandria]
 assignee: taro
 author: taro

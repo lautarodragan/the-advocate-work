@@ -3,6 +3,8 @@ name: "Scrolling a list shows the last row repeated for a moment"
 description: "On the screens that list items, the rows that come in while scrolling repeat the last row that was on screen for one or two seconds before showing their item"
 type: bug
 status: done
+status-changed: 2026-10-19T00:01:05-03:00
+created: 2026-10-18T15:55:17-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

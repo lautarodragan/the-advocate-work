@@ -3,6 +3,8 @@ name: "ChangeEventLocation shifts the NPC table once per event"
 description: "Each ChangeEventLocation of an event with a graphic re-sorts its row with an mvp of the rows it passes: a page that sends eleven events away costs ~600 of the frame's 262 lines, two frames lost"
 type: refactor
 status: testing
+status-changed: 2026-12-15T07:40:48-03:00
+created: 2026-11-17T03:22:19-03:00
 agents: [cardon, Calandria]
 author: aguara
 assignee: taro

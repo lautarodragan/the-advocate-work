@@ -3,6 +3,8 @@ name: "Message colours and speed"
 description: "\\c[n] and \\s[n] in a message box are discarded today: coloured words come out in the plain colour and the text goes at one speed"
 type: feature
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-12T14:18:42-03:00
 assignee: taro
 author: hornero
 agents: [Tijereta]

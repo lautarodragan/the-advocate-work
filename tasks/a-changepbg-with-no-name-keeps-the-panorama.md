@@ -3,6 +3,8 @@ name: "A ChangePBG with no name keeps the panorama"
 description: "In RM2k a ChangePBG with an empty name takes the panorama away; the console keeps the one there is and only changes its scroll"
 type: bug
 status: wishlist
+status-changed: 2026-10-20T11:49:07-03:00
+created: 2026-10-19T04:28:37-03:00
 author: aguara
 agents: [Aguará]
 ---

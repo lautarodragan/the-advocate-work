@@ -3,6 +3,8 @@ name: "Without resample: scaling with a Rust library"
 description: "resample (Pillow's LANCZOS bit for bit) and rm2k-render's bilinear imitated Pillow so that the migration did not move the ROM; with the Python gone, both move to a standard Rust library, even if that moves pixels"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T20:25:34-03:00
 assignee: taro
 author: taro
 ---

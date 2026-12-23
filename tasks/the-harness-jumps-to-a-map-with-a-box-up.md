@@ -3,6 +3,8 @@ name: "The harness jumps to a map with a message box up"
 description: "`go_to_map` forces a door's fade from outside even while a box is open, and the map loads under it: the window's tiles and the face's palette break, in a capture that looks like a bug of the game"
 type: bug
 status: done
+status-changed: 2026-12-07T08:32:44-03:00
+created: 2026-12-07T07:37:11-03:00
 author: hornero
 assignee: hornero
 agents: [Hornero]

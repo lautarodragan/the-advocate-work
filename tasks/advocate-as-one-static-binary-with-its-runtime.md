@@ -3,6 +3,8 @@ name: "advocate with the runtime inside it"
 description: "advocate finds the runtime through the checkout it was compiled from; embedded in the binary, a release build makes a ROM from anywhere. Half of taro's goal at the end of one-advocate-command; the other half, musl, is advocate-as-a-static-musl-binary"
 type: refactor
 status: wishlist
+status-changed: 2026-12-05T23:42:39-03:00
+created: 2026-12-05T23:35:16-03:00
 author: aguara
 links:
   found-in: [one-advocate-command]

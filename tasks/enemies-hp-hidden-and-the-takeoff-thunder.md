@@ -3,6 +3,8 @@ name: "The enemies' HP hidden, and the takeoff's thunder"
 description: "Hide the enemies' HP like RM2k (with a flag for debugging) and record the battle theme with and without Thunder9 so taro can decide"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-28T02:27:08-03:00
 assignee: Ombú
 author: hornero
 ---

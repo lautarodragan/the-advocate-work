@@ -3,6 +3,8 @@ name: "ABL: room for still events in the background"
 description: "Find the ~38 KB that turning `posed_events` on for every map of A Blurred Line costs, in a release that already fills its 126 banks: what the cartridge carries that could shrink, and what could move to the .msu without the game stopping being playable without it"
 type: research
 status: done
+status-changed: 2026-11-17T01:47:09-03:00
+created: 2026-11-16T20:11:40-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

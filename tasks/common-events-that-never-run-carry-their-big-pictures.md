@@ -3,6 +3,8 @@ name: "Common events that never run carry their big pictures"
 description: "The small pictures of a common event nothing can start left the cartridge on 2026-12-18; the big ones stay: A Blurred Line carries 6 of its 19 for that, a whole bank of a cartridge with none free"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-18T21:41:47-03:00
 author: cardon
 agents: [cardon, Hornero]
 assignee: taro

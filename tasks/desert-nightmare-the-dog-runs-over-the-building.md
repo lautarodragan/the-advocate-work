@@ -3,6 +3,8 @@ name: "Desert Nightmare: the dog runs over the building"
 description: "In the scene where the dog seems to die (map 11, EV0080), the running dog is drawn over the warehouse instead of behind it, shows twice for one frame, and its hit picture stays on the roof"
 type: bug
 status: done
+status-changed: 2026-11-22T00:47:45-03:00
+created: 2026-11-21T18:25:08-03:00
 assignee: taro
 agents: [Aguará]
 author: taro

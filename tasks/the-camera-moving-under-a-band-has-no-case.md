@@ -4,6 +4,8 @@ description: "No test moves the camera while a band of BG2 shows: its rows of th
 type: test
 game: test-game
 status: draft
+status-changed: 2026-12-08T18:24:45-03:00
+created: 2026-12-08T18:24:45-03:00
 assignee: hornero
 agents: [calandria]
 author: calandria

@@ -3,6 +3,8 @@ name: "A range of switches or variables past the unrolled limit"
 description: "ControlSwitches over a range compiles as one OP_SWITCH per switch, up to MAX_RANGE, and ControlVars over a range does not compile at all. Ib's 'Inherited Reset', which its endings call, sets switches 1-465 and 473-720 off and variables 1-91 and 93-100 to 0, and is left out"
 type: feature
 status: testing
+status-changed: 2026-12-16T08:47:51-03:00
+created: 2026-12-15T13:27:36-03:00
 author: cardon
 agents: [Cardón]
 game: ib

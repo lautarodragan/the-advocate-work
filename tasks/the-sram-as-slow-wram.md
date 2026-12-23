@@ -3,6 +3,8 @@ name: "The SRAM as slow WRAM"
 description: "A 256 KB SRAM, and the part the save slots do not use as working memory reached by DMA through $2180 —the map's grid and code stashed across a battle, more room while the screen is black—; first, whether the FX Pak writes its SD card on every change"
 type: research
 status: done
+status-changed: 2026-11-17T01:47:09-03:00
+created: 2026-11-16T22:38:57-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

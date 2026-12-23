@@ -3,6 +3,8 @@ name: "A painted map's columns may go up over a big picture's tiles"
 description: "paint_flush uploads a painted map's new columns and rows in every vblank, also with a big picture up, whose tiles share VRAM with the painting's slots; the map's own strips are dropped then. Suspected by reading, not reproduced"
 type: bug
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-22T01:43:04-03:00
 agents: [cardon]
 author: mulita
 links:

@@ -3,6 +3,8 @@ name: "The debug map's start does not go through RPG Maker"
 description: "ABL's Map1000.json carries a `start`, a field of ours RPG Maker's files have no place for: exported with `advocate export` and imported again, data/ loses it"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-12T18:54:39-03:00
 assignee: taro
 author: mulita
 agents: [Mulita]

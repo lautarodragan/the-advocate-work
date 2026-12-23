@@ -3,6 +3,8 @@ name: "World 8: Distant Paradise inside"
 description: "The first day in Paradise in release —the Council and Pierson's memory, the houses, the night, the dreams, the day of the Trials— up to the exit to the farm (127), which does not fit in VRAM and is the new end of the demo"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-10T14:50:31-03:00
 assignee: taro
 author: taro
 ---

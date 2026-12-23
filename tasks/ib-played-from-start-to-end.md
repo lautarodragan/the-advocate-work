@@ -3,6 +3,8 @@ name: "Ib, played from start to end"
 description: "The cartridge played through as a player does, chapter by chapter to its endings, to find where it gets stuck or shows something that keeps one from going on"
 type: test
 status: testing
+status-changed: 2026-12-23T03:50:41-03:00
+created: 2026-12-22T23:34:04-03:00
 author: taro
 assignee: taro
 agents: [Mulita]

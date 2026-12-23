@@ -3,6 +3,8 @@ name: "A name in a ShowWindow is cut to one letter"
 description: "A line of RPG Maker 2000 PLUS's ShowWindow is as wide as the converter measured it, and a name the ROM writes measures as one letter, so what the name pushes past that is not drawn"
 type: bug
 status: draft
+status-changed: 2026-12-23T04:40:31-03:00
+created: 2026-12-23T04:40:31-03:00
 author: aguara
 agents: [Aguará]
 links:

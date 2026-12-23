@@ -4,6 +4,8 @@ description: "`just lint` runs Goombario over the test game's cartridges only, a
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-25T14:04:49-03:00
 assignee: taro
 author: chaja
 agents: [Chajá]

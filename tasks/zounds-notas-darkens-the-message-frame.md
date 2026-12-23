@@ -3,6 +3,8 @@ name: "Zounds: the notebook's System darkens every message frame's grey line"
 description: "With Zounds_Notas in the cartridge, the starting System's message frame loses its inner grey, (49,48,49), to the near black (24,24,24), in every box and choice cursor"
 type: bug
 status: done
+status-changed: 2026-12-21T22:22:09-03:00
+created: 2026-12-14T20:13:02-03:00
 author: aguara
 assignee: taro
 agents: [Aguará]

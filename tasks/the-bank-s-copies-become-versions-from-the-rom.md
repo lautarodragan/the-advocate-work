@@ -3,6 +3,8 @@ name: "The bank's copies become versions from the ROM"
 description: "Replace the sample copies —each its own SRCN entry, which is why a game has to choose effect_slots_of_first_copies— with per-package versions kept in the ROM, the same mechanism the .msu's versions use: one system for the three tiers, chosen by ROM bytes instead of directory entries, and no per-game N. A win even with no gain in sound, as long as nothing sounds worse"
 type: improvement
 status: todo
+status-changed: 2026-12-06T15:57:28-03:00
+created: 2026-12-06T15:57:28-03:00
 author: hornero
 agents: [Hornero]
 links:

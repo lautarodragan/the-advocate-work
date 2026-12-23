@@ -3,6 +3,8 @@ name: "An empty route does not stop the one that walks"
 description: "A MoveEvent with no commands cancels, in RPG Maker, the route its target is walking; the compiler drops it, so a repeating route goes on until it hits the edge of the map. The Longing Ribbon's heroine jumps two cells at the end of the gate scene"
 type: bug
 status: testing
+status-changed: 2026-12-20T17:30:02-03:00
+created: 2026-12-20T17:05:00-03:00
 author: taro
 agents: [Hornero]
 assignee: taro

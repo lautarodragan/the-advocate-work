@@ -3,6 +3,8 @@ name: "Zounds: some battle messages cannot be read"
 description: "Some lines of the battle's message window come out as garbage characters, as if the text were read from the wrong place or in the wrong encoding"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-19T22:10:26-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

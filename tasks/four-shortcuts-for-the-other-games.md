@@ -3,6 +3,8 @@ name: "Four shortcuts for the other games"
 description: "The direction condition, the missing route orders, PlayerVisibility and Comment in troop pages: the cheap stuff that unblocks the most pages in the seven games"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T11:10:46-03:00
 agents: [Chajá]
 assignee: taro
 author: hornero

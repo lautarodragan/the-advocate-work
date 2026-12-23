@@ -3,6 +3,8 @@ name: "The slot screen shows at most seven faces"
 description: "The four saves the slot screen shows can carry twelve faces, but it has a face slot per BG2 palette it has free —seven at most, fewer when its text leaves less room—, so in a game with more different faces than slots a save's face past them is drawn blank"
 type: bug
 status: draft
+status-changed: 2026-12-14T06:17:17-03:00
+created: 2026-12-14T06:17:17-03:00
 author: huron
 agents: [Hurón]
 links:

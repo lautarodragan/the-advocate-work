@@ -4,6 +4,8 @@ description: "On map 21 a person's shadow should walk past the window, behind th
 type: bug
 game: desert-nightmare
 status: done
+status-changed: 2026-12-22T22:31:37-03:00
+created: 2026-12-18T22:45:19-03:00
 assignee: taro
 author: taro
 agents: [Hornero, Tijereta]

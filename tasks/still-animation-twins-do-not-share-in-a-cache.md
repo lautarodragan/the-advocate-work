@@ -3,6 +3,8 @@ name: "Still events that animate don't share their twins' slot in a cache"
 description: "In a map with a cache of slots each still event that animates wants a slot of its own while in view, so Sunset's and Vampires Dawn's crowded maps give up their animations or make events wait"
 type: bug
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-17T00:10:46-03:00
 assignee: taro
 author: calandria
 agents: [Calandria]

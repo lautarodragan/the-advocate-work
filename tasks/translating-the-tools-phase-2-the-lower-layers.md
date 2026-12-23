@@ -3,6 +3,8 @@ name: "Translating the tools, phase 2: the lower layers"
 description: "The code names of tools/common (formerly comun), rpgmaker, render and emulator (formerly emulador) into English, with all their uses"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T07:31:11-03:00
 assignee: taro
 author: taro
 ---

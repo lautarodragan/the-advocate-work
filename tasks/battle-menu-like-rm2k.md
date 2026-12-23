@@ -3,6 +3,8 @@ name: "The battle menu like RM2k's"
 description: "The whole battle menu and text in the bottom strip, on black, like RM2k: the commands on the left, the party on the right, the list of enemies, items and skills below and the description above; without the Engage/Automatic/Escape menu, with Escape as a fifth option"
 type: feature
 status: done
+status-changed: 2026-10-04T19:55:51-03:00
+created: 2026-10-04T11:18:25-03:00
 assignee: taro
 author: taro
 ---

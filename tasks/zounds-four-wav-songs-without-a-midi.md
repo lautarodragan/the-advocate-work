@@ -3,6 +3,8 @@ name: "Zounds: four of its .wav songs have no MIDI, and are silent without MSU-1
 description: "The battle and victory themes, the mountains' (map 33) and the small caves' (89, 91, 92, 177) are recordings; no MIDI of them was found, and three of them were not even identified"
 type: bug
 status: cancelled
+status-changed: 2026-12-23T15:24:26-03:00
+created: 2026-10-16T22:27:56-03:00
 author: aguara
 ---
 

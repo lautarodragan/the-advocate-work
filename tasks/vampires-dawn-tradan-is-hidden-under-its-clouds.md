@@ -3,6 +3,8 @@ name: "Vampires Dawn: Tradan is hidden under its clouds"
 description: "Tradan's parallel page shows a cloud picture at transparency 40 over the whole map; on the console it is a big picture, so the town is never seen: only clouds, while the hero walks underneath"
 type: bug
 status: done
+status-changed: 2026-12-07T02:45:10-03:00
+created: 2026-11-22T18:36:48-03:00
 assignee: taro
 author: carpintero
 agents: [cardon, mulita]

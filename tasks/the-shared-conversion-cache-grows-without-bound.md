@@ -3,6 +3,8 @@ name: "The shared conversion cache grows without bound"
 description: "Nothing ever deletes an entry of the machine's cache: every reinstall of a stage, of ca65 or of the runtime leaves the whole previous set of answers behind, and a full set for the nine games is over a gigabyte"
 type: refactor
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T05:14:59-03:00
 assignee: taro
 author: huron
 agents: [cardon, carpintero]

@@ -3,6 +3,8 @@ name: "A parallel page that changes its own page goes on to its next wait"
 description: "When a parallel page turns on the switch of another page of its event, RPG_RT stops it there; the console runs what comes after until it waits or ends"
 type: bug
 status: testing
+status-changed: 2026-12-19T08:47:42-03:00
+created: 2026-12-19T07:16:46-03:00
 author: cardon
 agents: [Cardón]
 game: [vampires-dawn, el-dorado, sunset-over-imdahl, ib]

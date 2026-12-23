@@ -4,6 +4,8 @@ description: "The game shows some 440 full-screen pictures across 141 maps, and 
 type: feature
 game: unterwegs-in-dusterburg
 status: testing
+status-changed: 2026-12-19T09:57:02-03:00
+created: 2026-12-15T16:50:38-03:00
 author: chaja
 agents: [Chajá]
 assignee: taro

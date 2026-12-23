@@ -3,6 +3,8 @@ name: "Desert Nightmare: what it takes to be playable"
 description: "A study: play Desert Nightmare's port through the harness as far as it goes, list what breaks or looks wrong against RM2k, find the causes, and rank what would make it playable by cost and gain"
 type: research
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-19T14:44:07-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

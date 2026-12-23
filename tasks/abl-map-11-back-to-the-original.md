@@ -3,6 +3,8 @@ name: "ABL: map 11 back to the original"
 description: "The stones and lights minigame plays well with the game's own map 11 now: drop the redesign's fork, its ChipSet if nobody else uses it, and what tests and docs say about it"
 type: tooling
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-20T01:35:11-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

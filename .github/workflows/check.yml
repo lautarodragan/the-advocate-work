@@ -19,7 +19,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      # The whole history: `check` asks git whether each state was changed
+      # with its date.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       # The book, for the tasks' links to its pages; it is public.
       - uses: actions/checkout@v4
         with:

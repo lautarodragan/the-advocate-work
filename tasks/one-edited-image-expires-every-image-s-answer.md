@@ -3,6 +3,8 @@ name: "Editing one image of a port expires the answer of every image"
 description: "The conversion cache keys an image by the directory it is in, whose name carries the content of all the port's images, so one PNG changed in data/ draws again every picture, face and title of the game: a quarter of an hour in Ib"
 type: debt
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-21T23:41:49-03:00
 author: mulita
 agents: [Mulita]
 game: ib

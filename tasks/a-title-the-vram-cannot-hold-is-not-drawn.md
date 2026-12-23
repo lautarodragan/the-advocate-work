@@ -4,6 +4,8 @@ description: "Vampires Dawn's place titles on maps whose sprite bank has no room
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-10T23:02:39-03:00
+created: 2026-12-08T18:24:45-03:00
 assignee: taro
 agents: [calandria, Calandria]
 author: calandria

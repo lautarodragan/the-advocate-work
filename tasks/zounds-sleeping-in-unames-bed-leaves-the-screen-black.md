@@ -3,6 +3,8 @@ name: "Zounds: sleeping in Uname's bed leaves the screen black"
 description: "Sleeping in the bed of Uname's room fades the screen out and it never fades back in; the next map's music plays"
 type: bug
 status: done
+status-changed: 2026-10-19T00:41:20-03:00
+created: 2026-10-17T15:38:34-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

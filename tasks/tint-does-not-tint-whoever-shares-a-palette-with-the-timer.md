@@ -3,6 +3,8 @@ name: "The tint does not tint whoever shares a palette with the timer"
 description: "tinte.s uploaded the digits' whole palette untinted, which since 09-07 a character shares; now it uploads only the digits' entries"
 type: bug
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-25T20:10:40-03:00
 assignee: taro
 author: hornero
 links:

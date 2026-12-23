@@ -3,6 +3,8 @@ name: "The debug screen opens the pause menu"
 description: "A row on the debug screen's state page that leaves it straight into RM2k's pause menu, like Save now does the save screen, even in games whose own menu replaces it or forbids it"
 type: feature
 status: done
+status-changed: 2026-12-15T02:04:20-03:00
+created: 2026-12-14T12:00:16-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Cardón]

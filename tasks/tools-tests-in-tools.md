@@ -3,6 +3,8 @@ name: "The tools' tests, in tools/"
 description: "The tests that do not need the game move to tools/pruebas/; Ditto's stop falling back on ABL's game, and ABL checks its round trip with the ditto in the PATH"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T01:18:16-03:00
 assignee: taro
 author: taro
 ---

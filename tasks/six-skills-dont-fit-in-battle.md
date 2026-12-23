@@ -3,6 +3,8 @@ name: "Six skills don't fit in battle"
 description: "With the variable-width font and spacing 0, 6 of the 367 skill names overflow their place in battle"
 type: bug
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-03T16:22:32-03:00
 assignee: taro
 author: tordo
 ---

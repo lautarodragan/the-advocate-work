@@ -3,6 +3,8 @@ name: "Degrade instead of failing"
 description: "The limits that today stop the whole game or map lose only what doesn't fit, with a warning: EraseScreen/ShowScreen, more than 256 variables, more than 8 route graphics per map, the names that don't fit in the menu, the title that doesn't fit in VRAM"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T00:23:21-03:00
 agents: [Carpintero]
 assignee: taro
 author: taro

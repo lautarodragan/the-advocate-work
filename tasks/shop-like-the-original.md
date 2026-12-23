@@ -3,6 +3,8 @@ name: "The shop like the original"
 description: "The System's windows and the red cursor bar, as items and equipment already have them, brought to the shop"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T18:59:02-03:00
 assignee: taro
 author: taro
 ---

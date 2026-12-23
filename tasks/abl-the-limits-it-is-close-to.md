@@ -3,6 +3,8 @@ name: "ABL: the limits it is close to"
 description: "With the whole game in release, which hard limits of the tools and the runtime —one-byte indices, tables with a cap, segments and banks— ABL is at or close to, measured"
 type: research
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-14T15:55:28-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

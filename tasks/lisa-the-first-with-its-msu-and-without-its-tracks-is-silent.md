@@ -4,6 +4,8 @@ description: "The boot asks for the .msu and not for the .pcm tracks, so a folde
 type: feature
 game: lisa-the-first
 status: cancelled
+status-changed: 2026-12-17T17:19:51-03:00
+created: 2026-12-17T16:00:40-03:00
 author: mulita
 assignee: hornero
 links:

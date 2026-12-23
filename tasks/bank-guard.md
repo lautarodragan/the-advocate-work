@@ -3,6 +3,8 @@ name: "The bank guard"
 description: "A test that walks the .dbg and flags every absolute jsr/jmp that lands in another bank and every absolute ROM read outside bank 0: the rule in main.s that the assembler doesn't check"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-02T13:46:03-03:00
 assignee: taro
 author: hornero
 ---

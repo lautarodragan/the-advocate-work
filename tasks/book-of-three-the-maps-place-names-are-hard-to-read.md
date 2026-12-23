@@ -3,6 +3,8 @@ name: "The Book of Three: the map's place names are hard to read"
 description: "The map item shows the land's map over the whole screen; its place names are partly the picture's transparent colour, which shows the map in RM2k and the backdrop on the console, so they come out grey and dimmer"
 type: bug
 status: todo
+status-changed: 2026-10-20T11:49:07-03:00
+created: 2026-10-19T11:06:48-03:00
 author: chaja
 agents: [Chajá]
 links:

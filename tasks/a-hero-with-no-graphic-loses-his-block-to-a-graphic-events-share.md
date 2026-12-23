@@ -3,6 +3,8 @@ name: "A hero with no graphic loses his block to a graphic events share"
 description: "With no leader drawn, Wally keeps block 0 for the hero only for the graphics it knows he can take; one a route also gives an event is left out, and if the hero takes it on such a map he shares block 0 with the map's first slot"
 type: bug
 status: draft
+status-changed: 2026-12-11T01:33:22-03:00
+created: 2026-12-11T01:33:22-03:00
 author: tijereta
 links:
   found-in: [the-way-the-hero-is-not-drawn-on-e1map1]

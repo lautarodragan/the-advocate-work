@@ -3,6 +3,8 @@ name: "A forced route that turns a switch on or off leaves its page out"
 description: "Move commands 32 and 33 in a MoveEvent are refused, and the whole page with them: 33 pages of Vampires Dawn and one of Sunset over Imdahl on 2026-10-20"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-14T21:45:00-03:00
 assignee: taro
 author: huron
 agents: [Mulita]

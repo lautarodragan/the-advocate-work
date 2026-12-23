@@ -3,6 +3,8 @@ name: "Sunset in mode 1, with colour math"
 description: "Sunset's painted maps aren't playable in mode 3: try mode 1 with colour math —exact roofs, lights and shadows that reach the characters, the panorama without the mosaic of the large maps—"
 type: feature
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-11T03:50:09-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

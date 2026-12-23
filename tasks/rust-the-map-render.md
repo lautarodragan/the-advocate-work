@@ -3,6 +3,8 @@ name: "Rust: the map render"
 description: "tools/render in Rust: rm2k-render draws a map's layers from the dump and the ChipSet, and the converter calls it through the PATH instead of importing Renderer, with the ROMs byte-for-byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T13:34:42-03:00
 assignee: taro
 author: hornero
 ---

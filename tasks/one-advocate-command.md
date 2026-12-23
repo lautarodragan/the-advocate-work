@@ -4,6 +4,8 @@ description: "Once the stages are libraries, the converter becomes one too, and 
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T23:54:17-03:00
 assignee: taro
 agents: [calandria]
 author: taro

@@ -3,6 +3,8 @@ name: "Desert Nightmare: the game's menu draws nothing"
 description: "B opens the game's own menu —Inventory, Keys, Notes, Maps, Quit, made of 320x240 pictures— and the console draws none of it: the map stays on screen while the menu takes the buttons"
 type: bug
 status: done
+status-changed: 2026-11-20T22:29:10-03:00
+created: 2026-11-19T15:25:43-03:00
 assignee: taro
 author: huron
 game: desert-nightmare

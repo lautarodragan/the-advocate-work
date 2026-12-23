@@ -3,6 +3,8 @@ name: "The far code banks are nearly full"
 description: "Sunset over Imdahl's FAR2 ($C0) and Zounds' FAR3 ($C1) have about a hundred bytes left: the next feature of a few hundred bytes in either stops that game's link"
 type: chore
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-17T15:45:06-03:00
 author: tijereta
 agents: [cardon]
 links:

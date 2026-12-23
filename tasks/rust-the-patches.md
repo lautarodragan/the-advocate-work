@@ -3,6 +3,8 @@ name: "Rust: the patches"
 description: "tools/port/patches.py (rm2k-snes-patches: writes and checks the TOML of rom/parches/auto/) to Rust, with the same executable and the same files byte for byte"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T10:26:22-03:00
 assignee: taro
 author: taro
 ---

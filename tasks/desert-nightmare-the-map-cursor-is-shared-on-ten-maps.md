@@ -3,6 +3,8 @@ name: "Desert Nightmare: the maps screen's cursor, shared, fits on ten maps"
 description: "Common 14's only small picture, a 7x4 cursor, is in one set of the common table with the two 320x84 textbox pictures, 273 tiles, which fits beside the map's bank on 10 of the 189 maps"
 type: bug
 status: todo
+status-changed: 2026-11-22T01:02:19-03:00
+created: 2026-11-20T02:11:22-03:00
 author: carpintero
 game: desert-nightmare
 agents: [Carpintero, Chajá, Calandria]

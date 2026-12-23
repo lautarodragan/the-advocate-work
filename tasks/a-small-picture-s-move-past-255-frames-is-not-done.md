@@ -3,6 +3,8 @@ name: "A small picture's move past 255 frames is not done"
 description: "A MovePicture of more than 4.2 seconds on a picture drawn with objects compiles to nothing but its wait: one shown transparent to fade in slowly never appears. A big picture's is done since 2026-12-07"
 type: bug
 status: testing
+status-changed: 2026-12-19T06:33:16-03:00
+created: 2026-12-19T04:34:59-03:00
 author: tijereta
 agents: [Tijereta]
 game: advocate

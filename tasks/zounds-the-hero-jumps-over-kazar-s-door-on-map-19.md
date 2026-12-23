@@ -3,6 +3,8 @@ name: "Zounds: the hero jumps over Kazar's door on map 19"
 description: "Going through the door to Kazar's room (event Puerta A-1) in the Hover Tram's east corridor, map 19, Unamë is drawn under the door and, from one frame to the next, over it, before the fade-out"
 type: bug
 status: done
+status-changed: 2026-11-23T03:35:49-03:00
+created: 2026-11-22T20:31:59-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Mulita]

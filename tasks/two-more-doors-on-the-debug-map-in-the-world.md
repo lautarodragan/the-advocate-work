@@ -3,6 +3,8 @@ name: "Two more doors on the debug map, in the world"
 description: "One that leaves you in the Northern World / Lashe Area past the bridge, with Eisen's story done and the talk with Vago finished, and another to the left of EV0020 on 66, after the burning forest, the agents and the Hover Tram"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-10T14:50:31-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

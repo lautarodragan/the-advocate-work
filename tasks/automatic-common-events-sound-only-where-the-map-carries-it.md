@@ -3,6 +3,8 @@ name: "An automatic common event's sound effect plays only where the map carries
 description: "The shared body of an automatic common event without pictures is compiled without a map, and its PlaySounds go into no audio package; parallel ones got theirs on 2026-10-20"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-20T15:32:34-03:00
 agents: [cardon, Hurón]
 author: mulita
 assignee: taro

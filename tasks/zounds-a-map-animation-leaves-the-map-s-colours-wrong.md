@@ -3,6 +3,8 @@ name: "Zounds: a map animation leaves the map's colours wrong"
 description: "In MiniCave (map 89), Tower (Ele)'s second page plays battle animation 89 three times, and after the second or third the map's background is left in wrong colours —yellow and magenta— that stay"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-19T00:59:21-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

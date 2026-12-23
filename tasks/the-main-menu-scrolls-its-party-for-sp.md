@@ -3,6 +3,8 @@ name: "The main menu scrolls its party, to fit SP"
 description: "The main menu's party boxes get a fourth line with SP and show three actors at a time, scrolling to the fourth, since four boxes of four lines do not fit"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-01T21:10:07-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

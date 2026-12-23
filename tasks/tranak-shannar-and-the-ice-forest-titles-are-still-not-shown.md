@@ -4,6 +4,8 @@ description: "Tranak's title tiles land past BG2's reach in its +above layout; p
 type: bug
 game: vampires-dawn
 status: testing
+status-changed: 2026-12-15T04:08:44-03:00
+created: 2026-12-09T01:37:12-03:00
 assignee: taro
 author: calandria
 agents: [Calandria]

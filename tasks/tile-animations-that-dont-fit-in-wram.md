@@ -3,6 +3,8 @@ name: "Tile animations that don't fit in WRAM"
 description: "A map whose anim_tiles stream doesn't fit in WRAM stops the build; have the map go without that animation, with a warning"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-10T17:50:14-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

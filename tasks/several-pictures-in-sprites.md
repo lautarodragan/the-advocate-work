@@ -3,6 +3,8 @@ name: "Several pictures in sprites"
 description: "The object plane of the picture system: ShowPicture, MovePicture and ErasePicture with several pictures at once, for the girls over the map, hiding the events if there's no room"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-01T23:23:15-03:00
 assignee: taro
 author: taro
 ---

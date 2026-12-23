@@ -3,6 +3,8 @@ name: "Which parallel pages a save catches halfway"
 description: "Over every port: which parallel pages —map events' and common events'— can be running when the game is saved, and which of them do something different if they start over instead of going on; the cases the parallel pages' save is tested on"
 type: research
 status: todo
+status-changed: 2026-12-03T19:46:27-03:00
+created: 2026-12-03T19:46:27-03:00
 author: hornero
 agents: [Hornero]
 links:

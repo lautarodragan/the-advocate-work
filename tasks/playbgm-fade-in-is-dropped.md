@@ -4,6 +4,8 @@ description: "The compiler reads a PlayBGM's volume, tempo and balance and emits
 type: bug
 game: abl
 status: done
+status-changed: 2026-11-21T18:54:24-03:00
+created: 2026-10-14T19:42:48-03:00
 assignee: taro
 author: cardon
 agents: [Carpintero]

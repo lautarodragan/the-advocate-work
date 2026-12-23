@@ -3,6 +3,8 @@ name: "Ditto drops the 2003 flag bits, and misreads a 2003 game's conditions"
 description: "On an RPG Maker 2003 game the round trip is not byte for byte: a troop page condition has 10 flags in 2 bytes and Ditto writes the 7 it knows in 1, so the resolved view says no page is conditioned on a battle command where 36 are"
 type: bug
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-15T15:10:02-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

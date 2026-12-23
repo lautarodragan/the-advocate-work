@@ -3,6 +3,8 @@ name: "A window line cannot wait forever"
 description: "Put a ceiling on how many vblanks a message line may wait for room, uploading it under forced blank past it; and stress it with ABL's map 1, its self-scrolling panorama and a transparent box in the middle of the screen"
 type: feature
 status: done
+status-changed: 2026-11-17T01:47:09-03:00
+created: 2026-11-16T17:39:47-03:00
 assignee: taro
 author: hornero
 agents: [Aguará]

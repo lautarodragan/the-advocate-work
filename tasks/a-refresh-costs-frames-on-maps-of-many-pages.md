@@ -3,6 +3,8 @@ name: "A refresh costs frames on maps of many pages"
 description: "Choosing the active pages still walks every page of the map at ~1.85 lines each: a switch that flips on The Frozen World's maps 2 and 3 (~420 pages) costs ~3 frames"
 type: refactor
 status: todo
+status-changed: 2026-12-15T06:55:17-03:00
+created: 2026-10-17T04:16:44-03:00
 agents: [cardon, Calandria]
 author: aguara
 links:

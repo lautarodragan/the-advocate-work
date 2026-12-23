@@ -3,6 +3,8 @@ name: "A dead enemy does not fade out"
 description: "RM2k fades a dead enemy away; the console erases it all at once, and no divergence page tells it"
 type: docs
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-18T02:09:04-03:00
 author: huron
 assignee: taro
 agents: [Tijereta]

@@ -3,6 +3,8 @@ name: "Translating the tools, phase 2: port/"
 description: "The code names of tools/port/ (the converter in Python) into English, with all their uses"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T10:00:13-03:00
 assignee: taro
 author: hornero
 ---

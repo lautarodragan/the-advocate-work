@@ -3,6 +3,8 @@ name: "Past the end of a branch that jumped, the page is taken for away"
 description: "Where a page may have jumped or not, the compiler takes the map it jumped to. In The Frozen World it had not, and two swarms of monsters never hit; in A Blurred Line it had not either, and the maps number their events alike"
 type: bug
 status: testing
+status-changed: 2026-12-18T10:32:46-03:00
+created: 2026-12-18T08:21:26-03:00
 author: cardon
 agents: [Cardón]
 assignee: taro

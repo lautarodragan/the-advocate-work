@@ -3,6 +3,8 @@ name: "The troop's place in two bytes"
 description: "BA_TROOP_K is a byte: a cartridge with more than 255 used troops doesn't build (VD asks for 277); widen it to two bytes, for any game"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T13:19:15-03:00
 agents: [Hurón]
 assignee: taro
 author: huron

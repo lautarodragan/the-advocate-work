@@ -4,6 +4,8 @@ description: "On Klennar (map 6), at 'Quite foggy out here!', the fog is drawn o
 type: bug
 game: vampires-dawn
 status: cancelled
+status-changed: 2026-12-01T15:46:30-03:00
+created: 2026-12-01T15:42:57-03:00
 assignee: hornero
 agents: []
 author: taro

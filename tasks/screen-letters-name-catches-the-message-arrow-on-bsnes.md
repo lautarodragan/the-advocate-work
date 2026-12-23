@@ -3,6 +3,8 @@ name: "screen-letters-name catches the message's arrow on bsnes"
 description: "The test game's test_a_name_in_a_box_and_the_items_screen fails on bsnes now and then: the capture has the message window's 'more' arrow, which the golden does not"
 type: test
 status: todo
+status-changed: 2026-12-16T11:20:07-03:00
+created: 2026-12-16T11:19:32-03:00
 author: tijereta
 agents: [Tijereta]
 links:

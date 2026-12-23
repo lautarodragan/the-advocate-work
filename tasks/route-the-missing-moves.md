@@ -3,6 +3,8 @@ name: "Route: the missing moves"
 description: "The move commands the ROM didn't do: move forward, the relative turns, and the hero's diagonals and turns"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-09-20T15:59:10-03:00
 assignee: taro
 author: hornero
 agents: [Hurón]

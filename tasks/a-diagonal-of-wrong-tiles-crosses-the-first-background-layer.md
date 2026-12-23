@@ -3,6 +3,8 @@ name: "A diagonal of wrong tiles crosses the first background layer"
 description: "In The Frozen World's intro (map 10) and Vampires Dawn's map 66 a staircase of 8x8 cells, one column further each row, shows the wrong tile in BG1: black in Frozen World, a dull purple in Vampires Dawn. Mesen's tilemap viewer shows it in the tilemap itself"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-20T21:18:40-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

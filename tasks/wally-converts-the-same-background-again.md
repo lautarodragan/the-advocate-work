@@ -4,6 +4,8 @@ description: "Within one map's conversion, `layered` is asked the same LayersReq
 type: optimization
 game: vampires-dawn
 status: done
+status-changed: 2026-12-06T00:19:09-03:00
+created: 2026-12-04T11:04:30-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero, Cardón]

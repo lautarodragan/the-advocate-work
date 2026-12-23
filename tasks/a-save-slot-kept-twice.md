@@ -3,6 +3,8 @@ name: "A save slot kept twice"
 description: "Each save slot written in two copies, so a torn save —a power cut in the middle of writing it— falls back on the other one instead of losing the slot"
 type: feature
 status: wishlist
+status-changed: 2026-11-28T03:11:56-03:00
+created: 2026-11-28T03:11:56-03:00
 author: taro
 links:
   relates: [a-torn-save-slot-shows-and-loads-a-new-game]

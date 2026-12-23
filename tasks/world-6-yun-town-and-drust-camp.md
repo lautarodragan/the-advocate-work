@@ -3,6 +3,8 @@ name: "World 6: Yun Town and Drust Camp"
 description: "The optional part of the world in release: Yun Town (67, 70 to 73) and Drust Camp (68, 103, 199 to 201); the timer by reach, InputNumber and comparing against more than 32767"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-01T16:45:52-03:00
 assignee: taro
 author: taro
 ---

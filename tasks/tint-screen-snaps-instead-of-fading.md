@@ -3,6 +3,8 @@ name: "TintScreen snaps instead of fading"
 description: "A TintScreen with a duration changes the screen at once and waits the time out; scenes that fade to night, to black or back to day jump instead"
 type: bug
 status: done
+status-changed: 2026-12-05T22:11:46-03:00
+created: 2026-10-15T12:47:40-03:00
 assignee: taro
 agents: [Calandria]
 author: mulita

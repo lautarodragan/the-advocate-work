@@ -4,6 +4,8 @@ description: "Since rm2k-snes-cartridges assembles in-process, the code that pac
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-24T01:01:42-03:00
 author: mulita
 assignee: taro
 agents: [mulita, cardon, calandria]

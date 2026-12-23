@@ -3,6 +3,8 @@ name: "A 65816 linter, in Rust"
 description: "Checks for common traps that assemble fine but are wrong: pl* before a conditional branch, jsl/rtl against jsr/rts, the unbalanced stack, and register width as a study; a tool in tools/ that knows nothing about ABL, with the game's exceptions in rom/"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T15:23:48-03:00
 assignee: taro
 author: taro
 ---

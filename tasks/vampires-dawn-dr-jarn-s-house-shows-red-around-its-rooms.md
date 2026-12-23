@@ -4,6 +4,8 @@ description: "Inside Dr. Jarn's house (map 7), where the painkiller is given at 
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-02T00:10:27-03:00
+created: 2026-12-01T15:42:57-03:00
 assignee: taro
 agents: [aguara]
 author: taro

@@ -3,6 +3,8 @@ name: "Who talks to the hero turns back if its next page answers nobody"
 description: "An event turned to the hero gets, with its page still running, one that draws the same and has no trigger or no commands: RM2k leaves it facing him until the page ends, and the console turns it back at once"
 type: bug
 status: testing
+status-changed: 2026-12-19T17:34:57-03:00
+created: 2026-12-19T14:43:49-03:00
 author: cardon
 assignee: taro
 agents: [Cardón]

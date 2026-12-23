@@ -3,6 +3,8 @@ name: "rm2k-snes-cartridges reads the dump with Ditto"
 description: "The third hand-written reader of the dump: cartridges.rs reads maps.json on its own for each node's type; make it use Ditto's library, and a test that prevents a fourth"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T19:35:44-03:00
 assignee: taro
 author: zorzal
 ---

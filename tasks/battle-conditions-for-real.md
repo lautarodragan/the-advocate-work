@@ -4,6 +4,8 @@ description: "A condition system in battle —duration, restrictions, the contro
 type: feature
 game: abl
 status: testing
+status-changed: 2026-10-12T15:41:53-03:00
+created: 2026-10-12T02:11:31-03:00
 assignee: taro
 author: taro
 agents: [Chajá, Cardón]

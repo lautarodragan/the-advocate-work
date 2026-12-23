@@ -3,6 +3,8 @@ name: "The window's colors, in Wally's request"
 description: "WINDOW_COLORS is a wally constant (13 since the arrow and the bar) and it broke the test that compares the layers against the Python; have it come in the request, from the game's System"
 type: refactor
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-04T20:41:02-03:00
 agents: [Hornero, Tijereta]
 assignee: taro
 author: tijereta

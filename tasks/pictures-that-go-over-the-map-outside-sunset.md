@@ -4,6 +4,8 @@ description: "In the station bathroom of Desert Nightmare (map 7) a 35% light ma
 type: bug
 game: desert-nightmare
 status: done
+status-changed: 2026-12-15T02:57:02-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 author: huron
 agents: [Tijereta, Carpintero]

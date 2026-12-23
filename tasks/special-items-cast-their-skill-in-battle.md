@@ -4,6 +4,8 @@ description: "An item of kind special casts its skill when used, and in battle t
 type: feature
 game: zounds
 status: done
+status-changed: 2026-11-20T13:07:03-03:00
+created: 2026-10-19T01:06:40-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

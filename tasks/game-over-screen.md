@@ -3,6 +3,8 @@ name: "The Game Over screen"
 description: "Losing a battle or a GameOver go straight back to the title; RM2k shows the GameOver image with its music and waits for a key"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T11:33:03-03:00
 assignee: Carpincho
 author: taro
 ---

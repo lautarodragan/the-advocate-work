@@ -3,6 +3,8 @@ name: "More voices for the sound effects"
 description: "With MSU-1 the DSP's eight voices are free for effects; without it, evaluate; and the long-tail effects, trimmed by patch"
 type: feature
 status: done
+status-changed: 2026-10-11T23:55:24-03:00
+created: 2026-09-26T20:32:43-03:00
 agents: [Mulita]
 assignee: taro
 author: taro

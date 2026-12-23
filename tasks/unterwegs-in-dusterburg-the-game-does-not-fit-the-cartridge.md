@@ -4,6 +4,8 @@ description: "With every map in and the MSU-1 required, what has to stay in the 
 type: feature
 game: unterwegs-in-dusterburg
 status: todo
+status-changed: 2026-12-19T19:43:04-03:00
+created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá]
 links:

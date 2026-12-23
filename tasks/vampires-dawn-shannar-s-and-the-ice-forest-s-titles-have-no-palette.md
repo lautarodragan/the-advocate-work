@@ -4,6 +4,8 @@ description: "Maps 150 and 399: the title fits in the cache's lent slots, but it
 type: bug
 game: vampires-dawn
 status: draft
+status-changed: 2026-12-15T00:54:50-03:00
+created: 2026-12-15T00:54:50-03:00
 author: taro
 assignee: hornero
 links:

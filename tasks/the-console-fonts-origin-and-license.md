@@ -3,6 +3,8 @@ name: "The console font's origin and license"
 description: "low-variable.png was derived from 'easyrpg's Mincho'; which of EasyRPG's bitmap fonts that is decides its license, and the test game is public"
 type: research
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-15T03:38:52-03:00
 assignee: taro
 author: hornero
 agents: [Mulita]

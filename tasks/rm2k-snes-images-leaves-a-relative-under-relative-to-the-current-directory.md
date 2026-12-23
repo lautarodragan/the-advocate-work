@@ -4,6 +4,8 @@ description: "Every path of an images request is made relative to the request's 
 type: bug
 game: advocate
 status: done
+status-changed: 2026-11-24T10:41:22-03:00
+created: 2026-11-24T03:31:51-03:00
 author: chaja
 agents: [cardon, chaja]
 ---

@@ -4,6 +4,8 @@ description: "A ChipSet variant whose picture and animation are the map's own st
 type: optimization
 game: vampires-dawn
 status: draft
+status-changed: 2026-12-04T11:04:30-03:00
+created: 2026-12-04T11:04:30-03:00
 author: carpintero
 links:
   found-in: [where-a-cold-build-spends-its-time]

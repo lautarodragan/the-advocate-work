@@ -3,6 +3,8 @@ name: "Skills that cost 100 SP or more are left out"
 description: "Vampires Dawn's Apocalypse (100) and Vampire Healing (120) are not in the cartridge: the battle's list writes two digits, so the stage leaves out any skill over 99"
 type: bug
 status: testing
+status-changed: 2026-12-22T05:15:51-03:00
+created: 2026-10-12T18:07:03-03:00
 author: mulita
 assignee: taro
 agents: [Calandria, Tijereta]

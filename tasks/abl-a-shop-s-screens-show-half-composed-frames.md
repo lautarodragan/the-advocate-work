@@ -3,6 +3,8 @@ name: "ABL: a shop's screens show half-composed frames"
 description: "Going from one shop screen to another —the Buy/Sell/Leave choice, the buy list— shows a few frames that mix the new screen's windows with the old one's text, or windows whose text is not composed yet"
 type: bug
 status: done
+status-changed: 2026-11-23T03:35:49-03:00
+created: 2026-11-22T20:06:46-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Aguará]

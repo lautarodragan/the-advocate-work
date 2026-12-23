@@ -3,6 +3,8 @@ name: "Manual patches: one folder per kind of asset"
 description: "patches/manual/ as RM2k's own folders —ChipSet/, Picture/…, plus maps/—, the extension telling an image to replace from a database record; new maps by id 1000 and up, instead of forks/ and new/"
 type: tooling
 status: done
+status-changed: 2026-11-02T18:39:31-03:00
+created: 2026-10-19T12:45:45-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

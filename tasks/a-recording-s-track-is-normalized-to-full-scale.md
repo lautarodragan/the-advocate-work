@@ -4,6 +4,8 @@ description: "Every MSU-1 track is brought to a peak of 0.97, a recording too: T
 type: feature
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-17T05:17:41-03:00
+created: 2026-12-15T14:40:33-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

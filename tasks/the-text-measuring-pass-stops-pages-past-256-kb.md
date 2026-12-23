@@ -3,6 +3,8 @@ name: "The text's measuring pass stops pages past 256 KB"
 description: "compile's first pass gathers the boxes without letter pairs and without a cap, but the compiler still writes each offset in 16 bits: past 256 KB of unpaired text a page stops, and a common event stops the cartridge"
 type: bug
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-14T01:25:08-03:00
 assignee: taro
 author: cardon
 agents: [Tijereta]

@@ -4,6 +4,8 @@ description: "A picture drawn as a band of BG2 â€”Vampires Dawn's place titlesâ€
 type: bug
 game: vampires-dawn
 status: draft
+status-changed: 2026-12-08T18:24:45-03:00
+created: 2026-12-08T18:24:45-03:00
 assignee: hornero
 agents: [calandria]
 author: calandria

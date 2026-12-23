@@ -3,6 +3,8 @@ name: "The lookout's route leaves the hero's facing locked"
 description: "At speed 3, the dream scene at the lookout (map 109) cuts the hero's route before it unlocks the facing, and Talan is left unable to turn"
 type: bug
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-04T20:31:41-03:00
 agents: [Hurón]
 assignee: taro
 author: huron

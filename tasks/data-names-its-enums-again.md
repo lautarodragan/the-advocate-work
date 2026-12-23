@@ -3,6 +3,8 @@ name: "data/ names its enums again"
 description: "The resolved view writes every enum as the number the binary stores, so a page's trigger reads 4 and a command 11110 in every port's data/; Ditto already has the names, and the reason for dropping them is gone"
 type: improvement
 status: done
+status-changed: 2026-12-15T02:45:05-03:00
+created: 2026-12-09T11:35:30-03:00
 assignee: ho
 author: hornero
 agents: [Hornero, Hurón]

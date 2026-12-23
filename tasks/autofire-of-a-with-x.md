@@ -3,6 +3,8 @@ name: "Autofire of A with X"
 description: "Holding X presses and releases A on its own, to skip through text and repeat choices without mashing the button"
 type: feature
 status: done
+status-changed: 2026-09-26T16:03:56-03:00
+created: 2026-09-25T17:48:51-03:00
 author: taro
 ---
 

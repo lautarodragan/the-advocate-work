@@ -3,6 +3,8 @@ name: "The battle greys switch items and medicines RM2k lets use"
 description: "Since the battle's item list carries every held item, a switch item marked usable in battle and a medicine that heals nothing are listed grey, while RPG_RT lets both be chosen and spent"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-16T11:19:32-03:00
 author: tijereta
 agents: [Tijereta, Cardón]
 assignee: taro

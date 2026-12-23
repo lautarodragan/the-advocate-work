@@ -3,6 +3,8 @@ name: "LISA and Ib name the keyboard's Escape and Enter"
 description: "LISA's tapes say \"Press ESC for the inventory.\" and Ib's pamphlets \"Enter Key\" and \"Escape/X\", keys the console's pad does not have; beside them, SHIFT already names SELECT"
 type: improvement
 status: draft
+status-changed: 2026-12-23T16:17:37-03:00
+created: 2026-12-23T16:17:37-03:00
 author: calandria
 assignee: taro
 agents: [Calandria]

@@ -3,6 +3,8 @@ name: "The race in release"
 description: "The car chase, which today does not go into any ROM"
 type: feature
 status: done
+status-changed: 2026-09-27T02:51:45-03:00
+created: 2026-09-24T21:51:27-03:00
 author: hornero
 ---
 

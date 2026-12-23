@@ -3,6 +3,8 @@ name: "The hero's jump ignores its speed"
 description: "Events jump according to their speed and the hero always at the normal step's"
 type: bug
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-23T00:45:16Z
 author: hornero
 ---
 

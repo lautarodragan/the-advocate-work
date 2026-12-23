@@ -3,6 +3,8 @@ name: "The continue arrow and the choice bar"
 description: "What the message window is missing to look like RM2k's: the arrow that says there is more text, and the choice with the System's highlight bar instead of '>'"
 type: feature
 status: done
+status-changed: 2026-10-04T16:45:06-03:00
+created: 2026-10-04T10:30:34-03:00
 assignee: taro
 author: taro
 ---

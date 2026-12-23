@@ -3,6 +3,8 @@ name: "An HDMA split for a panorama seen through a band"
 description: "Six maps in mode 1 show their panorama only through a few RM2k rows: mode 1 on those screen lines and mode 3 on the rest, by HDMA on BGMODE, would give their ground 80 colours instead of 54-60, and Asgars Schloss its shades blended instead of dithered, at the cost of a layout, a converter that splits blocks and colours, and sprites wrong along the band's edge"
 type: feature
 status: cancelled
+status-changed: 2026-12-07T02:09:22-03:00
+created: 2026-12-04T17:13:22-03:00
 author: chaja
 agents: [Chajá]
 links:

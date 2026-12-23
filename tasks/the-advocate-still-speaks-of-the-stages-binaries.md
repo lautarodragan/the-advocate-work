@@ -4,6 +4,8 @@ description: "LAYOUT.md says rm2k-snes-audio has an `msu` subcommand, gone on 20
 type: docs
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-28T00:27:43-03:00
 assignee: taro
 agents: [chaja]
 author: chaja

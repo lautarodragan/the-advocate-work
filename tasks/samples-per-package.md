@@ -3,6 +3,8 @@ name: "Samples per package"
 description: "Splitting the ARAM per map package and not per bank"
 type: feature
 status: done
+status-changed: 2026-09-26T14:26:19-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 ---
 

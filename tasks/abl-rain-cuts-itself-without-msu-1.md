@@ -3,6 +3,8 @@ name: "ABL's opening rain cuts itself without MSU-1"
 description: "Without MSU-1, each new Rain1 on map 1 restarts the voice of the one still playing, and the rain dips almost to silence every four seconds"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-11T23:15:08-03:00
 assignee: taro
 author: mulita
 agents: [Mulita]

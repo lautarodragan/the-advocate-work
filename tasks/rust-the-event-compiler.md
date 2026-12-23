@@ -3,6 +3,8 @@ name: "Rust: the event compiler"
 description: "tools/port/events.py (event pages to bytecode) as its own crate in Rust, on top of Ditto's library and rm2k-rules, with the ROMs byte-for-byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T19:35:44-03:00
 assignee: taro
 author: taro
 ---

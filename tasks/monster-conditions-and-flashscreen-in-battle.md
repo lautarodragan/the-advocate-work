@@ -4,6 +4,8 @@ description: "ChangeMonsterCondition leaves out 164 troop pages —140 with Flas
 type: feature
 game: abl
 status: testing
+status-changed: 2026-10-12T03:28:43-03:00
+created: 2026-10-05T01:25:03-03:00
 agents: [Aguará, Chajá, Cardón]
 assignee: taro
 author: aguara

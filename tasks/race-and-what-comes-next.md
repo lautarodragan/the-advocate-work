@@ -3,6 +3,8 @@ name: "The race and what comes next"
 description: "Plan: the car chase (49 to 54) and 64 in release, the end of the demo after the race, and the map rule by id"
 type: feature
 status: done
+status-changed: 2026-09-27T04:52:53-03:00
+created: 2026-09-27T02:23:55-03:00
 author: taro
 ---
 

@@ -4,6 +4,8 @@ description: "After a Teleport to another map, RM2k reads a CallEvent's, MoveEve
 type: bug
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-16T08:47:51-03:00
+created: 2026-12-15T14:40:33-03:00
 author: tijereta
 assignee: taro
 agents: [Cardón]

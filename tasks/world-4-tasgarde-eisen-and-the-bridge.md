@@ -3,6 +3,8 @@ name: "World 4: Tasgarde, Eisen and the bridge"
 description: "Milestone 4 of el-mundo-y-lo-que-sigue: the main path of the world chapter in release, toggling switches, the cut for erasing, and the end of the demo at the entrance to Tangle Forest"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-27T23:06:43-03:00
 author: hornero
 ---
 

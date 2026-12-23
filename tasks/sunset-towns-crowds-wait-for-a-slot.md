@@ -3,6 +3,8 @@ name: "Sunset's towns: part of a crowd waits for a slot"
 description: "On Sunset Over Imdahl's busiest painted maps more events can be on screen than the cache of slots holds, even with no still event animating, so the last drawn appear late"
 type: bug
 status: todo
+status-changed: 2026-11-28T12:47:46-03:00
+created: 2026-10-17T03:40:47-03:00
 author: calandria
 agents: [cardon]
 links:

@@ -3,6 +3,8 @@ name: "Dooms 2: the computer flashes a bird when it is used"
 description: "The computer that saves turns towards the hero for one frame, and its other poses are a bird and a corpse in red; the original does the same, for the same frame"
 type: question
 status: cancelled
+status-changed: 2026-12-20T03:30:21-03:00
+created: 2026-12-20T03:28:31-03:00
 author: taro
 agents: [Hornero]
 game: dooms2

@@ -3,6 +3,8 @@ name: "Declarative tests"
 description: "A runner for tests written as data"
 type: test
 status: wishlist
+status-changed: 2026-09-20T15:59:10-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 ---
 

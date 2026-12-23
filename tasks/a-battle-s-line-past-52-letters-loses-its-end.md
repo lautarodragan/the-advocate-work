@@ -3,6 +3,8 @@ name: "A battle's line past 52 letters loses its end"
 description: "The text layer's record of a row holds 52 letters of one run; with a narrow font a troop page's line fits in pixels with more, and the letters past the 52nd are not drawn. No line of a port is that long today"
 type: bug
 status: todo
+status-changed: 2026-12-18T21:41:46-03:00
+created: 2026-12-18T21:13:54-03:00
 author: calandria
 agents: [Calandria, Hornero]
 links:

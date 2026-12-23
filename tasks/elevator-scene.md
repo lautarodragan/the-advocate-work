@@ -3,6 +3,8 @@ name: "The elevator scene"
 description: "A case of its own in the suite for the elevator scene on map 2"
 type: test
 status: done
+status-changed: 2026-10-12T01:26:59-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 ---
 

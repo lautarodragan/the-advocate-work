@@ -3,6 +3,8 @@ name: "Ignore the color codes in messages, for now"
 description: "\\c[n], \\C[n] and \\s[n] in a box leave it out entirely; have them ignored as the waits already are, as debt"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T01:48:44-03:00
 agents: [Tijereta]
 assignee: taro
 author: aguara

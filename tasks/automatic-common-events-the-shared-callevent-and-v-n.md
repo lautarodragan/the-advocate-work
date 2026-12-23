@@ -3,6 +3,8 @@ name: "Automatic common events, the shared CallEvent and \\V[n]"
 description: "Phases 4 and 5 of the picture system: what the compiler and the interpreter lack for ABL's portable console, all generic"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T01:41:45-03:00
 assignee: taro
 author: taro
 ---

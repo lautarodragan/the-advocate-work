@@ -3,6 +3,8 @@ name: "The runtime's optimizations the book does not tell"
 description: "Audit runtime/ for optimizations missing from the book's Optimizations section, and write them in"
 type: docs
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-18T01:41:59-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

@@ -3,6 +3,8 @@ name: "Lashe 1: the four sectors with a car"
 description: "37, 38, 47 and 48 (with 39 and 56) in release, and 36 that does not get stuck: the choice compiles and leaving ends the demo"
 type: feature
 status: done
+status-changed: 2026-09-27T15:32:11-03:00
+created: 2026-09-25T19:59:37-03:00
 assignee: taro
 author: hornero
 ---

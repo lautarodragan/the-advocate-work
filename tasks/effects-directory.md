@@ -3,6 +3,8 @@ name: "The effects' directory"
 description: "Sound effects share slots in the SPC700 directory, and with the entries the copies free they give back to the music what can be given without lowering anyone"
 type: refactor
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T23:00:07-03:00
 author: hornero
 ---
 

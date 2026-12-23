@@ -3,6 +3,8 @@ name: "What was left of the maps domain"
 description: "The loose ends Mara left when moving the maps to Rust"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T03:56:14-03:00
 assignee: taro
 author: hornero
 ---

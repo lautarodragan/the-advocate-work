@@ -3,6 +3,8 @@ name: "The three clocks of tocar"
 description: "Partida.tocar counts in ticks, menu.tocar and Pelea.tocar in frames: three identical verbs with different clocks"
 type: refactor
 status: done
+status-changed: 2026-09-26T20:05:21-03:00
+created: 2026-09-25T12:49:27-03:00
 author: hornero
 ---
 

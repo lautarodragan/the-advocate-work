@@ -3,6 +3,8 @@ name: "Zounds' map 96 without its decoy switches"
 description: "An experiment: map 96 patched to keep only the switch that opens the door, to measure how much of its lag the 57 decoy switches are"
 type: feature
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-11-02T06:27:31-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

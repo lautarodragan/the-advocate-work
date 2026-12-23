@@ -3,6 +3,8 @@ name: "The title track keeps playing on starting"
 description: "With MSU-1, the title track keeps playing when the game starts if the first map starts silent"
 type: bug
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T19:36:22-03:00
 author: hornero
 ---
 

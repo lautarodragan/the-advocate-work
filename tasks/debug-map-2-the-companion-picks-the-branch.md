@@ -3,6 +3,8 @@ name: "The debug map, 2: the companion picks the branch"
 description: "The Back Alleys let you move, the party does not get scrambled nor left without a hero when crossing, and the NPC picks the branch the doors apply"
 type: bug
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-27T23:44:43-03:00
 assignee: taro
 author: taro
 ---

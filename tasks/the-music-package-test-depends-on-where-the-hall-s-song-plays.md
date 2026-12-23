@@ -4,6 +4,8 @@ description: "With Estro5-1, the hall's theme, played on any other map of the te
 type: test
 assignee: hornero
 status: todo
+status-changed: 2026-11-30T11:14:16-03:00
+created: 2026-11-30T09:37:10-03:00
 agents: [mulita]
 author: mulita
 links:

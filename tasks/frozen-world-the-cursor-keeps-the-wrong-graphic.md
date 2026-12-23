@@ -3,6 +3,8 @@ name: "Frozen World: the cursor keeps the wrong graphic in the menu and the batt
 description: "In Frozen World's plate menu and battle the hero, which plays the cursor, shows a graphic that is not the one RM2k would show: a soldier when picking the attack plate in battle, and the plate's graphic after leaving the placement screen instead of Ludine"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-19T16:58:58-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

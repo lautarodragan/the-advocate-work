@@ -3,6 +3,8 @@ name: "The 2000 RPG_RT runs under Wine"
 description: "The book's End Game divergence says the 2000 RPG_RT crashes under Wine; on 2026-10-13 it ran ABL's title fine, so what was measured only with the 2015 one can be measured with the one the author used"
 type: research
 status: done
+status-changed: 2026-10-13T12:43:28-03:00
+created: 2026-10-13T12:11:51-03:00
 author: tijereta
 ---
 

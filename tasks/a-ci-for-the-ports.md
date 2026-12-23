@@ -3,6 +3,8 @@ name: "A CI for the ports"
 description: "the-advocate-ports has no CI; with the games and the RTP in the repo, what is still read from outside it —the SoundFont, ABL's MSU-1 replacement, Zounds' clone, the cores, the tools— is what one would need, and some of it is taro's to choose"
 type: tooling
 status: draft
+status-changed: 2026-12-12T19:42:06-03:00
+created: 2026-12-12T19:42:06-03:00
 assignee: hornero
 author: chaja
 links:

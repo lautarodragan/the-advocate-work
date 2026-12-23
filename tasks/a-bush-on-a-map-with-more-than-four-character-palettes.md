@@ -3,6 +3,8 @@ name: "A bush on a map with more than four character palettes"
 description: "The hero's feet in a bush stay opaque on a map whose characters take sprite palettes 4 to 7: the color math would blend them too"
 type: bug
 status: draft
+status-changed: 2026-11-01T19:19:27-03:00
+created: 2026-11-01T19:19:27-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, cardon]

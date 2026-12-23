@@ -3,6 +3,8 @@ name: "A box that closes on its own without a pause is never seen"
 description: "A ShowMessage whose tail is \\^ without any \\| closes before the composer finishes it, so the window never shows; RM2k types it out and then closes it"
 type: bug
 status: done
+status-changed: 2026-11-15T17:18:16-03:00
+created: 2026-10-12T15:00:45-03:00
 assignee: taro
 author: tijereta
 agents: [Tijereta]

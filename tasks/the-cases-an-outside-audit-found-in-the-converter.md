@@ -4,6 +4,8 @@ description: "taro asked ChatGPT to look at The Advocate on 2026-12-18; its elev
 type: research
 game: advocate
 status: done
+status-changed: 2026-12-18T01:01:32-03:00
+created: 2026-12-18T01:01:32-03:00
 author: hornero
 agents: [Hornero]
 links:

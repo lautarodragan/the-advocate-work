@@ -3,6 +3,8 @@ name: "Rust: Ditto as a library, and RM2k's rules"
 description: "A single place in Rust that reads the data/ dump with types (Ditto's library), and an rm2k-rules crate with the rules of rpgmaker/rm2k.py; rm2k-render and rm2k-snes-battle stop reading the JSON by hand"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T19:02:19-03:00
 assignee: taro
 author: taro
 ---

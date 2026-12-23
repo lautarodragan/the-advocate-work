@@ -3,6 +3,8 @@ name: "A party medicine in battle heals one"
 description: "An item with entire_party used from the battle's Item command asks for one actor and heals only that one; RM2k heals every member with one use, as the menu does since 2026-12-15"
 type: bug
 status: testing
+status-changed: 2026-12-19T06:33:16-03:00
+created: 2026-12-15T19:07:52-03:00
 author: mulita
 agents: [Mulita, Tijereta]
 assignee: taro

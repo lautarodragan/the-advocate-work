@@ -3,6 +3,8 @@ name: "Stale comments on the VRAM layouts"
 description: "big_picture.s and vram.rs say things about the layouts that stopped being true when the panorama and painted ones came"
 type: docs
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-12T14:26:33-03:00
 assignee: taro
 author: huron
 agents: [Hurón, Cardón]

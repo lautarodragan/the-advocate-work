@@ -4,6 +4,8 @@ description: "After a press in a ShowWindow list, the line already composed wait
 type: bug
 game: zounds
 status: draft
+status-changed: 2026-12-15T02:03:56-03:00
+created: 2026-12-15T02:03:56-03:00
 author: aguara
 assignee: hornero
 agents: [Aguará]

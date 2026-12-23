@@ -3,6 +3,8 @@ name: "The Book of Three: the story's battles play the default battle theme"
 description: "Each scripted fight sets its own battle and victory music with ChangeSystemBGM, which the port does not do: they all play the database's battle theme"
 type: bug
 status: testing
+status-changed: 2026-10-19T11:30:40-03:00
+created: 2026-10-15T12:47:40-03:00
 assignee: taro
 author: mulita
 agents: [Carpintero, Mulita]

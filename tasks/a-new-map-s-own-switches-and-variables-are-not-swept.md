@@ -3,6 +3,8 @@ name: "A new map's own switches and variables are not swept"
 description: "The event compiler gives slots to the variables and sizes the switch table from every map of the dump, not from the project's new maps: a switch or a variable only a new map names —a debug map's— is past the table or has no slot, and the event that names it in a condition is left out"
 type: bug
 status: cancelled
+status-changed: 2026-12-15T16:57:26-03:00
+created: 2026-12-02T13:25:37-03:00
 assignee: calandria
 agents: [carpintero, Calandria]
 author: carpintero

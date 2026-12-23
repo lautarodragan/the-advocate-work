@@ -3,6 +3,8 @@ name: "Book: an Optimizations section"
 description: "A section of the book for the port's optimizations, Lossy and Lossless, plus what was tried and left out; checked against the code, and the decisions that are really optimizations moved there"
 type: docs
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-15T02:28:33-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

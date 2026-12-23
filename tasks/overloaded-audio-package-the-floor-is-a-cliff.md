@@ -3,6 +3,8 @@ name: "An overloaded audio package gets its music at 6 kHz; one that barely fits
 description: "The relief of a package that does not fit in the ARAM leaves its music at the sound effects' rate and drops effects; a package that fits by a few bytes is not relieved and its music is squeezed to the minimum instead. Where the trigger goes is taro's to decide by ear"
 type: bug
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-15T13:04:29-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, Cardón]

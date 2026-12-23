@@ -3,6 +3,8 @@ name: "The whys of the events, next to the code in Rust"
 description: "The long comments of each command that were left in tools/port/events.py move next to the line they protect, in tools/rm2k-snes/events/"
 type: docs
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T21:13:04-03:00
 assignee: taro
 author: hornero
 ---

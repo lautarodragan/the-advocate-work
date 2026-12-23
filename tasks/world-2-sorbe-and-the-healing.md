@@ -3,6 +3,8 @@ name: "World 2: Sorbe and the healing"
 description: "Milestone 2 of el-mundo-y-lo-que-sigue: the layout with a 256-tile above layer, ChangeEncounterSteps, maps 69 and 76 to 84 in release, the sign on 81 and the end of the demo at Tasgarde's entrance"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-27T13:21:42-03:00
 author: hornero
 ---
 

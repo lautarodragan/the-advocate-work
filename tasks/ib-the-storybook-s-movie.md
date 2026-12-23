@@ -3,6 +3,8 @@ name: "Ib: the storybook's movie"
 description: "Ib's one PlayMovie, the crayon storybook in the Small Room (map 28), leaves its page out, and both of its answers are what opens the room's door: without it the player is shut in. book_1.avi is 86 seconds of 320x240 Cinepak at 30 fps with stereo ADPCM"
 type: feature
 status: testing
+status-changed: 2026-12-21T23:41:49-03:00
+created: 2026-12-15T13:27:36-03:00
 author: cardon
 agents: [Cardón, Mulita]
 game: ib

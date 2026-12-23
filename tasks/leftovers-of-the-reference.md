@@ -3,6 +3,8 @@ name: "Leftovers of the reference"
 description: "Comments that lean on the Python reference, and unused constants"
 type: refactor
 status: done
+status-changed: 2026-09-26T19:11:27-03:00
+created: 2026-09-25T13:32:57-03:00
 author: hornero
 ---
 

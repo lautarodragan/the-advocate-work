@@ -4,6 +4,8 @@ description: "Each stage builds its answer with json! and whoever reads it walks
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T22:34:20-03:00
 assignee: taro
 agents: [calandria, aguara, cardon, carpintero, chaja, mulita, tijereta]
 author: taro

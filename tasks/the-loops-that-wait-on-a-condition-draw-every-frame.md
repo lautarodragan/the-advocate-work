@@ -3,6 +3,8 @@ name: "The loops that wait on a condition draw every frame"
 description: "The harness skips drawing only in loops that know their last frame; `until`, ABL's `wait` and `_one_tick` draw every frame they run, though few of them are looked at"
 type: test
 status: todo
+status-changed: 2026-12-06T00:19:09-03:00
+created: 2026-12-06T00:17:52-03:00
 author: huron
 links:
   found-in: [how-much-of-a-test-is-the-emulator-drawing]

@@ -3,6 +3,8 @@ name: "Desert Nightmare: the locks' pictures are drawn into their rooms"
 description: "The safe (115) and the shrine (161) show their lock's symbols frozen in the room, and opening the lock shows no plate and turns nothing; the original opens a screen with four wheels"
 type: bug
 status: todo
+status-changed: 2026-11-22T01:02:19-03:00
+created: 2026-11-20T21:02:30-03:00
 author: aguara
 agents: [Aguará]
 links:
