@@ -2,9 +2,10 @@
 name: "The runtime's code banks are nearly full"
 description: "On the test game's `lint`, which turns every feature on, FAR2, FAR3 and FAR4 have a few hundred bytes left each and far RAM a few dozen: two branches that link alone may not link together"
 type: chore
-status: draft
+status: doing
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Carpintero]
+assignee: carpintero
 ---
 
 On the night of 2026-12-22 five branches that linked, each on its own, did not together: `FAR4` went 143 bytes past

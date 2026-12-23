@@ -2,10 +2,11 @@
 name: "LISA: the TV stays on the left in its own room"
 description: "With the MSU-1 a song that plays keeps its track, so the TV that starts on the left in the hall of the first house is still on the left in front of it, where the game asks for it in the middle"
 type: bug
-status: todo
+status: doing
 author: huron
 game: lisa-the-first
-agents: [Hurón]
+agents: [Hurón, Calandria]
+assignee: calandria
 links:
   found-in: [with-the-msu-1-a-song-s-balance-is-ignored]
 ---
