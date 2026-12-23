@@ -8,7 +8,7 @@ assignee: huron
 agents: [Hurón]
 game: ib
 links:
-  relates: [ib-played-from-start-to-end, ib-the-portraits-common-events-show-are-pictures-that-may-not-fit]
+  relates: [ib-played-from-start-to-end, ib-the-portraits-common-events-show-are-pictures-that-may-not-fit, ib-the-candle-s-circle-in-the-dark-room-is-black]
 ---
 
 From the build's `degradations.json` and `converter.log`: what is missing, on which map, reached how, and beside
