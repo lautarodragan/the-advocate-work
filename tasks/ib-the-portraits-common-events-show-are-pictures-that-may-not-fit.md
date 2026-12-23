@@ -8,6 +8,7 @@ agents: [Mulita]
 game: ib
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
+  relates: [ib-what-the-build-leaves-out]
 ---
 
 A portrait with no room on its map is the message's face since 2026-12-22,

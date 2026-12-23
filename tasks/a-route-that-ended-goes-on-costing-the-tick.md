@@ -3,9 +3,10 @@ name: "A route that ended goes on costing the tick"
 description: "An event a MoveEvent moved keeps its route slot after the route ends, and each such slot does all its work every tick: on The Longing Ribbon's gates map eleven of twelve cost 0.22 of a frame, and with the rain the map lags"
 type: optimization
 game: the-longing-ribbon
-status: todo
+status: doing
 author: hornero
-agents: [Hornero]
+agents: [Hornero, Carpintero]
+assignee: carpintero
 links:
   found-in: [pushing-against-an-event-costs-the-tick-on-a-full-map]
   relates: [pushing-against-an-event-costs-the-tick-on-a-full-map]

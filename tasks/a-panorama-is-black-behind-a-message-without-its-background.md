@@ -2,10 +2,11 @@
 name: "A panorama is black behind a message without its background"
 description: "On a map whose panorama is BG2 —mode 3—, a line of text without its window takes the panorama off the whole width of the screen and leaves a black band: A Blurred Line's farewell to Lashe City, map 64"
 type: bug
-status: todo
+status: doing
 author: taro
-agents: [Hornero]
+agents: [Hornero, Calandria]
 game: abl
+assignee: calandria
 links:
   relates: [a-panorama-is-black-beside-a-message-s-own-frame]
 ---

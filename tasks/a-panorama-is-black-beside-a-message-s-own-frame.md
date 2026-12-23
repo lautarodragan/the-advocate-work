@@ -2,10 +2,11 @@
 name: "A panorama is black beside a message's own frame"
 description: "On a map whose panorama is BG2 —mode 3—, the lines of a message framed by the game's pictures lose the panorama across the whole screen, not only under the frame: Ib's crayon maps go black around the portrait"
 type: bug
-status: todo
+status: doing
 author: mulita
-agents: [Mulita]
+agents: [Mulita, Calandria]
 game: ib
+assignee: calandria
 links:
   found-in: [a-message-s-pictures-drawn-over-the-map]
   relates: [a-panorama-is-black-behind-a-message-without-its-background]
