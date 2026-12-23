@@ -204,3 +204,21 @@ Before, every one was shrunk into 64x64: 78 at 36 %, 62 at 17 %, 79 and 82 at 12
 **Not covered by any test**: a drawing of more than two rows on a map with more than two; a row's upload yielding to a window's line or to a substitution; `global` on a map that scrolls; an animation on a wrapped map.
 
 **Captures**: `/shared/captures/2026-12-23-abl-battle-animations/`.
+
+### 2026-12-23, Carpintero: Corrections to the entry before, the other ports, and where it is left
+
+**Heads**, branch `carpintero-animations` in each, `main` merged (it had not moved): the-advocate `18f58258`, the-advocate-ports `89668341`, the-advocate-docs `cc96cf4`. When merging: `just install advocate`.
+
+**Corrections to the entry before.**
+
+* ABL's maps show **42** animations, not 41. The one left out is **142**, the tutorial's detect aura on map 58: every cell of it is 50 % transparent, an alpha of 127, under the half a pixel is drawn from, so nothing of it is drawn. In the 64x64 box it showed a cross and stray pixels on five of its 26 frames, which the shrinking's filter left. It is a loss of this change: draft [`abl-a-battle-animation-all-half-transparent-is-not-drawn`](abl-a-battle-animation-all-half-transparent-is-not-drawn.md), with a question for taro.
+* The drawing code is in FAR3 **and FAR4** (`18f58258`): whole in either it overflowed or nearly filled Zounds' bank. The test game's `lint` cartridge has 510 B in its tightest bank, $FF.
+* ABL's scene golden `core-door` had frozen the FURY PUNCH not drawn; three of its ticks moved (ports `89668341`).
+
+**The other ports**, `just build` and `just boot` at the root of the ports with the branch's tools: the twelve build. Free data banks against `main`'s build: Book of Three 67 to 64, Zounds 49 to 46, Frozen World 49 to 47, Desert Nightmare 32 to 31, El Dorado 93 to 92, the rest the same —The Longing Ribbon and Vampires Dawn had none and put more in the `.msu`—. Zounds carries 937 KB of animations, 51 versions. One test went red and was changed: Zounds' lever, whose animation at its size passes over the hero; it asked that no pixel of the hero changed, and now that the hero's colours do not (ports `a539453f`; not seen red again with the bug it guards). No other port's animations were looked at on the screen.
+
+**Run at the end**, on these heads: clippy and rustfmt, `just test`, the crates' tests of images, mapdata, events, convert and patches, Goombario over the test game's cartridges, the test game on both cores (2695 passed), ABL's suite (659 passed), the ports' build; the ports' boot ran with one red, the lever, which passes alone after its change —the whole boot is running again as this is written, and the report says how it ended—.
+
+**Left, as drafts**: [`abl-the-opening-s-maps-have-one-row-for-the-battle-animations`](abl-the-opening-s-maps-have-one-row-for-the-battle-animations.md) —maps 2, 3 and 105 are not at 100 %, and map 157's four are not drawn—; [`a-battle-animation-s-drawing-of-three-rows-shows-late`](a-battle-animation-s-drawing-of-three-rows-shows-late.md), with a question for taro; and 142's. The plan's lent palette and its BG2 band are not built.
+
+**A video with sound was not made**: the walkthrough's plays, which `just video` records, do not reach these scenes in a clip. The captures' folder has three silent clips of the frames with an animation on.
