@@ -107,3 +107,15 @@ taro, in chat, of The Longing Ribbon's map 7:
 > solo hay lag en ese mapa si el clima está prendido (la lluvia). Si lo apago con el debug menu, no hay lag.
 
 It is against what was measured here, no slow tick with rain or without. To be measured again.
+
+### 2026-12-22, hornero: Measured again: the rain of before drew no drops
+
+`walk.py` writes two bytes of `FAR_WEATHER`, the kind and the strength, and not the third, the count of
+drops: `oam_slot` is 104 with its "rain" and without, so its table above, "the same with rain and
+without", compares two dry maps. With the count written, 45, or with the game's own rain after the
+scene, the OAM does fill, 128.
+
+On today's build (the-advocate `94e742b0`, ports `55fbfaae`), with drops, debug build: from (30, 53),
+(30, 46) and (30, 40), standing and holding each direction, snes9x and bsnes take a frame a tick,
+one slow tick of 70 at most, the same as dry; after the scene, too. **So taro's lag is not reproduced on these two cores.** taro
+plays in Mesen: its core is being measured.
