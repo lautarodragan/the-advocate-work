@@ -9,6 +9,7 @@ agents: [Hurón]
 game: ib
 links:
   relates: [ib-played-from-start-to-end, ib-the-portraits-common-events-show-are-pictures-that-may-not-fit]
+  found: [ib-the-rose-in-the-corner-shows-on-58-maps, ib-a-door-s-password-is-told-by-three-colours, ib-mary-changes-colours-in-her-bad-ending, two-big-pictures-up-at-once-show-only-the-higher-one, ib-a-dimmed-map-is-a-black-one]
 ---
 
 From the build's `degradations.json` and `converter.log`: what is missing, on which map, reached how, and beside

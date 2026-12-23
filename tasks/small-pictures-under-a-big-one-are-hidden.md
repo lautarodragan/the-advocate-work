@@ -10,7 +10,7 @@ agents: [Calandria, Hurón]
 links:
   found-in: [zounds-pictures-and-the-picture-made-screens]
   found: [a-small-picture-s-fifteen-colours-lose-a-whole-hue]
-  relates: [zounds-menu-pictures-on-map-136-need-512-tiles, zounds-pick-axe-and-notebook-fit-beside-no-map]
+  relates: [zounds-menu-pictures-on-map-136-need-512-tiles, zounds-pick-axe-and-notebook-fit-beside-no-map, two-big-pictures-up-at-once-show-only-the-higher-one]
 ---
 
 Seen by Tijereta on 2026-10-16, with the-advocate `9407d385` plus the
