@@ -2,9 +2,9 @@
 name: "The Frozen World and LISA the First, played against the original"
 description: "Both cartridges walked by the games' own path beside the original, and what their builds leave out sorted by whether it keeps the player from going on: whether either is complete"
 type: test
-status: doing
+status: testing
 author: taro
-assignee: chaja
+assignee: taro
 agents: [Chajá]
 game: [frozen-world, lisa-the-first]
 links:
@@ -104,3 +104,15 @@ the-advocate.
 
 The milestones beside EasyRPG:
 `/shared/captures/2026-12-23-lisa-and-frozen-world-beside-easyrpg/`.
+
+### 2026-12-23, chaja: Handed back: the suites, and what is to be installed
+
+With the tools of `chaja-played`: `just test-game`, 2597 passed; ABL's
+suite, 660 passed, no golden moved; `just test`, the crate tests of
+`mapdata`, its clippy and `just lint-runtime`, green. The two walks, 50
+cases, green on snes9x. On bsnes 17 of them had passed and none failed when
+the run was cut, some ninety minutes in: which 17 was not kept, so it says
+little.
+
+To merge: `chaja-played` in the-advocate, the ports and the docs; install
+`advocate` before the ports' tests, since LISA's need the fixes.
