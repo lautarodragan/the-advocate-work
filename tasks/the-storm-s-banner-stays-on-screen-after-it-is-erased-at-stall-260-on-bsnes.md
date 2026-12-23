@@ -4,6 +4,8 @@ description: "test_storm.py's stall 260 on bsnes: with one arrival timing the ba
 type: bug
 game: test-game
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-15T08:27:52-03:00
 author: huron
 assignee: taro
 agents: [Hurón]

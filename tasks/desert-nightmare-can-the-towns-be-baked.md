@@ -3,6 +3,8 @@ name: "Desert Nightmare: can the towns be baked?"
 description: "A feasibility study, map by map: whether the hundreds of still events that make Desert Nightmare's towns can be drawn into the background generically, what each rule that rejects them protects, and what does not fit the console's VRAM and CGRAM"
 type: research
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-19T17:54:01-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

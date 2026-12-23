@@ -4,6 +4,8 @@ description: "taro wants The Longing Ribbon (Gibmaker, RPG Maker 2000) ported: t
 type: feature
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-18T01:54:34-03:00
+created: 2026-12-17T16:05:07-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Tijereta]

@@ -3,6 +3,8 @@ name: "Letter spacing, as a knob"
 description: "[text] letter_spacing in the project file: pixels added to the advance of every letter of a variable-width font, so that taro can compare +0, +1 and +2 by playing"
 type: feature
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-03T15:41:35-03:00
 assignee: taro
 author: taro
 ---

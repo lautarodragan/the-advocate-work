@@ -3,6 +3,8 @@ name: "Everything in English: the book's file names and URLs"
 description: "The book's pages keep the Spanish file names they had before the translation: give them English names, redirect the old URLs, and fix every citation in the four repos"
 type: chore
 status: done
+status-changed: 2026-10-13T10:16:54-03:00
+created: 2026-10-12T20:01:03-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

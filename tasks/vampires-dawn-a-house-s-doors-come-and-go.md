@@ -4,6 +4,8 @@ description: "On Shannar (map 15) the blue-roofed house's doors (EV0031 and its 
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-08T19:08:24-03:00
+created: 2026-12-07T18:00:57-03:00
 author: taro
 assignee: taro
 agents: [Calandria]

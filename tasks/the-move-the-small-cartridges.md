@@ -4,6 +4,8 @@ description: "test-teleport-missing deleted, test-twins and Zounds's test-exits 
 type: test
 game: test-game
 status: done
+status-changed: 2026-11-30T06:50:05-03:00
+created: 2026-11-29T21:13:55-03:00
 assignee: hornero
 agents: [carpintero]
 author: hornero

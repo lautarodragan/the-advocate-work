@@ -3,6 +3,8 @@ name: "Desert Nightmare: the silhouette coming down from the warehouse's cabinet
 description: "On map 28, the warehouse's last room, the silhouette that comes down from the cabinet before the monster's battle is a small picture with no sprite tiles to spare, and the scene plays without it; map 21's shadow is drawn since 2026-11-21"
 type: bug
 status: done
+status-changed: 2026-12-06T23:50:40-03:00
+created: 2026-11-21T01:52:09-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

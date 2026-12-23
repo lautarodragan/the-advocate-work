@@ -3,6 +3,8 @@ name: "Let the linker place the far RAM map"
 description: "Move the 24 KB of $7E2000-$7E7FFF written by hand into segments the linker places, sized by the game: 3.5 KB (ABL) to 5.6 KB (Sunset) of slack and holes become one pool, and just space says what is left in total"
 type: feature
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-15T21:09:02-03:00
 assignee: taro
 author: huron
 agents: [Hurón]

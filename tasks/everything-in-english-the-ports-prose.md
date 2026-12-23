@@ -3,6 +3,8 @@ name: "Everything in English: the ports' prose"
 description: "Step 2 of the ports into English: comments, docstrings, READMEs, messages, and the names local to a file, by directory among five agents"
 type: chore
 status: done
+status-changed: 2026-10-13T10:16:54-03:00
+created: 2026-10-12T23:41:58-03:00
 assignee: taro
 author: hornero
 agents: [Aguará, Tijereta, Calandria, Mulita, Cardón]

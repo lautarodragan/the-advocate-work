@@ -3,6 +3,8 @@ name: "Two flashes at once"
 description: "Kersh stays blue on the terrace: two flashes together upload only one palette"
 type: bug
 status: done
+status-changed: 2026-09-26T14:31:50-03:00
+created: 2026-09-23T22:17:44Z
 author: taro
 ---
 

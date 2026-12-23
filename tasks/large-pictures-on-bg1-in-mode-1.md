@@ -3,6 +3,8 @@ name: "Large pictures, on BG1 in mode 1"
 description: "Phase 3 of the picture system: the ones that cover the screen with the map hidden (the Diff photos, the instructions on 49 and 285, GTest4 with waves, the ending on 309) on BG1 switched to mode 1 while they are shown"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T01:41:45-03:00
 assignee: taro
 author: taro
 ---

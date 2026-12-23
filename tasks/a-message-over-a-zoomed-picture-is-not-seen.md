@@ -4,6 +4,8 @@ description: "A big picture whose size a MovePicture changes ends in mode 7, whi
 type: feature
 game: the-longing-ribbon
 status: todo
+status-changed: 2026-12-18T02:06:37-03:00
+created: 2026-12-18T00:23:41-03:00
 author: tijereta
 agents: [Tijereta]
 links:

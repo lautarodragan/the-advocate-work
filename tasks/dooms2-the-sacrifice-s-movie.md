@@ -3,6 +3,8 @@ name: "Dooms 2: the sacrifice's movie is not played"
 description: "Dooms 2's one PlayMovie, on map 54: its page compiles since 2026-12-21 and goes on without the movie. Ib's was rebuilt out of its shots as pictures; whether this one is worth the same is taro's"
 type: feature
 status: done
+status-changed: 2026-12-22T00:38:58-03:00
+created: 2026-12-21T23:41:49-03:00
 author: mulita
 agents: [Mulita]
 assignee: hornero

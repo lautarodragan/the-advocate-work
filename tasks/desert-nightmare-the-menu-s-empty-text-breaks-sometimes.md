@@ -3,6 +3,8 @@ name: "Desert Nightmare: the menu's empty text breaks sometimes"
 description: "In the game's menu, the 'You have no notes' or 'You have no items' text sometimes comes out cut into two narrow lines, in a box with another frame, depending on which detail was opened before"
 type: bug
 status: done
+status-changed: 2026-11-22T00:47:45-03:00
+created: 2026-11-21T18:35:40-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

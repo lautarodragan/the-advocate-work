@@ -3,6 +3,8 @@ name: "The book: the board against RM2k, in English"
 description: "The artifact \"El motor contra RPG Maker 2000\" into the book as HTML as is, translated into English, and linked from a page"
 type: docs
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-10T17:32:04-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

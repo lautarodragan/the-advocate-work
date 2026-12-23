@@ -3,6 +3,8 @@ name: "Unused items at the start of each game's database"
 description: "Do the eight games leave RM2k's default items unused at the start of the item table? A measurement, for a quick fix to the 255-item limit"
 type: research
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-14T15:33:14-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

@@ -3,6 +3,8 @@ name: "Desert Nightmare: the menu's boxes update in part"
 description: "After each press in the B menu its windows take several frames to redraw, and meanwhile show half the old state and half the new: a title over another note's text, two texts over each other, a box missing"
 type: bug
 status: done
+status-changed: 2026-11-21T18:43:58-03:00
+created: 2026-11-21T01:02:29-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

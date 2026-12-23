@@ -3,6 +3,8 @@ name: "A window without a background could copy the layer above"
 description: "A message without its background takes the layer above off its text lines across the whole screen, because both are BG2; the one path left is to copy the layer above's cells into the window's plane on those lines, aligned with the camera, at the price of moving the text up to seven pixels and of losing the layer above inside the cells with letters"
 type: feature
 status: done
+status-changed: 2026-11-14T16:36:00-03:00
+created: 2026-11-02T00:28:51-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

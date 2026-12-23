@@ -3,6 +3,8 @@ name: "A MoveEvent on an event the map does not have leaves its page out"
 description: "Vampires Dawn moves events 18 on map 58 and 26, 43 and 44 on map 224, which those maps do not have; the compiler refuses the target and the whole page goes"
 type: bug
 status: testing
+status-changed: 2026-12-16T08:47:51-03:00
+created: 2026-10-14T21:45:00-03:00
 author: huron
 assignee: taro
 agents: [Cardón]

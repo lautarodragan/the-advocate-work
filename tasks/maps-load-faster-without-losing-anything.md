@@ -3,6 +3,8 @@ name: "Maps load faster without losing anything"
 description: "Measure where a map load spends its frames, phase by phase and map by map, in every game, and cut what can be cut without losing quality or features"
 type: optimization
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-18T17:59:45-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

@@ -3,6 +3,8 @@ name: "A door decompresses the whole bytecode of the map it leaves"
 description: "When a page goes on after a Teleport —every door—, code_carry_after decompresses all of the left map's bytecode: Desert Nightmare's maps carry ~14 KB each, some two to five frames per door"
 type: refactor
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-10-18T20:54:31-03:00
 assignee: taro
 agents: [cardon]
 author: cardon

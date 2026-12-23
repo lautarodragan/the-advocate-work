@@ -3,6 +3,8 @@ name: "ABL's tests, without opcodes"
 description: "That no Python test needs the numbers of the bytecode: the ones that build bytecode by hand move to cases with RM2k commands, the ones that check what was compiled move to Rust, and the ones that decode the music ask the audio binary for it"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T18:25:34-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "GROUND_LOST_MAX counts a still pixel once per animation frame"
 description: "Wally counts the ground's merged pixels over every frame of the ChipSet's animation at once, so on a map with three frames a still pixel counts three times, and GROUND_LOST_MAX (1,024) is in practice a third of that on screen"
 type: bug
 status: done
+status-changed: 2026-12-03T01:14:32-03:00
+created: 2026-12-02T16:33:24-03:00
 assignee: hornero
 agents: [aguara, carpintero]
 author: hornero

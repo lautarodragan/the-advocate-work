@@ -3,6 +3,8 @@ name: "The window with more than 15 colors"
 description: "A System whose window (background, frame, arrow, cursor, font and shadow) goes over the colors that fit stops the whole game today; have Adeleine reduce it instead of stopping, for any game"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-05T20:19:31-03:00
 agents: [Tijereta]
 assignee: taro
 author: aguara

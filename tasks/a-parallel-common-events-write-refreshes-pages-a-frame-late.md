@@ -3,6 +3,8 @@ name: "A parallel common event's write refreshes the pages a frame late"
 description: "What a parallel common event writes changes the active pages only on the next frame, after the autostart pages were already looked at; in RM2k it is refreshed before the map's events look"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-19T00:59:41-03:00
 author: calandria
 assignee: taro
 agents: [Hurón]

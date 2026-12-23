@@ -3,6 +3,8 @@ name: "The save carries its version"
 description: "That a save from another build be rejected cleanly instead of loading corrupted"
 type: bug
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T00:26:10-03:00
 author: hornero
 ---
 

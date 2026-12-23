@@ -3,6 +3,8 @@ name: "Zounds has no far RAM for ShowWindow"
 description: "The first ShowWindow in Zounds, its notebook, overflows FARRAM by 179 bytes: ShowWindow takes about 2 KB of far RAM, almost all SW_MAP, and Zounds has 1,903 left"
 type: bug
 status: done
+status-changed: 2026-12-15T02:45:05-03:00
+created: 2026-12-14T15:40:40-03:00
 author: aguara
 assignee: taro
 agents: [Aguará]

@@ -3,6 +3,8 @@ name: "The hero name screen"
 description: "EnterHeroName (10740) doesn't exist in the engine: only Dooms 2 uses it, once. Design discussed with taro: the cursor in objects, the BG1 background only from the System, the face outside BG1 and the gradient through HDMA"
 type: feature
 status: cancelled
+status-changed: 2026-12-17T16:05:07-03:00
+created: 2026-10-11T15:18:53-03:00
 author: taro
 agents: [Hornero]
 links:

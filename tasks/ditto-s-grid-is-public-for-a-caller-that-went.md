@@ -3,6 +3,8 @@ name: "Ditto's dump::grid is public for a caller that went"
 description: "dump::grid was made public for rm2k-sketch to write .tiles; sketch went, and its only caller is the dump itself"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:35:16-03:00
 author: aguara
 assignee: taro
 agents: [Carpintero]

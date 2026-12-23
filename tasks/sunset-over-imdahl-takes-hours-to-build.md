@@ -3,6 +3,8 @@ name: "Sunset Over Imdahl takes hours to build"
 description: "Sunset's release takes ~2 h 40 min; a single one of its 138 large images takes 4 minutes. Suspect: 27a28646, Adeleine's palettes per group of tiles"
 type: bug
 status: done
+status-changed: 2026-10-11T22:53:18-03:00
+created: 2026-10-10T21:07:59-03:00
 assignee: taro
 author: hornero
 agents: [Calandria]

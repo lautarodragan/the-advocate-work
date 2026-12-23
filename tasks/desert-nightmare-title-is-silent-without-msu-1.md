@@ -3,6 +3,8 @@ name: "Desert Nightmare's title is silent without MSU-1"
 description: "The title's song, music13, only has an MSU-1 track, so without MSU-1 the title plays nothing"
 type: bug
 status: done
+status-changed: 2026-11-20T00:06:58-03:00
+created: 2026-10-16T22:16:04-03:00
 author: hornero
 ---
 

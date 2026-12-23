@@ -4,6 +4,8 @@ description: "On twenty-odd maps the sprite bank or its palettes have no room fo
 type: feature
 game: the-longing-ribbon
 status: queued
+status-changed: 2026-12-23T15:49:31-03:00
+created: 2026-12-18T00:23:41-03:00
 author: tijereta
 agents: [Tijereta]
 assignee: tijereta

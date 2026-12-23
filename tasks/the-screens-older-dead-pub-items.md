@@ -4,6 +4,8 @@ description: "rm2k-snes-screens has pub functions, methods and fields that nothi
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-27T14:35:29-03:00
 assignee: taro
 agents: [Carpintero, calandria]
 author: carpintero

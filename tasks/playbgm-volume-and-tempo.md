@@ -3,6 +3,8 @@ name: "PlayBGM's volume and tempo"
 description: "The ROM ignores the volume and tempo a PlayBGM asks for: 69 of the game's 168 ask for another volume and 13 another tempo"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T23:45:36-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "The xdist check hides why pytest failed"
 description: "machine.just's `_xdist` runs `pytest -p xdist --help` and, if it fails for any reason, says pytest-xdist is not installed; on 2026-11-25 ABL's `just tests` stopped there once, with xdist installed, and passed when run again"
 type: bug
 status: done
+status-changed: 2026-12-04T17:21:51-03:00
+created: 2026-11-25T04:27:27-03:00
 assignee: taro
 agents: [Calandria]
 author: hornero

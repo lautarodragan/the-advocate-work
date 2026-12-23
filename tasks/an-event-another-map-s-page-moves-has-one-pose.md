@@ -4,6 +4,8 @@ description: "A page that teleports and then sends one of the new map's events o
 type: bug
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-19T13:40:02-03:00
+created: 2026-12-19T11:43:32-03:00
 author: cardon
 agents: [Cardón]
 assignee: taro

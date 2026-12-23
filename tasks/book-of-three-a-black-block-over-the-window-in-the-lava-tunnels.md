@@ -3,6 +3,8 @@ name: "Book of Three: a black block over the window in the lava tunnels"
 description: "On map 46 the message window carries a black block over its lower right corner, about 32 by 8 pixels with a ragged top"
 type: bug
 status: testing
+status-changed: 2026-10-20T17:00:29-03:00
+created: 2026-10-19T11:19:25-03:00
 assignee: taro
 author: calandria
 agents: [Calandria, Chajá, Mulita]

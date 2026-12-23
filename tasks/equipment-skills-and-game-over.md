@@ -3,6 +3,8 @@ name: "Equipment, skills and Game Over"
 description: "ChangeEquipment, ChangeSkills and GameOver, which were blocking the rooftop and the Workshop"
 type: feature
 status: done
+status-changed: 2026-09-22T04:17:19Z
+created: 2026-09-21T16:20:14Z
 author: hornero
 ---
 

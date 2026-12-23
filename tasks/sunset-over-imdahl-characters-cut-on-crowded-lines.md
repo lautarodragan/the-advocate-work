@@ -3,6 +3,8 @@ name: "Sunset over Imdahl: characters cut on crowded lines"
 description: Crowded maps put more characters on a line than the console draws —nine characters are 36 slivers, past the PPU's 34—, and the ones further back lose columns or vanish; `just objects-per-line <game>` counts them
 type: bug
 status: draft
+status-changed: 2026-11-18T01:11:24-03:00
+created: 2026-11-18T01:11:24-03:00
 author: mulita
 agents: [cardon]
 links:

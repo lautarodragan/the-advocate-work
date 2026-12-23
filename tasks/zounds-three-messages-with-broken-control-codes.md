@@ -3,6 +3,8 @@ name: "Zounds: three messages with broken control codes"
 description: "A colour code missing its letter, a \\v[20] where the game's slow text is \\s[20], and a stray backslash: the game's own data, seen while fixing its spelling"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-20T11:43:36-03:00
 assignee: taro
 author: calandria
 agents: [Calandria]

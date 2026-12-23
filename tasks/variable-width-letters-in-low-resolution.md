@@ -3,6 +3,8 @@ name: "Variable-width letters, in low resolution"
 description: "Espinillo's low-variable-width font across the whole game: the message window, the menu, the battle and the shops with composed text and per-letter advance, and box layout by pixel width"
 type: feature
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-03T03:23:38-03:00
 assignee: taro
 author: taro
 ---

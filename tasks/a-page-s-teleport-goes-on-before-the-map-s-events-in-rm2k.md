@@ -3,6 +3,8 @@ name: "A page's teleport goes on before the map's events in RM2k"
 description: "After a Teleport from a foreground page, easyrpg runs that page once when the transition ends and before the frame's map events; the console runs it after them, so what it does next is seen by the map's events a frame later"
 type: bug
 status: draft
+status-changed: 2026-12-17T01:12:29-03:00
+created: 2026-12-17T01:12:29-03:00
 author: huron
 links:
   found-in: [a-map-s-parallel-events-first-run-after-the-fade-in-not-in-its-black]

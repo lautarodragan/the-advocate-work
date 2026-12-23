@@ -4,6 +4,8 @@ description: "Since B4 and B1, the converter reads Wally's typed answer, turns i
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-24T11:37:50-03:00
 assignee: taro
 author: calandria
 agents: [calandria]

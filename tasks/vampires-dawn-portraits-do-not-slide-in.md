@@ -4,6 +4,8 @@ description: "The introductions show a big portrait at transparency 100 half off
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-08T19:08:24-03:00
+created: 2026-12-04T22:29:46-03:00
 assignee: taro
 agents: [Cardón, Calandria]
 author: cardon

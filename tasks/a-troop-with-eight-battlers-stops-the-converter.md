@@ -4,6 +4,8 @@ description: "The battle has sprite palettes for seven distinct battlers; Alter 
 type: bug
 game: alter-aila
 status: draft
+status-changed: 2026-12-15T14:41:01-03:00
+created: 2026-12-15T14:41:01-03:00
 author: calandria
 links:
   found-in: [alter-aila-what-it-takes-to-port]

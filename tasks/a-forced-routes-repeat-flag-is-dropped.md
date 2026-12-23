@@ -3,6 +3,8 @@ name: "A forced route's repeat flag is dropped"
 description: "A MoveEvent with 'repeat' set runs its route once: OP_ROUTE has no bit for it and the compiler only reads the flag to check the frequency"
 type: bug
 status: done
+status-changed: 2026-12-16T16:42:10-03:00
+created: 2026-10-14T19:42:48-03:00
 author: cardon
 agents: [Calandria]
 ---

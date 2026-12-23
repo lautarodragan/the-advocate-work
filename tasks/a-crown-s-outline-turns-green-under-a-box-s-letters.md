@@ -4,6 +4,8 @@ description: "Under a box without its window over the layer above, on the test g
 type: bug
 game: test-game
 status: todo
+status-changed: 2026-12-08T23:13:11-03:00
+created: 2026-11-29T22:02:06-03:00
 assignee: hornero
 agents: [huron]
 author: huron

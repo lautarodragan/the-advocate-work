@@ -3,6 +3,8 @@ name: "The hero's speed with L and R"
 description: "L lowers and R raises the hero's movement speed"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T22:25:32-03:00
 assignee: taro
 author: taro
 ---

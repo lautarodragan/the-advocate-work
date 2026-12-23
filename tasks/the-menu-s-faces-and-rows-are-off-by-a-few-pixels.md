@@ -3,6 +3,8 @@ name: "The menu's faces and rows are off by a few pixels"
 description: "In the pause menu's party list the face sits a pixel off the selection box, and the HP, MP and EXP rows are spaced unevenly: wide between H and B, almost nothing between B and EP"
 type: bug
 status: testing
+status-changed: 2026-12-14T15:42:25-03:00
+created: 2026-12-14T11:59:35-03:00
 author: hornero
 agents: [Hornero, Hurón]
 assignee: taro

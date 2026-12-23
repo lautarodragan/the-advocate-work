@@ -3,6 +3,8 @@ name: "ABL's project file"
 description: "Steps 3 and 4 of the plan: ABL's knobs move out of the code into rom/rm2k-snes.toml, and cartridges.py stays as the mechanism that reads it"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T02:44:13-03:00
 assignee: taro
 author: hornero
 ---

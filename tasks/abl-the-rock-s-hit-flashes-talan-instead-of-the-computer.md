@@ -3,6 +3,8 @@ name: "ABL: the rock's hit flashes Talan instead of the computer"
 description: "In the Lazer Teeth HQ, when the thrown rock hits the computer, Talan flashes red instead of the computer, while the hit animation plays on the computer"
 type: bug
 status: done
+status-changed: 2026-11-23T03:35:49-03:00
+created: 2026-11-22T19:59:29-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Calandria]

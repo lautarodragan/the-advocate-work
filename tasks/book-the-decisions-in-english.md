@@ -3,6 +3,8 @@ name: "The book: the decisions, in English"
 description: "The 40 decisions in decisiones/ to the book, translated: the tools' ones to decisions/, ABL's to ports/abl/decisions/"
 type: docs
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-10T17:30:33-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

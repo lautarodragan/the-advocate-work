@@ -4,6 +4,8 @@ description: "The test game's release has no room for the shop's party window: t
 type: bug
 game: test-game
 status: draft
+status-changed: 2026-11-30T09:22:10-03:00
+created: 2026-11-30T09:22:10-03:00
 assignee: hornero
 agents: [calandria]
 author: calandria

@@ -3,6 +3,8 @@ name: "Decisions and divergences, by repo"
 description: "Classify each file in workflow/decisiones/ and workflow/divergencias/ by whether it goes to the tools repo or to ABL's, for the split"
 type: docs
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T04:00:17-03:00
 assignee: taro
 author: taro
 ---

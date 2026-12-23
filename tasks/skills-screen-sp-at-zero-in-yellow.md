@@ -3,6 +3,8 @@ name: "Skills screen: SP at zero in yellow"
 description: "With 0 SP the original paints the SP in the System's 'low' colour, yellow; the port's skills screen paints them white"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:41:56-03:00
+created: 2026-10-12T20:10:41-03:00
 author: hornero
 ---
 

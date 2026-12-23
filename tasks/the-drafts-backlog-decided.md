@@ -3,6 +3,8 @@ name: "The drafts backlog, decided"
 description: "107 drafts, mostly the agents', waited for taro to read them; one pass with AGENTS.md's criteria: each goes to todo, is closed, or carries a question for taro in its own log, assigned to them"
 type: docs
 status: done
+status-changed: 2026-11-24T05:16:31-03:00
+created: 2026-11-24T05:04:30-03:00
 assignee: taro
 agents: [cardon]
 author: taro

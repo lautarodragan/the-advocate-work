@@ -3,6 +3,8 @@ name: "The Longing Ribbon: the figures of map 103 miss pieces"
 description: "\"FARCHIE!\" builds two figures and a face out of sixty-seven events; forty of them want a slot of a cache of nineteen, a line asks for up to 43 slivers with the hero, and one screen for 137 objects of the 128, so pieces are not drawn"
 type: bug
 status: todo
+status-changed: 2026-12-22T05:45:51-03:00
+created: 2026-12-21T21:33:44-03:00
 author: cardon
 game: the-longing-ribbon
 assignee: hornero

@@ -4,6 +4,8 @@ description: "On Shannar (map 15), from (14, 10) to (17, 10), the cobbled road i
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-07T17:59:38-03:00
+created: 2026-12-07T14:18:44-03:00
 assignee: taro
 agents: [Chajá]
 author: taro

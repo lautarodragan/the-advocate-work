@@ -4,6 +4,8 @@ description: "Since the party holds conditions, a poison caught in battle stays 
 type: bug
 game: abl
 status: testing
+status-changed: 2026-11-02T02:09:55-03:00
+created: 2026-11-01T19:31:56-03:00
 assignee: taro
 author: mulita
 agents: [Mulita, Cardón]

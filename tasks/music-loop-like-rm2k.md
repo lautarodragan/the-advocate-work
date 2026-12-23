@@ -3,6 +3,8 @@ name: "The music's loop, like RM2k"
 description: "Neither of the two paths loops like RPG_RT: the MSU-1 goes back to 0 after 2-6 s of fluidsynth tail; without MSU-1 it cuts at the last note; neither skips the initial silence nor reads CC111"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-11T04:53:08-03:00
 assignee: taro
 author: taro
 agents: [Hornero, Tijereta]

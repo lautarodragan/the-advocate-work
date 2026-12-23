@@ -3,6 +3,8 @@ name: "Four ports tests read build/release, which the debug build does not write
 description: "Since the debug build went to build/debug/, `test_zounds.py`, `test_zounds_skill_screen.py` and `test_invisible_walls.py` open `<game>/build/release/…` after `build(game)`: in a fresh worktree they fail with FileNotFoundError, and in an old checkout they read a stale release build"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-20T23:39:00-03:00
 author: tijereta
 agents: [Tijereta, Hornero]
 assignee: taro

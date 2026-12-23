@@ -4,6 +4,8 @@ description: "A golden of the warehouse's scene in ABL as the game plays it —t
 type: test
 game: abl
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-12-01T14:10:30-03:00
 assignee: taro
 agents: [mulita]
 author: taro

@@ -3,6 +3,8 @@ name: "Map 11 redesigned"
 description: "The 52 light tiles become tiles: from 30 fps to smooth. Undone on 2026-10-20, when the original fit in the frame"
 type: bug
 status: done
+status-changed: 2026-09-21T07:09:09Z
+created: 2026-09-20T23:02:39Z
 author: hornero
 ---
 

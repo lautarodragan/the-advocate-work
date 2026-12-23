@@ -3,6 +3,8 @@ name: "Battle animations and full screens still keep their most used colours"
 description: "The rule taro took out of the small pictures, which loses the hue of what is small, is still the one of the battle animations' fifteen colours, of a battle backdrop's and of a full screen's image: whether something is lost there has not been measured"
 type: bug
 status: todo
+status-changed: 2026-12-22T12:32:12-03:00
+created: 2026-12-22T04:12:29-03:00
 author: huron
 agents: [Hurón]
 links:

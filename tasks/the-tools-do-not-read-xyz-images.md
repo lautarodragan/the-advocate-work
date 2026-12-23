@@ -3,6 +3,8 @@ name: "The tools do not read XYZ images"
 description: "RPG Maker 2003 saves images as .xyz (a zlib stream of a 256-colour palette and indices); the finders accept the extension but nothing decodes it, so a 2003 game's build stops at its System. Zounds has 186 of them"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-15T15:10:02-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

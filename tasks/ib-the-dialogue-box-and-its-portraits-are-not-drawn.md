@@ -3,6 +3,8 @@ name: "Ib: the dialogue box and its portraits are not drawn"
 description: "Every line of Ib's dialogue is a picture frame (waku) and a portrait picture (icon_*) around a transparent message window. On the console the map goes black while a message is up, the frame is the System's and the portrait is missing; the converter says it cannot draw them on 70 maps, and the common events' ones on all of them"
 type: bug
 status: draft
+status-changed: 2026-12-15T13:27:36-03:00
+created: 2026-12-15T13:27:36-03:00
 author: cardon
 agents: [Cardón]
 game: ib

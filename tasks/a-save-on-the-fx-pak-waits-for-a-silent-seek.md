@@ -4,6 +4,8 @@ description: "With a .msu, the FX Pak writes the .srm to its card only at a data
 type: bug
 game: abl
 status: done
+status-changed: 2026-11-17T11:03:24-03:00
+created: 2026-11-17T00:32:01-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, Hurón]

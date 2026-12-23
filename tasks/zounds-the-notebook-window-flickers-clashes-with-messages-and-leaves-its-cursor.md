@@ -3,6 +3,8 @@ name: "Zounds: the notebook window flickers, clashes with messages and leaves it
 description: "The notebook as ShowWindow: blue System frames on opening and closing, a ShowMessage over it drawn without its box or half-transparent, the selection rectangle and sometimes the text left on the map after closing, and the whole menu feels laggy"
 type: bug
 status: testing
+status-changed: 2026-12-15T05:37:19-03:00
+created: 2026-12-15T00:03:57-03:00
 author: taro
 assignee: taro
 agents: [Aguará]

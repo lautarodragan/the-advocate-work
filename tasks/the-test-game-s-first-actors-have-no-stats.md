@@ -4,6 +4,8 @@ description: "Actors 1 to 3 of the test game's database —the Hero, Alda and Br
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-29T22:01:38-03:00
 assignee: taro
 agents: [calandria, Mulita]
 author: calandria

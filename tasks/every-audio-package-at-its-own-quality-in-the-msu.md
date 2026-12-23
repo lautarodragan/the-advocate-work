@@ -4,6 +4,8 @@ description: "A ROM with its .msu and without the .pcm tracks: the SPC700 plays 
 type: research
 game: abl
 status: done
+status-changed: 2026-12-06T23:48:31-03:00
+created: 2026-12-06T04:54:27-03:00
 assignee: taro
 author: taro
 agents: [Hornero, Chajá]

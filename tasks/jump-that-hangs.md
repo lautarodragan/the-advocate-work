@@ -3,6 +3,8 @@ name: "The jump that hangs"
 description: "A jump at the end of a forced route leaves the hero floating forever"
 type: bug
 status: done
+status-changed: 2026-09-23T22:17:44Z
+created: 2026-09-22T23:00:39Z
 author: taro
 ---
 

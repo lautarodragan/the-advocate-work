@@ -3,6 +3,8 @@ name: "A common event's copy on a map takes the id a call to a missing event nam
 description: "The copy a map gets of a common event with pictures takes the id after the map's highest; a CallEvent on that map to that id, which RM2k skips because the event does not exist, then runs the copy instead"
 type: bug
 status: done
+status-changed: 2026-12-22T22:40:38-03:00
+created: 2026-12-20T21:12:15-03:00
 author: calandria
 agents: [Calandria]
 game: [frozen-world]

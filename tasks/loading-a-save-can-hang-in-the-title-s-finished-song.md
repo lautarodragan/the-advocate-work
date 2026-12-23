@@ -4,6 +4,8 @@ description: "Continue gives the save's music_off back with interrupts on, some 
 type: bug
 game: test-game
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-17T08:19:57-03:00
 author: mulita
 agents: [Mulita, Calandria]
 assignee: taro

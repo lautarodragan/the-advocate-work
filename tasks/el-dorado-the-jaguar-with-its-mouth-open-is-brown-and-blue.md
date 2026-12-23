@@ -4,6 +4,8 @@ description: "On map 6 the jaguar's pose with its mouth open is the right one si
 type: bug
 game: el-dorado
 status: testing
+status-changed: 2026-12-19T11:43:32-03:00
+created: 2026-12-19T08:49:25-03:00
 author: hornero
 assignee: taro
 agents: [Cardón]

@@ -3,6 +3,8 @@ name: "Ib: two doors shut by code that never runs"
 description: "The pages of the doors on maps 48 and 63 open the name screen only with actor 4 in the party, whom nothing ever adds: the original goes the other way, which needs no typing. The page is left out for the dead half and both doors stay shut"
 type: bug
 status: testing
+status-changed: 2026-12-18T14:13:32-03:00
+created: 2026-12-18T09:56:04-03:00
 author: calandria
 agents: [Calandria, Hornero]
 game: ib

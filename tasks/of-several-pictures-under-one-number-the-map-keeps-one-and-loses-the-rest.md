@@ -3,6 +3,8 @@ name: "Of several pictures under one number the map keeps one, and loses the res
 description: "The rule that draws still pictures into the map keeps the one shown most under each number; the others, and a scene's, have their commands accepted without being done, and the build does not say so"
 type: bug
 status: testing
+status-changed: 2026-12-19T01:40:07-03:00
+created: 2026-12-18T22:59:16-03:00
 assignee: taro
 author: taro
 agents: [Hornero, Tijereta]

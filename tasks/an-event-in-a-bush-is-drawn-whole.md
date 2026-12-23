@@ -3,6 +3,8 @@ name: "An event in a bush is drawn whole"
 description: "Only the hero's feet are half transparent in a bush; an event standing on a bush terrain is drawn opaque"
 type: bug
 status: draft
+status-changed: 2026-11-01T19:19:27-03:00
+created: 2026-11-01T19:19:27-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, cardon]

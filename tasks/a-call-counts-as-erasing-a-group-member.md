@@ -3,6 +3,8 @@ name: "A call counts as erasing a group's member"
 description: "`group.rs` in Wally refuses as a group member every still event whose page has a CallEvent, as if any call could erase it; a-call-counts-as-erasing-a-still-event fixed the same rule for the events drawn one by one"
 type: feature
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T01:03:08-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero, Tijereta]

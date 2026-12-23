@@ -3,6 +3,8 @@ name: "Desert Nightmare's boot: snes9x and bsnes part on a message's blank when 
 description: "With the lent pictures, map 16 loads in 24 frames instead of 22 and bsnes then blanks one page of the intro's message a tick later than snes9x: `just boot` red on desert-nightmare, sixteen ticks apart"
 type: bug
 status: done
+status-changed: 2026-12-13T05:18:08-03:00
+created: 2026-12-13T04:43:21-03:00
 author: calandria
 agents: [Calandria]
 assignee: calandria

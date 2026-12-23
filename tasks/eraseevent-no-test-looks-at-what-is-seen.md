@@ -3,6 +3,8 @@ name: "EraseEvent: no test looks at what is seen"
 description: "That an erased event stops being drawn, stops blocking, and that a parallel one that erases itself is cut, is enforced by no test: it was looked at playing Desert Nightmare"
 type: test
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 agents: [Tijereta, Hurón]
 game: test-game

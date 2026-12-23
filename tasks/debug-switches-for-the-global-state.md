@@ -3,6 +3,8 @@ name: "Debug switches for the global state"
 description: "Switches in the debug screen to turn off the state the game leaves on across maps —the tint, the on-screen timer, the weather…— so lag and other bugs can be bisected in taro's own game"
 type: feature
 status: done
+status-changed: 2026-11-20T13:07:03-03:00
+created: 2026-11-17T13:17:58-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

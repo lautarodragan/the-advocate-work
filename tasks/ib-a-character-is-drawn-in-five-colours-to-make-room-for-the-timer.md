@@ -3,6 +3,8 @@ name: "Ib: on 42 maps a character is drawn in five colours to make room for the 
 description: "Where the palettes are full, the timer's digits take eleven entries of one character's palette, and it is drawn in the three to six colours left: people, pictures on the walls, Garry; on The Longing Ribbon, 27 maps. The timer could be the one that is lent colours"
 type: bug
 status: queued
+status-changed: 2026-12-23T15:01:50-03:00
+created: 2026-12-23T08:34:29-03:00
 author: chaja
 agents: [Chajá]
 game: ib

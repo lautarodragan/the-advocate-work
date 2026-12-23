@@ -3,6 +3,8 @@ name: "advocate as a static musl binary"
 description: "The release binaries link against glibc; a static musl advocate would run on any Linux with nothing beside it. Optional, and much less of a priority than embedding the runtime (taro's)"
 type: refactor
 status: wishlist
+status-changed: 2026-12-05T23:42:39-03:00
+created: 2026-12-05T23:42:39-03:00
 author: taro
 agents: [Hornero]
 links:

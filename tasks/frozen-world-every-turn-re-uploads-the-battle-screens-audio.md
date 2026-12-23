@@ -3,6 +3,8 @@ name: "Frozen World: every turn re-uploads the battle screen's audio"
 description: "Each turn of a fight teleports map 3 → map 1 → map 3, and each teleport uploads the map's audio package again: a tick of ~62 frames entering map 1 and ~34 entering map 3, about 66 frames of every turn"
 type: bug
 status: done
+status-changed: 2026-12-01T16:58:36-03:00
+created: 2026-10-17T04:16:44-03:00
 assignee: taro
 agents: [Chajá, Carpintero]
 author: aguara

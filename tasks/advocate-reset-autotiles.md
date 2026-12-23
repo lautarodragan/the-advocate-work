@@ -4,6 +4,8 @@ description: "A subcommand that rewrites a .tiles in place with each autotile ce
 type: feature
 game: advocate
 status: todo
+status-changed: 2026-11-27T22:14:29-03:00
+created: 2026-11-27T22:14:29-03:00
 author: taro
 links:
   relates: [rm2k-sketch-becomes-a-library]

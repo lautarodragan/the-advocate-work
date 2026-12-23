@@ -3,6 +3,8 @@ name: "Desert Nightmare: light masks placed by an anchor are not drawn"
 description: "On 17 maps that scroll —the motel's rooms, the warehouse, the dream, the mines, the workshop's cellar— the light mask is placed at an anchor event's screen position, read into variables, and the console leaves it out: the rooms are lit as by day"
 type: bug
 status: todo
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-19T22:57:08-03:00
 agents: [cardon]
 author: huron
 game: desert-nightmare

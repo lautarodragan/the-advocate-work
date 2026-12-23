@@ -3,6 +3,8 @@ name: "Parallel common events don't run"
 description: "Parallel common events run in the ROM, each with its own interpreter, the pure ones only when what they read changes, and Loop compiles; what still does not run in each game is in drafts"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

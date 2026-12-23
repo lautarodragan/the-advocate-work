@@ -3,6 +3,8 @@ name: "A saturated tint in battle works out each colour with the multiplier"
 description: "The battle's scene still saturates its colours one by one, some six lines each, where the map does it in tables since 2026-12-17: a step of a troop page's TintScreen with a saturation would take two or three frames"
 type: bug
 status: draft
+status-changed: 2026-12-17T02:46:16-03:00
+created: 2026-12-17T02:46:16-03:00
 author: huron
 agents: [Hurón]
 links:

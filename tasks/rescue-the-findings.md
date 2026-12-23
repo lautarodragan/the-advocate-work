@@ -3,6 +3,8 @@ name: "Rescue the findings"
 description: "Read the tasks in testing/ and move to tasks/draft/ the findings that were left loose —unfixed errors, uncovered paths, 'the next thing, measured'—, and to each port's 'Known issues' what is seen while playing"
 type: docs
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-11T15:56:54-03:00
 agents: [Calandria]
 assignee: taro
 author: taro

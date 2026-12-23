@@ -3,6 +3,8 @@ name: "Latin-1 letters stop a box"
 description: "A text box with a letter outside printable ASCII —é, ñ, ¿, ü, ß, …— leaves its whole page out: it is most of what Zounds and Vampires Dawn lose of their messages"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-15T21:19:06-03:00
 assignee: taro
 author: mulita
 agents: [Mulita, Aguará]

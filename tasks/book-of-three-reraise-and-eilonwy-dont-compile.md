@@ -3,6 +3,8 @@ name: "The Book of Three's Reraise doesn't compile"
 description: "Its last parallel common event, Reraise, stopped at an actor's HP branch; it compiles since 2026-10-15, and Eilonwy's Upgrades since 2026-10-14"
 type: bug
 status: testing
+status-changed: 2026-10-15T00:40:36-03:00
+created: 2026-10-12T17:20:23-03:00
 assignee: taro
 author: aguara
 agents: [Calandria, Mulita]

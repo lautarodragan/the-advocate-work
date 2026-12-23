@@ -3,6 +3,8 @@ name: "The errors that name neither the map nor the song"
 description: "'the song uses N sounds…' does not say which song or which map, and 'this map can't carry a message window' does not carry the map number on its line"
 type: chore
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-11T00:36:55-03:00
 assignee: taro
 author: cardon
 agents: [Hornero, Cardón]

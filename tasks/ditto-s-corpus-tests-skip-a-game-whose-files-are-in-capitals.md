@@ -3,6 +3,8 @@ name: "Ditto's corpus tests skip a game whose files are in capitals"
 description: "With DITTO_CORPUS on Sunset Over Imdahl, which ships RPG_RT.LDB and RPG_RT.LMT, every corpus test of Ditto skips: `common::files` looks for RPG_RT.ldb in that case only"
 type: test
 status: todo
+status-changed: 2026-12-12T18:57:58-03:00
+created: 2026-12-12T18:54:39-03:00
 author: mulita
 assignee: hornero
 links:

@@ -4,6 +4,8 @@ description: "When no map shares slots, share_data is one byte, and if the bank 
 type: bug
 game: advocate
 status: done
+status-changed: 2026-11-28T16:18:13-03:00
+created: 2026-11-24T12:59:43-03:00
 author: cardon
 agents: [cardon]
 links:

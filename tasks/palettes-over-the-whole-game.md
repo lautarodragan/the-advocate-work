@@ -3,6 +3,8 @@ name: "Palettes over the whole game"
 description: "Compute the palettes with all the images at once"
 type: feature
 status: wishlist
+status-changed: 2026-09-20T15:59:10-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 links:
   relates: [one-optimisation-for-all-the-converter-s-decisions]

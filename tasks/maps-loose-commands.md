@@ -3,6 +3,8 @@ name: "The maps' loose commands"
 description: "The small cases that leave pages out: ChangeGold by variable, EraseEvent before a jump, the screen position in ControlVars, the cut in ChangeScreenTransitions, and the ControlVars = 999999 of common event 45"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-05T01:25:03-03:00
 agents: [Aguará, Chajá]
 assignee: taro
 author: aguara

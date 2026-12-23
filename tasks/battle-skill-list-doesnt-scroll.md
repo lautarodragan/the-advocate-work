@@ -3,6 +3,8 @@ name: "The battle's skill list doesn't scroll"
 description: "The battle gathers at most 16 skills and shows 14: with more, the others can't be used, and the last two are picked without being seen"
 type: bug
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-04T01:12:58-03:00
 assignee: Chingolo
 author: carpintero
 ---

@@ -3,6 +3,8 @@ name: "Translucent events that move are baked opaque"
 description: "A translucent event is blended into its graphic against the floor where it starts, so one that walks carries that floor with it; taro: measure, then color math on the maps that need it"
 type: feature
 status: done
+status-changed: 2026-12-14T02:04:41-03:00
+created: 2026-12-13T01:45:15-03:00
 assignee: taro
 author: hornero
 agents: [Aguará]

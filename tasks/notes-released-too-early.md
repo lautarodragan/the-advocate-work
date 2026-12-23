@@ -3,6 +3,8 @@ name: "Notes released too early"
 description: "When a note steals another's voice, the stolen note's scheduled release cuts off the new one"
 type: bug
 status: done
+status-changed: 2026-09-26T14:31:50-03:00
+created: 2026-09-25T21:18:40-03:00
 author: hornero
 ---
 

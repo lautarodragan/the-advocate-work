@@ -3,6 +3,8 @@ name: "The mode 7 pilot, for the zoom of the Diff photos"
 description: "A test ROM that does the 100 to 0 % zoom of a Diff photo in mode 7, with the variants that fit in its 256 tiles, so taro can see it on the TV"
 type: research
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-02T11:17:16-03:00
 assignee: taro
 author: taro
 ---

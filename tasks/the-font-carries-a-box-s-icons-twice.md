@@ -4,6 +4,8 @@ description: "An ExFont icon used both by the database and by a message box goes
 type: refactor
 game: zounds
 status: wishlist
+status-changed: 2026-11-28T12:47:46-03:00
+created: 2026-11-22T16:35:58-03:00
 author: aguara
 agents: [cardon]
 links:

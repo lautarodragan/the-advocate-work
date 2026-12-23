@@ -3,6 +3,8 @@ name: "The bare window's arrow keeps its band on maps with eight sprite palettes
 description: "Where no sprite palette or no two sprite tiles are free, the arrow of a message without a background stays in the window's cells and its bottom row still hides the layer above: in A Blurred Line, the busy maps, the city of Core and Manta's memory among them"
 type: feature
 status: todo
+status-changed: 2026-11-28T03:11:56-03:00
+created: 2026-10-18T22:09:07-03:00
 author: chaja
 agents: [cardon]
 links:

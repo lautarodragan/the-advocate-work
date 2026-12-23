@@ -3,6 +3,8 @@ name: "An InputNumber after a label has no message to go into"
 description: "Zounds' dice man (map 156, event 26) asks for the die's number with a ShowMessage, a Label and then the InputNumber: the label sits between them, so the number is a window of its own, which the ROM does not draw, and the page stays out"
 type: bug
 status: cancelled
+status-changed: 2026-12-15T16:57:26-03:00
+created: 2026-11-02T00:34:59-03:00
 agents: [cardon, Calandria]
 author: calandria
 assignee: calandria

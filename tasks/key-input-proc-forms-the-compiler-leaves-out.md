@@ -3,6 +3,8 @@ name: "KeyInputProc: the forms the compiler leaves out"
 description: "Some directions and not others, the timed form of RPG Maker 2003 and the keys the pad does not have: no game of the nine asks for the first two, and the third is noted as a degradation"
 type: feature
 status: wishlist
+status-changed: 2026-10-16T20:41:20-03:00
+created: 2026-10-16T01:21:55-03:00
 author: aguara
 ---
 

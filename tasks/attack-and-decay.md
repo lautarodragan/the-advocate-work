@@ -3,6 +3,8 @@ name: "Attack and decay"
 description: "Each instrument's envelopes, read from the SoundFont"
 type: feature
 status: done
+status-changed: 2026-09-26T14:31:50-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 ---
 

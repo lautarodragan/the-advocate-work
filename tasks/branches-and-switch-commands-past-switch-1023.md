@@ -4,6 +4,8 @@ description: "ControlSwitches on a switch past the ROM's 1024 compiles and write
 type: bug
 game: [frozen-world, vampires-dawn]
 status: done
+status-changed: 2026-12-22T22:40:38-03:00
+created: 2026-10-14T20:30:28-03:00
 assignee: taro
 author: calandria
 agents: [Tijereta, Carpintero]

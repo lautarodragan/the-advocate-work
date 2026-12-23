@@ -3,6 +3,8 @@ name: "The farm's goldens move with the bank packing"
 description: "paradise-127-celebration and paradise-127-farmers-jump catch four farmers in the other frame of their idle animation when map 127's data lands in other banks, with nothing changed in the map or the runtime"
 type: bug
 status: todo
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-01T20:50:18-03:00
 author: tijereta
 agents: [cardon]
 links:

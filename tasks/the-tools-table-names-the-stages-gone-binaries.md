@@ -4,6 +4,8 @@ description: "The book's \"What goes in, what comes out\" table still calls each
 type: docs
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-27T22:57:03-03:00
 assignee: taro
 agents: [chaja]
 author: calandria

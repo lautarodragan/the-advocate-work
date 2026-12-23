@@ -3,6 +3,8 @@ name: "Frozen World: the first battle shows the wrong enemy"
 description: "The game's first battle, started by a plant on the map, shows a dark hooded figure —the final enemy's or the intro's wizard's graphic— instead of the plant"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-19T22:11:25-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

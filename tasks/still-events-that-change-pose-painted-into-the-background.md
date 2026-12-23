@@ -3,6 +3,8 @@ name: "Still events that change pose, painted into the background"
 description: "A map that lines many still CharSet events up —Zounds' map 96, fifty-six floor switches— draws each as a 32x32 object: past eight and a half on a line the console drops slivers, and sixty objects cost the frame two; painted into the background, with their cell written again when their pose changes, they would cost neither"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-02T01:10:13-03:00
 assignee: taro
 author: cardon
 agents: [Cardón]

@@ -3,6 +3,8 @@ name: "The slot screen shows no HP"
 description: "Every save's row shows the level and not the leader's hit points, which RPG_RT writes after it: \"L 1\" where the original says \"L 1  HP 40\""
 type: bug
 status: done
+status-changed: 2026-12-16T16:42:10-03:00
+created: 2026-10-20T16:57:04-03:00
 author: huron
 agents: [Hurón, cardon, Mulita]
 ---

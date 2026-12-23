@@ -3,6 +3,8 @@ name: "The text screens draw Latin-1"
 description: "The message boxes draw the accents, ¿, ¡, umlauts and ß each game uses; the menu, the shops, the battle, the slots, \\N[0] and a troop page's box still show the plain stand-ins. Measure the room each screen has for those glyphs and estimate the work before doing it"
 type: feature
 status: done
+status-changed: 2026-11-23T03:35:49-03:00
+created: 2026-11-22T16:23:23-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Aguará, Calandria]

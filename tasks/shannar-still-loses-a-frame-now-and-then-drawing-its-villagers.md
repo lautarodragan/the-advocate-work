@@ -3,6 +3,8 @@ name: "Shannar still loses a frame now and then, drawing its villagers"
 description: "After the lag cuts, Vampires Dawn's Shannar (15, and 150) runs at 1.13 frames a tick standing near its centre and 1.18 walking: one tick in eight goes over a frame. What is left is drawing its 47 villagers —build_oam, the pose cache, emitting objects—, not their steps"
 type: improvement
 status: draft
+status-changed: 2026-12-06T21:40:09-03:00
+created: 2026-12-06T21:40:09-03:00
 author: hornero
 agents: [Hornero]
 links:

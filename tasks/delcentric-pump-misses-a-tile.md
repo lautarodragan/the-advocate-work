@@ -3,6 +3,8 @@ name: "Delcentric Factory: the right pump misses a tile"
 description: "Of the two decorative pumps on the left of map 17, the right one misses a tile in one of its two frames; the left one is right"
 type: bug
 status: done
+status-changed: 2026-10-13T12:03:23-03:00
+created: 2026-10-12T21:02:39-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

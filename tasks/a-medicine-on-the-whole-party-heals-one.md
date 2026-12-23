@@ -3,6 +3,8 @@ name: "A medicine on the whole party heals one"
 description: "A medicine marked entire_party opens the actor choice with the bar on one row and heals only that one, where RM2k puts the bar over everyone and heals the whole party"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-02T01:40:09-03:00
 agents: [cardon, Mulita]
 author: chaja
 assignee: taro

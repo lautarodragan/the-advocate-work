@@ -3,6 +3,8 @@ name: "A crowd too big for the sprite cache takes turns"
 description: "When more characters are on screen than the sprite cache has slots, the furthest from the hero wait for good; instead the ones beyond a distance take turns, one slot handed over per vblank, so each blinks out of phase with the others"
 type: feature
 status: todo
+status-changed: 2026-12-08T22:41:23-03:00
+created: 2026-12-08T22:41:23-03:00
 assignee: hornero
 author: taro
 links:

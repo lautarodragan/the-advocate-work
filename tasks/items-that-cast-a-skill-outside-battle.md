@@ -4,6 +4,8 @@ description: "The items screen greys the special items that cast a skill, like A
 type: feature
 game: abl
 status: testing
+status-changed: 2026-11-02T01:40:09-03:00
+created: 2026-10-13T15:17:48-03:00
 assignee: taro
 author: hornero
 agents: [Chajá, Cardón]

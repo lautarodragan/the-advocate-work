@@ -3,6 +3,8 @@ name: "Warm cartridges in ten seconds"
 description: "Second round of optimising `just cartridges`: taro's goal was under 10 s warm, with no refactors and all of rom/build identical byte for byte"
 type: refactor
 status: done
+status-changed: 2026-09-26T20:24:23-03:00
+created: 2026-09-26T20:24:23-03:00
 author: taro
 ---
 

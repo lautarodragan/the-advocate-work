@@ -3,6 +3,8 @@ name: "Zounds: three messages name an item otherwise"
 description: "The steal message says Grasa de Camello for the item Grasa de Camaro, the chef's menu Puré con Papas for Puré de Papas, the fishing score Kinshi for the fish Kinsh"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-20T11:43:36-03:00
 assignee: taro
 author: calandria
 agents: [Calandria]

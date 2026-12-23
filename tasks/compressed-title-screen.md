@@ -3,6 +3,8 @@ name: "The compressed title screen"
 description: "The title takes 31.7 KB uncompressed; in LZ2, by the same path as the Game Over, it would be 15.2 KB without changing a pixel"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T13:14:30-03:00
 assignee: Chajá
 author: taro
 ---

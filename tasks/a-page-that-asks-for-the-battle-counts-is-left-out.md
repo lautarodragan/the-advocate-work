@@ -3,6 +3,8 @@ name: "A page that asks for the battle or save counts is left out"
 description: "ControlVars' Other operands 3 to 7 did not compile. Vampires Dawn's own menu, common event 25, and two pages of its ending ask for them"
 type: bug
 status: testing
+status-changed: 2026-12-23T06:45:36-03:00
+created: 2026-12-23T02:27:07-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

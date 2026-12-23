@@ -4,6 +4,8 @@ description: "The converter writes the ROM's data into `mapdata.inc` as `.byte $
 type: optimization
 game: vampires-dawn
 status: done
+status-changed: 2026-12-06T00:30:33-03:00
+created: 2026-12-04T11:04:30-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero]

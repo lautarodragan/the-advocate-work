@@ -3,6 +3,8 @@ name: "A map's song can let its first note out before its events run"
 description: "song_hold holds the stream some instructions after music_start let it go: an irq_music in between plays the song's first frame, and the note rings through the whole pass in the black, where the map's event was about to ask for another song"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-17T11:07:07-03:00
 author: calandria
 agents: [Calandria]
 game: test-game

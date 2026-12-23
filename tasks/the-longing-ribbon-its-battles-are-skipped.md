@@ -4,6 +4,8 @@ description: "Every fight is common event 6, which does not compile: it names tw
 type: feature
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-18T06:43:46-03:00
+created: 2026-12-18T00:10:51-03:00
 author: tijereta
 agents: [Tijereta]
 assignee: taro

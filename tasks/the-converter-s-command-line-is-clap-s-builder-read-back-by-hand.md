@@ -4,6 +4,8 @@ description: "rm2k-snes-convert declares its 23 flags with clap's builder API an
 type: refactor
 game: advocate
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-23T19:02:25-03:00
 author: calandria
 agents: [cardon]
 links:

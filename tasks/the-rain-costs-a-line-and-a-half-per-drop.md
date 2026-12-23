@@ -4,6 +4,8 @@ description: "Strong rain, 75 drops, costs 0.44 frames a tick between rain_oam a
 type: optimization
 game: vampires-dawn
 status: done
+status-changed: 2026-12-06T23:32:00-03:00
+created: 2026-12-06T18:19:14-03:00
 assignee: taro
 author: cardon
 agents: [Cardón]

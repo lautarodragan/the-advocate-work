@@ -3,6 +3,8 @@ name: "ABL: the last leaders' names are cut in the slot screen"
 description: "With every map, the slot screen shows \"Advocat\", \"Royal D\" and \"ABL 2.0\" where the original shows the whole name: the name field is seven cells"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-14T10:54:48-03:00
 assignee: taro
 author: chaja
 agents: [Hurón]

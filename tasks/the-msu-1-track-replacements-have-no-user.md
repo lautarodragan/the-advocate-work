@@ -3,6 +3,8 @@ name: "The MSU-1 track replacements have no user"
 description: "Since ABL stopped passing Gaden.mp3, no port passes --replacements: the tools' feature that takes a song's MSU-1 track from a recording is code nobody runs but its unit test. Keep it or remove it?"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-12T21:39:42-03:00
 assignee: taro
 author: chaja
 agents: [Chajá, Aguará]

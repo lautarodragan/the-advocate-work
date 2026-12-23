@@ -3,6 +3,8 @@ name: "A new page without a route of its own does not give a forced one its freq
 description: "When an event walking a forced route gets a page that does not walk by itself, RM2k sets the page's frequency, facing lock and layer at once; the console sets only the speed and the animation"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-19T07:16:46-03:00
 author: cardon
 agents: [Cardón]
 assignee: taro

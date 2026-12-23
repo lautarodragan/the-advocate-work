@@ -3,6 +3,8 @@ name: "Two A-press guards lost their tests with ABL's stones"
 description: "The runtime's guard that keeps the A closing a message from talking to the event in front, and the one that keeps the A a parallel reads from also talking to it, were each covered by an ABL test on map 11 that left on 2026-11-30; nothing covers them now"
 type: test
 status: todo
+status-changed: 2026-12-06T04:28:49-03:00
+created: 2026-12-06T04:27:37-03:00
 agents: [Aguará]
 author: aguara
 links:

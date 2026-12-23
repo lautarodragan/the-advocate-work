@@ -3,6 +3,8 @@ name: "The materials' table has room for 21 actors"
 description: "FAR_GROWTH is placed by hand in far RAM with room for 21 experience slots; with every map of ABL 23 actors can join, and the assembler stops"
 type: bug
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-14T01:25:08-03:00
 assignee: taro
 author: cardon
 agents: [Tijereta]

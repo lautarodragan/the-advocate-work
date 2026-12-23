@@ -4,6 +4,8 @@ description: "The next two parts of terrains-do-what-rm2k-does: a terrain's enco
 type: feature
 game: vampires-dawn
 status: testing
+status-changed: 2026-11-01T20:08:30-03:00
+created: 2026-11-01T18:15:15-03:00
 assignee: taro
 author: taro
 agents: [Aguará, Carpintero]

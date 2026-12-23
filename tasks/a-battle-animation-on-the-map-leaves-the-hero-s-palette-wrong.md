@@ -3,6 +3,8 @@ name: "A battle animation on the map leaves the hero's palette wrong"
 description: "In Zounds' cave (map 114), a ShowBattleAnimation on another event tints the hero while it plays, and when it ends the hero keeps wrong colours until the map is left"
 type: bug
 status: testing
+status-changed: 2026-11-29T06:36:44-03:00
+created: 2026-11-20T22:38:05-03:00
 assignee: taro
 agents: [chaja]
 author: taro

@@ -3,6 +3,8 @@ name: "The Frozen World and LISA the First, played against the original"
 description: "Both cartridges walked by the games' own path beside the original, and what their builds leave out sorted by whether it keeps the player from going on: whether either is complete"
 type: test
 status: testing
+status-changed: 2026-12-23T03:50:02-03:00
+created: 2026-12-22T23:34:04-03:00
 author: taro
 assignee: taro
 agents: [Chajá]

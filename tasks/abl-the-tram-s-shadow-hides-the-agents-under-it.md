@@ -3,6 +3,8 @@ name: "ABL: the tram's shadow hides the agents under it"
 description: "On map 311, Clearing, the hover tram's shadow is a picture at 50 % transparency, which RM2k draws over the events and through which they show darkened; the console mixes a picture's objects with the background layers only, so the agents under it are covered instead"
 type: bug
 status: done
+status-changed: 2026-12-22T22:20:13-03:00
+created: 2026-12-20T21:23:03-03:00
 assignee: taro
 author: taro
 agents: [Hornero, Mulita]

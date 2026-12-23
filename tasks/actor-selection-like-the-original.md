@@ -3,6 +3,8 @@ name: "Actor selection like the original"
 description: "When using an item, actor selection with the windows, the red bar, the item's name and Owned Items, like Scene_ActorTarget"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T19:11:53-03:00
 assignee: taro
 author: taro
 links:

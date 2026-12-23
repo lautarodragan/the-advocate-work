@@ -3,6 +3,8 @@ name: "A ControlVars with six parameters leaves its page out"
 description: "The event compiler refuses a ControlVars with fewer than seven parameters, and the page that holds it is left out with only a count in the converter's log: EasyRPG runs a constant one with six"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-30T09:23:12-03:00
 assignee: taro
 agents: [chaja, Cardón]
 author: chaja

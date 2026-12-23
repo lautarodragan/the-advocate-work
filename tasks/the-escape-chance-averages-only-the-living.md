@@ -4,6 +4,8 @@ description: "The console's ba_average, which InitEscapeChance's two averages co
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-15T07:55:27-03:00
 agents: [Tijereta]
 author: tijereta
 assignee: taro

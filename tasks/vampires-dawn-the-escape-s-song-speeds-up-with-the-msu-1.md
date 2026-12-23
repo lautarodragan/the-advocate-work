@@ -3,6 +3,8 @@ name: vampires-dawn-the-escape-s-song-speeds-up-with-the-msu-1
 description: "Vampires Dawn's escape asks for one song ever faster, 60 to 150; with the MSU-1 it does not speed up. To be made in the port's data with tracks rendered for it, not in advocate"
 type: feature
 status: draft
+status-changed: 2026-12-17T00:29:43-03:00
+created: 2026-12-16T23:55:37-03:00
 author: Hornero
 agents: []
 links:

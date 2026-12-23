@@ -4,6 +4,8 @@ description: "A random operand whose range is 256 or wider does not compile; in 
 type: bug
 game: book-of-three
 status: testing
+status-changed: 2026-10-14T21:28:08-03:00
+created: 2026-10-14T20:30:28-03:00
 assignee: taro
 author: calandria
 agents: [Tijereta, Mulita]

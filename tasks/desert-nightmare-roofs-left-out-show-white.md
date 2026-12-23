@@ -3,6 +3,8 @@ name: "Desert Nightmare: the roofs left out show the panorama's white"
 description: "On maps 4, 14, 61 and 66 the trim leaves out drawn events —the buildings' roofs, drawn on the hero's layer over white holes in the panorama— and the console shows the holes"
 type: bug
 status: done
+status-changed: 2026-11-20T22:29:10-03:00
+created: 2026-10-20T12:16:55-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, Hurón, Cardón]

@@ -4,6 +4,8 @@ description: "Whether a character that stands still steps in place is decided on
 type: bug
 game: frozen-world
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-18T23:14:48-03:00
 assignee: taro
 author: taro
 agents: [Hornero, Cardón]

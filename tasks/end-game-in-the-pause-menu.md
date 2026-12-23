@@ -3,6 +3,8 @@ name: "End Game in the pause menu"
 description: "The pause menu's End Game command has to work as in RM2k"
 type: feature
 status: done
+status-changed: 2026-09-28T16:30:29-03:00
+created: 2026-09-28T15:25:54-03:00
 assignee: Yaguareté
 author: taro
 ---

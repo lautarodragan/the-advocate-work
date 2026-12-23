@@ -4,6 +4,8 @@ description: "RPG Maker 2003's two commands that change an actor's class and bat
 type: feature
 game: alter-aila
 status: todo
+status-changed: 2026-12-15T19:07:52-03:00
+created: 2026-12-15T14:41:01-03:00
 author: calandria
 agents: [Mulita]
 links:

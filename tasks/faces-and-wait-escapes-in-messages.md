@@ -3,6 +3,8 @@ name: "Faces and wait escapes in messages"
 description: "ChangeFaceGraphic and the escapes \\. \\! \\| in the middle of a box leave their page out; in Dooms 2 the start scene of map 2 doesn't run and nothing triggers. Cheap: accept the face as debt (without drawing it) and take the escapes as waits"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-05T23:23:48-03:00
 agents: [Aguará, Tijereta]
 assignee: taro
 author: taro

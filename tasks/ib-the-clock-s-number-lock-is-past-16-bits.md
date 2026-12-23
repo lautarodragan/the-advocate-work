@@ -3,6 +3,8 @@ name: "Ib: the clock's number lock is past 16 bits"
 description: "Map 121's 'Truant Seconds Hand' asks for a five-digit number and compares it with 72391. The ROM has wide variables for exactly that, but variable 68 stays narrow because common event 30 resets variables 1 to 91, so the branch does not compile and the lock never opens"
 type: bug
 status: testing
+status-changed: 2026-12-16T10:13:20-03:00
+created: 2026-12-15T13:27:36-03:00
 author: cardon
 agents: [Cardón, Calandria]
 game: ib

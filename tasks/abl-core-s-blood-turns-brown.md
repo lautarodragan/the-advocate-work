@@ -3,6 +3,8 @@ name: "ABL: Core's blood turns brown"
 description: "On map 3, Emitter Room, the Future1 tile Lysander used as Core's blood on the floor (46,19) comes out brown on the console, from how the colours are grouped into palettes; give the map a tile of its own in Core's blood colours"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-16T18:10:50-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

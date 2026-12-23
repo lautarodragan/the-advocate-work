@@ -3,6 +3,8 @@ name: "The most efficient windows"
 description: "Analyze every window —messages, menus, items, equipment, shop, battle, slots, actor choice, hero name— with a System background configured by knob (gradient or solid color via HDMA/hblank), faces out of BG1 and the cursor in objects; measure and propose"
 type: research
 status: done
+status-changed: 2026-10-12T01:58:43-03:00
+created: 2026-10-11T15:40:59-03:00
 agents: [Tijereta]
 assignee: taro
 author: taro

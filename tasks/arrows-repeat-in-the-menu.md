@@ -3,6 +3,8 @@ name: "The arrows repeat in the menu"
 description: "Holding an arrow in the menu moves the selection on its own after a delay, like RM2k's Input::IsRepeated"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T19:14:04-03:00
 assignee: taro
 author: taro
 ---

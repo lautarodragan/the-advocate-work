@@ -3,6 +3,8 @@ name: "The debug map"
 description: "A room where Begin the Story starts, with a door to each key point of the game —with the state of someone who played up to there— and an NPC per companion"
 type: feature
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-27T22:19:56-03:00
 assignee: taro
 author: taro
 ---

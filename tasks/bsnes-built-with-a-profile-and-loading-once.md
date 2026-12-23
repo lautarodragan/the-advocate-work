@@ -3,6 +3,8 @@ name: "bsnes, two thirds of the suites, could cost a seventh less"
 description: "The bsnes the suites load is built with -O3 and no profile: with gcc's profile-guided optimization a frame costs 13 to 16% less undrawn, with the same screens and memory; and a third to a half of the 0.3 s each console takes to open is hashing the ROM two or three times"
 type: optimization
 status: queued
+status-changed: 2026-12-21T22:22:09-03:00
+created: 2026-12-18T17:15:05-03:00
 author: carpintero
 assignee: hornero
 agents: [Carpintero]

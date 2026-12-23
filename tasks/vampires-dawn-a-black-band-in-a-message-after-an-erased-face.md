@@ -3,6 +3,8 @@ name: "Vampires Dawn: a black band in a message after an erased face"
 description: "The summon's \"Skeleton summoned\" box carries a black band under its text, at the left, where a face would go; it is wider in bsnes than in snes9x, so it reads memory nobody initialised"
 type: bug
 status: done
+status-changed: 2026-12-08T19:08:24-03:00
+created: 2026-12-08T02:28:25-03:00
 author: aguara
 assignee: taro
 agents: [Aguará, Calandria]

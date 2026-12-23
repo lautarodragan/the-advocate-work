@@ -3,6 +3,8 @@ name: "ABL: the Hover-Tram's crowd is cut"
 description: "Map 13 has more characters on a line than the PPU draws; still people could be baked into the background if what they draw outside their cell lands where nobody can stand"
 type: feature
 status: done
+status-changed: 2026-11-20T13:07:03-03:00
+created: 2026-11-17T23:51:09-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

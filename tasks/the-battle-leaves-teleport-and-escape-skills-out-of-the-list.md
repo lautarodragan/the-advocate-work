@@ -3,6 +3,8 @@ name: "The battle leaves teleport and escape skills out of the list"
 description: "RM2k 2000 lists every skill an actor knows in battle, a teleport or escape one grey; this battle leaves them out, so Zounds' Teleport is not in its party's battle list"
 type: bug
 status: done
+status-changed: 2026-12-16T16:42:10-03:00
+created: 2026-10-20T12:13:04-03:00
 author: cardon
 agents: [Cardón, Tijereta]
 links:

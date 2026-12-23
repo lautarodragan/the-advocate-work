@@ -3,6 +3,8 @@ name: "Dooms 2: three autostart pages are lost to their ChangeSpriteAssociation"
 description: "The autostart pages of maps 45, 58 and 59 don't compile: their ChangeSpriteAssociation names a graphic past the eight every map's table reserves"
 type: bug
 status: done
+status-changed: 2026-10-20T11:32:08-03:00
+created: 2026-10-16T21:01:22-03:00
 author: calandria
 ---
 

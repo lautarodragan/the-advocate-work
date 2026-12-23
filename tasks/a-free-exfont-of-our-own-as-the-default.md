@@ -3,6 +3,8 @@ name: "A free ExFont of our own as the default"
 description: "A game whose port names no ExFont drops its `$X` codes; a sheet of 52 icons drawn by us, or made from CC0 ones, could be the default instead"
 type: feature
 status: wishlist
+status-changed: 2026-11-02T12:18:04-03:00
+created: 2026-11-02T12:18:04-03:00
 assignee: ""
 author: taro
 agents: []

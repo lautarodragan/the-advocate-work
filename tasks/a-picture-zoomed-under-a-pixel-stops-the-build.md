@@ -4,6 +4,8 @@ description: "A ShowPicture whose zoom leaves the picture less than a pixel high
 type: bug
 game: the-way
 status: done
+status-changed: 2026-12-10T22:53:31-03:00
+created: 2026-12-10T19:05:51-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

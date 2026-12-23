@@ -3,6 +3,8 @@ name: "A cached map's ground could take the room its cache leaves"
 description: "A map with more tiles than the console holds is fused down to the room of a conversion it does not use; with its own, The Longing Ribbon's first floor and six more maps repeat less, and it costs that cartridge 16 of its last 24 KB"
 type: improvement
 status: wishlist
+status-changed: 2026-12-19T13:40:55-03:00
+created: 2026-12-19T13:40:02-03:00
 author: cardon
 links:
   found-in: [an-event-another-map-s-page-moves-has-one-pose]

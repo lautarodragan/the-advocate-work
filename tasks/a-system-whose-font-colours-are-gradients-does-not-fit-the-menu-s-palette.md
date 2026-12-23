@@ -4,6 +4,8 @@ description: "Alter Aila's font colours are 12-row gradients of up to 9 colours 
 type: bug
 game: alter-aila
 status: draft
+status-changed: 2026-12-15T14:21:26-03:00
+created: 2026-12-15T14:21:26-03:00
 author: calandria
 assignee: taro
 links:

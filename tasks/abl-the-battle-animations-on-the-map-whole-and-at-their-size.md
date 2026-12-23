@@ -4,6 +4,8 @@ description: "Every battle animation A Blurred Line shows on a map is shrunk to 
 type: feature
 game: abl
 status: doing
+status-changed: 2026-12-23T16:34:16-03:00
+created: 2026-12-23T15:43:56-03:00
 author: taro
 assignee: carpintero
 agents: [Carpintero]

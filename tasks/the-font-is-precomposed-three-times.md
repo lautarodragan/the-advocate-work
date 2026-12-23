@@ -3,6 +3,8 @@ name: "The font is precomposed three times"
 description: "Every cartridge carries the font precomposed for the messages, for the text screens and for the slots, eight phases each: about 365 KB, the same letters for three palettes"
 type: refactor
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-20T02:11:22-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero, Calandria]

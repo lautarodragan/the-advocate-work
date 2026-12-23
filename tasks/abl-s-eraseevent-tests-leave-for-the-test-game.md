@@ -3,6 +3,8 @@ name: "ABL's EraseEvent tests leave for the test game"
 description: "The test game's test_erase_event.py now asks everything ABL's test_erase_event_for_real.py asked, of an event with a graphic; ABL's test and its two cases in test-special are left over"
 type: test
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-22T06:01:41-03:00
 assignee: taro
 agents: [cardon, carpintero]
 author: tijereta

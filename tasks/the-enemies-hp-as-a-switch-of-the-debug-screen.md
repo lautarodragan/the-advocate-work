@@ -3,6 +3,8 @@ name: "The enemies' HP as a switch of the debug screen"
 description: "--enemy-hp still works: the target window shows each enemy's HP. taro would put it on the debug screen beside the tint and the weather, but the State page has had no free row since 2026-12-14"
 type: feature
 status: done
+status-changed: 2026-12-22T22:24:17-03:00
+created: 2026-12-20T22:08:12-03:00
 assignee: taro
 author: aguara
 agents: [Aguará, Tijereta]

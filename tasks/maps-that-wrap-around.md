@@ -3,6 +3,8 @@ name: "Maps that wrap around"
 description: "A map with Wrap (scroll_type) is a torus in RM2k —hero, events, camera—; the console stops everything at its edges. Twelve maps of Zounds, Vampires Dawn and Sunset use it; on Zounds 70 it hides a room"
 type: feature
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-19T22:26:13-03:00
 assignee: taro
 author: huron
 agents: [Hurón]

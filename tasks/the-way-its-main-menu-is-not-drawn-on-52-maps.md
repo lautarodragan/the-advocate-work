@@ -3,6 +3,8 @@ name: "The Way: its main menu is not drawn on 52 maps"
 description: "The game's own main menu is five pictures picked with the arrows (common event 135); on 52 of its 53 maps the sprites have no room for them besides the map's own, and the menu opens unseen"
 type: bug
 status: testing
+status-changed: 2026-12-11T10:29:10-03:00
+created: 2026-12-10T19:52:19-03:00
 author: tijereta
 assignee: taro
 agents: [Chajá]

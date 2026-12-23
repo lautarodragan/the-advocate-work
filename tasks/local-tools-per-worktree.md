@@ -3,6 +3,8 @@ name: "Local tools per worktree"
 description: "Each worktree's own bin/, first in just's PATH, instead of ejecutable.py; Rust is compiled only if the agent touches that project"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T00:24:07-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "Vampires Dawn: Grab's scene does not run on the second visit"
 description: "Map 61, event 1's second autostart page (switch 78 \"Asgar trans\" on) does not run when the party comes back with Asgar and Valnar: the player walks free and cannot leave"
 type: bug
 status: done
+status-changed: 2026-12-14T02:04:41-03:00
+created: 2026-12-13T01:45:15-03:00
 assignee: taro
 author: hornero
 agents: [Cardón]

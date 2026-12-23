@@ -4,6 +4,8 @@ description: "a_cached_object_gives_the_dbg_a_fresh_one_gives failed once: the f
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-23T15:53:07-03:00
 assignee: taro
 author: hornero
 agents: [cardon]

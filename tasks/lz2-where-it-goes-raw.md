@@ -3,6 +3,8 @@ name: "LZ2 where it goes raw"
 description: "Compressing with LZ2 what today goes raw and is uploaded on loading: the block table, the bytecode, the battlers, the cutscenes' animations, the font and the light battle backgrounds; some 470 KB in the whole game, without losing anything"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-01T14:17:37-03:00
 assignee: taro
 author: taro
 ---

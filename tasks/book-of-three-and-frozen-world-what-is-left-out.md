@@ -3,6 +3,8 @@ name: "Book of Three and Frozen World: what is left out, and why"
 description: "Both already carry every map; their culprits report still leaves pages and common events out. Which, by which variant of each command, and what fixing each would take"
 type: research
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-14T20:11:03-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

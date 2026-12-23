@@ -3,6 +3,8 @@ name: "The Book of Three: the horsemen's battle never ends"
 description: "Troop 83 has nine members and the cartridge carries eight; its first page leaves only the ninth standing, so the port's battle has no enemy and the story stops in Yern's woods"
 type: bug
 status: testing
+status-changed: 2026-10-15T14:34:57-03:00
+created: 2026-10-15T12:47:40-03:00
 assignee: taro
 author: mulita
 agents: [Mulita, Tijereta]

@@ -3,6 +3,8 @@ name: "The Rust on main is not formatted"
 description: "cargo fmt --all --check fails on the-advocate's main: the terrains' lines in rm2k-snes/battle/src/db.rs and rm2k-snes/mapdata/src/emit.rs, and the conditions' in battle/src/simulate.rs and battle/tests/states.rs, which CI's lint step checks"
 type: bug
 status: done
+status-changed: 2026-11-02T18:42:48-03:00
+created: 2026-11-01T20:50:18-03:00
 author: tijereta
 ---
 

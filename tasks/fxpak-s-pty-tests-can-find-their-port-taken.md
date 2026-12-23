@@ -4,6 +4,8 @@ description: "Under a loaded machine, 7 of the 13 tests of snes/fxpak/tests/pty.
 type: bug
 game: advocate
 status: cancelled
+status-changed: 2026-12-15T16:46:52-03:00
+created: 2026-11-29T06:50:39-03:00
 assignee: carpintero
 agents: [calandria, Carpintero]
 author: calandria

@@ -3,6 +3,8 @@ name: "A page that starts to fix the facing does not turn who it comes to, if it
 description: "An event turned by a route or by the hero gets a page of animation type 2 to 4 with the same drawing: RM2k faces it where that page says, and the console leaves it as it was"
 type: bug
 status: testing
+status-changed: 2026-12-19T15:19:15-03:00
+created: 2026-12-19T13:40:02-03:00
 author: cardon
 assignee: taro
 agents: [Cardón]

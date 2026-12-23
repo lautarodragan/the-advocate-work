@@ -4,6 +4,8 @@ description: "The game lays its night over 43 maps and its fogs over a dozen mor
 type: feature
 game: unterwegs-in-dusterburg
 status: queued
+status-changed: 2026-12-21T22:50:19-03:00
+created: 2026-12-19T10:15:32-03:00
 author: chaja
 agents: [Chajá]
 assignee: hornero

@@ -3,6 +3,8 @@ name: "Zounds: a debug door to the desert's jail"
 description: "One more door in Zounds' debug room: to the desert's jail —or dungeon—, past the crack, the desert's maze and the flags, with what the game has set by then"
 type: feature
 status: done
+status-changed: 2026-11-02T18:21:13-03:00
+created: 2026-11-02T13:37:14-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

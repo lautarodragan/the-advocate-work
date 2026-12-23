@@ -4,6 +4,8 @@ description: "ControlVars with an enemy's HP, MP or stats as the operand, and th
 type: feature
 game: alter-aila
 status: testing
+status-changed: 2026-12-16T11:19:32-03:00
+created: 2026-12-15T14:41:01-03:00
 author: calandria
 assignee: taro
 agents: [Tijereta]

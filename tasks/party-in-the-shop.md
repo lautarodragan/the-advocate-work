@@ -3,6 +3,8 @@ name: "The party in the shop"
 description: "The party's sprites and the 'can equip it' arrows in the shop, like Window_ShopParty"
 type: feature
 status: done
+status-changed: 2026-10-16T02:14:57-03:00
+created: 2026-09-28T21:58:31-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

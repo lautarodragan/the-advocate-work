@@ -4,6 +4,8 @@ description: "Fifteen maps, two beside where the player first walks and one of t
 type: feature
 game: unterwegs-in-dusterburg
 status: queued
+status-changed: 2026-12-21T22:50:19-03:00
+created: 2026-12-15T16:50:38-03:00
 author: chaja
 agents: [Chajá]
 assignee: hornero

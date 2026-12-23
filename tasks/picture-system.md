@@ -3,6 +3,8 @@ name: "The picture system"
 description: "ShowPicture in full, beyond the sign"
 type: feature
 status: done
+status-changed: 2026-10-16T18:04:16-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 ---
 

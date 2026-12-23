@@ -3,6 +3,8 @@ name: "The Way: the pictures its opening grows are not drawn"
 description: "The opening's logos grow from 1% and the title from 75% to 160%; the console does not zoom small pictures, nor show one over 100%, so map 15 is a white screen and map 32 has no title"
 type: feature
 status: done
+status-changed: 2026-12-15T02:15:01-03:00
+created: 2026-12-10T19:52:19-03:00
 author: tijereta
 assignee: taro
 agents: [Calandria]

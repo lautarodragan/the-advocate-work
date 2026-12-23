@@ -3,6 +3,8 @@ name: "Vampires Dawn: the shades stay opaque on Uruya and Iranis"
 description: "On maps 165 and 167, 21 of 43 and 37 of 60 translucent shadows above the hero do not fit painted even with each tile's own colours, and stay objects, opaque over the hero"
 type: bug
 status: draft
+status-changed: 2026-12-07T05:07:40-03:00
+created: 2026-12-07T05:07:40-03:00
 author: cardon
 links:
   found-in: [vampires-dawn-lights-and-shadows-over-the-hero]

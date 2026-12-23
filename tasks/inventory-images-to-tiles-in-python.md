@@ -3,6 +3,8 @@ name: "Inventory: images to tiles in Python"
 description: "Which image-to-tiles conversions are still in Python and which ones Voodoo can do"
 type: refactor
 status: done
+status-changed: 2026-10-12T01:26:59-03:00
+created: 2026-09-22T04:51:02Z
 author: hornero
 ---
 

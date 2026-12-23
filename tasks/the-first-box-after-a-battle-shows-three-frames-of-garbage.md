@@ -3,6 +3,8 @@ name: "The first box after a battle shows three frames of garbage"
 description: "The message window opens over the map with what the battle left in its text tiles: red and white noise in the lines below the first, one line less each frame, for three frames"
 type: bug
 status: done
+status-changed: 2026-12-22T22:24:17-03:00
+created: 2026-12-22T04:31:07-03:00
 author: hornero
 assignee: taro
 agents: [Hornero, Cardón]

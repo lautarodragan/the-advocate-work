@@ -3,6 +3,8 @@ name: "fifteen_bits builds a list of tuples per screen"
 description: "Every comparison at 15 bits turns the screen into a Python list of tuples, one per pixel; with PIL and the comparisons it was about 50 s of ABL's suite's CPU and 40 s of the boot's"
 type: test
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-06T00:17:52-03:00
 author: huron
 assignee: taro
 agents: [Carpintero]

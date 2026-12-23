@@ -3,6 +3,8 @@ name: "A screen flash of more than 255 frames leaves its page out"
 description: "FlashScreen's duration was a byte. Vampires Dawn's map 140 asks for 300 frames in the page where Aysha disappears, which is also the one that goes on with the story: it never ran"
 type: bug
 status: testing
+status-changed: 2026-12-23T06:45:36-03:00
+created: 2026-12-23T02:27:07-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

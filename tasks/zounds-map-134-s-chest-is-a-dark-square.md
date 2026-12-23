@@ -3,6 +3,8 @@ name: "Zounds: map 134's chest is a dark square"
 description: "The chest at (2, 30) of map 134, the cave north of Misërenia, is drawn as a dark brown square on the console, closed and opened; RM2k draws it red"
 type: bug
 status: todo
+status-changed: 2026-11-28T15:34:51-03:00
+created: 2026-11-17T12:11:56-03:00
 author: cardon
 agents: [cardon]
 game: zounds

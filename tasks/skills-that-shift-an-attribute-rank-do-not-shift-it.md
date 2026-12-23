@@ -4,6 +4,8 @@ description: "A skill with affect_attr_defence —Heat Barrier, Cold Barrier— 
 type: bug
 game: abl
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-15T01:53:21-03:00
 assignee: taro
 author: chaja
 agents: [Chajá, Aguará, Cardón]

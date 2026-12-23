@@ -3,6 +3,8 @@ name: "Without the MSU-1 a MIDI's balance follows a recording's curve"
 description: "RPG_RT plays a MIDI's balance by moving every channel's pan, and the SPC700 scales the two sides with easyrpg-player's curve for a recording: at 40, the far side drops 6 dB instead of some 4.4, and at 100 it is still 30 dB down instead of off"
 type: bug
 status: testing
+status-changed: 2026-12-19T15:59:03-03:00
+created: 2026-12-19T13:46:44-03:00
 author: huron
 assignee: taro
 agents: [Hurón]

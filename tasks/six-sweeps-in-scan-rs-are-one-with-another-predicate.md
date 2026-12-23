@@ -4,6 +4,8 @@ description: "has_rain, has_sandstorm, teleports_with_a_facing, transparent_mess
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-23T19:02:25-03:00
 author: calandria
 agents: [cardon, Carpintero]
 assignee: taro

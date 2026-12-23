@@ -3,6 +3,8 @@ name: "Lashe City with the car, up to the race"
 description: "Plan: from the director and Kersh cutscene up to the Teleport to 49, exclusive"
 type: feature
 status: done
+status-changed: 2026-09-27T04:52:53-03:00
+created: 2026-09-25T19:59:37-03:00
 author: taro
 ---
 

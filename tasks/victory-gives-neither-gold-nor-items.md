@@ -3,6 +3,8 @@ name: "Victory gives neither gold nor items"
 description: "RM2k gives and reports the gold and the items on winning; the port does not yet"
 type: feature
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T19:36:22-03:00
 author: hornero
 ---
 

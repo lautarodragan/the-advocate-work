@@ -4,6 +4,8 @@ description: "On several maps the upper part of towers, trees and graves —like
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-04T10:22:08-03:00
+created: 2026-12-04T01:34:40-03:00
 author: hornero
 agents: [Hornero, Cardón]
 links:

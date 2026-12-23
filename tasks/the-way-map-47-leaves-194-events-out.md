@@ -3,6 +3,8 @@ name: "The Way: map 47 leaves 194 events out"
 description: "E1Map14, 170x142 cells, has 372 events and the console's RAM holds 120: after the twins, 194 are left out, 38 of them losing a wall"
 type: bug
 status: draft
+status-changed: 2026-12-10T19:52:19-03:00
+created: 2026-12-10T19:52:19-03:00
 author: tijereta
 assignee: hornero
 links:

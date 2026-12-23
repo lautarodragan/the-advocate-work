@@ -3,6 +3,8 @@ name: "Frozen World does not open under Wine"
 description: "With ABL's RPG_RT copied in, as Dooms 2 needed, the window opens and closes; Wine logs an exception outside the stack limits"
 type: bug
 status: done
+status-changed: 2026-10-17T03:08:14-03:00
+created: 2026-10-17T02:02:37-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

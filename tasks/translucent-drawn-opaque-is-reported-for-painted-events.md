@@ -3,6 +3,8 @@ name: "translucent-drawn-opaque is reported for events Wally painted"
 description: "The degradations list says every translucent page with graphics is drawn opaque, also the ones painted into the map translucent: Shannar (Vampires Dawn, map 15) lists 33 that are drawn shaded"
 type: bug
 status: draft
+status-changed: 2026-12-07T05:07:40-03:00
+created: 2026-12-07T05:07:40-03:00
 author: cardon
 links:
   found-in: [vampires-dawn-lights-and-shadows-over-the-hero]

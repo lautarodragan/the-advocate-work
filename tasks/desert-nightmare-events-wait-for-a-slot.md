@@ -3,6 +3,8 @@ name: "Desert Nightmare: events wait for a slot"
 description: "With the towns painted, 7 maps still have more events on screen than the sprite cache has slots —doors, lights and people that change look, and the exit's walking crowd—: the ones drawn last are not drawn until a slot frees"
 type: bug
 status: todo
+status-changed: 2026-11-28T12:47:46-03:00
+created: 2026-11-19T21:08:39-03:00
 author: cardon
 game: desert-nightmare
 agents: [Cardón]

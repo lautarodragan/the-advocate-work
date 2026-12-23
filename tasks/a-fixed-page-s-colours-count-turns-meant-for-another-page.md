@@ -3,6 +3,8 @@ name: "A fixed page's colours count the turns meant for another page of its even
 description: "The converter counts, for a page that fixes its direction, every pose a route turns its event to, though most of those routes are sent with another page on; a few characters are still drawn with the colours of poses never seen"
 type: improvement
 status: wishlist
+status-changed: 2026-12-19T11:44:44-03:00
+created: 2026-12-19T11:43:32-03:00
 author: cardon
 agents: [Cardón]
 links:

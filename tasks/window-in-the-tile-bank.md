@@ -3,6 +3,8 @@ name: "The window in the tile bank"
 description: "A System with a stretched gradient background asks for one tile per shade: the message window goes over 256 tiles and the actor choice over its VRAM range"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-05T20:53:38-03:00
 agents: [Tijereta]
 assignee: taro
 author: tijereta

@@ -3,6 +3,8 @@ name: "A picture with a few colours too many is not drawn at all"
 description: "When a map's sprite palettes leave a picture one palette short, Wally drops the picture whole instead of giving up a few of its colours: Vampires Dawn's map 88 runs 46 seconds of fading red words over a screen with nothing on it"
 type: bug
 status: todo
+status-changed: 2026-12-13T15:26:54-03:00
+created: 2026-12-13T15:17:46-03:00
 author: hornero
 agents: [Hornero, Hurón]
 links:

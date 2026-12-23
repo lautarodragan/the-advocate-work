@@ -3,6 +3,8 @@ name: "Frozen World: a legible menu, from pictures of our own"
 description: "The custom menu is three pictures (one per highlighted row) whose gradient does not survive the console; redraw them flat in three colours, and let a port's patches carry files that replace the game's by name"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-19T12:23:30-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

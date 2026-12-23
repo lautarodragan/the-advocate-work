@@ -3,6 +3,8 @@ name: "A project with a debug map needs no cases"
 description: "ABL's release carries no test page, but the tools still require [paths] cases, [cases] real_game and debug_map_entry, cases = \"all\" and a case JSON for page 0 and for the debug map's door; the tools could build the door from [debug] debug_map and start the real game with no page"
 type: refactor
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-12-01T01:09:07-03:00
 assignee: taro
 agents: [carpintero]
 author: hornero

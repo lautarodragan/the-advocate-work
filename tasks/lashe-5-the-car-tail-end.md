@@ -3,6 +3,8 @@ name: "Lashe 5: the car's tail end"
 description: "The closing of 36 through the three branches, up to the Teleport to 49 exclusive"
 type: feature
 status: done
+status-changed: 2026-09-27T15:32:11-03:00
+created: 2026-09-25T19:59:37-03:00
 assignee: taro
 author: hornero
 ---

@@ -3,6 +3,8 @@ name: "A debug toggle to walk through everything"
 description: "In a debug build, Select turns on and off walking through walls, events and tiles, as RPG_RT's test play does holding Ctrl"
 type: feature
 status: done
+status-changed: 2026-11-17T01:47:09-03:00
+created: 2026-11-02T18:16:36-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

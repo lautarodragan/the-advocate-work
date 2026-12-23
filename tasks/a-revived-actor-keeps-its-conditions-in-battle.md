@@ -3,6 +3,8 @@ name: "A revived actor keeps its conditions in battle"
 description: "An actor that falls in battle keeps its places until the battle ends, where the death's purge runs; raised in the same battle by a Phoenix Down it gets up still poisoned, where RM2k's death had already taken the poison"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-02T01:52:21-03:00
 assignee: taro
 agents: [cardon, chaja]
 author: mulita

@@ -3,6 +3,8 @@ name: "A parameter with a zero curve is clamped before the equipment is added"
 description: "The ROM clamps an actor's attack, defense, spirit and agility to 1 at the level's value and then adds the equipment; RM2k adds first and clamps after. It only shows with a curve of zeros, which no game of the nine has"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:42:09-03:00
+created: 2026-10-16T01:21:55-03:00
 author: aguara
 ---
 

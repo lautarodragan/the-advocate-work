@@ -4,6 +4,8 @@ description: "With the title and Valnar's box up together, one or the other is d
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-10T22:53:31-03:00
+created: 2026-12-09T21:08:53-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Calandria]

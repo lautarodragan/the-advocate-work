@@ -3,6 +3,8 @@ name: "The item index in 16 bits"
 description: "The cartridge's item tables are indexed with a byte, so ABL's whole release leaves out the items past 255 (a TEMPORARY hack in the converter): index them with a word and remove the hack"
 type: feature
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-15T03:15:32-03:00
 assignee: taro
 author: hornero
 agents: [Chajá]

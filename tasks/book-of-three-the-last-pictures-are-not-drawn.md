@@ -3,6 +3,8 @@ name: "The Book of Three: the closing pictures are not drawn"
 description: "The pictures the game shows over its last two maps (69 and 72) do not fit any VRAM layout and are left out: those moments of the ending are a plain or black screen"
 type: bug
 status: testing
+status-changed: 2026-10-19T11:06:48-03:00
+created: 2026-10-15T12:47:40-03:00
 assignee: taro
 author: mulita
 agents: [Chajá, Mulita]

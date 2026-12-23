@@ -3,6 +3,8 @@ name: "Doors with each package's own samples take longer, and the boot too"
 description: "With samples_per_package_in_msu on ABL, a door takes 0 to 67 frames more in snes9x until the next map's first tick (7 to 9: 109 today, 159), and the boot some 60 more, which is past the harness's BOOT_FRAMES: a title pressed by Session(title=START) arrives before the title. On the FX Pak each seek adds what the emulator does not charge, unmeasured"
 type: improvement
 status: cancelled
+status-changed: 2026-12-06T23:49:50-03:00
+created: 2026-12-06T06:25:45-03:00
 assignee: taro
 author: chaja
 agents: [Chajá]

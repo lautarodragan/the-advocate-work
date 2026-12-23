@@ -3,6 +3,8 @@ name: "MSU-1 coverage"
 description: "No test runs bsnes or mesen-s with the tracks alongside, nor covers just video"
 type: test
 status: todo
+status-changed: 2026-09-25T12:49:27-03:00
+created: 2026-09-25T12:49:27-03:00
 author: hornero
 ---
 

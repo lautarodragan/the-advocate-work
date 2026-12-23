@@ -3,6 +3,8 @@ name: "bsnes draws every frame of the suites"
 description: "The harness tells snes9x not to draw the ticks nobody looks at, but bsnes's libretro target does not ask; drawing is 40% of a bsnes frame, and bsnes is most of the emulation in the boot and the test game"
 type: refactor
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-22T23:47:12-03:00
 author: chaja
 agents: [Chajá, cardon, Carpintero]
 assignee: taro

@@ -4,6 +4,8 @@ description: "Seraphic Blue names 1,382 switches up to 5,000, 793 of them past t
 type: bug
 game: seraphic-blue
 status: draft
+status-changed: 2026-12-15T15:22:26-03:00
+created: 2026-12-15T15:22:26-03:00
 author: aguara
 links:
   found-in: [seraphic-blue-what-it-takes-to-port]

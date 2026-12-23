@@ -3,6 +3,8 @@ name: "The battle's item list leaves out what it cannot use"
 description: "RM2k's battle lists every item the party holds and greys out the ones it cannot use there; the port's lists only the ones it can use, so the test game's Way Home and any key item or equipment are missing from it"
 type: bug
 status: done
+status-changed: 2026-12-16T16:42:10-03:00
+created: 2026-11-22T19:18:29-03:00
 author: hornero
 agents: [cardon, Tijereta]
 links:

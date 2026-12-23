@@ -3,6 +3,8 @@ name: "Desert Nightmare's map 95 trades two events for the map cursor"
 description: "With the message box's pictures gone, the converter draws the menu's map cursor on map 95 and leaves out two events a route dresses, 4 and 13"
 type: bug
 status: todo
+status-changed: 2026-11-22T01:02:19-03:00
+created: 2026-11-21T02:13:14-03:00
 author: huron
 links:
   found-in: [desert-nightmare-own-message-frame]

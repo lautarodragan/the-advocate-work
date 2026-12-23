@@ -4,6 +4,8 @@ description: "`paint_table` (`painted.s`), `sand_table` (`sandstorm.s`), `SHOW_W
 type: test
 game: test-game
 status: wishlist
+status-changed: 2026-12-01T16:07:49-03:00
+created: 2026-12-01T16:03:53-03:00
 author: chaja
 agents: [Chajá]
 links:

@@ -4,6 +4,8 @@ description: "The test game's `test` recipe is `pytest tests {{args}}`: a file p
 type: bug
 game: test-game
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-04T19:32:26-03:00
 author: calandria
 assignee: taro
 agents: [Carpintero]

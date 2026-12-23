@@ -4,6 +4,8 @@ description: "Store panorama tiles in LZ2 instead of raw: ~85 KB freed in ABL's 
 type: feature
 game: abl
 status: done
+status-changed: 2026-11-17T04:45:05-03:00
+created: 2026-11-16T20:40:35-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

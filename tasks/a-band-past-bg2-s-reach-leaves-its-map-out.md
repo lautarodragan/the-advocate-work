@@ -3,6 +3,8 @@ name: "A band past BG2's reach leaves its map out"
 description: "When a map's place title fits the VRAM only where BG2 does not reach its tiles, the emission refuses it and the whole map is left out, instead of the map going in without the title. Read in the code; no port hits it today"
 type: bug
 status: todo
+status-changed: 2026-12-22T05:45:51-03:00
+created: 2026-12-21T20:56:32-03:00
 author: cardon
 assignee: hornero
 links:

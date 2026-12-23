@@ -3,6 +3,8 @@ name: "World 1: map 66 fits"
 description: "Milestone 1 of el-mundo-y-lo-que-sigue: the world map in release, with the fifth VRAM layout, the background in two LZ2 streams and the end of the demo on stepping on Sorbe"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-27T12:32:30-03:00
 author: hornero
 ---
 

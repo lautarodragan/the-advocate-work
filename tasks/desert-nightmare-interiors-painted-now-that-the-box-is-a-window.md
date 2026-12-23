@@ -3,6 +3,8 @@ name: "Desert Nightmare's interiors painted, now that the box is a window"
 description: "42 one-screen interiors were left out of painted_events because the message box's two pictures did not fit beside a painting; since the box is the message window those pictures are never shown, and the 42 can be measured again"
 type: feature
 status: done
+status-changed: 2026-12-01T16:58:36-03:00
+created: 2026-11-21T02:13:14-03:00
 assignee: taro
 game: desert-nightmare
 agents: [Hurón]

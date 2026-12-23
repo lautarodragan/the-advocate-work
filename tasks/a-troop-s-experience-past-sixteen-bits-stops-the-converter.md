@@ -4,6 +4,8 @@ description: "Alter Aila's late troops give up to 300,000 experience and two bos
 type: feature
 game: alter-aila
 status: testing
+status-changed: 2026-12-16T11:19:32-03:00
+created: 2026-12-15T14:26:19-03:00
 author: calandria
 assignee: taro
 agents: [Tijereta]

@@ -3,6 +3,8 @@ name: "Sunset: the map 22 scene in black"
 description: "In a small Sunset Over Imdahl cartridge (maps 11, 22, 21, 23 and 10) the map 22 scene stays black, with or without the party crutch"
 type: bug
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T00:23:59-03:00
 assignee: taro
 author: mulita
 agents: [Mulita]

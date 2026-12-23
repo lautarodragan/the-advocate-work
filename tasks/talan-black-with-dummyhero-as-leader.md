@@ -3,6 +3,8 @@ name: "Talan black with DummyHero as leader"
 description: "an actor without a graphic uploaded fifteen zero colours to sprite palette 0; in the barrel on 14 and in Wick's hideout that palette was Talan's"
 type: bug
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-27T15:54:38-03:00
 assignee: taro
 author: taro
 ---

@@ -4,6 +4,8 @@ description: "When Wally tries a map again to fit its pictures, it takes the try
 type: research
 game: advocate
 status: done
+status-changed: 2026-12-18T06:06:35-03:00
+created: 2026-12-18T01:01:32-03:00
 author: hornero
 agents: [Hornero, Carpintero]
 assignee: taro

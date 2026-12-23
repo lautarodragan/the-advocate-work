@@ -3,6 +3,8 @@ name: "RM2k's ExFont icons in names and texts"
 description: "A `$` and a letter in a name, a description or a message is one of RPG_RT's ExFont icons; the port draws the two characters, and Zounds uses them throughout its items and skills"
 type: feature
 status: done
+status-changed: 2026-11-15T17:18:16-03:00
+created: 2026-11-02T06:09:44-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

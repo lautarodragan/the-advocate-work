@@ -3,6 +3,8 @@ name: "Have Vampires Dawn's map 1 build without its animation box"
 description: "If the box for a map's battle animations doesn't fit in the sprite bank, the map is left without them with a warning, instead of aborting the build"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T12:52:32-03:00
 agents: [Carpintero]
 assignee: taro
 author: taro

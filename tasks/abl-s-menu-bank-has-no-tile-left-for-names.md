@@ -3,6 +3,8 @@ name: "ABL's menu bank has no tile left for names"
 description: "ABL release's slot and menu bank leaves the menu 120 tiles for what it composes, and since the party's conditions the names ask for exactly 120: one more long name or one more condition that outlives a battle and the converter starts leaving faces out"
 type: bug
 status: cancelled
+status-changed: 2026-12-08T02:10:15-03:00
+created: 2026-11-02T02:31:21-03:00
 assignee: hornero
 agents: [cardon]
 author: tijereta

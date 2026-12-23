@@ -3,6 +3,8 @@ name: "An actor nobody adds is never in the party"
 description: "A branch on an actor who is not in the starting party nor in any ChangePartyMembers is always no, so its body is dead: dropping it on purpose, and saying so, keeps a page from being left out for a command that never runs"
 type: feature
 status: todo
+status-changed: 2026-12-18T12:26:03-03:00
+created: 2026-12-18T12:26:03-03:00
 author: taro
 agents: [Hornero]
 links:

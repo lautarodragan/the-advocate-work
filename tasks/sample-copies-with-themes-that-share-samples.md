@@ -3,6 +3,8 @@ name: "Sample copies with themes that share samples"
 description: "A new theme that shares samples with the old ones changes which copies rm2k-snes-audio makes and lowers their rate without MSU-1"
 type: feature
 status: wishlist
+status-changed: 2026-09-30T19:00:44-03:00
+created: 2026-09-27T23:26:30-03:00
 author: hornero
 ---
 

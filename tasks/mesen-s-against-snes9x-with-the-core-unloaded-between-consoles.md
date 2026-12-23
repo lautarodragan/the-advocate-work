@@ -4,6 +4,8 @@ description: "ABL's test_cores.py leaves mesen-s out because it dragged state fr
 type: test
 game: abl
 status: todo
+status-changed: 2026-12-05T23:40:32-03:00
+created: 2026-12-05T01:27:03-03:00
 author: tijereta
 links:
   found-in: [the-test-game-s-msu-effects-break-bsnes-late-in-the-suite]

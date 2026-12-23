@@ -3,6 +3,8 @@ name: "Frozen World's turn audio test passes only with the tracks"
 description: "test_with_the_msu_too, in the ports' boot suite, is green when Frozen World's build/release holds its MSU-1 tracks —as after a delivery— and red when it was built without them, as the tests build it: Holy5 has already gone up 30 ticks after arriving at the battle"
 type: bug
 status: done
+status-changed: 2026-12-22T22:40:38-03:00
+created: 2026-11-22T16:39:47-03:00
 author: hornero
 assignee: taro
 agents: [Hornero, Chajá, Carpintero]

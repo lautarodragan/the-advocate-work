@@ -4,6 +4,8 @@ description: "Where a band's 8x8 cell has ink, the layer above's cell is replace
 type: bug
 game: vampires-dawn
 status: draft
+status-changed: 2026-12-09T01:37:12-03:00
+created: 2026-12-09T01:37:12-03:00
 assignee: hornero
 author: calandria
 agents: [Calandria]

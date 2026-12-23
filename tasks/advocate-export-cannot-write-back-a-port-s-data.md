@@ -3,6 +3,8 @@ name: "advocate export cannot write back a port's data/"
 description: "export writes .lmu/.ldb/.lmt only from the exact dump, which import leaves in build/; since the ports edit data/ —the resolved view— a port with edits cannot be opened in RPG Maker with them"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-12T17:10:52-03:00
 author: hornero
 assignee: taro
 agents: [Mulita]

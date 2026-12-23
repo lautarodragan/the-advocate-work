@@ -3,6 +3,8 @@ name: "ABL: Forem left out at the factory"
 description: "Map 83 leaves out Forem, event 13, whom a route dresses, because with him the rain's colours are lent: the converter says so, as it said of Northern Surl Camp's Paradise and Emily"
 type: bug
 status: done
+status-changed: 2026-12-01T16:58:36-03:00
+created: 2026-11-22T01:29:50-03:00
 assignee: taro
 agents: [cardon, tijereta]
 author: tijereta

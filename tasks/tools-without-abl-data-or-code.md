@@ -3,6 +3,8 @@ name: "The tools without ABL's data or code"
 description: "What in tools/ names or brings in something of ABL outside the comments: test data, fixtures copied from the game, defaults and literals in the code; the comments stay because of the tools decision"
 type: refactor
 status: done
+status-changed: 2026-10-02T22:05:10-03:00
+created: 2026-10-02T21:45:38-03:00
 assignee: taro
 author: taro
 ---

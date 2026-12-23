@@ -3,6 +3,8 @@ name: "World 3: the space"
 description: "Milestone 3 of el-mundo-y-lo-que-sigue: bank packing with first-fit decreasing, the .msu's height table per package, the text block in four-byte steps and `just space`"
 type: refactor
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-27T22:17:51-03:00
 assignee: taro
 author: hornero
 ---

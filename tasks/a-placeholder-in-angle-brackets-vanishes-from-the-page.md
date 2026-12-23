@@ -3,6 +3,8 @@ name: "A placeholder in angle brackets vanishes from the page"
 description: "A task that writes `<who>` or `<date>` outside backticks loses it on the tasks page: cmark-gfm takes it for raw HTML and writes `<!-- raw HTML omitted -->`; six tasks read with a hole"
 type: bug
 status: done
+status-changed: 2026-11-24T13:27:55-03:00
+created: 2026-11-24T13:00:43-03:00
 author: huron
 links:
   found-in: [the-tasks-page-renders-filtered-and-fast]

@@ -4,6 +4,8 @@ description: "Before the decorative events, Klennar already lagged a lot while i
 type: research
 game: vampires-dawn
 status: done
+status-changed: 2026-12-06T23:32:00-03:00
+created: 2026-12-04T10:22:08-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Cardón]

@@ -4,6 +4,8 @@ description: "Once a skill's damage kills, or once one against enemies missed th
 type: bug
 game: abl
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-20T16:38:34-03:00
 assignee: taro
 author: cardon
 agents: [Cardón]

@@ -3,6 +3,8 @@ name: "ChangeFaceGraphic in the declared debts"
 description: "ChangeFaceGraphic compiles to nothing but is not in ACCEPTED_UNDONE, so page_debts does not warn that the face is lost"
 type: bug
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T20:16:29-03:00
 agents: [Codex]
 assignee: taro
 author: aguara

@@ -4,6 +4,8 @@ description: "rm2k-snes-events writes \"map N: WARNING, event E is left out\" on
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-04T20:46:30-03:00
+created: 2026-11-24T01:28:23-03:00
 assignee: taro
 author: calandria
 agents: [cardon, aguara]

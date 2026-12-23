@@ -4,6 +4,8 @@ description: "Common events are compiled without a map, so every variable they w
 type: optimization
 game: vampires-dawn
 status: done
+status-changed: 2026-12-06T23:32:00-03:00
+created: 2026-12-06T18:19:14-03:00
 assignee: taro
 author: cardon
 agents: [Cardón]

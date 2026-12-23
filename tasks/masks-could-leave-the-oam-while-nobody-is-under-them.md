@@ -4,6 +4,8 @@ description: "A decoration kept as a mask behind BG1 is an object every frame it
 type: feature
 game: vampires-dawn
 status: todo
+status-changed: 2026-12-05T23:40:32-03:00
+created: 2026-12-05T02:57:00-03:00
 author: cardon
 agents: [Cardón]
 links:

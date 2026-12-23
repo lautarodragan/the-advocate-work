@@ -3,6 +3,8 @@ name: "Characters a route gives a graphic to are not drawn"
 description: "An event whose pages all lack a graphic and that a forced route gives one (move command 34) never appears: scenes lose characters that walk in, talk and leave"
 type: bug
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-15T12:47:40-03:00
 assignee: taro
 author: mulita
 agents: [Calandria]

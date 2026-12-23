@@ -3,6 +3,8 @@ name: "The second stage of splitting main.s"
 description: "Moves, interprete.s split (B) and the table dispatch (C): done"
 type: refactor
 status: done
+status-changed: 2026-09-25T16:14:15-03:00
+created: 2026-09-25T12:49:27-03:00
 author: hornero
 ---
 

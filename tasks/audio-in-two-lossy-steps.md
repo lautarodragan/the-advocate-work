@@ -3,6 +3,8 @@ name: "Audio in two lossy steps"
 description: "Reduced and versioned MIDI and SoundFont, to listen to them in a DAW"
 type: feature
 status: todo
+status-changed: 2026-09-21T12:57:35-03:00
+created: 2026-09-21T03:51:06Z
 author: hornero
 links:
   relates: [artistic-decision-patches]

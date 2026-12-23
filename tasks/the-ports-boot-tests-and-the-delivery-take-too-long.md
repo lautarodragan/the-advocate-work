@@ -4,6 +4,8 @@ description: "`just boot` runs its 183 tests in one process (22 min) while ABL's
 type: feature
 game: advocate
 status: done
+status-changed: 2026-12-15T02:57:02-03:00
+created: 2026-11-21T00:16:17-03:00
 assignee: taro
 author: taro
 agents: [Calandria, Hurón]

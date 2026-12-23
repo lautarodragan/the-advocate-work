@@ -3,6 +3,8 @@ name: "Plan: the maps via the MSU-1"
 description: "Neither 6 nor 8 MB are enough for the whole game: how much it weighs, what can be read from the .msu, how long loading a map that way takes and what happens without MSU-1, so taro can decide how far the cartridge goes"
 type: research
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-01T10:09:36-03:00
 assignee: taro
 author: taro
 ---

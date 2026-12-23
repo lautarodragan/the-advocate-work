@@ -3,6 +3,8 @@ name: "The other branch of the Neon Vipers cutscene"
 description: "What the map 12 walkthrough left unexecuted: the `no` branch, the fence and map 14"
 type: test
 status: done
+status-changed: 2026-09-26T20:13:10-03:00
+created: 2026-09-23T01:49:36Z
 author: hornero
 ---
 

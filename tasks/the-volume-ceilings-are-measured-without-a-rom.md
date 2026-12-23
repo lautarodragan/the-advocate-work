@@ -4,6 +4,8 @@ description: "Each song's volume ceiling is measured today by hand, building a R
 type: refactor
 game: advocate
 status: testing
+status-changed: 2026-11-28T04:10:12-03:00
+created: 2026-11-23T23:37:19-03:00
 assignee: taro
 agents: [mulita]
 author: taro

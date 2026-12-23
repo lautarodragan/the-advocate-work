@@ -3,6 +3,8 @@ name: "The colour escape \\c[n] in messages"
 description: "Any escape but a tail of \\| and \\^ refuses the box, on purpose; Zounds colours speaker names with \\c[n] in 2,604 of its 7,102 message lines, and that alone keeps 678 map pages out of 981"
 type: feature
 status: done
+status-changed: 2026-10-16T18:01:24-03:00
+created: 2026-10-15T15:10:02-03:00
 author: aguara
 ---
 

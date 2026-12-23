@@ -3,6 +3,8 @@ name: "The layer above keeps one palette and loses its hues"
 description: "At 8 bits the ground takes the colour memory first and the layer above what is left, often one palette, merged by luma: on The Longing Ribbon's map 7 the lavender walls above the hero come out brown and the cream ones blue"
 type: bug
 status: todo
+status-changed: 2026-12-22T07:48:56-03:00
+created: 2026-12-22T01:09:45-03:00
 author: carpintero
 agents: [Carpintero]
 game: the-longing-ribbon

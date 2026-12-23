@@ -3,6 +3,8 @@ name: "An emulator that shows vblank overruns"
 description: "Find whether ares or bsnes with their accurate PPUs reproduce what the console does to VRAM and CGRAM writes past the vblank, and if one does, run it in the suite"
 type: research
 status: done
+status-changed: 2026-11-15T13:49:59-03:00
+created: 2026-11-15T04:12:05-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

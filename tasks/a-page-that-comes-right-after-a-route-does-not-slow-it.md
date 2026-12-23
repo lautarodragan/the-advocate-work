@@ -3,6 +3,8 @@ name: "A page that comes right after a route, on the same tick, does not give it
 description: "When a page sends an event on a route and on the same tick turns on the switch of its next page, RM2k walks the route at that page's frequency; the console keeps the route's"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-19T08:47:42-03:00
 author: cardon
 agents: [Cardón]
 assignee: taro

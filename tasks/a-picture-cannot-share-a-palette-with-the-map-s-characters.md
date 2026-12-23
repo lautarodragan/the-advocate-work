@@ -3,6 +3,8 @@ name: "A picture cannot share a palette with the map's characters"
 description: "A picture drawn as objects only shares sprite palettes with other pictures, so on a map whose characters and battle-animation box take all eight, even a one-colour picture is not drawn: ABL's ABLrec on map 45"
 type: feature
 status: testing
+status-changed: 2026-12-13T04:43:21-03:00
+created: 2026-12-13T01:23:56-03:00
 assignee: taro
 author: hornero
 agents: [Calandria]

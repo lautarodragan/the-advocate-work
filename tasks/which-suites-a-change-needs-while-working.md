@@ -3,6 +3,8 @@ name: "Which suites a change needs while working"
 description: "An agent runs the three suites whatever it touched; which ones a change can reach could be said by its files, the whole still running before a merge is taken as good"
 type: workflow
 status: done
+status-changed: 2026-12-18T19:09:24-03:00
+created: 2026-12-18T17:15:05-03:00
 author: carpintero
 agents: [Carpintero, Hornero]
 links:

@@ -3,6 +3,8 @@ name: "Two big pictures up at once show only the higher one"
 description: "RM2k draws every picture over the ones under it; the console's layer holds one big picture and shows the highest number over black, so a photo with its frame, or a scene under a black one that fades, is not seen at all"
 type: feature
 status: draft
+status-changed: 2026-12-23T00:24:37-03:00
+created: 2026-12-23T00:24:37-03:00
 author: huron
 links:
   found-in: [ib-what-the-build-leaves-out]

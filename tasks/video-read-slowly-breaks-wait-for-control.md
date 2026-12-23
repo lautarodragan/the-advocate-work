@@ -3,6 +3,8 @@ name: "A slow-read video breaks wait_for_control"
 description: "video.read_slowly swaps Playthrough.wait for a wrapper without its press-if parameter, which wait_for_control passes, so a recording with slow reading fails with a TypeError at the first wait for control"
 type: bug
 status: todo
+status-changed: 2026-10-16T20:41:56-03:00
+created: 2026-10-13T00:00:26-03:00
 author: calandria
 ---
 

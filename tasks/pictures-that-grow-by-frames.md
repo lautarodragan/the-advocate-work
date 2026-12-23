@@ -3,6 +3,8 @@ name: "Pictures that grow, by frames"
 description: "Research: showing a picture's zoom change as a few pre-converted sizes swapped along its MovePicture, what it costs and where it breaks"
 type: research
 status: todo
+status-changed: 2026-12-11T10:06:15-03:00
+created: 2026-12-11T10:06:15-03:00
 author: hornero
 assignee: hornero
 links:

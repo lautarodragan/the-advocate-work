@@ -3,6 +3,8 @@ name: "Waits in the middle of a box"
 description: "The escapes \\. \\| \\! in the middle of a message box are discarded today; RM2k waits a quarter of a second, a second, or a key there"
 type: feature
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-12T14:18:42-03:00
 assignee: taro
 author: hornero
 agents: [Tijereta]

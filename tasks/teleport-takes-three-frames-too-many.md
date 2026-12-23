@@ -3,6 +3,8 @@ name: "The teleport takes three frames too many"
 description: "Against RPG_RT, each Wait+Teleport of map 16's scene lasted 161 ticks in the ROM and 158 in the original: one in the wait and two in the fade. Fixed; the merge waits for taro to look at the goldens"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T04:38:11-03:00
 assignee: taro
 author: hornero
 links:

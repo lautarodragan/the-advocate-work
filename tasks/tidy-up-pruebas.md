@@ -3,6 +3,8 @@ name: "Tidy up tests/"
 description: "The tests' bugs, the helpers to harness/, the organization and a prose pass, in four jobs"
 type: refactor
 status: done
+status-changed: 2026-09-25T12:28:50-03:00
+created: 2026-09-25T01:47:48-03:00
 author: hornero
 ---
 

@@ -3,6 +3,8 @@ name: "The Hover Tram on the terrace"
 description: "Draw the ship on the Warehouse roof, baked into a fork of the map"
 type: feature
 status: done
+status-changed: 2026-09-23T22:17:44Z
+created: 2026-09-22T18:44:12Z
 author: hornero
 links:
   relates: [the-hover-tram-scene-played-by-its-script]

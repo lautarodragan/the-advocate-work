@@ -3,6 +3,8 @@ name: "Zounds: a map that wraps around"
 description: "Map 70, Subsuelo / Passage 1, has Wrap: Both; the runtime does not wrap maps: what it would cost"
 type: research
 status: done
+status-changed: 2026-10-19T22:26:13-03:00
+created: 2026-10-19T22:10:26-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

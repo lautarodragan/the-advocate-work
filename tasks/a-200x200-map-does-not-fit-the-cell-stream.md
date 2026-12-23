@@ -3,6 +3,8 @@ name: "A 200x200 map does not fit the WRAM cell stream"
 description: "rm2k-snes-mapdata stops the whole build at Zounds' map 30 (200x200): its map_cells stream is 47,232 bytes and 32,768 fit in WRAM; no other map of the eight ports gets near"
 type: bug
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-15T15:10:02-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

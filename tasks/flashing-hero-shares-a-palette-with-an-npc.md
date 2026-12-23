@@ -4,6 +4,8 @@ description: "If a page makes the hero flash and its graphic is also used by an 
 type: bug
 game: frozen-world
 status: done
+status-changed: 2026-11-21T18:43:58-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 author: calandria
 agents: [Hurón]

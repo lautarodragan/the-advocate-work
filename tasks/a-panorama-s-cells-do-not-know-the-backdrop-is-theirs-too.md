@@ -3,6 +3,8 @@ name: "A panorama's cells do not know the backdrop's colour is theirs too"
 description: "In mode 1 the screen's backdrop is a fourth colour of every cell of the panorama, and the colours are shared out without it: only its exact pixels get it. Offering it to each pixel takes most of the blocks off The Frozen World's clouds, with no dithering"
 type: bug
 status: done
+status-changed: 2026-12-22T22:40:38-03:00
+created: 2026-12-19T23:05:15-03:00
 author: taro
 agents: [Hornero]
 game: frozen-world

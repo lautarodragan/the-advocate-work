@@ -3,6 +3,8 @@ name: "The pitch of a sample version, by shifts while a big picture zooms, is no
 description: "msv_pitch_l multiplies a note's pitch by the version's factor with the PPU's multiplier, except while a big picture zooms in mode 7, when the multiplier is the screen's matrix and it multiplies by shifts: that path runs in no test, and the test game has no map with a zoomed picture and versions"
 type: test
 status: todo
+status-changed: 2026-12-06T13:56:39-03:00
+created: 2026-12-06T06:25:45-03:00
 author: chaja
 agents: [Chajá]
 links:

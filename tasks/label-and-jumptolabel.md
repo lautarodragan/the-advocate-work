@@ -3,6 +3,8 @@ name: "Label and JumpToLabel"
 description: "The two commands that have no case in the event compiler: the portable console and 8 map pages use them"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-01T23:23:15-03:00
 assignee: taro
 author: taro
 ---

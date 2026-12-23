@@ -3,6 +3,8 @@ name: "The skills screen"
 description: "Tech Skill in the pause menu opens the list: who, their skills, the description, the selector and the SP cost; nothing is used yet"
 type: feature
 status: done
+status-changed: 2026-10-13T12:03:23-03:00
+created: 2026-10-12T18:22:42-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

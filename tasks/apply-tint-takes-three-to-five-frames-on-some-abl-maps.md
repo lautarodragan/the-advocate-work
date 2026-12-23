@@ -3,6 +3,8 @@ name: "apply_tint takes three to five frames on some of ABL's maps"
 description: "On 21 of ABL's maps one application of the screen tint costs 700 to 1300 lines of the line profiler, against 100 to 300 on the rest; a tint set at once loses three to five frames there, and a fade loses them on every step"
 type: bug
 status: testing
+status-changed: 2026-12-17T04:04:40-03:00
+created: 2026-12-04T23:29:29-03:00
 assignee: taro
 agents: [Calandria, Hurón]
 author: calandria

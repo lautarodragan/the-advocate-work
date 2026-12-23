@@ -3,6 +3,8 @@ name: "Where mapdata and convert could be shorter"
 description: "A read-only look at the two biggest crates of the converter —some 11,500 lines of code each— for code that is longer than what it does: repeated shapes, hand-written tables, layers that only pass things on. Each finding becomes a draft with its estimated saving"
 type: research
 status: done
+status-changed: 2026-11-24T14:05:24-03:00
+created: 2026-11-23T18:46:07-03:00
 author: taro
 assignee: taro
 agents: [Calandria]

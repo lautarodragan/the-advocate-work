@@ -4,6 +4,8 @@ description: "Test game twins for the engine paths ABL found on maps no leg reac
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-30T19:12:07-03:00
 assignee: taro
 agents: [huron]
 author: hornero

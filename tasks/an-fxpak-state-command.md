@@ -4,6 +4,8 @@ description: "Read a running build's state from the console over USB —map, cel
 type: feature
 game: advocate
 status: todo
+status-changed: 2026-12-03T01:20:58-03:00
+created: 2026-11-23T03:10:25-03:00
 author: taro
 ---
 

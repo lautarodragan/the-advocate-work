@@ -3,6 +3,8 @@ name: "Desert Nightmare: a smoker in the bar is drawn twice"
 description: "In the bar scene after escaping the first monster, one of the seated smokers gets a copy about two tiles above for some 800 frames; probably EV0005, the top of his head and the smoke, changing graphic with the switch 'Leute schauen'"
 type: bug
 status: done
+status-changed: 2026-11-21T18:43:58-03:00
+created: 2026-11-21T01:14:09-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

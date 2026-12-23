@@ -4,6 +4,8 @@ description: "Six of the thirteen tests in snes/fxpak/tests/pty.rs answered \"no
 type: bug
 game: advocate
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-23T15:52:28-03:00
 agents: [cardon]
 author: hornero
 links:

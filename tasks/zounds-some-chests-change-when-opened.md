@@ -3,6 +3,8 @@ name: "Zounds: some chests change when opened"
 description: "Opening some chests in Zounds draws a different chest than the closed one"
 type: bug
 status: done
+status-changed: 2026-11-20T22:29:10-03:00
+created: 2026-11-17T11:56:09-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

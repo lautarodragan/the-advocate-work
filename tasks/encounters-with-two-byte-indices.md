@@ -3,6 +3,8 @@ name: "Encounters with two-byte indices"
 description: "The encounter tables use one byte per index and Vampires Dawn has 779 troops and 136 zones: make them fit, instead of stopping the build"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T18:37:17-03:00
 agents: [Tijereta]
 assignee: taro
 author: cardon

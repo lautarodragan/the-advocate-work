@@ -3,6 +3,8 @@ name: "A literal backslash in messages"
 description: "RM2k's \\\\ (a backslash on screen) is refused by escape_tail: The Frozen World uses it as the separator of its stat readouts, 320 lines on 38 map pages and 7 common events"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-14T20:30:28-03:00
 assignee: taro
 author: calandria
 agents: [Mulita]

@@ -3,6 +3,8 @@ name: "A switch from a page wakes a parallel a frame late"
 description: "On map 105 of ABL, the parallel page that 327 wakes runs one tick after the page that turns 327 on; in RM2k it runs on the same frame, so what it does lands a frame late"
 type: bug
 status: done
+status-changed: 2026-11-15T15:57:39-03:00
+created: 2026-11-15T14:43:00-03:00
 author: calandria
 agents: [Calandria]
 links:

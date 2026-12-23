@@ -4,6 +4,8 @@ description: "Each stage's `Bad` tells `Answer` from `Usage`, and the converter'
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-04T20:46:30-03:00
+created: 2026-11-28T10:58:12-03:00
 assignee: taro
 agents: [chaja, aguara]
 author: chaja

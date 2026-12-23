@@ -4,6 +4,8 @@ description: "ABL's [music] effect_slots_of_first_copies = 92 freezes the first 
 type: research
 game: abl
 status: done
+status-changed: 2026-12-06T23:48:31-03:00
+created: 2026-12-06T02:20:19-03:00
 assignee: taro
 author: hornero
 agents: [Hornero]

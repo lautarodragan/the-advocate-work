@@ -4,6 +4,8 @@ description: "On map 57 five villagers on the scaffold, right above Asgar, are n
 type: bug
 game: vampires-dawn
 status: draft
+status-changed: 2026-12-07T19:37:11-03:00
+created: 2026-12-07T19:37:11-03:00
 author: mulita
 agents: [Mulita]
 links:

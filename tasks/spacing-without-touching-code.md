@@ -3,6 +3,8 @@ name: "Spacing without touching code"
 description: "Changing [text] letter_spacing should not require touching the engine: the menu's bank computed rather than fixed, and the converter checking everything that has a counted width; ABL moves to +1"
 type: feature
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-03T16:59:53-03:00
 assignee: taro
 author: taro
 ---

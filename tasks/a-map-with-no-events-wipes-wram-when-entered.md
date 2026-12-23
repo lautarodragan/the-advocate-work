@@ -3,6 +3,8 @@ name: "A map with no events wipes WRAM when entered"
 description: "Teleporting into a map that has no events at all leaves the whole WRAM at $FF some fifteen frames after map_current changes, on snes9x and on bsnes; with one still event on the map it loads fine"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-15T19:23:09-03:00
 assignee: taro
 author: cardon
 agents: [Cardón, Calandria]

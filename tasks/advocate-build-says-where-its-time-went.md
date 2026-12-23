@@ -3,6 +3,8 @@ name: "advocate build says where its time went"
 description: "`advocate build` prints no times; a line per phase of the converter and the dearest Wally maps, in `converter.log` and at the end, would have answered on its own why a cold build of Vampires Dawn takes 35 minutes"
 type: tooling
 status: done
+status-changed: 2026-12-06T00:19:09-03:00
+created: 2026-12-04T11:04:30-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero]

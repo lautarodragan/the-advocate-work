@@ -3,6 +3,8 @@ name: "Walkers off screen decide their steps less often"
 description: "taro's idea: an event that only walks the map —random or a repeated route— decides its steps less often while it is off screen plus a small margin. RM2k moves every event every frame: a divergence nobody sees, as long as what waits on a move or touches the hero is left out"
 type: improvement
 status: cancelled
+status-changed: 2026-12-07T23:55:08-03:00
+created: 2026-12-06T18:33:12-03:00
 assignee: hornero
 author: taro
 agents: [Hornero, Cardón]

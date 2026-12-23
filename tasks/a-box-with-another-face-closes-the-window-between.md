@@ -3,6 +3,8 @@ name: "A box with another face closes the window between"
 description: "Two boxes in a row keep the window up since 2026-12-09, but not when the second draws another face, another side, another place or another background: there it still closes and opens again, where RM2k keeps it up and redraws it at once"
 type: bug
 status: done
+status-changed: 2026-12-10T22:53:31-03:00
+created: 2026-12-09T22:58:53-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero]

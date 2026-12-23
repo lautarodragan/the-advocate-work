@@ -3,6 +3,8 @@ name: "Other games: the re-sweep"
 description: "Measure the seven games again with today's tools —what builds, what cuts, which pages do not compile— and leave it as a new research in the book"
 type: research
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-10T17:50:14-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

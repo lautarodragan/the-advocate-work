@@ -4,6 +4,8 @@ description: "The game turns RM2k's window transparent and draws its own behind 
 type: feature
 game: unterwegs-in-dusterburg
 status: cancelled
+status-changed: 2026-12-19T10:15:32-03:00
+created: 2026-12-15T16:50:38-03:00
 author: chaja
 agents: [Chajá]
 links:

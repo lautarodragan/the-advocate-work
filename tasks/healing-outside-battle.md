@@ -3,6 +3,8 @@ name: "Healing outside battle"
 description: "Medicines from the menu, and the selection that broke"
 type: feature
 status: done
+status-changed: 2026-09-22T03:22:24Z
+created: 2026-09-21T21:29:49Z
 author: taro
 ---
 

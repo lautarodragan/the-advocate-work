@@ -3,6 +3,8 @@ name: "ABL's item text doesn't fit in what the windows leave"
 description: "ABL's build warns that the most loaded item list asks for more tile pairs than the item and equipment windows leave"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-11T16:02:41-03:00
 assignee: taro
 author: tijereta
 agents: [Chajá]

@@ -3,6 +3,8 @@ name: "Rust: the orchestrator and the game reader in Python"
 description: "The last part of the migration: snes_convert.py and what's left in tools/port/ (some 7,000 lines) as a Rust binary, and the game readers in Python (tools/rpgmaker/lcf.py, rm2k.py, fork.py) replaced by Ditto and the dump"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T16:02:28-03:00
 assignee: taro
 author: taro
 ---

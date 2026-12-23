@@ -4,6 +4,8 @@ description: "Decorative events that RPG_RT draws translucent —the torches' gl
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-07T17:59:38-03:00
+created: 2026-12-04T01:34:40-03:00
 author: hornero
 agents: [Hornero, Cardón]
 assignee: taro

@@ -4,6 +4,8 @@ description: "Klennar's title, which in RM2k fades in over two seconds and out o
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-10T22:53:31-03:00
+created: 2026-12-09T12:42:48-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Calandria]

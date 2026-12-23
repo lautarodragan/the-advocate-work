@@ -3,6 +3,8 @@ name: "The fade's last black tick uploads songs the map is not playing"
 description: "Without MSU-1, a teleport's fade forces up on its last black tick every song of the destination's package, not only the one playing: 5 to 16 frames on Lashe City's doors"
 type: optimization
 status: todo
+status-changed: 2026-11-24T12:18:32-03:00
+created: 2026-11-22T12:30:46-03:00
 author: chaja
 game: abl
 agents: [cardon]

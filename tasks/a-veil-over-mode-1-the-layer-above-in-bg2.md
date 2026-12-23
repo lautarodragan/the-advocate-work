@@ -4,6 +4,8 @@ description: "36 Vampires Dawn maps have a veil (fog, clouds) in BG2 and go flat
 type: feature
 game: vampires-dawn
 status: done
+status-changed: 2026-12-06T23:36:50-03:00
+created: 2026-12-04T23:48:32-03:00
 assignee: taro
 author: cardon
 agents: [Cardón, Hornero]

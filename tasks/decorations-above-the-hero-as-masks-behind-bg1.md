@@ -4,6 +4,8 @@ description: "On a flattened or veiled map, paint each opaque decorative event a
 type: feature
 game: vampires-dawn
 status: done
+status-changed: 2026-12-05T22:24:09-03:00
+created: 2026-12-04T23:48:32-03:00
 assignee: taro
 author: cardon
 agents: [Cardón]

@@ -3,6 +3,8 @@ name: "A small picture sent back to where it was shown does not go"
 description: "A MovePicture whose place is its ShowPicture's compiles to one with no place, so a picture drawn with objects that another move took elsewhere stays there: a menu's bar that slides in and out again does not slide out"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-19T06:33:16-03:00
 author: tijereta
 agents: [Tijereta]
 game: advocate

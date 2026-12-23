@@ -3,6 +3,8 @@ name: "A System with a gradient under its frame stops the converter at the actor
 description: "Zounds' System has 215 colours under its window frame and no `[windows.background]` entry: the actor choice's windows come out as 65 tiles in a 64-tile bank and rm2k-snes-screens stops, instead of fusing or saying which knob"
 type: bug
 status: todo
+status-changed: 2026-10-16T20:42:09-03:00
+created: 2026-10-15T15:10:02-03:00
 author: aguara
 links:
   found-in: [port-zounds-an-rpg-maker-2003-game]

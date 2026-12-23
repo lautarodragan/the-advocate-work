@@ -3,6 +3,8 @@ name: "Vampires Dawn builds from its toml"
 description: "Re-sweep VD's maps with today's main —mandatory MSU-1, 255 sounds, NPCs, events in RAM already fixed— and commit its exclusions and its start map, so that it builds from rm2k-snes.toml like the others"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T12:34:17-03:00
 agents: [Aguará]
 assignee: taro
 author: taro

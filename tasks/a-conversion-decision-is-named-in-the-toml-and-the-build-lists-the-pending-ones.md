@@ -3,6 +3,8 @@ name: "A conversion decision is named in the .toml, and the build lists the pend
 description: "Some cases need a person to decide: lossless where they are but not decidable from the game alone, or lossy whatever is done. The build lists each one not yet decided, with its default and options; the project's .toml names the decision, by meaning and not by line, and the build applies it"
 type: feature
 status: draft
+status-changed: 2026-12-20T20:28:55-03:00
+created: 2026-12-20T20:28:55-03:00
 assignee: taro
 author: hornero
 agents: [Hornero]

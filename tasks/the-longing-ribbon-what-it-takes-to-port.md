@@ -4,6 +4,8 @@ description: "taro left The Longing Ribbon (Gibmaker, RPG Maker 2000, English) t
 type: research
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-15T14:45:05-03:00
+created: 2026-12-15T13:38:40-03:00
 author: hornero
 agents: [Hornero, Tijereta]
 assignee: taro

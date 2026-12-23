@@ -3,6 +3,8 @@ name: "Merge release and test-main"
 description: "A single cartridge that gets played and runs the suite: what it costs, measured, and the space that rules"
 type: refactor
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-25T20:09:32-03:00
 author: hornero
 links:
   relates: [the-patches-request-of-release-repeats-five-maps]

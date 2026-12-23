@@ -3,6 +3,8 @@ name: "The console's custom menu"
 description: "ABL's Portable Console as a custom menu of the engine, described as data, from the pause menu and full screen, instead of its 61 pictures: the study, and the implementation for any game with ABL as the first case"
 type: feature
 status: done
+status-changed: 2026-10-04T19:55:51-03:00
+created: 2026-10-04T11:10:24-03:00
 assignee: taro
 author: taro
 ---

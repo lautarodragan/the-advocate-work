@@ -3,6 +3,8 @@ name: "Plan: the picture system and the portable console"
 description: "What ABL's portable console uses (ShowPicture, MovePicture, autostart and parallel common events, the controller input), how many pictures and of what size, how to draw them in mode 3 and what freezes while they are shown; to derive the tasks from there"
 type: research
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-01T22:27:51-03:00
 assignee: taro
 author: taro
 ---

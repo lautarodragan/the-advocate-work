@@ -3,6 +3,8 @@ name: "The 2003 battle branches have no ROM test"
 description: "A troop page's ConditionalBranch on the actor's target or command compiles and runs in a 2003 game since 2026-12-15, but the test game is a 2000 game and no case executes either path on the console"
 type: test
 status: draft
+status-changed: 2026-12-16T11:19:32-03:00
+created: 2026-12-16T11:19:32-03:00
 author: tijereta
 agents: [Tijereta]
 links:

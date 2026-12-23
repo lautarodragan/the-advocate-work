@@ -3,6 +3,8 @@ name: "Rust: the MSU-1 tracks and the ceilings"
 description: "The second part of the audio: tools/audio/msu.py and ceilings.py to Rust, still with fluidsynth and ffmpeg from the PATH, with the tracks byte for byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T15:36:28-03:00
 assignee: taro
 author: hornero
 ---

@@ -3,6 +3,8 @@ name: "A map that does not fit VRAM could go at 4 bits"
 description: "A map without a panorama has its ground at 8 bits, 64 bytes a tile, whatever its colours; at 4 bits, in mode 1, it takes half. Unterwegs in Düsterburg's maps 2 and 4 pass the 64 KB by less than that, and maps of other ports fuse hundreds of tiles for room"
 type: feature
 status: testing
+status-changed: 2026-12-22T07:47:21-03:00
+created: 2026-12-21T22:50:19-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]

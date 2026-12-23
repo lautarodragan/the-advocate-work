@@ -3,6 +3,8 @@ name: "A task's author in its frontmatter"
 description: "An `author` field says who the task comes from —taro for their reports and requests, the agent that found it for its own drafts—; the page shows it and filters by it; every task gets one, done included"
 type: feature
 status: done
+status-changed: 2026-11-20T23:54:53-03:00
+created: 2026-11-20T23:38:02-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

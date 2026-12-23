@@ -4,6 +4,8 @@ description: "abl/experiments/zoom-mode-7/build.py reads a top-level mapping fro
 type: bug
 game: abl
 status: done
+status-changed: 2026-11-22T01:33:22-03:00
+created: 2026-10-13T00:51:47-03:00
 author: calandria
 ---
 

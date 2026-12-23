@@ -3,6 +3,8 @@ name: "Zounds: debug doors to Delmar and Itân"
 description: "Two more doors in Zounds' debug room, to Delmar (183) and the town of Itân (157), which the story does not reach: only the developer's Tests map (2) leads there"
 type: feature
 status: done
+status-changed: 2026-11-20T13:07:03-03:00
+created: 2026-11-02T21:33:30-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

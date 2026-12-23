@@ -3,6 +3,8 @@ name: "Characters that step together change over several frames"
 description: "When more characters change pose on the same tick than the upload queue takes in a vblank, they change five a frame: Vampires Dawn's light beams in the castle's corridor, twenty rows, take five frames of every ten, and their halves come apart meanwhile"
 type: bug
 status: todo
+status-changed: 2026-12-19T18:54:09-03:00
+created: 2026-12-19T17:49:03-03:00
 author: carpintero
 agents: [Carpintero]
 game: [vampires-dawn]

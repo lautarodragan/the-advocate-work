@@ -3,6 +3,8 @@ name: "A common event is copied only if its copy draws"
 description: "An automatic common event with pictures is copied into each map so its pictures can be drawn; copy it only where the copy draws a picture the shared body cannot, and never let a copy push a map's code past what decompresses, so `commons_not_copied` is no longer needed"
 type: feature
 status: done
+status-changed: 2026-11-20T22:48:25-03:00
+created: 2026-11-20T02:51:48-03:00
 assignee: taro
 author: carpintero
 agents: [Chajá]

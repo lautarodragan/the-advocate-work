@@ -3,6 +3,8 @@ name: "A forced route is lost when the random walkers hold every route slot"
 description: "The four slots kept for MoveEvent go to walkers one by one, and none gives its own back. In The Longing Ribbon's cave, map 31, the chest that falls from the wall never does, and the story stops"
 type: bug
 status: testing
+status-changed: 2026-12-23T03:35:20-03:00
+created: 2026-12-23T01:58:06-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

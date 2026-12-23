@@ -3,6 +3,8 @@ name: "A picture's partial transparency is reported by the build"
 description: "The build's report of what is done with less than RM2k does not say which ShowPicture and MovePicture ask for a transparency the console rounds to opaque, half or hidden, nor which fades pass through them; with the list, a tool that helps with them by hand could come later"
 type: feature
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-19T00:45:33-03:00
 author: Hornero
 agents: [Calandria]
 assignee: taro

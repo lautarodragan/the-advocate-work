@@ -3,6 +3,8 @@ name: "Interactive still events drawn as background"
 description: "`baked_events` already paints still events with action or touch pages into BG1 when every pose fits their cell; what it refuses is a person-sized NPC (past its cell) and one that turns toward the hero when talked to. Painting those —a two-cell drawing, a turn that rewrites the cell— on a map past the sprite VRAM"
 type: feature
 status: wishlist
+status-changed: 2026-10-16T20:41:20-03:00
+created: 2026-10-16T02:37:13-03:00
 author: calandria
 ---
 

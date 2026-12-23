@@ -3,6 +3,8 @@ name: "The roof edges that don't fit in the 127"
 description: "On painted maps, the exact roof edges go in BG2 and 127 fit; in Sunset's plazas and streets there are more, and the rest go by whole cell: the roof covers too much or too little"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:41:20-03:00
+created: 2026-10-11T16:18:13-03:00
 author: calandria
 ---
 

@@ -4,6 +4,8 @@ description: "The actors never hold a condition: ChangeCondition on them is igno
 type: feature
 game: abl
 status: testing
+status-changed: 2026-11-01T20:07:39-03:00
+created: 2026-10-20T16:50:39-03:00
 assignee: taro
 author: taro
 agents: [Mulita, Cardón]

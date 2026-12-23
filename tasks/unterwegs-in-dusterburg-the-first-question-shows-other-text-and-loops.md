@@ -4,6 +4,8 @@ description: "New Game's \"Movement Speed\" choice, asked from map 41's parallel
 type: bug
 game: unterwegs-in-dusterburg
 status: cancelled
+status-changed: 2026-12-17T00:35:31-03:00
+created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá]
 links:

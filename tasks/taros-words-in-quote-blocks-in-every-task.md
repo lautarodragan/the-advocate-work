@@ -3,6 +3,8 @@ name: "taro's words in quote blocks, in every task"
 description: "The tasks written before 2026-10-20 quote taro inline; each quote becomes a block, in English, said to be translated when it was Spanish"
 type: workflow
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-20T16:19:16-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

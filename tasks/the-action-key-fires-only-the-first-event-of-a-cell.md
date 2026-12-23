@@ -3,6 +3,8 @@ name: "The action key fires only the first event of a cell"
 description: "RPG_RT's CheckEventTriggerHere and CheckEventTriggerThere walk every event on the cell; the runtime's event_in_cell returns the first row it finds, so a second event on the same cell, with its own page, is never fired by the action key or a touch"
 type: bug
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-02T13:14:27-03:00
 author: calandria
 agents: [cardon]
 links:

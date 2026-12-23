@@ -3,6 +3,8 @@ name: "The debug screen shows the hero's position"
 description: "Beside the map's number and name, the debug screen's state page shows the hero's X and Y on the map, so a bug report can name the cell"
 type: feature
 status: done
+status-changed: 2026-12-14T02:04:41-03:00
+created: 2026-12-13T15:31:39-03:00
 author: hornero
 agents: [Hornero, Hurón]
 assignee: taro

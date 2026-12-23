@@ -4,6 +4,8 @@ description: "Zounds' skill screen (map 190) puts its selectors and a face over 
 type: bug
 game: zounds
 status: testing
+status-changed: 2026-10-20T18:29:30-03:00
+created: 2026-10-16T23:15:36-03:00
 assignee: taro
 author: tijereta
 agents: [Calandria, Hurón]

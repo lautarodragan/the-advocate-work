@@ -3,6 +3,8 @@ name: "Desert Nightmare: the warehouse safe turns into something else"
 description: "After 'Warehouse key obtained', the event the hero interacted with shows a completely different graphic"
 type: bug
 status: done
+status-changed: 2026-11-21T18:43:58-03:00
+created: 2026-11-21T01:14:09-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

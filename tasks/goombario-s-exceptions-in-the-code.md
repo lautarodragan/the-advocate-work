@@ -3,6 +3,8 @@ name: "Goombario's exceptions in the code"
 description: "A line Goombario flags on purpose says so with a comment on that same line, with its why, like an eslint-disable comment; the two exception lists —ABL's and the test game's— go away"
 type: tooling
 status: done
+status-changed: 2026-11-02T18:39:31-03:00
+created: 2026-10-18T19:49:46-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

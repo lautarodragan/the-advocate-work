@@ -3,6 +3,8 @@ name: "The ports' `just culprits` does not run"
 description: "The recipe of the seven games calls `rm2k-snes-events culprits` without --data, --request and --out, and the request is not left anywhere"
 type: bug
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-12T18:11:45-03:00
 assignee: taro
 author: calandria
 agents: [Tijereta]

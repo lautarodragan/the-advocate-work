@@ -3,6 +3,8 @@ name: "Zounds: a debug map"
 description: "A map of our own with doors to the ship after the intro, the desert on first arrival with Kazar, and the desert with the pickaxe; and someone to level Kazar and Uname up"
 type: tooling
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-19T13:07:46-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

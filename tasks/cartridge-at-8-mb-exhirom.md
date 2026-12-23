@@ -3,6 +3,8 @@ name: "The cartridge at 8 MB, ExHiROM"
 description: "First an ExHiROM test ROM for the FX Pak; then move release over, with the goldens unchanged"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-01T12:48:11-03:00
 assignee: taro
 author: taro
 ---

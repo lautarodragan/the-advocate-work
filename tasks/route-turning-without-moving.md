@@ -3,6 +3,8 @@ name: "Route: turning without moving"
 description: "The route commands that turn without walking"
 type: feature
 status: done
+status-changed: 2026-10-15T14:44:03-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 agents: [Hornero]
 ---

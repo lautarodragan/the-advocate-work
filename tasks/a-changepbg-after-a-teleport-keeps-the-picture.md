@@ -3,6 +3,8 @@ name: "A ChangePBG after a Teleport keeps the picture"
 description: "The Frozen World's encounters jump to its battle map and then name the backdrop; the console keeps the battle map's picture on those, because a page that jumped no longer knows which map's records to number"
 type: feature
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-19T04:28:37-03:00
 author: aguara
 agents: [Aguará, Cardón]
 assignee: taro

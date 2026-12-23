@@ -3,6 +3,8 @@ name: "Zounds' boot test once saw snes9x and bsnes arrive sixteen ticks apart"
 description: "`just boot` failed once on zounds with 'snes9x and bsnes arrive differently': the same map, cell and direction, at tick 4437 and 4453; it passed alone right after"
 type: bug
 status: cancelled
+status-changed: 2026-12-13T05:18:51-03:00
+created: 2026-10-17T02:31:14-03:00
 author: carpintero
 agents: [cardon]
 ---

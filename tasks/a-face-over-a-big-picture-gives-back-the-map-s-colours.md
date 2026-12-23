@@ -3,6 +3,8 @@ name: "A face over a big picture gives back the map's colours, not the picture's
 description: "With a picture that covers the screen up, a message box at the top or the middle with a face leaves the picture below it in wrong colours while it is open: the lines after the face put back fifteen entries of the map's palette"
 type: bug
 status: testing
+status-changed: 2026-12-23T01:18:23-03:00
+created: 2026-12-22T04:39:46-03:00
 author: carpintero
 agents: [Carpintero, Hurón]
 assignee: taro

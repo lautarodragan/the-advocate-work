@@ -4,6 +4,8 @@ description: "the converter and rm2k-snes-audio write the .msu, and the tracks' 
 type: refactor
 game: advocate
 status: draft
+status-changed: 2026-11-24T06:12:04-03:00
+created: 2026-11-24T06:12:04-03:00
 author: mulita
 links:
   found-in: [the-stages-speak-json-nobody-types]

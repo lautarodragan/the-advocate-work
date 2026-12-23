@@ -4,6 +4,8 @@ description: "Adeleine's, Voodoo's and rm2k-render's `Bad` still split `Answer` 
 type: refactor
 game: advocate
 status: draft
+status-changed: 2026-12-04T20:46:30-03:00
+created: 2026-12-04T20:46:30-03:00
 assignee: hornero
 agents: [aguara]
 author: aguara

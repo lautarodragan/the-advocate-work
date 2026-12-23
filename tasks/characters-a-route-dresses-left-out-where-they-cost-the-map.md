@@ -4,6 +4,8 @@ description: "Two maps leave out the rows of the events a route dresses because 
 type: bug
 game: [book-of-three, abl]
 status: done
+status-changed: 2026-11-17T04:45:05-03:00
+created: 2026-10-19T11:19:25-03:00
 assignee: taro
 author: calandria
 agents: [Calandria, Chajá]

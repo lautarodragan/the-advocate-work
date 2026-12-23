@@ -3,6 +3,8 @@ name: "A brightening tint lifts the black where the map draws nothing"
 description: "A TintScreen that raises a channel above 100 also tints the console's backdrop, so the black around a room turns that colour, where RPG_RT leaves it black: LISA: The First's first room sits in navy instead of black"
 type: bug
 status: testing
+status-changed: 2026-12-17T07:57:50-03:00
+created: 2026-12-15T13:47:34-03:00
 author: mulita
 game: lisa-the-first
 assignee: taro

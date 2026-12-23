@@ -3,6 +3,8 @@ name: "Compression"
 description: "Compress what travels in the ROM: measured, 75% less"
 type: feature
 status: done
+status-changed: 2026-10-12T01:26:59-03:00
+created: 2026-09-20T18:24:25-03:00
 author: hornero
 ---
 

@@ -4,6 +4,8 @@ description: "A test that plays ABL from the debug map's back alleys door to Sec
 type: test
 game: abl
 status: todo
+status-changed: 2026-12-01T14:25:07-03:00
+created: 2026-12-01T14:25:07-03:00
 assignee: hornero
 agents: []
 author: taro

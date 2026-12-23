@@ -3,6 +3,8 @@ name: "ABL: the agents on the road to Paradise do not come"
 description: "On the map with the panorama where an agent knocks Arden down, the original spawns agents that run at Talan every so often and start a battle when they touch him; in the port nothing appears"
 type: bug
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-14T00:38:44-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

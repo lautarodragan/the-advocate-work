@@ -3,6 +3,8 @@ name: "Music and troop members, without the one-byte ceiling"
 description: "Vampires Dawn stops at 'Music/ has 281 songs and the track goes in a byte' and behind it at the 470 troop members in a one-byte table: make them fit"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-10T21:07:59-03:00
 assignee: taro
 author: tijereta
 agents: [Tijereta]

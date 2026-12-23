@@ -4,6 +4,8 @@ description: "On Eingang Schloss (map 56) EV0017's picture saying ASGAR'S CASTLE
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-08T22:35:27-03:00
+created: 2026-12-07T18:00:57-03:00
 author: taro
 assignee: taro
 agents: [Calandria]

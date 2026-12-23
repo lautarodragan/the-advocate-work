@@ -3,6 +3,8 @@ name: "Vampires Dawn: the world keeps its ChipSet when the hero is a bat"
 description: "The bat's ChipSet is a variant of each castle map since 2026-11-23, but the converter refuses it on the world, map 1, because its grid does not fit in WRAM: since the grid can stay in the cartridge, that reason no longer holds"
 type: bug
 status: todo
+status-changed: 2026-12-08T23:13:11-03:00
+created: 2026-11-29T07:31:28-03:00
 assignee: hornero
 agents: [cardon]
 author: cardon

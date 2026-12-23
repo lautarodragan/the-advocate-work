@@ -3,6 +3,8 @@ name: "Nothing caps the actor count against FAR_HP and FAR_SP"
 description: "FAR_HP and FAR_SP are 128 B apart and FAR_EQUIPMENT has 752 B, so a game with more than 64 LDB actors has its HP table run into its SP table with no assert on either side; ABL has 61"
 type: bug
 status: done
+status-changed: 2026-11-15T17:18:16-03:00
+created: 2026-10-15T21:09:02-03:00
 assignee: taro
 author: huron
 agents: [Hurón]

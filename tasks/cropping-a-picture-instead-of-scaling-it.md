@@ -3,6 +3,8 @@ name: "Cropping a picture instead of scaling it"
 description: "An engine option so that a full-screen picture is cropped to the console's window instead of being scaled; ABL uses it on the four Diff photos, which are captures of the map"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T21:05:54-03:00
 assignee: taro
 author: taro
 links:

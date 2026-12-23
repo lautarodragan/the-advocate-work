@@ -4,6 +4,8 @@ description: "The command is dropped since 2026-10-16: the map keeps its ChipSet
 type: feature
 game: [frozen-world, vampires-dawn]
 status: done
+status-changed: 2026-12-01T16:58:36-03:00
+created: 2026-10-16T19:52:15-03:00
 assignee: taro
 agents: [Carpintero, Hornero, Mulita]
 author: mulita

@@ -3,6 +3,8 @@ name: "The skills screen's and a custom menu's bar may run ahead of their text"
 description: "Read in the code, not seen: both upload their bar in the vblank after the key, before the text layer has typeset what the key changed"
 type: bug
 status: draft
+status-changed: 2026-11-22T21:14:30-03:00
+created: 2026-11-22T21:14:30-03:00
 author: aguara
 agents: [Aguará, cardon]
 links:

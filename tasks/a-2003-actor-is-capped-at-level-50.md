@@ -3,6 +3,8 @@ name: "A 2003 actor is capped at level 50"
 description: "RPG Maker 2003's actors go to level 99 by default and the rules clamp max_level to RM2k's 50; Zounds' actors read 99 since Ditto reads 2003, and their curves have 50 entries, so nothing shows there yet"
 type: feature
 status: wishlist
+status-changed: 2026-10-16T20:42:09-03:00
+created: 2026-10-15T21:59:45-03:00
 author: aguara
 links:
   relates: [a-2003-game-s-experience-curve-is-rm2000-s, a-troop-s-experience-past-sixteen-bits-stops-the-converter]

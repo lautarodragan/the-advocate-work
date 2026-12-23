@@ -3,6 +3,8 @@ name: "Vampires Dawn with mandatory MSU-1"
 description: "VD doesn't fit in the 127 banks even with the reasonable stuff compressed (~1 MB short with the poses in LZ2, more without them): let a project ask for mandatory MSU-1 and carry to the .msu what doesn't fit"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T03:10:31-03:00
 assignee: taro
 author: tijereta
 agents: [Hornero, Tijereta]

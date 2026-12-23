@@ -3,6 +3,8 @@ name: "A bsnes console's first audio is the previous one's"
 description: "The first chunk of audio a bsnes console hands the harness carries up to 799 frames of the previous console's last samples: bsnes-libretro's static audio buffer is not emptied by a load"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T01:27:03-03:00
 author: tijereta
 assignee: taro
 agents: [Carpintero]

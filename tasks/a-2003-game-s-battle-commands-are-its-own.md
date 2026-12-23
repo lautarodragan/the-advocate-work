@@ -3,6 +3,8 @@ name: "A 2003 game's battle commands are its own"
 description: "Zounds' battle menu shows the 2000 terms command_attack and command_defend, left as the editor's Japanese defaults —garbled as \"?UOE'\" and \"-hOEa\"—; an RPG Maker 2003 game names its commands in the database's battle commands: Atacar, Técnica, Defender, Objeto, Escapar"
 type: bug
 status: done
+status-changed: 2026-11-02T18:21:13-03:00
+created: 2026-10-20T19:21:10-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

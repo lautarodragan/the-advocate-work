@@ -3,6 +3,8 @@ name: "Events that walk by a movement type stand still"
 description: "A page whose movement type is random, vertical, horizontal, toward the hero or away from him (1 to 5) gets no route, so the event stands at its cell: NPCs that pace in Sector 34 and Yun Town, ABL's chasing skeletons and monsters, most of Vampires Dawn's walkers"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-14T01:35:28-03:00
 assignee: taro
 author: aguara
 agents: [Hurón]

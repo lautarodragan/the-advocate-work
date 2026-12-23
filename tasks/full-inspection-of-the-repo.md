@@ -3,6 +3,8 @@ name: "Full inspection of the repo"
 description: "Evaluate the project's architecture, quality, tests, documentation, risks and maintainability"
 type: docs
 status: done
+status-changed: 2026-09-28T23:33:14-03:00
+created: 2026-09-28T23:33:14-03:00
 assignee: Sol
 author: hornero
 ---

@@ -3,6 +3,8 @@ name: "The test game: its skeleton"
 description: "A game of our own, made from scratch with free assets, where the engine's ROM tests can live instead of in A Blurred Line: first a map, the hero and an NPC, built from text and booting"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-15T02:55:08-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

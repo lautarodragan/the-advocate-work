@@ -3,6 +3,8 @@ name: "rm2k-render draws the screens"
 description: "Another part of rm2k-render drawing everything of RPG Maker's: the FaceSets (menus.py), the System of the windows (window.py) and the ShowPicture sign (picture.py)"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T01:25:27-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "World 7: the road to Paradise"
 description: "105 Mountain Path, 106 and 107 in release, fleeing with escape_mode 1, the end of the demo in 107's tunnel; 108 doesn't fit in VRAM and its options, measured, await taro"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-01T16:45:52-03:00
 assignee: taro
 author: taro
 ---

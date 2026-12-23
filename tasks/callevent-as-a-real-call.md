@@ -3,6 +3,8 @@ name: "CallEvent as a real call"
 description: "A CallEvent to a common event or another event's page compiles to a call into one shared body with a return, instead of pasting the body at every caller; the call stack as deep as RM2k's"
 type: feature
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-15T12:15:58-03:00
 assignee: taro
 author: hornero
 agents: [Carpintero]

@@ -3,6 +3,8 @@ name: "The builds for taro come out of a recipe"
 description: "just deliver leaves the release in /shared/builds/ with the .dbg and the commit's rom/src/, so that Mesen2 shows the source from there"
 type: chore
 status: done
+status-changed: 2026-09-25T17:49:18-03:00
+created: 2026-09-25T17:49:18-03:00
 author: hornero
 ---
 

@@ -3,6 +3,8 @@ name: "The console menu opened from the items screen is drawn wrong"
 description: "ABL's Portable Console, opened by using the console from the items screen, sometimes shows window-frame pieces tiled over its background; opened from the main menu's entry it looks right"
 type: bug
 status: done
+status-changed: 2026-10-19T00:05:35-03:00
+created: 2026-10-18T16:00:32-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

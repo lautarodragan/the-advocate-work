@@ -4,6 +4,8 @@ description: "On The Way's mode-3 panorama maps, a translucent event whose cell 
 type: bug
 game: the-way
 status: todo
+status-changed: 2026-12-13T02:00:21-03:00
+created: 2026-12-13T01:59:30-03:00
 author: aguara
 assignee: hornero
 links:

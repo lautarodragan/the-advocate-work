@@ -3,6 +3,8 @@ name: "Draw the faces"
 description: "ChangeFaceGraphic is accepted without drawing the face: the message box comes out without it"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-12T14:18:42-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

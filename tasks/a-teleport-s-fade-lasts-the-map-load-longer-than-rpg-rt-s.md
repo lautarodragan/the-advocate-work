@@ -4,6 +4,8 @@ description: "On the test game's window and promenade the console's teleport fad
 type: bug
 assignee: hornero
 status: draft
+status-changed: 2026-11-30T10:44:45-03:00
+created: 2026-11-30T10:44:45-03:00
 agents: [mulita]
 author: mulita
 links:

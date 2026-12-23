@@ -3,6 +3,8 @@ name: "The terrace drops frames during the flashes"
 description: "Recomputing FlashSprite's and FlashScreen's palettes eats almost the whole frame on map 32's terrace"
 type: bug
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T14:31:50-03:00
 author: taro
 ---
 

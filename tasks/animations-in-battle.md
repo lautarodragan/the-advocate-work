@@ -3,6 +3,8 @@ name: "Animations in battle"
 description: "The animation_id of skills and weapons, drawn over the scene"
 type: feature
 status: wishlist
+status-changed: 2026-09-27T02:10:18-03:00
+created: 2026-09-27T02:10:18-03:00
 author: hornero
 links:
   relates: [show-battle-animation-b-in-troop-pages]

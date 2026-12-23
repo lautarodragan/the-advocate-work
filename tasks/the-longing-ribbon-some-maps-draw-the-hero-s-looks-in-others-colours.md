@@ -3,6 +3,8 @@ name: "The Longing Ribbon: on 19 maps the hero's other looks are drawn in others
 description: "Jeannine's nightgown and the rest of what a ChangeSpriteAssociation turns her into still borrow a palette on 19 maps, where a slot of their own would take one from somebody of the map; first, on which of them she can be wearing one"
 type: bug
 status: draft
+status-changed: 2026-12-23T08:34:29-03:00
+created: 2026-12-23T08:34:29-03:00
 author: chaja
 agents: [Chajá]
 game: the-longing-ribbon

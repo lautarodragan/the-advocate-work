@@ -3,6 +3,8 @@ name: "LISA: The First: its music is recordings only"
 description: "Every song LISA plays is an MP3 or a WAV, none a MIDI: without the MSU-1 the whole game is silent, and with it 13 of its 21 songs need the MP3 to be a song"
 type: feature
 status: testing
+status-changed: 2026-12-17T17:12:29-03:00
+created: 2026-12-15T13:47:34-03:00
 author: mulita
 assignee: taro
 agents: [Mulita]

@@ -3,6 +3,8 @@ name: "ABL: an edited map is no longer checked against the game's"
 description: "With the forks folded into data/, the guards that compared each forked map against the game's —size kept, an erased person's cell still closed, the ChipSet's recipe drawing over no slot the map drew, a copied tile keeping its source's passability— went, since the game's map is no longer beside the edit"
 type: test
 status: cancelled
+status-changed: 2026-12-12T15:51:45-03:00
+created: 2026-12-12T15:27:23-03:00
 assignee: hornero
 agents: [cardon]
 author: cardon

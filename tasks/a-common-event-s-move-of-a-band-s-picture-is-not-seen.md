@@ -3,6 +3,8 @@ name: "A common event's move of a band's picture is not seen"
 description: "The converter decides whether a picture can be a band from its map's pages alone: a common event that moves or zooms it, or talks over it, is not looked at, and the band stays where it was"
 type: bug
 status: draft
+status-changed: 2026-12-08T18:24:45-03:00
+created: 2026-12-08T18:24:45-03:00
 assignee: hornero
 agents: [calandria]
 author: calandria

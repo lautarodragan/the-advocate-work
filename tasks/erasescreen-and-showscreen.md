@@ -3,6 +3,8 @@ name: "EraseScreen and ShowScreen"
 description: "Without a fade opcode that an event can ask for, 698 pages of Desert Nightmare stay out; among them those of the start menu, which hangs because of it. Medium: reuse the teleport's fade"
 type: feature
 status: done
+status-changed: 2026-10-17T03:43:49-03:00
+created: 2026-10-05T23:23:48-03:00
 agents: [Aguará, Calandria]
 assignee: taro
 author: taro

@@ -3,6 +3,8 @@ name: "Ditto does not read the 2003 fields"
 description: "118 of liblcf's 1,043 field rows are RM2k3-only and Ditto's generator skips them: classes, battle commands, battler animations, System2, the 2003 terms and terrains land in `unknown` as raw bytes; reading them is the generator's flag plus the flag-width question"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-15T15:10:02-03:00
 assignee: taro
 author: aguara
 agents: [Aguará]

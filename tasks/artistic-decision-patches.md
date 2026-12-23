@@ -3,6 +3,8 @@ name: "Artistic-decision patches"
 description: "What is lost in the conversion, as versioned files"
 type: feature
 status: todo
+status-changed: 2026-09-21T12:57:35-03:00
+created: 2026-09-20T23:17:28Z
 author: taro
 links:
   relates: [audio-in-two-lossy-steps, one-advocate-command, the-stages-speak-json-nobody-types, the-lossy-optimisations-offered-as-decisions]

@@ -4,6 +4,8 @@ description: "The request the converter hands the patches stage for ABL's releas
 type: bug
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-24T07:55:01-03:00
 assignee: taro
 agents: [tijereta]
 author: tijereta

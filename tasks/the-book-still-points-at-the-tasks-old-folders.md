@@ -3,6 +3,8 @@ name: "The book still points at the tasks' old folders"
 description: "Two current pages of the book send the reader to tasks/todo/ and tasks/wishlist/, folders that no longer exist: the state lives in each task's status"
 type: docs
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:35:16-03:00
 author: aguara
 assignee: taro
 agents: [Tijereta]

@@ -3,6 +3,8 @@ name: "A map's own music ignores its volume and tempo"
 description: "The song a map plays on its own, by its properties, is played as written: a map that asks for it at 50% or 70% plays it at full volume"
 type: bug
 status: done
+status-changed: 2026-11-17T01:47:09-03:00
+created: 2026-10-15T12:47:40-03:00
 assignee: taro
 author: mulita
 agents: [Carpintero]

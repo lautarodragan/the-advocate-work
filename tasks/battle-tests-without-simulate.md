@@ -4,6 +4,8 @@ description: "Twenty battle tests ask rm2k-snes-battle simulate, our own model o
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-24T00:36:13-03:00
 assignee: taro
 agents: [cardon]
 author: taro

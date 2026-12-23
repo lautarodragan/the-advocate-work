@@ -3,6 +3,8 @@ name: "The debug screen: a black block while scrolling, and the whole names in h
 description: "Scrolling the debug screen redraws the left list when it does not need to and a black block covers part of it for a moment; and taro wants the screen in the console's 512-wide mode, so the switches' names fit whole"
 type: feature
 status: done
+status-changed: 2026-11-02T18:21:13-03:00
+created: 2026-10-20T18:30:04-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

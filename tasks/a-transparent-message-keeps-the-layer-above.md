@@ -3,6 +3,8 @@ name: "A transparent message keeps the map's layer above"
 description: "A message with a transparent background hides the roofs and treetops on its lines, because its text takes BG2 there; RM2k draws the text over them"
 type: feature
 status: done
+status-changed: 2026-11-15T04:19:51-03:00
+created: 2026-10-19T18:02:22-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

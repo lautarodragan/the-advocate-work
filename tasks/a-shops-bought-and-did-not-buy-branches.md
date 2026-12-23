@@ -4,6 +4,8 @@ description: "OpenShop with its 'bought' / 'did not buy' branches does not compi
 type: feature
 game: zounds
 status: done
+status-changed: 2026-11-20T13:07:03-03:00
+created: 2026-11-01T23:45:15-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

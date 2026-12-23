@@ -3,6 +3,8 @@ name: "Lashe 2: Boss Wick and the vidcasts"
 description: "From Talan's neighbour to Boss Wick's favour: maps 40 to 45 and the transitions"
 type: feature
 status: done
+status-changed: 2026-09-27T15:32:11-03:00
+created: 2026-09-25T19:59:37-03:00
 assignee: taro
 author: hornero
 ---

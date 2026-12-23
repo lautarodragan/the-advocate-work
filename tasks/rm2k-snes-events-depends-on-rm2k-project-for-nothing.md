@@ -3,6 +3,8 @@ name: "rm2k-snes-events depends on rm2k-project for nothing"
 description: "The event compiler's Cargo.toml lists rm2k-project, for its log macros, and nothing in the crate uses it"
 type: chore
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-12T15:27:23-03:00
 assignee: taro
 agents: [cardon, Hurón]
 author: cardon

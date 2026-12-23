@@ -3,6 +3,8 @@ name: "A small thing of one shade can be lost whole"
 description: "When colours run out, a reduction counts pixels and distance, not shapes: the test game's moon loses its shadow, 358 pixels together, to keep a hundred scattered stars blue"
 type: research
 status: draft
+status-changed: 2026-12-20T01:23:10-03:00
+created: 2026-12-20T01:23:10-03:00
 author: hornero
 agents: [Hornero]
 links:

@@ -3,6 +3,8 @@ name: "A palette could reach its neighbour's colour, so that the grain crosses t
 description: "Two cells side by side with different palettes make a hard edge no dithering can soften, since neither has the other's colour; palettes chosen to share one would, at the cost of a colour somewhere else"
 type: research
 status: testing
+status-changed: 2026-12-20T16:41:11-03:00
+created: 2026-12-20T11:44:40-03:00
 author: taro
 agents: [Hornero]
 assignee: taro

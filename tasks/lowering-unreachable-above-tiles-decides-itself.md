@@ -3,6 +3,8 @@ name: "Lowering unreachable above tiles decides itself"
 description: "`[graphics] unreachable_above_below` is a per-game switch, on in eight games and off in ABL because there it costs banks; with always / auto / never and auto by default, leaving the key out should give each game its best"
 type: feature
 status: wishlist
+status-changed: 2026-11-02T03:21:24-03:00
+created: 2026-11-02T03:21:24-03:00
 author: taro
 ---
 

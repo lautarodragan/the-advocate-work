@@ -4,6 +4,8 @@ description: "rm2k-snes-convert links rm2k-snes-mapdata, whose request.rs types 
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T19:02:25-03:00
 assignee: taro
 author: calandria
 agents: [cardon, calandria]

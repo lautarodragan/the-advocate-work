@@ -3,6 +3,8 @@ name: "The tools' checkout is searched for a game's resources"
 description: "The converter puts the root of the-advocate's checkout among the folders a resource is looked up in, before the game and the RTP; it has no RM2k folder, so it finds nothing, and nobody says why it is there"
 type: refactor
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T05:14:59-03:00
 assignee: taro
 author: huron
 agents: [cardon, Aguará]

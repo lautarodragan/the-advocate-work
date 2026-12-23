@@ -3,6 +3,8 @@ name: "A sound effect's voice gets garbage registers back"
 description: "When an MSU-1 sound effect ends on a voice the song never played, `se_extras_before` writes that voice's eight DSP registers from `MUS_SHADOW`, which for it still holds whatever the WRAM held: garbage sent to a keyed-off voice, inaudible, and different between bsnes and snes9x"
 type: refactor
 status: draft
+status-changed: 2026-12-08T06:28:18-03:00
+created: 2026-12-08T06:28:18-03:00
 author: aguara
 agents: [Aguará]
 links:

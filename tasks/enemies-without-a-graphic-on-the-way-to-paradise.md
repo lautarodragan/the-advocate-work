@@ -3,6 +3,8 @@ name: "Enemies without a graphic on the way to Paradise"
 description: "On the newest maps, on the way to Paradise, some battle enemies aren't drawn (or don't exist), playing with MSU-1"
 type: bug
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-10T14:50:31-03:00
 agents: [Chajá]
 assignee: taro
 author: taro

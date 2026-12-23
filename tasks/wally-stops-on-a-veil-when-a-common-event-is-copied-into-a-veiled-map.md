@@ -3,6 +3,8 @@ name: "Wally stops on two maps of Vampires Dawn when its menus are copied into t
 description: "With common events 3, 25 and 50 copied into the maps, the converter asks Wally for a veil over mode 1 on maps 10 and 91 and Wally says they have none, so the cartridge does not build; no cartridge reaches it today"
 type: bug
 status: todo
+status-changed: 2026-12-18T22:08:48-03:00
+created: 2026-12-18T21:41:47-03:00
 author: cardon
 agents: [cardon, Hornero]
 links:

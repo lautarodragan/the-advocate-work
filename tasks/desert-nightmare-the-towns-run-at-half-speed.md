@@ -3,6 +3,8 @@ name: "Desert Nightmare: the towns run at half speed"
 description: "Every map that draws more than ~50 events takes two frames or more per round of the main loop —2.65 on map 62—: the town's streets play at 30 frames a second or less. With no row drawn, map 2 is back at one"
 type: bug
 status: done
+status-changed: 2026-11-20T22:29:10-03:00
+created: 2026-11-19T15:25:43-03:00
 assignee: taro
 author: huron
 game: desert-nightmare

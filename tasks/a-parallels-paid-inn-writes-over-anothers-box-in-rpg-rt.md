@@ -3,6 +3,8 @@ name: "A parallel's paid inn writes over another's box in RPG_RT, and waits here
 description: "RPG_RT holds every other scene a parallel asks for while a box is open, but a paid inn's question replaces the box; the console makes it wait too"
 type: research
 status: cancelled
+status-changed: 2026-12-19T15:20:23-03:00
+created: 2026-12-19T14:43:49-03:00
 author: cardon
 links:
   found-in: [a-parallels-teleport-or-screen-does-not-wait-for-anothers-box]

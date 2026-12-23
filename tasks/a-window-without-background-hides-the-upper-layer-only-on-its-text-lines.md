@@ -3,6 +3,8 @@ name: "A window without a background hides the upper layer only on its text line
 description: "The backgroundless message window takes BG2 on all 80 of its lines; give the map's upper layer back on the lines with no text"
 type: feature
 status: done
+status-changed: 2026-10-19T00:01:05-03:00
+created: 2026-10-18T03:39:24-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

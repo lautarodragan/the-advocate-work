@@ -3,6 +3,8 @@ name: "Zounds: Desert flower plays in the cave and elsewhere"
 description: "Inside the crack's cave Zounds_Dungeon_1 starts right, but a screen or two to the right Desert flower plays instead; taro saw the same outside it, always Desert flower"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-19T22:10:26-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

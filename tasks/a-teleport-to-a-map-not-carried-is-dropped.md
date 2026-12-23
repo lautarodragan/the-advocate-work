@@ -3,6 +3,8 @@ name: "A teleport to a map not carried is dropped, not the page"
 description: "A Teleport to a map the cartridge does not carry leaves the whole page out today; drop the command with a warning instead, so the rest of the page runs"
 type: feature
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-15T01:05:21-03:00
 assignee: taro
 author: taro
 agents: [Hurón]

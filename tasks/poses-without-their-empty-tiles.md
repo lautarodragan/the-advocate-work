@@ -3,6 +3,8 @@ name: "Poses without their empty tiles"
 description: "52% of the poses' tiles are empty: storing each pose without them, and the NPCs' poses shared whole, saves about 610 KB of ABL's whole game, with no loss; measured, the worst vblank frame is 18% lighter"
 type: refactor
 status: done
+status-changed: 2026-11-02T18:39:31-03:00
+created: 2026-10-14T11:36:35-03:00
 assignee: taro
 author: cardon
 agents: [Calandria]

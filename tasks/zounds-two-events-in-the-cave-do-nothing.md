@@ -3,6 +3,8 @@ name: "Zounds: two events in the cave do nothing"
 description: "EV0011 on map 79 and EV0005 on map 80, in the cave's Arriba, do not seem to work on the console: dropped?"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-19T22:10:26-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

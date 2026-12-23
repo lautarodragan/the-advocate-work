@@ -3,6 +3,8 @@ name: "A refresh of many events split across ticks"
 description: "taro's idea: on a map where a refresh still has too many events to look at after the per-switch table, look at them in batches, one batch per tick. Up to a tick late for some events, against RM2k's one refresh a frame: a divergence, small, to measure after the table"
 type: improvement
 status: todo
+status-changed: 2026-12-06T20:48:47-03:00
+created: 2026-12-06T18:33:12-03:00
 author: taro
 agents: [Hornero, Cardón]
 links:

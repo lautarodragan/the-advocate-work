@@ -3,6 +3,8 @@ name: "Zounds: the intro on map 106 waits for a key nobody reads"
 description: "Map 106's autostart waits for variable 4 to be 5 or 6 (the action or cancel key); only common event 3 writes it, with KeyInputProc in its long form, and that event is left out by the long KeyInputProc and by ControlVars from an actor's stats"
 type: bug
 status: done
+status-changed: 2026-10-17T16:15:04-03:00
+created: 2026-10-16T00:36:04-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

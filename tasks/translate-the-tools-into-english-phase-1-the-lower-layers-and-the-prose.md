@@ -3,6 +3,8 @@ name: "Translate the tools into English, phase 1: the lower layers and the prose
 description: "Comments, docstrings, messages and prose into English, without touching code names: tools/audio, rpgmaker, render, comun, ensamblado, emulador, pruebas, justfile, README.md and each folder's README"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T06:39:41-03:00
 assignee: taro
 author: taro
 ---

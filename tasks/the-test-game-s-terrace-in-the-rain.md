@@ -3,6 +3,8 @@ name: "The test game's terrace, in the rain"
 description: "Add rain to the terrace's stress case: an event that starts the rain when talked to, and more steps and snapshots at the end of the same test, to see whether the striped edges of ABL's map 1 come from the rain"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-16T19:17:35-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

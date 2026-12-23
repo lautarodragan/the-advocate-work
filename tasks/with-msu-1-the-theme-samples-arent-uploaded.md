@@ -3,6 +3,8 @@ name: "With MSU-1 the theme's samples aren't uploaded"
 description: "If there's MSU-1 and the theme has a track, its music samples aren't needed in ARAM: faster loads and more room for the sound effects"
 type: feature
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T14:58:40-03:00
 author: hornero
 ---
 

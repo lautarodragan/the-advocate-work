@@ -4,6 +4,8 @@ description: "Hornero's throwaway usb2snes client made into one of the tools: a 
 type: feature
 game: advocate
 status: done
+status-changed: 2026-11-23T03:35:49-03:00
+created: 2026-11-23T00:42:42-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Aguará]

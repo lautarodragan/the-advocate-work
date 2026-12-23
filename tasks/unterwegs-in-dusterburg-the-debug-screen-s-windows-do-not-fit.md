@@ -4,6 +4,8 @@ description: "With `[debug] debug_screen = true` the build stops with \"the debu
 type: bug
 game: unterwegs-in-dusterburg
 status: draft
+status-changed: 2026-12-15T16:50:38-03:00
+created: 2026-12-15T16:50:38-03:00
 author: chaja
 agents: [Chajá]
 links:

@@ -3,6 +3,8 @@ name: "ABL: the whole game does not fit in 8 MB"
 description: "With every map, ABL asks for 8.42 MB of data and the 127 data banks hold 7.70 MB: about 700 KB over, without MSU-1"
 type: bug
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-14T01:25:08-03:00
 assignee: taro
 author: cardon
 agents: [Carpintero]

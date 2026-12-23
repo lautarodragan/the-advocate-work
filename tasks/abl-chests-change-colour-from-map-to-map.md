@@ -3,6 +3,8 @@ name: "A Blurred Line: the chests change colour from map to map"
 description: "The chests' palette changes between maps: open ones look flatter than closed ones, and in the Neon Vipers' base, with Arden, they look golden. Is there a distribution of the same number of colours that keeps them consistent without degrading anything else?"
 type: research
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-16T23:31:49-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

@@ -3,6 +3,8 @@ name: "Rust: the maps domain"
 description: "The converter's layers, sprites, VRAM, blocks and baking (map_layers, sprites, vram, blocks, baking, map_convert) to a domain crate in Rust, with the ROMs byte-for-byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T02:33:51-03:00
 assignee: taro
 author: taro
 ---

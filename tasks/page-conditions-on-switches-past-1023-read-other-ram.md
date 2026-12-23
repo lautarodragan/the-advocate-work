@@ -3,6 +3,8 @@ name: "Page conditions on switches past 1023 read other RAM"
 description: "A page that asks for a switch past the ROM's 1024 is emitted with that number as is, and the console tests a bit beyond the switch bitmap: Vampires Dawn has 735 such pages on 253 maps, Frozen World 45 on 27"
 type: bug
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-14T10:44:02-03:00
 assignee: taro
 author: huron
 agents: [Tijereta]

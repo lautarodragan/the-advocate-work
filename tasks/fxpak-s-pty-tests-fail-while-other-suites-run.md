@@ -3,6 +3,8 @@ name: "fxpak's pty tests fail while other suites run"
 description: "Several of snes/fxpak's tests/pty.rs went red at once on 2026-11-28, twice in a row on main and once on Cardón's branch —\"another fxpak is using the port\"—, while seven agents' suites ran; alone, minutes later, they passed every time"
 type: bug
 status: draft
+status-changed: 2026-11-28T12:46:01-03:00
+created: 2026-11-28T12:46:01-03:00
 author: hornero
 ---
 

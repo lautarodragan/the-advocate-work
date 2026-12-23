@@ -3,6 +3,8 @@ name: "ABL's suite is not green without the debug map"
 description: "advocate.toml says the suite does not depend on [debug] debug_map, but with it off two tests fail, on main too: the opening playthrough's golden was taken through the room's door, and map 1000's versioned patch is left over"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-02T13:25:37-03:00
 assignee: taro
 agents: [carpintero, Carpintero]
 author: carpintero

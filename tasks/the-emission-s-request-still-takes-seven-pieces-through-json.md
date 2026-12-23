@@ -4,6 +4,8 @@ description: "After MapInfo was typed, `emit::typed` —serde_json::from_value o
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-24T15:09:20-03:00
 assignee: taro
 author: calandria
 agents: [calandria]

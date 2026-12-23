@@ -3,6 +3,8 @@ name: "The farm dancers don't move"
 description: "In the dance on 127, 37 and 38 have a route and the spin animation, and in the ROM they stay still: the converter does not count them among the ones that walk"
 type: bug
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-03T15:41:29-03:00
 assignee: taro
 author: yaguarete
 ---

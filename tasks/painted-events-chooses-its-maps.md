@@ -3,6 +3,8 @@ name: "painted_events chooses its maps"
 description: "`painted_events = true` paints every map where painting adds no degradation, decided by the converter from the degradations it already computes, so no game keeps a hand-written list that ages"
 type: feature
 status: todo
+status-changed: 2026-11-19T22:34:46-03:00
+created: 2026-11-19T22:34:46-03:00
 author: taro
 links:
   relates: [still-pieces-painted-into-a-painted-map, the-trim-guesses-which-maps-go-painted]

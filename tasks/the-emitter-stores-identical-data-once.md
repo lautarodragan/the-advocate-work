@@ -3,6 +3,8 @@ name: "The emitter stores identical data once"
 description: "Identical samples are stored once per key, and identical actor tables once per map: storing each once saves about 418 KB of ABL's whole game, with no loss"
 type: refactor
 status: done
+status-changed: 2026-11-02T18:39:31-03:00
+created: 2026-10-14T11:36:35-03:00
 assignee: taro
 author: cardon
 agents: [Carpintero]

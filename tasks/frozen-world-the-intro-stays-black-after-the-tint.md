@@ -3,6 +3,8 @@ name: "Frozen World: the intro stays black after the tint"
 description: "At the end of map 6, after EV0005's TintScreen to black, the box \"They were dark days.\" never opens and the screen stays black with the music on; intermittent, on Mesen and bsnes, since the window's vblank writes started waiting for room"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-16T16:29:19-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

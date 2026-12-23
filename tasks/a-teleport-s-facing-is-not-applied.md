@@ -4,6 +4,8 @@ description: "RPG Maker 2003's Teleport says which way the hero faces on arrival
 type: bug
 game: zounds
 status: testing
+status-changed: 2026-11-03T03:29:46-03:00
+created: 2026-11-02T22:10:27-03:00
 assignee: taro
 author: mulita
 agents: [Mulita, Hurón]

@@ -3,6 +3,8 @@ name: "The MSU-1 loop bakes the tail"
 description: "The next stage of music-loop-like-rm2k: render each song twice so the first pass's release rings over the loop point, cut at E + D and loop at max(D, S) − S; songs with CC111 need a MIDI rewritten from that tick"
 type: feature
 status: todo
+status-changed: 2026-11-28T03:11:56-03:00
+created: 2026-11-16T21:14:13-03:00
 author: hornero
 agents: [cardon]
 links:

@@ -3,6 +3,8 @@ name: "A jump that fails doesn't turn the hero"
 description: "RM2k sets the jump's direction before checking whether it can land; the ROM only if it can"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-26T20:13:10-03:00
 assignee: taro
 author: hornero
 ---

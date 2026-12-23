@@ -4,6 +4,8 @@ description: "Map 185 shows its cards one after another under number 2; the thir
 type: bug
 game: desert-nightmare
 status: todo
+status-changed: 2026-12-23T15:49:31-03:00
+created: 2026-12-23T15:44:58-03:00
 author: tijereta
 agents: [Tijereta]
 assignee: hornero

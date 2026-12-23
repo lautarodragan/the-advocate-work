@@ -3,6 +3,8 @@ name: "The release always carries MSU-1"
 description: "The tracks go next to release/abl.sfc, and it is the harness that decides whether the core sees them"
 type: feature
 status: done
+status-changed: 2026-09-25T01:45:18-03:00
+created: 2026-09-25T01:45:18-03:00
 author: taro
 ---
 

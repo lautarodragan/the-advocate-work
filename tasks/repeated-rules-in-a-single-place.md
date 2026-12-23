@@ -3,6 +3,8 @@ name: "The repeated rules, in a single place"
 description: "What several agents noted two or three times: the actor rules, the engine constants, equip and the escapes tail; each to a single place, with the ROMs byte for byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T13:46:03-03:00
 assignee: taro
 author: hornero
 ---

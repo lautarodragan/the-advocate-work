@@ -3,6 +3,8 @@ name: "The suites take considerably less, covering the same"
 description: "The test game runs in one process unless told otherwise: 1 h 24 min in series, 13 to 26 in parallel. That first, and then where the time of the whole verification goes, measured, without losing a case, a core or a golden"
 type: test
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-18T13:27:26-03:00
 author: taro
 agents: [Hornero, Carpintero]
 assignee: taro

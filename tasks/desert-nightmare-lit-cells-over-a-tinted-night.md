@@ -3,6 +3,8 @@ name: "Desert Nightmare: lit cells over a tinted night"
 description: "The night maps that scroll are a tint since 2026-11-19, with no lamps and no lit windows. Draw the cones and windows into the cells the tint misses, in palettes the tint skips; then, maybe, light the characters with colour math"
 type: feature
 status: todo
+status-changed: 2026-11-19T22:57:08-03:00
+created: 2026-11-19T22:57:08-03:00
 author: huron
 game: desert-nightmare
 links:

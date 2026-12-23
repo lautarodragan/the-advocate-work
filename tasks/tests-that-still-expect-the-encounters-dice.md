@@ -4,6 +4,8 @@ description: "The test game's field battle is frozen on the step our generator g
 type: refactor
 game: [test-game, abl]
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-04T17:42:00-03:00
 author: mulita
 agents: [Mulita, Carpintero]
 assignee: taro

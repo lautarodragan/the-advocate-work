@@ -3,6 +3,8 @@ name: "ABL: the Linkage Block's screen stays dark"
 description: "On map 2 the computer screen at (39,69)-(40,70) is four events that cover the panorama; when Core gets in, a MoveEvent raises their transparency five times and RM2k shows the starry panorama through them; the port ignores the transparency moves and the screen stays dark"
 type: bug
 status: done
+status-changed: 2026-11-17T01:47:09-03:00
+created: 2026-11-16T19:16:04-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

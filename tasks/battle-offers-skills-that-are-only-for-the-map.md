@@ -4,6 +4,8 @@ description: "A switch skill with occasion_battle off —Emily's Change Tape, Ra
 type: bug
 game: abl
 status: testing
+status-changed: 2026-10-20T12:13:04-03:00
+created: 2026-10-12T18:07:03-03:00
 assignee: taro
 author: mulita
 agents: [Cardón]

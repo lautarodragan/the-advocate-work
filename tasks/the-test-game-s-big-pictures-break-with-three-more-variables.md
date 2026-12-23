@@ -3,6 +3,8 @@ name: The test game's big pictures break with a window on a map release leaves o
 description: "A @window on a map a cartridge leaves out made the compiler emit OP_WINDOW_COVER after every big picture in that cartridge, which did not assemble it: the page ended there and the picture stayed. Found with Aguará's study; not the variables"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-14T15:40:40-03:00
 author: aguara
 agents: [Aguará, Calandria]
 assignee: taro

@@ -4,6 +4,8 @@ description: "Since the MSU-1 kiosk the test game's release carries PCM tracks; 
 type: test
 game: test-game
 status: todo
+status-changed: 2026-11-30T16:17:47-03:00
+created: 2026-11-30T16:17:47-03:00
 assignee: hornero
 agents: []
 author: hornero

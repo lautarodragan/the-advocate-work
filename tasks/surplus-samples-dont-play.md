@@ -3,6 +3,8 @@ name: "The surplus samples don't play"
 description: "When a cartridge asks for more than 255 samples (SRCN is a byte), the surplus ones are left out with a warning, instead of stopping the build"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T00:23:21-03:00
 agents: [Mulita]
 assignee: taro
 author: taro

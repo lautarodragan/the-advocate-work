@@ -3,6 +3,8 @@ name: "Coloured text turns off the layer above under a message"
 description: "A message without its background keeps the map's layer above, mixed with its letters, but not in a game whose texts change colour: the seven that do lose roofs and walls on every line of text"
 type: bug
 status: testing
+status-changed: 2026-12-21T22:59:47-03:00
+created: 2026-12-20T17:05:00-03:00
 author: taro
 agents: [Hornero, Hurón]
 game: the-longing-ribbon

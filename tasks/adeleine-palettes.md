@@ -3,6 +3,8 @@ name: "Adeleine's palettes"
 description: "Adeleine merges colors globally, one at a time, until its best-fit accommodates the tiles: in Uruya at 4bpp it leaves 19 colors where grouping tiles and choosing 15 per palette leaves 73. Make it choose per palette"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T21:05:06-03:00
 agents: [Codex, Hornero]
 assignee: taro
 author: calandria

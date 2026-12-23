@@ -3,6 +3,8 @@ name: "A victory song other than a changed battle song is uploaded when the batt
 description: "When ChangeSystemBGM gives the battle a song and the victory keeps another, winning uploads the victory's song with the picture still"
 type: bug
 status: draft
+status-changed: 2026-10-19T10:36:58-03:00
+created: 2026-10-19T10:36:58-03:00
 agents: [cardon]
 author: carpintero
 ---

@@ -3,6 +3,8 @@ name: "Vampires Dawn: clouds over a panorama still hide the map"
 description: "Eight maps drift the same translucent clouds as Tradan over a panorama of their own; the veil cannot go there —the panorama takes its layer—, so the clouds stay a big picture and the map is not seen: only clouds, still"
 type: bug
 status: done
+status-changed: 2026-12-02T00:10:27-03:00
+created: 2026-11-29T00:57:28-03:00
 assignee: taro
 author: mulita
 agents: [mulita]

@@ -3,6 +3,8 @@ name: "The book: the divergences, in English"
 description: "The 42 divergences in divergencias/ to the book, translated, in divergences/"
 type: docs
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-10T17:30:33-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

@@ -3,6 +3,8 @@ name: "Vampires Dawn's map 136 misses the veil's layout by two tiles"
 description: "The peak's clouds are still left out: at 4 bits its map takes 98 tiles and `WINDOW_PANORAMA_VEIL` leaves BG1 96; splitting BG1 and the veil's tiles 128 and 768 instead would take it in, at the cost of its 33 colours going to palettes of 15 and its panorama losing a palette"
 type: bug
 status: done
+status-changed: 2026-12-07T02:45:10-03:00
+created: 2026-12-01T22:28:15-03:00
 assignee: taro
 author: cardon
 agents: [cardon]

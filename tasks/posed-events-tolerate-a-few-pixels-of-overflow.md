@@ -3,6 +3,8 @@ name: "Posed events tolerate a few pixels of overflow"
 description: "A still event whose pose spills a few pixels out of its cell goes into the background anyway, shifted into the cell: `bake_max_offset`, a number of pixels, on by default; ABL's 33 chests drawn 1 px right and 2 px up are the case"
 type: feature
 status: done
+status-changed: 2026-11-17T01:47:09-03:00
+created: 2026-11-16T20:55:35-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

@@ -3,6 +3,8 @@ name: "World 5: Tangle Forest"
 description: "Maps 310 to 313 in release, up to the tunnel to Paradise: measured that they fit, the EraseEvent after a jump, the timer in branches and in page conditions, cancelling outside the options, and the end of the demo at 66 ev18's Continue onward"
 type: feature
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-01T10:09:36-03:00
 assignee: taro
 author: taro
 ---

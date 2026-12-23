@@ -3,6 +3,8 @@ name: "The entry into battle, on the map side, with the blocks transition"
 description: "Leaving the battle, and entering on the battle side, it's already the blocks one; entering, on the map side, it's a fade"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T22:25:32-03:00
 assignee: taro
 author: taro
 ---

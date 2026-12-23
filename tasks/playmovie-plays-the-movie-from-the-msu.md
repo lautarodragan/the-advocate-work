@@ -3,6 +3,8 @@ name: "PlayMovie plays the movie from the .msu"
 description: "The video player tried on the FX Pak goes in the tools: a converter stage that decodes a game's movie with ffmpeg into the .msu and a track, and a screen of the runtime that plays it. Without the MSU-1 a movie stays as it is today"
 type: feature
 status: queued
+status-changed: 2026-12-23T15:32:44-03:00
+created: 2026-12-22T11:39:25-03:00
 author: hornero
 assignee: aguara
 links:

@@ -3,6 +3,8 @@ name: "The actors' critical hit"
 description: "The LDB gives almost every actor a critical hit, and the ROM sets it to zero with a comment saying none of them has one"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T14:02:01-03:00
 assignee: taro
 author: cardon
 ---

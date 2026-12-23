@@ -4,6 +4,8 @@ description: "Map 249's seven ending pictures, ende41 to ende47, take 852 tiles 
 type: bug
 game: vampires-dawn
 status: draft
+status-changed: 2026-12-08T22:24:23-03:00
+created: 2026-12-08T22:24:23-03:00
 assignee: hornero
 author: hornero
 links:

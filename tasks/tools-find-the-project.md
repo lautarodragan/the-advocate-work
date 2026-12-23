@@ -3,6 +3,8 @@ name: "The tools find the project"
 description: "The tools stop knowing that ABL lives in rom/ and stop reading ABL_*: they look for rm2k-snes.toml upwards, their paths come from the file, and the environment arrives through flags"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T03:21:45-03:00
 assignee: taro
 author: hornero
 ---

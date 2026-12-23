@@ -3,6 +3,8 @@ name: "Desert Nightmare's own message frame"
 description: "Desert draws its messages with two pictures of its own, TextboxInnen and TextboxRahmen; today's release does not draw them in 157 maps"
 type: bug
 status: done
+status-changed: 2026-11-21T18:43:58-03:00
+created: 2026-10-11T16:19:30-03:00
 assignee: taro
 author: hornero
 agents: [Hurón]

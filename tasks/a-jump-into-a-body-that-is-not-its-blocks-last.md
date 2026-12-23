@@ -3,6 +3,8 @@ name: "A jump into a body that is not its block's last leaves the page out"
 description: "JumpToLabel from an else into the body above it, or from a choice's option into an earlier one, stops the page, though RM2k's answer is known: the block's other bodies are skipped. Ib's third word panel and its flower on map 33 are out for it"
 type: bug
 status: testing
+status-changed: 2026-12-18T12:41:14-03:00
+created: 2026-12-18T09:56:04-03:00
 author: calandria
 agents: [Calandria, Cardón]
 game: ib

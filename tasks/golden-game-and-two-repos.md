@@ -4,6 +4,8 @@ description: "The test game exists and runs in CI; what is left of the plan is p
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-04T18:08:02-03:00
+created: 2026-09-21T04:25:02Z
 author: taro
 links:
   has-part: [abl-s-test-cartridges-become-test-game-cases, the-test-game-takes-the-harness-and-the-first-ten-tests]

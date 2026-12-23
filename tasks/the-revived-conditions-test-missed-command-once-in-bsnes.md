@@ -3,6 +3,8 @@ name: "The revived actor's test missed the battle's COMMAND once in bsnes"
 description: "test_revived_conditions.py went red once in bsnes, the battle stuck in mode 200 instead of reaching COMMAND, and green the next six runs: flaky, or a dependency on WRAM's garbage"
 type: bug
 status: done
+status-changed: 2026-11-29T13:01:41-03:00
+created: 2026-11-29T07:50:08-03:00
 assignee: taro
 agents: [cardon]
 author: cardon

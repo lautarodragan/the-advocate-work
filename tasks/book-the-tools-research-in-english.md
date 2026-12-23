@@ -3,6 +3,8 @@ name: "The book: the tools' research, in English"
 description: "The 9 dated studies in snes-rm2k's docs/research/ to the book, translated and without updating their numbers, in research/"
 type: docs
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-10T17:30:33-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

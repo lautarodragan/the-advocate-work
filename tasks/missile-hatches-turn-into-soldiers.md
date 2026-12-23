@@ -3,6 +3,8 @@ name: "The missile hatches turn into soldiers"
 description: "In the cutscene of the past, when the missiles fire, the events that act as hatches take on the graphic of a military person"
 type: bug
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-10T14:50:31-03:00
 agents: [Hurón, Tijereta]
 assignee: taro
 author: taro

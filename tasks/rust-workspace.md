@@ -3,6 +3,8 @@ name: "The Rust workspace"
 description: "The nine crates of tools/ in a Cargo workspace: one Cargo.lock and one target/, without changing what any binary does"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T18:00:42-03:00
 assignee: taro
 author: taro
 ---

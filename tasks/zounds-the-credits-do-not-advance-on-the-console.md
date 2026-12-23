@@ -3,6 +3,8 @@ name: "Zounds: the credits do not advance on the console"
 description: "On a real SNES, Zounds' build with MSU-1 boots and stays on the first screen, the credits with music on map 106; the boot test, without tracks and in emulators, gets past it to map 7"
 type: bug
 status: done
+status-changed: 2026-10-16T18:15:10-03:00
+created: 2026-10-16T02:14:57-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

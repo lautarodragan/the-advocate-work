@@ -3,6 +3,8 @@ name: "The other screens with the System a game switches to"
 description: "ChangeSystemGraphics changes only the message window: the menu, the slot screen, the item, equipment and shop screens, End Game, the battle's windows and the title keep the starting System"
 type: feature
 status: wishlist
+status-changed: 2026-10-16T20:41:56-03:00
+created: 2026-10-12T06:34:07-03:00
 author: cardon
 ---
 

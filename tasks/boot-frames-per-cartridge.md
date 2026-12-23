@@ -3,6 +3,8 @@ name: "BOOT_FRAMES per cartridge"
 description: "Vampires Dawn's start map asks for 46 frames of BOOT_FRAMES and the ROM has 44, a constant: have each cartridge carry its own without moving ABL"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T00:23:59-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero]

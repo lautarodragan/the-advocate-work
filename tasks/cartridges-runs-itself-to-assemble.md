@@ -4,6 +4,8 @@ description: "rm2k-snes-cartridges builds each cartridge by spawning `rm2k-snes-
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T23:11:06-03:00
 assignee: taro
 agents: [mulita]
 author: taro

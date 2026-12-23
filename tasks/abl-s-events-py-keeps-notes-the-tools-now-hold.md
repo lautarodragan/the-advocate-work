@@ -3,6 +3,8 @@ name: "ABL's events.py keeps notes the tools now hold"
 description: "abl/tests/harness/events.py keeps, beside the names the tests read, long whys of the engine's numbers and opcodes that it says stay only until the runtime's citations point at the crate; since the-runtime-cites-events-py-a-file-of-abl-s-harness they do, and some of those notes are out of date"
 type: refactor
 status: draft
+status-changed: 2026-12-15T03:44:07-03:00
+created: 2026-12-15T03:44:07-03:00
 author: tijereta
 assignee: hornero
 links:

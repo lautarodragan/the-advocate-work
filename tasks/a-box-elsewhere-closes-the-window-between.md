@@ -3,6 +3,8 @@ name: "A box elsewhere closes the window between"
 description: "Two boxes in a row keep the window up, with another face too since 2026-12-10, but not when the second goes to another place or has another background: there it still closes and opens again, where RM2k keeps it up and moves it at once"
 type: bug
 status: draft
+status-changed: 2026-12-10T03:06:02-03:00
+created: 2026-12-10T03:06:02-03:00
 author: carpintero
 agents: [Carpintero]
 links:

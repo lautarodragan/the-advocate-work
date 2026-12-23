@@ -3,6 +3,8 @@ name: "Release's troop events"
 description: "The troop pages that release's battles ask for: the Rat King who calls his rats, the take-off in the agents' battle, and the turn and HP conditions"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T02:17:20-03:00
 assignee: taro
 author: taro
 ---

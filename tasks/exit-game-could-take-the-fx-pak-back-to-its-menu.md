@@ -3,6 +3,8 @@ name: "Exit Game could take the FX Pak back to its menu"
 description: "The title's Exit Game ends in an stp and the console stays there until a reset. The FX Pak's firmware already has a command that goes back to its menu, but a game's write to it is ignored: a proposal for sd2snes to let a ROM ask for it"
 type: feature
 status: testing
+status-changed: 2026-12-17T03:11:36-03:00
+created: 2026-12-17T02:55:01-03:00
 author: hornero
 agents: [Hornero]
 assignee: taro

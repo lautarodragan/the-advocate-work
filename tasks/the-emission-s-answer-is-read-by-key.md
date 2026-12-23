@@ -4,6 +4,8 @@ description: "rm2k-snes-mapdata's `emit` answers `mapdata.json` as a `json!` of 
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-24T18:07:58-03:00
 assignee: taro
 agents: [calandria]
 author: calandria

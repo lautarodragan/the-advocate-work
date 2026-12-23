@@ -3,6 +3,8 @@ name: "Plan: an RM2k game for tests"
 description: "A synthetic game, with no copyrighted assets, so the tests of what RM2k does can live with the tools and the runtime and not with ABL"
 type: research
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T18:25:34-03:00
 assignee: taro
 author: taro
 ---

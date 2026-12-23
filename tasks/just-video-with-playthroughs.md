@@ -3,6 +3,8 @@ name: "just video with playthroughs"
 description: "just video is broken with playthroughs since 991bf935: video.py's walkthrough factory doesn't accept a case, and without the debug map talan gets stuck on 900"
 type: bug
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-29T04:27:14-03:00
 assignee: taro
 author: irupe
 ---

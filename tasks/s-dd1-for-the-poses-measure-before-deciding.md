@@ -3,6 +3,8 @@ name: "The S-DD1 for the poses: measure before deciding"
 description: "Compressing the poses with LZ2 costs ABL frames; the S-DD1 decompresses on the DMA path, with no CPU. Measure how much it yields, whether it coexists with the cartridge's memory map and what the hardware supports, without touching the cartridge"
 type: research
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T04:03:36-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

@@ -3,6 +3,8 @@ name: "The ones who walk into the auditorium"
 description: "On map 18 (Auditorium), WalkIn1 and WalkIn2 walk in in RM2k and not in the ROM"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T22:08:19-03:00
 assignee: taro
 author: taro
 ---

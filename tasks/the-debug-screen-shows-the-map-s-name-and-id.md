@@ -3,6 +3,8 @@ name: "The debug screen shows the map's name and id"
 description: "The debug screen's page of global state —Tint, Timer, Weather, Range over, Time over— also says which map the hero is on: its id and the name RM2k's map tree gives it"
 type: feature
 status: done
+status-changed: 2026-12-10T22:53:31-03:00
+created: 2026-12-09T12:20:31-03:00
 assignee: taro
 author: hornero
 agents: [Carpintero]

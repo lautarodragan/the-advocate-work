@@ -3,6 +3,8 @@ name: "Map 3 may be missing a sound effect"
 description: "It is missing none: the package arrives incomplete, but what is missing is not asked for until evilrhys's PlayBGM completes it"
 type: bug
 status: done
+status-changed: 2026-09-26T20:10:47-03:00
+created: 2026-09-24T15:47:41Z
 author: hornero
 ---
 

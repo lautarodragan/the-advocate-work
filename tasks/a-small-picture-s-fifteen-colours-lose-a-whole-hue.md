@@ -3,6 +3,8 @@ name: "A small picture's fifteen colours lose a whole hue"
 description: "A face shown as a picture keeps its fifteen most used colours: Unamë's green hair and eyes on Zounds' skill screen come out orange, the skin's"
 type: bug
 status: testing
+status-changed: 2026-12-22T04:12:29-03:00
+created: 2026-10-20T18:29:30-03:00
 assignee: taro
 agents: [cardon, Hurón]
 author: calandria

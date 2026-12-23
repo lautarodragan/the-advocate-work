@@ -4,6 +4,8 @@ description: "Maps 200 (KLIPPING, 80x33) and 216 (zeitreise, 55x60) need more th
 type: bug
 game: unterwegs-in-dusterburg
 status: draft
+status-changed: 2026-12-15T14:41:28-03:00
+created: 2026-12-15T14:41:28-03:00
 author: chaja
 agents: [Chajá]
 assignee: taro

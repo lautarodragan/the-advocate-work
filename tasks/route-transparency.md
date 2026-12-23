@@ -3,6 +3,8 @@ name: "Route: transparency"
 description: "Orders 40 and 41, which raise and lower transparency"
 type: feature
 status: done
+status-changed: 2026-11-17T01:47:09-03:00
+created: 2026-09-20T15:59:10-03:00
 assignee: taro
 author: hornero
 agents: [Chajá]

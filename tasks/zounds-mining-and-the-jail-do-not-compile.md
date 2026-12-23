@@ -3,6 +3,8 @@ name: "Zounds' mining and the jail's guards do not compile"
 description: "Loops that only end with a BreakLoop, Control Variables taking a modulo or a quotient by a constant past the word, and the branch on the event started by the action key keep Zounds' mining, smelting and its levels, and the jail's guards, out of the cartridge"
 type: bug
 status: testing
+status-changed: 2026-11-02T01:20:08-03:00
+created: 2026-11-01T23:45:15-03:00
 assignee: taro
 author: taro
 agents: [Calandria, Hurón]

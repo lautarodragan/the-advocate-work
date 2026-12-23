@@ -3,6 +3,8 @@ name: "108 with shared poses"
 description: "The still ones that no camera shows together take turns on a VRAM slot, only on the map that does not fit without it; Distant Paradise (108) goes into release and the demo ends on its arrival"
 type: feature
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-01T19:12:06-03:00
 assignee: taro
 author: taro
 ---

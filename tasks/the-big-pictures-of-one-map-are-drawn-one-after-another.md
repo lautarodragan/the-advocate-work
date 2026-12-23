@@ -3,6 +3,8 @@ name: "The big pictures of one map are drawn one after another"
 description: "The converter prepares the maps in parallel and each map's big pictures in series: a map with seventy, Ib's storybook's, holds a build from nothing for some fifteen minutes on one thread"
 type: debt
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-21T23:41:49-03:00
 author: mulita
 agents: [Mulita]
 game: ib

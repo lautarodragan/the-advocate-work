@@ -4,6 +4,8 @@ description: "A differential test for Adeleine: hand the same tiles to SuperFami
 type: test
 game: advocate
 status: done
+status-changed: 2026-12-06T00:16:26-03:00
+created: 2026-11-09T23:40:12-03:00
 assignee: taro
 agents: [Hurón]
 author: hornero

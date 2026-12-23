@@ -3,6 +3,8 @@ name: "What is missing from the panoramas"
 description: "What each panorama's path does not cover: a ChangePBG in a common event, the sky in mode 1 and the grain of the flattening; a ChangePBG to another picture is done since 2026-10-19"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-05T05:47:51-03:00
 assignee: taro
 author: cardon
 agents: [Aguará]

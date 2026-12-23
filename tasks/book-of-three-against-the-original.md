@@ -3,6 +3,8 @@ name: "The Book of Three against the original"
 description: "An agent plays The Book of Three to its end in the original, under Wine, and in the port, compares them at each milestone and at each place the build says it degrades, and grows the walkthrough with them"
 type: feature
 status: done
+status-changed: 2026-11-15T17:49:48-03:00
+created: 2026-10-15T10:22:51-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

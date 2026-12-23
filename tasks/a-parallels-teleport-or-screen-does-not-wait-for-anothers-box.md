@@ -3,6 +3,8 @@ name: "A parallel's teleport, battle, shop or save does not wait for another's b
 description: "RPG_RT holds a `Teleport`, a battle, a shop, an inn or a save menu asked by a parallel while any box is open; the console runs it at once, and the map changes under an unanswered question"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-17T01:42:33-03:00
 author: calandria
 agents: [Calandria, Cardón]
 assignee: taro

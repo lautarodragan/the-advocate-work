@@ -3,6 +3,8 @@ name: "The map of the Python tools"
 description: "Dependency graph, responsibilities and what is ABL-agnostic in the .py files of tools/, with a plan in parts to split tools and game into two repos"
 type: docs
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T22:03:47-03:00
 assignee: taro
 author: taro
 ---

@@ -3,6 +3,8 @@ name: "The equipment screen could keep the slots' tiles under its list"
 description: "taro's idea for going back from the list: the slots' rows kept in VRAM while the list is up, so they come back without typesetting; VRAM has room, far RAM and bank 1 barely"
 type: feature
 status: wishlist
+status-changed: 2026-11-28T03:11:56-03:00
+created: 2026-11-17T04:14:19-03:00
 author: taro
 agents: [Calandria, cardon]
 links:

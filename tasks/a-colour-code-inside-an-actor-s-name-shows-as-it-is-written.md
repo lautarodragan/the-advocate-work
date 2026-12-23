@@ -4,6 +4,8 @@ description: "RPG_RT reads the escapes of a name \\N[n] writes into a message; t
 type: bug
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-23T06:27:55-03:00
+created: 2026-12-18T05:29:33-03:00
 author: tijereta
 agents: [Tijereta, Aguará]
 assignee: taro

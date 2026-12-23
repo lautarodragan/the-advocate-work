@@ -4,6 +4,8 @@ description: "Some thirty comments in the-advocate's runtime/, the emission's he
 type: docs
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:36:09-03:00
 author: carpintero
 assignee: taro
 agents: [Tijereta]

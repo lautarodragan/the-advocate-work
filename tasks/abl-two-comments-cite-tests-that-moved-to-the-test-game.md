@@ -3,6 +3,8 @@ name: "ABL: two comments cite tests that moved to the test game"
 description: "test_scenes_golden.py's docstring says the talk family is in tests/rpgmaker/test_talk_golden.py, and test_debug_map.py sends to test_map_permissions.py: both files left ABL on 2026-11-30 for the test game"
 type: docs
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-05T23:36:05-03:00
 author: calandria
 assignee: taro
 agents: [Tijereta]

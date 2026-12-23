@@ -3,6 +3,8 @@ name: "try_pack's tie-break"
 description: "That the color distribution not depend on CPython's hash order"
 type: bug
 status: done
+status-changed: 2026-10-16T18:01:24-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 links:
   relates: [overload-and-remove-for-try-pack]

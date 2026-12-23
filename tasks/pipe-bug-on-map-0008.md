@@ -3,6 +3,8 @@ name: "Pipe bug on map 0008"
 description: "Edge case when climbing onto the pipe in Lashe City 34,35"
 type: bug
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-27T23:30:39-03:00
 author: hornero
 ---
 

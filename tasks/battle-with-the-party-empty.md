@@ -3,6 +3,8 @@ name: "A battle with the party empty"
 description: "RM2k immediately loses a battle with nobody in the party; what the ROM does wasn't looked at, and the eight ports start with the database's party, which in several of them is nobody"
 type: test
 status: todo
+status-changed: 2026-10-16T20:42:09-03:00
+created: 2026-10-11T16:18:13-03:00
 author: calandria
 ---
 

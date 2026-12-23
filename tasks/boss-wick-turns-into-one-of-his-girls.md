@@ -3,6 +3,8 @@ name: "Boss Wick turns into one of his girls"
 description: "On returning from the vidcasts, Boss Wick changes his graphic to one of his girls'; taro thinks it worked at some point and then broke"
 type: bug
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-10T14:50:31-03:00
 agents: [Hurón, Tijereta]
 assignee: taro
 author: taro

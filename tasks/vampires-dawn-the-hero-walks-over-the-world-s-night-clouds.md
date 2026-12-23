@@ -4,6 +4,8 @@ description: "On the world map the night clouds are a holed veil drawn by colour
 type: bug
 game: vampires-dawn
 status: draft
+status-changed: 2026-12-07T01:56:08-03:00
+created: 2026-12-07T01:56:08-03:00
 author: hornero
 agents: [Hornero]
 links:

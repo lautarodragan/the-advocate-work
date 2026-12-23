@@ -3,6 +3,8 @@ name: "A window that opens late builds its tables past the vblank"
 description: "When a box's last blanked line goes up in the vblank its window opens in, msg_hdma_build ends near line 261 and flush_video on the screen's first lines"
 type: bug
 status: todo
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-15T03:41:07-03:00
 author: aguara
 agents: [Aguará, cardon]
 links:

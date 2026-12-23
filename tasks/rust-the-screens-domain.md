@@ -3,6 +3,8 @@ name: "Rust: the screens domain"
 description: "The converter's menus, title, shop, message window and text fitting (menus, screens, texts, font, message_window, end_game, title) to a domain crate in Rust, with the ROMs byte-for-byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-30T10:26:22-03:00
 assignee: taro
 author: taro
 ---

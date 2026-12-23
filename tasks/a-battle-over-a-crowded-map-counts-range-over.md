@@ -3,6 +3,8 @@ name: "A battle over a crowded map counts range over"
 description: "The battle shows no objects but keeps the map's OAM, so on a map whose characters go over 32 objects or 34 slivers on a line the debug screen's counts go on climbing through the battle: frames nothing was lost on"
 type: bug
 status: draft
+status-changed: 2026-12-10T20:30:16-03:00
+created: 2026-12-10T20:30:16-03:00
 assignee: hornero
 author: carpintero
 agents: [Carpintero]

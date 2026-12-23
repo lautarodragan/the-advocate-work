@@ -3,6 +3,8 @@ name: "Still animations given up for a picture that is then not drawn"
 description: "Sunset's map 46 stops its two animated events to make room for the picture 'Meny', and the picture is left out anyway for lack of a palette"
 type: bug
 status: todo
+status-changed: 2026-10-20T11:31:53-03:00
+created: 2026-10-17T00:10:46-03:00
 author: calandria
 links:
   found-in: [abl-the-sixty-one-torches-of-map-148-stand-still]

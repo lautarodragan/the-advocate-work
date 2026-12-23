@@ -3,6 +3,8 @@ name: "Zounds: a black flash after the fade-in"
 description: "Entering a map in Zounds, the fade-in ends and then the screen goes fully black for several frames; when it comes back the scene has changed —lights red to blue, the tubes in other places—, as if an automatic page's changes went through a black reload instead of happening on screen"
 type: bug
 status: done
+status-changed: 2026-11-17T10:43:44-03:00
+created: 2026-11-17T02:21:30-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

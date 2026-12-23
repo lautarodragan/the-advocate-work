@@ -3,6 +3,8 @@ name: "The variables past 256"
 description: "Vampires Dawn names 600 variables and the cartridge holds 256 (duplicate of variables-are-capped-at-256-slots): the pages that use one of the other 344 are left out"
 type: feature
 status: done
+status-changed: 2026-10-16T20:41:56-03:00
+created: 2026-10-11T16:18:13-03:00
 author: calandria
 links:
   duplicates: [variables-are-capped-at-256-slots]

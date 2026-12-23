@@ -4,6 +4,8 @@ description: "volume-ceilings plays each song on the title screen, and since 202
 type: bug
 game: abl
 status: done
+status-changed: 2026-11-28T04:10:12-03:00
+created: 2026-11-27T22:49:45-03:00
 author: mulita
 links:
   found-in: [the-volume-ceilings-are-measured-without-a-rom]

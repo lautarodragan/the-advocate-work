@@ -3,6 +3,8 @@ name: "The first map shows for a few frames before the title"
 description: "Booting Dooms 2 and Desert Nightmare, the start map is drawn for a few frames before the title screen; The Book of Three plays its first map's music for about a second; the original does not, and ABL seems not to"
 type: bug
 status: done
+status-changed: 2026-10-17T03:38:44-03:00
+created: 2026-10-16T20:34:14-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

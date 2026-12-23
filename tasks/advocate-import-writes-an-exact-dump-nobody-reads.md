@@ -3,6 +3,8 @@ name: "advocate import writes an exact dump nobody reads"
 description: "Since export packs data/ itself, build/exact/ serves only import's own round-trip check; taro: drop both, and let a test do the round trip"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-12T19:17:14-03:00
 assignee: taro
 author: hornero
 agents: [Mulita]

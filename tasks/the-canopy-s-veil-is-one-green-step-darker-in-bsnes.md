@@ -4,6 +4,8 @@ description: "On the test game's map 67, Canopy (a veil at half over a map whose
 type: test
 game: test-game
 status: draft
+status-changed: 2026-12-01T19:45:45-03:00
+created: 2026-12-01T19:45:45-03:00
 assignee: hornero
 agents: [mulita]
 author: hornero

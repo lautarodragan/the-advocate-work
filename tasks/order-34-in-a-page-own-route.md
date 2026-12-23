@@ -3,6 +3,8 @@ name: "Order 34 in a page's own route"
 description: "change_graphic inside a page's own route, which route::own rejects —the page is left out whole—: 11 pages in Sunset over Imdahl, 1 in Vampires Dawn. Own routes carry operands since the switches (2026-10-20); the graphic's would go the same way, with the row's bank of poses given by Wally"
 type: feature
 status: todo
+status-changed: 2026-10-15T14:44:03-03:00
+created: 2026-10-05T02:44:48-03:00
 author: tijereta
 links:
   relates: [characters-a-route-gives-a-graphic-are-not-drawn]

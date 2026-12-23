@@ -3,6 +3,8 @@ name: "Expansion chips: SA-1 and S-DD1"
 description: "Whether it is worth moving the cartridge to SA-1 or S-DD1: support, what each one gives measured, what it costs, and when"
 type: refactor
 status: done
+status-changed: 2026-11-17T05:07:24-03:00
+created: 2026-09-26T13:27:20-03:00
 author: taro
 ---
 

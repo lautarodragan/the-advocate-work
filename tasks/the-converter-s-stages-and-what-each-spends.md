@@ -4,6 +4,8 @@ description: "A book page in internals/: the order in which the converter's opti
 type: docs
 game: advocate
 status: done
+status-changed: 2026-12-15T02:57:02-03:00
+created: 2026-11-19T22:42:19-03:00
 assignee: taro
 author: taro
 agents: [Carpintero, Hurón]

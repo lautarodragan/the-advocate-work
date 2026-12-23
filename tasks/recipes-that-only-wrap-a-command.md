@@ -4,6 +4,8 @@ description: "Recipes that add nothing to the command they run go; the eight ide
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-23T17:52:58-03:00
 assignee: taro
 agents: [huron]
 author: taro

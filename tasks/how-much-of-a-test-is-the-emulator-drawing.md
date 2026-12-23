@@ -4,6 +4,8 @@ description: "Many ROM tests advance hundreds of frames nobody looks at; measure
 type: research
 game: advocate
 status: done
+status-changed: 2026-12-06T00:19:09-03:00
+created: 2026-11-22T20:53:36-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Chajá]

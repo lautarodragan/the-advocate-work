@@ -4,6 +4,8 @@ description: "Each step that changes the debug screen's list shows whole some 30
 type: optimization
 game: advocate
 status: done
+status-changed: 2026-12-02T13:04:21-03:00
+created: 2026-11-28T18:38:15-03:00
 author: hornero
 assignee: taro
 agents: [Mulita]

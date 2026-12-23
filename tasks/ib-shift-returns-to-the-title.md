@@ -3,6 +3,8 @@ name: "Ib: Shift returns to the title"
 description: "Ib's manual says Shift returns to the title: three parallel common events wait for Shift with KeyInputProc, RPG Maker 2000 1.50's long form, and the pad has no Shift, so they do not compile and the console cannot quit to the title"
 type: feature
 status: cancelled
+status-changed: 2026-12-19T20:38:09-03:00
+created: 2026-12-15T13:27:36-03:00
 author: cardon
 agents: [Cardón]
 game: ib

@@ -4,6 +4,8 @@ description: "RPG_RT 2015 stops on the test game's depot, map 61, with 'Invalid 
 type: bug
 game: test-game
 status: todo
+status-changed: 2026-12-05T23:40:32-03:00
+created: 2026-12-04T22:19:15-03:00
 agents: [Mulita]
 author: mulita
 links:

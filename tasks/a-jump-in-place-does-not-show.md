@@ -3,6 +3,8 @@ name: "A jump in place does not show"
 description: "A route with Begin Jump and End Jump and nothing between —a hop on the spot— shows nothing on the console; in ABL's Hover-Tram the two robbed passengers should hop"
 type: bug
 status: done
+status-changed: 2026-11-20T22:29:10-03:00
+created: 2026-11-18T14:56:08-03:00
 assignee: taro
 author: taro
 agents: [Calandria]

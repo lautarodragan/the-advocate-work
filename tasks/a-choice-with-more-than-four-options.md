@@ -3,6 +3,8 @@ name: "A choice with more than four options"
 description: "The fifth option of a choice does not compile (CHOICE_MAX is 4): The Book of Three's 'All Five Dreams' common event (6 calls skipped), 21 in Sunset and 21 in Vampires Dawn"
 type: feature
 status: done
+status-changed: 2026-10-17T03:43:49-03:00
+created: 2026-10-14T20:30:28-03:00
 assignee: taro
 author: calandria
 agents: [Chajá]

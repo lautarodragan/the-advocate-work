@@ -3,6 +3,8 @@ name: "Frozen World: the custom battle system"
 description: "Frozen World's combat is made of events on maps 1 and 2, excluded today: which limits of the runtime, the tools and the console it hits, and which creative ways out the events' patterns allow"
 type: research
 status: done
+status-changed: 2026-10-16T23:08:13-03:00
+created: 2026-10-15T01:15:06-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

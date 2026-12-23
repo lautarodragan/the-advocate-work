@@ -4,6 +4,8 @@ description: "On the graveyard of Asgars Schloss (map 28) Asgar's face in a mess
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-05T22:11:46-03:00
+created: 2026-12-04T01:34:40-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Chajá]

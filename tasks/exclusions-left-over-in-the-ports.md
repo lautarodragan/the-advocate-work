@@ -3,6 +3,8 @@ name: "The exclusions left over in the ports"
 description: "The ports' rm2k-snes.toml exclude maps from the survey that already fit: leave only the ones needed, measured with today's tools"
 type: chore
 status: done
+status-changed: 2026-10-12T01:35:43-03:00
+created: 2026-10-11T00:23:59-03:00
 assignee: taro
 author: calandria
 agents: [Calandria]

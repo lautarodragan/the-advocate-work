@@ -3,6 +3,8 @@ name: "Two commits' ROMs differ in the build's id"
 description: "Since every ROM carries the commits it was built from, a mechanical change can no longer be shown harmless by building the ROM before and after it and comparing byte for byte: the 18 bytes of the id differ, and nothing lets a build of a port fix them"
 type: tooling
 status: done
+status-changed: 2026-12-12T12:41:19-03:00
+created: 2026-12-11T15:47:44-03:00
 assignee: taro
 agents: [Carpintero, Aguará]
 author: carpintero

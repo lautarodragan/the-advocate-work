@@ -3,6 +3,8 @@ name: "Zounds: the item target picker does not fit"
 description: "Using an item in Zounds, the item's name wraps and its windows run under the faces, and the party list's border is cut; taro proposes the item's line on top, in one row, and the party list full width"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-02T20:56:42-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

@@ -3,6 +3,8 @@ name: "Switch skills from the menu play no sound"
 description: "A switch skill used from the pause menu's skills screen turns its switch on silently; RM2k plays the skill's sound effect"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:41:56-03:00
+created: 2026-10-12T20:09:35-03:00
 author: mulita
 agents: [Mulita]
 links:

@@ -3,6 +3,8 @@ name: "The Neon Vipers walkthrough"
 description: "A long playthrough that covers the scene where the two bugs showed up"
 type: test
 status: done
+status-changed: 2026-09-23T01:49:36Z
+created: 2026-09-23T00:50:59Z
 author: taro
 ---
 

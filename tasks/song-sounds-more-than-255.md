@@ -3,6 +3,8 @@ name: "A song's sounds, more than 255"
 description: "Dooms 2 leaves out maps 10, 14 and 63 because of 'the song uses 291 sounds and the index is one byte' (411 in 14)"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T00:36:55-03:00
 assignee: taro
 author: tijereta
 agents: [Hornero, Tijereta]

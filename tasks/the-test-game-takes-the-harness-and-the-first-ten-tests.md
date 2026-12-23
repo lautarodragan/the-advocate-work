@@ -3,6 +3,8 @@ name: "The test game takes the harness and the first ten tests"
 description: "Phase 2's last two items: split ABL's harness so its generic part serves the test game in the-advocate, and move the ten M1 tests of what RM2k does from ABL's suite to the test game"
 type: test
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-22T01:41:00-03:00
 assignee: taro
 agents: [Tijereta, Hurón]
 author: taro

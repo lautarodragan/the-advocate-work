@@ -3,6 +3,8 @@ name: "The music's sounds, in more than one bank"
 description: "Vampires Dawn stops at 'rm2k-snes-audio: the music's sounds go over one bank: 41118 B': the sounds table of all the songs can't go past a 32 KB bank"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T00:23:59-03:00
 assignee: taro
 author: hornero
 agents: [Tijereta]

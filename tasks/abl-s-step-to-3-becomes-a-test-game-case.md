@@ -4,6 +4,8 @@ description: "The last music test page in ABL's release, step-to-3 (a song past 
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-30T05:38:32-03:00
 assignee: taro
 agents: [cardon]
 author: hornero

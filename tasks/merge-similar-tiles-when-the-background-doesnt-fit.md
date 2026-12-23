@@ -3,6 +3,8 @@ name: "Merge similar tiles when the background doesn't fit"
 description: "If a map's background has more distinct tiles than fit in VRAM, the most similar ones are merged until it fits, with a warning: an algorithmic playable floor, without intervening by hand"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T13:52:24-03:00
 agents: [Cardón]
 assignee: taro
 author: taro

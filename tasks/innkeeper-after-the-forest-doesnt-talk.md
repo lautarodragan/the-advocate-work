@@ -3,6 +3,8 @@ name: "The innkeeper after the forest doesn't talk"
 description: "On the map with a house and an NPC at its door, a few steps after leaving the burning forest and fighting the hover tram, the NPC should offer an inn and a shop, but he can't be interacted with"
 type: bug
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-10T14:50:31-03:00
 agents: [Mulita]
 assignee: taro
 author: taro

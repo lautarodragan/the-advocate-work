@@ -3,6 +3,8 @@ name: "build_oam costs a third of the frame on busy maps"
 description: "With some thirty events on screen —ABL's map 11, the cones of light— building the OAM takes 83-93 of the frame's 262 lines, and whatever else the map does lands on a frame with ~60 lines spare"
 type: refactor
 status: testing
+status-changed: 2026-12-15T07:40:48-03:00
+created: 2026-11-17T03:22:19-03:00
 agents: [cardon, Calandria]
 author: aguara
 assignee: taro

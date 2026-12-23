@@ -3,6 +3,8 @@ name: "Zounds: the conditions' battle messages are the editor's Japanese default
 description: "Zounds' states carry RPG Maker 2003's untranslated Japanese messages, read as Windows-1252, and the battle's text block writes them as garbage: the revival line, and what a condition says when it is given, lasts, goes or is already held"
 type: bug
 status: done
+status-changed: 2026-12-15T02:45:05-03:00
+created: 2026-11-22T05:48:51-03:00
 assignee: hornero
 author: aguara
 agents: [cardon, huron]

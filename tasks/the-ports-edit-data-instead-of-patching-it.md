@@ -3,6 +3,8 @@ name: "The ports edit data/ instead of patching it"
 description: "taro's direction, 2026-12-12: a change to a game's maps or events is made in data/, Ditto's output, tracked and diffed by git, instead of a patch beside it; reverting is importing again and reading the diff"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-12T13:03:21-03:00
 author: hornero
 assignee: taro
 agents: [Cardón]

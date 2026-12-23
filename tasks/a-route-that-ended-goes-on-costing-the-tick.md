@@ -4,6 +4,8 @@ description: "An event a MoveEvent moved keeps its route slot after the route en
 type: optimization
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-23T00:52:54-03:00
+created: 2026-12-22T23:27:21-03:00
 author: hornero
 agents: [Hornero, Carpintero]
 assignee: taro

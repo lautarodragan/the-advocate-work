@@ -4,6 +4,8 @@ description: "On a night map with a blood trail along the road, the lower half o
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-04T12:08:42-03:00
+created: 2026-12-01T15:42:57-03:00
 assignee: taro
 agents: [aguara]
 author: taro

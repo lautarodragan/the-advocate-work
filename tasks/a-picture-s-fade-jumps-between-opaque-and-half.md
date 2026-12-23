@@ -3,6 +3,8 @@ name: "A picture's fade jumps between opaque and half transparent"
 description: "A small picture is opaque, half transparent or not shown, so a fade is two jumps; its palette, moved towards the map's average colour as it fades, could make them much softer"
 type: feature
 status: done
+status-changed: 2026-12-20T00:01:11-03:00
+created: 2026-12-18T22:00:35-03:00
 author: taro
 agents: [Hornero, Calandria]
 game: desert-nightmare

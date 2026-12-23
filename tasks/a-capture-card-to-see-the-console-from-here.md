@@ -3,6 +3,8 @@ name: "A capture card to see the console from here"
 description: "The picture and the sound of the real console, read from the container through a USB capture card, so what a test ROM shows on hardware can be looked at without taro"
 type: feature
 status: wishlist
+status-changed: 2026-12-04T20:54:52-03:00
+created: 2026-12-04T20:54:52-03:00
 author: taro
 links:
   part-of: [the-console-seen-and-driven-from-here]

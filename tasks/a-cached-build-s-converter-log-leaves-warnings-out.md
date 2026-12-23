@@ -3,6 +3,8 @@ name: "A cached build's converter log leaves warnings out"
 description: "The same game built from the shared cache and with `CACHE=` empty writes different `converter.log`s: the cached one lacks the per-map warnings of the stages whose answer came from the cache —Vampires Dawn's 693 \"event left out\" lines among them—"
 type: bug
 status: cancelled
+status-changed: 2026-12-15T18:18:11-03:00
+created: 2026-12-03T21:47:58-03:00
 assignee: carpintero
 agents: [Aguará, Carpintero]
 author: aguara

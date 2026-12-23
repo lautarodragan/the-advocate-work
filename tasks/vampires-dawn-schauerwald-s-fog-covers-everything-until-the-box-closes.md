@@ -4,6 +4,8 @@ description: "Arriving on Schauerwald (map 8) from Klennar, at 'Quite foggy out 
 type: bug
 game: vampires-dawn
 status: cancelled
+status-changed: 2026-12-01T15:49:15-03:00
+created: 2026-12-01T15:46:30-03:00
 assignee: hornero
 agents: []
 author: taro

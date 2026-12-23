@@ -3,6 +3,8 @@ name: "The items screen like the original"
 description: "The original's text colors and window separators on the items screen, within what the SNES's resolution allows"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T13:41:33-03:00
 assignee: Jacarandá
 author: taro
 ---

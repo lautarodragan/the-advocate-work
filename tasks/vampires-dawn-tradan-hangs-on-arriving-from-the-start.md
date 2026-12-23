@@ -3,6 +3,8 @@ name: "Vampires Dawn: Tradan hangs on arriving from the start"
 description: "Jumping to Tradan (170) right after the opening leaves a page active and the main loop without ticks, with main's tools too; maybe a page that waits for state the jump does not give, maybe a hang"
 type: bug
 status: done
+status-changed: 2026-12-07T02:53:02-03:00
+created: 2026-10-14T10:44:02-03:00
 assignee: taro
 author: huron
 agents: [Mulita, Carpintero]

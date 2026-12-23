@@ -4,6 +4,8 @@ description: "reduce_colors gets each colour's pixels over the whole picture and
 type: research
 game: advocate
 status: cancelled
+status-changed: 2026-12-19T20:17:09-03:00
+created: 2026-12-18T01:01:32-03:00
 author: hornero
 agents: [Hornero, Carpintero]
 links:

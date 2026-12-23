@@ -4,6 +4,8 @@ description: "ABL's battle-113, battle-113-in-7 and inn-after-battle become the 
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-07T02:28:54-03:00
+created: 2026-11-30T14:54:14-03:00
 assignee: taro
 agents: [chaja]
 author: hornero

@@ -3,6 +3,8 @@ name: "The Fortitude counter is not shown"
 description: "Eisen's minigame (map 95) keeps the count in variable 48 and shows it with a picture the ROM does not draw"
 type: bug
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-27T12:39:25-03:00
 assignee: taro
 author: hornero
 ---

@@ -4,6 +4,8 @@ description: "From the intro's switch to Asgar on, the hero has no graphic on Ir
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-04T12:08:42-03:00
+created: 2026-12-03T19:57:39-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Aguará]

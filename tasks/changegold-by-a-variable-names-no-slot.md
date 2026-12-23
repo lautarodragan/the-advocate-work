@@ -3,6 +3,8 @@ name: "ChangeGold by a variable does not give its variable a slot"
 description: "The variable sweep of the event compiler does not name ChangeGold's variable, so a page whose variable only ChangeGold names is left out"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-14T22:43:54-03:00
 assignee: taro
 agents: [Cardón, Hurón]
 author: chaja

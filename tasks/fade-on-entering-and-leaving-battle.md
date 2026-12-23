@@ -3,6 +3,8 @@ name: "The fade on entering and leaving battle"
 description: "RM2k's transition when a battle starts and ends, which also covers the loading of the audio package"
 type: feature
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T13:06:53-03:00
 author: hornero
 ---
 

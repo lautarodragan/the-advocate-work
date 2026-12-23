@@ -3,6 +3,8 @@ name: "The pitch-versions test sees pitches past 14 bits on bsnes"
 description: "test_the_pitch_is_the_bank_s_times_the_version_s_factor[bsnes] fails about one run in five with a pitch no voice can hold (17896, 40594, 63539): flaky, on main, not on snes9x so far"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-07T07:43:06-03:00
 author: hornero
 assignee: taro
 agents: [Aguará]

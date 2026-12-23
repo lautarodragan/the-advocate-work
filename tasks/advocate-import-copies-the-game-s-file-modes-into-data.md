@@ -3,6 +3,8 @@ name: "advocate import copies the game's file modes into data/"
 description: "Run on a game whose files carry the execute bit, `advocate import` leaves every image of data/ at 755, and git shows a mode change for each one"
 type: tooling
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-12T19:07:09-03:00
 assignee: taro
 author: hornero
 agents: [Mulita]

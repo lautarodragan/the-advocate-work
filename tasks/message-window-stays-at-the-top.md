@@ -3,6 +3,8 @@ name: "The message window stays at the top"
 description: "While playing, the window started staying at the top all the time —and the timer at the bottom— with Lashe City NPCs who in the original talk at the bottom"
 type: bug
 status: done
+status-changed: 2026-10-04T10:46:28-03:00
+created: 2026-10-04T10:43:19-03:00
 assignee: Calancate
 author: taro
 ---

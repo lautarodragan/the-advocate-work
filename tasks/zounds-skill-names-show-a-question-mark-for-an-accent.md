@@ -3,6 +3,8 @@ name: "Zounds: skill names show a `?` for an accent"
 description: "The battle's text block carries the skills' names from the database as they are, without the plain stand-ins, so Zounds' \"Látigo de Seda\" is \"L?tigo de Seda\" in the cartridge, where the items' \"Poción\" is \"Pocion\""
 type: bug
 status: done
+status-changed: 2026-11-24T14:05:24-03:00
+created: 2026-11-02T22:19:16-03:00
 assignee: taro
 agents: [Aguará, Hurón]
 author: aguara

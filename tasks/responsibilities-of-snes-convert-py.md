@@ -3,6 +3,8 @@ name: "The responsibilities of snes_convert.py"
 description: "snes_convert.py split into eighteen modules by console resource, without changing the ROM; main() remains"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-26T17:05:40-03:00
 assignee: taro
 author: taro
 ---

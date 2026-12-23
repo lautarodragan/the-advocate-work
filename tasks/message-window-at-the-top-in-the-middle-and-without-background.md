@@ -3,6 +3,8 @@ name: "The message window at the top, in the middle and without background"
 description: "RM2k's MessageOptions: the window's position (top, middle, bottom), no background, moving if it covers the hero and events that keep going during the message; today the compiler ignores it and everything comes out at the bottom with background"
 type: feature
 status: done
+status-changed: 2026-10-04T16:47:31-03:00
+created: 2026-10-04T04:32:26-03:00
 assignee: taro
 author: taro
 ---

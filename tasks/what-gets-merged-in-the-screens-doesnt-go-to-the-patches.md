@@ -3,6 +3,8 @@ name: "What gets merged in the screens doesn't go to the patches"
 description: "Of what the converter loses in the windows, only the message window's colours reach patches/auto/; the colours of the 8bpp screens, the merged cells and End Game's stay in a WARNING in the log"
 type: chore
 status: wishlist
+status-changed: 2026-10-16T20:41:56-03:00
+created: 2026-10-11T16:18:13-03:00
 author: calandria
 ---
 

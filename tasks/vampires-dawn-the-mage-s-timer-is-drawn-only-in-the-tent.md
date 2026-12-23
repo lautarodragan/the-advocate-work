@@ -4,6 +4,8 @@ description: "A page of the mage in the tent (map 425) starts a timer that runs 
 type: bug
 game: vampires-dawn
 status: draft
+status-changed: 2026-12-08T19:10:43-03:00
+created: 2026-12-08T19:10:43-03:00
 assignee: taro
 author: hornero
 links:

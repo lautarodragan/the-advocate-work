@@ -3,6 +3,8 @@ name: "Bank 1 overflows when merging 2026-11-01's branches"
 description: "Merged together, the day's branches —Hurón's debug font, Aguará's terrain rates and bushes, Mulita's conditions, Calandria's tile substitutions, Tijereta's SP in the picker— overflow ABL's test-msu bank 1 (FAR); each alone fit"
 type: bug
 status: done
+status-changed: 2026-11-02T18:21:13-03:00
+created: 2026-11-01T20:51:47-03:00
 assignee: taro
 author: hornero
 agents: [Tijereta]

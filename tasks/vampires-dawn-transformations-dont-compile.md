@@ -3,6 +3,8 @@ name: "Vampires Dawn's transformations don't compile"
 description: "The wolf and bat transformations (parallel common events 10, 11 and 18) stop at their ChangeSpriteAssociation: the CharSet is past the eight graphics every map reserves"
 type: bug
 status: done
+status-changed: 2026-12-08T19:08:24-03:00
+created: 2026-10-12T17:20:23-03:00
 author: aguara
 assignee: taro
 agents: [Hurón]

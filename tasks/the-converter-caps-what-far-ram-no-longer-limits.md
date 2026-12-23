@@ -3,6 +3,8 @@ name: "The converter still caps experience slots and variables by the hand-writt
 description: "The converter still caps experience slots and variables by the hand-written far RAM map: rm2k-snes-battle refuses more than 128 experience slots ('bytes of FAR_EXP', 512 B), rm2k-snes-mapdata explains its 256-variable cap with 'FAR_ITEMS is 512 bytes from FAR_VARIABLES', and the event compiler caps skills at 'FAR_SKILL holds'; since far RAM is placed by the linker none is the reason"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:41:56-03:00
+created: 2026-10-16T17:43:31-03:00
 author: huron
 links:
   has-part: [variables-are-capped-at-256-slots]

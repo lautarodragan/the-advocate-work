@@ -3,6 +3,8 @@ name: "ABL: Arden turns into Talan when spoken to"
 description: "In the scene with \"Arden... I'm sure everyone's fine\", talking to Arden draws her with Talan's CharSet in her own palette, and then she is Arden again"
 type: bug
 status: done
+status-changed: 2026-11-17T23:02:06-03:00
+created: 2026-11-17T11:56:09-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

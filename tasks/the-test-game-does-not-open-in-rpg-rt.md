@@ -4,6 +4,8 @@ description: "RPG_RT 2015 stops on the test game's New Game with 'Invalid Common
 type: bug
 assignee: taro
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-30T10:44:45-03:00
 agents: [Mulita]
 author: mulita
 links:

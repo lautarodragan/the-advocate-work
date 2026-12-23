@@ -3,6 +3,8 @@ name: "A debug screen in the pause menu"
 description: "RPG Maker 2000's F9 screen —switches by groups of ten, with their names, turned on and off— as an option of the pause menu, for any game, behind a debug knob"
 type: feature
 status: done
+status-changed: 2026-11-02T18:32:43-03:00
+created: 2026-10-20T01:49:53-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

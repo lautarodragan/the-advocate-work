@@ -3,6 +3,8 @@ name: "Runtime optimizations, read whole: battle and audio"
 description: "Read the battle and the audio of runtime/ file by file for optimizations the book's Optimizations section does not tell"
 type: docs
 status: done
+status-changed: 2026-10-19T00:50:44-03:00
+created: 2026-10-18T03:02:00-03:00
 assignee: taro
 author: taro
 agents: [Mulita]

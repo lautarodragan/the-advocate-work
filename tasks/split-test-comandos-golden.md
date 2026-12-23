@@ -3,6 +3,8 @@ name: "Split test_commands_golden"
 description: "A test file that gathers many different RM2k commands"
 type: test
 status: cancelled
+status-changed: 2026-12-04T18:08:02-03:00
+created: 2026-09-25T12:49:27-03:00
 author: hornero
 game: abl
 ---

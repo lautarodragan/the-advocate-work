@@ -3,6 +3,8 @@ name: "Two pans without a wait move one after the other"
 description: "A PanScreen without Wait followed by another on the other axis pans diagonally in RM2k —each axis has its own target and both move at once—; the console runs them one after the other. Zounds' map 97 and The Frozen World's intro"
 type: bug
 status: done
+status-changed: 2026-11-21T18:43:58-03:00
+created: 2026-11-20T22:15:18-03:00
 assignee: taro
 author: taro
 agents: [Tijereta]

@@ -3,6 +3,8 @@ name: "The playthrough's pending goldens"
 description: "119 of the playthrough's shots have no golden (pending.txt, 2026-11-17; the 26 debug-* go without one on purpose): take them, have taro look at them, and approve them or fix what they show"
 type: test
 status: todo
+status-changed: 2026-09-29T04:27:41-03:00
+created: 2026-09-29T04:27:41-03:00
 author: irupe
 links:
   duplicated-by: [goldens-of-the-neon-vipers-playthrough]

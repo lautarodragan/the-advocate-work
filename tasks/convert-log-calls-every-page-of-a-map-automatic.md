@@ -3,6 +3,8 @@ name: "The converter's per-map page line says \"automatic\" and counts every pag
 description: "\"map 4: 337 automatic event page(s), 336 runnable\" counts all the triggerable pages plus the suite's test pages, and the one without code is the test switch's own"
 type: bug
 status: wishlist
+status-changed: 2026-10-16T20:41:20-03:00
+created: 2026-10-14T16:16:17-03:00
 author: tijereta
 ---
 

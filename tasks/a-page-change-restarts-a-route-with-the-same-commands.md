@@ -3,6 +3,8 @@ name: "A page change restarts a route with the same commands"
 description: "When an event changes page and both pages' own routes have the same length and command codes, RM2k keeps the route's place; the ROM starts it over from the first command"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-15T15:57:39-03:00
 author: calandria
 agents: [Calandria, cardon, Hurón]
 assignee: taro

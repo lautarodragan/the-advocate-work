@@ -3,6 +3,8 @@ name: "Scenes whose actors walk out of the narrower screen"
 description: "RM2k shows 20x15 tiles and the console 16x14, so a scene staged at the edge of RM2k's view plays partly off the console's screen: the agency's hover-trams in ABL, GangMember1 in Lashe City at (34, 35), the director talking to Kersh. Is there a rule that moves the camera for them, or does each need a hand-made patch?"
 type: research
 status: todo
+status-changed: 2026-12-07T00:01:32-03:00
+created: 2026-12-06T23:56:21-03:00
 author: taro
 agents: [Hornero]
 links:

@@ -3,6 +3,8 @@ name: "Frozen World's map 2: route graphic changes past the ROM's table of 8"
 description: "Map 2 (\"Plate Placement\") builds since its code stays in the cartridge, with 20 warnings: a route changes an event's graphic to one the ROM's table of 8 has no room for, and the change is ignored"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-15T04:13:01-03:00
 assignee: taro
 author: carpintero
 agents: [Carpintero]

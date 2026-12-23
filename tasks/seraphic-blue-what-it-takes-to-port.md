@@ -4,6 +4,8 @@ description: "taro left Seraphic Blue (RPG Maker 2000, English translation) to s
 type: research
 game: seraphic-blue
 status: testing
+status-changed: 2026-12-15T19:03:24-03:00
+created: 2026-12-15T13:44:48-03:00
 author: hornero
 agents: [Hornero, Aguará]
 assignee: taro

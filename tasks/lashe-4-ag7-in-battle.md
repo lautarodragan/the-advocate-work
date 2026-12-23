@@ -3,6 +3,8 @@ name: "Lashe 4: AG7 in battle"
 description: "The droid's skills according to its parts, the weapons' SP, and the enemies' ShortCircuit"
 type: feature
 status: done
+status-changed: 2026-09-27T15:32:11-03:00
+created: 2026-09-25T19:59:37-03:00
 author: hornero
 ---
 

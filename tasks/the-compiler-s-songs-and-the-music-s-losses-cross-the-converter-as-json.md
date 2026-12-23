@@ -4,6 +4,8 @@ description: "After B7 the music stage's request is typed, but its songs arrive 
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-24T14:39:04-03:00
 assignee: taro
 agents: [mulita]
 author: mulita

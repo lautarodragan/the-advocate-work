@@ -4,6 +4,8 @@ description: "On Asgarvorstellung (map 17), after the flash and the first messag
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-05T22:11:46-03:00
+created: 2026-12-03T19:57:39-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Cardón]

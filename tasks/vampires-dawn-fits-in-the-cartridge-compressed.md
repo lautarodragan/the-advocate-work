@@ -3,6 +3,8 @@ name: "Vampires Dawn fits in the cartridge, compressed"
 description: "VD asks for ~11.7 MB of blocks against 7.94 MB in the 127 banks (pose_N 4.27, map_tiles_N 2.21): compress until it fits; if that is not enough, MSU-1 mandatory for VD"
 type: feature
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-11T02:15:08-03:00
 assignee: taro
 author: tijereta
 agents: [Tijereta]

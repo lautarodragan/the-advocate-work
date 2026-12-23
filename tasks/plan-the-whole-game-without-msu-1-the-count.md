@@ -3,6 +3,8 @@ name: "Plan: the whole game without MSU-1, the count"
 description: "What Lechuza's count left out (the battle animations, their sound effects) and what shrinks it (animations only in the .msu, map backgrounds quantised per ChipSet, LZ2 where it goes raw, smaller music): does it fit in 4 MB, or in 8?"
 type: research
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-10-01T11:24:08-03:00
 assignee: taro
 author: taro
 ---

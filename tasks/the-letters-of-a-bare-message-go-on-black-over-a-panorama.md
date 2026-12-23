@@ -3,6 +3,8 @@ name: "The letters of a bare message go on black over a panorama"
 description: "On a map whose panorama is BG2 —mode 3—, a message without its background shows the panorama beside its letters but not under them: each letter's cell is black where the map has no ground. A Blurred Line's farewell to Lashe City, map 64, and the beach, 205"
 type: feature
 status: draft
+status-changed: 2026-12-23T01:09:25-03:00
+created: 2026-12-23T01:09:25-03:00
 author: calandria
 assignee: taro
 agents: [Calandria]

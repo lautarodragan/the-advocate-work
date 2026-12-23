@@ -4,6 +4,8 @@ description: "A ChangeHeroName's name may carry an ExFont icon, `$n`: RPG_RT dra
 type: feature
 game: the-longing-ribbon
 status: draft
+status-changed: 2026-12-23T04:40:31-03:00
+created: 2026-12-23T04:40:31-03:00
 author: aguara
 agents: [Aguará]
 links:

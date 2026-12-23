@@ -4,6 +4,8 @@ description: "E1Map6, E1Map7 and E1Map8 show cloudsky fixed to the map, under tw
 type: bug
 game: the-way
 status: testing
+status-changed: 2026-12-22T06:31:25-03:00
+created: 2026-12-11T18:29:01-03:00
 author: calandria
 assignee: taro
 agents: [Calandria]

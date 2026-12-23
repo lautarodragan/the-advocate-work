@@ -3,6 +3,8 @@ name: "Zounds: the Kuak-Man mini-game loses 206 of its 314 coins"
 description: "Map 178 has 327 events and the console keeps 120 rows; the coins are drawn, touch and erase themselves, so no twin folding keeps them"
 type: bug
 status: wishlist
+status-changed: 2026-12-08T02:10:15-03:00
+created: 2026-10-17T23:30:20-03:00
 assignee: hornero
 author: carpintero
 agents: [cardon]

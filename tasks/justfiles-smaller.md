@@ -3,6 +3,8 @@ name: "The justfiles, smaller"
 description: "Remove from the two justfiles —the tools' one and ABL's— the recipes that are no longer used, and simplify the ones that were left complicated after the migration to Rust and the split into two repos"
 type: refactor
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-04T21:12:19-03:00
 agents: [Calandria]
 assignee: taro
 author: taro

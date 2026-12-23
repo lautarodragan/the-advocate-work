@@ -3,6 +3,8 @@ name: "A walker with a route of its own keeps its slot out of sight"
 description: "The walkers whose page has a custom route never give their slot, so on a map with more walkers than slots the ones in sight can stand still for ever: LISA's bile cave, where 14 of 26 spiders never move"
 type: bug
 status: draft
+status-changed: 2026-12-23T01:14:20-03:00
+created: 2026-12-23T01:14:20-03:00
 author: chaja
 agents: [Chajá]
 game: lisa-the-first

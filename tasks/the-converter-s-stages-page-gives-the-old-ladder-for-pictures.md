@@ -3,6 +3,8 @@ name: "The converter's stages page gives the old ladder for a map's pictures"
 description: "The book's `internals/the-converters-stages.md` says a map with pictures drops its still animations and then its pictures before trying turns or a slot cache; since the-advocate `7441553b` Wally tries the slots that lose nothing, and then the masks, first"
 type: docs
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-12-06T00:17:52-03:00
 author: huron
 assignee: taro
 agents: [Tijereta]

@@ -3,6 +3,8 @@ name: "MSU-1: the backgrounds through the data port"
 description: "Pilot: the battle backgrounds also in the .msu, and with MSU-1 the ROM reads them from there; without it, from itself"
 type: feature
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-25T21:30:42-03:00
 author: taro
 ---
 

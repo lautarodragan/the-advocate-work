@@ -3,6 +3,8 @@ name: "What the reference cleanup left behind"
 description: "Four things that the cleanup of the reference's leftovers left out on purpose, because they weren't comments"
 type: refactor
 status: done
+status-changed: 2026-10-12T14:18:42-03:00
+created: 2026-09-26T19:36:22-03:00
 author: hornero
 ---
 

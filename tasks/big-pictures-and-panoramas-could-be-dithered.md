@@ -3,6 +3,8 @@ name: "Big pictures, panoramas and painted maps could be dithered"
 description: "Where few colours fit, a picture comes out in flat 8x8 blocks. Adeleine already dithers towards the original, and only Vampires Dawn's fog uses it; on The Frozen World's bridge a mockup with today's palettes softens the clouds' blocks"
 type: research
 status: todo
+status-changed: 2026-12-20T11:44:40-03:00
+created: 2026-12-19T20:21:34-03:00
 author: taro
 agents: [Hornero]
 assignee: hornero

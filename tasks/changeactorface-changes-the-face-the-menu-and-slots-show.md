@@ -3,6 +3,8 @@ name: "ChangeActorFace changes the face the menu and the slots show"
 description: "ChangeActorFace runs and changes nothing, a debt declared when the menu baked every face; now that faces are uploaded when shown, the actor's face can follow it: The Frozen World shows its progress as Lutine's face"
 type: feature
 status: done
+status-changed: 2026-12-15T02:04:20-03:00
+created: 2026-12-14T11:48:15-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Hurón]

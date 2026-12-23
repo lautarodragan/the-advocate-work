@@ -4,6 +4,8 @@ description: "The veil in BG3 at 2 bits has three colours a cell plus the backdr
 type: improvement
 game: vampires-dawn
 status: done
+status-changed: 2026-12-07T03:29:10-03:00
+created: 2026-12-06T23:40:54-03:00
 author: taro
 assignee: taro
 agents: [Hornero, Cardón]

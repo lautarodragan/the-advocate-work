@@ -3,6 +3,8 @@ name: "Items past 450 are silently left out"
 description: "ITEMS_N is ABL's database size, fixed in the tools: a game with more items loses the ones past 450 without a warning, and Frozen World has 500"
 type: bug
 status: testing
+status-changed: 2026-12-16T10:13:20-03:00
+created: 2026-10-15T04:05:40-03:00
 author: chaja
 agents: [Chajá, Calandria]
 assignee: taro

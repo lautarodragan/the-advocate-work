@@ -3,6 +3,8 @@ name: "Desert Nightmare: walls over the hero, and white boxes"
 description: "On some maps a wall covers the hero where it should not, Jake stands drawn over the pool table, and a few graphics show as a white rectangle"
 type: bug
 status: done
+status-changed: 2026-12-01T16:58:36-03:00
+created: 2026-11-20T18:47:45-03:00
 assignee: taro
 author: taro
 game: desert-nightmare

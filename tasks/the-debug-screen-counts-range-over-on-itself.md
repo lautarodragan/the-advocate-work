@@ -3,6 +3,8 @@ name: "The debug screen counts range over on itself"
 description: "With the debug screen up, its Range over row climbs one a frame, though the screen shows no objects: the count is of something nobody sees"
 type: bug
 status: done
+status-changed: 2026-12-10T23:06:34-03:00
+created: 2026-12-10T19:48:36-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Carpintero]

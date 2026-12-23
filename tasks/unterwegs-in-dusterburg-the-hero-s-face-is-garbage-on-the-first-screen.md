@@ -4,6 +4,8 @@ description: "On map 41, behind the three questions, a square of the middle hero
 type: bug
 game: unterwegs-in-dusterburg
 status: testing
+status-changed: 2026-12-19T12:44:11-03:00
+created: 2026-12-19T10:15:32-03:00
 author: chaja
 agents: [Chajá, Tijereta]
 assignee: taro

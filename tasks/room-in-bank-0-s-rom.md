@@ -3,6 +3,8 @@ name: "Room in bank 0's ROM"
 description: "The tightest cartridge has 16 B of bank 0 left; routines that are not hot and need nothing of bank 0 can move from CODE to the FAR banks"
 type: feature
 status: done
+status-changed: 2026-11-17T17:50:49-03:00
+created: 2026-11-17T09:35:50-03:00
 assignee: taro
 author: taro
 agents: [Carpintero]

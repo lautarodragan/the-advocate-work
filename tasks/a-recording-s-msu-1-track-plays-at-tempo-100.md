@@ -4,6 +4,8 @@ description: "RM2k plays a WAV song faster and higher, or slower and lower, at a
 type: feature
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-17T01:32:21-03:00
+created: 2026-12-15T14:40:33-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

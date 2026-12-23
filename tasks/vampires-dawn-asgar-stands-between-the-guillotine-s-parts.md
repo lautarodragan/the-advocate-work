@@ -4,6 +4,8 @@ description: "On Shannar Hinrichtung (map 57) Asgar is drawn between EV0113 and 
 type: bug
 game: vampires-dawn
 status: cancelled
+status-changed: 2026-12-08T02:10:15-03:00
+created: 2026-12-07T18:00:57-03:00
 author: taro
 assignee: hornero
 agents: [Calandria]

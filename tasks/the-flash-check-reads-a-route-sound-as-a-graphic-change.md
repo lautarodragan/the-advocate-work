@@ -3,6 +3,8 @@ name: "The flash check reads a route's sound as a graphic change"
 description: "The converter's walk over a route on the hero, to know its graphic when a flash comes, steps over command 35 without its two operand bytes"
 type: bug
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-10-19T11:19:25-03:00
 assignee: taro
 author: calandria
 agents: [Calandria, Hurón]

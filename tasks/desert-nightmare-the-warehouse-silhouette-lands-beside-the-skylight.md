@@ -3,6 +3,8 @@ name: "Desert Nightmare: the warehouse's silhouette comes down beside the skylig
 description: "On map 28 the silhouette before the monster's battle is drawn since 2026-12-05, but some twenty pixels left of and above the skylight RPG_RT puts it on: the console scales a screen picture four fifths across, and on a map of one screen RM2k's screen is the map"
 type: bug
 status: done
+status-changed: 2026-12-22T22:31:37-03:00
+created: 2026-12-05T00:29:46-03:00
 assignee: taro
 agents: [Aguará]
 author: aguara

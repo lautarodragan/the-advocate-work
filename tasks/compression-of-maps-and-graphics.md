@@ -3,6 +3,8 @@ name: "Compression of maps and graphics"
 description: "How much each thing in the cartridge weighs, how much it compresses and how much it costs to decompress it; done: the pilot, the tiles and grids in LZ2 and the deduplicated poses"
 type: refactor
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-26T13:31:23-03:00
 author: taro
 ---
 

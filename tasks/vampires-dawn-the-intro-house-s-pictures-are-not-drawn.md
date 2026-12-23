@@ -4,6 +4,8 @@ description: "On map 27, Introhaus, where the old man tells the story, the conve
 type: bug
 game: vampires-dawn
 status: draft
+status-changed: 2026-12-07T02:27:22-03:00
+created: 2026-12-07T02:27:22-03:00
 author: calandria
 agents: [calandria]
 links:

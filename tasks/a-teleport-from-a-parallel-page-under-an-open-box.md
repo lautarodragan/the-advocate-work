@@ -3,6 +3,8 @@ name: "A teleport from a parallel page under an open box"
 description: "What RPG_RT does when a parallel page teleports while another page's message box is open, and whether our map load breaks the box as the harness's jump did; not seen in any game"
 type: research
 status: draft
+status-changed: 2026-12-07T07:37:11-03:00
+created: 2026-12-07T07:37:11-03:00
 author: hornero
 links:
   relates: [the-harness-jumps-to-a-map-with-a-box-up, a-parallel-system-change-under-a-face-may-repaint-it, a-parallels-teleport-or-screen-does-not-wait-for-anothers-box]

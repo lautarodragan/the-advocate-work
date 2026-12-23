@@ -3,6 +3,8 @@ name: "A message's pictures drawn over the map"
 description: "Ib, Unterwegs in Düsterburg, Desert Nightmare and Alter Aila frame their messages with pictures: a box and a portrait. To measure whether the engine can draw them as the original does: the frame as the message window's own graphic on BG2, and the portrait as sprites over the map while the message is up, borrowing sprite palettes"
 type: feature
 status: testing
+status-changed: 2026-12-22T07:22:10-03:00
+created: 2026-12-16T18:19:39-03:00
 author: taro
 agents: [Hornero, Cardón, Calandria, Mulita]
 assignee: taro

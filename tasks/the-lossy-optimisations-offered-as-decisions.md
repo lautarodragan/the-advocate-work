@@ -3,6 +3,8 @@ name: "The lossy optimisations, offered as decisions"
 description: "Analyse a friendlier system for the converter's lossy optimisations: the build lists the decisions a port has to take —an impossible ShowPicture that qualifies for baking into a ChipSet, with its cost— each with a default suggestion, instead of hand-written recipes and forked maps in patches/manual/"
 type: research
 status: todo
+status-changed: 2026-12-01T13:44:37-03:00
+created: 2026-12-01T13:44:37-03:00
 assignee: hornero
 agents: []
 author: taro

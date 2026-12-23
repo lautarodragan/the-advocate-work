@@ -3,6 +3,8 @@ name: "Zounds: the menu's pictures on map 136 need 512 object tiles"
 description: "Two faces of 180x59, a bar as wide as the screen and an HP picture are 512 tiles of 32x32 objects, and with the hero's the map fits no VRAM layout: the whole set is left out"
 type: bug
 status: cancelled
+status-changed: 2026-12-14T18:34:27-03:00
+created: 2026-10-16T23:15:36-03:00
 assignee: hornero
 author: tijereta
 agents: [cardon]

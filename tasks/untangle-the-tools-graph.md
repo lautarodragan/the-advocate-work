@@ -3,6 +3,8 @@ name: "Untangle the tools/ graph"
 description: "Step 1 of the research's plan: break the cycles and layer violations of tools/ by moving functions, without changing logic and with the ROMs byte for byte identical"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T01:13:26-03:00
 assignee: taro
 author: taro
 ---

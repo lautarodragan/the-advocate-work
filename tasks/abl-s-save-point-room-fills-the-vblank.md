@@ -3,6 +3,8 @@ name: "ABL's save point room fills the vblank"
 description: "Since the vblank yields poses to strips, the save point's glow in ABL comes out one frame late in every capture: its pose always goes up a vblank later, so something in that room fills the vblank, and nobody measured what"
 type: bug
 status: draft
+status-changed: 2026-12-11T21:16:40-03:00
+created: 2026-12-11T21:16:40-03:00
 author: hornero
 assignee: hornero
 links:

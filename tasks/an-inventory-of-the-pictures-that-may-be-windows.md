@@ -3,6 +3,8 @@ name: "An inventory of the pictures that may be windows"
 description: "A tool that lists every ShowPicture of a game with its context and a tentative class —a menu with a cursor, a message frame, a HUD, a scene—, so that an agent sorts the doubtful ones and taro picks which to turn into windows"
 type: feature
 status: todo
+status-changed: 2026-10-20T15:51:23-03:00
+created: 2026-10-20T15:50:23-03:00
 author: taro
 links:
   relates: [a-map-s-small-pictures-go-in-all-or-none, show-window-a-window-command-of-our-own]

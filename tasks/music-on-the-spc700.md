@@ -3,6 +3,8 @@ name: "Music on the SPC700"
 description: "A sequencer on the SPC700 instead of the 65816"
 type: refactor
 status: wishlist
+status-changed: 2026-09-20T15:59:10-03:00
+created: 2026-09-20T15:59:10-03:00
 author: hornero
 ---
 

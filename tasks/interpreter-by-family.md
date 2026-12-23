@@ -3,6 +3,8 @@ name: "The interpreter by family"
 description: "The opcode handlers grouped by family, and eventos_tick out of cargar_mapa.s: done"
 type: refactor
 status: done
+status-changed: 2026-09-26T21:05:16-03:00
+created: 2026-09-25T15:58:23-03:00
 author: hornero
 ---
 

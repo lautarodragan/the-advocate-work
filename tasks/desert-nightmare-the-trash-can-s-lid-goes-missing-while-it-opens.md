@@ -3,6 +3,8 @@ name: "Desert Nightmare: the trash can's lid goes missing while it opens"
 description: "Opening the trash can next to the motel in Dusty Creek, the tile of its lid disappears for two frames before the open can shows"
 type: bug
 status: done
+status-changed: 2026-11-22T00:47:45-03:00
+created: 2026-11-21T18:35:40-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

@@ -3,6 +3,8 @@ name: "A snes9x savestate round trip is not exact"
 description: "Serializing and unserializing at once, with no frame in between, leaves snes9x a few bytes of WRAM apart from never having done it, some hundred frames later: anything that restores a savestate mid-play goes another way"
 type: bug
 status: cancelled
+status-changed: 2026-11-24T05:14:15-03:00
+created: 2026-11-22T23:47:12-03:00
 author: chaja
 agents: [Chajá, cardon]
 links:

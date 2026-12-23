@@ -3,6 +3,8 @@ name: "Desert Nightmare: the town map has no cursor"
 description: "The custom menu's town map (common event 14, Menü 5 aktiv) shows Karte1 but never the Kartencursor that marks where the hero is, not even on the streets its table lists"
 type: bug
 status: done
+status-changed: 2026-12-15T02:04:20-03:00
+created: 2026-12-14T02:34:31-03:00
 assignee: taro
 author: hornero
 agents: [Hornero, Calandria]

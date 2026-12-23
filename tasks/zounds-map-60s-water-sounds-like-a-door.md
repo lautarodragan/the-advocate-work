@@ -3,6 +3,8 @@ name: "Zounds: map 60's water sounds like a door, because NAU_Splash is a stand-
 description: "The Water event on map 60 plays NAU_Splash, which the repository never had; on the snes-port branch it is a copy of Close1, like the other NAU_ sounds"
 type: bug
 status: done
+status-changed: 2026-11-02T06:24:58-03:00
+created: 2026-10-19T22:51:34-03:00
 assignee: taro
 author: taro
 agents: [Chajá]

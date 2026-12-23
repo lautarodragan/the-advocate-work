@@ -4,6 +4,8 @@ description: "On Irrenhaus leer (map 58), the head (event Kopf) that flies off w
 type: bug
 game: vampires-dawn
 status: done
+status-changed: 2026-12-08T19:08:24-03:00
+created: 2026-12-07T18:00:57-03:00
 author: taro
 assignee: taro
 agents: [Calandria]

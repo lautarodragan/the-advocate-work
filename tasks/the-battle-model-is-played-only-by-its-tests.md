@@ -4,6 +4,8 @@ description: "With the battle's JSON questions gone, rm2k-snes-battle's simulate
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-29T06:50:39-03:00
 assignee: taro
 agents: [calandria, Tijereta]
 author: calandria

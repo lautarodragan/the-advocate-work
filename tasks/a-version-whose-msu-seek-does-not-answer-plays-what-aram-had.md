@@ -3,6 +3,8 @@ name: "A sample version whose .msu seek does not answer plays what the ARAM had"
 description: "With samples_per_package_in_msu, if msu_data_seek gives up on a version's seek, msv_upload uploads nothing but the directory entry still points at where the version should be, with its length, loop and pitch factor: the entry plays whatever was in the ARAM there. The effects' path leaves such an effect silent instead; read, not seen"
 type: bug
 status: draft
+status-changed: 2026-12-06T06:25:45-03:00
+created: 2026-12-06T06:25:45-03:00
 author: chaja
 agents: [Chajá]
 links:

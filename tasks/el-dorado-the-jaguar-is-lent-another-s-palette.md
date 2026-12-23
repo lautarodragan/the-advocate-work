@@ -4,6 +4,8 @@ description: "With its fifteen colours its own, the jaguar is still brown: map 6
 type: improvement
 game: el-dorado
 status: testing
+status-changed: 2026-12-21T22:54:35-03:00
+created: 2026-12-19T11:43:32-03:00
 author: cardon
 assignee: taro
 agents: [Cardón]

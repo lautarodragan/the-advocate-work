@@ -4,6 +4,8 @@ description: "Wally's block table holds 1024 blocks, and The Longing Ribbon's tw
 type: feature
 game: the-longing-ribbon
 status: testing
+status-changed: 2026-12-18T01:54:34-03:00
+created: 2026-12-15T14:40:33-03:00
 author: tijereta
 assignee: taro
 agents: [Tijereta]

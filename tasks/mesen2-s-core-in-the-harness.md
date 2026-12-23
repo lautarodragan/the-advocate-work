@@ -3,6 +3,8 @@ name: "Mesen2's core in the harness"
 description: "A recipe that builds Mesen2's core with a libretro shim, so a .mss save state from taro's own game is loaded, its lag counted the way Mesen2 counts it, and its frame profiled by lines"
 type: feature
 status: done
+status-changed: 2026-11-17T17:50:49-03:00
+created: 2026-11-17T13:17:58-03:00
 assignee: taro
 author: hornero
 agents: [Aguará]

@@ -4,6 +4,8 @@ description: "The converter builds the event compiler's scan and compile request
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-24T18:07:58-03:00
 assignee: taro
 agents: [calandria]
 author: calandria

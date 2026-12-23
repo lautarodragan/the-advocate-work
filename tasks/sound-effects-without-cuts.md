@@ -3,6 +3,8 @@ name: "Sound effects without cuts"
 description: "The sound effects whole and at a higher rate where it costs no instrument anything; the rest, for taro to decide by listening"
 type: feature
 status: done
+status-changed: 2026-09-28T00:59:39-03:00
+created: 2026-09-24T15:35:26Z
 assignee: taro
 author: taro
 ---

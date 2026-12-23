@@ -3,6 +3,8 @@ name: "A single place that knows where everything is"
 description: "Step 2 of the plan: comun/project.py gathers the eleven root computations and the derived paths, without changing any value"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T01:58:09-03:00
 assignee: taro
 author: hornero
 ---

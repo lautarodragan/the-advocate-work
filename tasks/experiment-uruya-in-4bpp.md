@@ -3,6 +3,8 @@ name: "Experiment: Uruya in 4bpp"
 description: "A throwaway ROM that only shows Uruya (Vampires Dawn, map 165) in mode 1, with its two layers at 4bpp, to see how much color is lost in exchange for fitting in VRAM"
 type: research
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-06T13:52:24-03:00
 agents: [Calandria]
 assignee: taro
 author: taro

@@ -3,6 +3,8 @@ name: "Ib: the word panels ask for a name"
 description: "Ib asks for a typed word at its \"Fish\" panel, map 139, with RM2k's name screen on a dummy actor and a branch on that actor's name. Both are done, and the panel takes its word; Doom's Day 2's opening comes back with them. The doors of maps 48 and 63 never open the screen in the original"
 type: feature
 status: testing
+status-changed: 2026-12-18T13:57:23-03:00
+created: 2026-12-15T13:27:36-03:00
 author: cardon
 agents: [Cardón, Calandria]
 game: ib

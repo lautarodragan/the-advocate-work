@@ -4,6 +4,8 @@ description: "Map 77 has 414 events for the console's 120: 276 decorations that 
 type: feature
 game: the-longing-ribbon
 status: todo
+status-changed: 2026-12-23T03:35:20-03:00
+created: 2026-12-18T00:37:43-03:00
 author: tijereta
 agents: [Tijereta]
 links:

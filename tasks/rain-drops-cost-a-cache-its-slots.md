@@ -3,6 +3,8 @@ name: "The raindrops cost a cache its slots"
 description: "Rain is drawn whenever its greys fit a palette, before the cache counts its slots: Vampires Dawn's 51 gives up 21 animations for it and its 163 has events waiting"
 type: bug
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-10-17T00:10:46-03:00
 assignee: taro
 author: calandria
 agents: [Calandria]

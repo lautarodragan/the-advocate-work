@@ -3,6 +3,8 @@ name: "Past a branch that jumped, a page names the other map's events"
 description: "The compiler walks a page straight down, so after a Teleport inside a branch everything below it, the else too, names the events of the map the branch jumped to. Where the page did not jump, another event moves, the command is skipped, or the page is left out: 45 pages of El Dorado, 10 of Vampires Dawn, 7 of A Blurred Line"
 type: bug
 status: done
+status-changed: 2026-12-22T22:20:13-03:00
+created: 2026-12-18T04:36:31-03:00
 author: tijereta
 agents: [Tijereta, Cardón]
 assignee: taro

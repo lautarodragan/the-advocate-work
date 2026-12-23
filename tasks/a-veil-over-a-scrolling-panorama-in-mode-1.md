@@ -4,6 +4,8 @@ description: "A converter way for a map with a panorama of its own and a veil pi
 type: research
 game: vampires-dawn
 status: done
+status-changed: 2026-12-02T13:01:53-03:00
+created: 2026-12-01T18:03:04-03:00
 assignee: taro
 agents: [cardon]
 author: taro

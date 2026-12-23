@@ -4,6 +4,8 @@ description: "When the stages live inside rm2k-snes-convert, the cache can no lo
 type: refactor
 game: advocate
 status: done
+status-changed: 2026-12-22T22:58:40-03:00
+created: 2026-11-23T23:48:38-03:00
 author: taro
 assignee: taro
 agents: [Carpintero]

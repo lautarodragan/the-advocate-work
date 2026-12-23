@@ -3,6 +3,8 @@ name: "A possible leader on the map takes a palette from the scenery"
 description: "Since a page also leads from the party it presumes, more actors can lead, and one that also stands on a map as an event gets a palette of its own there, taken from the scenery: Vampires Dawn's map 163 roof shadows go brown, The Frozen World's Fight plate goes duller"
 type: bug
 status: todo
+status-changed: 2026-12-03T22:45:21-03:00
+created: 2026-12-03T22:45:21-03:00
 author: hornero
 agents: [Hornero]
 links:

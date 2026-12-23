@@ -4,6 +4,8 @@ description: "test_with_msu_a_routes_sound_effect_plays_whole[bsnes] went red on
 type: test
 game: test-game
 status: done
+status-changed: 2026-12-06T00:17:28-03:00
+created: 2026-11-30T17:39:45-03:00
 assignee: taro
 agents: [huron]
 author: hornero

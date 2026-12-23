@@ -4,6 +4,8 @@ description: "Only a plain ShowMessage turns \\V[n] into the variable's digits; 
 type: feature
 game: frozen-world
 status: done
+status-changed: 2026-12-17T02:00:24-03:00
+created: 2026-10-14T20:30:28-03:00
 assignee: taro
 author: calandria
 agents: [Mulita, Carpintero]

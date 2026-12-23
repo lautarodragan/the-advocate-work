@@ -3,6 +3,8 @@ name: "The Way: a CharSet is in data/ twice, and the port draws the one RM2k doe
 description: "CharSet/WayAuraIcons2 is in the game as .bmp and .png, which differ in one sword and a few pixels; RM2k looks for the .bmp first, and the port draws the .png, because a lookup takes whichever the directory lists first. LISA's CharSet/Diary is twice too, and nothing names it"
 type: bug
 status: testing
+status-changed: 2026-12-21T22:54:35-03:00
+created: 2026-12-21T21:15:42-03:00
 author: chaja
 agents: [Chajá]
 game: [the-way]

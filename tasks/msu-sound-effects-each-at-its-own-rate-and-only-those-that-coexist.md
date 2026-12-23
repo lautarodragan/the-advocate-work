@@ -3,6 +3,8 @@ name: "The .msu's sound effects, each at its own rate and only those that coexis
 description: "With MSU-1 all the sound effects of a package go at a single rate, the one at which they all fit together in ARAM: one long one drags the others down"
 type: feature
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-28T11:12:25-03:00
 assignee: taro
 author: taro
 links:

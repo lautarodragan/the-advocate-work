@@ -3,6 +3,8 @@ name: "Bank 1 filled up"
 description: "After Picaflor's common events and Aguilucho's large pictures, bank 1 of release has 131 B left: move code to the far bank so the next features have room"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-10-02T11:17:16-03:00
 assignee: taro
 author: taro
 links:

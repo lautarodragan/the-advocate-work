@@ -3,6 +3,8 @@ name: "Rust: the music compiler"
 description: "The audio chain from MIDI to the S-DSP stream and the per-map audio package, in Rust (rm2k-snes-audio), with the ROMs byte for byte the same; msu and ceilings stay in Python for now"
 type: refactor
 status: done
+status-changed: 2026-10-03T03:13:37-03:00
+created: 2026-09-29T14:12:45-03:00
 assignee: taro
 author: hornero
 ---

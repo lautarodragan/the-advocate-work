@@ -4,6 +4,8 @@ description: "taro left LISA: The First (Dingaling, RPG Maker 2003, English) to 
 type: research
 game: lisa-the-first
 status: done
+status-changed: 2026-12-17T01:40:26-03:00
+created: 2026-12-15T13:25:40-03:00
 author: hornero
 agents: [Hornero, Mulita]
 links:

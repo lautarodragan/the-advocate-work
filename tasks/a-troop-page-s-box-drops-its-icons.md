@@ -3,6 +3,8 @@ name: "A troop page's box drops its icons"
 description: "A box a troop page shows draws no ExFont icon, as it draws no Latin-1 letter: the battle composes it with the text screens' glyphs, and the event compiler writes it without letters"
 type: feature
 status: todo
+status-changed: 2026-12-16T11:19:32-03:00
+created: 2026-11-02T07:16:46-03:00
 author: huron
 agents: [Hurón, cardon, Tijereta]
 links:

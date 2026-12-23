@@ -4,6 +4,8 @@ description: "The ROM takes every song's volume as a MIDI's, squared; a WAV or a
 type: bug
 game: lisa-the-first
 status: draft
+status-changed: 2026-12-17T04:54:39-03:00
+created: 2026-12-17T04:54:39-03:00
 author: tijereta
 agents: [Tijereta]
 links:

@@ -3,6 +3,8 @@ name: "A font for high resolution, or a narrower one"
 description: "Font candidates that read well on a CRT TV and fit in 256 or 512 wide, similar to RM2k's but with legibility before fidelity, for taro to test on the SNES and touch up by hand"
 type: research
 status: done
+status-changed: 2026-10-10T14:50:31-03:00
+created: 2026-09-30T23:45:36-03:00
 assignee: taro
 author: taro
 ---

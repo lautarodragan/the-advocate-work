@@ -3,6 +3,8 @@ name: "The missing commands"
 description: "Which RM2k event commands the compiler still can't compile, measured over the whole game: how many pages drop because of each one, and what each one costs"
 type: research
 status: done
+status-changed: 2026-10-12T13:56:12-03:00
+created: 2026-10-05T00:38:23-03:00
 agents: [Aguará]
 assignee: taro
 author: taro

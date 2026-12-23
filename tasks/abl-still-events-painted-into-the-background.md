@@ -3,6 +3,8 @@ name: "ABL: still events painted into the background"
 description: "Try `posed_events` in A Blurred Line, as Zounds has it: signs and doors that are events with a ChipSet tile would be drawn with the map's palettes instead of a lent sprite palette; measure which go in, what it costs, and what changes on screen"
 type: feature
 status: done
+status-changed: 2026-11-16T21:14:13-03:00
+created: 2026-11-16T18:55:34-03:00
 assignee: taro
 author: taro
 agents: [Cardón]

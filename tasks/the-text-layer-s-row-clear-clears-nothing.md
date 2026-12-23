@@ -3,6 +3,8 @@ name: "The text layer's row clear clears nothing"
 description: "tl_clear_row loses the row it is given before it looks at it, so the battle's message never empties the line it writes again; nothing wrong was seen, because a run written at the same place takes out the one before"
 type: bug
 status: todo
+status-changed: 2026-12-18T13:58:10-03:00
+created: 2026-12-18T13:57:23-03:00
 author: calandria
 agents: [Calandria]
 links:

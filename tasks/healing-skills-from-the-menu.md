@@ -3,6 +3,8 @@ name: "Healing skills from the menu"
 description: "Tech Skill on the map uses a healing skill: on one ally, on oneself or on the whole party, with RM2k's effect and the SP spent only if it was of use"
 type: feature
 status: done
+status-changed: 2026-10-13T19:59:09-03:00
+created: 2026-10-13T15:17:48-03:00
 assignee: taro
 author: hornero
 agents: [Mulita]

@@ -3,6 +3,8 @@ name: "A saved game carries the parallel pages"
 description: "RM2k saves every parallel page halfway —each map event's and each common event's— and loading it goes on with the next command; the console's saved game carries only the foreground page, so the parallel ones start over"
 type: feature
 status: todo
+status-changed: 2026-12-03T19:46:27-03:00
+created: 2026-12-03T19:46:27-03:00
 author: hornero
 agents: [Hornero]
 links:

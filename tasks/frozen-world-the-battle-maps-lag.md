@@ -3,6 +3,8 @@ name: "Frozen World: the battle maps, the battles and the Use Menu lag"
 description: "The custom systems run far below 60 frames: Command Grid, Plate Placement, the fights and the Use Menu, with no parallel event or heavy graphics to explain it"
 type: bug
 status: done
+status-changed: 2026-10-17T16:15:04-03:00
+created: 2026-10-17T02:02:37-03:00
 assignee: taro
 author: taro
 agents: [Aguará]

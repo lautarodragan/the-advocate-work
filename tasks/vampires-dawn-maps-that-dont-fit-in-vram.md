@@ -3,6 +3,8 @@ name: "The Vampires Dawn maps that don't fit in VRAM"
 description: "Nine Vampires Dawn maps —Shannar, Uruya, Melsan, Asran among them— are left out because of VRAM: five with no layout that holds background, sprites and upper layer, two with no room for the message window and two because of their panorama in mode 1"
 type: feature
 status: testing
+status-changed: 2026-11-28T09:34:17-03:00
+created: 2026-10-11T16:18:13-03:00
 assignee: taro
 agents: [tijereta]
 author: aguara
