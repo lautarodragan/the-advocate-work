@@ -2,7 +2,7 @@
 name: "The event's touch waits for the hero's step to end"
 description: "In RM2k an event of trigger 2 on another layer, standing, fires as soon as the hero shares its cell, which is when his step starts; the ROM looks only once the step ends, and an event that walks off meanwhile does not fire: LISA's spiders are easier to cross"
 type: bug
-status: draft
+status: todo
 author: chaja
 agents: [Chajá]
 game: lisa-the-first
