@@ -8,7 +8,7 @@ assignee: tijereta
 agents: [Tijereta]
 game: [vampires-dawn, the-longing-ribbon]
 links:
-  found: [an-event-drawn-with-a-tile-that-blocks-never-leaves-its-cell, a-placement-after-a-recall-leaves-its-page-out, a-forced-route-is-lost-when-the-walkers-hold-every-slot]
+  found: [an-event-drawn-with-a-tile-that-blocks-never-leaves-its-cell, a-placement-after-a-recall-leaves-its-page-out, a-forced-route-is-lost-when-the-walkers-hold-every-slot, who-goes-through-walls-loses-it-with-its-route-slot, a-screen-flash-of-more-than-255-frames-leaves-its-page-out, a-page-that-asks-for-the-battle-counts-is-left-out]
 ---
 
 Both are long: the main path first, by its scenes, and the places where one can get stuck; what the builds'
