@@ -2,9 +2,9 @@
 name: "A page that asks for the battle or save counts is left out"
 description: "ControlVars' Other operands 3 to 7 did not compile. Vampires Dawn's own menu, common event 25, and two pages of its ending ask for them"
 type: bug
-status: doing
+status: testing
 author: tijereta
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 game: vampires-dawn
 links:
@@ -40,3 +40,9 @@ the-advocate `tijereta-vampires`: `a90dca9b`, the counts; `b1405a25`, in the sav
 
 The saving, in the test game: `counts-saved`, five counts saved and loaded, on both cores; red
 without the line in `save_table`.
+
+### 2026-12-23, Tijereta: Handed over
+
+the-advocate `tijereta-vampires`, on top of `hornero-night`: 13 bytes of FAR2, 13 of FAR3, 77 of FAR4, 10
+of far RAM and one of low RAM, and 16 less of CODE. The debug cartridge of Vampires Dawn links with
+831 bytes of bank 0 and 849 of bank 1.
