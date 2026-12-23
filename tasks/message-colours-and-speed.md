@@ -6,6 +6,8 @@ status: done
 assignee: taro
 author: hornero
 agents: [Tijereta]
+links:
+  relates: [ib-a-door-s-password-is-told-by-three-colours]
 ---
 
 Split from `draw-the-faces-and-really-wait-on-the-escapes.md` on

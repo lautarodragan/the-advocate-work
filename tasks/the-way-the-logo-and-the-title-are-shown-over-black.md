@@ -8,6 +8,7 @@ author: calandria
 assignee: taro
 links:
   found-in: [the-way-pictures-that-grow-are-not-drawn]
+  relates: [two-big-pictures-up-at-once-show-only-the-higher-one]
 ---
 
 Found by Calandria on 2026-12-11, playing The Way's boot (`release`) on
