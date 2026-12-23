@@ -3,10 +3,10 @@ name: "The Longing Ribbon: the intro's title and credits, and other pictures, ar
 description: "On twenty-odd maps the sprite bank or its palettes have no room for the map's pictures: the intro loses the game's name and its credits over the road, map 12 the cliffs, map 96 the last boss"
 type: feature
 game: the-longing-ribbon
-status: doing
+status: todo
 author: tijereta
 agents: [Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
 ---
@@ -43,6 +43,19 @@ give them room.
 
 **To reproduce**: New Game and A through the first scene.
 
+## Comments
+
+### 2026-12-23, Tijereta: a question for taro
+
+Map 1 is measured, in the log's last entry: its four cards and its title
+have no room without choosing a loss. What is drawn there?
+
+1. **Three cards**: the engine learns to upload a map's pictures as each is shown, and `Credits2`, `3` and `4` are drawn over the road as it is today. Gibmaker's card and the title stay missing. No loss; engine work of some size.
+2. **All of it, the road worse**: the same, and map 1 takes the bigger sprite bank, which merges 56 more of the road's tiles into others. Gibmaker's card is drawn, in 15 colours of its 78, and the title at one size, without growing, fading in steps.
+3. **Leave it**: the intro stays without them.
+
+Recommended: 1, and with it built, captures of the road with the bigger bank beside today's, to decide 2 looking at them.
+
 ## Log
 
 ### 2026-12-18, Tijereta: Found, and left as a draft
@@ -62,3 +75,54 @@ over a map, and the one that is seen is a full screen, which goes another way.
 ### 2026-12-23, hornero: Given to Tijereta, map 1 first
 
 Only its first point for now, the credits' road of map 1, after the end's credits. The other maps stay as they are.
+
+### 2026-12-23, Tijereta: Map 1 measured: no room without a loss, and a question
+
+Not implemented: measured, and stopped where the room ends. With the tools
+of the-advocate `36bcda1a` and a temporary print of what Wally asks of each
+layout, building the port with map 1 showing one picture at a time.
+
+**The room.** `TitleBack`, the house, is the map's veil, and a map with a
+veil has four layouts: a sprite bank of 256 tiles beside a ground of 448 or
+384, or one of 384 tiles beside a ground of 384 or 256. The map's characters
+take 83 tiles, so its pictures start at 128: **128 tiles for pictures with
+the ground as it is today** —616 distinct tiles fused to 440—, **or 256 with
+the ground fused to 384**, 56 more tiles merged into others on the road.
+
+**What each asks**, cut as the converter cuts them, one palette each:
+
+| picture | tiles | alone, ground as today |
+|---|---|---|
+| `Credits2` | 66 | drawn |
+| `Credits3` | 128 | drawn |
+| `Credits4` | 128 | drawn |
+| `Credits2` to `4` together | 261 | no |
+| `Credits1`, Gibmaker's | 213 | no: it needs the 384 bank |
+| `Title` under its two numbers | 192 | no: it needs the 384 bank |
+| all six, as the map asks today | 640 | no layout has it |
+
+So three things stand in the way, and only the first has no loss:
+
+* **A map's pictures are all in its bank at once**, and these are never on
+  screen together: the four cards go one after another under number 1. Only
+  the common events' pictures go up when shown. With the cards uploaded as
+  each is shown, `Credits2`, `3` and `4` fit beside today's ground. That is
+  engine work, of the size of the common events' sets, and it has its own
+  knot here: the game never erases number 2, the second `Title`, which stays
+  at transparency 100 under the cards, so a picture hidden that way would
+  have to give its tiles up.
+* **Gibmaker's card and the title need the bigger bank**, which takes 56
+  more distinct tiles from the road. The converter refuses that today on
+  purpose: pictures go in beside a fusion only if it fuses no more than the
+  map without them. And `Credits1` has 78 colours for one palette of 15.
+* **The title cannot grow**: objects do not zoom, so it would be written at
+  one size, 50 %, where the original takes it from 25 % to 87 %, and its
+  fade would go in steps. The big pictures' zoom, mode 7, hides the map and
+  the veil.
+
+Besides, and not a picture's: the screen under the title is tinted to cream
+in the original and comes up black here, which the task's first capture
+shows. Not looked into.
+
+The original's scene, to compare whatever is done:
+`/shared/captures/2026-12-23-longing-ribbon-credits/intro-road-original.png`.
