@@ -2,12 +2,13 @@
 name: "Select is RM2k's Shift, or phasing in a debug build"
 description: "The pad has no Shift, so what a game does with it is lost: leaving a tape in LISA, going back to the title in Ib. Select becomes Shift; a debug build can turn it into phasing from the debug screen's options, and the project's .toml says which of the two it starts as"
 type: feature
-status: doing
+status: testing
 author: taro
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 links:
   relates: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift, ib-shift-returns-to-the-title, ib-a-dimmed-map-is-a-black-one]
+  found: [lisa-and-ib-name-the-keyboard-s-keys]
 ---
 
 taro's, 2026-12-23, about LISA's tape and any other task it answers:
@@ -50,3 +51,47 @@ First in line after Tijereta's credits: by day, one agent at a time.
 ### 2026-12-23, hornero: Given to Calandria
 
 From the-advocate `59bdf3db`, the ports `6939bb08` and the book `13a790f`.
+
+### 2026-12-23, Calandria: Select is Shift, with its switch and its default
+
+In `~/scratch/calandria/select/`, branch `calandria-select` of the three repos.
+
+* **The compiler**: a new flag of `OP_KEY`, `$20`, for Shift. A page that asks for Shift alone compiles; Shift is no
+  longer a `key-not-on-the-pad`, the numbers and the operators still are.
+* **`key_value`**, in `runtime/menu.s`: 7, before cancel, the order of `CheckInput`; by the press when the command waits
+  and held when it does not. The flag is Select's own bit in the pad, which keeps it to a few bytes of bank 0.
+* **Debug**: `select_shift`, a byte in far RAM, says whether Select is Shift or phasing. The debug screen's `Select is
+  Shift`, last of `Settings`, turns it; `dbg_off` had no bit left for it. **Turning it ends phasing.** A reset goes back to
+  the start value and the save does not carry it.
+* **The project**: `[pad] debug_select = "shift"` or `"phasing"`, phasing without it, anything else refused. It reaches the
+  converter as `--select-is-shift`, which a cartridge's own `flags` can also say.
+* **The ports**: LISA and Ib start as Shift, and the four lines that said SHIFT say SELECT.
+
+**Who else asks for Shift or names it**: Zounds, common events 3, 7 (five times) and 40, always beside every other key, so
+there Select now ends those waits too in a clean build; no text of it names Shift, so its repository needs no change, and
+it starts as phasing. No text of the other ports names the key: the ones that say "shift" are A Blurred Line's guard
+duties.
+
+**Nothing else read Select**: the runtime's only reader was `phasing_keys`, and in the harness it is only a button's name.
+ABL's model of the pad, `events.key_value`, learnt it.
+
+**Seen red first**: with the tools of `59bdf3db`, the test game's `key-held-shift` gives 0 and not 7 on both cores; the page
+that waits for Shift alone was left out. The goldens, `/shared/captures/2026-12-23-select-is-shift/`: three that show
+`Settings` have the new row, and two are new.
+
+### 2026-12-23, Calandria: Verified, and in testing
+
+With the branch's tools: `just lint`; `just test`; the tests of the five crates touched; the test game, on both cores; ABL's
+suite; and the ports' build and boot. In the boot, `test_debug_screen_room.py` counted five switches in `Settings` for
+every game: six now, and that file ran again whole, not the boot. One unit test of mine was wrong, not the compiler: fixed
+after the suites, with the five crates and `just lint-rust` run again.
+
+New: in the test game, Shift alone and waiting, Select held from before, the form that does not wait with its order of
+keys, and the debug switch both ways; in the ports, LISA's tape and Ib's "Return to title?".
+
+**What no test covers**: a clean build of LISA or Ib, since the ports' tests play the debug one —the test game's
+`release`, which is a clean build, does cover Select as Shift there—; common events 14 and 25 of Ib, the same as the one
+played; and a cartridge with phasing and without the debug screen, which no project builds.
+
+**When merging**: `just install advocate`. A draft opened,
+[`lisa-and-ib-name-the-keyboard-s-keys`](lisa-and-ib-name-the-keyboard-s-keys.md), with its question.
