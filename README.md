@@ -41,6 +41,11 @@ is built by `nu tasks.nu html`, which fills the `<!-- TASKS -->` of
 `_site/index.html`; `.github/workflows/pages.yml` publishes it on each
 push. It is taro's, from 2026-10-11.
 
+**In `testing`, "group by week"** puts the tasks under this week, the last
+one, the two before it, and the rest, by the day each last went to
+`testing`, which the build reads from git: nothing is written in the task
+(taro's, 2026-12-23). `?status=testing&group=week` is its address.
+
 **The page also writes**, with a fine-grained GitHub token for this repo
 alone that taro pastes once ("write", at the top) and the browser keeps:
 a task's `status` and `assignee`, a comment —every one reaches Hornero

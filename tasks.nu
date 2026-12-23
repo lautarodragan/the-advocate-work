@@ -888,8 +888,10 @@ def "main html" [
   let order = [doing testing queued todo draft wishlist done cancelled]
 
   let changed = last_changes $root
+  let tested = to_testing $root
   let tasks = all_tasks | each { |t|
     $t | insert body (task_body $t.raw) | insert changed ($changed | get -o $t.id | default "")
+      | insert testing_since (if $t.status == testing { $tested | get -o $t.id | default "" } else { "" })
   }
   # Each task's name and state, for the other tasks' list of links.
   let index = $tasks | reduce --fold {} { |t, acc| $acc | insert $t.id {name: $t.name, status: $t.status} }
@@ -998,13 +1000,31 @@ def filter_button [attr: string, value: string, label: string, count: int, press
 # When each task last changed, from git: `{<stem>: <ISO date>}`. The page
 # puts the most recent first, so that what moved is what one sees. A task
 # not committed yet has no entry, and goes last. It needs the whole history:
-# the workflow checks out with `fetch-depth: 0` for that.
+# the workflow checks out with `fetch-depth: 0` for that. The folder and not
+# `tasks/*.md`, which nushell expands: git takes half a second with the one and
+# most of a minute with a list of every task.
 def last_changes [root: string] {
-  git -C $root log --format=@%cI --name-only -- tasks/*.md
+  git -C $root log --format=@%cI --name-only -- tasks
   | split row "@" | where $it != ""
-  | each { |c| let l = $c | lines | where $it != ""; $l | skip 1 | each { |f| {id: ($f | path parse | get stem), date: $l.0} } }
+  | each { |c| let l = $c | lines | where $it != ""; $l | skip 1 | where { $in ends-with ".md" } | each { |f| {id: ($f | path parse | get stem), date: $l.0} } }
   | flatten | uniq-by id
   | reduce --fold {} { |r, acc| $acc | insert $r.id $r.date }
+}
+
+# When each task last went to `testing`, from git: `{<stem>: <ISO date>}`, the
+# newest commit that wrote that state in it. The page groups `testing` by it
+# (see `arrange` in `site/index.html`); a later change to the task does not
+# move it. `-M`, so a rename is not a change of state.
+def to_testing [root: string] {
+  git -C $root log --format=@%cI '-G^status: testing' -p --unified=0 -M -- tasks
+  | lines | where { |l| $l =~ '^(@\d{4}-|\+\+\+ b/|\+status: testing\s*$)' }
+  | reduce --fold {date: "", id: "", out: {}} { |l, acc|
+      if ($l | str starts-with "@") { $acc | update date ($l | str substring 1..)
+      } else if ($l | str starts-with "+++") { $acc | update id ($l | path parse | get stem)
+      } else if $acc.id in $acc.out { $acc
+      } else { $acc | update out ($acc.out | insert $acc.id $acc.date) }
+    }
+  | get out
 }
 
 # A task's body as HTML, with cmark-gfm —GitHub's own Markdown, so the page
@@ -1160,7 +1180,7 @@ def task_html [index: record, shown: bool] {
   let body = $t.body | body_html ($t.links | links_html $index)
     | str replace --all --regex '(?i)<(/?script)' '&lt;$1'
   [
-    $"<details class=\"task\" id=\"($id | escape)\" data-status=\"($t.status | escape)\" data-type=\"($t.task_type | escape)\" data-game=\"($t.games | str join ' ' | escape)\" data-author=\"($t.author | escape)\" data-assignee=\"($t.assignee | escape)\"(if $waiting { ' data-waiting' } else { '' })(if $shown { '' } else { ' hidden' })>"
+    $"<details class=\"task\" id=\"($id | escape)\" data-status=\"($t.status | escape)\" data-type=\"($t.task_type | escape)\" data-game=\"($t.games | str join ' ' | escape)\" data-author=\"($t.author | escape)\" data-assignee=\"($t.assignee | escape)\"(if ($t.testing_since | is-empty) { '' } else { $" data-since=\"($t.testing_since)\"" })(if $waiting { ' data-waiting' } else { '' })(if $shown { '' } else { ' hidden' })>"
     $"<summary><button type=\"button\" class=\"copy\" data-copy=\"($id | escape)\" title=\"Copy the task's file name\">copy</button><button type=\"button\" class=\"pick\" data-id=\"($id | escape)\" aria-pressed=\"false\" title=\"Add the task to the selection, to copy several at once\">select</button><span class=\"type\">($t.task_type | escape)</span>($games)($talk)<span class=\"name\">($t.name | escape)</span>"
     $"<span class=\"desc\">($t.description | escape)</span></summary>"
     $"<p class=\"meta\"><a href=\"#($id)\">#</a> · <a href=\"($source)\">($id).md</a>($changed)($author)($assignee)($agents)</p>"
