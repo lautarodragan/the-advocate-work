@@ -3,9 +3,10 @@ name: "A colour code inside an actor's name shows as it is written"
 description: "RPG_RT reads the escapes of a name \\N[n] writes into a message; the console hands the name's letters as they are, so The Longing Ribbon's battle menu says \\C[6]Not Learned"
 type: bug
 game: the-longing-ribbon
-status: todo
+status: doing
 author: tijereta
-agents: [Tijereta]
+agents: [Tijereta, Aguará]
+assignee: aguara
 links:
   found-in: [the-longing-ribbon-its-battles-are-skipped]
 ---

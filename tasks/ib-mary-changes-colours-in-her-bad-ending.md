@@ -1,6 +1,6 @@
 ---
-name: "Ib: Mary's dress is white on map 63, and TRASH is not drawn in her bad ending"
-description: "On map 63 Mary's dress is white and not green, for lack of a palette; and in the ending of map 107 the five letters that appear over the scene are not drawn. Her hair changing colour there and on 73 is fixed"
+name: "Ib: Mary's colours are wrong on maps 63 and 73, and TRASH is not drawn in her bad ending"
+description: "For lack of a palette Mary's dress is white on map 63, and on 73 some of her drawings are in Ib's colours; and in the ending of map 107 the five letters that appear over the scene are not drawn. Her hair changing colour there is fixed"
 type: bug
 status: draft
 author: huron
@@ -10,9 +10,13 @@ links:
   relates: [a-possible-leader-takes-a-palette-from-the-scenery]
 ---
 
-**Mary changing colours is fixed**, on 107 and on 73, in the-advocate `3ed10933`: she can also lead the party, so
-the drawings of hers a route gave an event were in the leaders' palette, in Ib's colours. What is left:
+**Mary changing colours is fixed on 107**, in the-advocate `3ed10933` and `03cdd306`: she can also lead the party, so the
+drawings of hers a route gave an event were in the leaders' palette, in Ib's colours. What is left:
 
+* **On map 73**, where Garry finds her rose, she is still white and red in some of her drawings. There is room for hers
+  only if `garry:6` and `ib:5` are lent another's palette; a first version did that and looked right on 73, but the same
+  rule left a bush of Vampires Dawn's map 6 pale for the whole game, so now nobody pays. A way to try: choose by how
+  far the colours end up, counting the leaders' palette under each other leader, and not by who is lent.
 * **On map 63 her dress is white** where the original's is green, when she walks out of the room with the
   doors and back (switch 331): the map's characters need more palettes than there are, eleven of its graphics are
   drawn with another's, and `mary~aparte` is one.
@@ -29,8 +33,8 @@ Only looks. Other story characters are lent a palette too —Garry on 4, 30, 62,
 
 ### 2026-12-23, Hurón: Found going through what Ib's build leaves out
 
-### 2026-12-23, Hurón: Her hair is fixed: a leader a route gives an event
+### 2026-12-23, Hurón: Her hair is fixed on 107: a leader a route gives an event
 
-Seen red in a unit test and on the console, maps 73 and 107, before and after:
-`/shared/captures/2026-12-23-ib-left-out/mary-map-73.png` and `mary-map-107.png`. The draft stays for the
+Seen red in a unit test and on the console, before and after:
+`/shared/captures/2026-12-23-ib-left-out/mary-map-107.png`; map 73's is beside it. The draft stays for 73, the
 dress on 63 and the letters.

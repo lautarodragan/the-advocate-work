@@ -8,8 +8,8 @@ assignee: taro
 agents: [Hurón]
 game: ib
 links:
-  relates: [ib-played-from-start-to-end, ib-the-portraits-common-events-show-are-pictures-that-may-not-fit]
   found: [ib-the-rose-in-the-corner-shows-on-58-maps, ib-a-door-s-password-is-told-by-three-colours, ib-mary-changes-colours-in-her-bad-ending, two-big-pictures-up-at-once-show-only-the-higher-one, ib-a-dimmed-map-is-a-black-one]
+  relates: [ib-played-from-start-to-end, ib-the-portraits-common-events-show-are-pictures-that-may-not-fit, ib-the-candle-s-circle-in-the-dark-room-is-black]
 ---
 
 From the build's `degradations.json` and `converter.log`: what is missing, on which map, reached how, and beside
@@ -50,14 +50,14 @@ are the ones that wait for Shift, which is decided.
 | The portraits of common events 24, 27, 28 and 29 | 1, 4 to 9, Mary alone in the gallery | asked: [the task](ib-the-portraits-common-events-show-are-pictures-that-may-not-fit.md) |
 | The Ib of the hallucination does not walk away | 104, event 15 | [the task](order-34-in-a-page-own-route.md) |
 
-**Looks only, fixed**: Mary in Ib's colours on 73 and 107 (`3ed10933`); the picture's colours under a face, 92
+**Looks only, fixed**: Mary in Ib's colours on 107 (`3ed10933`, `03cdd306`); the picture's colours under a face, 92
 (`a0a58534`); a box after a reload with the last window's frame, 41 (`b0eb1891`).
 
 **Looks only, left**
 
 | What | Map |
 |---|---|
-| Mary's dress on 63, TRASH on 107 | [a draft](ib-mary-changes-colours-in-her-bad-ending.md) |
+| Mary's colours on 63 and 73, TRASH on 107 | [a draft](ib-mary-changes-colours-in-her-bad-ending.md) |
 | A dimmed map is black | 74, 121 and "Return to title?": [a draft](ib-a-dimmed-map-is-a-black-one.md) |
 | Two big pictures at once show the higher | 1, 48 and 56 had it, and other games do: [a draft](two-big-pictures-up-at-once-show-only-the-higher-one.md) |
 | The black beside a message | 88, 90, 92, 94, 134: Calandria's |
