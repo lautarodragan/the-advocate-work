@@ -141,3 +141,26 @@ ports `9e5b40d2`:
 After merging main, only what is said in the report was run again. No test
 looks at The Longing Ribbon's looks on its own maps: they were looked at on
 two of them, forced by hand (the captures).
+
+### 2026-12-23, Chajá: nobody pays on The Longing Ribbon either
+
+![The fifteen that got worse and the fifteen that improved most](images/frozen-world-plates-in-the-battle-are-drawn-with-other-colours/the-longing-ribbon-worse-and-better.png)
+
+Hornero held the push for the fifteen graphics of The Longing Ribbon that got
+worse. There was a generic way, and it is in (`e2289070`): the palettes go
+first come first served, and dropping the hidden pages had moved the turns.
+
+* A hidden page's graphic that a route gives somebody keeps the turn of its
+  page. Thirteen of the fifteen.
+* Where somebody is still drawn farther than with all of them in place, by
+  more than `SEEN_PAID`, they keep it. Map 95.
+
+Measured again on the converter's split of its 112 maps: **nobody farther by a
+unit or more, and seventy-five closer**, instead of ninety-four; the seven maps
+that got back their battle animations keep them, and so does map 54 its nine
+events for six slots. The Frozen World is as it was: twenty-four lent on map 1,
+and its cursor's tests pass.
+
+Run after this change: Wally's tests, clippy, both games' builds, and
+`test_frozen_world_cursor.py`. **Not run**: the suites, nor the builds of A
+Blurred Line, Ib and Zounds, which have one hidden page with a graphic each.

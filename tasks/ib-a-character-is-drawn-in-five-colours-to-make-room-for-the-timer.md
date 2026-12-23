@@ -55,7 +55,7 @@ be seen; that has to be looked at on a screen before it goes in.
 
 ### 2026-12-23, Chajá: found while giving Frozen World's plates their colours
 
-Counted with the-advocate `chaja-plates`. On The Longing Ribbon's map 95 the
-character brought down is now `Characters` 6, the big one, and not
-`Nightgowns` 5: the split is another and the choice does not look at how much
-of the screen each one is.
+Counted with the-advocate `chaja-plates`. Which one yields hangs on who else is
+there: on The Longing Ribbon's map 95, one version of that branch brought down
+`Characters` 6, the big one, instead of `Nightgowns` 5. The choice does not
+look at how much of the screen each one is.
