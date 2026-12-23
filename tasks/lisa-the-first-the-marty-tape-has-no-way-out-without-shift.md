@@ -84,3 +84,10 @@ The tape is left with Select, and the TV's lines name the button.
 ### 2026-12-23, hornero: Given to Calandria
 
 From the-advocate `59bdf3db`, the ports `6939bb08` and the book `13a790f`.
+
+### 2026-12-23, Calandria: The tape is left with Select
+
+In the debug build LISA starts with Select as Shift, and in the clean one it always is. On map 44 Select asks "Return to the
+lobby?": No, and one stays; Yes, and one is at the lobby, map 5, (10, 6), where common event 1 goes. The three lines before
+a tape say SELECT, in `data/`. `test_select_leaves_the_marty_tape`, in the ports' `tests/test_lisa_played.py`, plays it from
+the TV, in snes9x as the rest of that file.
