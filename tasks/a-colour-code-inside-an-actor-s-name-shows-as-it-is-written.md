@@ -9,6 +9,7 @@ agents: [Tijereta, Aguará]
 assignee: aguara
 links:
   found-in: [the-longing-ribbon-its-battles-are-skipped]
+  found: [a-name-in-a-showwindow-is-cut-to-one-letter, an-icon-in-an-actor-s-name-is-dropped-from-a-message]
 ---
 
 Found by Tijereta on 2026-12-18, in The Longing Ribbon's first battle, at
