@@ -8,7 +8,7 @@ assignee: chaja
 agents: [Chajá]
 game: [frozen-world, lisa-the-first]
 links:
-  found: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift]
+  found: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift, event-touch-does-not-fire-while-the-hero-is-in-a-step, own-route-walkers-keep-their-slot-out-of-sight]
 ---
 
 taro thinks The Frozen World may be complete already. What is asked: say whether it is, and LISA the First too,
