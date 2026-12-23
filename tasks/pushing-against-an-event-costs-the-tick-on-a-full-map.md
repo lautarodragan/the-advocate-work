@@ -8,7 +8,8 @@ game: the-longing-ribbon
 assignee: taro
 agents: [Cardón]
 links:
-  relates: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size]
+  relates: [an-event-drawn-with-a-tile-takes-an-object-four-times-its-size, a-route-that-ended-goes-on-costing-the-tick]
+  found: [a-route-that-ended-goes-on-costing-the-tick]
 ---
 
 Found measuring the lag at the gates, the-advocate branch `cardon-tile-events`. Map 7 from
@@ -187,3 +188,9 @@ snes9x and bsnes take a frame a tick, with 2 slow of 90 at the worst. On Mesen2'
 So the core alone does not explain it, and what is left is the state of taro's game. The `.srm` that came does
 not have those saves: its first slot, of today's build, is on map 102, the second is an old build's, and the
 third is empty. taro is looking for the right one.
+
+### 2026-12-22, hornero: The cause of the lag that is left: routes that ended
+
+taro's second `.srm` has it: from its first slot, beside the map, walking in and playing the scene, there
+are slow ticks under the rain, standing too. It is not the push: twelve route slots stay busy after the
+scene. In `a-route-that-ended-goes-on-costing-the-tick`.
