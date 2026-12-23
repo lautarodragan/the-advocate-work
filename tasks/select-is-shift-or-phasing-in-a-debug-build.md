@@ -2,9 +2,9 @@
 name: "Select is RM2k's Shift, or phasing in a debug build"
 description: "The pad has no Shift, so what a game does with it is lost: leaving a tape in LISA, going back to the title in Ib. Select becomes Shift; a debug build can turn it into phasing from the debug screen's options, and the project's .toml says which of the two it starts as"
 type: feature
-status: doing
+status: testing
 author: taro
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 links:
   relates: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift, ib-shift-returns-to-the-title, ib-a-dimmed-map-is-a-black-one]
@@ -77,3 +77,20 @@ ABL's model of the pad, `events.key_value`, learnt it.
 **Seen red first**: with the tools of `59bdf3db`, the test game's `key-held-shift` gives 0 and not 7 on both cores; the page
 that waits for Shift alone was left out. The goldens, `/shared/captures/2026-12-23-select-is-shift/`: three that show
 `Settings` have the new row, and two are new.
+
+### 2026-12-23, Calandria: Verified, and in testing
+
+With the branch's tools: `just lint`; `just test`; the tests of the five crates touched; the test game, on both cores; ABL's
+suite; and the ports' build and boot. In the boot, `test_debug_screen_room.py` counted five switches in `Settings` for
+every game: six now, and that file ran again whole, not the boot. One unit test of mine was wrong, not the compiler: fixed
+after the suites, with the five crates and `just lint-rust` run again.
+
+New: in the test game, Shift alone and waiting, Select held from before, the form that does not wait with its order of
+keys, and the debug switch both ways; in the ports, LISA's tape and Ib's "Return to title?".
+
+**What no test covers**: a clean build of LISA or Ib, since the ports' tests play the debug one —the test game's
+`release`, which is a clean build, does cover Select as Shift there—; common events 14 and 25 of Ib, the same as the one
+played; and a cartridge with phasing and without the debug screen, which no project builds.
+
+**When merging**: `just install advocate`. A draft opened,
+[`lisa-and-ib-name-the-keyboard-s-keys`](lisa-and-ib-name-the-keyboard-s-keys.md), with its question.
