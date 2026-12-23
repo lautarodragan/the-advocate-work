@@ -4,6 +4,8 @@ description: "The sound, the light and the frames of ShowBattleAnimation"
 type: feature
 status: done
 author: hornero
+links:
+  relates: [abl-the-battle-animations-on-the-map-whole-and-at-their-size]
 ---
 
 ### Battle animations: the sound and the light

@@ -7,7 +7,7 @@ author: huron
 agents: [Hurón]
 links:
   found-in: [a-picture-reduced-to-fifteen-colours-keeps-the-most-used-ones]
-  relates: [a-small-picture-s-fifteen-colours-lose-a-whole-hue]
+  relates: [a-small-picture-s-fifteen-colours-lose-a-whole-hue, abl-the-battle-animations-on-the-map-whole-and-at-their-size]
 ---
 
 Found by Hurón on 2026-12-22 with the-advocate `e9239003`, by reading.
