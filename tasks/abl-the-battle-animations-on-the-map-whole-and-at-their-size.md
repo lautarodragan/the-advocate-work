@@ -168,3 +168,39 @@ What it says:
 2. The rows past the bank.
 3. The global ones.
 4. The lent palette, for maps 9 and 157.
+
+### 2026-12-23, Carpintero: Built: at their size where the map has the rows, and two kinds that were not drawn at all
+
+In `the-advocate`, branch `carpintero-animations`: `97f3466a` (the converter, the cartridge's tables, the runtime and the test game's cases) and `f32ba04c` (the test game's goldens that moved). In the ports, same branch: the patches, the suite's test and its goldens.
+
+**What was built.** The design of the entry before, steps 1 to 3 and the `global` target: drawings cut into 32x32 and 8x8 objects in rows of blocks, a room per map —its bank's row and the rows of blocks past the bank that nothing else draws from—, a version of each animation for each room of the maps that show it, at 100 % where its biggest drawing fits and shrunk whole by the largest percent that fits where it does not. One row goes up a vblank. A drawing goes in the rows the one on screen leaves, when the map has rows for both, and the two change in one frame; where it does not, the new one goes over the old, a row a frame.
+
+**Two kinds of animation that were not drawn at all, and were what hid most of the intro's and the whip on the road to Paradise:**
+
+* **A target with no graphic.** The opening's FURY PUNCH lands on `SecurityDoor23`, and the agents' lightning on map 105 on `Target1` and `Target2`: events with no graphic, so no row, and the ROM drew nothing —the box held every frame, which is all the suite looked at—. RM2k draws on them as on any event. Now the ROM takes their cell from `ev_pos_buf`. The test game's `animation-spot` was seen red without it.
+* **`global`**, which the compiler turned into "not drawn": the drawing at each point of a 320x160 grid fixed to the map, the ones the screen reaches. `animation-global` in the test game. ABL's three uses —35 on 206, 82 on 311 and 3, 124 on 312— were not looked at on the screen.
+
+**Measured on ABL, `just build` with the branch's tools** (the converter's log says each): of its 41 animations,
+
+* **29 at 100 %** on every map that shows them;
+* **3 at 100 % but on the maps with one row**: 3 (74 % there), 78 (85 %), 82 (47 %);
+* **5 shrunk on every map that shows them**: 62 (47 % with one row, 70 % with two, 95 % with three), 79 (69 %, map 3 only), 35 (52 %, map 206), 96 (99 %, map 159), 148 (42 %, map 99);
+* **4 still not drawn**: 6, 13, 14 and 18, shown only on map 157, which with map 9 has its eight sprite palettes taken. The lent palette of the plan's step 4 is not built.
+
+Before, every one was shrunk into 64x64: 78 at 36 %, 62 at 17 %, 79 and 82 at 12 %.
+
+**Why the intro is not all at 100 %.** Maps 2 and 3 have one row: map 2's sprite bank takes the 384 tiles of its layout and map 3's the 256 of the mode-1 panorama's, so there is nothing past the bank. More would have to come from somewhere else in VRAM —the plan's BG2 band, or a second OBJ name table pointed at tiles a layout leaves—, which is not built.
+
+**What costs, measured:**
+
+* **ROM**: the animations' data went from 58 KB to 352 KB in ABL (`battle animations:` in the converter's log); the release cartridge has 9 free halves of 32 KB where it had 17, and no whole bank free, as before. It was 824 KB carrying a version for every room of the cartridge, which did not fit; a version is now carried only for the rooms of the maps that show it.
+* **Bank 1**: `anim_rows_forget` and the row builder stay there; the test game's `lint` cartridge has 365 B in its tightest bank. Bank 0 and BSS did not move: the code is in FAR3 and the state in FARBSS.
+* **Frames, where a drawing has more rows than its frame has vblanks.** A frame lasts two vblanks and a row is one, so a drawing of three or more rows shows late and the next may be skipped; the clock, and with it the sounds and flashes, does not wait. In ABL that is 72, 81, 82 at 100 %, 91, 93, 96, 35, 148 and 62 at 95 %. And on a map whose rows do not hold two drawings beside each other, a drawing of two rows is half up for one frame. Neither was looked at next to the original at speed.
+* **Objects**: the most in one drawing is 48 (81, 137 with 47); with a map's characters that fits the 128, but a line of more than 34 slivers drops some, as with any object. Not measured per scene.
+* Nothing of the characters' colours changed: the animation keeps the palette it had.
+
+**Tests.** `just test`, clippy, Goombario over every cartridge of the test game, the crates' tests of images, mapdata, events, convert and patches, the test game on both cores (2689 passed before the two new cases; the animation tests after them), ABL's suite. ABL's `test_animation_frames.py` no longer runs each animation on the opening's map —a version for four rows cannot run on a map with one—: it decodes every drawing of every version from the cartridge and compares it with its golden, 42 of them. **What that stops covering**: the ROM's row builder over ABL's real tiles; it is covered on the test game's two animations only.
+
+**Not covered by any test**: a drawing of more than two rows on a map with more than two; a row's upload yielding to a window's line or to a substitution; `global` on a map that scrolls; an animation on a wrapped map.
+
+**Captures**: `/shared/captures/2026-12-23-abl-battle-animations/`.
