@@ -2,11 +2,11 @@
 name: "Select is RM2k's Shift, or phasing in a debug build"
 description: "The pad has no Shift, so what a game does with it is lost: leaving a tape in LISA, going back to the title in Ib. Select becomes Shift; a debug build can turn it into phasing from the debug screen's options, and the project's .toml says which of the two it starts as"
 type: feature
-status: testing
-status-changed: 2026-12-23T16:31:59-03:00
+status: coded
+status-changed: 2026-12-23T17:43:40-03:00
 created: 2026-12-23T15:07:45-03:00
 author: taro
-assignee: taro
+assignee: calandria
 agents: [Calandria]
 links:
   relates: [lisa-the-first-the-marty-tape-has-no-way-out-without-shift, ib-shift-returns-to-the-title, ib-a-dimmed-map-is-a-black-one]

@@ -11,7 +11,8 @@ Your name goes in three places, and that is how you find yourself:
 
 * in the task's `assignee` while you have it, and in its `agents` list
   forever —add it yourself when you take it if it is not there; when you
-  move it to `testing` the `assignee` becomes taro, and `agents` stays—;
+  finish it is `coded`, still yours, and Hornero's delivery makes it
+  taro's—;
 * in every commit of yours, as the last line of the message, next to the
   ones the assignment gives you:
 
@@ -125,7 +126,7 @@ same thing before, start from there and do not measure it again.
 
 * Merge `main` into each branch of yours: the one in this repo and the
   ones in the repos you touched.
-* Move the task to `status: testing` with `assignee: taro`, your name in
+* Move the task to `coded` (`nu tasks.nu set <task> status=coded`), your name in
   `agents`, and what has to be installed when merging, in your worktree of
   this repo.
 * **What you found and did not fix is a draft**, one file per finding:

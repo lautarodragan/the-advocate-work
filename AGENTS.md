@@ -49,7 +49,7 @@ is not edited for it.
 
 ## Tasks
 
-When starting, look at the tasks in `doing` and `testing` —`nu
+When starting, look at the tasks in `doing`, `coded` and `testing` —`nu
 tasks.nu ls -s doing`—, which is where we left off. The task is
 written **while working, not at the end**, and when finishing its `status`
 is changed. The tasks all live in `tasks/`, and **their file name never
@@ -88,6 +88,13 @@ and before launching them, so the worktree already starts with the task
 taken and two agents do not grab the same one. The `assignee` is the
 agent's name, which the one launching them tells it in the assignment. A
 task the agent opens on its own is born in `doing` with its name.
+
+**A task whose work is done is `coded` until it is delivered** (taro's,
+2026-12-23): what is in `testing` is in the builds they have, so it can be
+played. After `just deliver`, `nu tasks.nu delivered "<commits>"` moves
+every `coded` task to `testing` with `assignee: taro` —or only the ones named,
+if not every game was delivered—. One with nothing to play, a change to
+the tools or to the tests, goes to `testing` or `done` when merged.
 
 **A finding that is not fixed is a draft**, and if it shows while playing a
 port, it also goes to "Known issues" of its page in the book, one line told
