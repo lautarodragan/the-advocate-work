@@ -9,6 +9,7 @@ agents: [Mulita]
 game: ib
 links:
   relates: [ib-what-the-build-leaves-out]
+  found: [ib-the-candle-s-circle-in-the-dark-room-is-black]
 ---
 
 Nobody has played Ib's port to an ending. What is asked: go through it in the emulator with the harness, by the
