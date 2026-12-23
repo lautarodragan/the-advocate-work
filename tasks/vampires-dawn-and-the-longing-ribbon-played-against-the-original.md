@@ -2,9 +2,9 @@
 name: "Vampires Dawn and The Longing Ribbon, played against the original"
 description: "Both cartridges walked by the games' own path beside the original, and what their builds leave out sorted by whether it keeps the player from going on"
 type: test
-status: doing
+status: testing
 author: taro
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 game: [vampires-dawn, the-longing-ribbon]
 links:
@@ -82,3 +82,13 @@ teleport with its own switch on, and played by its own pages from there.
   10 —its rope, by hand—, 11, 12, 13, 14, Valnar's end, 27, 16, 17, 15, and about twenty-five maps
   of the castle and its grounds, 24 to 87. It hung nowhere; it wandered there without finding
   what the story wants next.
+
+### 2026-12-23, Tijereta: Both handed over
+
+In `tijereta-vampires`, the-advocate and the ports, on top of `hornero-night`. Whole test game on
+both cores, ABL's suite, and the tests of both games in the ports: green; the last merge of the
+night, a golden of a battle menu and a line of a test, was checked with that menu's test, `just
+lint`, `just test` and `rust-test`.
+
+Not run: the ports' `just boot`. EasyRPG was not run beside the console: what RM2k does was read
+from its source and from the games' pages.
