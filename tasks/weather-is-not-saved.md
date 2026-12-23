@@ -2,8 +2,8 @@
 name: "The weather is not saved"
 description: "A game saved under the rain or a sandstorm loads dry, where RM2k's saved game carries the weather and its strength; a page that asked for it once does not ask again"
 type: bug
-status: testing
-status-changed: 2026-12-23T02:46:51-03:00
+status: done
+status-changed: 2026-12-23T17:29:58-03:00
 created: 2026-12-22T23:27:21-03:00
 author: hornero
 agents: [Hornero, Carpintero]
