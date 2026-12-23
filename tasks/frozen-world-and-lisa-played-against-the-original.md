@@ -116,3 +116,9 @@ little.
 
 To merge: `chaja-played` in the-advocate, the ports and the docs; install
 `advocate` before the ports' tests, since LISA's need the fixes.
+
+### 2026-12-23, hornero: In main
+
+the-advocate `4c2b6398`, ports `4ab30121`, with the rest of the night's branches. Run on the merged tree: the
+test game, 2633; ABL's suite, 660; just test, rust-test and lint; and the ports' boot, 599 of 601, whose two reds, one
+chapter of Ib's walk on both cores, were fixed and all of Ib's 200 run again.
