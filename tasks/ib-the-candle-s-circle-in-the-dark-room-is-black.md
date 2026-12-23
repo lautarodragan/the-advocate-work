@@ -108,7 +108,9 @@ ports and of the book.
 * The whole test game found one red, mine: a box after a battle was seen a
   frame late on bsnes, because the vblank's last cycles went on asking for a
   hole that was not there. Now it is one word of low RAM.
-* Ib's own tests, whole: green.
+* The whole test game after that, green on both cores, and `just lint-runtime`.
+  Ib's own tests: whole and green before it, the second round and the menus
+  again after. A Blurred Line's suite was not run.
 
 Not covered: a hole and a shadow at once, a band or a ShowWindow over a
 hole, and a message without its window over a painted map with one; no game
