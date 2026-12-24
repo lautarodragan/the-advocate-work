@@ -52,7 +52,7 @@ Mira. What it does is not quite what the draft says:
 
 ![An item of the actor before, twice, and the skills of Kael and Wren the turn after](images/the-battles-item-list-opens-at-the-top/rpg-rt-2000-lists.png)
 
-In the-advocate, `982c1a29`: `ba_item_last` and `ba_skill_last` in
+In the-advocate, `fe1a927c`: `ba_item_last` and `ba_skill_last` in
 `runtime/battle_skills.s`, in far RAM, five bytes. `test_battle_lists_open_where_left.py`,
 four cases on the two cores, red before. The suite's helpers counted their presses from
 the first place, A Blurred Line's harness too: they count from where the list opened now.

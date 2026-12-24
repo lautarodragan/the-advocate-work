@@ -57,12 +57,12 @@ with a case that saves and plays the next effect from the `.msu`.
 
 **Half of it was already in**: since 2026-12-06 `msu_data_seek` resets `MSU_SE_NEXT`, but
 only in a cartridge with several versions of a song, `MSU_VERSIONS`. The others were as
-the draft says. In the-advocate, `1bce016d`, it does it in every one.
+the draft says. In the-advocate, `dda236c3`, it does it in every one.
 
 `aguara-movie` does not settle it: its movies seek with `msu_data_seek_l` too, and never
 write `MSU_SE_NEXT`, so they are covered by this. It does not touch `msu1.s`, and the
 two merge.
 
-`test_msu_effects.py` saves at the camp, with the `.msu`, and looks at `MSU_SE_NEXT`
-before and after. **Still not seen in a game**: a package change sets it anyway, so it
+`test_msu_effects.py` pokes `MSU_SE_NEXT`, saves at the camp with the `.msu`, and looks at it
+again. **Still not seen in a game**: a package change sets it anyway, so it
 takes an effect uploaded between a save and the next seek, which I found no way to play.
