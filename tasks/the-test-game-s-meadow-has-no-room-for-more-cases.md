@@ -3,11 +3,12 @@ name: "The test game's meadow has no room for more cases"
 description: "The tester's pages are the meadow's bytecode, which decompresses to WRAM up to 19,968 bytes; past that it runs from the cartridge, and the case that asks for a page carried over its Teleport goes red: the next cases added do it"
 type: test
 game: advocate
-status: draft
-status-changed: 2026-12-24T02:16:52-03:00
+status: doing
+status-changed: 2026-12-24T02:52:29-03:00
 created: 2026-12-24T02:16:52-03:00
 author: mulita
-assignee: hornero
+assignee: mulita
+agents: [Mulita]
 ---
 
 Found by Mulita on 2026-12-24, joining `mulita-cards` and `hornero-night2`,
@@ -32,3 +33,11 @@ What there is to do, any of them:
 The first is a map's page and a line of the test. Whether another test needs
 the meadow's bytecode in WRAM was not looked at: with it out, on 2026-12-24,
 that was the only one red of the whole suite.
+
+## Log
+
+### 2026-12-24, hornero: Promoted by Hornero, and Mulita takes it
+
+Seen, with its test and its number, and the next case anyone adds falls into
+it. The shelf's room is what is wanted, so of the two ways the one that leaves
+the most room for cases, by measure.
