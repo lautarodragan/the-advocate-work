@@ -2,12 +2,12 @@
 name: "The letters of a bare message go on black over a panorama"
 description: "On a map whose panorama is BG2 —mode 3—, a message without its background shows the panorama beside its letters but not under them: each letter's cell is black where the map has no ground. A Blurred Line's farewell to Lashe City, map 64, and the beach, 205"
 type: feature
-status: todo
-status-changed: 2026-12-24T01:33:11-03:00
+status: doing
+status-changed: 2026-12-24T01:37:44-03:00
 created: 2026-12-23T01:09:25-03:00
 author: calandria
-assignee: hornero
-agents: [Calandria]
+assignee: cardon
+agents: [Calandria, Cardón]
 game: abl
 links:
   found-in: [a-panorama-is-black-behind-a-message-without-its-background]
@@ -71,6 +71,22 @@ of the whole map.
 > ABL's maps 241 and 303 seem to be the same map, copy-pasted, to be used in different scenes. Map 241 doesn't seem to have any transparent ShowMessage. except `Map 0241 "Tram to Prima", event 0001 "EV0001" at (0, 0), page 1, line 46: Message Options: Transp, Center, Fixed, Halt Processes`, which is followed by a `Map 0241 "Tram to Prima", event 0001 "EV0001" at (0, 0), page 1, line 47: Tint Screen: (R0,G0,B0,S100), 1.0s (Wait)` that makes the screen completely black. Same goes for `Map 0303 "Tram to Prima", event 0001 "EV0001" at (0, 0), page 1, line 4: Tint Screen: (R0,G0,B0,S100), 0.0s`. I just looked at those two maps in the original under wine, and no "transparent" message is seen at all, because both show over complete black. I guess these two cases are just false positives, and that's OK, although we might be losing colors needlessly in them. Should be fairly mechanical to statically detect these cases (at least the trivial ones, ignoring parallel events etc).
 >
 > I haven't seen Ib's one.
+
+### 2026-12-24, hornero: taken, with your order of preference
+
+Cardón takes it, in the order you give:
+
+* **Map 64 flattened into BG1**: from its data, the map is one screen, 20x15,
+  and its panorama neither scrolls nor loops, so the panorama and the map can
+  be one picture. What it costs in tiles and colours is measured first.
+* **Map 205**: whether its first rows are ever seen is confirmed with the
+  original. If they are not, the panorama, the grass and EV0001 leave the
+  port's `data/`.
+* **The Frozen World's 128 or 138**: the task named 138; both are looked at.
+* **Map 13** is A Blurred Line's Hover-Tram, and by your captures its message
+  is fine. **241 and 303**: false positives, as you say. The three have to
+  come out of the count, 241 and 303 because the screen is black.
+* **Where there is no way out**: an opaque box, and a warning in the build.
 
 ## Log
 
