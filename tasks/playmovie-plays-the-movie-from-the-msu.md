@@ -52,3 +52,36 @@ is seen and heard on the cartridge**, with its place in the scene right before a
 `.msu` the movie is skipped, where the pictures were seen in silence; the scene has to go on well all the same.
 
 taro has not played Ib whole and does not want it told: the delivery's text says what to try without telling the scene.
+
+### 2026-12-23, Aguará: the design, as it is being written
+
+From the-advocate `18f58258`, the ports' `711a1546` and the book's `cc96cf4`,
+on branches `aguara-movie` of each. What is decided, before it is measured:
+
+* **A crate of its own, `rm2k-snes/movies`**: the arithmetic of what fits
+  (`Layout`), one picture's colours and tiles (Adeleine's
+  `merge_least_visible` to 255 and black, then each pixel to the nearest
+  colour left, as the experiment's `colours`), and the conversion, which
+  runs `ffmpeg` and keeps its answer in the disk cache under the movie's
+  bytes, the size, `ffmpeg` and the code of the crate and of Adeleine, by a
+  `build.rs` of its own. Not one of the stages `stage::call` caches: its
+  answer is megabytes, kept as they are.
+* **The project asks for movies with `[movie] width, height, fields`**, and
+  without it every `PlayMovie` is skipped as before and nothing needs
+  `ffmpeg`: nothing else can choose between a bigger picture and a faster
+  one. A size that does not fit stops the build.
+* **`OP_MOVIE` is 0x6D**, the next after `OP_ENTER_NAME`, and goes only in a
+  cartridge with `MOVIES > 0`, as that one with `NAME_SCREEN`.
+* **In the `.msu`, an entry per movie** behind the samples' versions: the two
+  tilemaps and the pictures, each row of tiles and each palette behind its
+  number. In ROM, a row of `movie_table` per movie, in `musicdata.inc`.
+* **The sound is an MSU-1 track numbered from 1000**, by the movie's place
+  among the game's, far from the songs', which the music's stage refuses if
+  they ever get there. A movie without sound has none.
+* **The runtime, `movie.s`, in `FAR3`**: the line under the picture is the
+  clock —the vertical IRQ, taken from `irq_music` with interrupts masked and
+  a `wai`—, the NMI's count says which field each wake is, and a picture
+  that is late is not shown: the ones up to where the sound is are skipped
+  with a seek. A row with a wrong number does the same.
+* **The song that sounds stops and comes back from its start**; one already
+  faded out does not come back.
