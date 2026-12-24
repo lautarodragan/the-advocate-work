@@ -33,3 +33,25 @@ panorama is what keeps them out.
 
 To check it: Ib without the key names map 4 and events 51 to 59; A Blurred
 Line, Zounds and Vampires Dawn, which have it on, say nothing.
+
+## Log
+
+### 2026-12-24, Hurón: the build says it
+
+the-advocate's branch `huron-suggest`, `4e9da87b`; the book's, `662d43f`.
+
+Wally answers with the events, `suggest` in `map.rs`: the ones that lose
+colours as objects —some colour of theirs is not in the sprite palette they
+take, or they are not drawn for lack of one— and that `posed::select` lets
+into the background, the same rules as with the key on. A graphic lent a
+palette that has all its colours does not count. The converter leaves them in
+`degradations.json`, `suggested`, by key and map, and `advocate build` ends
+with one line for each key nobody decided, over all the cartridges built.
+
+Checked on a copy of Ib without the key: 254 events on 28 maps, and on map 4
+the nine, 51 to 59, among others; and for `baked_events_over_panoramas`, 36
+on 7 maps. Its ROM is the one of the tools from before, byte for byte but
+for the build's id, and its `.msu`: the suggestion changes nothing drawn.
+
+What it does not see: the events only a group could take, and what a test
+page names, whose commands would change the palettes if they were sent.
