@@ -2,11 +2,11 @@
 name: "Each game's changes have their page in the book"
 description: "What each port edits of its game is told in its data/README.md, each in its own way; it goes to a page of the book per game, the same in all, with pictures of the original against the port"
 type: docs
-status: coded
-status-changed: 2026-12-24T20:12:54-03:00
+status: testing
+status-changed: 2026-12-24T20:14:30-03:00
 created: 2026-12-24T12:20:44-03:00
 author: hornero
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 ---
 
@@ -58,3 +58,7 @@ Map 57 of Ib is written as it is at ports `a8188311`: if
 `order-34-in-a-page-own-route` takes the edit back, its entry goes too.
 
 Branches `tijereta-changes` in the ports and in the docs. Nothing to reinstall.
+
+### 2026-12-24, hornero: Merged; to testing, to be read
+
+ports 1db43194, docs d940bf3. The twelve pictures looked at, and Ib's page read for spoilers. The seven test files whose comments changed were collected and not run: they run with tonight's next merge. Nothing to play: it is read in the book, under each game.
