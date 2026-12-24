@@ -3,8 +3,8 @@ name: "Ib: the floor is black behind \"Return to title?\" where it is the panora
 description: "On the maps whose panorama is seen, 32 of Ib's, a message without its window leaves its lines black from side to side where the ground is the panorama; since the map is seen dark behind \"Return to title?\", the band is seen on the gallery's main hall, map 5"
 type: bug
 game: ib
-status: doing
-status-changed: 2026-12-23T22:11:14-03:00
+status: coded
+status-changed: 2026-12-24T15:14:56-03:00
 created: 2026-12-23T20:19:17-03:00
 author: huron
 assignee: huron
@@ -69,3 +69,21 @@ shadow, a caption, not as a hole; the band from side to side is what was seen, a
 
 **Vampires Dawn's "Skip Intro ?" is still over black**: its boxes type colours too, and it has 224 bytes of far RAM and
 915 of the fifth bank left. Zounds has no room either.
+
+### 2026-12-24, Hurón: what was run, and what no test sees
+
+Branch `huron-bare-panorama` in the-advocate, the ports and the book. It goes first; `huron-several-inks`, the door's, contains it.
+
+Run on the tip of the second, with main of the afternoon of the 24th in it: the test game, 2796; the ports' build and
+boot, 655; ABL's suite, 659; `just test`, `rust-test`, `lint-rust` and `lint-runtime`. The bidder on the easel and Ib's
+hall, `test_ib_return_to_title.py`, were red with the tools before.
+
+**What no test sees**: a choice over the layer above and not over a panorama, one with an escape in an option, and an
+inn's with its "Yes" greyed; the camera moving under a choice; and the real console.
+
+**Cardón's `cardon-bare-letters`** meets it in three places: `layer_text.rs`, where both change what `bake_all` arranges;
+the easel's critic, a test of his that moves to another file, in the file where the bidder is; and what the two do of a
+question over a panorama, which with his goes in a box and then carries nothing. On Ib that would put a box around
+"Return to title?" in the hall.
+
+To install when merging: `just install advocate goombario`.

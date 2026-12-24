@@ -2,8 +2,8 @@
 name: "Ib: a door's password is told by three colours, and one is drawn"
 description: "Map 21's locked door asks X x X + X, each X of the colour of the painting that holds its number; the console's message has one colour of its own, so two of the three are white and the order has to be guessed"
 type: bug
-status: doing
-status-changed: 2026-12-23T22:11:14-03:00
+status: coded
+status-changed: 2026-12-24T15:14:56-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
 assignee: huron
@@ -82,3 +82,12 @@ words of the other box are plain.
 A key and not automatic, because the shade is taken from every box of a game. No other game changes.
 
 The captures are in `/shared/captures/2026-12-24-ib-question-and-three-colours/`.
+
+### 2026-12-24, Hurón: what was run, and what no test sees
+
+Branch `huron-several-inks` in the-advocate, the ports and the book, over `huron-bare-panorama`, which it contains. The
+runs are in that one's task. New: the cartridge `three-inks` of the test game, a unit test of the window with three, and
+the goldens of Ib's two boxes, 4 and 7 pixels of the frame's corners and the arrow.
+
+**What no test sees**: the door's own box, looked at by hand; three inks in a box beside a band of pictures or in a
+`ShowWindow`; more colours than inks; and the real console.
