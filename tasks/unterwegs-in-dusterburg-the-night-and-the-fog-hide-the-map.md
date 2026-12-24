@@ -78,3 +78,18 @@ Nothing technical holds it. It waits for taro to say the batch starts, in chat, 
 taro, 2026-12-24, in chat, asked whether an agent goes on this game tonight, the fog and map 17 first, with Alter Aila after:
 
 > Dale!
+
+### 2026-12-24, Carpintero: Out of data/, on 90 maps
+
+On the ports' `carpintero-dusterburg` (from `chaja-uid`, with main `a8188311` merged): first the
+dump untouched, in its commit, and then the edit, in another. The game's own convention made it
+clean: nearly every one is an event named `Nebelwabern`, whose first page shows the picture and
+turns on a switch, and whose second moves it for ever.
+
+Not only `nacht` and the fogs: the rule is the picture that covers a whole map while the player is
+in it, so the lights painted for one room (`111-`, `11-`, `51-`, `77-`…), the torches' dark, the
+time travel's `Weird` and two columns of smoke go too. Map by map, with the cases that were not
+clear —35, 234, 208, 337, 55, 27, 36—, in the book: `src/ports/unterwegs-in-dusterburg/changes.md`.
+
+A `MovePicture` that made its page wait leaves a `Wait` as long where something else is left in the
+page: 316's rats, 234's hum, 56's way out.
