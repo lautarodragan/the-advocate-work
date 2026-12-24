@@ -10,6 +10,7 @@ assignee: calandria
 agents: [Calandria]
 links:
   relates: [characters-a-route-gives-a-graphic-are-not-drawn]
+  found: [a-route-s-graphic-change-shows-the-old-pose-in-the-new-colours-for-a-frame]
 ---
 
 # What
