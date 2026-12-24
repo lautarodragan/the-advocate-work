@@ -83,3 +83,7 @@ those from action pages: at ~1 frame a KB, up to ~21 frames late.
 ### 2026-12-14, Hornero: To wishlist: taro's (b)
 
 taro chose (b): it waits until a player hears it.
+
+### 2026-12-24, Carpintero: taro saw it, on the race's crash
+
+Three effects waiting on A Blurred Line's map 49 stopped the picture for 20, 24 and 18 frames: [`abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire`](abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire.md). What that task did leaves fewer waiting —an effect the map before left in ARAM is not uploaded again— and shortens the stop of one that is half up, but the path is the same: one asked for before anything of it went up still goes up whole in that tick. The sound's own lag was not measured.
