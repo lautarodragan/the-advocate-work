@@ -99,6 +99,12 @@ const BOOK_GITHUB = "https://github.com/lautarodragan/the-advocate-docs/"
 
 # The ports' games, by their directory, and the name the page shows. The
 # file-name prefixes the tasks have used for each, the longest first.
+# The states as the page's first row folds them.
+const STATE_GROUPS = {
+  in-progress: [doing coded testing queued]
+  pending: [todo draft wishlist]
+  closed: [done cancelled]
+}
 const GAMES = {
   abl: "A Blurred Line"
   book-of-three: "The Book of Three"
@@ -1101,8 +1107,16 @@ def "main html" [
 def filters_html [states: list, default: string] {
   let tasks = $in
   let shown = if $default == all { $tasks } else { $tasks | where status == $default }
-  let status = $states | each { |s| filter_button status $s $s ($tasks | where status == $s | length) ($s == $default) false }
-    | append (filter_button status all all ($tasks | length) ($default == all) false)
+  # The states by group, the default's open and the others folded into one
+  # button with their total: see `.group` in the page.
+  let status = $STATE_GROUPS | transpose name states | each { |g|
+    let its = $states | where $it in $g.states
+    if ($its | is-empty) { return '' }
+    let on = $default in $its or ($default == all and $g.name == ($STATE_GROUPS | columns | first))
+    let head = filter_button status $g.name ($g.name | str replace '-' ' ') ($tasks | where status in $its | length) false false
+    let buttons = $its | each { |s| filter_button status $s $s ($tasks | where status == $s | length) ($s == $default) false } | str join ''
+    $"<span class=\"group(if $on { ' on' } else { '' })\" data-group=\"($g.name)\"><span class=\"fold head\"><span class=\"clip\"><span class=\"row\">($head)</span></span></span><span class=\"fold its\"><span class=\"clip\"><span class=\"row\">($buttons)</span></span></span></span>"
+  } | append (filter_button status all all ($tasks | length) ($default == all) false)
   let types = [all] | append ($tasks | get task_type | by_use) | each { |ty|
     let n = if $ty == all { $shown | length } else { $shown | where task_type == $ty | length }
     filter_button type $ty $ty $n ($ty == all) true
@@ -1130,8 +1144,8 @@ def filters_html [states: list, default: string] {
     (filter_row filters "Filter by status" $status)
     '<div id="refine">'
     '<div class="bar">'
-    (waiting_html $tasks)
     $"<div class=\"tabs\"><span id=\"blob\" aria-hidden=\"true\"></span>(do $tab types Type)(do $tab games Project)(do $tab authors Author)</div>"
+    (waiting_html $tasks)
     '<button type="button" id="group" aria-pressed="false" title="Group the tasks by when they went to testing" hidden>group by week</button>'
     '</div>'
     '<div id="panel"><div class="lists">'

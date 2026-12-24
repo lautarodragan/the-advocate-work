@@ -60,6 +60,24 @@
     background: var(--accent); border-color: var(--accent); color: var(--bg);
   }
   .filters .count { opacity: .7; margin-left: .3rem; }
+  /* The states go in groups, one open at a time: the others are one button
+     each, with their total, and look like the pile they are. Opening one
+     folds the one that was, in the same movement, so the row stays as long
+     as a screen. Each group is two folds side by side, its one button and its
+     states, and one is shut while the other is open. */
+  #filters { align-items: center; gap: .3rem; overflow-y: hidden; margin-left: -.2rem; }
+  .group { display: flex; flex: none; }
+  .fold { display: grid; grid-template-columns: 0fr; opacity: 0; visibility: hidden; transition: grid-template-columns .32s cubic-bezier(.3, .8, .3, 1), opacity .2s, visibility .32s; }
+  .group:not(.on) > .head, .group.on > .its { grid-template-columns: 1fr; opacity: 1; visibility: inherit; }
+  .clip { min-width: 0; overflow: hidden; }
+  .row { display: flex; width: max-content; }
+  #filters .row { gap: .4rem; padding: .2rem .5rem .2rem .2rem; }
+  #filters > button { margin-left: .1rem; }
+  .group > .head button { box-shadow: 3px 0 0 -1px var(--card), 3px 0 0 0 var(--line), 6px 0 0 -2px var(--card), 6px 0 0 -1px var(--line); color: var(--muted); }
+  .group > .head .row { padding-right: .7rem; }
+  /* A whole group chosen: every state of it is, a tone below one alone. */
+  .group.whole > .its button { border-color: var(--accent); color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .fold { transition: none; } }
   .filters button.empty { opacity: .45; }
   /* What else the list is narrowed by, in one line: who it waits for, and
      a tab for each of type, project and author, which says what is chosen
@@ -80,6 +98,7 @@
   .tabs { position: relative; display: flex; }
   .tab { position: relative; display: flex; align-items: center; border-radius: .6rem; min-width: 0; }
   .tab .open { display: flex; gap: .4rem; padding: .4rem .7rem; min-width: 0; }
+  .tab::before { content: ""; position: absolute; inset: .15rem 0; border-radius: 999px; pointer-events: none; }
   .tab .key { color: var(--muted); }
   .tab .value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tab.set .value { color: var(--accent); font-weight: 600; }
@@ -91,7 +110,7 @@
   .tab .open[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: .2em; }
   #refine .tab .clear { color: var(--muted); padding: .3rem .55rem .3rem .3rem; line-height: 1; }
   @media (hover: hover) {
-    .tab .open:hover .key, #refine .tab .clear:hover { color: var(--fg); }
+    #refine:not(.opened) .tab:hover::before { background: color-mix(in srgb, var(--fg) 8%, transparent); }
     .bar > button:not([aria-pressed="true"]):hover, .lists button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--fg) 8%, transparent) !important; }
   }
   #blob {
@@ -104,6 +123,10 @@
   #blob::before { right: 100%; background: radial-gradient(circle at 0 0, transparent .68rem, var(--panel) .7rem); }
   #blob::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent .68rem, var(--panel) .7rem); }
   #refine.opened #blob { opacity: 1; }
+  /* At an end of the panel the tab goes straight down into it. */
+  #refine.at-start #blob::before, #refine.at-end #blob::after { display: none; }
+  #refine.opened.at-start #panel { border-top-left-radius: 0; }
+  #refine.opened.at-end #panel { border-top-right-radius: 0; }
   #panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .2s ease; background: var(--panel); border-radius: .7rem; }
   #refine.opened #panel { grid-template-rows: 1fr; }
   .lists { display: grid; min-height: 0; overflow: hidden; visibility: hidden; transition: visibility .2s; }
@@ -428,6 +451,11 @@
   const search = document.getElementById('search');
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
+  // The groups the states fold into, by their buttons: a group chosen, which
+  // is what opening it does, shows the tasks of all its states.
+  const groups = [...document.querySelectorAll('#filters .group')];
+  const statesOf = new Map(groups.map(g => [g.dataset.group, [...g.querySelectorAll('.its button')].map(b => b.dataset.status)]));
+  const inStatus = t => status === 'all' || t.status === status || !!statesOf.get(status)?.includes(t.status);
   // The default state is the first one with any task —`all` lags, so it
   // is not the default—, the one the build pressed; the URL leaves it out.
   const defaultStatus = filters.querySelector('[aria-pressed="true"]').dataset.status;
@@ -460,6 +488,8 @@
     if (!opened) return;
     blob.style.left = opened.offsetLeft + 'px';
     blob.style.width = opened.offsetWidth + 'px';
+    refine.classList.toggle('at-start', opened.offsetLeft < 1);
+    refine.classList.toggle('at-end', opened.offsetLeft + opened.offsetWidth > refine.offsetWidth - 1);
   }
   function open(tab) {
     // The first time it appears in its place, without sliding to it.
@@ -481,7 +511,10 @@
     tab.querySelector('.clear').addEventListener('click', () => { choose(key, 'all'); tab.querySelector('.open').focus({preventScroll: true}); });
   }
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || !opened) return;
+    if (e.key !== 'Escape') return;
+    // In the search, once empty, it leaves it, and the panel waits its turn.
+    if (document.activeElement === search) { if (!search.value) search.blur(); return; }
+    if (!opened) return;
     const button = opened.querySelector('.open');
     const inside = refine.contains(document.activeElement);
     open(null);
@@ -492,6 +525,12 @@
   function press() {
     const c = chosen();
     for (const [nav, key] of rows) for (const b of nav.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset[key] === c[key]);
+    // `all` is of no group, and leaves open the one that was.
+    const its = groups.find(g => g.dataset.group === status || statesOf.get(g.dataset.group).includes(status));
+    for (const g of groups) {
+      if (its) g.classList.toggle('on', g === its);
+      g.classList.toggle('whole', g.dataset.group === status);
+    }
     for (const [tab, nav, key] of tabs) {
       const b = nav.querySelector('[aria-pressed="true"]');
       tab.querySelector('.value').textContent = b ? b.firstChild.textContent : c[key];
@@ -521,6 +560,8 @@
   for (const [nav, key] of rows) nav.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
+    // The chosen state pressed again is its whole group.
+    if (key === 'status' && b.dataset.status === status && b.closest('.its')) return choose(key, b.closest('.group').dataset.group);
     choose(key, b.dataset[key]);
   });
   function choose(key, value) {
@@ -627,7 +668,7 @@
     const shown = new Set();
     for (const t of candidates) {
       // The text is read the first time it is searched, and kept.
-      const ok = (status === 'all' || t.status === status || t.sticky) && (type === 'all' || t.type === type)
+      const ok = (inStatus(t) || t.sticky) && (type === 'all' || t.type === type)
         && (game === 'all' || (game === 'none' ? t.games.length === 0 : t.games.includes(game)))
         && (author === 'all' || (t.author || 'none') === author)
         && (!waiting || t.el.hasAttribute('data-waiting'))
@@ -684,7 +725,7 @@
       const ofGame = game === 'all' || (game === 'none' ? t.games.length === 0 : t.games.includes(game));
       const ofAuthor = author === 'all' || (t.author || 'none') === author;
       if (ofType && ofGame && ofAuthor && t.el.hasAttribute('data-waiting')) w++;
-      if (status !== 'all' && t.status !== status) continue;
+      if (!inStatus(t)) continue;
       n.type.all++; add(n.type, t.type);
       if (!ofType) continue;
       n.game.all++;
@@ -979,7 +1020,7 @@
     }
     apply();
   }
-  const wantsClosed = () => !waiting && ['done', 'cancelled', 'all'].includes(status);
+  const wantsClosed = () => !waiting && ['done', 'cancelled', 'closed', 'all'].includes(status);
 
   document.addEventListener('DOMContentLoaded', () => {
     index();
@@ -1095,6 +1136,7 @@
         const c = filters.querySelector(`[data-status="${st}"] .count`);
         if (c) c.textContent = +c.textContent + d;
       }
+      for (const g of groups) g.querySelector('.head .count').textContent = [...g.querySelectorAll('.its .count')].reduce((n, c) => n + +c.textContent, 0);
       t.status = s;
       // Queued for testing just now, or not in it any more.
       t.since = s === t.el.dataset.status ? t.el.dataset.since : new Date().toISOString();
