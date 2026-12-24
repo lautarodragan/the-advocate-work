@@ -141,8 +141,7 @@ Uploading a map's pictures as each is shown is for any game: the ports have more
 
 ### 2026-12-23, Tijereta: The three cards are drawn, and the house comes up over cream
 
-On `tijereta-turns`: the-advocate `bab7c48c`, `fef77dc1` and `69cf3343`, and a
-branch of the ports and one of the book.
+On the branch `tijereta-turns` of the-advocate, the ports and the book.
 
 #### The black under the title: the pictures of a page that jumped
 
@@ -183,3 +182,41 @@ A map still draws all its pictures or none, the open question of
 [`a-map-s-small-pictures-go-in-all-or-none`](a-map-s-small-pictures-go-in-all-or-none.md).
 Which ones map 1 goes without, the title and Gibmaker's card, is in the port's
 `advocate.toml`: `[graphics] left_out_pictures`.
+
+### 2026-12-24, Tijereta: What the other ports get
+
+The thirteen games built with the branch and compared with today's builds. A
+Blurred Line, The Book of Three, Desert Nightmare, El Dorado, The Way and
+Zounds are the same byte for byte but for the build's id.
+
+**Pictures that take turns**, besides this map's:
+
+* **Vampires Dawn, map 88**: its four sentences, where none was drawn. The fit
+  asks 195 tiles instead of 448.
+* **Ib, twelve maps**: 14, 46, 59, 70, 72, 75, 89, 95, 128, 130, 135 and 140,
+  whose portraits were the message's small face for lack of room and are now
+  the original's pictures. And map 9, one of the seven where a common event
+  shows some. On 61 more maps the common events' portraits fit too, and nothing
+  shows them there: that takes four of the cartridge's free data banks, 20 to
+  16, and minutes of the build from nothing.
+
+**Pictures shown after a jump**, drawn now on the map they are shown on:
+
+* The Longing Ribbon, `Cytha` on map 60 and `UseTheRibbon` on 74.
+* Dooms 2, `demon` on 54 and `Question` on 78.
+* LISA: The First, `marty guts` on 29.
+* Vampires Dawn, map 69: `Vampires`, `Einspiel` and `english`, which had no
+  room beside the rest of the credits' texts, all of them another map's.
+
+The Frozen World and Sunset Over Imdahl change with nothing more nor less
+drawn.
+
+#### What was found on the way
+
+* A called body is walked once for each picture that is up, not once for each
+  state: Vampires Dawn's menus took more than half an hour of the build. And a
+  map whose calls go round —its menus' do— is given up on at once.
+* Coming back from a shop or the save menu is so close to a frame, on bsnes and
+  on the test game's meadow, that a few dozen cycles more in `vram_drain` put
+  it in the next one, and `test_boxes_around_screens` red. What is new there
+  asks one byte first.
