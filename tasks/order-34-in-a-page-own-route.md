@@ -117,7 +117,7 @@ In Vampires Dawn those effects take room in those maps' packages, and its instru
 resampled by about a fiftieth, some up and some down.
 
 **Ib's ball**, map 57, is its page's own route again, as in the original, and its neighbour's
-`ProceedWithMovement`s are back: the edit went, with its section of `data/README.md`.
+`ProceedWithMovement`s are back: the edit went, with its entry in the book's changes of Ib.
 
 Seen before and after: `/shared/captures/2026-12-24-own-route-graphics/`. Sunset's bats fly off,
 the silhouette runs over the roofs, and the one on Vampires Dawn's stage dances. Ib's was looked
