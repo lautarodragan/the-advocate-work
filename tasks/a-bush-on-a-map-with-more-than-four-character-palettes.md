@@ -64,6 +64,10 @@ where the pictures and their colour math live.
 >
 > Then, let's try (2), if it doesn't introduce more/different issues. If it's too costly or has too big a downside, then we stick with (1).
 
+### 2026-12-24, taro: a comment
+
+> Also: related to an-event-in-a-bush-is-drawn-whole, right?
+
 ## Log
 
 ### 2026-12-11, hornero: Its question's options, numbered
