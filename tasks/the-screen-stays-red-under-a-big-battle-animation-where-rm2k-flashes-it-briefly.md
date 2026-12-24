@@ -3,8 +3,8 @@ name: "The screen stays red under a big battle animation where RM2k flashes it b
 description: "ABL's maps 215 and 311: through the first frames of animations 81 and 82 the ROM's screen is solid red, and RPG_RT shows short orange flashes with the fire already drawn"
 type: bug
 game: abl
-status: doing
-status-changed: 2026-12-24T03:06:31-03:00
+status: coded
+status-changed: 2026-12-24T11:43:45-03:00
 created: 2026-12-23T21:22:51-03:00
 author: carpintero
 assignee: carpintero
@@ -30,3 +30,13 @@ Whether the red is the scene's `FlashScreen` or the animation's own screen flash
 ### 2026-12-24, hornero: Promoted by Hornero, and Carpintero takes it
 
 Seen beside the original or measured by a probe, and the fix goes towards RM2k with nothing to choose. The four are on the same two scenes, so one agent takes them in a row, the speed first.
+
+### 2026-12-24, Carpintero: The red is the scene's FlashScreen, which RM2k does not show while an animation lasts
+
+Not a matter of speed. Both scenes ask for a red `FlashScreen` of half a second or a second and show an animation at once. RM2k sets the screen's flash on **every** update of a battle animation, to what its timeline has at that moment or to none —EasyRPG's `UpdateScreenFlash`, `FlashOnce(r, g, b, p, 0)`—, so the red is over the moment the animation starts and does not come back after it. RPG_RT's own capture shows it: on 215 no red is ever seen, and on 311 it goes in one frame when 77 or 82 starts.
+
+the-advocate `07307e3d`: an animation's timeline ends with an entry that says it is over, so the console knows whether one lasts, drawn or not, and `FLASH_OF_ANIM` says whose the flash on the screen is. While an animation lasts, one that is not its own is put out; when it is over, its own is.
+
+The case, `animation-over-flash` in the test game, compares every tick of the Blow with and without a red `FlashScreen` twelve ticks into it: red without the change, from tick 14 to the end.
+
+Not touched, and not verified against RPG_RT: the same for the target, `UpdateTargetFlash`, which in EasyRPG also puts out a `FlashSprite` on the animation's target.
