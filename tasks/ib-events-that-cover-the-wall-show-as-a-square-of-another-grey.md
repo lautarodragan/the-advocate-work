@@ -3,8 +3,8 @@ name: "Ib: events that cover the wall show as a square of another grey"
 description: "On map 4, 2F Above Entrance, nine events cover a drawing of the map with the plain wall's tile; as objects they lose colours, and a square of 48x48 is seen"
 type: bug
 game: ib
-status: doing
-status-changed: 2026-12-24T13:57:33-03:00
+status: coded
+status-changed: 2026-12-24T14:11:30-03:00
 created: 2026-12-24T13:57:33-03:00
 author: taro
 assignee: hornero
@@ -38,3 +38,7 @@ go in, and nineteen more of the map: the square is gone, and the picture on
 the same wall has its green back. With variable 66 put to 1 the nine cells
 show the map's own drawing, and put back to 0 the screen is the same as
 before, pixel by pixel. In the whole game, 793 events of 89 maps.
+
+### 2026-12-24, hornero: On, for the whole game
+
+Ports `d48f8f29`. Ib's tests, 209 passed and one golden moved, looked at: eighteen pixels of a sign, closer to its own greys. Graphics in lent colours, 374 to 244, and more on no map.
