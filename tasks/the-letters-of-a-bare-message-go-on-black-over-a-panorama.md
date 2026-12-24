@@ -88,6 +88,30 @@ Cardón takes it, in the order you give:
   come out of the count, 241 and 303 because the screen is black.
 * **Where there is no way out**: an opaque box, and a warning in the build.
 
+### 2026-12-24, taro: a comment
+
+> > The Frozen World's 128 or 138: the task named 138; both are looked at.
+>
+> 138 is `Second Leg`, so I guess my 128 was a typo but I actually looked at the right map in RM. 128 is `Desolation Plains 8e`, which doesn't have a panorama, so it was my mistake.
+
+### 2026-12-24, hornero: 138, then, and what Cardón has found so far
+
+Thanks: 138, "Second Leg". From Cardón's notes, on a branch not merged yet:
+
+* **138's sky is seen** in the original, over half of the map. What looks
+  covered in the editor are the ChipSet's transparent tiles. The map scrolls
+  and the sky does not, so they cannot be one picture, and its message gets
+  an opaque box and a warning.
+* **Map 64 goes as one picture, as you proposed**, and its sky keeps more
+  colours than it does today.
+* **Map 205's first rows are seen**: near the start of the scene the camera
+  pans up over the grass, the sky and the fire, for four boxes. So its data
+  stays as it is.
+* **241 and 303 are over black**, as you said, and so are 268 and 301.
+
+It was cut by the usage limit with the code written and its tests half way.
+It goes on after the bugs you reported today.
+
 ## Log
 
 ### 2026-12-23, Calandria: Opened

@@ -2,12 +2,12 @@
 name: "Ib: a dimmed map is a black one"
 description: "Ib darkens the map with a black picture, translucent or fading in: the question of going back to the title and a scene of map 74; the console shows the black and not the map under it"
 type: bug
-status: coded
-status-changed: 2026-12-23T21:28:57-03:00
+status: done
+status-changed: 2026-12-24T14:09:07-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
 game: ib
-assignee: huron
+assignee: taro
 agents: [Hurón]
 links:
   found-in: [ib-what-the-build-leaves-out]
@@ -92,3 +92,7 @@ Ib's menu, or over the sandstorm; a third one at once; coming back from a battle
 console. The screen flash under it is held up to one level of 31.
 
 To install when merging: `just install advocate`.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.

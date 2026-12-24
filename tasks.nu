@@ -99,6 +99,12 @@ const BOOK_GITHUB = "https://github.com/lautarodragan/the-advocate-docs/"
 
 # The ports' games, by their directory, and the name the page shows. The
 # file-name prefixes the tasks have used for each, the longest first.
+# The states as the page's first row folds them.
+const STATE_GROUPS = {
+  in-progress: [doing coded testing queued]
+  pending: [todo draft wishlist]
+  closed: [done cancelled]
+}
 const GAMES = {
   abl: "A Blurred Line"
   book-of-three: "The Book of Three"
@@ -113,6 +119,9 @@ const GAMES = {
   the-way: "The Way"
   vampires-dawn: "Vampires Dawn"
   zounds: "Zounds"
+  unterwegs-in-dusterburg: "Unterwegs in Düsterburg"
+  alter-aila: "Alter Aila"
+  seraphic-blue: "Seraphic Blue"
   test-game: "The test game"
   advocate: "Advocate"
 }
@@ -1098,26 +1107,53 @@ def "main html" [
 def filters_html [states: list, default: string] {
   let tasks = $in
   let shown = if $default == all { $tasks } else { $tasks | where status == $default }
-  let status = $states | each { |s| filter_button status $s $s ($tasks | where status == $s | length) ($s == $default) false }
-    | append (filter_button status all all ($tasks | length) ($default == all) false)
+  # The states by group, the default's open and the others folded into one
+  # button with their total: see `.group` in the page.
+  let status = $STATE_GROUPS | transpose name states | each { |g|
+    let its = $states | where $it in $g.states
+    if ($its | is-empty) { return '' }
+    let on = $default in $its or ($default == all and $g.name == ($STATE_GROUPS | columns | first))
+    let head = filter_button status $g.name ($g.name | str replace '-' ' ') ($tasks | where status in $its | length) false false
+    let buttons = $its | each { |s| filter_button status $s $s ($tasks | where status == $s | length) ($s == $default) false } | str join ''
+    $"<span class=\"group(if $on { ' on' } else { '' })\" data-group=\"($g.name)\">($head)($buttons)</span>"
+  } | append (filter_button status all all ($tasks | length) ($default == all) false)
   let types = [all] | append ($tasks | get task_type | by_use) | each { |ty|
     let n = if $ty == all { $shown | length } else { $shown | where task_type == $ty | length }
     filter_button type $ty $ty $n ($ty == all) true
   }
-  let games = [all] | append ($tasks | get games | flatten | by_use) | append [none] | each { |g|
+  let used = $tasks | get games | flatten | by_use
+  let ours = [advocate test-game]
+  let game_button = { |g|
     let n = match $g { all => ($shown | length), none => ($shown | where { $in.games | is-empty } | length), _ => ($shown | where { $g in $in.games } | length) }
     filter_button game $g (if $g == none { 'unset' } else { $g | game_label }) $n ($g == all) true
   }
+  # The games first, and on a line of their own what is not one.
+  let games = [
+    ...([all] | append ($used | where $it not-in $ours) | each $game_button)
+    '<span class="break"></span>'
+    ...($ours | where $it in $used | append none | each $game_button)
+  ]
   let authors = [all] | append ($tasks | get author | where $it != "" | by_use) | append [none] | each { |a|
     let n = match $a { all => ($shown | length), none => ($shown | where author == "" | length), _ => ($shown | where author == $a | length) }
     filter_button author $a (if $a == none { 'unset' } else { $a }) $n ($a == all) true
   }
+  let tab = { |id, name|
+    $"<span class=\"tab\" data-for=\"($id)\"><button type=\"button\" class=\"open\" aria-expanded=\"false\" aria-controls=\"panel\"><span class=\"key\">($name)</span><span class=\"value\">all</span></button><button type=\"button\" class=\"clear\" aria-label=\"Any ($name | str lowercase)\" title=\"Any ($name | str lowercase)\" hidden>×</button></span>"
+  }
   [
     (filter_row filters "Filter by status" $status)
-    (filter_row types "Filter by type" $types)
-    (filter_row games "Filter by game" $games)
-    (filter_row authors "Filter by author" $authors)
+    '<div id="refine">'
+    '<div class="bar">'
+    $"<div class=\"tabs\"><span id=\"blob\" aria-hidden=\"true\"></span>(do $tab types Type)(do $tab games Project)(do $tab authors Author)</div>"
     (waiting_html $tasks)
+    '<button type="button" id="group" aria-pressed="false" title="Group the tasks by when they went to testing" hidden>group by week</button>'
+    '</div>'
+    '<div id="panel"><div class="lists">'
+    (filter_row types "Filter by type" $types)
+    (filter_row games "Filter by project" $games)
+    (filter_row authors "Filter by author" $authors)
+    '</div></div>'
+    '</div>'
   ] | str join "\n"
 }
 
@@ -1125,7 +1161,7 @@ def filters_html [states: list, default: string] {
 # bubble's—, in any state; its count is theirs over every task.
 def waiting_html [tasks: list] {
   let n = $tasks | where { |t| waits_for_taro $t ($t.body | comments_of) } | length
-  $"<nav class=\"filters\" id=\"waiting-row\" aria-label=\"Waiting for you\"><button type=\"button\" id=\"waiting\" aria-pressed=\"false\"><span class=\"talk waiting\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\"><path d=\"M3 2.5h10a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 13 11.5H7.5L4.5 14v-2.5H3A1.5 1.5 0 0 1 1.5 10V4A1.5 1.5 0 0 1 3 2.5z\"/></svg></span>waiting for you<span class=\"count\">($n)</span></button></nav>"
+  $"<button type=\"button\" id=\"waiting\" aria-pressed=\"false\"><span class=\"talk waiting\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\"><path d=\"M3 2.5h10a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 13 11.5H7.5L4.5 14v-2.5H3A1.5 1.5 0 0 1 1.5 10V4A1.5 1.5 0 0 1 3 2.5z\"/></svg></span>waiting for you<span class=\"count\">($n)</span></button>"
 }
 
 def filter_row [id: string, label: string, buttons: list] {
