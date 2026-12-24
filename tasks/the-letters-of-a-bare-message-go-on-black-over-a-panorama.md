@@ -176,7 +176,8 @@ one, followed page by page and map by map, since `MessageOptions` lasts.
 ### 2026-12-24, Cardón: which messages are in a box, and what was run
 
 **In a box now**, by the build's log: A Blurred Line's 126, twice, 109, twice,
-95, four times, and 1, whose event nobody can reach; The Frozen World's 138;
+95, four times, and 1, "Stored Narration", which looks like a
+leftover, not checked; The Frozen World's 138;
 LISA: The First's 42; Sunset Over Imdahl's 60; The Longing Ribbon's 64 and 74;
 and The Way's 7, 12, 13, 16, 20, 23, 28, 29, 31, 33, 38, 44 and 46. In 126 and
 95 the whole of each line was black, with the sky gone from side to side.
