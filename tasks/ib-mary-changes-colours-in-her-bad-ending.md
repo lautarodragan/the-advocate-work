@@ -7,8 +7,8 @@ status-changed: 2026-12-23T15:21:17-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
 game: ib
-assignee: huron
-agents: [Hurón]
+assignee: chaja
+agents: [Hurón, Chajá]
 links:
   found-in: [ib-what-the-build-leaves-out]
   relates: [a-possible-leader-takes-a-palette-from-the-scenery]
