@@ -2,8 +2,8 @@
 name: "The letters of a bare message go on black over a panorama"
 description: "On a map whose panorama is BG2 —mode 3—, a message without its background shows the panorama beside its letters but not under them: each letter's cell is black where the map has no ground. A Blurred Line's farewell to Lashe City, map 64, and the beach, 205"
 type: feature
-status: doing
-status-changed: 2026-12-24T01:37:44-03:00
+status: coded
+status-changed: 2026-12-24T18:22:32-03:00
 created: 2026-12-23T01:09:25-03:00
 author: calandria
 assignee: cardon
@@ -155,9 +155,13 @@ have bare boxes and are among those.
 **Map 64 goes as one picture**, by a rule and not by its number: where a
 message without its background has the panorama behind its letters, and the
 panorama does not move against the map, the two are drawn together in BG1, if
-that is no farther from RM2k's drawing than the panorama apart. 64 needed 68
-of its 611 tiles fused, and measures 1.63 against 4.02 apart: the sky keeps 99
-colours, not 59, and comes out better than it was.
+that is no farther from RM2k's drawing than the panorama apart and the sprites
+lose nothing by it. 64 fuses 165 of its 611 tiles, and measures 3.53 against
+4.02 apart; its sky is no longer grouped in half of its cells, and its battle
+animation has a row of blocks more. In the most tiles a layout gives it would
+fuse 68 and measure 1.63, and the animation would have one row of its three.
+At 4 bits nothing is fused, it measures 1.70 and looks worse: its clouds are
+in blocks.
 
 ![The original, before and now](images/the-letters-of-a-bare-message-go-on-black-over-a-panorama/64-original-before-now.png)
 
@@ -168,3 +172,42 @@ a screen tinted black.
 **Shades lost for nothing**: the layer above was arranged for the text on
 every map of a game with one bare message. Now only on the maps that can show
 one, followed page by page and map by map, since `MessageOptions` lasts.
+
+### 2026-12-24, Cardón: which messages are in a box, and what was run
+
+**In a box now**, by the build's log: A Blurred Line's 126, twice, 109, twice,
+95, four times, and 1, whose event nobody can reach; The Frozen World's 138;
+LISA: The First's 42; Sunset Over Imdahl's 60; The Longing Ribbon's 64 and 74;
+and The Way's 7, 12, 13, 16, 20, 23, 28, 29, 31, 33, 38, 44 and 46. In 126 and
+95 the whole of each line was black, with the sky gone from side to side.
+
+![A Blurred Line's 126, 109 and 95, each before and now](images/the-letters-of-a-bare-message-go-on-black-over-a-panorama/abl-boxes-126-109-95.png)
+
+On 109 the sky is black where the letters are, and they were fine: the box is
+only the rule, which does not look at the panorama's colours.
+
+**As one picture**, besides 64: The Longing Ribbon's 67 to 73, whose fire is
+under the words now. 97 was too, and is not: its messages are a common event's.
+
+**A choice never takes a box**, Hornero's: it carries the panorama beside its
+letters, as Ib's "Return to title?" does. No golden of the ports' boot changes.
+
+**Shades lost for nothing**: three of A Blurred Line's maps and two of The
+Frozen World's no longer merge colours of their layer above. The other maps
+that merge can find the window without its background, left so by a page
+before.
+
+Captures: `/shared/captures/2026-12-24-letters-over-a-panorama/`.
+
+### 2026-12-24, Cardón: coded
+
+Run on `cardon-bare-letters`, with `main` in: the test game, 2826; every port
+builds; the ports' boot, 655, with no golden changed; A Blurred Line's suite,
+660, and one red, map 64's arrival, which is this change and has its new
+golden, run again with its file; just test, lint and rust-test. The new tests
+were seen red with the tools before.
+
+Not looked at on the screen: Sunset Over Imdahl's 60, whose way in the harness
+does not reach, The Longing Ribbon's 64 and 74, and The Way's boxes but 29's,
+33's and 7's. No test asks for a map that loops, nor for a panorama that moves
+against the map without a page that swaps it.
