@@ -3,8 +3,8 @@ name: "The Longing Ribbon: the intro's title and credits, and other pictures, ar
 description: "On twenty-odd maps the sprite bank or its palettes have no room for the map's pictures: the intro loses the game's name and its credits over the road, map 12 the cliffs, map 96 the last boss"
 type: feature
 game: the-longing-ribbon
-status: queued
-status-changed: 2026-12-23T15:49:31-03:00
+status: doing
+status-changed: 2026-12-23T20:30:34-03:00
 created: 2026-12-18T00:23:41-03:00
 author: tijereta
 agents: [Tijereta]
