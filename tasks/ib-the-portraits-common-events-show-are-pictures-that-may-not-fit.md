@@ -76,18 +76,16 @@ so nothing says who speaks. It loses a part of the story and stops nobody.
 
 With `tijereta-turns` of the-advocate —a map's pictures that are never up
 together share their tiles, uploaded as each is shown—, the seven portraits
-ask for 228 tiles instead of 454 and three palettes, and go in on 74 of the
-146 maps. Of the seven where they can be shown, **only map 9**: 1, 4, 5, 6, 7
-and 8 still have no room. So Hurón's "on none of the seven" is now six, and
-what is asked above stands: his option 1 would give up one map's picture for a
-face, and 2 would keep it.
+ask for 276 tiles instead of 454, and go in on some seventy of the 146 maps. Of
+the seven where they can be shown, **only map 9**: 1, 4, 5, 6, 7 and 8 still
+have no room. So Hurón's "on none of the seven" is now six, and what is asked
+above stands: his option 1 would give up one map's picture for a face, and 2
+would keep it.
 
-On twelve maps it does change what is seen, though not what these common events
-say: 14, 46, 59, 70, 72, 75, 89, 95, 128, 130, 135 and 140, whose own portraits
-were the message's face for lack of room, show them as the original's pictures.
-The converter's log now says pictures on 31 maps and the face on 55, where it
-said 19 and 67.
+On six maps it does change what is seen, though not what these common events
+say: 70, 72, 89, 95, 128 and 135, whose own portraits were the message's face
+for lack of room, show them as the original's pictures.
 
-The other maps carry a copy of the common events that nothing starts there. They
-take four of the cartridge's free data banks, 20 to 16, and make the build
-from nothing some eight minutes longer on a loaded machine.
+The other maps carry a copy of the common events that nothing starts there.
+They take two of the cartridge's free data banks, 43 to 41, and make the build
+from nothing some minutes longer.

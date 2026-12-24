@@ -3,8 +3,8 @@ name: "The Longing Ribbon: the intro's title and credits, and other pictures, ar
 description: "On twenty-odd maps the sprite bank or its palettes have no room for the map's pictures: the intro loses the game's name and its credits over the road, map 12 the cliffs, map 96 the last boss"
 type: feature
 game: the-longing-ribbon
-status: doing
-status-changed: 2026-12-23T20:30:34-03:00
+status: coded
+status-changed: 2026-12-24T12:37:09-03:00
 created: 2026-12-18T00:23:41-03:00
 author: tijereta
 agents: [Tijereta]
@@ -185,20 +185,18 @@ Which ones map 1 goes without, the title and Gibmaker's card, is in the port's
 
 ### 2026-12-24, Tijereta: What the other ports get
 
-The thirteen games built with the branch and compared with today's builds. A
-Blurred Line, The Book of Three, Desert Nightmare, El Dorado, The Way and
-Zounds are the same byte for byte but for the build's id.
+The thirteen games built with the branch and compared with `main`'s builds.
 
 **Pictures that take turns**, besides this map's:
 
-* **Vampires Dawn, map 88**: its four sentences, where none was drawn. The fit
-  asks 195 tiles instead of 448.
-* **Ib, twelve maps**: 14, 46, 59, 70, 72, 75, 89, 95, 128, 130, 135 and 140,
-  whose portraits were the message's small face for lack of room and are now
-  the original's pictures. And map 9, one of the seven where a common event
-  shows some. On 61 more maps the common events' portraits fit too, and nothing
-  shows them there: that takes four of the cartridge's free data banks, 20 to
-  16, and minutes of the build from nothing.
+* **Vampires Dawn, map 88**: its four sentences, where none was drawn: 195
+  tiles instead of 448.
+* **Ib, six maps**: 70, 72, 89, 95, 128 and 135, whose portraits were the
+  message's small face for lack of room and are now the original's pictures.
+  And map 9, one of the seven where a common event shows some. On some sixty
+  more the common events' portraits fit too, and nothing shows them there: that
+  takes two of the cartridge's free data banks, 43 to 41, and minutes of the
+  build from nothing.
 
 **Pictures shown after a jump**, drawn now on the map they are shown on:
 
@@ -211,8 +209,17 @@ Zounds are the same byte for byte but for the build's id.
 The Frozen World and Sunset Over Imdahl change with nothing more nor less
 drawn.
 
+Before `main`'s changes of the night were merged, A Blurred Line, The Book of
+Three, Desert Nightmare, El Dorado, The Way and Zounds were the same byte for
+byte but for the build's id.
+
 #### What was found on the way
 
+* A 32x32 object wraps within its name table of 256 tiles, and a picture that
+  starts at any row can fall over the end of one: a portrait of Ib's showed
+  somebody else's tiles in its lower half, which a golden of the ports caught.
+  Each is now placed for wherever the bank leaves the pictures, and the
+  emission refuses one that would wrap.
 * A called body is walked once for each picture that is up, not once for each
   state: Vampires Dawn's menus took more than half an hour of the build. And a
   map whose calls go round —its menus' do— is given up on at once.
