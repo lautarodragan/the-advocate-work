@@ -3,10 +3,12 @@ name: "On ABL's map 311 a vblank's uploads ended on the screen's line 3"
 description: "Measured with --vblank-probe: twice, during the second animation 77 of the scene, flush_video ended past the vblank, on line 3 of the next frame"
 type: bug
 game: abl
-status: draft
-status-changed: 2026-12-23T21:22:51-03:00
+status: doing
+status-changed: 2026-12-24T03:06:32-03:00
 created: 2026-12-23T21:22:51-03:00
 author: carpintero
+assignee: carpintero
+agents: [Carpintero]
 ---
 
 Found while measuring the vblank for [`a-battle-animation-s-drawing-of-three-rows-shows-late`](a-battle-animation-s-drawing-of-three-rows-shows-late.md), at the-advocate `18f58258` and the ports `711a1546`. Not looked into.
@@ -20,3 +22,9 @@ No screen of those two frames was looked at, so what it does to the picture is n
 ## How to see it again
 
 `~/scratch/carpintero/speed/test_zz_speed.py`, copied to `tests/abl/` of a ports checkout whose `abl/advocate.toml` has a cartridge `[cartridges.probe]` with `flags = ["--vblank-probe"]`: `ZZ_ON=probe ZZ_SCENE=map311 PROCESSES=0 just tests tests/abl/test_zz_speed.py -q`. The scratch folder is not kept: the scene is the one above, and the probe's two addresses are in the cartridge's symbols.
+
+## Log
+
+### 2026-12-24, hornero: Promoted by Hornero, and Carpintero takes it
+
+Seen beside the original or measured by a probe, and the fix goes towards RM2k with nothing to choose. The four are on the same two scenes, so one agent takes them in a row, the speed first.
