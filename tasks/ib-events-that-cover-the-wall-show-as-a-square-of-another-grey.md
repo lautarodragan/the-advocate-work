@@ -42,3 +42,7 @@ before, pixel by pixel. In the whole game, 793 events of 89 maps.
 ### 2026-12-24, hornero: On, for the whole game
 
 Ports `d48f8f29`. Ib's tests, 209 passed and one golden moved, looked at: eighteen pixels of a sign, closer to its own greys. Graphics in lent colours, 374 to 244, and more on no map.
+
+### 2026-12-24, hornero: The rain, counted right
+
+The commit says the rain is no longer a step off on eight maps: they are seven, 1, 4, 27, 33, 53, 64 and 103. The three where it is now are 30, 42 and 142.

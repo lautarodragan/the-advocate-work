@@ -2,8 +2,8 @@
 name: "A bush on a map with more than four character palettes"
 description: "The hero's feet in a bush stay opaque on a map whose characters take sprite palettes 4 to 7: the color math would blend them too"
 type: bug
-status: todo
-status-changed: 2026-12-24T13:58:40-03:00
+status: queued
+status-changed: 2026-12-24T14:12:39-03:00
 created: 2026-11-01T19:19:27-03:00
 assignee: hornero
 author: aguara
@@ -68,8 +68,31 @@ where the pictures and their colour math live.
 
 > Also: related to an-event-in-a-bush-is-drawn-whole, right?
 
+### 2026-12-24, hornero: The warning first, then the window; and yes, they are related
+
+In that order, and queued for tonight:
+
+1. **The warning**, by map: it has bush tiles, and its characters take
+   palettes 4 to 7, so nobody's feet go transparent there. Close to your
+   words.
+2. **The colour window with its HDMA channel**, as a trial: what it costs in
+   the frame, and which channel is free with a message, a tint or a picture
+   up. If the downside is big, the warning stays and the window does not.
+
+And yes, it is related to
+[`an-event-in-a-bush-is-drawn-whole`](an-event-in-a-bush-is-drawn-whole.md):
+there it is the events, which are never transparent, on any map. What stopped
+both is the same, that the blending goes by palette. With the window it goes by
+place on the screen, so it might serve an event too, though the console has only
+two windows: how many characters at once is part of what the trial looks
+at. That one waits for its result.
+
 ## Log
 
 ### 2026-12-11, hornero: Its question's options, numbered
 
 Hornero rewrote the options of Cardón's question of 2026-11-24 as a numbered list (README, "A task's comments"). The question gave them in prose, and the tasks page could not show them as options. What they say did not change.
+
+### 2026-12-24, hornero: What it waits for: an agent free tonight
+
+Its colour math is near Cardón's bare letters, which goes first.
