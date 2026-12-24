@@ -123,7 +123,7 @@ seen and heard on the cartridge built with its tracks, in snes9x:
   99 of the 102 lines that size leaves;
 * the sound the core gives, against the file's own decoded by `ffmpeg`: correlation 0.95, two frames
   after the frame the command starts in, which is when the first picture is on the screen;
-* four frames of it looked at: whole, in the middle, the captions sharp.
+* four frames of it looked at: whole, in the middle, its text sharp.
 
 The movie is 80.8 MB of the `.msu` and its sound is track 1001: the tracks of the movies are numbered
 from 1000 by their place among every movie the game and the RTP have, and the RTP has one.
