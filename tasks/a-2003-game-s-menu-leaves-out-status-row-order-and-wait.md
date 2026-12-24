@@ -70,3 +70,23 @@ Taken so, and queued for tonight:
 ### 2026-12-24, hornero: What it waits for: an agent free tonight
 
 It touches the pause menu, which no branch at work does.
+
+### 2026-12-24, Mulita: What RPG_RT draws, and how it goes on 256x224
+
+Zounds run under Wine with its own `RPG_RT.exe` —a copy of the clone, with
+`HKLM` and `HKCU\Software\Enterbrain\RPG2003` pointing at the RTP—, and once
+more with Order put in its `menu_commands`: the captures are in
+`/shared/captures/2026-12-24-status-and-order/original/`. They match
+easyrpg's `scene_status` and `scene_order` but for one word: RPG_RT writes
+**Condition** where easyrpg writes State. Name, Class, Title, Condition,
+Confirm and Redo are in the program, in English; the project can give others
+in `[menu.words]`.
+
+The layout: three windows. The equipment keeps its width across the bottom;
+the points, the experience and the parameters are seven lines on the right;
+the face, the names and beside the face the level and the gold, on the left.
+All that RPG_RT shows is there but the battle row.
+
+A 2000 game asks with `[menu] status`, the name of the command. `[menu]
+order` does the same for Order: it is the same mechanism, off in every game,
+and what lets the test game, a 2000 one, run that screen in a ROM.
