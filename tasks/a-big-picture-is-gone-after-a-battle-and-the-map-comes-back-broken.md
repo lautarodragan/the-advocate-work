@@ -2,11 +2,12 @@
 name: "A big picture is gone after a battle, and the map comes back broken"
 description: "With a picture of the whole screen up, a battle or the slot screen comes back to the map and not to the picture, scrolled as the picture was and without its characters, until another big picture is shown or that one erased; in RM2k the picture is still there"
 type: bug
-status: todo
-status-changed: 2026-12-22T05:50:46-03:00
+status: coded
+status-changed: 2026-12-24T02:41:26-03:00
 created: 2026-12-22T01:32:24-03:00
 author: mulita
 agents: [Mulita]
+assignee: mulita
 links:
   found-in: [a-big-picture-that-replaces-another-blinks]
 ---
@@ -38,3 +39,11 @@ same state with the slot screen.
 ### 2026-12-22, hornero: promoted by Hornero
 
 Reproduced on both cores, RM2k keeps the picture, and the fix is written here. Low priority: no game is known to do it.
+
+### 2026-12-23, Mulita: the picture goes up again over the map
+
+`3a25e24f` in the-advocate, on `mulita-cards`. `back_to_map`, which everything that comes back to the map goes through, ends in `big_again`: with a big picture up it loads it again over the map, with its tone, its scroll and what is left of its ramp.
+
+The case `big-picture-through-a-battle`: a toned chart, a battle, the slot screen, and after each the screen is the one from before, to the pixel, on both cores. Seen red with main's tools.
+
+**What it does not bring back**, said in the book: the size a zoom had left a picture with a texture at —it comes back at the one it was shown at—, and the pieces over a common event's backdrop. Neither has a test, nor a shop, which goes through the same place.
