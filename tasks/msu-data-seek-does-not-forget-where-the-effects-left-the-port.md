@@ -66,3 +66,19 @@ two merge.
 `test_msu_effects.py` pokes `MSU_SE_NEXT`, saves at the camp with the `.msu`, and looks at it
 again. **Still not seen in a game**: a package change sets it anyway, so it
 takes an effect uploaded between a save and the next seek, which I found no way to play.
+
+### 2026-12-24, Calandria: looked at again with the kept effects and the uncompressed rows
+
+Who seeks in the `.msu`, one by one, on the merge:
+
+* **`msu_data_seek`**: the backdrops, the save's flush, the signature, the effects, the
+  versions and the movies. It says it for all of them now.
+* **`msu_spill_seek`**: `lz2_msu`, `msu_dma0` and `msu_sample_l` say it before calling it.
+  `msu_required` does not, at boot, before any package: `se_msu_prepare` does then.
+* **The rows of a battle animation that travel uncompressed** never touch the port: they are
+  no `msu_block`, so they are in the cartridge in every game.
+* **The debug screen** says it.
+* **The effects kept between maps** open no way of their own: they are in ARAM already. But an
+  effect that was half uploaded goes on now from where it was, `half` in `audio_package.s`,
+  by `se_msu_chunk`, which asks `MSU_SE_NEXT`: another reader in between is the case this
+  closes.
