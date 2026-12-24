@@ -2,12 +2,12 @@
 name: "A bush on a map with more than four character palettes"
 description: "The hero's feet in a bush stay opaque on a map whose characters take sprite palettes 4 to 7: the color math would blend them too"
 type: bug
-status: queued
-status-changed: 2026-12-24T14:12:39-03:00
+status: doing
+status-changed: 2026-12-24T20:22:14-03:00
 created: 2026-11-01T19:19:27-03:00
-assignee: hornero
+assignee: huron
 author: aguara
-agents: [Aguará, cardon]
+agents: [Aguará, cardon, Hurón]
 links:
   found-in: [terrains-encounter-rates-and-bushes]
   relates: [an-event-in-a-bush-is-drawn-whole]
