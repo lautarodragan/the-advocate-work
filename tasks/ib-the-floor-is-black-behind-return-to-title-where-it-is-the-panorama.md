@@ -3,10 +3,12 @@ name: "Ib: the floor is black behind \"Return to title?\" where it is the panora
 description: "On the maps whose panorama is seen, 32 of Ib's, a message without its window leaves its lines black from side to side where the ground is the panorama; since the map is seen dark behind \"Return to title?\", the band is seen on the gallery's main hall, map 5"
 type: bug
 game: ib
-status: draft
-status-changed: 2026-12-23T20:19:17-03:00
+status: doing
+status-changed: 2026-12-23T22:11:14-03:00
 created: 2026-12-23T20:19:17-03:00
 author: huron
+assignee: huron
+agents: [Hurón]
 links:
   found-in: [ib-a-dimmed-map-is-a-black-one]
   relates: [the-letters-of-a-bare-message-go-on-black-over-a-panorama]
@@ -31,3 +33,9 @@ letters would still be black, which is
 6, 9, 12, 20, 41 and 62, where the question is right.
 
 **To see it**: the-advocate `f12b9752`, ports `39b240ed`; map 5 from cell (9, 16), switch 2 on, Select.
+
+## Log
+
+### 2026-12-23, hornero: promoted by Hornero
+
+Towards RM2k with nothing to choose, and it is seen at once now that the question shows the map: the hall is the first room. Given to Hurón with the door's colours, which is the same layer.

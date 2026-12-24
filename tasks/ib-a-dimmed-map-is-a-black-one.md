@@ -58,7 +58,6 @@ and scales the palettes, through the tint's tables: `runtime/screen_dim.s`. What
 | A veil | half, with the map flattened | those whose panorama is seen |
 
 ![Before, now and the original](images/ib-a-dimmed-map-is-a-black-one/question-now.png)
-![Map 74's fade, the console over the original](images/ib-a-dimmed-map-is-a-black-one/map-74-fade.png)
 
 No map of Ib is left out: common events 11, 15 and 26 over any of them, and maps 48, 74 and 121's opaque `black`.
 
