@@ -3,8 +3,8 @@ name: "A big battle animation plays at half speed on ABL's maps 215 and 311"
 description: "With every drawing on time by the animation's clock, the clock itself runs slow: the game's loop takes two console frames on the turns that build a row"
 type: bug
 game: abl
-status: doing
-status-changed: 2026-12-24T03:06:32-03:00
+status: coded
+status-changed: 2026-12-24T11:43:45-03:00
 created: 2026-12-23T22:50:04-03:00
 author: carpintero
 assignee: carpintero
@@ -77,3 +77,9 @@ Beside the original and the build before: `/shared/captures/2026-12-24-abl-big-a
 The first try sent only the tiles that draw, and the 32x32 objects showed what the row before had left in their blank ones; seen on the screen, and a unit test holds it now.
 
 93 on map 212 has the same illness, 57 console frames against 44: draft [`more-of-abl-s-battle-animations-could-travel-uncompressed`](more-of-abl-s-battle-animations-could-travel-uncompressed.md).
+
+### 2026-12-24, Carpintero: What was run
+
+the-advocate `9f3727ae` and the ports `457c4d65`, over `hornero-night3` at `78fb867a`, `1911f9c2` in the ports: `just test`; the test game whole, on both cores, 2784 passed; every crate's tests; A Blurred Line's suite, 659 passed; every port built, and `just boot`, 651 passed. `just lint` was red there for a branch that looks at what a `pla` pulled on purpose; the line says so since `8716e96e`, with the lint green and A Blurred Line's ROM byte for byte the same.
+
+**Not covered by a test**: how long an animation lasts on A Blurred Line's maps. Nothing in a suite counts it, and the turns of 311 are within a few lines of a whole frame.

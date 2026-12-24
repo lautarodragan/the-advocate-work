@@ -3,8 +3,8 @@ name: "The screen stays red under a big battle animation where RM2k flashes it b
 description: "ABL's maps 215 and 311: through the first frames of animations 81 and 82 the ROM's screen is solid red, and RPG_RT shows short orange flashes with the fire already drawn"
 type: bug
 game: abl
-status: doing
-status-changed: 2026-12-24T03:06:31-03:00
+status: coded
+status-changed: 2026-12-24T11:43:45-03:00
 created: 2026-12-23T21:22:51-03:00
 author: carpintero
 assignee: carpintero

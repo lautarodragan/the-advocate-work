@@ -3,8 +3,8 @@ name: "On ABL's map 311 a vblank's uploads ended on the screen's line 3"
 description: "Measured with --vblank-probe: twice, during the second animation 77 of the scene, flush_video ended past the vblank, on line 3 of the next frame"
 type: bug
 game: abl
-status: doing
-status-changed: 2026-12-24T03:06:32-03:00
+status: coded
+status-changed: 2026-12-24T11:43:45-03:00
 created: 2026-12-23T21:22:51-03:00
 author: carpintero
 assignee: carpintero
@@ -39,3 +39,7 @@ The two frames, with the message's state logged beside the line:
 the-advocate `0d9f5064`: the row waits also while `msg_state` is 2. The case is `animation-typed`, in the test game, seen red without it.
 
 Read again with `--vblank-probe` on maps 311 and 215 before that last change, with the other three in: no vblank ends past line 260, and the row of tick 23 ended on 258. On 215 the vblanks of 81 end on 254 to 258: in the vblank, and past the 253 the runtime leaves as margin, as before.
+
+### 2026-12-24, Carpintero: The probe again, with everything in
+
+the-advocate `8716e96e`: tick 23 of the second 77 ends on line 249, where it was the third line of the picture, and tick 5 on 260. No vblank of the two scenes goes past 260.

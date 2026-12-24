@@ -3,8 +3,8 @@ name: "A global battle animation of screen scope is cut at the screen's edge"
 description: "ABL's 82 on map 311: its bursts are cut along a straight vertical edge, where a screen-scope drawing is cropped to one screen"
 type: bug
 game: abl
-status: doing
-status-changed: 2026-12-24T03:06:31-03:00
+status: coded
+status-changed: 2026-12-24T11:43:45-03:00
 created: 2026-12-23T21:22:20-03:00
 author: carpintero
 assignee: carpintero
