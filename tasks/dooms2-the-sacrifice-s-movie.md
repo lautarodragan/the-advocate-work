@@ -50,3 +50,12 @@ taro, 2026-12-22, correcting how the draft described it:
 > No es sexual — solo aparece la virgen desnuda sobre una especie de altar, y la "sacrifican" - le clavan un cuchillo, y ni se ve. Es bastante clase B.
 
 Skipped for now all the same. If the MSU-1 player works, the port can ask for it.
+
+## Log
+
+### 2026-12-24, Aguará: The tools play a movie now
+
+Since `playmovie-plays-the-movie-from-the-msu` a project with `[movie]` —a size and the fields a
+picture lasts— has its `PlayMovie`s played from the `.msu`, with the sound as an MSU-1 track. Dooms 2
+has none, so its movie is still skipped: what is left to decide here is whether it wants it, and at
+which size.
