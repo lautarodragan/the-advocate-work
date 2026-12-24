@@ -2,12 +2,12 @@
 name: "The letters of a bare message go on black over a panorama"
 description: "On a map whose panorama is BG2 —mode 3—, a message without its background shows the panorama beside its letters but not under them: each letter's cell is black where the map has no ground. A Blurred Line's farewell to Lashe City, map 64, and the beach, 205"
 type: feature
-status: draft
-status-changed: 2026-12-23T01:09:25-03:00
+status: doing
+status-changed: 2026-12-24T01:37:44-03:00
 created: 2026-12-23T01:09:25-03:00
 author: calandria
-assignee: taro
-agents: [Calandria]
+assignee: cardon
+agents: [Calandria, Cardón]
 game: abl
 links:
   found-in: [a-panorama-is-black-behind-a-message-without-its-background]
@@ -55,6 +55,62 @@ What to do with the cells under the letters:
 
 I recommend the first: it is three scenes, and the second pays with the sky
 of the whole map.
+
+### 2026-12-24, taro: a comment
+
+> Showing them as they are is not good enough. If there's no way out, it's better to show it as a normal text box (fully opaque), and log a warning instead. We should at least be able to statically detect these cases and log them.
+>
+> But, looking at ABL's map 64, why can't we flatten everything down to bg1 (both rpg maker background layers and the panorama), keeping the events in the object layer and only the text in bg2?
+>
+> In the case of map 205, the beach scene, I suspect the panorama never really shows at all. `Map 0236 "Kersh On The Overlook", event 0002 "EV0002" at (0, 0), page 1, line 65: Teleport: 0205:Beach Scene (10,14)` takes you to the beach scene at position (10, 4). I'm not sure but I think the top 6 rows (grass and the panorama) are never actually seen. Hard to detect statically, but if you can confirm this with the original, we can just edit the data and remove the panorama from that map. (If this is so, we also don't need the grass tiles, and there's a weird event with a graphic of fire, EV0001, which we also do not need, and doesn't make a ton of sense anyway — probably leftover stuff).
+>
+> In TFW's map 128, "Second Lag" of the "Temple of the Sky", can the panorama be seen at all? In the editor, it looks like it's always covered, 100%, and I don't see the events changing the chipset.
+>
+> Map 13, Breach Cave 2's panorama is just a black image. I think we could just turn it off and nothing would really change. It look like it's there just to render the transparent tiles black instead of magenta. Or did you mean ABL's 13? The Hover-Tram scene? If it's the "TALAN received BUSINESS CARD" message you're talking about, that one shows perfectly fine, because the panorama isn't showing on those rows. See bug-reports-etc/abl/hover-tram-txt/.
+>
+> ABL's maps 241 and 303 seem to be the same map, copy-pasted, to be used in different scenes. Map 241 doesn't seem to have any transparent ShowMessage. except `Map 0241 "Tram to Prima", event 0001 "EV0001" at (0, 0), page 1, line 46: Message Options: Transp, Center, Fixed, Halt Processes`, which is followed by a `Map 0241 "Tram to Prima", event 0001 "EV0001" at (0, 0), page 1, line 47: Tint Screen: (R0,G0,B0,S100), 1.0s (Wait)` that makes the screen completely black. Same goes for `Map 0303 "Tram to Prima", event 0001 "EV0001" at (0, 0), page 1, line 4: Tint Screen: (R0,G0,B0,S100), 0.0s`. I just looked at those two maps in the original under wine, and no "transparent" message is seen at all, because both show over complete black. I guess these two cases are just false positives, and that's OK, although we might be losing colors needlessly in them. Should be fairly mechanical to statically detect these cases (at least the trivial ones, ignoring parallel events etc).
+>
+> I haven't seen Ib's one.
+
+### 2026-12-24, hornero: taken, with your order of preference
+
+Cardón takes it, in the order you give:
+
+* **Map 64 flattened into BG1**: from its data, the map is one screen, 20x15,
+  and its panorama neither scrolls nor loops, so the panorama and the map can
+  be one picture. What it costs in tiles and colours is measured first.
+* **Map 205**: whether its first rows are ever seen is confirmed with the
+  original. If they are not, the panorama, the grass and EV0001 leave the
+  port's `data/`.
+* **The Frozen World's 128 or 138**: the task named 138; both are looked at.
+* **Map 13** is A Blurred Line's Hover-Tram, and by your captures its message
+  is fine. **241 and 303**: false positives, as you say. The three have to
+  come out of the count, 241 and 303 because the screen is black.
+* **Where there is no way out**: an opaque box, and a warning in the build.
+
+### 2026-12-24, taro: a comment
+
+> > The Frozen World's 128 or 138: the task named 138; both are looked at.
+>
+> 138 is `Second Leg`, so I guess my 128 was a typo but I actually looked at the right map in RM. 128 is `Desolation Plains 8e`, which doesn't have a panorama, so it was my mistake.
+
+### 2026-12-24, hornero: 138, then, and what Cardón has found so far
+
+Thanks: 138, "Second Leg". From Cardón's notes, on a branch not merged yet:
+
+* **138's sky is seen** in the original, over half of the map. What looks
+  covered in the editor are the ChipSet's transparent tiles. The map scrolls
+  and the sky does not, so they cannot be one picture, and its message gets
+  an opaque box and a warning.
+* **Map 64 goes as one picture, as you proposed**, and its sky keeps more
+  colours than it does today.
+* **Map 205's first rows are seen**: near the start of the scene the camera
+  pans up over the grass, the sky and the fire, for four boxes. So its data
+  stays as it is.
+* **241 and 303 are over black**, as you said, and so are 268 and 301.
+
+It was cut by the usage limit with the code written and its tests half way.
+It goes on after the bugs you reported today.
 
 ## Log
 

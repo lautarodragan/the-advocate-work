@@ -2,13 +2,13 @@
 name: "The event's touch waits for the hero's step to end"
 description: "In RM2k an event of trigger 2 on another layer, standing, fires as soon as the hero shares its cell, which is when his step starts; the ROM looks only once the step ends, and an event that walks off meanwhile does not fire: LISA's spiders are easier to cross"
 type: bug
-status: coded
-status-changed: 2026-12-24T00:09:24-03:00
+status: testing
+status-changed: 2026-12-24T10:56:04-03:00
 created: 2026-12-23T01:14:20-03:00
 author: chaja
 agents: [Chajá, Calandria]
 game: lisa-the-first
-assignee: calandria
+assignee: taro
 links:
   found-in: [frozen-world-and-lisa-played-against-the-original]
 ---
@@ -124,3 +124,7 @@ keep walking under a page that fires on every frame. Neither those three nor
 the look in the black of a teleport were asked of RPG_RT: they are easyrpg's.
 
 How RPG_RT was asked is kept in `~/wine/frame-log/`.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.
