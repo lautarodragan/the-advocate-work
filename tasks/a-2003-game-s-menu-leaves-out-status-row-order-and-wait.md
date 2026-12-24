@@ -2,13 +2,13 @@
 name: "A 2003 game's menu leaves out Status, Row, Order and Wait"
 description: "RPG Maker 2003's System.menu_commands can ask for Status, Row, Order and Wait; the console's menu follows the list since 2026-12-15 but has none of the four, so it leaves them out: Zounds asks for Status and Wait"
 type: feature
-status: draft
-status-changed: 2026-12-15T19:07:52-03:00
+status: todo
+status-changed: 2026-12-24T13:51:36-03:00
 created: 2026-12-15T19:07:52-03:00
 author: mulita
 agents: [Mulita]
 game: [zounds]
-assignee: taro
+assignee: hornero
 links:
   found-in: [a-2003-game-s-main-menu-shows-rm2000-s-commands]
 ---
@@ -46,5 +46,11 @@ A 2003 game's menu now follows its list, but four of its commands have nothing b
 3. **Leave them out**: the menu shows only what it can do, and the book records it as a divergence.
 
 I recommend 3 for now. No port is blocked by this: Zounds plays without them, and a status screen belongs with the other 2003 battle features.
+
+### 2026-12-24, taro: a comment
+
+> Let's do (2), and create a wishlist task for Row and Wait.
+>
+> Let's also make `status` optional for rm2k games, as a .toml entry... I think that screen could add value in rm2k games, too. We just need to hide the `class` and whatever else doesn't exist in RM2k.
 
 ## Log
