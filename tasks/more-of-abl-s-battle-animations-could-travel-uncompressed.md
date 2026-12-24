@@ -34,3 +34,9 @@ Which of A Blurred Line's other battle animations are worth the ROM of playing a
 3. **None**: the ROM is kept for something else.
 
 Recommended: 1.
+
+## Log
+
+### 2026-12-24, Carpintero: One half bank less
+
+141, the race's crash, travels uncompressed since 2026-12-24, so there are 6 free half banks and not 7: [`abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire`](abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire.md).
