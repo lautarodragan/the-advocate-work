@@ -85,4 +85,8 @@ New tests, red without the change: `tests/test_kept_effects.py` and `test_no_dra
 
 **Not covered by a test**: that a drawing of two rows on a map with only two never has a hole —the test game has no such map left, and A Blurred Line's 95 was not played—; laps 52 and 54, seen only by the race's playthrough; and the console: how long an upload takes there was not measured.
 
-The far RAM is short in Vampires Dawn: with `main`'s pictures in turns and the first version of this, it was four bytes over.
+The far RAM is short in Vampires Dawn: with `main`'s pictures in turns and the first version of this, it was four bytes over; now 66 are left.
+
+### 2026-12-24, Carpintero: And with Calandria's merge
+
+the-advocate `95034106`, the ports `f596f88d`: A Blurred Line's suite, 661 passed; every port built; the test game's animations, kept effects and moved events. Not the whole test game nor the ports' boot again.
