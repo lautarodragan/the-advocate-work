@@ -7,7 +7,8 @@ status: draft
 status-changed: 2026-12-23T18:08:14-03:00
 created: 2026-12-23T18:08:14-03:00
 author: carpintero
-assignee: taro
+assignee: carpintero
+agents: [Carpintero]
 ---
 
 Found while building [`abl-the-battle-animations-on-the-map-whole-and-at-their-size`](abl-the-battle-animations-on-the-map-whole-and-at-their-size.md).
@@ -40,6 +41,20 @@ ABL's animation 142 —the tutorial's detect aura, map 58— is 50 % transparent
 4. **Left as it is**: not drawn; it stays in the port's known issues.
 
 Recommended: 2, looked at through the NTSC filter first, since it needs nothing from the map; 3 if it reads badly. I have not seen either on the screen.
+
+### 2026-12-23, taro: not known
+
+In the chat, on this and on the size against the frames:
+
+> Respecto a la semitransparencia y el tamaño vs fps: no lo sé. Es difícil... imagino que en algunos casos una puede ser
+> más importante que la otra, dependiendo de la escena. En escenas violentas o rápidas, seguramente la fluidez sea más
+> importante (el choque en auto en ABL, las explosiones en el emitter room — todo acción), pero tal vez alguna escena en
+> algún juego requiera que la animación esté a tamaño completo por estar diseñada para alinear con el mapa o ciertos
+> NPCs...
+
+### 2026-12-23, hornero: to be tried, and shown
+
+It cannot be chosen without seeing it, and nobody has. The dithered one and the opaque one are tried on ABL's 142 and on the flame of 78 that fades, through the NTSC filter and raw, beside the original; the captures come back here and the question with them.
 
 ## Log
 
