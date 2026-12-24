@@ -2,11 +2,11 @@
 name: "PlayMovie plays the movie from the .msu"
 description: "The video player tried on the FX Pak goes in the tools: a converter stage that decodes a game's movie with ffmpeg into the .msu and a track, and a screen of the runtime that plays it. Without the MSU-1 a movie stays as it is today"
 type: feature
-status: coded
-status-changed: 2026-12-24T02:26:21-03:00
+status: testing
+status-changed: 2026-12-24T10:56:04-03:00
 created: 2026-12-22T11:39:25-03:00
 author: hornero
-assignee: aguara
+assignee: taro
 agents: [Aguará]
 links:
   found-in: [an-msu-1-video-player-tried-on-ib-s-storybook]
@@ -162,3 +162,7 @@ Captures of the test game's clip playing, for the look: `/shared/captures/2026-1
 A gradient of every hue shows steps at 255 colours a picture; Ib's movie, a drawing, does not.
 
 To install after the merge: `just install advocate`.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.

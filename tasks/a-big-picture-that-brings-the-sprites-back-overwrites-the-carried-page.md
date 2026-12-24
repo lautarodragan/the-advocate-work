@@ -2,12 +2,12 @@
 name: "A big picture that brings the sprites back overwrites a page carried from another map"
 description: "Read in the code, not reproduced: big_reload_sprites decompresses the map's sprites over CODE_CARRY, where the bytecode of a page that goes on from another map is, and does not put it back"
 type: bug
-status: coded
-status-changed: 2026-12-24T02:41:26-03:00
+status: testing
+status-changed: 2026-12-24T10:56:04-03:00
 created: 2026-12-22T01:32:24-03:00
 author: mulita
 agents: [Mulita]
-assignee: mulita
+assignee: taro
 links:
   found-in: [a-big-picture-that-replaces-another-blinks]
 ---
@@ -39,3 +39,7 @@ Not reproduced, but the case that does it is written, and so is the one line tha
 ### 2026-12-23, Mulita: reproduced, and mended with the line
 
 It happens: the case `big-pictures-after-a-jump` jumps from the meadow to the throng, whose sprite bank is 508 tiles, shows the parchment and then the chart in its place, and with main's tools the page never reaches its last command, on both cores. `563d0fb7` in the-advocate, on `mulita-cards`: `code_carry_after` at the end of `big_reload_sprites`, and it does.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.

@@ -3,12 +3,12 @@ name: "Desert Nightmare: a credits card lingers when the next one goes in sprite
 description: "Map 185 shows its cards one after another under number 2; the third is a small picture, and the second, a big one, is not taken down by it: its tail creeps on for some seconds"
 type: bug
 game: desert-nightmare
-status: coded
-status-changed: 2026-12-24T02:41:26-03:00
+status: testing
+status-changed: 2026-12-24T10:56:04-03:00
 created: 2026-12-23T15:44:58-03:00
 author: tijereta
 agents: [Tijereta, Mulita]
-assignee: mulita
+assignee: taro
 links:
   found-in: [the-longing-ribbon-the-end-has-no-credits]
 ---
@@ -76,3 +76,7 @@ The meadow had no room for the cases of both branches: mine went from six to thr
 **Run on the merged tools**: the ports' boot, 646; A Blurred Line's suite, 659 passed and 2 skipped; the whole test game, 2,715 passed and 4 red, the two of the meadow's room and two of a digit I had added to the shuttle; both mended in the test game alone, and the tests of the maps touched again, 906 passed. Not the whole suite again.
 
 **To install when merging**: `advocate`.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.
