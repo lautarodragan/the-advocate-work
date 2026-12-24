@@ -10,6 +10,7 @@ author: aguara
 agents: [Aguará, cardon]
 links:
   found-in: [terrains-encounter-rates-and-bushes]
+  relates: [an-event-in-a-bush-is-drawn-whole]
 ---
 
 Found by Aguará on 2026-11-01, doing

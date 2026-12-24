@@ -10,6 +10,7 @@ author: aguara
 agents: [Aguará, cardon]
 links:
   found-in: [terrains-encounter-rates-and-bushes]
+  relates: [a-bush-on-a-map-with-more-than-four-character-palettes]
 ---
 
 Found by Aguará on 2026-11-01, doing
