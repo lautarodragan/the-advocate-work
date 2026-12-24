@@ -12,9 +12,9 @@ agents: [Hornero]
 
 taro, 2026-12-24, in chat:
 
-> La fila de estado la podríamos mantener como está, porque la uso bastante, y que solo haga falta un click está bueno.
+> La filta de estado la podríamos mantener como está, porque la uso bastante, y que solo haga falta un click está bueno.
 >
-> Las demás, creo que podríamos comprimirlas en una sola fila, donde cada filtro tiene su dropdown o similar.
+> Las demás, creo que podríamos comprimirlas en usa sola fila, donde cada filtro tiene su dropdown o similar.
 >
 > conceptualmente, puedo imaginarme a los botones de filtros como pestañas de un panel de pestañas, que está colapsado normalmente, y se abre cuando hacés click en cualquiera de las pestañas.
 
