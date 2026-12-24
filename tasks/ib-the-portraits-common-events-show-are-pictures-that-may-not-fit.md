@@ -71,3 +71,21 @@ nothing where Mary's portrait goes. The first of her lines is `.....?`, and the 
 so nothing says who speaks. It loses a part of the story and stops nobody.
 
 ![Common event 27 on map 5: the console and the original](images/ib-the-portraits-common-events-show-are-pictures-that-may-not-fit/mary-line-1.png)
+
+### 2026-12-23, Tijereta: Pictures taking turns draw them on map 9, and on none of the other six
+
+With `tijereta-turns` of the-advocate —a map's pictures that are never up
+together share their tiles, uploaded as each is shown—, the seven portraits
+ask for 276 tiles instead of 454, and go in on some seventy of the 146 maps. Of
+the seven where they can be shown, **only map 9**: 1, 4, 5, 6, 7 and 8 still
+have no room. So Hurón's "on none of the seven" is now six, and what is asked
+above stands: his option 1 would give up one map's picture for a face, and 2
+would keep it.
+
+On six maps it does change what is seen, though not what these common events
+say: 70, 72, 89, 95, 128 and 135, whose own portraits were the message's face
+for lack of room, show them as the original's pictures.
+
+The other maps carry a copy of the common events that nothing starts there.
+They take two of the cartridge's free data banks, 43 to 41, and make the build
+from nothing some minutes longer.

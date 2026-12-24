@@ -2,13 +2,13 @@
 name: "Ib: on 42 maps a character is drawn in five colours to make room for the timer"
 description: "Where the palettes are full, the timer's digits take eleven entries of one character's palette, and it is drawn in the three to six colours left: people, pictures on the walls, Garry; on The Longing Ribbon, 27 maps. The timer could be the one that is lent colours"
 type: bug
-status: coded
-status-changed: 2026-12-24T00:09:36-03:00
+status: testing
+status-changed: 2026-12-24T10:56:04-03:00
 created: 2026-12-23T08:34:29-03:00
 author: chaja
 agents: [Chajá]
 game: ib
-assignee: chaja
+assignee: taro
 links:
   found-in: [frozen-world-plates-in-the-battle-are-drawn-with-other-colours]
   found: [ib-the-timer-keeps-colours-on-maps-it-cannot-run-on]
@@ -134,3 +134,7 @@ To install when merging: `advocate`.
 
 Not covered by a test: no golden of The Longing Ribbon has the timer on screen, and its captures here have it put on
 by hand; that the trade of slots for blows on its map 33 looks right in play was not looked at.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.

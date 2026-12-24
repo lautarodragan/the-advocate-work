@@ -3,7 +3,7 @@ name: "The battle's item list opens at the top, and not where it was left"
 description: "In RPG_RT the cursor of the battle's item list stays where the last one left it, for the next actor and the next turn; the console's goes back to the first item each time"
 type: bug
 status: doing
-status-changed: 2026-12-24T00:52:41-03:00
+status-changed: 2026-12-24T20:03:48-03:00
 created: 2026-12-19T16:18:24-03:00
 author: cardon
 agents: [Cardón, Calandria]

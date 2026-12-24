@@ -3,12 +3,12 @@ name: "Unterwegs in Düsterburg: fifteen maps do not fit VRAM"
 description: "Fifteen maps, two beside where the player first walks and one of the intro, stop the build for VRAM: nine have no room for the message window, four no layout for their panorama in mode 1, two no layout at all; the sprites' tiles are what overflows"
 type: feature
 game: unterwegs-in-dusterburg
-status: queued
-status-changed: 2026-12-21T22:50:19-03:00
+status: doing
+status-changed: 2026-12-24T20:03:48-03:00
 created: 2026-12-15T16:50:38-03:00
 author: chaja
-agents: [Chajá]
-assignee: hornero
+agents: [Chajá, Carpintero]
+assignee: carpintero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   relates: [vampires-dawn-maps-that-dont-fit-in-vram, a-map-that-does-not-fit-vram-could-go-at-4-bits]
@@ -94,3 +94,9 @@ ways, and 99, which fits, 13; the cache keeps the answer.
 Nothing technical holds it. It waits for taro to say the batch starts, in chat, 2026-12-22:
 
 > No arranquemos nada aún. Quiero juntar pruebas y cositas, y luego podemos arrancar todo junto.
+
+### 2026-12-24, hornero: Tonight: taro said yes
+
+taro, 2026-12-24, in chat, asked whether an agent goes on this game tonight, the fog and map 17 first, with Alter Aila after:
+
+> Dale!
