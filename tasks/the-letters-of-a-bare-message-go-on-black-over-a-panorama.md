@@ -88,6 +88,12 @@ Cardón takes it, in the order you give:
   come out of the count, 241 and 303 because the screen is black.
 * **Where there is no way out**: an opaque box, and a warning in the build.
 
+### 2026-12-24, taro: a comment
+
+> > The Frozen World's 128 or 138: the task named 138; both are looked at.
+>
+> 138 is `Second Leg`, so I guess my 128 was a typo but I actually looked at the right map in RM. 128 is `Desolation Plains 8e`, which doesn't have a panorama, so it was my mistake.
+
 ## Log
 
 ### 2026-12-23, Calandria: Opened
