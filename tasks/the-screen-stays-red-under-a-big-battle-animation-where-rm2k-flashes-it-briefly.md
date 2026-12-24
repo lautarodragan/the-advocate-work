@@ -3,11 +3,11 @@ name: "The screen stays red under a big battle animation where RM2k flashes it b
 description: "ABL's maps 215 and 311: through the first frames of animations 81 and 82 the ROM's screen is solid red, and RPG_RT shows short orange flashes with the fire already drawn"
 type: bug
 game: abl
-status: coded
-status-changed: 2026-12-24T11:43:45-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-23T21:22:51-03:00
 author: carpintero
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -40,3 +40,7 @@ the-advocate `07307e3d`: an animation's timeline ends with an entry that says it
 The case, `animation-over-flash` in the test game, compares every tick of the Blow with and without a red `FlashScreen` twelve ticks into it: red without the change, from tick 14 to the end.
 
 Not touched, and not verified against RPG_RT: the same for the target, `UpdateTargetFlash`, which in EasyRPG also puts out a `FlashSprite` on the animation's target.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.

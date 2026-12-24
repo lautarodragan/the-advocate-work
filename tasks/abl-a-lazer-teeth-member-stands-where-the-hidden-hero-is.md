@@ -3,11 +3,11 @@ name: "ABL: a Lazer Teeth member stands where the hidden hero is"
 description: "On map 14, Get Talan to Work, a member of the gang is seen beside the barrel, at the cell the party's hidden leader is on; it was not so before the delivery of 2026-12-24"
 type: bug
 game: abl
-status: coded
-status-changed: 2026-12-24T14:18:47-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-24T12:10:11-03:00
 author: taro
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 ---
 
@@ -78,3 +78,7 @@ Branch `calandria-leader` in the-advocate (`152b3646`), the ports (`7b8f1bc4`) a
 the docs, with `main` merged. Whole on that tree and green: the test game, ABL's
 suite with no golden changed, the ports' build and boot, `just rust-test`, `just
 test` and `just lint`. To install when merging: `just install advocate`.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.

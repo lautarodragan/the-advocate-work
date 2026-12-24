@@ -3,11 +3,11 @@ name: "A global battle animation of screen scope is cut at the screen's edge"
 description: "ABL's 82 on map 311: its bursts are cut along a straight vertical edge, where a screen-scope drawing is cropped to one screen"
 type: bug
 game: abl
-status: coded
-status-changed: 2026-12-24T11:43:45-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-23T21:22:20-03:00
 author: carpintero
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -40,3 +40,7 @@ Seen beside the original or measured by a probe, and the fix goes towards RM2k w
 the-advocate `36cd16a5`. Of the two ways, a version for each use: `global` ones have their own columns in `anim_battle`, past the others', and nothing is dropped from them. An animation whose two uses come out the same is carried once. So 82 on map 3, shown once, is pixel for pixel what it was, and on 311 its bursts are whole, both at 72 %: what was cut takes no more rows. 35 and 124, the other two A Blurred Line shows `global`, do not change.
 
 The goldens, before and after: `/shared/captures/2026-12-24-abl-big-animations/goldens/`. The case, `animation-global-screen` in the test game: the Flare `global`.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.
