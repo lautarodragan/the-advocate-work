@@ -11,6 +11,7 @@ agents: [Tijereta]
 assignee: tijereta
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
+  found: [the-longing-ribbon-the-intro-s-title-and-gibmaker-s-card, the-longing-ribbon-the-pictures-of-its-other-maps]
 ---
 
 Found by Tijereta on 2026-12-18, playing the port at the-advocate
@@ -137,3 +138,48 @@ The original's scene, to compare whatever is done:
 ### 2026-12-23, hornero: Queued, option 1
 
 Uploading a map's pictures as each is shown is for any game: the ports have more maps whose pictures are never up together.
+
+### 2026-12-23, Tijereta: The three cards are drawn, and the house comes up over cream
+
+On `tijereta-turns`: the-advocate `bab7c48c`, `fef77dc1` and `69cf3343`, and a
+branch of the ports and one of the book.
+
+#### The black under the title: the pictures of a page that jumped
+
+The intro's page is on map 43: it jumps to map 1 and calls the page of map 1's
+event that shows the pictures. The compiler looked those pictures up in map
+43's table. There `TitleBack` is a big picture, which hides the map, and not
+map 1's veil, so the road tinted to cream was not seen; and no card could be
+drawn whatever map 1 had room for. What a page shows after a jump is now the
+destination's: a commit of its own, for any game.
+
+Not followed, as with the panoramas: a jump to a place kept in variables. Nor
+on a map that carries copies of common events with pictures: the scan's second
+way, the map's own pictures alone, is theirs there.
+
+#### What decides that two pictures are never together
+
+Read from the commands (`together.rs` in rm2k-snes-convert), and **what is not
+known counts as together**:
+
+* every page is walked with its branches, loops, labels and calls, starting
+  from what the other pages leave up, and from what it left itself, unless it
+  erased its event;
+* a parallel page's pictures are together with everything any other shows;
+* the pages of other maps that jump there are walked from the jump on;
+* a call by variables, or one that calls itself, puts everything together;
+* a picture is not up from transparency 76 on, which the console does not
+  draw, once the commands have waited for as long as the fade takes. That is
+  this task's knot: number 2 stays at 100 under the cards;
+* one that another replaces on the spot, or right after an erase, is together
+  with it until a tenth of a second passes: it would blink while it goes up.
+
+And the console has the last word: a picture whose tiles another took is not
+drawn, so a mistake would lose a picture and never draw a broken one.
+
+#### Whose word it is that two are left out
+
+A map still draws all its pictures or none, the open question of
+[`a-map-s-small-pictures-go-in-all-or-none`](a-map-s-small-pictures-go-in-all-or-none.md).
+Which ones map 1 goes without, the title and Gibmaker's card, is in the port's
+`advocate.toml`: `[graphics] left_out_pictures`.
