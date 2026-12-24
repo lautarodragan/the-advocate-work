@@ -7,8 +7,8 @@ status: queued
 status-changed: 2026-12-24T14:17:15-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
-agents: [Chajá]
-assignee: hornero
+agents: [Chajá, Carpintero]
+assignee: carpintero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]

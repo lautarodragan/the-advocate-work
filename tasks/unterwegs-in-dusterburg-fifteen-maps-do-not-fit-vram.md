@@ -3,12 +3,12 @@ name: "Unterwegs in Düsterburg: fifteen maps do not fit VRAM"
 description: "Fifteen maps, two beside where the player first walks and one of the intro, stop the build for VRAM: nine have no room for the message window, four no layout for their panorama in mode 1, two no layout at all; the sprites' tiles are what overflows"
 type: feature
 game: unterwegs-in-dusterburg
-status: queued
-status-changed: 2026-12-21T22:50:19-03:00
+status: doing
+status-changed: 2026-12-24T20:03:48-03:00
 created: 2026-12-15T16:50:38-03:00
 author: chaja
-agents: [Chajá]
-assignee: hornero
+agents: [Chajá, Carpintero]
+assignee: carpintero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   relates: [vampires-dawn-maps-that-dont-fit-in-vram, a-map-that-does-not-fit-vram-could-go-at-4-bits]

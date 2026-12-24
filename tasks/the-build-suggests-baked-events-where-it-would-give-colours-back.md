@@ -2,11 +2,12 @@
 name: "The build suggests baked_events where it would give colours back"
 description: "A still event drawn as an object in colours that are not its own could go into the background and have them back; the build knows both things and says neither together, so Ib went without the key until taro saw a square on a wall"
 type: feature
-status: todo
-status-changed: 2026-12-24T14:01:16-03:00
+status: doing
+status-changed: 2026-12-24T20:03:49-03:00
 created: 2026-12-24T14:01:16-03:00
 author: hornero
-assignee: hornero
+assignee: huron
+agents: [Hurón]
 ---
 
 taro, 2026-12-24, on [`ib-events-that-cover-the-wall-show-as-a-square-of-another-grey`](ib-events-that-cover-the-wall-show-as-a-square-of-another-grey.md):

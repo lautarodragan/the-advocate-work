@@ -2,8 +2,8 @@
 name: "Ib: Mary's colours are wrong on maps 63 and 73, and TRASH is not drawn in her bad ending"
 description: "For lack of a palette Mary's dress is white on map 63, and on 73 some of her drawings are in Ib's colours; and in the ending of map 107 the five letters that appear over the scene are not drawn. Her hair changing colour there is fixed"
 type: bug
-status: queued
-status-changed: 2026-12-23T15:21:17-03:00
+status: doing
+status-changed: 2026-12-24T20:03:48-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
 game: ib

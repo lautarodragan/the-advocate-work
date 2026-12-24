@@ -2,11 +2,12 @@
 name: "Each game's changes have their page in the book"
 description: "What each port edits of its game is told in its data/README.md, each in its own way; it goes to a page of the book per game, the same in all, with pictures of the original against the port"
 type: docs
-status: queued
-status-changed: 2026-12-24T12:20:44-03:00
+status: doing
+status-changed: 2026-12-24T20:03:49-03:00
 created: 2026-12-24T12:20:44-03:00
 author: hornero
-assignee: hornero
+assignee: tijereta
+agents: [Tijereta]
 ---
 
 taro's, 2026-12-24, on where the list of what a port changes should live:
