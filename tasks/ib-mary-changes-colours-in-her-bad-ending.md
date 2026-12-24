@@ -48,3 +48,19 @@ dress on 63 and the letters.
 taro does not want to be asked about this one, which tells the story: what can be done towards the original without a cost to choose goes in, and the
 rest waits until they have played the game. It waits for the timer's colours and the rose, which change how many palettes these maps
 have: measured again after them, some of it may be gone on its own. The letters of 107 are looked at first: a slot, not a colour.
+
+### 2026-12-24, Chajá: The three are fixed, and nobody pays for them
+
+the-advocate `chaja-rose`; before and after in `/shared/captures/2026-12-24-ib-rose/`. Each is a rule for any game:
+
+* **The letters of 107** wanted a slot each, and the bank passed its layout by one look of the events drawn with a tile:
+  the sixteenth square of the last rows is the raindrops', three columns wide. A look that draws only its left half goes now
+  in the fourth.
+* **Her dress on 63**: the nine puddles of the corridor, translucent and blended each against its cell, took three palettes.
+  They yield to the characters as a window's light does since 2026-12-08, though they bite: off the hero's layer and still,
+  one is a stain on the floor and not somebody. The nine share one, none half a unit of Lab farther from its colours.
+* **Her hair on 73**: her two sheets there differ in one colour, and wanted a palette each. The split is tried now with a palette more
+  for each such leader, and joined back in the pairs that lose least; it stays only if nobody lands farther from its colours
+  than what is not seen. It costs 34 of her pixels and 96 of Garry's. The bush of Vampires Dawn's map 6 keeps its own, held by a test.
+
+The rose in the corner took nothing from 107, where it is never up.

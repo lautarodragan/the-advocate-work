@@ -129,3 +129,31 @@ Zounds, Desert Nightmare, The Longing Ribbon and Vampires Dawn have sets like it
 ### 2026-12-23, hornero: Queued, for Hurón
 
 It waits for the timer's two tasks: all three change who gets a sprite palette, and the timer taking less leaves the rose more.
+
+### 2026-12-24, Chajá: It shows on 116 of the 121 maps where it can be up
+
+the-advocate `chaja-rose`, over `hornero-night2`; ports the same branch: `[graphics] hud = [5, 6]` in Ib's
+`advocate.toml`. Beside the original, `/shared/captures/2026-12-24-ib-rose/`.
+
+| Maps of the 146 | Ib's | Garry's |
+|---|---|---|
+| before, with the timer's colours out | 66 | 56 |
+| now | 125 | 125 |
+
+* **The maps where neither can be up do not pay**: the converter follows the two common events' switches over the maps'
+  teleports, and errs by too many. It leaves 18 out on its own; seven more are in `hud_never_in` with why: the gallery, 1
+  and 4 to 8, whose way in closes before she finds the rose and is open again with it gone, and 107.
+* **Of the 121 left, five have no room**: 62, 63, 121, 131 and 134. On the first two, 121 and 131 what is missing is tiles, a
+  bank that fills its layout; on 134 too. Option 2, the layer above, is what is left for them.
+* **What it costs**: on 35 maps two of the characters' palettes share one. I looked at the twelve that move the most
+  beside the original and could not see it. No map loses anything but shades, by rule; and on twelve the battle
+  animations have a row of blocks less past the bank, where the game's need one and have it.
+* **15 tiles and not 64**: one rose at a time, in 8x8 objects, which reserve what they draw. The table above said 112 with
+  64.
+* The message's arrow yields its palette to it where there was one left: there it is drawn in the window's cells, as
+  on the maps that never had one.
+* When a petal falls the rose is off for the frame its tiles take to go up.
+
+**Tijereta's pictures in turns were read and not built on**: they are a map's own, in its bank, and two under the same number
+count as up together, since one replaces the other on the spot; the rose is that very case, and its common events' sets
+already went up when shown. The two do not meet: this does not need that merged first.
