@@ -2,12 +2,13 @@
 name: "Ib: the rose in the corner shows on 58 of the 146 maps"
 description: "The rose with its number of petals, Ib's health, and Garry's, are pictures two common events keep in the corner: the rose fits on 58 maps and Garry's on 46, and on the rest nothing says how much life is left without opening the menu"
 type: bug
-status: queued
-status-changed: 2026-12-23T15:01:50-03:00
+status: doing
+status-changed: 2026-12-24T00:16:23-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
-assignee: huron
+assignee: chaja
 game: ib
+agents: [Chajá]
 links:
   found-in: [ib-what-the-build-leaves-out]
 ---
