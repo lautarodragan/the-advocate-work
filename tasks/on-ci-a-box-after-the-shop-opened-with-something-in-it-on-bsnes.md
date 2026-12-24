@@ -89,3 +89,17 @@ other goldens of the scene do not change. Side by side in
 
 And a box that takes the window of the one before (`msg_keep`) no longer
 waits: its window is up already (`MSG_KEPT`).
+
+### 2026-12-24, Tijereta: One frame a box, and no more
+
+The whole test game found a hole in the fix. With every vblank held at line 258,
+as `test_storm.py` does, the box waited for ever, where the window was up all
+the same on the banner's HDMA. The wait is one frame a box now (`MSG_MAY_WAIT`,
+in place of `MSG_KEPT`), which is what it takes: the next vblank has no line to
+send up.
+
+Four goldens of the test game move, a frame along: `terrace-rain-first-box`,
+`terrace-rain-three-lines` and `veil-in-bg3-haze-message` on each core. Checked
+that it is only that: the terrace's old golden is the next frame to the pixel,
+the haze's the one before but for the arrow's blink. Forty runs of each on both
+cores, green. In the same folder of `/shared/captures/`.
