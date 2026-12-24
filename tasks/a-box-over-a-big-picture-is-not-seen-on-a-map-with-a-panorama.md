@@ -2,8 +2,8 @@
 name: "A box over a big picture is not seen on a map with a panorama"
 description: "With a picture of the whole screen up on the test game's lookout or haze, a ShowMessage opens and waits for its key but nothing of its window is drawn; on a map without a panorama it is"
 type: bug
-status: doing
-status-changed: 2026-12-23T21:45:37-03:00
+status: coded
+status-changed: 2026-12-24T02:41:27-03:00
 created: 2026-12-22T01:53:32-03:00
 author: mulita
 agents: [Mulita]

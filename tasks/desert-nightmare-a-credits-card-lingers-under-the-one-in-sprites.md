@@ -3,8 +3,8 @@ name: "Desert Nightmare: a credits card lingers when the next one goes in sprite
 description: "Map 185 shows its cards one after another under number 2; the third is a small picture, and the second, a big one, is not taken down by it: its tail creeps on for some seconds"
 type: bug
 game: desert-nightmare
-status: doing
-status-changed: 2026-12-23T20:30:34-03:00
+status: coded
+status-changed: 2026-12-24T02:41:26-03:00
 created: 2026-12-23T15:44:58-03:00
 author: tijereta
 agents: [Tijereta, Mulita]
@@ -65,4 +65,14 @@ Seen on the console, and RM2k replaces the picture: nothing to choose.
 
 ![The original, before and after](images/desert-nightmare-a-credits-card-lingers-under-the-one-in-sprites/original-before-after.png)
 
-Captures: `/shared/captures/2026-12-23-credits-third-card/`. The two cases of the test game, `number-changes-hands` and `number-of-one-left-out`, seen red on both cores with main's tools.
+Captures: `/shared/captures/2026-12-23-credits-third-card/`. The two cases of the test game, `number-changes-hands` and `number-of-one-left-out` —one since the merge below—, seen red on both cores with main's tools.
+
+### 2026-12-24, Mulita: coded, joined with Hurón's darkness
+
+`mulita-cards` of the-advocate carries `hornero-night2` (`ed9ca092`). What was looked at by hand at both ends: a small picture under the number of a black over the screen takes it down through `big_erase`, when it runs, so the erase the compiler wrote for that is gone (`f2387b24`); a hole takes the number of a black; and the picture that comes back after a battle goes through `big_palette`, which darkens it.
+
+The meadow had no room for the cases of both branches: mine went from six to three, `number-changes-hands`, `big-picture-through-a-battle` and `box-over-a-big-picture`, with their commands on the maps they go to. The rest is [`the-test-game-s-meadow-has-no-room-for-more-cases`](the-test-game-s-meadow-has-no-room-for-more-cases.md).
+
+**Run on the merged tools**: the ports' boot, 646; A Blurred Line's suite, 659 passed and 2 skipped; the whole test game, 2,715 passed and 4 red, the two of the meadow's room and two of a digit I had added to the shuttle; both mended in the test game alone, and the tests of the maps touched again, 906 passed. Not the whole suite again.
+
+**To install when merging**: `advocate`.
