@@ -99,7 +99,7 @@ Found doing the cells beside the letters.
 **Map 205: the first rows are seen.** The original in Wine (the 2015
 runtime, the game started on the map where 236 leaves the hero): lines 28
 and 29 of event 3's first page put the camera back and pan it up fifteen
-rows, and "Do you still have it?" and the seven boxes after it are over the
+rows, and "Do you still have it?" and the three boxes after it are over the
 grass, the sky and the fire, until line 49 pans down again. The fire,
 EV0001, is on the horizon there. So **the data stays as it is**. And the
 bare boxes of the map, the end of the scene and the bucket's, are with the
@@ -120,8 +120,27 @@ Apart, the sky's 1,182 cells are already grouped into 573, and its 133
 colours are 59.
 
 **Over black**: 241 and 303, as taro says, and in A Blurred Line also 268
-and 301. Map 13's box is where the ground covers the sky.
+and 301, read in their commands. Map 13's box is where the ground covers the sky.
 
 **The count was short**: it left out the maps whose panorama goes
 "flattened", which is BG2 all the same. A Blurred Line's 1, 95, 109 and 126
 have bare boxes and are among those.
+
+### 2026-12-24, Cardón: one picture, or a box
+
+**Map 64 goes as one picture**, by a rule and not by its number: where a
+message without its background has the panorama behind its letters, and the
+panorama does not move against the map, the two are drawn together in BG1, if
+that is no farther from RM2k's drawing than the panorama apart. 64 needed 68
+of its 611 tiles fused, and measures 1.63 against 4.02 apart: the sky keeps 99
+colours, not 59, and comes out better than it was.
+
+![The original, before and now](images/the-letters-of-a-bare-message-go-on-black-over-a-panorama/64-original-before-now.png)
+
+**Where they cannot be one**, a box with its background, and a WARNING in the
+build with the map, event, page and line. The runtime leaves the text bare on
+a screen tinted black.
+
+**Shades lost for nothing**: the layer above was arranged for the text on
+every map of a game with one bare message. Now only on the maps that can show
+one, followed page by page and map by map, since `MessageOptions` lasts.
