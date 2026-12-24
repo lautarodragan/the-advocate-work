@@ -86,3 +86,11 @@ The test game's new cases: `animation-big` (drawings of three and four rows on a
 Captures: `/shared/captures/2026-12-23-abl-animations-rows-and-smooth/`.
 
 Seen on the way, as drafts: [`a-global-battle-animation-of-screen-scope-is-cut-at-the-screen-s-edge`](a-global-battle-animation-of-screen-scope-is-cut-at-the-screen-s-edge.md), [`the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly`](the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly.md), [`on-abl-s-map-311-a-vblank-s-uploads-ended-on-the-screen-s-line-3`](on-abl-s-map-311-a-vblank-s-uploads-ended-on-the-screen-s-line-3.md), [`a-big-battle-animation-plays-at-half-speed-on-abl-s-maps-215-and-311`](a-big-battle-animation-plays-at-half-speed-on-abl-s-maps-215-and-311.md).
+
+### 2026-12-24, Carpintero: What was run, and the ROM as built
+
+With the branch's tools (the-advocate `fdbc0d12`, ports `aa739bfb`): A Blurred Line's suite, 659 passed and 2 skipped; `just test`, 41 passed; `just lint`, clean; every port's `just build`, linked; `just boot`, 645 passed and one red, Ib's `ib-lights-second`, whose golden moved for the seven palettes and is replaced in its own commit, not run again after; the test game, 2699 passed and four red, the two Flare cases on both cores, because its `whole_battle_animations` key was misplaced: fixed, and its animation tests with the monitor's and the depot's are green on both cores. The whole test game was not run again after that fix, which changes one animation's version on one cartridge.
+
+As built, with the smooth default, A Blurred Line has ten free half banks, one more than before the branch, and `$C0` 850 bytes, as before: the smooth versions are smaller than the whole ones they replace. With the animations whole it was eight.
+
+What the palette rule does in the other games is a draft with its question: [`a-battle-animation-that-shares-the-timer-s-palette-is-drawn-with-what-is-left-even-three-colours`](a-battle-animation-that-shares-the-timer-s-palette-is-drawn-with-what-is-left-even-three-colours.md).
