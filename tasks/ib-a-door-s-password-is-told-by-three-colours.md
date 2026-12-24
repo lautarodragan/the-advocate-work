@@ -2,8 +2,8 @@
 name: "Ib: a door's password is told by three colours, and one is drawn"
 description: "Map 21's locked door asks X x X + X, each X of the colour of the painting that holds its number; the console's message has one colour of its own, so two of the three are white and the order has to be guessed"
 type: bug
-status: doing
-status-changed: 2026-12-23T22:11:14-03:00
+status: coded
+status-changed: 2026-12-24T15:14:56-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
 assignee: huron
@@ -12,6 +12,7 @@ agents: [Hurón]
 links:
   found-in: [ib-what-the-build-leaves-out]
   relates: [message-colours-and-speed]
+  found: [a-second-colour-in-a-box-is-white-in-vampires-dawn-and-zounds]
 ---
 
 Map 21's yellow door, event 20: `"\c[18]X\c[0] x \c[11]X\c[0] + \c[1]X\c[0] = ?"` and three digits. The colours say
@@ -57,3 +58,37 @@ more than that, **1**, the colours' names in the text.
 ### 2026-12-23, hornero: Queued
 
 Decided by Hornero, with taro's leave not to be asked. It touches the text layer and not the sprites, so it goes beside the others of Ib.
+
+### 2026-12-24, Hurón: three inks, and what each System loses
+
+**The measure is good, so it is several inks.** `[text] inks`, one if the project says nothing; Ib has 3, which is the
+most any of its boxes types. Each one takes one of the window's own colours in every box of the game. How many of the
+empty window's 20,480 pixels are not the System's, with one ink, as today, and with three, and by how much at most, of
+255; without what a project puts in place of its background:
+
+| Game | With one | With three | At most |
+|---|---|---|---|
+| Ib | 0 | 64, at the frame's corners | 41 |
+| Zounds | 276 | 276 | 25 |
+| Desert Nightmare | 4 | 8 | 9 |
+| Vampires Dawn | 0 | 476 | 24 |
+| The Longing Ribbon | 217 | 620 | 17 |
+| The Way | 0 | 6,263 | 8, one step of 31 |
+
+The bar and the text's own gradient were not in this measure. Beside the original both boxes have its colours, and the
+window's frame is not told apart. Through composite NTSC
+a letter alone is thin for its colour: the green is plain, and the red and the violet are told apart but faint; the
+words of the other box are plain.
+
+A key and not automatic, because the shade is taken from every box of a game. No other game changes.
+
+The captures are in `/shared/captures/2026-12-24-ib-question-and-three-colours/`.
+
+### 2026-12-24, Hurón: what was run, and what no test sees
+
+Branch `huron-several-inks` in the-advocate, the ports and the book, over `huron-bare-panorama`, which it contains. The
+runs are in that one's task. New: the cartridge `three-inks` of the test game, a unit test of the window with three, and
+the goldens of Ib's two boxes, 4 and 7 pixels of the frame's corners and the arrow.
+
+**What no test sees**: the door's own box, looked at by hand; three inks in a box beside a band of pictures or in a
+`ShowWindow`; more colours than inks; and the real console.
