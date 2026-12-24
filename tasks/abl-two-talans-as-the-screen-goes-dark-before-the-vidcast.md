@@ -3,8 +3,8 @@ name: "ABL: two Talans as the screen goes dark before the vidcast"
 description: "On map 44 the party's Talan appears under the event that is Talan while the screen is still going dark, for the last frames before the Teleport to map 45"
 type: bug
 game: abl
-status: doing
-status-changed: 2026-12-24T12:10:11-03:00
+status: coded
+status-changed: 2026-12-24T14:18:47-03:00
 created: 2026-12-24T12:10:11-03:00
 author: taro
 assignee: calandria
@@ -58,3 +58,10 @@ writes and the committed `data/`: maps 3, 13, 18, 32, 105 and 1000 and ChipSets
 53 to 57 before this one, and all of them were already in `data/README.md`,
 which now only says where the whys are. The other games' pages are for another
 task.
+
+### 2026-12-24, Calandria: coded
+
+Branch `calandria-leader` in the-advocate (`152b3646`), the ports (`7b8f1bc4`) and
+the docs, with `main` merged. Whole on that tree and green: the test game, ABL's
+suite with no golden changed, the ports' build and boot, `just rust-test`, `just
+test` and `just lint`. To install when merging: `just install advocate`.
