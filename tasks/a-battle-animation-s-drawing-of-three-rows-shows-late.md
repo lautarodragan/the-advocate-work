@@ -3,8 +3,8 @@ name: "A battle animation's drawing of three rows or more shows late"
 description: "One row of blocks goes up a vblank and a frame lasts two: a bigger drawing is late and the next may be skipped"
 type: improvement
 game: abl
-status: draft
-status-changed: 2026-12-23T18:08:49-03:00
+status: coded
+status-changed: 2026-12-23T22:50:04-03:00
 created: 2026-12-23T18:08:49-03:00
 author: carpintero
 assignee: carpintero
@@ -98,3 +98,34 @@ Measured with a cartridge of the same commits built with `--vblank-probe`, which
 * **And the turn's time breaks first**: the turns that build a row of a big drawing —its tiles decompressed into `ANIMB_BUF`— are the ones that run over the frame, as the count shows, with one row a turn; where in the turn the time goes was not profiled. Two rows a vblank would need two built a turn. What the measure leaves open is the other way round: a row that takes no building, its tiles carried as they go to VRAM, and a row's upload cut to the tiles it draws, which would let the 26 to 31 tiles left take the short last row of many drawings. Neither is built, and the first costs ROM.
 
 **What no test covers**: none of this is in a suite; `test_zz_speed.py` and `count.py`, in the agent's scratch folder with the takes of the original, read it again from another build in a minute.
+
+### 2026-12-23, Carpintero: Smooth by default, whole by the game's list: built, and what it leaves
+
+Two rows a vblank do not fit (the entry above), so there was something to choose, and the choice is built as Hornero's comment says: **an animation is drawn for no more than two rows of blocks unless the game lists it** in `[graphics] whole_battle_animations` of its `advocate.toml`. The-advocate `25e34816`, branch `carpintero-rows`. Nothing new on the console: on a map with more rows, the animation's entry for that room points at the version converted for two. A Blurred Line lists none: which of its animations has to line up with its map is taro's to say.
+
+#### The table: A Blurred Line's animations whose drawings take three rows or more
+
+Whole, counted in the entry above on the maps that were recorded; smooth, from the converter's log and the same count run again (`/shared/captures/2026-12-23-abl-animations-rows-and-smooth/counts-smooth.txt`).
+
+| animation | where | whole: never shown / console frames with rows of two drawings | smooth: its percent | smooth: never shown / rows of two drawings | lasts, console frames: whole / smooth / RM2k |
+|---|---|---|---|---|---|
+| 82 | 311, `global` | 1 of 28 / 16 | 72 % | 0 / 0 | 90 / 87 / 56 |
+| 81 | 215 | 7 of 25 / 56 | 72 % | 0 / 0 | 95 / 96 / 50 |
+| 93 | 212 | 1 of 22 / 13 | 53 % | not played in the count's stretch | 64 / — / 44 |
+| 62 | 147, three rows | 1 of 24 / 9 | 70 % | 0 / 4 | 56 / 52 / 48 |
+| 91 | 212 | 0 / 0 | 86 % | 0 / 0 | 57 / 58 / 56 |
+| 79 | 3 | not counted | 99 % | not counted | |
+| 72 | | not counted | 84 % | | |
+| 96 | | not counted | 65 % | | |
+| 35 | | not counted | 38 % (it was 52 % in four rows) | | |
+| 148 | | not counted | 31 % (42 % in three) | | |
+
+62 on map 2 stays at 47 %, one row. The 4 console frames of 62 on map 147 are that map's three rows: two drawings of two rows do not fit beside each other.
+
+#### What smooth does not fix
+
+**On maps 311 and 215 the animation still lasts 1.5 and 1.9 times RM2k's**, with every drawing shown: the game's loop takes two console frames on most turns that build a row there, at two rows as at three, so the animation's clock runs at half speed. It is the turn's cost on those two maps —82 is `global`, some twenty objects a drawing at several points of the grid; 215 is the map whose vblank was already past its end—, not the rows a vblank. Draft: [`a-big-battle-animation-plays-at-half-speed-on-abl-s-maps-215-and-311`](a-big-battle-animation-plays-at-half-speed-on-abl-s-maps-215-and-311.md).
+
+Captures of the default, to look at before it is merged: `/shared/captures/2026-12-23-abl-animations-rows-and-smooth/` —map 3 and map 105, each whole and smooth, sheets and videos—.
+
+Not covered by a ROM test: a smooth animation on a map with more than two rows; the test game's only big animation is listed as whole, for the cases of the rows. A unit test covers the choice of the version.

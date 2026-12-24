@@ -3,8 +3,8 @@ name: "ABL's opening maps have one row of blocks for the battle animations"
 description: "Maps 2 and 3 fill their sprite tiles, so 78, 62, 79 and 82 are still shrunk there: 85, 47, 69 and 47 %"
 type: improvement
 game: abl
-status: doing
-status-changed: 2026-12-23T20:30:34-03:00
+status: coded
+status-changed: 2026-12-23T22:50:52-03:00
 created: 2026-12-23T18:08:49-03:00
 author: carpintero
 assignee: carpintero
@@ -69,3 +69,20 @@ Neither has a sprite palette for the box, and for the same reason: **the timer's
 #### What is built from this
 
 The second name table, for maps 3 and 105 and any map on a layout of 256; the shared palette, for maps 9 and 157. Map 2 stays with one row: nothing reaches it without taking from something else on the screen.
+
+### 2026-12-23, Carpintero: Built: the second name table and the shared palette; map 2 is left, as a draft
+
+Branch `carpintero-rows` of the-advocate (`cd7b878a` and its goldens `4d28e031`), of the ports and of the book.
+
+* **Maps 3 and 105**: five and six rows of blocks, four of them in the sprites' second name table, over what their ground leaves of its piece (`second_table` in `rm2k-snes/mapdata/src/record.rs`). 78, 79, 82 and 62 fit at 100 %. The rule is any map's on a layout of 256 sprite tiles, with no veil nor painted panorama; the test game's depot is one, in the case `animation-second-table`.
+* **Maps 157 and 9**: their animations are drawn, in the eighth palette's last thirteen entries, the timer's digits in its first. The characters of 157 go from eight palettes to seven: a few pixels of one character and of the hair's highlights, in the capture. What the measure said instead of the plan's lent palette: nothing is drawn with colours that are not its own, and nothing changes colour when an animation starts.
+* **Map 2**: one row, as before. Draft, with its question: [`abl-map-2-has-one-row-for-its-battle-animations`](abl-map-2-has-one-row-for-its-battle-animations.md).
+* **Then, the same night, smooth by default** ([`a-battle-animation-s-drawing-of-three-rows-shows-late`](a-battle-animation-s-drawing-of-three-rows-shows-late.md)): the rows are there, and an animation uses more than two of them only if the game lists it as whole. So as built 78 is at 100 % and 79 at 99 % on map 3, 82 at 72 %, and 62 at 70 % on map 105, each with its frames on time; listed, they are at 100 %.
+
+Spent: one of A Blurred Line's nine free half banks, for 20 KB more of animation data; four bytes of bank 0, the tint's call to copy the animation's entries again; `$C0` as it was.
+
+The test game's new cases: `animation-big` (drawings of three and four rows on a map with four), `animation-second-table`, `animation-box` (a row waits for the window's line) and `animation-global-walk`. Not covered by any test: the shared palette on the console —only maps 9 and 157 have it; looked at in captures—, the copy of the animation's entries after a tint, an animation not drawn under a big picture on a map with rows in the second table, a row giving way to a substitution's layer, and the pause menu over rows in the second table.
+
+Captures: `/shared/captures/2026-12-23-abl-animations-rows-and-smooth/`.
+
+Seen on the way, as drafts: [`a-global-battle-animation-of-screen-scope-is-cut-at-the-screen-s-edge`](a-global-battle-animation-of-screen-scope-is-cut-at-the-screen-s-edge.md), [`the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly`](the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly.md), [`on-abl-s-map-311-a-vblank-s-uploads-ended-on-the-screen-s-line-3`](on-abl-s-map-311-a-vblank-s-uploads-ended-on-the-screen-s-line-3.md), [`a-big-battle-animation-plays-at-half-speed-on-abl-s-maps-215-and-311`](a-big-battle-animation-plays-at-half-speed-on-abl-s-maps-215-and-311.md).
