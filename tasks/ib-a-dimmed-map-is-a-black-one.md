@@ -2,8 +2,8 @@
 name: "Ib: a dimmed map is a black one"
 description: "Ib darkens the map with a black picture, translucent or fading in: the question of going back to the title and a scene of map 74; the console shows the black and not the map under it"
 type: bug
-status: testing
-status-changed: 2026-12-24T10:56:04-03:00
+status: done
+status-changed: 2026-12-24T14:09:07-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
 game: ib

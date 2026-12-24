@@ -2,8 +2,8 @@
 name: "An effect played while it still waits for its upload is heard late"
 description: "Since a teleport's sound effects go up after the fade, one played before its turn goes up in the tick that plays it: the picture freezes while it does, and with the .msu it was heard some thirteen frames after the ROM started it"
 type: bug
-status: wishlist
-status-changed: 2026-12-14T23:34:26-03:00
+status: queued
+status-changed: 2026-12-24T15:09:01-03:00
 created: 2026-11-22T07:08:30-03:00
 assignee: hornero
 agents: [cardon]
@@ -65,6 +65,27 @@ an estimate; if taro hears a late effect on map 11, it becomes (a).
 
 To wishlist. If you hear a late effect in a game, it comes back as (a).
 
+### 2026-12-24, hornero: To todo, and how: taro's, in chat
+
+taro heard and saw it in A Blurred Line's race, so it becomes the (a) of
+2026-11-24: measured first, and then fixed. Asked in chat on 2026-12-24, with
+the fix that uploads during the fade what is about to sound:
+
+> Dale. Me parece bien. Si hacer un análisis estático se vuelve complicado (asumo que sí — demasiadas cosas pueden cambiar), lo podemos dejar como opción por mapa. Justo la carrera es un mapa que justifica delay al cargar. Es más, puedo imaginar que es el tipo de caso que tendría una loading screen en PlayStation 1/2.
+
+So:
+
+1. **Measure**: a case that asks on purpose for an effect that has not gone
+   up: how long the picture stops and how long after that it is heard, with and
+   without the `.msu`.
+2. **An option per map** in the game's `advocate.toml`: on the maps it lists,
+   the package's effects go up whole before the map is shown, and the entry
+   takes as long as it takes. A Blurred Line's race —49, 52 and 54— is the
+   first to list, and how much longer each entry gets is measured.
+3. **Knowing the maps by themselves is not asked for**: which effects sound in
+   the first ticks depends on too much. If the build can cheaply say that a map
+   has no time left for its uploads, it suggests the option, and no more.
+
 ## Log
 
 ### 2026-11-22, Chajá: on busy maps the effects wait for seconds
@@ -83,3 +104,11 @@ those from action pages: at ~1 frame a KB, up to ~21 frames late.
 ### 2026-12-14, Hornero: To wishlist: taro's (b)
 
 taro chose (b): it waits until a player hears it.
+
+### 2026-12-24, Carpintero: taro saw it, on the race's crash
+
+Three effects waiting on A Blurred Line's map 49 stopped the picture for 20, 24 and 18 frames: [`abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire`](abl-the-car-crash-stops-for-up-to-46-frames-and-shows-half-a-fire.md). What that task did leaves fewer waiting —an effect the map before left in ARAM is not uploaded again— and shortens the stop of one that is half up, but the path is the same: one asked for before anything of it went up still goes up whole in that tick. The sound's own lag was not measured.
+
+### 2026-12-24, hornero: What it waits for: an agent free tonight
+
+And for `carpintero-crash`, which keeps the effects from a map to the next and is being tested, to be on main.
