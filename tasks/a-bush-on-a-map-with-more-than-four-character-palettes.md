@@ -2,10 +2,10 @@
 name: "A bush on a map with more than four character palettes"
 description: "The hero's feet in a bush stay opaque on a map whose characters take sprite palettes 4 to 7: the color math would blend them too"
 type: bug
-status: draft
-status-changed: 2026-11-01T19:19:27-03:00
+status: todo
+status-changed: 2026-12-24T13:58:40-03:00
 created: 2026-11-01T19:19:27-03:00
-assignee: taro
+assignee: hornero
 author: aguara
 agents: [Aguará, cardon]
 links:
@@ -57,6 +57,12 @@ where the pictures and their colour math live.
    math live.
 
 **Recommendation**: 1; if not, 2, which touches no palette.
+
+### 2026-12-24, taro: a comment
+
+> First of all, let's see if we can have the converter log this as a warning. we could keep it simple: "Map X has a bush tiles that can't make characters transparent due to palettes 4 to 7 being shared by more than one object" or something like that.
+>
+> Then, let's try (2), if it doesn't introduce more/different issues. If it's too costly or has too big a downside, then we stick with (1).
 
 ## Log
 
