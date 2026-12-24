@@ -1115,7 +1115,7 @@ def filters_html [states: list, default: string] {
     let on = $default in $its or ($default == all and $g.name == ($STATE_GROUPS | columns | first))
     let head = filter_button status $g.name ($g.name | str replace '-' ' ') ($tasks | where status in $its | length) false false
     let buttons = $its | each { |s| filter_button status $s $s ($tasks | where status == $s | length) ($s == $default) false } | str join ''
-    $"<span class=\"group(if $on { ' on' } else { '' })\" data-group=\"($g.name)\"><span class=\"fold head\"><span class=\"clip\"><span class=\"row\">($head)</span></span></span><span class=\"fold its\"><span class=\"clip\"><span class=\"row\">($buttons)</span></span></span></span>"
+    $"<span class=\"group(if $on { ' on' } else { '' })\" data-group=\"($g.name)\">($head)($buttons)</span>"
   } | append (filter_button status all all ($tasks | length) ($default == all) false)
   let types = [all] | append ($tasks | get task_type | by_use) | each { |ty|
     let n = if $ty == all { $shown | length } else { $shown | where task_type == $ty | length }

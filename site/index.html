@@ -61,23 +61,17 @@
   }
   .filters .count { opacity: .7; margin-left: .3rem; }
   /* The states go in groups, one open at a time: the others are one button
-     each, with their total, and look like the pile they are. Opening one
-     folds the one that was, in the same movement, so the row stays as long
-     as a screen. Each group is two folds side by side, its one button and its
-     states, and one is shut while the other is open. */
-  #filters { align-items: center; gap: .3rem; overflow-y: hidden; margin-left: -.2rem; }
-  .group { display: flex; flex: none; }
-  .fold { display: grid; grid-template-columns: 0fr; opacity: 0; visibility: hidden; transition: grid-template-columns .32s cubic-bezier(.3, .8, .3, 1), opacity .2s, visibility .32s; }
-  .group:not(.on) > .head, .group.on > .its { grid-template-columns: 1fr; opacity: 1; visibility: inherit; }
-  .clip { min-width: 0; overflow: hidden; }
-  .row { display: flex; width: max-content; }
-  #filters .row { gap: .4rem; padding: .2rem .5rem .2rem .2rem; }
-  #filters > button { margin-left: .1rem; }
-  .group > .head button { box-shadow: 3px 0 0 -1px var(--card), 3px 0 0 0 var(--line), 6px 0 0 -2px var(--card), 6px 0 0 -1px var(--line); color: var(--muted); }
-  .group > .head .row { padding-right: .7rem; }
+     each, its first, with their total. The states of a folded group are
+     piled behind it, and the group's button is behind the first state of an
+     open one, so in both there is one that gives the group its width. The
+     script's `fold` moves them from one to the other. */
+  #filters { align-items: center; overflow-y: hidden; padding-block: .2rem; }
+  .group { position: relative; display: flex; flex: none; gap: .4rem; margin-right: 1rem; }
+  .group button { position: relative; }
+  .group:not(.on) > :not(:first-child), .group.on > :first-child { position: absolute; left: 0; top: 0; visibility: hidden; }
+  .filters .group > :first-child { z-index: 9; background: var(--card); border-color: var(--line); color: var(--muted); box-shadow: 3px 0 0 -1px var(--card), 3px 0 0 0 var(--line), 6px 0 0 -2px var(--card), 6px 0 0 -1px var(--line); }
   /* A whole group chosen: every state of it is, a tone below one alone. */
-  .group.whole > .its button { border-color: var(--accent); color: var(--accent); }
-  @media (prefers-reduced-motion: reduce) { .fold { transition: none; } }
+  .group.whole > :not(:first-child) { border-color: var(--accent); color: var(--accent); }
   .filters button.empty { opacity: .45; }
   /* What else the list is narrowed by, in one line: who it waits for, and
      a tab for each of type, project and author, which says what is chosen
@@ -454,7 +448,7 @@
   // The groups the states fold into, by their buttons: a group chosen, which
   // is what opening it does, shows the tasks of all its states.
   const groups = [...document.querySelectorAll('#filters .group')];
-  const statesOf = new Map(groups.map(g => [g.dataset.group, [...g.querySelectorAll('.its button')].map(b => b.dataset.status)]));
+  const statesOf = new Map(groups.map(g => [g.dataset.group, [...g.children].slice(1).map(b => b.dataset.status)]));
   const inStatus = t => status === 'all' || t.status === status || !!statesOf.get(status)?.includes(t.status);
   // The default state is the first one with any task —`all` lags, so it
   // is not the default—, the one the build pressed; the URL leaves it out.
@@ -522,15 +516,47 @@
   });
   addEventListener('resize', shape);
 
+  // Opens a group and folds the one that was: the states of one go behind
+  // its button and the other's come out from behind theirs, and what is
+  // beside them makes room, all in one movement. The page is laid out at once as it
+  // ends, and each button is moved from where it was seen —in the middle of
+  // another movement too, so a click never waits—.
+  const FOLD = {duration: 380, easing: 'cubic-bezier(.3, .8, .3, 1)'};
+  function fold(open) {
+    const buttons = [...filters.querySelectorAll('button')];
+    const from = buttons.map(b => b.getBoundingClientRect().left);
+    const was = groups.find(g => g.classList.contains('on'));
+    for (const g of groups) g.classList.toggle('on', g === open);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const b of buttons) for (const a of b.getAnimations()) a.cancel();
+    const to = buttons.map(b => b.getBoundingClientRect().left);
+    buttons.forEach((b, i) => {
+      const g = b.parentNode, head = g.firstChild === b;
+      if (g !== open && g !== was) {
+        if (getComputedStyle(b).visibility !== 'hidden' && from[i] !== to[i]) b.animate([{transform: `translateX(${from[i] - to[i]}px)`}, {transform: 'none'}], FOLD);
+        return;
+      }
+      // Of the group's own, each is seen the whole way: the states travel
+      // solid, and the button shows over their pile as they arrive, or goes as
+      // they leave.
+      const comes = g === open ? !head : head;
+      const order = [...g.children].indexOf(b);
+      const seen = {visibility: 'visible', zIndex: head ? 9 : 8 - order};
+      b.animate([
+        {...seen, transform: `translateX(${from[i] - to[i]}px)`, opacity: comes && head ? 0 : 1},
+        {...seen, opacity: head ? (comes ? 1 : 0) : 1, offset: head ? .25 : .55},
+        {...seen, transform: 'none', opacity: comes ? 1 : 0},
+      ], FOLD);
+    });
+  }
+
   function press() {
     const c = chosen();
     for (const [nav, key] of rows) for (const b of nav.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset[key] === c[key]);
     // `all` is of no group, and leaves open the one that was.
     const its = groups.find(g => g.dataset.group === status || statesOf.get(g.dataset.group).includes(status));
-    for (const g of groups) {
-      if (its) g.classList.toggle('on', g === its);
-      g.classList.toggle('whole', g.dataset.group === status);
-    }
+    if (its && !its.classList.contains('on')) fold(its);
+    for (const g of groups) g.classList.toggle('whole', g.dataset.group === status);
     for (const [tab, nav, key] of tabs) {
       const b = nav.querySelector('[aria-pressed="true"]');
       tab.querySelector('.value').textContent = b ? b.firstChild.textContent : c[key];
@@ -561,7 +587,7 @@
     const b = e.target.closest('button');
     if (!b) return;
     // The chosen state pressed again is its whole group.
-    if (key === 'status' && b.dataset.status === status && b.closest('.its')) return choose(key, b.closest('.group').dataset.group);
+    if (key === 'status' && b.dataset.status === status && b.closest('.group')) return choose(key, b.closest('.group').dataset.group);
     choose(key, b.dataset[key]);
   });
   function choose(key, value) {
@@ -1136,7 +1162,7 @@
         const c = filters.querySelector(`[data-status="${st}"] .count`);
         if (c) c.textContent = +c.textContent + d;
       }
-      for (const g of groups) g.querySelector('.head .count').textContent = [...g.querySelectorAll('.its .count')].reduce((n, c) => n + +c.textContent, 0);
+      for (const g of groups) g.firstChild.lastChild.textContent = [...g.children].slice(1).map(b => b.lastChild).reduce((n, c) => n + +c.textContent, 0);
       t.status = s;
       // Queued for testing just now, or not in it any more.
       t.since = s === t.el.dataset.status ? t.el.dataset.since : new Date().toISOString();
