@@ -40,3 +40,52 @@ So nothing foreign is shown: the window comes up a frame later than its text.
 What is wrong is that it depends on what bsnes's RAM starts with. Twelve runs
 at `78fb867a` were green, which at this rate would be one chance in sixty, so
 it came with `8716e96e` or `157bbe02`.
+
+### 2026-12-24, Tijereta: It is timing, at the vblank's last line
+
+It came with `157bbe02`, the pictures that take turns (mine): the loop is 24 of
+24 green at `78fb867a` and at `8716e96e`, and 5 to 12 of 24 red at `95034106`.
+That merge's part in it is two instructions in `vram_drain`, which every vblank
+pays.
+
+**No memory is read before it is written.** Twelve red runs against twelve
+green, the whole WRAM at the frame the box opens: the only bytes that tell
+one group from the other are what is left on the stack. With the PPU's line
+and dot kept at `hdma_on`, the opening vblank gets there on line 261, dots 261
+to 280, in two groups some fifteen dots apart; the probe's own cost, under a
+line, is in that, and with it every run was red. `hdma_on` takes up to line
+260. `read_pad` waits for the pad's automatic reading, which bsnes starts on a
+multiple of 256 clocks since power-on (`joypadEdge` in its `timing.cpp`), so
+where the vblank's work starts moves with the power-on's phase. What in the
+initial state moves the phase was not traced.
+
+**And what it broke is the engine's, not the test's**: `msg_opened` set the box
+to be typed before knowing whether the window's HDMA would turn on. Late, the
+window waited for the next vblank and the letters did not. Calandria met the
+same edge on 2026-12-23 (`a0d6158e`) and won the cycles back.
+
+Now `hdma_on` says whether it was late, and then the box waits that frame
+(`msg_not_up`, in `message_pace.s`): it opens empty whatever the vblank costs. In
+time it costs nothing. `test_edge.py` has the case with the vblank made to end
+late on purpose: red before on both cores, green now.
+
+Looked at for the same cause: a picture's band and the game's own windows go
+through the same `hdma_on`, and nothing types in them by a clock of its own.
+The big picture's wave without a box is turned on after asking `HVBJOY` and not
+the line; read only, with nothing seen.
+
+### 2026-12-24, Tijereta: ABL had it too, on snes9x, in a golden
+
+ABL's suite came back with one red, `screen-930`, and main's runtime has it
+green. Traced a tick at a time: MANTA's box on the computer screen's scene opens
+on a vblank that `hdma_on` finds over, always. Before, its window came up on
+tick 891 with the first letters in it; now it comes up empty on that tick, and
+the letters start there. So the golden had the bug, and it changes in its own
+commit (ports, `73caa5c2`): four letters fewer at tick 930, two frames of
+typing —the one waited, and a line that now misses its vblank—. The scene's
+press of 948 fell on that box still typing and was lost; it goes to 950, and the
+other goldens of the scene do not change. Side by side in
+`/shared/captures/2026-12-24-a-box-waits-for-its-window/`.
+
+And a box that takes the window of the one before (`msg_keep`) no longer
+waits: its window is up already (`MSG_KEPT`).
