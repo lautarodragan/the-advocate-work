@@ -2,8 +2,8 @@
 name: "The battle's item list opens at the top, and not where it was left"
 description: "In RPG_RT the cursor of the battle's item list stays where the last one left it, for the next actor and the next turn; the console's goes back to the first item each time"
 type: bug
-status: queued
-status-changed: 2026-12-24T00:16:24-03:00
+status: doing
+status-changed: 2026-12-24T00:52:41-03:00
 created: 2026-12-19T16:18:24-03:00
 author: cardon
 agents: [Cardón, Calandria]
@@ -35,3 +35,26 @@ Found asking RPG_RT about the battle's items; not fixed.
 
 Promoted by Hornero: seen in RPG_RT, and its lines are named. The skill list is
 asked of RPG_RT with it.
+
+### 2026-12-24, Calandria: as RPG_RT 2000 does it, the skills too
+
+**RPG_RT 2000 first**, under Wine on 2026-12-24, on the dojo with Kael, Wren, Bartholomew and
+Mira. What it does is not quite what the draft says:
+
+* **It is the A that is kept, not where the cursor was.** Leaving with B does not
+  count, wherever it was moved to. An A on a grey one counts, and it counts before any
+  target is chosen.
+* **The items' place is the party's**, for the next actor and the next turn. The 2015
+  runtime does the same.
+* **The skills' is each actor's own.**
+* **It does not outlive the battle**: the next one starts at the first.
+* A list that got shorter opens on its last one, as Cardón saw.
+
+![An item of the actor before, twice, and the skills of Kael and Wren the turn after](images/the-battles-item-list-opens-at-the-top/rpg-rt-2000-lists.png)
+
+In the-advocate, `982c1a29`: `ba_item_last` and `ba_skill_last` in
+`runtime/battle_skills.s`, in far RAM, five bytes. `test_battle_lists_open_where_left.py`,
+four cases on the two cores, red before. The suite's helpers counted their presses from
+the first place, A Blurred Line's harness too: they count from where the list opened now.
+
+How RPG_RT was asked is kept in `~/wine/battle-log/`.
