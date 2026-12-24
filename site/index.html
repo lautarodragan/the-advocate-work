@@ -243,6 +243,31 @@
     display: block; height: 7.5rem; width: auto; max-width: 100%;
     image-rendering: pixelated; border: 1px solid var(--line); border-radius: .25rem;
   }
+  .body a.shot { cursor: zoom-in; }
+  /* A picture, whole and enlarged over the page (taro's, 2026-12-24). The
+     dialog is the whole window, so that a press outside the picture is a
+     press on it; the script gives the picture its size. */
+  #viewer {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; box-sizing: border-box;
+    background: rgb(0 0 0 / .85); color: #e8e6e3;
+    touch-action: pinch-zoom;
+  }
+  #viewer::backdrop { background: none; }
+  #viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  #viewer figure { margin: 0; display: grid; place-items: center; min-height: 0; }
+  #viewer img { display: block; }
+  #viewer img.pixels { image-rendering: pixelated; }
+  #viewer p { margin: 0; padding: .5rem 1rem .9rem; text-align: center; font-size: .9rem; min-height: 1.4em; }
+  #viewer button {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; padding: 0;
+    background: rgb(0 0 0 / .55); color: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer;
+  }
+  #viewer button:hover { background: rgb(70 70 74 / .9); }
+  #viewer button[hidden] { display: none; }
+  #viewer .previous { left: .5rem; }
+  #viewer .next { right: .5rem; }
   /* A task's log (README, "A task's log"): its history, folded and closed,
      in a box of its own with a scroll of its own, so that a long history
      does not push the next task a screen away. A shade off the card, and
@@ -507,7 +532,7 @@
     tab.querySelector('.clear').addEventListener('click', () => { choose(key, 'all'); tab.querySelector('.open').focus({preventScroll: true}); });
   }
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
     // In the search, once empty, it leaves it, and the panel waits its turn.
     if (document.activeElement === search) { if (!search.value) search.blur(); return; }
     if (!opened) return;
@@ -1567,6 +1592,87 @@
     }
     setInterval(check, 120000);
     document.addEventListener('visibilitychange', check);
+  })();
+</script>
+<dialog id="viewer" aria-label="Picture">
+  <figure><img alt=""></figure>
+  <p></p>
+  <button type="button" class="previous" aria-label="Previous picture">‹</button>
+  <button type="button" class="next" aria-label="Next picture">›</button>
+</dialog>
+<script>
+  // A task's picture opens over the page, enlarged (taro's, 2026-12-24).
+  // The link stays a link: only the plain click is taken, so the middle
+  // one, Ctrl or ⌘ still open the file in a tab. Esc is the dialog's own.
+  (() => {
+    const viewer = document.getElementById('viewer');
+    const figure = viewer.querySelector('figure'), img = viewer.querySelector('img');
+    const caption = viewer.querySelector('p');
+    const previous = viewer.querySelector('.previous'), next = viewer.querySelector('.next');
+    let shots = [], at = 0;
+
+    // As large as fits. From twice its size on, by whole pixels of the
+    // screen, or some of a capture's pixels come out wider than others.
+    function size() {
+      if (!img.naturalWidth) return;
+      const {width, height} = figure.getBoundingClientRect(), dpr = devicePixelRatio;
+      const fits = Math.min(width * .96 / img.naturalWidth, height * .96 / img.naturalHeight) * dpr;
+      const scale = fits >= 2 ? Math.floor(fits) : fits;
+      img.classList.toggle('pixels', scale >= 1);
+      img.style.width = img.naturalWidth * scale / dpr + 'px';
+      img.style.height = img.naturalHeight * scale / dpr + 'px';
+    }
+
+    async function show(i, from) {
+      const shot = shots[at = i], thumb = shot.querySelector('img');
+      caption.textContent = [shots.length > 1 && `${i + 1} / ${shots.length}`, thumb.alt].filter(Boolean).join(' · ');
+      previous.hidden = i === 0;
+      next.hidden = i === shots.length - 1;
+      // The one before stays until this one can be drawn.
+      const loading = new Image();
+      loading.src = shot.href;
+      try { await loading.decode(); } catch {}
+      if (shots[at] !== shot || !viewer.open) return;
+      img.alt = thumb.alt;
+      img.src = shot.href;
+      try { await img.decode(); } catch {}
+      if (shots[at] !== shot || !viewer.open) return;
+      size();
+      if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const to = img.getBoundingClientRect();
+      if (!to.width) return;
+      const x = from.left + from.width / 2 - to.left - to.width / 2, y = from.top + from.height / 2 - to.top - to.height / 2;
+      img.animate([{transform: `translate(${x}px, ${y}px) scale(${from.width / to.width})`}, {transform: 'none'}],
+        {duration: 220, easing: 'cubic-bezier(.3, .8, .3, 1)'});
+    }
+    const step = d => { if (shots[at + d]) show(at + d); };
+
+    document.addEventListener('click', e => {
+      const shot = e.target.closest?.('a.shot');
+      if (!shot || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      // The task's own, without those of a log that is folded.
+      shots = [...shot.closest('.body').querySelectorAll('a.shot')].filter(a => a.checkVisibility());
+      img.removeAttribute('src');
+      img.removeAttribute('style');
+      viewer.showModal();
+      viewer.focus();
+      show(shots.indexOf(shot), shot.querySelector('img').getBoundingClientRect());
+    });
+    previous.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    viewer.addEventListener('click', e => { if (e.target !== img && !e.target.closest('button')) viewer.close(); });
+    // On the document: a button that hides at an end takes the focus with it.
+    document.addEventListener('keydown', e => {
+      if (!viewer.open || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+      else return;
+      e.preventDefault();
+    });
+    // The page behind stays where it was; Ctrl and the wheel still zoom.
+    viewer.addEventListener('wheel', e => { if (!e.ctrlKey) e.preventDefault(); }, {passive: false});
+    addEventListener('resize', () => { if (viewer.open) size(); });
   })();
 </script>
 </body>

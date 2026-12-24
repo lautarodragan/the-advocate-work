@@ -65,7 +65,8 @@ it shows, the original next to it—. They go in `tasks/images/<task>/`,
 named after what they show, and the task shows them with a Markdown image
 at the place it talks about them, `![what it shows](images/<task>/x.png)`;
 images written one after the other make a row. On GitHub they show as the
-file does; on the page, small, and a tap opens each one whole. It is
+file does; on the page, small, and a tap opens each one enlarged over the
+page —←/→ go through the task's, Esc or a press outside closes it—. It is
 taro's, from 2026-11-20, knowing that the repo is public and that a
 capture of a port shows its game's graphics. Until that day captures were
 left in a folder the task named, which only taro and the agents could
