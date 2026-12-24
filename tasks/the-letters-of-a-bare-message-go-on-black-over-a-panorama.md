@@ -93,3 +93,35 @@ Cardón takes it, in the order you give:
 ### 2026-12-23, Calandria: Opened
 
 Found doing the cells beside the letters.
+
+### 2026-12-24, Cardón: the facts, before any code
+
+**Map 205: the first rows are seen.** The original in Wine (the 2015
+runtime, the game started on the map where 236 leaves the hero): lines 28
+and 29 of event 3's first page put the camera back and pan it up fifteen
+rows, and "Do you still have it?" and the seven boxes after it are over the
+grass, the sky and the fire, until line 49 pans down again. The fire,
+EV0001, is on the horizon there. So **the data stays as it is**. And the
+bare boxes of the map, the end of the scene and the bucket's, are with the
+camera at rows 13 to 29, where there is no sky: they were never over it.
+
+![The original: 205 panned up, 205's bare box, and The Frozen World's 138](images/the-letters-of-a-bare-message-go-on-black-over-a-panorama/the-original-205-and-frozen-world-138.png)
+
+**The Frozen World: it is 138**, "Second Leg", by its number in the map
+tree; 128 is another map, with no panorama. Its sky is seen, over half of
+the map: the tiles that look like a cover in the editor are the ChipSet's
+transparent ones. "All HP Recovered." is over the sky in the original. The
+sky stays with the screen and the map scrolls, so they are not one picture.
+
+**Map 64 as one picture**: the converter already draws a panorama into the
+map where the map is one screen and the panorama does not move, and it had
+tried it here: 611 tiles at 8 bits, against the 544 a layout gives at most.
+Apart, the sky's 1,182 cells are already grouped into 573, and its 133
+colours are 59.
+
+**Over black**: 241 and 303, as taro says, and in A Blurred Line also 268
+and 301. Map 13's box is where the ground covers the sky.
+
+**The count was short**: it left out the maps whose panorama goes
+"flattened", which is BG2 all the same. A Blurred Line's 1, 95, 109 and 126
+have bare boxes and are among those.
