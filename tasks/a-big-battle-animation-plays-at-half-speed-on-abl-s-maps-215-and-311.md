@@ -52,3 +52,28 @@ So it is not one thing, and none of them is the scene's events on 311:
 * **The screen's flash** is on in every one of these turns because of the red of the scene's `FlashScreen`, which RM2k does not show under an animation: see [`the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly`](the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly.md).
 
 What the rows weigh in this cartridge: 494 rows, 290 KB in LZ2; uncompressed, from their first tile to the last they draw, 820 KB, which does not fit; 82's version for 311 goes from 28 to 69 KB and 81's from 37 to 83.
+
+### 2026-12-24, Carpintero: At RM2k's speed: 82 lasts 57 console frames against 56, and 81 51 against 50
+
+the-advocate `0710fa16` and the ports `a06a5393`, branch `carpintero-bigspeed`. What was chosen, from the profile above:
+
+* **The rows of the animations the game lists travel uncompressed**, `[graphics] uncompressed_battle_animations` in `advocate.toml`, and the vblank uploads them from the cartridge: the turn builds nothing. A Blurred Line lists 81 and 82. Cheaper decompressing was worked out first and does not reach: with no copy and no erasing at all, a row is still some 100 lines, and 215 has about 60 left.
+* **The objects write the OAM themselves**, from an entry laid out as they are added: 108 lines where they were 262, on the worst turn.
+* **The scene's red flash is gone from under the animation**, as in RM2k, and with it 48 to 88 lines a turn: the second task's.
+* **A row uploads the tiles its objects read**, not always 2 KB.
+
+| | frames | console frames before (whole / smooth) | now | RM2k | never shown | rows of two drawings |
+|---|---|---|---|---|---|---|
+| 82, 311, first | 28 | 90 / 87 | 57 | 56 | 0 | 0 |
+| 82, 311, second | 28 | 86 / 87 | 57 | 56 | 0 | 0 |
+| 81, 215 | 25 | 95 / 96 | 51 | 50 | 0 | 0 |
+
+One console frame of lag in each. Their size does not change: 72 %. A drawing of two rows is whole a frame of the console after its time, as before.
+
+**What it costs**: the cartridge goes from 10 free half banks to 7. 82 is carried twice, once for map 311 and once for map 3, which shows it without `global`. The heaviest turns are at 246 to 264 of their 262 lines, so there is no margin: anything more on those maps is a lost frame.
+
+Beside the original and the build before: `/shared/captures/2026-12-24-abl-big-animations/`, with the count.
+
+The first try sent only the tiles that draw, and the 32x32 objects showed what the row before had left in their blank ones; seen on the screen, and a unit test holds it now.
+
+93 on map 212 has the same illness, 57 console frames against 44: draft [`more-of-abl-s-battle-animations-could-travel-uncompressed`](more-of-abl-s-battle-animations-could-travel-uncompressed.md).

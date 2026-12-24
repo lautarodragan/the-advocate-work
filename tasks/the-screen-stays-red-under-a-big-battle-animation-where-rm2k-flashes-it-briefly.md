@@ -30,3 +30,13 @@ Whether the red is the scene's `FlashScreen` or the animation's own screen flash
 ### 2026-12-24, hornero: Promoted by Hornero, and Carpintero takes it
 
 Seen beside the original or measured by a probe, and the fix goes towards RM2k with nothing to choose. The four are on the same two scenes, so one agent takes them in a row, the speed first.
+
+### 2026-12-24, Carpintero: The red is the scene's FlashScreen, which RM2k does not show while an animation lasts
+
+Not a matter of speed. Both scenes ask for a red `FlashScreen` of half a second or a second and show an animation at once. RM2k sets the screen's flash on **every** update of a battle animation, to what its timeline has at that moment or to none —EasyRPG's `UpdateScreenFlash`, `FlashOnce(r, g, b, p, 0)`—, so the red is over the moment the animation starts and does not come back after it. RPG_RT's own capture shows it: on 215 no red is ever seen, and on 311 it goes in one frame when 77 or 82 starts.
+
+the-advocate `07307e3d`: an animation's timeline ends with an entry that says it is over, so the console knows whether one lasts, drawn or not, and `FLASH_OF_ANIM` says whose the flash on the screen is. While an animation lasts, one that is not its own is put out; when it is over, its own is.
+
+The case, `animation-over-flash` in the test game, compares every tick of the Blow with and without a red `FlashScreen` twelve ticks into it: red without the change, from tick 14 to the end.
+
+Not touched, and not verified against RPG_RT: the same for the target, `UpdateTargetFlash`, which in EasyRPG also puts out a `FlashSprite` on the animation's target.

@@ -28,3 +28,14 @@ No screen of those two frames was looked at, so what it does to the picture is n
 ### 2026-12-24, hornero: Promoted by Hornero, and Carpintero takes it
 
 Seen beside the original or measured by a probe, and the fix goes towards RM2k with nothing to choose. The four are on the same two scenes, so one agent takes them in a row, the speed first.
+
+### 2026-12-24, Carpintero: Two causes: the red flash's palettes, and a row in the vblank a finished box builds its tables in
+
+The two frames, with the message's state logged beside the line:
+
+* **Tick 5, the box opens**: its last line goes up and its HDMA tables are built, which alone end on line 260. The map's part was five lines late for the palettes of the scene's red `FlashScreen`. RM2k does not show that flash under an animation, and since `07307e3d` neither does the console.
+* **Tick 23, the box is typed whole**: `flush_video` builds the window's tables again, with no line of the box to send, so `msg_upload`, which the animation's row looks at to give way, did not say it, and both went in the same vblank. **It was seen**: `hdma_on` found no room and left the HDMA for the next vblank, and the shadow of the tram, which goes by HDMA, was not there for that frame.
+
+the-advocate `0d9f5064`: the row waits also while `msg_state` is 2. The case is `animation-typed`, in the test game, seen red without it.
+
+Read again with `--vblank-probe` on maps 311 and 215 before that last change, with the other three in: no vblank ends past line 260, and the row of tick 23 ended on 258. On 215 the vblanks of 81 end on 254 to 258: in the vblank, and past the 253 the runtime leaves as margin, as before.
