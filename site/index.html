@@ -19,21 +19,21 @@
   of changes what the page already carries (see "Writing back" below).
 -->
 <!-- COMMIT -->
-<noscript><style>section[hidden], details.task[hidden] { display: block !important; } .filters, #search, #write-key { display: none; }</style></noscript>
+<noscript><style>section[hidden], details.task[hidden] { display: block !important; } .filters, #refine, #search, #write-key { display: none; }</style></noscript>
 <style>
   :root {
     color-scheme: light dark;
     --bg: #fdfcfa; --fg: #1d1d1f; --muted: #6b6b70; --line: #e4e2dd;
     --card: #ffffff; --accent: #2f6f4f; --code: #f2f0eb;
     --quote-bar: #b9cfc2; --quote-bg: #f4f7f4; --log-bg: #f5f5f7;
-    --mark: #f6dd7a;
+    --mark: #f6dd7a; --panel: #f0eee8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #161618; --fg: #e8e6e3; --muted: #9a9aa0; --line: #2c2c30;
       --card: #1e1e21; --accent: #7cc49f; --code: #26262a;
       --quote-bar: #3d5a4b; --quote-bg: #1b2320; --log-bg: #19191c;
-      --mark: #6b5a17;
+      --mark: #6b5a17; --panel: #232327;
     }
   }
   * { box-sizing: border-box; }
@@ -45,9 +45,7 @@
   header h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
   header p { margin: 0 0 1.5rem; color: var(--muted); }
   a { color: var(--accent); }
-  /* Each row of buttons stays on one line and scrolls sideways (taro's,
-     2026-11-25): wrapped, the rows of games and authors grew to several
-     lines and pushed the list down. */
+  /* The states stay on one line and scroll sideways (taro's, 2026-11-25). */
   .filters {
     display: flex; flex-wrap: nowrap; gap: .5rem; margin-bottom: .75rem;
     overflow-x: auto; scrollbar-width: thin; padding-bottom: .25rem;
@@ -62,7 +60,96 @@
     background: var(--accent); border-color: var(--accent); color: var(--bg);
   }
   .filters .count { opacity: .7; margin-left: .3rem; }
+  /* The states go in groups, one open at a time: the others are one button
+     each, its first, with their total. The states of a folded group are
+     piled behind it, and the group's button is behind the first state of an
+     open one, so in both there is one that gives the group its width. The
+     script's `fold` moves them from one to the other. */
+  #filters { align-items: center; overflow-y: hidden; padding-block: .2rem; }
+  .group { position: relative; display: flex; flex: none; gap: .4rem; margin-right: 1rem; }
+  .group button { position: relative; }
+  .group:not(.on) > :not(:first-child), .group.on > :first-child { position: absolute; left: 0; top: 0; visibility: hidden; }
+  .filters .group > :first-child { z-index: 9; background: var(--card); border-color: var(--line); color: var(--muted); box-shadow: 3px 0 0 -1px var(--card), 3px 0 0 0 var(--line), 6px 0 0 -2px var(--card), 6px 0 0 -1px var(--line); }
+  /* A whole group chosen: every state of it is, a tone below one alone. */
+  .group.whole > :not(:first-child) { border-color: var(--accent); color: var(--accent); }
   .filters button.empty { opacity: .45; }
+  /* What else the list is narrowed by, in one line: who it waits for, and
+     a tab for each of type, project and author, which says what is chosen
+     without opening. A tab opens the panel under it, and the panel is in
+     the page's flow: it moves the list down and covers nothing, so the
+     list is seen changing and nothing has to be closed to go on. Open, the
+     tab and the panel are one shape, `#blob`, which slides from a tab to
+     the next. The three lists lie in the same grid cell, so the panel is as
+     high as the highest and does not move when the tab changes. */
+  #refine { margin: 0 0 .75rem; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+  #refine button { font: inherit; font-size: .9rem; cursor: pointer; border: 0; background: none; color: var(--fg); -webkit-tap-highlight-color: transparent; }
+  #refine button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .bar > button { padding: .3rem .7rem; border-radius: 999px; }
+  #refine .bar > button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+  .bar .count { opacity: .7; margin-left: .3rem; }
+  #group { margin-left: auto; }
+  .tabs { position: relative; display: flex; }
+  .tab { position: relative; display: flex; align-items: center; border-radius: .6rem; min-width: 0; }
+  .tab .open { display: flex; gap: .4rem; padding: .4rem .7rem; min-width: 0; }
+  .tab::before { content: ""; position: absolute; inset: .15rem 0; border-radius: 999px; pointer-events: none; }
+  .tab .key { color: var(--muted); }
+  .tab .value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab.set .value { color: var(--accent); font-weight: 600; }
+  .tab.set .open { padding-right: .2rem; }
+  .tab .open::after {
+    content: ""; flex: none; align-self: center; width: .35em; height: .35em; margin: -.2em .1em 0 .1em;
+    border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .2s, margin .2s;
+  }
+  .tab .open[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: .2em; }
+  #refine .tab .clear { color: var(--muted); padding: .3rem .55rem .3rem .3rem; line-height: 1; }
+  @media (hover: hover) {
+    #refine:not(.opened) .tab:hover::before { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+    .bar > button:not([aria-pressed="true"]):hover, .lists button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--fg) 8%, transparent) !important; }
+  }
+  #blob {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 0; opacity: 0;
+    background: var(--panel); border-radius: .7rem .7rem 0 0;
+    transition: left .2s ease, width .2s ease, opacity .12s;
+  }
+  /* The two hollow corners where the tab meets the panel. */
+  #blob::before, #blob::after { content: ""; position: absolute; bottom: 0; width: .7rem; height: .7rem; }
+  #blob::before { right: 100%; background: radial-gradient(circle at 0 0, transparent .68rem, var(--panel) .7rem); }
+  #blob::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent .68rem, var(--panel) .7rem); }
+  #refine.opened #blob { opacity: 1; }
+  /* At an end of the panel the tab goes straight down into it. */
+  #refine.at-start #blob::before, #refine.at-end #blob::after { display: none; }
+  #refine.opened.at-start #panel { border-top-left-radius: 0; }
+  #refine.opened.at-end #panel { border-top-right-radius: 0; }
+  #panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .2s ease; background: var(--panel); border-radius: .7rem; }
+  #refine.opened #panel { grid-template-rows: 1fr; }
+  .lists { display: grid; min-height: 0; overflow: hidden; visibility: hidden; transition: visibility .2s; }
+  #refine.opened .lists { visibility: inherit; }
+  .lists > .filters {
+    grid-area: 1 / 1; flex-wrap: wrap; align-content: flex-start; gap: .15rem; margin: 0; padding: .6rem; overflow: visible;
+    visibility: hidden; opacity: 0; transition: opacity .15s;
+  }
+  #refine.opened .lists > .filters.active { visibility: inherit; opacity: 1; }
+  #refine .lists button { padding: .25rem .7rem; }
+  #refine .lists button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+  .lists .break { flex-basis: 100%; height: .3rem; }
+  /* On a narrow screen the tabs take a line of their own, a third each,
+     with the name over what is chosen: a long project's is cut there. */
+  @media (max-width: 40rem) {
+    .tabs { flex: 1 0 100%; order: 3; }
+    .tab { flex: 1 1 0; }
+    .tab .open { flex: 1; flex-direction: column; gap: 0; align-items: flex-start; text-align: left; line-height: 1.3; }
+    .tab .open::after { position: absolute; right: .9rem; top: .75rem; }
+    .tab.set .open::after { display: none; }
+    #refine .tab .key { font-size: .75rem; }
+    .tab .value { max-width: 100%; }
+  }
+  @media (pointer: coarse) {
+    #refine .lists button { min-height: 2.6rem; padding: .3rem .85rem; }
+    .bar > button { min-height: 2.4rem; }
+    #refine .tab .clear { min-width: 2.4rem; min-height: 2.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { #refine * { transition: none !important; } }
   /* The search's matches (the script's `marks`). */
   ::highlight(search) { background-color: var(--mark); color: var(--fg); }
   #search {
@@ -324,7 +411,6 @@
 </header>
 
 <!-- FILTERS -->
-<nav class="filters" id="group-row" aria-label="Group" hidden><button type="button" id="group" aria-pressed="false" title="Group the tasks by when they went to testing">group by week</button></nav>
 <input id="search" type="search" placeholder="Filter by text…" aria-label="Filter by text">
 
 <div id="bars">
@@ -359,6 +445,11 @@
   const search = document.getElementById('search');
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
+  // The groups the states fold into, by their buttons: a group chosen, which
+  // is what opening it does, shows the tasks of all its states.
+  const groups = [...document.querySelectorAll('#filters .group')];
+  const statesOf = new Map(groups.map(g => [g.dataset.group, [...g.children].slice(1).map(b => b.dataset.status)]));
+  const inStatus = t => status === 'all' || t.status === status || !!statesOf.get(status)?.includes(t.status);
   // The default state is the first one with any task —`all` lags, so it
   // is not the default—, the one the build pressed; the URL leaves it out.
   const defaultStatus = filters.querySelector('[aria-pressed="true"]').dataset.status;
@@ -372,17 +463,109 @@
   let waiting = params.get('waiting') === '1';
   // `testing` grouped by when each task got there: the toggle that only
   // that state shows. It stays chosen while another state is looked at.
-  const groupRow = document.getElementById('group-row');
   const groupButton = document.getElementById('group');
   let grouped = params.get('group') === 'week';
   const rows = [[filters, 'status'], [types, 'type'], [games, 'game'], [authors, 'author']];
   const chosen = () => ({status, type, game, author});
 
+  // The tabs over the panel of types, projects and authors. Pressing one
+  // opens it, or changes what the open panel lists; pressing it again, or
+  // Esc, closes it. A choice leaves it open, to go on trying.
+  const refine = document.getElementById('refine');
+  const blob = document.getElementById('blob');
+  const tabs = [...refine.querySelectorAll('.tab')].map(tab => {
+    const nav = document.getElementById(tab.dataset.for);
+    return [tab, nav, rows.find(([n]) => n === nav)[1]];
+  });
+  let opened = null;
+  function shape() {
+    if (!opened) return;
+    blob.style.left = opened.offsetLeft + 'px';
+    blob.style.width = opened.offsetWidth + 'px';
+    refine.classList.toggle('at-start', opened.offsetLeft < 1);
+    refine.classList.toggle('at-end', opened.offsetLeft + opened.offsetWidth > refine.offsetWidth - 1);
+  }
+  function open(tab) {
+    // The first time it appears in its place, without sliding to it.
+    if (!opened && tab) {
+      blob.style.transition = 'none';
+      opened = tab; shape(); blob.offsetWidth;
+      blob.style.transition = '';
+    }
+    opened = tab;
+    shape();
+    refine.classList.toggle('opened', !!tab);
+    for (const [t, nav] of tabs) {
+      if (tab) nav.classList.toggle('active', t === tab);
+      t.querySelector('.open').setAttribute('aria-expanded', t === tab);
+    }
+  }
+  for (const [tab, , key] of tabs) {
+    tab.querySelector('.open').addEventListener('click', () => open(opened === tab ? null : tab));
+    tab.querySelector('.clear').addEventListener('click', () => { choose(key, 'all'); tab.querySelector('.open').focus({preventScroll: true}); });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    // In the search, once empty, it leaves it, and the panel waits its turn.
+    if (document.activeElement === search) { if (!search.value) search.blur(); return; }
+    if (!opened) return;
+    const button = opened.querySelector('.open');
+    const inside = refine.contains(document.activeElement);
+    open(null);
+    if (inside) button.focus({preventScroll: true});
+  });
+  addEventListener('resize', shape);
+
+  // Opens a group and folds the one that was: the states of one go behind
+  // its button and the other's come out from behind theirs, and what is
+  // beside them makes room, all in one movement. The page is laid out at once as it
+  // ends, and each button is moved from where it was seen —in the middle of
+  // another movement too, so a click never waits—.
+  const FOLD = {duration: 380, easing: 'cubic-bezier(.3, .8, .3, 1)'};
+  function fold(open) {
+    const buttons = [...filters.querySelectorAll('button')];
+    const from = buttons.map(b => b.getBoundingClientRect().left);
+    const was = groups.find(g => g.classList.contains('on'));
+    for (const g of groups) g.classList.toggle('on', g === open);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const b of buttons) for (const a of b.getAnimations()) a.cancel();
+    const to = buttons.map(b => b.getBoundingClientRect().left);
+    buttons.forEach((b, i) => {
+      const g = b.parentNode, head = g.firstChild === b;
+      if (g !== open && g !== was) {
+        if (getComputedStyle(b).visibility !== 'hidden' && from[i] !== to[i]) b.animate([{transform: `translateX(${from[i] - to[i]}px)`}, {transform: 'none'}], FOLD);
+        return;
+      }
+      // Of the group's own, each is seen the whole way: the states travel
+      // solid, and the button shows over their pile as they arrive, or goes as
+      // they leave.
+      const comes = g === open ? !head : head;
+      const order = [...g.children].indexOf(b);
+      const seen = {visibility: 'visible', zIndex: head ? 9 : 8 - order};
+      b.animate([
+        {...seen, transform: `translateX(${from[i] - to[i]}px)`, opacity: comes && head ? 0 : 1},
+        {...seen, opacity: head ? (comes ? 1 : 0) : 1, offset: head ? .25 : .55},
+        {...seen, transform: 'none', opacity: comes ? 1 : 0},
+      ], FOLD);
+    });
+  }
+
   function press() {
     const c = chosen();
-    for (const [nav, key] of rows) for (const b of nav.children) b.setAttribute('aria-pressed', b.dataset[key] === c[key]);
+    for (const [nav, key] of rows) for (const b of nav.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset[key] === c[key]);
+    // `all` is of no group, and leaves open the one that was.
+    const its = groups.find(g => g.dataset.group === status || statesOf.get(g.dataset.group).includes(status));
+    if (its && !its.classList.contains('on')) fold(its);
+    for (const g of groups) g.classList.toggle('whole', g.dataset.group === status);
+    for (const [tab, nav, key] of tabs) {
+      const b = nav.querySelector('[aria-pressed="true"]');
+      tab.querySelector('.value').textContent = b ? b.firstChild.textContent : c[key];
+      tab.classList.toggle('set', c[key] !== 'all');
+      tab.querySelector('.clear').hidden = c[key] === 'all';
+    }
+    shape();
     waitingButton.setAttribute('aria-pressed', waiting);
-    groupRow.hidden = status !== 'testing';
+    groupButton.hidden = status !== 'testing';
     groupButton.setAttribute('aria-pressed', grouped);
   }
   // Any other filter than the build's, or a task in the hash: the list in
@@ -403,12 +586,17 @@
   for (const [nav, key] of rows) nav.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (key === 'status') { status = b.dataset.status; for (const t of tasks || []) t.sticky = false; }
-    else if (key === 'type') type = b.dataset.type;
-    else if (key === 'game') game = b.dataset.game;
-    else author = b.dataset.author;
-    update();
+    // The chosen state pressed again is its whole group.
+    if (key === 'status' && b.dataset.status === status && b.closest('.group')) return choose(key, b.closest('.group').dataset.group);
+    choose(key, b.dataset[key]);
   });
+  function choose(key, value) {
+    if (key === 'status') { status = value; for (const t of tasks || []) t.sticky = false; }
+    else if (key === 'type') type = value;
+    else if (key === 'game') game = value;
+    else author = value;
+    update();
+  }
   waitingButton.addEventListener('click', () => {
     waiting = !waiting;
     if (waiting) status = 'all';
@@ -506,7 +694,7 @@
     const shown = new Set();
     for (const t of candidates) {
       // The text is read the first time it is searched, and kept.
-      const ok = (status === 'all' || t.status === status || t.sticky) && (type === 'all' || t.type === type)
+      const ok = (inStatus(t) || t.sticky) && (type === 'all' || t.type === type)
         && (game === 'all' || (game === 'none' ? t.games.length === 0 : t.games.includes(game)))
         && (author === 'all' || (t.author || 'none') === author)
         && (!waiting || t.el.hasAttribute('data-waiting'))
@@ -563,7 +751,7 @@
       const ofGame = game === 'all' || (game === 'none' ? t.games.length === 0 : t.games.includes(game));
       const ofAuthor = author === 'all' || (t.author || 'none') === author;
       if (ofType && ofGame && ofAuthor && t.el.hasAttribute('data-waiting')) w++;
-      if (status !== 'all' && t.status !== status) continue;
+      if (!inStatus(t)) continue;
       n.type.all++; add(n.type, t.type);
       if (!ofType) continue;
       n.game.all++;
@@ -572,7 +760,7 @@
       if (!ofGame) continue;
       n.author.all++; add(n.author, t.author || 'none');
     }
-    for (const [nav, key] of rows.slice(1)) for (const b of nav.children) {
+    for (const [nav, key] of rows.slice(1)) for (const b of nav.querySelectorAll('button')) {
       const c = n[key][b.dataset[key]] || 0;
       b.lastChild.textContent = c;
       b.classList.toggle('empty', c === 0);
@@ -580,11 +768,11 @@
     waitingButton.lastChild.textContent = w;
   }
 
-  // Each row scrolled sideways so that its pressed button is in sight: a
+  // The states scrolled sideways so that the pressed one is in sight: a
   // filter chosen off the edge, kept in the URL, hid tasks with nothing on
   // screen saying so (taro's, 2026-11-28). Only the row moves, not the page.
   function reveal() {
-    for (const [nav] of rows) {
+    for (const nav of [filters]) {
       const b = nav.querySelector('[aria-pressed="true"]');
       if (!b) continue;
       const r = nav.getBoundingClientRect(), q = b.getBoundingClientRect();
@@ -858,7 +1046,7 @@
     }
     apply();
   }
-  const wantsClosed = () => !waiting && ['done', 'cancelled', 'all'].includes(status);
+  const wantsClosed = () => !waiting && ['done', 'cancelled', 'closed', 'all'].includes(status);
 
   document.addEventListener('DOMContentLoaded', () => {
     index();
@@ -974,6 +1162,7 @@
         const c = filters.querySelector(`[data-status="${st}"] .count`);
         if (c) c.textContent = +c.textContent + d;
       }
+      for (const g of groups) g.firstChild.lastChild.textContent = [...g.children].slice(1).map(b => b.lastChild).reduce((n, c) => n + +c.textContent, 0);
       t.status = s;
       // Queued for testing just now, or not in it any more.
       t.since = s === t.el.dataset.status ? t.el.dataset.since : new Date().toISOString();
