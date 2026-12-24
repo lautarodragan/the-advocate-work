@@ -111,9 +111,9 @@ the only page left without its route for this, and
 has it.
 
 **The sound of a 35 too, and 40 and 41**, in the same change: Ib's door knob, Sunset's
-silhouette, five maps of Vampires Dawn, A Blurred Line's map 2 and The Longing Ribbon's 33. A
+silhouette, four maps of Vampires Dawn, A Blurred Line's map 2 and The Longing Ribbon's 33. A
 route too long for the console's byte with its sounds would go without them; no port has one.
-In Vampires Dawn those effects take room in five maps' packages, and its instruments are
+In Vampires Dawn those effects take room in those maps' packages, and its instruments are
 resampled by about a fiftieth, some up and some down.
 
 **Ib's ball**, map 57, is its page's own route again, as in the original, and its neighbour's
