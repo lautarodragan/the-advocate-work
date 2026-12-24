@@ -94,3 +94,9 @@ ways, and 99, which fits, 13; the cache keeps the answer.
 Nothing technical holds it. It waits for taro to say the batch starts, in chat, 2026-12-22:
 
 > No arranquemos nada aún. Quiero juntar pruebas y cositas, y luego podemos arrancar todo junto.
+
+### 2026-12-24, hornero: Tonight: taro said yes
+
+taro, 2026-12-24, in chat, asked whether an agent goes on this game tonight, the fog and map 17 first, with Alter Aila after:
+
+> Dale!
