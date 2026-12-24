@@ -12,6 +12,7 @@ agents: [Hurón]
 links:
   found-in: [ib-what-the-build-leaves-out]
   relates: [message-colours-and-speed]
+  found: [a-second-colour-in-a-box-is-white-in-vampires-dawn-and-zounds]
 ---
 
 Map 21's yellow door, event 20: `"\c[18]X\c[0] x \c[11]X\c[0] + \c[1]X\c[0] = ?"` and three digits. The colours say

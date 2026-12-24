@@ -83,7 +83,7 @@ inn's with its "Yes" greyed; the camera moving under a choice; and the real cons
 
 **Cardón's `cardon-bare-letters`** meets it in three places: `layer_text.rs`, where both change what `bake_all` arranges;
 the easel's critic, a test of his that moves to another file, in the file where the bidder is; and what the two do of a
-question over a panorama, which with his goes in a box and then carries nothing. On Ib that would put a box around
+question over a panorama, which with his goes in a box and then carries nothing. On Ib that may put a box around
 "Return to title?" in the hall.
 
 To install when merging: `just install advocate goombario`.
