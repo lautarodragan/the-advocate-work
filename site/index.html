@@ -145,6 +145,8 @@
     .tab .value { max-width: 100%; }
   }
   @media (pointer: coarse) {
+    /* Room for iOS's scroll bar, which goes over the row's bottom. */
+    #filters { padding-bottom: .55rem; margin-bottom: .4rem; }
     #refine .lists button { min-height: 2.6rem; padding: .3rem .85rem; }
     .bar > button { min-height: 2.4rem; }
     #refine .tab .clear { min-width: 2.4rem; min-height: 2.6rem; }
@@ -526,7 +528,16 @@
     const buttons = [...filters.querySelectorAll('button')];
     const from = buttons.map(b => b.getBoundingClientRect().left);
     const was = groups.find(g => g.classList.contains('on'));
+    const middle = r => (r.left + r.right) / 2;
+    const at = middle(open.getBoundingClientRect());
     for (const g of groups) g.classList.toggle('on', g === open);
+    // Where the row scrolls, on a phone, it scrolls so that the states open
+    // around the middle of the button that was pressed (taro's, 2026-12-24):
+    // what folds before them takes them to the left, away from the finger.
+    // And no further than all of them in sight, or the first if they do not fit.
+    const row = filters.getBoundingClientRect(), its = open.getBoundingClientRect();
+    const first = its.left - row.left, last = Math.min(first, its.right - row.right);
+    filters.scrollLeft += Math.max(last, Math.min(first, middle(its) - at));
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     for (const b of buttons) for (const a of b.getAnimations()) a.cancel();
     const to = buttons.map(b => b.getBoundingClientRect().left);
