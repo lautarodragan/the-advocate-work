@@ -3,11 +3,11 @@ name: "ABL's opening maps have one row of blocks for the battle animations"
 description: "Maps 2 and 3 fill their sprite tiles, so 78, 62, 79 and 82 are still shrunk there: 85, 47, 69 and 47 %"
 type: improvement
 game: abl
-status: coded
-status-changed: 2026-12-23T22:50:52-03:00
+status: testing
+status-changed: 2026-12-24T10:56:04-03:00
 created: 2026-12-23T18:08:49-03:00
 author: carpintero
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -94,3 +94,7 @@ With the branch's tools (the-advocate `fdbc0d12`, ports `aa739bfb`): A Blurred L
 As built, with the smooth default, A Blurred Line has ten free half banks, one more than before the branch, and `$C0` 850 bytes, as before: the smooth versions are smaller than the whole ones they replace. With the animations whole it was eight.
 
 What the palette rule does in the other games is a draft with its question: [`a-battle-animation-that-shares-the-timer-s-palette-is-drawn-with-what-is-left-even-three-colours`](a-battle-animation-that-shares-the-timer-s-palette-is-drawn-with-what-is-left-even-three-colours.md).
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.

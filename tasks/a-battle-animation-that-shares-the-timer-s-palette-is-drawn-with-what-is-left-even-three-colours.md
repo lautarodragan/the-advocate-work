@@ -35,3 +35,13 @@ With few entries left of the timer's palette, an animation is drawn in three or 
 3. **The game's choice**: a key in `advocate.toml` with the maps, or the fewest colours, under which the map keeps its eight palettes and draws none.
 
 Recommendation: 2. "Hide no animation" was asked for A Blurred Line, where the entries are thirteen; three colours nobody has seen.
+
+## Log
+
+### 2026-12-24, hornero: Joined with the timer's few colours, it is ten maps
+
+On the merged tree, where the timer's digits yield to the characters first,
+fewer maps need to share: The Longing Ribbon ten and no longer seventeen
+—5, 35, 36, 39, 44, 64, 83, 88, 94 and 95, still three entries—, Ib none of
+its nine, and A Blurred Line the same two with thirteen. So the question is
+about The Longing Ribbon alone.

@@ -3,11 +3,11 @@ name: "A battle animation's drawing of three rows or more shows late"
 description: "One row of blocks goes up a vblank and a frame lasts two: a bigger drawing is late and the next may be skipped"
 type: improvement
 game: abl
-status: coded
-status-changed: 2026-12-23T22:50:04-03:00
+status: testing
+status-changed: 2026-12-24T10:56:04-03:00
 created: 2026-12-23T18:08:49-03:00
 author: carpintero
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -129,3 +129,7 @@ Whole, counted in the entry above on the maps that were recorded; smooth, from t
 Captures of the default, to look at before it is merged: `/shared/captures/2026-12-23-abl-animations-rows-and-smooth/` —map 3 and map 105, each whole and smooth, sheets and videos—.
 
 Not covered by a ROM test: a smooth animation on a map with more than two rows; the test game's only big animation is listed as whole, for the cases of the rows. A unit test covers the choice of the version.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.

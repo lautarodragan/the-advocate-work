@@ -2,12 +2,12 @@
 name: "A box over a big picture is not seen on a map with a panorama"
 description: "With a picture of the whole screen up on the test game's lookout or haze, a ShowMessage opens and waits for its key but nothing of its window is drawn; on a map without a panorama it is"
 type: bug
-status: coded
-status-changed: 2026-12-24T02:41:27-03:00
+status: testing
+status-changed: 2026-12-24T10:56:04-03:00
 created: 2026-12-22T01:53:32-03:00
 author: mulita
 agents: [Mulita]
-assignee: mulita
+assignee: taro
 links:
   found-in: [a-big-picture-that-replaces-another-blinks]
 ---
@@ -56,3 +56,7 @@ With the-advocate at `18f58258` plus `mulita-cards`, on both cores: the box is d
 `Sunrise` with its transparent colour on, the one of the capture above, is a band of BG2 on these tools and no big picture, and it goes while the box is up because its lines are the window's: that is the rule at the top of `runtime/band.s`, not this bug.
 
 What mended it was not bisected. The cases `box-over-a-big-picture-and-a-panorama` and `box-over-a-big-picture-and-a-veil` hold it from now on; nobody has seen them red. With them, there is nothing left to do here.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.
