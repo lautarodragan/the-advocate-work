@@ -2,8 +2,8 @@
 name: "Ib: a door's password is told by three colours, and one is drawn"
 description: "Map 21's locked door asks X x X + X, each X of the colour of the painting that holds its number; the console's message has one colour of its own, so two of the three are white and the order has to be guessed"
 type: bug
-status: queued
-status-changed: 2026-12-23T15:21:17-03:00
+status: doing
+status-changed: 2026-12-23T22:11:14-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
 assignee: huron

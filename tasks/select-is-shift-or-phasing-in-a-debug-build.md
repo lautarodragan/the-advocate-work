@@ -2,8 +2,8 @@
 name: "Select is RM2k's Shift, or phasing in a debug build"
 description: "The pad has no Shift, so what a game does with it is lost: leaving a tape in LISA, going back to the title in Ib. Select becomes Shift; a debug build can turn it into phasing from the debug screen's options, and the project's .toml says which of the two it starts as"
 type: feature
-status: testing
-status-changed: 2026-12-23T20:11:40-03:00
+status: done
+status-changed: 2026-12-23T21:15:31-03:00
 created: 2026-12-23T15:07:45-03:00
 author: taro
 assignee: taro

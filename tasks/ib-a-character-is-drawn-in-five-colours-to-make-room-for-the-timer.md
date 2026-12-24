@@ -2,8 +2,8 @@
 name: "Ib: on 42 maps a character is drawn in five colours to make room for the timer"
 description: "Where the palettes are full, the timer's digits take eleven entries of one character's palette, and it is drawn in the three to six colours left: people, pictures on the walls, Garry; on The Longing Ribbon, 27 maps. The timer could be the one that is lent colours"
 type: bug
-status: queued
-status-changed: 2026-12-23T15:01:50-03:00
+status: coded
+status-changed: 2026-12-24T00:09:36-03:00
 created: 2026-12-23T08:34:29-03:00
 author: chaja
 agents: [Chajá]
@@ -86,3 +86,51 @@ look at how much of the screen each one is.
 ### 2026-12-23, hornero: Queued
 
 It waits for the analysis by hand of Ib's timer, which changes which maps it touches.
+
+### 2026-12-23, Chajá: The digits yield, down to four colours
+
+**Ib has none left**: its timer is never shown, and since
+[`ib-the-timer-keeps-colours-on-maps-it-cannot-run-on`](ib-the-timer-keeps-colours-on-maps-it-cannot-run-on.md) no map
+of it carries digits. So its drawing was not touched: nobody would see it. What this does is for the other games whose
+timer does show, The Longing Ribbon above all.
+
+**taro's (2)**, in Wally's `sprites/extras.rs` and `sprites/split.rs`: where no palette has room for all of the digits'
+colours, they are drawn in as many as one has, merging each time the one that shows least, down to `[graphics]
+timer_min_colors`. Only where not even those fit does a character make room, and just for those: with four it keeps
+eleven or more. Digits with four colours or fewer, A Blurred Line's two and Zounds' and El Dorado's three, are as they
+were.
+
+**Four, by looking**: a shadow and three shades. At three the fade of The Longing Ribbon and The Way goes, and at two
+Sunset Over Imdahl's red falls into the shadow.
+
+![The digits of The Longing Ribbon, Sunset Over Imdahl and The Way's Royal: whole, and in 6, 5, 4, 3 and 2 colours](images/ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer/digits-by-colours.png)
+
+**The Longing Ribbon, measured** from the-advocate `18f58258` to `chaja-timer-colours`:
+
+| | before | hidden starts out | and the digits yield |
+|---|---|---|---|
+| maps that carry the digits | 81 | 74 | 74 |
+| characters brought down, and to how many colours | 27, to 3 or 4 | 25, to 3 or 4 | 18, to 11 or 12 |
+| maps where the digits borrow a whole palette | 12 | 11 | 4 |
+
+![The statue of map 21 and the digits of maps 21, 95, 87 and 33](images/ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer/the-longing-ribbon-before-and-after.png)
+
+The four are 7, 20, 77 and 104, where every palette is shared and there is no one character to bring down; the digits
+read well there too. On 7 and 104 they had their own colours before.
+
+**What comes with it**: maps 21, 33, 80, 84 and 87 now have the blows' animations, whose box had lost its palette to the
+timer. It takes a row of the sprites' tiles too: on map 33 the slots the events take turns in go from eleven to seven,
+and on 87 six graphics borrow a palette that had their own. It is the trade every map without a timer already makes.
+
+The captures are in `/shared/captures/2026-12-23-the-timer-in-few-colours/`.
+
+### 2026-12-24, Chajá: coded: what was run
+
+Run on `chaja-timer-colours`, which has both tasks: every crate's tests, 1714; the test game, 2695 passed; the ports'
+boot, all games: Ib's 208 and the rest's 440, with the two goldens of Ib committed. A Blurred Line's cartridge is the
+same byte for byte as without the change, so its suite was not run.
+
+To install when merging: `advocate`.
+
+Not covered by a test: no golden of The Longing Ribbon has the timer on screen, and its captures here have it put on
+by hand; that the trade of slots for blows on its map 33 looks right in play was not looked at.
