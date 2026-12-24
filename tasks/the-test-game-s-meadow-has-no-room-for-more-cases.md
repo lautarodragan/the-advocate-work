@@ -3,8 +3,8 @@ name: "The test game's meadow has no room for more cases"
 description: "The tester's pages are the meadow's bytecode, which decompresses to WRAM up to 19,968 bytes; past that it runs from the cartridge, and the case that asks for a page carried over its Teleport goes red: the next cases added do it"
 type: test
 game: advocate
-status: coded
-status-changed: 2026-12-24T10:07:46-03:00
+status: done
+status-changed: 2026-12-24T10:36:51-03:00
 created: 2026-12-24T02:16:52-03:00
 author: mulita
 assignee: mulita
@@ -91,3 +91,7 @@ What no test covers any more: the tester's other cases that go on after their
 swap's, the save's, the parlour's and the shuttle's tests.
 
 To install when merging: `advocate`.
+
+### 2026-12-24, hornero: Merged and done
+
+On main with the-advocate `78fb867a`, the whole of the suites green on it. Nothing of it is played, so it closes here.

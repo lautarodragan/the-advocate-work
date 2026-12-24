@@ -2,8 +2,8 @@
 name: "The code banks are full: the next features do not link"
 description: "With one night's branches together the test game's fullest cartridge went 349 bytes over in bank C1, and has 92 left in FF: the engine needs a sixth code bank, taken only by the cartridges that need it"
 type: optimization
-status: coded
-status-changed: 2026-12-24T10:06:23-03:00
+status: done
+status-changed: 2026-12-24T10:36:51-03:00
 created: 2026-12-24T08:56:35-03:00
 author: hornero
 assignee: aguara
@@ -91,3 +91,7 @@ space` and ABL's `test_space`— and in the book. To install: `advocate` and
   `tests/assemble.rs` on a toy program. And a `lda table, x` out of a loose
   segment that counts on another's bank is seen by ABL's
   `test_jumps_between_banks` only, not by Goombario.
+
+### 2026-12-24, hornero: Merged and done
+
+On main with the-advocate `78fb867a`, the whole of the suites green on it. Nothing of it is played, so it closes here.
