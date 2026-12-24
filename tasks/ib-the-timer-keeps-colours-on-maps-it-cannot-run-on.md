@@ -2,8 +2,8 @@
 name: "Ib: the timer keeps colours on maps where it cannot run"
 description: "The converter reserves the timer's colours on every map of Ib, because it cannot tell where the timer can be running; following the game by hand may leave most maps out, with what the .toml already has for it"
 type: research
-status: doing
-status-changed: 2026-12-23T20:30:34-03:00
+status: coded
+status-changed: 2026-12-24T00:09:36-03:00
 created: 2026-12-23T15:01:50-03:00
 author: taro
 assignee: chaja
@@ -103,3 +103,7 @@ Book of Three, Desert Nightmare, Dooms 2, El Dorado, Frozen World, LISA and Vamp
 **Ib, played whole by its tests**: 208 pass and two goldens changed, looked at and committed: the green portrait of
 `ib-frame-of-four`, and a vase and a sign in `ib-lights-second`. The vase has its shades back; the sign, a tile, borrows
 another brown.
+
+### 2026-12-24, Chajá: coded
+
+The runs are in the log of [`ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer`](ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer.md): the two were run together. To install when merging: `advocate`.

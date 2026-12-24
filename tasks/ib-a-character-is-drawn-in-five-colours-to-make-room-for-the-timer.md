@@ -2,8 +2,8 @@
 name: "Ib: on 42 maps a character is drawn in five colours to make room for the timer"
 description: "Where the palettes are full, the timer's digits take eleven entries of one character's palette, and it is drawn in the three to six colours left: people, pictures on the walls, Garry; on The Longing Ribbon, 27 maps. The timer could be the one that is lent colours"
 type: bug
-status: doing
-status-changed: 2026-12-23T20:56:24-03:00
+status: coded
+status-changed: 2026-12-24T00:09:36-03:00
 created: 2026-12-23T08:34:29-03:00
 author: chaja
 agents: [Chajá]
@@ -123,3 +123,14 @@ timer. It takes a row of the sprites' tiles too: on map 33 the slots the events 
 and on 87 six graphics borrow a palette that had their own. It is the trade every map without a timer already makes.
 
 The captures are in `/shared/captures/2026-12-23-the-timer-in-few-colours/`.
+
+### 2026-12-24, Chajá: coded: what was run
+
+Run on `chaja-timer-colours`, which has both tasks: every crate's tests, 1714; the test game, 2695 passed; the ports'
+boot, all games: Ib's 208 and the rest's 440, with the two goldens of Ib committed. A Blurred Line's cartridge is the
+same byte for byte as without the change, so its suite was not run.
+
+To install when merging: `advocate`.
+
+Not covered by a test: no golden of The Longing Ribbon has the timer on screen, and its captures here have it put on
+by hand; that the trade of slots for blows on its map 33 looks right in play was not looked at.
