@@ -11,6 +11,7 @@ agents: [Calandria]
 game: abl
 links:
   found-in: [a-panorama-is-black-behind-a-message-without-its-background]
+  relates: [ib-the-floor-is-black-behind-return-to-title-where-it-is-the-panorama]
 ---
 
 RM2k writes the text straight over the sky. The console shows the sky beside
