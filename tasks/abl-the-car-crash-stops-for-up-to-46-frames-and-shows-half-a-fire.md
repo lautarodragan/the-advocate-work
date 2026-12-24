@@ -3,11 +3,11 @@ name: "ABL: the car crash stops for up to 46 frames, and shows half a fire"
 description: "The race of Escape Lashe City: on a crash the game stands still for 18 to 24 frames, three times, and the fire's drawing is on screen without its lower part for two frames"
 type: bug
 game: abl
-status: coded
-status-changed: 2026-12-24T14:42:33-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-24T12:10:11-03:00
 author: taro
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -90,3 +90,7 @@ The far RAM is short in Vampires Dawn: with `main`'s pictures in turns and the f
 ### 2026-12-24, Carpintero: And with Calandria's merge
 
 the-advocate `95034106`, the ports `f596f88d`: A Blurred Line's suite, 661 passed; every port built; the test game's animations, kept effects and moved events. Not the whole test game nor the ports' boot again.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.

@@ -3,12 +3,12 @@ name: "The Longing Ribbon: the intro's title and credits, and other pictures, ar
 description: "On twenty-odd maps the sprite bank or its palettes have no room for the map's pictures: the intro loses the game's name and its credits over the road, map 12 the cliffs, map 96 the last boss"
 type: feature
 game: the-longing-ribbon
-status: coded
-status-changed: 2026-12-24T12:37:09-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-18T00:23:41-03:00
 author: tijereta
 agents: [Tijereta]
-assignee: tijereta
+assignee: taro
 links:
   found-in: [the-longing-ribbon-becomes-a-port]
   found: [the-longing-ribbon-the-intro-s-title-and-gibmaker-s-card, the-longing-ribbon-the-pictures-of-its-other-maps]
@@ -227,3 +227,7 @@ byte but for the build's id.
   on the test game's meadow, that a few dozen cycles more in `vram_drain` put
   it in the next one, and `test_boxes_around_screens` red. What is new there
   asks one byte first.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.

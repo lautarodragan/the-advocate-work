@@ -3,11 +3,11 @@ name: "Ib: events that cover the wall show as a square of another grey"
 description: "On map 4, 2F Above Entrance, nine events cover a drawing of the map with the plain wall's tile; as objects they lose colours, and a square of 48x48 is seen"
 type: bug
 game: ib
-status: coded
-status-changed: 2026-12-24T14:11:30-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-24T13:57:33-03:00
 author: taro
-assignee: hornero
+assignee: taro
 agents: [Hornero]
 ---
 
@@ -46,3 +46,7 @@ Ports `d48f8f29`. Ib's tests, 209 passed and one golden moved, looked at: eighte
 ### 2026-12-24, hornero: The rain, counted right
 
 The commit says the rain is no longer a step off on eight maps: they are seven, 1, 4, 27, 33, 53, 64 and 103. The three where it is now are 30, 42 and 142.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.

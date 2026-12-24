@@ -3,11 +3,11 @@ name: "ABL: two Talans as the screen goes dark before the vidcast"
 description: "On map 44 the party's Talan appears under the event that is Talan while the screen is still going dark, for the last frames before the Teleport to map 45"
 type: bug
 game: abl
-status: coded
-status-changed: 2026-12-24T14:18:47-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-24T12:10:11-03:00
 author: taro
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 ---
 
@@ -65,3 +65,7 @@ Branch `calandria-leader` in the-advocate (`152b3646`), the ports (`7b8f1bc4`) a
 the docs, with `main` merged. Whole on that tree and green: the test game, ABL's
 suite with no golden changed, the ports' build and boot, `just rust-test`, `just
 test` and `just lint`. To install when merging: `just install advocate`.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.

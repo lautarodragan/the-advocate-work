@@ -3,11 +3,11 @@ name: "Ib: the floor is black behind \"Return to title?\" where it is the panora
 description: "On the maps whose panorama is seen, 32 of Ib's, a message without its window leaves its lines black from side to side where the ground is the panorama; since the map is seen dark behind \"Return to title?\", the band is seen on the gallery's main hall, map 5"
 type: bug
 game: ib
-status: coded
-status-changed: 2026-12-24T15:14:56-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-23T20:19:17-03:00
 author: huron
-assignee: huron
+assignee: taro
 agents: [Hurón]
 links:
   found-in: [ib-a-dimmed-map-is-a-black-one]
@@ -87,3 +87,7 @@ question over a panorama, which with his goes in a box and then carries nothing.
 "Return to title?" in the hall.
 
 To install when merging: `just install advocate goombario`.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.

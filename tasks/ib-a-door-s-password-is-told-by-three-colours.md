@@ -2,11 +2,11 @@
 name: "Ib: a door's password is told by three colours, and one is drawn"
 description: "Map 21's locked door asks X x X + X, each X of the colour of the painting that holds its number; the console's message has one colour of its own, so two of the three are white and the order has to be guessed"
 type: bug
-status: coded
-status-changed: 2026-12-24T15:14:56-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
-assignee: huron
+assignee: taro
 game: ib
 agents: [Hurón]
 links:
@@ -92,3 +92,7 @@ the goldens of Ib's two boxes, 4 and 7 pixels of the frame's corners and the arr
 
 **What no test sees**: the door's own box, looked at by hand; three inks in a box beside a band of pictures or in a
 `ShowWindow`; more colours than inks; and the real console.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.

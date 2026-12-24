@@ -3,11 +3,11 @@ name: "On ABL's map 311 a vblank's uploads ended on the screen's line 3"
 description: "Measured with --vblank-probe: twice, during the second animation 77 of the scene, flush_video ended past the vblank, on line 3 of the next frame"
 type: bug
 game: abl
-status: coded
-status-changed: 2026-12-24T11:43:45-03:00
+status: testing
+status-changed: 2026-12-24T16:25:24-03:00
 created: 2026-12-23T21:22:51-03:00
 author: carpintero
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -43,3 +43,7 @@ Read again with `--vblank-probe` on maps 311 and 215 before that last change, wi
 ### 2026-12-24, Carpintero: The probe again, with everything in
 
 the-advocate `8716e96e`: tick 23 of the second 77 ends on line 249, where it was the third line of the picture, and tick 5 on 260. No vblank of the two scenes goes past 260.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 2ee542dd, the ports 29488b18.
