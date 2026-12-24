@@ -2,12 +2,13 @@
 name: "Ib: the timer keeps colours on maps where it cannot run"
 description: "The converter reserves the timer's colours on every map of Ib, because it cannot tell where the timer can be running; following the game by hand may leave most maps out, with what the .toml already has for it"
 type: research
-status: queued
-status-changed: 2026-12-23T15:01:50-03:00
+status: doing
+status-changed: 2026-12-23T20:30:34-03:00
 created: 2026-12-23T15:01:50-03:00
 author: taro
 assignee: chaja
 game: ib
+agents: [Chajá]
 links:
   found-in: [ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer]
 ---
