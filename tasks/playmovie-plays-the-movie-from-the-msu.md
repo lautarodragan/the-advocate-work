@@ -2,8 +2,8 @@
 name: "PlayMovie plays the movie from the .msu"
 description: "The video player tried on the FX Pak goes in the tools: a converter stage that decodes a game's movie with ffmpeg into the .msu and a track, and a screen of the runtime that plays it. Without the MSU-1 a movie stays as it is today"
 type: feature
-status: doing
-status-changed: 2026-12-23T20:30:34-03:00
+status: coded
+status-changed: 2026-12-24T02:26:21-03:00
 created: 2026-12-22T11:39:25-03:00
 author: hornero
 assignee: aguara
@@ -139,3 +139,26 @@ tests clear it (the-advocate `25bdc8cd`).
 do not have; the dash above the picture, which they do not draw; and a movie played over a map with
 colour math or a mask on BG1 —it goes through `pano_mode3`, as every screen that opens over a map,
 but no case plays one there—.
+
+### 2026-12-24, Aguará: Verified whole, on the branches
+
+the-advocate `aguara-movie` at `6f311645`, ports at `15229403`, the book at `47c7c29`; `main` of the
+three had not moved, so there was nothing to merge in.
+
+Run with the branch's tools, installed in its worktree:
+
+* `just test-game`: 2710 passed, both cores, the movie's fifteen among them;
+* `just test` and `just lint` —rustfmt, clippy, Goombario over every cartridge of the test game—: green.
+  `just test` was red once, on the names test reading the clip as text, fixed in `274f4f3f`;
+* `just rust-test` with the real SoundFont: every crate green, after a doc example rustdoc took for
+  Rust (`6f311645`, a comment: the suites above ran on the binary from before it);
+* the ports: `just build` links every game, `just boot` 648 passed, and ABL's `just tests` 659 passed.
+
+**A game without movies pays nothing**: Dooms 2 built by `main`'s tools and by these is byte for byte
+equal but for the build's id, by `advocate compare`, the `.msu` too. Dooms 2 keeps skipping its movie:
+its project has no `[movie]`.
+
+Captures of the test game's clip playing, for the look: `/shared/captures/2026-12-24-playmovie-from-the-msu/`.
+A gradient of every hue shows steps at 255 colours a picture; Ib's movie, a drawing, does not.
+
+To install after the merge: `just install advocate`.
