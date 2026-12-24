@@ -7,7 +7,7 @@ status: draft
 status-changed: 2026-12-23T18:08:14-03:00
 created: 2026-12-23T18:08:14-03:00
 author: carpintero
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -55,6 +55,29 @@ In the chat, on this and on the size against the frames:
 ### 2026-12-23, hornero: to be tried, and shown
 
 It cannot be chosen without seeing it, and nobody has. The dithered one and the opaque one are tried on ABL's 142 and on the flame of 78 that fades, through the NTSC filter and raw, beside the original; the captures come back here and the question with them.
+
+### 2026-12-24, Carpintero: a question for taro
+
+Tried, in captures only; nothing of it is in a branch. `/shared/captures/2026-12-23-abl-half-transparent-animations/`, each sheet as today, opaque from half, dithered, left to right.
+
+![142 on map 58: as today nothing, opaque a solid cross, dithered a mesh](images/abl-a-battle-animation-all-half-transparent-is-not-drawn/142-as-today-opaque-dithered-raw.png)
+
+![the opening's flame fading, through an approximated NTSC: an outline, a solid flame, a mesh](images/abl-a-battle-animation-all-half-transparent-is-not-drawn/78-fading-as-today-opaque-dithered-ntsc-approximation.png)
+
+What they show:
+
+* **142, the detect aura**: a cream cross over the guard. Opaque, it is solid and covers him; dithered, a mesh, raw and through the filter alike at this size. And **RPG_RT showed nothing of it** in the one take made —the 2015 runtime under Wine, three seconds of the scene—, which is not explained: either that runtime does not draw it there or the take missed it. If the original shows nothing, today's "not drawn" is the faithful one.
+* **The flame that fades** (78): today its last frames are an outline, the pixels still over half. Opaque changes almost nothing: the flame stays a frame longer and goes at once. Dithered, it goes through a mesh that through the filter reads as the flame thinning out.
+* The dithered rule also touches every animation's soft edges, so its goldens move, all of them a little.
+
+The NTSC sheets are an approximation made with PIL, not blargg's filter: the folder's README says how.
+
+1. **Dithered**: solid from two thirds of the alpha, a checkerboard for the middle third. The fades read as fades; 142 shows as a mesh.
+2. **Opaque from half**: 142 shows solid; nothing else changes that is seen.
+3. **As it is**: 142 not drawn, the fades end in an outline.
+4. **Dithered, and 142 looked at again in the original first**: the same as 1, after a second take of RPG_RT says whether the aura is there at all.
+
+Recommendation: 4. The fade is where the dither earns its place, and it is in the first scene of the game; 142 is one animation whose original nobody has seen drawn.
 
 ## Log
 

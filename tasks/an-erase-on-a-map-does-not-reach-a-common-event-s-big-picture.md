@@ -38,3 +38,7 @@ erases, as `other_sets` does for the small ones between bodies.
 ### 2026-12-18, hornero: To be reproduced first
 
 Stays a draft: read in the code and not reproduced. First, on Desert Nightmare's maps 115 and 161, whether anything stays on the screen.
+
+### 2026-12-23, Mulita: the same registry says what one left out takes down
+
+Since `mulita-cards` (`aa0461d6`) a `ShowPicture` that is shown takes down what its number had whoever showed it, map or common event: the console asks when it runs. One the converter leaves out takes down the big one of its number by an `OP_PICTURE_ERASE` the compiler writes, from this same registry, so a map's page still does not reach a common event's. Whoever fixes the erase fixes both.

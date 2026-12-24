@@ -2,11 +2,12 @@
 name: "A box over a big picture is not seen on a map with a panorama"
 description: "With a picture of the whole screen up on the test game's lookout or haze, a ShowMessage opens and waits for its key but nothing of its window is drawn; on a map without a panorama it is"
 type: bug
-status: todo
-status-changed: 2026-12-22T05:50:46-03:00
+status: testing
+status-changed: 2026-12-24T10:56:04-03:00
 created: 2026-12-22T01:53:32-03:00
 author: mulita
 agents: [Mulita]
+assignee: taro
 links:
   found-in: [a-big-picture-that-replaces-another-blinks]
 ---
@@ -47,3 +48,15 @@ on, on these tools, it is no big picture any more (`BIG_FLAGS` 0), the map is
 seen, and **the picture is not on the screen while the box is up**, at 60 % and
 at 140 %. Whether that is the band giving its place to the window was not
 looked into. What changed since `ef3e4466` was not bisected.
+
+### 2026-12-23, Mulita: not reproduced either, and a case keeps it
+
+With the-advocate at `18f58258` plus `mulita-cards`, on both cores: the box is drawn over `Sunrise` whole at 60 % on the lookout, and over `Chart` with its transparent colour on, which is a big picture with holes, on the lookout and on the haze.
+
+`Sunrise` with its transparent colour on, the one of the capture above, is a band of BG2 on these tools and no big picture, and it goes while the box is up because its lines are the window's: that is the rule at the top of `runtime/band.s`, not this bug.
+
+What mended it was not bisected. The cases `box-over-a-big-picture-and-a-panorama` and `box-over-a-big-picture-and-a-veil` hold it from now on; nobody has seen them red. With them, there is nothing left to do here.
+
+### 2026-12-24, hornero: delivered
+
+In the builds to play: the-advocate 78fb867a, the ports 1911f9c2.

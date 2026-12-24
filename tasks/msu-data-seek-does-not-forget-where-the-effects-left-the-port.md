@@ -2,8 +2,8 @@
 name: "msu_data_seek does not forget where the effects left the port"
 description: "The backdrops' seeks and the save's flush move the MSU-1's data port without resetting MSU_SE_NEXT, so the next sound effect from the .msu could take the port as in place and read from wherever the seek left it; read, not seen"
 type: bug
-status: queued
-status-changed: 2026-12-24T00:16:24-03:00
+status: doing
+status-changed: 2026-12-24T20:03:48-03:00
 created: 2026-11-23T04:19:38-03:00
 author: chaja
 agents: [Chajá, cardon, Calandria]

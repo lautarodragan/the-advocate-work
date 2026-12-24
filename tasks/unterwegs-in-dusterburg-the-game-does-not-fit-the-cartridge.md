@@ -3,11 +3,12 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: todo
-status-changed: 2026-12-19T19:43:04-03:00
+status: queued
+status-changed: 2026-12-24T14:17:15-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
-agents: [Chajá]
+agents: [Chajá, Carpintero]
+assignee: carpintero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]
@@ -186,3 +187,7 @@ stays in the ports' `chaja-uid`, and waits for taro's answers.
 ### 2026-12-19, hornero: Decided: the faces to the .msu
 
 taro chose (1) on 2026-12-19. To todo; not started.
+
+### 2026-12-24, hornero: What it waits for: the game's first minutes
+
+After the fog and map 17, by the same agent: the faces to the `.msu`, as taro chose on 2026-12-19.
