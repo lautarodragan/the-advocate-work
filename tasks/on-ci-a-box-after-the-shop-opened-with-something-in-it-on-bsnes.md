@@ -2,8 +2,8 @@
 name: "On CI a box after the shop opened with something in it, on bsnes"
 description: "test_a_box_after_a_screen_opens_empty was red once on GitHub, on the-advocate 157bbe02, on bsnes alone, whose RAM starts with garbage; twelve runs here were green"
 type: bug
-status: doing
-status-changed: 2026-12-24T15:16:10-03:00
+status: coded
+status-changed: 2026-12-24T16:50:50-03:00
 created: 2026-12-24T13:57:34-03:00
 author: hornero
 assignee: tijereta
@@ -103,3 +103,9 @@ Four goldens of the test game move, a frame along: `terrace-rain-first-box`,
 that it is only that: the terrace's old golden is the next frame to the pixel,
 the haze's the one before but for the arrow's blink. Forty runs of each on both
 cores, green. In the same folder of `/shared/captures/`.
+
+### 2026-12-24, Tijereta: Verified, and coded
+
+On the-advocate `0df288cd` and ports `73caa5c2`: the task's case 100 times on bsnes,
+green; the test game 2814 passed; `just lint`; ABL 661 passed; the ports' build and
+boot 655 passed. To reinstall when merging: `advocate`.
