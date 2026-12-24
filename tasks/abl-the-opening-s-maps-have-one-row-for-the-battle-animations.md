@@ -34,3 +34,38 @@ The same wall keeps four of ABL's animations —6, 13, 14 and 18, on map 157— 
 ### 2026-12-23, hornero: promoted by Hornero: it is what is left of taro's two goals
 
 taro asked for every animation, at its size, before anything else. This is the rest of it, towards RM2k: 78, 62, 79 and 82 on maps 2, 3 and 105, and the four of map 157 that are not drawn. First the measure of each way —how many tiles each layout leaves for the sprites' second table, on those maps—, then the cheapest that reaches them. Queued for Carpintero.
+
+### 2026-12-23, Carpintero: Measured: where each way to more rows breaks, on maps 2, 3, 105 and 157
+
+At the-advocate `18f58258` and the ports `711a1546`, ABL's release cartridge, from a throwaway print of each map's request to the emitter: its layout, and what it spends of each piece.
+
+#### What each map spends
+
+| map | layout | sprite tiles: bank / layout | ground's tiles, 64-byte units: used / layout | panorama's tiles | sprite palettes: colours in each |
+|---|---|---|---|---|---|
+| 2 | `WINDOW_PANORAMA_BG` (mode 3) | 384 / 384 | 376 / 384 | 320 / 320 | seven: 15, 15, 15, 15, 15, 11, 3, and the box's |
+| 3 | `WINDOW_PANORAMA_M1` (mode 1) | 210 / 256 | 128 / 256 | 768 / 768 | seven of 15, and the box's |
+| 105 | `WINDOW_PANORAMA_M1` | 192 / 256 | 36 / 256 | 768 / 768 | 15 x 6, 3, and the box's |
+| 157 | `WINDOW` | 222 / 448 | 103 / 448 | none | eight of 15: no box |
+| 9 | `WINDOW` | 286 / 448 | 361 / 448 | none | 15 x 7, and an eighth with the timer's 2: no box |
+
+Map 3's bank is 210 and not 256: its animations' row is at 128, and the 18 tiles of its tile-drawn events' looks start the row after it, which is why nothing is past its bank.
+
+#### The ways
+
+1. **The sprites' second name table, elsewhere** (`OBSEL`'s name select: the tiles 256 to 511 the OAM names go 4, 8, 12 or 16 KB words past the first table). It reaches word `$1000` to `$4FFF` with the sprites at 0: the ground's tiles in every layout, never the window's nor the layer above's. What a map leaves there is the end of its ground's piece.
+   * Map 3: its ground ends at `$3000`; the table at `$3000` is whole: **4 rows more, 5 in all**. 79 and 82 need 3, 78 needs 2.
+   * Map 105: the same table, **4 more, 6 in all**. 62 needs 4.
+   * Map 2: **none**. Eight units of its ground are free, 16 sprite tiles. Every word of its VRAM is taken: 12 KB of sprites, 24 of ground, 10 of panorama, 8 of window, and the four tilemaps.
+   * Breaks: on a layout whose sprites go past the first table —384, 448, 512— the second holds the rest of the bank, the arrow, the gold window and the pictures, which the runtime addresses from the sprites' base in twelve places; moving it there is a change to all of them. So the rule is for the layouts of 256, where nothing of the map's is numbered past 255. And what writes over the ground's tiles —a big picture, the screens over the map— takes the rows with it until the map is loaded again.
+2. **A band of BG2.** A band draws from the same sprite tiles the objects do —BG2 reaches them past its base—, so it gives no tile to a map that has none: what it gives is the line's 34 slivers and colour math for the fades. BG2 could also reach the window's 240 text tiles, 3.75 rows, free while no box is open. It takes a background palette past the map's —map 2's ground is at 8 bits with the layer above's palettes after it—, twelve rows of the window's tilemap, 96 lines at most, with the camera at rest, and on maps 2, 3 and 105 BG2 or BG3 is the panorama, which the band would cover on its lines. 62 travels over 384 lines. It breaks first on the 96 lines, then on the panorama.
+3. **Poses that lend their tiles.** Map 2's bank: 256 tiles of characters, 13 slots; a row with the timer's eleven digits and the drops, 15 of its 64 tiles; and the animations' row. Lending a slot's block while an animation plays needs to know nobody shows it then, which the converter does not know of an event a command moves; what exists for that is the slot cache, where a character waits for a slot when more are in view than slots. It breaks on who is on the screen during the scene, which is exactly when the opening's animations play.
+4. **Tile-drawn events as 8x8 objects** (found while measuring; not in the list): map 2's debug cartridge keeps eight events drawn with a tile as 32x32 objects, a block of 16 tiles each, because no line or slot asks for the small ones. As 8x8 objects a look is 4 tiles. In the release cartridge they are not objects at all —drawn into the background—, so there it frees nothing.
+
+#### The palette, on maps 157 and 9
+
+Neither has a sprite palette for the box, and for the same reason: **the timer's digits**. With seven palettes for the characters the digits found no free entries, so Wally gave the characters the eight —"unless the timer does not fit with seven"—: on map 9 they still took seven, and the timer opened the eighth for its two colours; on map 157 they spread over the eight. The plan's lent palette —the animation in the nearest colours of a character's— would draw each animation with colours that are not its own, tone it with the screen and flash it with its lender. The measure says a cheaper way: **the timer opens the eighth and the box shares it**, the digits in its first entries, the animations in the rest; the characters stay in seven, as on every other map that shows animations.
+
+#### What is built from this
+
+The second name table, for maps 3 and 105 and any map on a layout of 256; the shared palette, for maps 9 and 157. Map 2 stays with one row: nothing reaches it without taking from something else on the screen.

@@ -38,3 +38,39 @@ A battle animation at its size whose drawings take three rows of blocks or more 
 4. **Two rows a vblank where the vblank has room**: measured first; the animation's 2 KB already takes four of the five poses a vblank uploads, so this needs the map to upload nothing else those frames.
 
 Recommended: look at the delivered build first —82 on map 311, 81, 93—; if it reads as choppy, 3 with 2 as the default.
+
+## Log
+
+### 2026-12-23, Carpintero: At speed, against the original: the count, and two rows a vblank measured
+
+At the-advocate `18f58258` and the ports `711a1546`, the debug build, with the tools of `main`. Four animations whose drawings take three rows or more, each in the scene of the game that plays it: 82 (`global`, twice) on map 311, 81 on 215, 93 on 212 and 62 at 95 % on 147. Both sides sent into the scene the same way —the game's start, the scene's switch, the jump—; the original is RPG_RT_2015 under Wine, captured at 60 frames a second. The videos, side by side at real speed and six times slower, and the whole count: `/shared/captures/2026-12-23-abl-animations-at-speed/`.
+
+#### The count
+
+Read on every console frame from the runtime's own state —which drawing each of the map's rows shows, `ANIMR_PTR`—, not from the pixels; a console frame the loop did not finish its turn in counts with the state of the one before.
+
+| animation, map | rows: its biggest drawing / the map | frames | console frames it lasts: ROM / RM2k | on time by its own clock | late by its own clock: 1, 2, 3+ ticks | never shown | console frames with rows of two drawings | console frames of lag |
+|---|---|---|---|---|---|---|---|---|
+| 82, 311, first | 3 / 4 | 28 | 90 / 56 | 16 | 7, 3, 1 | 1 | 16 | 34 |
+| 82, 311, second | 3 / 4 | 28 | 86 / 56 | 16 | 7, 3, 1 | 1 | 16 | 30 |
+| 81, 215 | 4 / 4 (20 of its 25 frames are three rows) | 25 | 95 / 50 | 3 | 1, 7, 7 | 7 | 56 | 45 |
+| 93, 212 | 5 / 5 | 22 | 64 / 44 | 10 | 6, 4, 1 | 1 | 13 | 20 |
+| 62 at 95 %, 147 | 3 / 3 | 24 | 56 / 48 | 18 | 3, 1, 1 | 1 | 9 | 8 |
+| for contrast: 91, 212 | 3 / 5 (one frame of three rows) | 28 | 57 / 56 | 25 | 2, 1, 0 | 0 | 0 | 1 |
+| for contrast: 77, 212 | 1 / 5 | 20 | 40 / 40 | 20 | none | 0 | 0 | 0 |
+
+What it says:
+
+* **By its own clock the drawings are not far behind**: most are on time, the rest one to three ticks late, and one frame of each is never shown —on 81, seven, every third one—.
+* **The clock itself falls behind RM2k's, and that is most of what is seen**: the game's loop takes two console frames on most of the turns that build a row of a big drawing —81: 45 of 45 such turns; 82: 32 of 35; 93: 17 of 22; 62: 8 of 29; the one-row 77 on the same map 212: none of 18—. So 82 lasts 1.6 times RM2k's time, 81 1.9, 93 1.45 and 62 1.17, their last frames 35, 48, 20 and 7 console frames late on the wall, and the sounds and the flashes with them, since they follow the same clock. This task's body counts a frame as two vblanks; with these drawings it is two to four.
+* **Rows of two drawings on the screen**: 81 on map 215, on 56 of its 95 console frames. Its drawings are three rows and the map has four, so each goes over the one before, a row every two console frames. On maps with rows for both (93 on 212) it is 13.
+
+#### Two rows a vblank: they do not fit, and the vblank is not the first limit
+
+Measured with a cartridge of the same commits built with `--vblank-probe`, which leaves the line `flush_video` ended on (`VBLANK_END_LINE`) and the latest line the map's uploads ended on (`VBLANK_MAP_LINE`), on every console frame of the four scenes:
+
+* **On a quiet map** (212, 147): `flush_video` ends on line 236 on a vblank without a row and on 249 or 250 with one; the row's upload itself ends on line 247 or 248. A row is 13 lines of the vblank, 12 of them its 2048 bytes of DMA. The last line a write may end on, `VBLANK_WRITES_END`, is 253: **5 or 6 lines are left after a row, some 850 to 1000 bytes, 26 to 31 tiles**, on a vblank that uploads nothing else. A second whole row would end on line 260, seven past `VBLANK_WRITES_END` and one before the vblank's last, with no pose and no strip in that vblank: it does not fit in the margin the runtime keeps.
+* **On a busy map** there is nothing left: on map 311 with a row the uploads end on line 248 or 249, and on 253 on a quarter of the vblanks; on map 215, whose walkers upload poses every frame, they end on line 252 or on 257, four past `VBLANK_WRITES_END`, on 18 of the 46 vblanks with a row.
+* **And the turn's time breaks first**: the turns that build a row of a big drawing —its tiles decompressed into `ANIMB_BUF`— are the ones that run over the frame, as the count shows, with one row a turn; where in the turn the time goes was not profiled. Two rows a vblank would need two built a turn. What the measure leaves open is the other way round: a row that takes no building, its tiles carried as they go to VRAM, and a row's upload cut to the tiles it draws, which would let the 26 to 31 tiles left take the short last row of many drawings. Neither is built, and the first costs ROM.
+
+**What no test covers**: none of this is in a suite; `test_zz_speed.py` and `count.py`, in the agent's scratch folder with the takes of the original, read it again from another build in a minute.
