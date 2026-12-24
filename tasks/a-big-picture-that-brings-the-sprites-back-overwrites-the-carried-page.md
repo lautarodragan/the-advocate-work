@@ -38,4 +38,4 @@ Not reproduced, but the case that does it is written, and so is the one line tha
 
 ### 2026-12-23, Mulita: reproduced, and mended with the line
 
-It happens: the case `big-pictures-after-a-jump` jumps from the meadow to the throng, whose sprite bank is 508 tiles, shows the parchment and then the chart in its place, and with main's tools the page never reaches its last command, on both cores. `0e1b9303` in the-advocate, on `mulita-cards`: `code_carry_after` at the end of `big_reload_sprites`, and it does.
+It happens: the case `big-pictures-after-a-jump` jumps from the meadow to the throng, whose sprite bank is 508 tiles, shows the parchment and then the chart in its place, and with main's tools the page never reaches its last command, on both cores. `563d0fb7` in the-advocate, on `mulita-cards`: `code_carry_after` at the end of `big_reload_sprites`, and it does.

@@ -42,7 +42,7 @@ Reproduced on both cores, RM2k keeps the picture, and the fix is written here. L
 
 ### 2026-12-23, Mulita: the picture goes up again over the map
 
-`4b7b8768` in the-advocate, on `mulita-cards`. `back_to_map`, which everything that comes back to the map goes through, ends in `big_again`: with a big picture up it loads it again over the map, with its tone, its scroll and what is left of its ramp.
+`3a25e24f` in the-advocate, on `mulita-cards`. `back_to_map`, which everything that comes back to the map goes through, ends in `big_again`: with a big picture up it loads it again over the map, with its tone, its scroll and what is left of its ramp.
 
 The case `big-picture-through-a-battle`: a toned chart, a battle, the slot screen, and after each the screen is the one from before, to the pixel, on both cores. Seen red with main's tools.
 

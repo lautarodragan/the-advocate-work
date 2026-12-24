@@ -59,7 +59,7 @@ Seen on the console, and RM2k replaces the picture: nothing to choose.
 **Done**, `mulita-cards` in the-advocate:
 
 * `aa0461d6`: a `ShowPicture` takes down what its number showed, big or small, up or under the one up, asked when it runs; and one the converter leaves out takes down the big one of its number. A small one stays under one left out: that is on purpose since 2026-12-19, being often another drawing of the same.
-* `aa7d445f`: a small picture's move of up to 2040 frames is done, stepping every third frame, fourth… up to every eighth.
+* `e4a64c95`: a small picture's move of up to 2040 frames is done, stepping every third frame, fourth… up to every eighth.
 
 **What is seen**: the third card goes up over its photograph, as in the original. The photograph is picture 1, a big one, which comes back when the second card goes. The other cards, big ones over a big one, still go over black: that is [`two-big-pictures-up-at-once-show-only-the-higher-one`](two-big-pictures-up-at-once-show-only-the-higher-one.md).
 
