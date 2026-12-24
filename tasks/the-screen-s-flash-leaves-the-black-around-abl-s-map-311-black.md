@@ -3,8 +3,8 @@ name: "The screen's flash leaves the black around ABL's map 311 black"
 description: "Under animation 82's orange flashes RPG_RT's whole screen is orange, and the ROM's only where the map draws something"
 type: bug
 game: abl
-status: draft
-status-changed: 2026-12-24T11:00:27-03:00
+status: todo
+status-changed: 2026-12-24T11:44:32-03:00
 created: 2026-12-24T11:00:27-03:00
 author: carpintero
 ---
@@ -27,3 +27,9 @@ A Blurred Line's map 311, EV0004, switch 840, from tick 36 of animation 82, with
 ## Not known
 
 Which CGRAM entry the pixel reads and who leaves it black.
+
+## Log
+
+### 2026-12-24, hornero: Promoted by Hornero
+
+Seen beside the original, and the fix goes towards RM2k with nothing to choose.
