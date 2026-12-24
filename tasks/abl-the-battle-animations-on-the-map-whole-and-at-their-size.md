@@ -3,8 +3,8 @@ name: "ABL: the battle animations on the map, all of them and at their size"
 description: "Every battle animation A Blurred Line shows on a map is shrunk to a 64x64 box, down to 11 % for the biggest, and on five maps some are not drawn at all; its cinematic scenes should show every one, at RM2k's size"
 type: feature
 game: abl
-status: testing
-status-changed: 2026-12-23T20:11:40-03:00
+status: done
+status-changed: 2026-12-23T21:15:32-03:00
 created: 2026-12-23T15:43:56-03:00
 author: taro
 assignee: taro
