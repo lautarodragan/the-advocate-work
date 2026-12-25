@@ -2,8 +2,8 @@
 name: "A review of the engine's new code: messages, windows, events and the screen"
 description: "What entered runtime/ since 2026-12-22 for messages, the screen's dimming, names, pages, routes and the vblank, read looking for what one change breaks of another"
 type: research
-status: doing
-status-changed: 2026-12-24T22:17:31-03:00
+status: coded
+status-changed: 2026-12-24T22:40:30-03:00
 created: 2026-12-24T22:17:31-03:00
 author: hornero
 assignee: cardon
