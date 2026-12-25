@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-25T17:53:16-03:00
+status: coded
+status-changed: 2026-12-25T19:04:21-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá, Carpintero]
@@ -320,3 +320,28 @@ some in WRAM and some in the ROM.
 to Vampires Dawn and 0.69 to The Longing Ribbon.
 
 The thirteen ports come out the same as main's by `advocate compare`, `.msu` included.
+
+### 2026-12-25, Carpintero: Handed back: what ran, and what is not covered
+
+On the last commit of the-advocate `carpintero-poses-wram`: `just lint`, `just rust-test` and `just test` (41) green;
+the test game whole, 2,941 passed, 8 skipped, 1 expected to fail; the ports' `just build`, and `just boot`, 669; A
+Blurred Line's suite, 666 and 2 skipped. The only golden is new, `concourse-after-a-battle`. The thirteen ports are
+the same as main's by `advocate compare`, so none of their suites could come out different.
+
+In the test game, `test-msu-poses` against its twin with the poses in the ROM, on both cores: what each pointer of a
+map's table points at after a teleport, a battle, a menu and a save loaded, and the concourse, map 920, tick by tick.
+It is the fair's crowd on the plain's grid, which has no room for all of it. Seen red without the way back from a
+battle, and without the pointers at the ROM.
+
+On this game's branch, the intro, the first maps and six far ones, among them 348. The debug screen by hand.
+The capture of twelve maps past 239: `/shared/captures/2026-12-25-dusterburg-every-map/`.
+
+**No test covers**: a region of the `.msu` past 16 MB, which only this game has and its branch is not on main; a
+battle and its return on this game —the jumps did not come across one—; a seek that takes time, Mednafen's and the
+FX Pak's; the console. And the ports' tests that go over every game, `test_boot.py` and `test_debug_screen_room.py`,
+do not know this one yet: its first control is on the title's questions, map 41, and three of them are red on its branch.
+
+**To install when merging**: `just install advocate`.
+
+**Branches**: the-advocate and the docs, `carpintero-poses-wram`, for every game; the ports have nothing to merge. This
+game's project, not to be merged, the ports' and the docs' `carpintero-dusterburg`.
