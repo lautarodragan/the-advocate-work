@@ -2,8 +2,8 @@
 name: "A 2003 game's menu leaves out Status, Row, Order and Wait"
 description: "RPG Maker 2003's System.menu_commands can ask for Status, Row, Order and Wait; the console's menu follows the list since 2026-12-15 but has none of the four, so it leaves them out: Zounds asks for Status and Wait"
 type: feature
-status: doing
-status-changed: 2026-12-24T20:15:35-03:00
+status: coded
+status-changed: 2026-12-25T01:04:38-03:00
 created: 2026-12-15T19:07:52-03:00
 author: mulita
 agents: [Mulita]
@@ -70,3 +70,91 @@ Taken so, and queued for tonight:
 ### 2026-12-24, hornero: What it waits for: an agent free tonight
 
 It touches the pause menu, which no branch at work does.
+
+### 2026-12-24, Mulita: What RPG_RT draws, and how it goes on 256x224
+
+Zounds run under Wine with its own `RPG_RT.exe` —a copy of the clone, with
+`HKLM` and `HKCU\Software\Enterbrain\RPG2003` pointing at the RTP—, and once
+more with Order put in its `menu_commands`: the captures are in
+`/shared/captures/2026-12-24-status-and-order/original/`. They match
+easyrpg's `scene_status` and `scene_order` but for one word: RPG_RT writes
+**Condition** where easyrpg writes State. Name, Class, Title, Condition,
+Confirm and Redo are in the program, in English; the project can give others
+in `[menu.words]`.
+
+The layout: three windows. The equipment keeps its width across the bottom;
+the points, the experience and the parameters are seven lines on the right;
+the face, the names and beside the face the level and the gold, on the left.
+All that RPG_RT shows is there but the battle row.
+
+A 2000 game asks with `[menu] status`, the name of the command. `[menu]
+order` does the same for Order: it is the same mechanism, off in every game,
+and what lets the test game, a 2000 one, run that screen in a ROM.
+
+### 2026-12-24, Mulita: Status and Order, in the menu that asks for them
+
+Branches `mulita-status` of the-advocate, the ports and the book, from
+`00b9c597`, `1db43194` and `d940bf3`.
+
+- **Status** (`runtime/status_screen.s`): the command, whose on the menu,
+  and the screen. Left and right go round the party, and the face changes in
+  the vblank its text does. HP and SP go in the System's warning colours, as
+  RPG_RT's.
+- **Order** (`runtime/order_screen.s`): grey with fewer than two in the
+  party. B gives the last one taken back, and leaves with none; the question
+  confirms or starts over. The new order reaches the menu, the hero on the
+  map and the battle.
+- **A 2000 game** asks with `[menu] status` and `[menu] order`; no port
+  does. The keys and `[menu.words]` are in the book's page on the pause
+  menu, since the book has no page with every key of the project file.
+- **With Order anyone who can join can lead**, so the converter gives every
+  map everyone's walking poses. No port pays it: none asks for Order.
+- **A face's black is a colour in a game with Status**, on the menu too:
+  over a window, the menu's transparent black was a hole.
+
+**What it costs.** No RAM, near or far: it uses the custom menus' and the
+skills screen's. In ROM, Zounds pays 1.5 KB of loose code, some thirty bytes
+in the fixed banks and about 3.4 KB of data, most of it the windows. A game
+with neither pays nothing: the twelve other ports and the test game's
+eighteen other cartridges are the same byte for byte with
+`advocate compare`.
+
+**Verified**: `test-game/tests/test_status_and_order.py` on snes9x and bsnes
+—each of a party of four, one alone, every frame of a change, an order
+canceled, started over and taken—; the ports' `test_zounds_status.py`, with
+the class, and Zounds' other tests; the tests of the four crates, clippy,
+Goombario and `just test`. By hand, on the bsnes that counts what the PPU
+refuses, no write of either screen falls out of the vblank.
+
+**What no test covers**: a status screen over a game with a renamed or a
+typed name —the text goes through the same routine as the skills screen's—,
+saving after an order, a class or a title cut for its length, and a 2003
+game's Order, which was seen only in RPG_RT.
+
+The captures, beside RPG_RT's, are in
+`/shared/captures/2026-12-24-status-and-order/`. To install when merging:
+`just install advocate`.
+
+### 2026-12-25, Mulita: On main's merge, with the battle's lists that open where the last A was
+
+Merged with the-advocate `edfaf04d`, ports `66fea7ff` and docs `829092b`.
+
+Order does not touch the places Calandria's lists remember: `ba_item_last`
+and `ba_skill_last` are by the place in the battle, not by the actor, but
+`ba_lists_forget` clears them as each battle starts and the order only
+changes on the pause menu, which a battle does not open. Looked at by hand;
+no test does both.
+
+The whole suites on the merge, once: ABL's, 661 passed; the ports' `just
+boot`, 656 passed, every port linking; the test game, 2875 passed and one
+red; `just test`, clippy, Goombario and the four crates' tests, green.
+
+**The red was the test's**: `test_skill_is_refused_to_one_who_cannot_act`
+on bsnes reads `sk_actor` before any list was opened, which is garbage
+there, and Kael's number one time in 256. The test sets it first now, and
+was seen red with that number put there on purpose. The suite was not run
+whole again after it: its file, on both cores.
+
+Last night's whole run had two other reds, guards of the test game that did
+not know the new cases nor the branch of the class, which only a 2003 game
+assembles; both are fixed and passed in this one.
