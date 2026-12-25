@@ -2,8 +2,8 @@
 name: "The tasks page opens a picture enlarged over the page"
 description: "A click on a task's picture opens it over the page, as large as fits; Esc or a press outside closes it, and the arrows go through the task's pictures"
 type: feature
-status: testing
-status-changed: 2026-12-24T20:26:42-03:00
+status: done
+status-changed: 2026-12-24T21:53:15-03:00
 created: 2026-12-24T20:26:42-03:00
 author: taro
 assignee: taro
@@ -57,3 +57,20 @@ taro's, on [`ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer`
 The thumbnail was the wrong one: its height was fixed, so a picture wider
 than the page was squashed to its width, 58 of the 522 on a phone. Checked in
 Chromium with 18 pictures, the widest among them, at a phone's width and a desktop's.
+
+### 2026-12-24, hornero: Quick presses of the buttons do not zoom
+
+taro's:
+
+> tocar muy rápidamente el botón de siguiente imagen hace que el navegador haga zoom. es evitable eso?
+
+`touch-action: manipulation`, which leaves the pinch. And at an end the
+button stays, dimmed: it went away, and the next quick press fell outside the
+picture and closed it. Eight quick taps checked in Chromium; Safari's double
+tap only taro can see.
+
+### 2026-12-24, hornero: Done: taro saw it working
+
+On their phone, in chat:
+
+> funciona! gracias ☺️

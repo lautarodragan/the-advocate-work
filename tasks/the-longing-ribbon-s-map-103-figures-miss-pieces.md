@@ -40,3 +40,14 @@ Opened from the measurements of the gates.
 ### 2026-12-22, hornero: promoted by Hornero
 
 What RM2k draws whole and the port does not, measured with its three limits. First step: whether those forty events' pages and routes stay still, which is what the converter already asks to draw an event into the background; if they do and it leaves them out, why. If they move, it comes back to a draft with what was seen.
+
+### 2026-12-24, Calandria: the two that dance are held still on purpose
+
+Forty of its events are two figures that dance: each has a route of its own that turns it
+and changes its graphic, all with the same commands, so they go in step. Since
+[`order-34-in-a-page-own-route`](order-34-in-a-page-own-route.md) such a route is walked,
+but the console walks twelve at once: a third of the pieces would dance and the rest stay.
+The converter leaves them all still, as they were, and says `own-route-out-of-step`.
+
+To make them dance, one slot would have to lead every event in step with it, each with its
+own graphics. Not tried.

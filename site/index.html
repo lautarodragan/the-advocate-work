@@ -252,6 +252,8 @@
     position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
     margin: 0; padding: 0; border: 0; box-sizing: border-box; overflow: hidden;
     background: rgb(0 0 0 / .92); color: #e8e6e3;
+    /* Two quick presses of a button are not a double tap, which zooms. */
+    touch-action: manipulation;
   }
   #viewer::backdrop { background: none; }
   #viewer[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
@@ -268,6 +270,7 @@
   }
   #viewer button:hover { background: rgb(70 70 74 / .9); }
   #viewer button[hidden] { display: none; }
+  #viewer button[aria-disabled=true] { opacity: .3; cursor: default; }
   #viewer .previous { left: .5rem; }
   #viewer .next { right: .5rem; }
   /* A task's log (README, "A task's log"): its history, folded and closed,
@@ -1628,8 +1631,11 @@
     async function show(i, from) {
       const shot = shots[at = i], thumb = shot.querySelector('img');
       caption.textContent = [shots.length > 1 && `${i + 1} / ${shots.length}`, thumb.alt].filter(Boolean).join(' · ');
-      previous.hidden = i === 0;
-      next.hidden = i === shots.length - 1;
+      previous.hidden = next.hidden = shots.length === 1;
+      // Dimmed at an end and still there: gone, one press too many would
+      // fall outside the picture and close it.
+      previous.setAttribute('aria-disabled', i === 0);
+      next.setAttribute('aria-disabled', i === shots.length - 1);
       // The one before stays until this one can be drawn.
       const loading = new Image();
       await new Promise(done => { loading.onload = loading.onerror = done; loading.src = shot.href; });
@@ -1697,7 +1703,6 @@
     viewer.addEventListener('click', e => { if (e.target !== img && !e.target.closest('button')) close(); });
     // Esc, which the dialog would close at once.
     viewer.addEventListener('cancel', e => { e.preventDefault(); close(); });
-    // On the document: a button that hides at an end takes the focus with it.
     document.addEventListener('keydown', e => {
       if (!viewer.open || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       if (e.key === 'ArrowLeft') step(-1);
