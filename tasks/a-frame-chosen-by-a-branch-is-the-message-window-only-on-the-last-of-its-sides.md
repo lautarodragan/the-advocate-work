@@ -73,3 +73,7 @@ With a worktree of the ports' `carpintero-dusterburg`: `xgrau` under `xparadox` 
 bottom on maps 62, 78, 216, 217 and 218, and nothing of the two is left in `degradations.json`; every other
 frame keeps its maps, and `xrahmen` alone is one on 289. `picture-move-not-done` goes from 401 to 237,
 `pictures-not-drawn` from 14 to 11. It was built, not played. To install: `advocate`.
+
+### 2026-12-25, hornero: On main: the-advocate 3baefc0e6, ports 78c9753e, docs b324814
+
+Every suite green on the merge: test game 2923, A Blurred Line 666, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.

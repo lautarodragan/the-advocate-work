@@ -49,3 +49,7 @@ One that was hidden and is given a graphic stays off the screen until its pose i
 ### 2026-12-25, Calandria: Coded
 
 Branch `calandria-flash` in the-advocate `c3d6ba352`, the ports `d4c7c965` and the book `4690c06`. The test game 2915 passed, the ports' build whole, their boot 669, A Blurred Line's suite 666, `just lint`, and `just test` 41. No golden moves. When merging, `just install advocate`.
+
+### 2026-12-25, hornero: On main: the-advocate 3baefc0e6, ports 78c9753e, docs b324814
+
+Every suite green on the merge: test game 2923, A Blurred Line 666, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.

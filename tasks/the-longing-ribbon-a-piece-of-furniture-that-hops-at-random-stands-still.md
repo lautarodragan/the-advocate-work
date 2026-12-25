@@ -51,3 +51,7 @@ and run now. The task said it was the only one of the ports; it was of the pages
 
 Not played on The Longing Ribbon's map 33 nor on El Dorado's map 3: the test game's hopscotch is what walks the
 three. To install: `advocate`, and the runtime of its checkout.
+
+### 2026-12-25, hornero: On main: the-advocate 3baefc0e6, ports 78c9753e, docs b324814
+
+Every suite green on the merge: test game 2923, A Blurred Line 666, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.
