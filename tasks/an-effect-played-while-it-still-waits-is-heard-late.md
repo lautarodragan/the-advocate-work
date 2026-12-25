@@ -116,3 +116,37 @@ And for `carpintero-crash`, which keeps the effects from a map to the next and i
 ### 2026-12-25, hornero: Cut by the usage limit, and taken up again
 
 Its two commits, WIP, are on `calandria-late`. Same agent's name, started anew.
+
+### 2026-12-25, Calandria: Measured: the picture stops, the sound is not late
+
+The test game has two twins of the kiosk for this, the porch and the lobby, maps 900 and 901, whose Crier rings a bell as soon as the map is shown (`tests/test_effects_on_entry.py`). Frame by frame, with nothing of the bell up when it is asked for, on snes9x and bsnes:
+
+| | the bell | the picture stops | heard, after the ROM starts it |
+|---|---|---|---|
+| without the `.msu` | 2.5 KB | 4 frames | 0.6 and 1.2 frames, counted from the frame before |
+| with it | 36 KB | 51 and 50 frames | 0.6 and 1.2 |
+
+Some 0.7 KB a frame.
+
+**The thirteen frames of 2026-11-22 were the test's.** `_the_effect` recorded tick by tick, from the start of the tick in which the effect starts, and that tick begins with the upload. `Close1` is 16,525 samples, 9.3 KB in the `.msu`: thirteen frames of upload, the thirteen of silence. By the arithmetic and by that test's code, not by running that commit again. There is nothing to fix after the upload.
+
+### 2026-12-25, Calandria: The option, and A Blurred Line's race
+
+`[sound_effects] effects_uploaded_on_entry = [49, 52, 54]`: on those maps the package's effects go up in the fade's black, all that is left on its last black tick, before the map is seen. A map the game does not have stops the build; a cartridge that carries none has no code for it.
+
+The laps entered one from the other, frames from the door to the end of the fade, and effects still waiting then:
+
+| | without the option | with it | longer |
+|---|---|---|---|
+| 49, without the `.msu` | 84, 5 waiting | 135, 0 | 51 |
+| 52 | 75, 1 | 74, 0 | 0 |
+| 54 | 70, 0 | 70, 0 | 0 |
+| 49, with the `.msu` | 72, 4 waiting | 150, 0 | 78 |
+| 52 | 75, 3 | 111, 0 | 36 |
+| 54 | 70, 2 | 70, 0 | 0 |
+
+54 adds nothing because what 52 left up stays (`kept_effects.s`). For the same reason **the second crash no longer stopped before this**; one in a lap's first second, with nothing kept from the map before, did: 19, 23 and 18 frames with the `.msu`, 21 without (and two ticks of 4 and 5). With the option, none passes two. It is a new case of `test_race_crash.py`, red without the option.
+
+### 2026-12-25, Calandria: The build does not suggest it
+
+It would take a guess. That a map needs it depends on two things the build does not know: which effects sound in its first moments —on the race, whether a car is met there, which is the player's— and how much of each tick is left, which only playing it says. The bytes a map's package uploads are known, but from which figure on they are too many would be a number tuned to the race. The book says so beside the option.
