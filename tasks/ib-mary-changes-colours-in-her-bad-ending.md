@@ -64,3 +64,8 @@ the-advocate `chaja-rose`; before and after in `/shared/captures/2026-12-24-ib-r
   than what is not seen. It costs 34 of her pixels and 96 of Garry's. The bush of Vampires Dawn's map 6 keeps its own, held by a test.
 
 The rose in the corner took nothing from 107, where it is never up.
+
+### 2026-12-24, Chajá: Merged with the evening's main: the three hold
+
+The still events drawn into the map did not solve any of the three on their own; with this branch they are as above, and the goldens on both
+cores say so.

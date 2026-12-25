@@ -157,3 +157,21 @@ the-advocate `chaja-rose`, over `hornero-night2`; ports the same branch: `[graph
 **Tijereta's pictures in turns were read and not built on**: they are a map's own, in its bank, and two under the same number
 count as up together, since one replaces the other on the spot; the rose is that very case, and its common events' sets
 already went up when shown. The two do not meet: this does not need that merged first.
+
+### 2026-12-24, Chajá: Merged with the evening's main, and measured again: 118 of the 121
+
+With the-advocate `00b9c597` and Ib's still events drawn into the map, what each map has had moved. Built alone, that main draws Ib's
+rose on 8 maps and Garry's on 5: the pictures of the common events every map runs a copy of take turns since that day, and
+their 276 tiles fill the bank.
+
+| Of the 121 maps where it can be up | Ib's and Garry's |
+|---|---|
+| this branch, before that merge | 116 |
+| merged with it | 116: 62 and 63 have it now, 35 and 110 had lost it to those pictures |
+| the project's `hud` before those copies' pictures too | 118 |
+
+Missing on 121, 131 and 134, whose banks fill their layout. On 32 maps two palettes share one. Eight of the maps that moved are
+beside the original in `sheet-4.png` and `sheet-5.png` of the same folder.
+
+What is not run every frame went to a loose segment, and `MSU_MISSING` takes a bit per song of the cartridge instead of 256: the test
+game's far RAM was full.
