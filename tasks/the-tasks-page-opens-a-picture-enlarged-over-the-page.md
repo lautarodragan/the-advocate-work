@@ -47,3 +47,13 @@ taro's, on their phone, where the rest works:
 It goes back to its thumbnail, or fades when that one is out of sight.
 Pinching enlarges the whole page and not only the picture; taro thought of a
 picture that scrolls under the finger, and expects it to be fragile: not done.
+
+### 2026-12-24, hornero: The thumbnails of wide pictures keep their shape
+
+taro's, on [`ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer`](ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer.md):
+
+> acabo de notar que cambia el aspect ratio, no?
+
+The thumbnail was the wrong one: its height was fixed, so a picture wider
+than the page was squashed to its width, 58 of the 522 on a phone. Checked in
+Chromium with 18 pictures, the widest among them, at a phone's width and a desktop's.

@@ -240,7 +240,8 @@
      of a 256x224 screen and smoothing them blurs what they show. */
   .body p:has(> a.shot) { display: flex; flex-wrap: wrap; gap: .5rem; }
   .body a.shot img {
-    display: block; height: 7.5rem; width: auto; max-width: 100%;
+    /* Both a limit: with the height fixed, one wider than the page was squashed. */
+    display: block; width: auto; height: auto; max-width: 100%; max-height: 7.5rem;
     image-rendering: pixelated; border: 1px solid var(--line); border-radius: .25rem;
   }
   .body a.shot { cursor: zoom-in; }
