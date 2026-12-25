@@ -2,8 +2,8 @@
 name: "A 2003 game's menu leaves out Status, Row, Order and Wait"
 description: "RPG Maker 2003's System.menu_commands can ask for Status, Row, Order and Wait; the console's menu follows the list since 2026-12-15 but has none of the four, so it leaves them out: Zounds asks for Status and Wait"
 type: feature
-status: doing
-status-changed: 2026-12-24T20:15:35-03:00
+status: coded
+status-changed: 2026-12-25T01:04:38-03:00
 created: 2026-12-15T19:07:52-03:00
 author: mulita
 agents: [Mulita]
@@ -134,3 +134,27 @@ game's Order, which was seen only in RPG_RT.
 The captures, beside RPG_RT's, are in
 `/shared/captures/2026-12-24-status-and-order/`. To install when merging:
 `just install advocate`.
+
+### 2026-12-25, Mulita: On main's merge, with the battle's lists that open where the last A was
+
+Merged with the-advocate `edfaf04d`, ports `66fea7ff` and docs `829092b`.
+
+Order does not touch the places Calandria's lists remember: `ba_item_last`
+and `ba_skill_last` are by the place in the battle, not by the actor, but
+`ba_lists_forget` clears them as each battle starts and the order only
+changes on the pause menu, which a battle does not open. Looked at by hand;
+no test does both.
+
+The whole suites on the merge, once: ABL's, 661 passed; the ports' `just
+boot`, 656 passed, every port linking; the test game, 2875 passed and one
+red; `just test`, clippy, Goombario and the four crates' tests, green.
+
+**The red was the test's**: `test_skill_is_refused_to_one_who_cannot_act`
+on bsnes reads `sk_actor` before any list was opened, which is garbage
+there, and Kael's number one time in 256. The test sets it first now, and
+was seen red with that number put there on purpose. The suite was not run
+whole again after it: its file, on both cores.
+
+Last night's whole run had two other reds, guards of the test game that did
+not know the new cases nor the branch of the class, which only a 2003 game
+assembles; both are fixed and passed in this one.
