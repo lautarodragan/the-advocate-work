@@ -2,8 +2,8 @@
 name: "The battle's item list opens at the top, and not where it was left"
 description: "In RPG_RT the cursor of the battle's item list stays where the last one left it, for the next actor and the next turn; the console's goes back to the first item each time"
 type: bug
-status: doing
-status-changed: 2026-12-24T20:03:48-03:00
+status: coded
+status-changed: 2026-12-24T22:21:46-03:00
 created: 2026-12-19T16:18:24-03:00
 author: cardon
 agents: [Cardón, Calandria]
@@ -52,7 +52,7 @@ Mira. What it does is not quite what the draft says:
 
 ![An item of the actor before, twice, and the skills of Kael and Wren the turn after](images/the-battles-item-list-opens-at-the-top/rpg-rt-2000-lists.png)
 
-In the-advocate, `fe1a927c`: `ba_item_last` and `ba_skill_last` in
+In the-advocate, `fe1a927c`, branch `calandria-own34`: `ba_item_last` and `ba_skill_last` in
 `runtime/battle_skills.s`, in far RAM, five bytes. `test_battle_lists_open_where_left.py`,
 four cases on the two cores, red before. The suite's helpers counted their presses from
 the first place, A Blurred Line's harness too: they count from where the list opened now.

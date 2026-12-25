@@ -2,8 +2,8 @@
 name: "Order 34 in a page's own route"
 description: "change_graphic inside a page's own route, which route::own rejects —the page is left out whole—: 11 pages in Sunset over Imdahl, 1 in Vampires Dawn. Own routes carry operands since the switches (2026-10-20); the graphic's would go the same way, with the row's bank of poses given by Wally"
 type: feature
-status: doing
-status-changed: 2026-12-24T00:16:24-03:00
+status: coded
+status-changed: 2026-12-24T22:21:45-03:00
 created: 2026-10-05T02:44:48-03:00
 author: tijereta
 assignee: calandria
@@ -122,3 +122,18 @@ resampled by about a fiftieth, some up and some down.
 Seen before and after: `/shared/captures/2026-12-24-own-route-graphics/`. Sunset's bats fly off,
 the silhouette runs over the roofs, and the one on Vampires Dawn's stage dances. Ib's was looked
 at too, and is not in the captures.
+
+### 2026-12-24, Calandria: merged with main, and handed over
+
+With `main` of the evening of 2026-12-24 in: the test game 2852 passed, `just lint`, `just test`
+41, `just rust-test` 1784, the thirteen builds, `just boot` 654 and one golden, A Blurred Line
+661. The last commits after them are the names test's exceptions and that golden.
+
+**The golden**, `vampires-dawn-tradan-under-the-tree`: 61 pixels, the flowers at the edge a tick
+before. Tradan's package is 18 bytes longer and its arrival loses one tick more; one tick
+later the screen is the old golden, pixel by pixel.
+
+The-advocate, the ports and the book: branch `calandria-own34` in each, for this task,
+[`the-battles-item-list-opens-at-the-top`](the-battles-item-list-opens-at-the-top.md) and
+[`msu-data-seek-does-not-forget-where-the-effects-left-the-port`](msu-data-seek-does-not-forget-where-the-effects-left-the-port.md).
+When merging, `just install advocate`.
