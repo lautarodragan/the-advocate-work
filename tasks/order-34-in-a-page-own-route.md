@@ -137,3 +137,7 @@ The-advocate, the ports and the book: branch `calandria-own34` in each, for this
 [`the-battles-item-list-opens-at-the-top`](the-battles-item-list-opens-at-the-top.md) and
 [`msu-data-seek-does-not-forget-where-the-effects-left-the-port`](msu-data-seek-does-not-forget-where-the-effects-left-the-port.md).
 When merging, `just install advocate`.
+
+### 2026-12-24, hornero: On main
+
+the-advocate `edfaf04d`, ports `66fea7ff`, docs `829092b`. The branches had main whole, so what Calandria ran is what is on main; I read the runtime's changes, and looked at the captures and at the golden that moves.

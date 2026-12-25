@@ -2,10 +2,11 @@
 name: "A graphic changed by a route shows the old pose in the new colours for a frame"
 description: "When a route's command 34 gives an event another CharSet and the pose has to wait its turn in the upload queue, the row takes the new graphic's palette at once: for a frame it is drawn in the pose of before with somebody else's colours"
 type: bug
-status: draft
-status-changed: 2026-12-24T01:55:27-03:00
+status: todo
+status-changed: 2026-12-24T22:23:33-03:00
 created: 2026-12-24T01:55:27-03:00
 author: calandria
+assignee: hornero
 links:
   found-in: [order-34-in-a-page-own-route]
 ---
@@ -24,3 +25,9 @@ when the queue has room, and the attributes do not wait for it. In a map with a 
 the same for a `MoveEvent`'s 34, and since before this.
 
 Not seen in a game: it takes several changes on one frame.
+
+## Log
+
+### 2026-12-24, hornero: Promoted by Hornero
+
+Verified, against what RM2k does, and with nothing to choose.

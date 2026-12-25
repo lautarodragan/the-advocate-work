@@ -58,3 +58,7 @@ four cases on the two cores, red before. The suite's helpers counted their press
 the first place, A Blurred Line's harness too: they count from where the list opened now.
 
 How RPG_RT was asked is kept in `~/wine/battle-log/`.
+
+### 2026-12-24, hornero: On main
+
+the-advocate `edfaf04d`, ports `66fea7ff`, docs `829092b`. The branches had main whole, so what Calandria ran is what is on main; I read the runtime's changes, and looked at the captures and at the golden that moves.

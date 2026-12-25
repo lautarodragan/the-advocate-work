@@ -82,3 +82,7 @@ Who seeks in the `.msu`, one by one, on the merge:
   effect that was half uploaded goes on now from where it was, `half` in `audio_package.s`,
   by `se_msu_chunk`, which asks `MSU_SE_NEXT`: another reader in between is the case this
   closes.
+
+### 2026-12-24, hornero: On main
+
+the-advocate `edfaf04d`, ports `66fea7ff`, docs `829092b`. The branches had main whole, so what Calandria ran is what is on main; I read the runtime's changes, and looked at the captures and at the golden that moves.
