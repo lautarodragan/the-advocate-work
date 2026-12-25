@@ -97,3 +97,58 @@ Hornero rewrote the options of Cardón's question of 2026-11-24 as a numbered li
 ### 2026-12-24, hornero: What it waits for: an agent free tonight
 
 Its colour math is near Cardón's bare letters, which goes first.
+
+### 2026-12-24, Hurón: the warning, and the window works
+
+The-advocate's branch `huron-bush`; the ports' and the book's, the same name.
+
+**The warning**, in a commit of its own that can be merged alone: a map with
+a bush somebody can stand in, whose characters take more than four sprite
+palettes, says so in the log and in `degradations.json`, `bush-not-drawn`.
+
+**Option 2 works**, and not by the palette: inside the PPU's window 2 —the
+rectangle of the feet, an HDMA on channel 7— the main screen has no objects,
+the subscreen has the map with them, and the colour math halves the two. It
+does not matter which palette the hero is in, so the maps that take all eight
+have it too, and the rows are RM2k's, 10 and not 8. The Book of Three's map
+56, Vampires Dawn's 201, 236 and 240 and A Blurred Line's 5 are done, and
+also Vampires Dawn's world map, whose forests are a bush and which was not
+in the list. The maps that fit in four palettes go on as they were.
+
+![before, after and the original: The Book of Three's Tylwyth Teg](images/a-bush-on-a-map-with-more-than-four-character-palettes/book-of-three-map-56.png)
+
+![Vampires Dawn's Giftwasser](images/a-bush-on-a-map-with-more-than-four-character-palettes/vampires-dawn-map-201.png)
+
+![Vampires Dawn's world map](images/a-bush-on-a-map-with-more-than-four-character-palettes/vampires-dawn-world-map-forest.png)
+
+#### What it costs
+
+0.018 of a frame standing in the bush and 0.004 on the same map out of it,
+with the ports' profiler on The Book of Three's 56; 19 bytes of far RAM, and
+the code only in a cartridge with such a map. No object, palette nor VRAM.
+Channel 7 and window 2 are the ones a message leaves free: with a box up the
+feet stay as they were.
+
+#### Where it breaks
+
+* **It mixes by place, so it would mix whoever else is there.** The
+  rectangle gives up the columns another's frame takes, and goes when one
+  takes them all: right above someone, whose head covers the feet, the hero
+  is opaque.
+* **While somebody else has the colour math, whole**: a veil up —the world
+  map's clouds, which the converter's warning now names—, shades, the map's
+  own translucent events; and with a picture up or a battle animation, as
+  before. The dimming of the screen and the tint do not touch it: they are
+  in the palettes and in the brightness.
+* The rain's drops that cross the feet are mixed with them.
+
+#### An event's feet
+
+[`an-event-in-a-bush-is-drawn-whole`](an-event-in-a-bush-is-drawn-whole.md)
+could take the same road on any map: the table can carry one rectangle after
+another down the screen. What it cannot is two on the same lines, one window
+being one stretch a line: window 1 is the message's, free only while there is
+none. It would also need each event's terrain, which is looked up only for
+the hero.
+
+The captures: `/shared/captures/2026-12-24-bush-palettes/`.

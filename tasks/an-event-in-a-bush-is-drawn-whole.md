@@ -52,3 +52,13 @@ competes for the objects and palettes the crowded-lines drafts already
 lack.
 
 ## Log
+
+### 2026-12-24, Hurón: what the window of the hero's feet says of it
+
+[`a-bush-on-a-map-with-more-than-four-character-palettes`](a-bush-on-a-map-with-more-than-four-character-palettes.md)
+mixes the hero's feet by their place on the screen, `runtime/bush_window.s`,
+with no object nor palette. The same window can take several characters one
+under another, since its edges change by line, but not two on the same
+lines: the other window is the message's. So it would do most of the events
+that stand in a bush, not all, on any map whose colour math is free, and it
+needs each one's terrain looked up.
