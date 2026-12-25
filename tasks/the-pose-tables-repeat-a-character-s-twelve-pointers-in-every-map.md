@@ -2,8 +2,8 @@
 name: "The pose tables repeat a character's twelve pointers in every map"
 description: "Each map names the twelve poses of each of its characters again: one pointer a character, and the table made as the map loads, would free 338 KB in Unterwegs in Düsterburg and 178 in Vampires Dawn, with no MSU-1"
 type: optimization
-status: draft
-status-changed: 2026-12-25T11:26:39-03:00
+status: queued
+status-changed: 2026-12-25T17:53:16-03:00
 created: 2026-12-25T11:26:39-03:00
 author: carpintero
 assignee: carpintero
@@ -38,3 +38,10 @@ over it, so it is made again on the way back, with the grid.
 
 **No game needs it today by itself.** If the poses are read from the `.msu`
 into WRAM, this is part of that and this draft is moot.
+
+## Log
+
+### 2026-12-25, hornero: Part of the poses' move to the .msu
+
+taro chose the poses and their tables from the `.msu` for Unterwegs in Düsterburg. When that is merged this is looked at again:
+closed if it is moot, or back to a draft for the games without the MSU-1.

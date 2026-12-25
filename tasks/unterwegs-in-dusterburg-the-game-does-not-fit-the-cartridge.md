@@ -3,12 +3,12 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: todo
-status-changed: 2026-12-25T11:27:38-03:00
+status: doing
+status-changed: 2026-12-25T17:53:16-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá, Carpintero]
-assignee: taro
+assignee: carpintero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]
@@ -130,6 +130,15 @@ would get room too, 1.6 and 0.7 MB. The numbers are worked out: no cartridge was
 
 Carpintero recommends 1: it is enough, nothing is lost, and 2 is still there if the room runs out. Compressing the poses, which
 would also do for a game without the MSU-1, frees 1.4 MB at most and is not enough.
+
+### 2026-12-25, hornero: (1): the poses go to the .msu
+
+Asked in chat on 2026-12-25 whether to start moving Unterwegs in Düsterburg's poses to the `.msu`, option 1, taro answered:
+
+> Dale!
+
+Carpintero takes it. Which games use it is a decision of each game's `advocate.toml`: only this one asks for it now, and the
+others' cartridges stay as they are. What it would give Vampires Dawn and The Longing Ribbon is measured on the way.
 
 ## Log
 
