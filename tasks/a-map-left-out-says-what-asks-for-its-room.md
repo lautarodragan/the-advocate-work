@@ -66,3 +66,10 @@ converter has should answer for itself, "tried" or "does not apply, because", ra
 Each map's report can end with how to see it in the original, with EasyRPG Player as it comes:
 `easyrpg-player --project-path <game> --new-game --start-map-id <map> --start-position <x> <y>`. To drive it from a script, setting switches and
 keeping pictures, there is the `probe` branch of taro's fork, https://github.com/lautarodragan/EasyRPGPlayer/tree/probe, in `builds/libretro/probe/`.
+
+### 2026-12-25, hornero: Events named as taro's editor names them
+
+taro's fork of the EasyRPG editor copies references as text, and it is what they paste when they report a bug:
+`Map 0028 "Asgars Schloss", event 0012 "Guard" at (14, 7)`, and `Common event 0002 "Skelette beleben"`
+(`src/ui/event/event_text.cpp` of https://github.com/lautarodragan/EasyRPGEditor). The report names maps and events the same way, so that
+one can be looked up in the other.
