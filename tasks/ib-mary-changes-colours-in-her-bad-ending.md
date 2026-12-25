@@ -69,3 +69,7 @@ The rose in the corner took nothing from 107, where it is never up.
 
 The still events drawn into the map did not solve any of the three on their own; with this branch they are as above, and the goldens on both
 cores say so.
+
+### 2026-12-25, Chajá: Merged with the own routes that change graphic: the three hold
+
+Their goldens, on both cores, with the-advocate `edfaf04d` in. To install when merging: `just install advocate`.

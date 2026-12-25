@@ -176,3 +176,12 @@ beside the original in `sheet-4.png` and `sheet-5.png` of the same folder.
 
 What is not run every frame went to a loose segment, and `MSU_MISSING` takes a bit per song of the cartridge instead of 256: the test
 game's far RAM was full.
+
+### 2026-12-25, Chajá: Merged with the own routes that change graphic: 118 still
+
+the-advocate `edfaf04d`, ports `66fea7ff`: the same maps have it and the same three lack it, and the same 32 share a palette.
+
+What yields to a character without being only a drawing, Mary's puddles in the other task, does it now only where a character
+gains and none pays: on The Way's map 47 four drawings on the ground cost the hero's looks their colours, seen comparing the builds' logs.
+
+To install when merging: `just install advocate`.
