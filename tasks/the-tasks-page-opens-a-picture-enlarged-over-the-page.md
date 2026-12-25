@@ -22,3 +22,18 @@ whole pixels of the screen, so that a capture's are all alike.
 
 Checked in Chromium with real clicks and keys, at a desktop's size and a
 phone's. Not on a real phone.
+
+## Log
+
+### 2026-12-24, hornero: On a phone, a picture wider than the screen was cut
+
+taro's, with a screenshot of their phone:
+
+> no lo probé en la pc aún, pero creo que no quedó muy mobile friendly x.x
+
+A picture wider than the screen widened the box it was fitted to, so it
+was never made smaller; the check had only tried a capture of 160x128. The picture
+is out of the flow now, the window's height is the one Safari's bar leaves, and a
+finger to a side passes to the next picture. Checked in Chromium with the twelve
+widest and tallest pictures of the tasks and one small, at 390x664, 320x568, 844x390 and 1400x900. Not
+on a real phone.

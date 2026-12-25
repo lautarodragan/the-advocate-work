@@ -248,17 +248,18 @@
      dialog is the whole window, so that a press outside the picture is a
      press on it; the script gives the picture its size. */
   #viewer {
-    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
-    margin: 0; padding: 0; border: 0; box-sizing: border-box;
-    background: rgb(0 0 0 / .85); color: #e8e6e3;
-    touch-action: pinch-zoom;
+    position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; box-sizing: border-box; overflow: hidden;
+    background: rgb(0 0 0 / .92); color: #e8e6e3;
   }
   #viewer::backdrop { background: none; }
-  #viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-  #viewer figure { margin: 0; display: grid; place-items: center; min-height: 0; }
-  #viewer img { display: block; }
+  #viewer[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  /* The picture is out of the flow: what it is fitted to is not to grow
+     with it, as it did on a phone with one wider than its screen. */
+  #viewer figure { margin: 0; position: relative; }
+  #viewer img { position: absolute; inset: 0; margin: auto; }
   #viewer img.pixels { image-rendering: pixelated; }
-  #viewer p { margin: 0; padding: .5rem 1rem .9rem; text-align: center; font-size: .9rem; min-height: 1.4em; }
+  #viewer p { margin: 0; padding: .5rem 1rem calc(.9rem + env(safe-area-inset-bottom)); text-align: center; font-size: .9rem; min-height: 1.4em; }
   #viewer button {
     position: absolute; top: 50%; transform: translateY(-50%);
     width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; padding: 0;
@@ -1630,12 +1631,11 @@
       next.hidden = i === shots.length - 1;
       // The one before stays until this one can be drawn.
       const loading = new Image();
-      loading.src = shot.href;
-      try { await loading.decode(); } catch {}
+      await new Promise(done => { loading.onload = loading.onerror = done; loading.src = shot.href; });
       if (shots[at] !== shot || !viewer.open) return;
       img.alt = thumb.alt;
       img.src = shot.href;
-      try { await img.decode(); } catch {}
+      if (!img.complete) await new Promise(done => img.addEventListener('load', done, {once: true}));
       if (shots[at] !== shot || !viewer.open) return;
       size();
       if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1672,6 +1672,20 @@
     });
     // The page behind stays where it was; Ctrl and the wheel still zoom.
     viewer.addEventListener('wheel', e => { if (!e.ctrlKey) e.preventDefault(); }, {passive: false});
+    // A finger to a side goes to the next one or the one before. With the
+    // picture pinched larger it moves it around instead, the browser's own.
+    let touch = null;
+    const whole = () => (window.visualViewport?.scale ?? 1) < 1.05;
+    viewer.addEventListener('touchstart', e => {
+      touch = e.touches.length === 1 && whole() ? {x: e.touches[0].clientX, y: e.touches[0].clientY} : null;
+    }, {passive: true});
+    viewer.addEventListener('touchmove', e => { if (e.touches.length === 1 && whole()) e.preventDefault(); }, {passive: false});
+    viewer.addEventListener('touchend', e => {
+      if (!touch) return;
+      const x = e.changedTouches[0].clientX - touch.x, y = e.changedTouches[0].clientY - touch.y;
+      touch = null;
+      if (Math.abs(x) > 40 && Math.abs(x) > 2 * Math.abs(y)) step(x < 0 ? 1 : -1);
+    });
     addEventListener('resize', () => { if (viewer.open) size(); });
   })();
 </script>
