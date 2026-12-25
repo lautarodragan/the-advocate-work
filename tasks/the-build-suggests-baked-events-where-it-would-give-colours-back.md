@@ -2,8 +2,8 @@
 name: "The build suggests baked_events where it would give colours back"
 description: "A still event drawn as an object in colours that are not its own could go into the background and have them back; the build knows both things and says neither together, so Ib went without the key until taro saw a square on a wall"
 type: feature
-status: doing
-status-changed: 2026-12-24T20:03:49-03:00
+status: coded
+status-changed: 2026-12-24T22:15:14-03:00
 created: 2026-12-24T14:01:16-03:00
 author: hornero
 assignee: huron
@@ -55,3 +55,21 @@ for the build's id, and its `.msu`: the suggestion changes nothing drawn.
 
 What it does not see: the events only a group could take, and what a test
 page names, whose commands would change the palettes if they were sent.
+
+### 2026-12-24, Hurón: every port, and what each would be told
+
+`just test`, `just lint` and the tests of `wally`, `rm2k-snes-convert` and
+`advocate`, green. The twelve ports besides Ib, the copy of Ib without the
+key and the test game, built with the tools of before and of now: each ROM
+and its `.msu`, equal byte for byte but for the build's id.
+
+What each port would be told, `release`. No key was turned on:
+
+* `baked_events`: El Dorado, 41 events on maps 2, 4, 5, 6, 10 and 11; The
+  Book of Three, 18 on 46 and 56; Desert Nightmare, 18 on 48 and 105; The
+  Longing Ribbon, 10 on 3, 14, 21, 44 and 94; The Way, 2 on 25.
+* `baked_events_over_panoramas`: Ib, 36 on 58, 67, 104 to 107 and 134; The
+  Way, 26 on 47; **Vampires Dawn, 15**: it has decided `baked_events` and
+  never this one, so it is told of this one and not of the other.
+* A Blurred Line, Zounds, The Frozen World, LISA, Dooms 2 and Sunset over
+  Imdahl, nothing.

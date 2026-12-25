@@ -152,3 +152,9 @@ none. It would also need each event's terrain, which is looked up only for
 the hero.
 
 The captures: `/shared/captures/2026-12-24-bush-palettes/`.
+
+### 2026-12-24, Hurón: Vampires Dawn's frame
+
+Which is near its limit: on the world map's forest and in 201's Giftwasser
+the work of a tick is the same with the window as before it, 0.87 and 0.89
+of a frame, and the frames lost are the same two of sixty on 201.
