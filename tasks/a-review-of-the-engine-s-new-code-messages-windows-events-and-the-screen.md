@@ -2,8 +2,8 @@
 name: "A review of the engine's new code: messages, windows, events and the screen"
 description: "What entered runtime/ since 2026-12-22 for messages, the screen's dimming, names, pages, routes and the vblank, read looking for what one change breaks of another"
 type: research
-status: coded
-status-changed: 2026-12-25T06:44:56-03:00
+status: done
+status-changed: 2026-12-25T07:19:05-03:00
 created: 2026-12-24T22:17:31-03:00
 author: hornero
 assignee: cardon
@@ -103,3 +103,7 @@ measured.
 Learnt on the way: a map with a bush and one with a hole in the `test-vblank`
 cartridge took the easel's copy to line 259 on bsnes, one past the margin its
 test asks and still in the vblank: those two have a cartridge of their own.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. Nothing to play.

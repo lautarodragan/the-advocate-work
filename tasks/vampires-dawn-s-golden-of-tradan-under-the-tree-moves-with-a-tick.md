@@ -3,8 +3,8 @@ name: "Vampires Dawn's golden of Tradan under the tree moves with a tick"
 description: "The capture counts frames from the arrival and the floor's flowers count ticks, so any change that makes the arrival a tick shorter or longer turns it red: three times on 2026-12-24"
 type: test
 game: vampires-dawn
-status: coded
-status-changed: 2026-12-25T06:47:33-03:00
+status: done
+status-changed: 2026-12-25T07:19:05-03:00
 created: 2026-12-25T02:47:29-03:00
 author: hornero
 assignee: tijereta
@@ -32,3 +32,7 @@ were taken, starts the game again and jumps as many ticks later. The goldens do 
 
 **Shown** with every arrival made from 47 ticks shorter to 60 longer, one and one among them, by moving `frozen_ticks` as the
 jump ends: green at all fourteen, where the test before was red at one more and at one less.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. Nothing to play.

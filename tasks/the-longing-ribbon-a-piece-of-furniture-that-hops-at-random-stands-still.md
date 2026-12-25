@@ -3,11 +3,12 @@ name: "The Longing Ribbon: a piece of furniture that hops at random stands still
 description: "A page's own route with a random step inside a jump is left out whole: map 33, event 1, page 4, in the vault by the waterfall. It is the only one of the ports"
 type: bug
 game: the-longing-ribbon
-status: todo
-status-changed: 2026-12-24T22:23:33-03:00
+status: doing
+status-changed: 2026-12-25T07:19:29-03:00
 created: 2026-12-24T02:05:04-03:00
 author: calandria
-assignee: hornero
+assignee: mulita
+agents: [Mulita]
 links:
   found-in: [order-34-in-a-page-own-route]
 ---

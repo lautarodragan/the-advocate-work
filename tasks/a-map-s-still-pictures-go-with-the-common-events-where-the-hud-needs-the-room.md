@@ -2,8 +2,8 @@
 name: "A map's still pictures go with the common events' where the hud needs the room"
 description: "Where the pictures of the common events yield their room to the project's hud, the still ones of the map that had gone in with them were left out too, and nothing said so"
 type: bug
-status: coded
-status-changed: 2026-12-25T06:47:33-03:00
+status: done
+status-changed: 2026-12-25T07:19:05-03:00
 created: 2026-12-25T06:06:39-03:00
 author: tijereta
 assignee: tijereta
@@ -28,3 +28,7 @@ ones leave no room either, the `hud` goes without it and the log says so, as whe
 ### 2026-12-25, Tijereta: fixed
 
 The conversion without the common events' pictures asks for the still ones again, as any map's does. the-advocate `fb588e8cb`, branch `tijereta-review`.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. Done and not testing: no port reaches it, so there is nothing to play.

@@ -2,8 +2,8 @@
 name: "Still events drawn over a panorama forget where the hero can be"
 description: "The conversion with them asked what a bare message is over without the hero's cells nor whether the map loops, and its answer was the one that stayed"
 type: bug
-status: coded
-status-changed: 2026-12-25T06:47:33-03:00
+status: done
+status-changed: 2026-12-25T07:19:05-03:00
 created: 2026-12-25T06:06:39-03:00
 author: tijereta
 assignee: tijereta
@@ -28,3 +28,7 @@ Of the games, A Blurred Line and Zounds ask for `baked_events_over_panoramas`.
 ### 2026-12-25, Tijereta: fixed
 
 What the conversion adds to the panorama's request goes to the still events' and their groups' too. the-advocate `51b7f2993`, branch `tijereta-review`.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. Done and not testing: no port reaches it, so there is nothing to play.

@@ -3,10 +3,12 @@ name: "The screen's flash leaves the black around ABL's map 311 black"
 description: "Under animation 82's orange flashes RPG_RT's whole screen is orange, and the ROM's only where the map draws something"
 type: bug
 game: abl
-status: todo
-status-changed: 2026-12-24T11:44:32-03:00
+status: doing
+status-changed: 2026-12-25T07:19:29-03:00
 created: 2026-12-24T11:00:27-03:00
 author: carpintero
+assignee: calandria
+agents: [Calandria]
 ---
 
 Found while comparing [`the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly`](the-screen-stays-red-under-a-big-battle-animation-where-rm2k-flashes-it-briefly.md) with the original, at the-advocate `0d9f5064` and the ports `457c4d65`. It was already so at `18f58258`.

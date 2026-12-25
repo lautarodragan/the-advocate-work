@@ -3,11 +3,12 @@ name: "A frame chosen by a branch is the message window only on the last of its 
 description: "The walk that finds the frames a game draws around its messages goes through both sides of a branch one after the other, so of a common event that shows its frame at the top or at the bottom only the bottom one becomes the window"
 type: bug
 game: unterwegs-in-dusterburg
-status: todo
-status-changed: 2026-12-25T04:14:52-03:00
+status: doing
+status-changed: 2026-12-25T07:19:29-03:00
 created: 2026-12-25T01:26:19-03:00
 author: carpintero
-assignee: hornero
+assignee: mulita
+agents: [Mulita]
 ---
 
 Found by Carpintero on 2026-12-25 in Unterwegs in Düsterburg, common event 39, "Lengua obscura", at

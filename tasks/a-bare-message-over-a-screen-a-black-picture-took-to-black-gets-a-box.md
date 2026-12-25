@@ -69,3 +69,7 @@ the-advocate, `cardon-review`, `5af73afa7`: `bare_boxed` asks `DIM_BLACK` after 
 tint. The ferryman of the test game's pier says one under the black picture;
 `test_letters_over_a_panorama.py` was red before, on `release` and
 `test-vblank`.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.

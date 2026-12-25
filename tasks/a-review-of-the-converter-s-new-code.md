@@ -2,8 +2,8 @@
 name: "A review of the converter's new code"
 description: "What entered rm2k-snes/ and snes/ since 2026-12-22, read looking for wrong results that no test sees"
 type: research
-status: coded
-status-changed: 2026-12-25T06:53:42-03:00
+status: done
+status-changed: 2026-12-25T07:19:05-03:00
 created: 2026-12-24T22:17:31-03:00
 author: hornero
 assignee: tijereta
@@ -119,3 +119,7 @@ Every port's cartridge and the test game's nineteen, 32 in all, built with the t
 `51b7f2993`: `advocate compare` says all of them equal byte for byte, ROM and `.msu`. So no suite was run whole. Green: the
 tests of `rm2k-snes-convert`, `wally` and `rm2k-snes-mapdata`, `just test`, `just lint` —Goombario's too—, and Tradan's two.
 To reinstall when merging: `advocate`.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. Nothing to play.

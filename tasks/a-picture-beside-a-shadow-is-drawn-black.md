@@ -2,8 +2,8 @@
 name: "A picture beside a shadow is drawn black"
 description: "A shadow says sprite palette 0 and has no colours, and the picture after it in that palette pointed at the shadow's sixteen blacks"
 type: bug
-status: coded
-status-changed: 2026-12-25T06:47:33-03:00
+status: done
+status-changed: 2026-12-25T07:19:05-03:00
 created: 2026-12-25T06:06:39-03:00
 author: tijereta
 assignee: tijereta
@@ -27,3 +27,7 @@ Shown by `a_picture_beside_a_shadow_has_its_colours`, red before the fix.
 ### 2026-12-25, Tijereta: fixed
 
 A shadow's entry is kept apart from the palettes, as a band's. the-advocate `d8e6d60fb`, branch `tijereta-review`.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. Done and not testing: no port reaches it, so there is nothing to play.

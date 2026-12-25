@@ -57,3 +57,7 @@ on a cartridge with one of the three, and some 80 while one is up.
 Its case, `test_channel_7_kept.py` of the test game, makes every vblank run past
 on a cartridge of its own, `test-channel-7`, in the bush and under the light: red before, every frame but
 the first. A shadow has no scene there.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.

@@ -2,8 +2,8 @@
 name: "What is beside a frame is composed in the buffer a shadow's tables live in"
 description: "message_beside.s reads the window's rows into GOLD_BUF, where shadow.s keeps the HDMA tables of a shadow: a game with both on a map gets a garbage shadow, and no port has both yet"
 type: bug
-status: coded
-status-changed: 2026-12-25T06:44:56-03:00
+status: done
+status-changed: 2026-12-25T07:19:05-03:00
 created: 2026-12-24T22:37:00-03:00
 author: cardon
 assignee: cardon
@@ -87,3 +87,7 @@ composes in their rows. `test_inn.py` pokes a composition due on that tick and
 looks at the greeting's golden: red before, 1245 pixels.
 
 The book: `what-a-shadow-does-not-model.md` says it, in docs `cardon-review`.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. Done and not testing: no port reaches it, so there is nothing to play.

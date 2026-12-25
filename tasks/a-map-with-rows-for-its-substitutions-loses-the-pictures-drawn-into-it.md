@@ -2,8 +2,8 @@
 name: "A map with rows for its substitutions loses the pictures drawn into it"
 description: "On a map without a panorama, a TileSubstitution its own cells cannot build makes it be converted from a second drawing, which the map's pictures were not drawn into"
 type: bug
-status: coded
-status-changed: 2026-12-25T06:47:33-03:00
+status: done
+status-changed: 2026-12-25T07:19:05-03:00
 created: 2026-12-25T06:06:39-03:00
 author: tijereta
 assignee: tijereta
@@ -29,3 +29,7 @@ What stays: the block a substitution puts in is drawn without the picture, as be
 ### 2026-12-25, Tijereta: fixed
 
 The second drawing gets the map's pictures too, as the first, unless its panorama has them. the-advocate `4a9708280`, branch `tijereta-review`.
+
+### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
+
+Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. Done and not testing: no port reaches it, so there is nothing to play.
