@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-25T17:53:16-03:00
+status: coded
+status-changed: 2026-12-25T19:04:21-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá, Carpintero]
@@ -275,3 +275,73 @@ The engine's part —the faces in the `.msu`, the layout for a crowded map with 
 ### 2026-12-25, hornero: Queued
 
 It waits for that measure.
+
+### 2026-12-25, Carpintero: The poses are read into WRAM, and the 344 maps link
+
+On the-advocate `carpintero-poses-wram` from `3baefc0e6`: `[rom] poses_in_msu = true`, off without it, and
+the build stops if it is asked for without the MSU-1 required. Each map's poses and the table that points
+at them are one piece of the `.msu`, laid out by the converter over what its grid and what lives behind it
+leave of the two upper halves; the console reads them where the grid is decompressed, at a load and at the
+way back from a battle, which are the only two that write there.
+
+**It links, with the 344 maps**: 11,143 of the 13,082 poses are out, 2,521,966 of 3,041,812 B, and all
+the tables but 306 rows. 19.9 MB go to the `.msu`, which is past what the ROM could name in it: 16 MB. So a
+region that long counts in units of 512 bytes, in this cartridge alone.
+
+The intro to its end and the first maps are green on it.
+
+### 2026-12-25, Carpintero: What it leaves, and what it costs
+
+**The margin is 0.35 MB**: with everything that may leave out, 10 halves of a bank and 18,026 B are free. The
+estimate was 0.31. Bank 1 has 563 B, the loose code 2,483, the `BSS` 76, the far RAM 496.
+
+**Every map has its poses**: a jump to each of the 344, in snes9x and in bsnes, and each of the 171,888
+pointers of their tables points at the bytes the converter gives with the poses in the ROM. All 344 have
+some in WRAM and some in the ROM.
+
+**The debug screen** opens and shows its names, which are in the same region counted in 512s.
+
+**Against a cartridge with the poses in the ROM**, 27 maps in both, the largest and the fullest among them
+—348, 202, 315, 234, 356…—, a jump to each and 900 frames walking:
+
+- **The load takes 0 to 3 frames more**, on loads of 72 to 141: 3 on 348, the largest, 2 on the others that
+  read most.
+- With everything else that may travel in the `.msu` there in both, 25 of the 27 are the same frame by frame
+  in snes9x and 26 in bsnes. The others, 202 and 337, change by one or two ticks of some 750 and 510, and both
+  ways: 202 loses two fewer with its poses in WRAM.
+- **No tick is lost to where a pose comes from**: in one same cartridge, with its poses and its table put in
+  WRAM from outside on arriving, maps 2, 202, 337, 348, 310 and 137 in snes9x, and 2, 17, 202, 337 and 348 in
+  bsnes, are the same frame by frame, ticks included, as with them in the ROM. What moves those ticks is the
+  rest: the load ends at another moment of its frame, and the map was already losing some.
+- The first try, each cartridge with only what its ROM did not hold in the `.msu`, had map 2 lose ten more
+  ticks. It was not the poses: with room in the ROM, other pieces stay there, and the samples go up at another time.
+
+**What it would give the others**, measured on cartridges with all that may leave out, not turned on: 1.63 MB
+to Vampires Dawn and 0.69 to The Longing Ribbon.
+
+The thirteen ports come out the same as main's by `advocate compare`, `.msu` included.
+
+### 2026-12-25, Carpintero: Handed back: what ran, and what is not covered
+
+On the last commit of the-advocate `carpintero-poses-wram`: `just lint`, `just rust-test` and `just test` (41) green;
+the test game whole, 2,941 passed, 8 skipped, 1 expected to fail; the ports' `just build`, and `just boot`, 669; A
+Blurred Line's suite, 666 and 2 skipped. The only golden is new, `concourse-after-a-battle`. The thirteen ports are
+the same as main's by `advocate compare`, so none of their suites could come out different.
+
+In the test game, `test-msu-poses` against its twin with the poses in the ROM, on both cores: what each pointer of a
+map's table points at after a teleport, a battle, a menu and a save loaded, and the concourse, map 920, tick by tick.
+It is the fair's crowd on the plain's grid, which has no room for all of it. Seen red without the way back from a
+battle, and without the pointers at the ROM.
+
+On this game's branch, the intro, the first maps and six far ones, among them 348. The debug screen by hand.
+The capture of twelve maps past 239: `/shared/captures/2026-12-25-dusterburg-every-map/`.
+
+**No test covers**: a region of the `.msu` past 16 MB, which only this game has and its branch is not on main; a
+battle and its return on this game —the jumps did not come across one—; a seek that takes time, Mednafen's and the
+FX Pak's; the console. And the ports' tests that go over every game, `test_boot.py` and `test_debug_screen_room.py`,
+do not know this one yet: its first control is on the title's questions, map 41, and three of them are red on its branch.
+
+**To install when merging**: `just install advocate`.
+
+**Branches**: the-advocate and the docs, `carpintero-poses-wram`, for every game; the ports have nothing to merge. This
+game's project, not to be merged, the ports' and the docs' `carpintero-dusterburg`.
