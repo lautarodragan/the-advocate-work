@@ -2,10 +2,12 @@
 name: "A battle animation built after a big picture is shown zeroes far RAM past its buffer"
 description: "big_load decompresses into LZ2_BUFFER without telling the animation its last row's tile list went; the next row built erases 'the previous one' from the picture's tilemap, and a tile number of 64 to 127 zeroes 32 bytes past ANIMB_BUF; read, not seen"
 type: bug
-status: draft
-status-changed: 2026-12-24T22:26:05-03:00
+status: doing
+status-changed: 2026-12-24T22:31:51-03:00
 created: 2026-12-24T22:26:05-03:00
 author: aguara
+assignee: aguara
+agents: [Aguará]
 ---
 
 Read by Aguará on 2026-12-24, at the-advocate `00b9c597`, in
@@ -90,3 +92,9 @@ picture, an animation, and the bytes after `ANIMB_BUF` compared.
 
 The veil's and the shade's loads (`veil.s`, `shade.s`) decompress into
 `LZ2_BUFFER`'s start too and were not read: the same question for them.
+
+## Log
+
+### 2026-12-24, hornero: Promoted, and taken
+
+Read again by Hornero in the code, and it holds: `big_ahead` writes `LZ2_BUFFER` and nothing says so to `ANIMB_PREV`. A bug with one right fix; first seen red in the test game.
