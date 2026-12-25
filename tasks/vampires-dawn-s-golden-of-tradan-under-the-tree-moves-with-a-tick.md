@@ -3,8 +3,8 @@ name: "Vampires Dawn's golden of Tradan under the tree moves with a tick"
 description: "The capture counts frames from the arrival and the floor's flowers count ticks, so any change that makes the arrival a tick shorter or longer turns it red: three times on 2026-12-24"
 type: test
 game: vampires-dawn
-status: doing
-status-changed: 2026-12-25T05:45:58-03:00
+status: coded
+status-changed: 2026-12-25T06:47:33-03:00
 created: 2026-12-25T02:47:29-03:00
 author: hornero
 assignee: tijereta

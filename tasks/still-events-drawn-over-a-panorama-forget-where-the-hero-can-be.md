@@ -2,8 +2,8 @@
 name: "Still events drawn over a panorama forget where the hero can be"
 description: "The conversion with them asked what a bare message is over without the hero's cells nor whether the map loops, and its answer was the one that stayed"
 type: bug
-status: doing
-status-changed: 2026-12-25T06:06:39-03:00
+status: coded
+status-changed: 2026-12-25T06:47:33-03:00
 created: 2026-12-25T06:06:39-03:00
 author: tijereta
 assignee: tijereta

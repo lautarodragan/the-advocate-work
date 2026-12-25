@@ -2,8 +2,8 @@
 name: "A leader's palette may join a translucent palette with an opaque one"
 description: "The split joins the two palettes that lose least to seat a leader a route gives an event, and could join one the colour math mixes with an opaque one, drawn mixed from then on"
 type: bug
-status: doing
-status-changed: 2026-12-25T06:06:39-03:00
+status: coded
+status-changed: 2026-12-25T06:47:33-03:00
 created: 2026-12-25T06:06:39-03:00
 author: tijereta
 assignee: tijereta

@@ -2,8 +2,8 @@
 name: "Two hidden pictures a called event brings back are taken for never up together"
 description: "together.rs walks a called body one picture at a time, so two pictures shown hidden and both made visible inside one CallEvent are never paired, and may be given the same tiles"
 type: bug
-status: doing
-status-changed: 2026-12-24T22:39:40-03:00
+status: coded
+status-changed: 2026-12-25T06:47:33-03:00
 created: 2026-12-24T22:35:18-03:00
 author: tijereta
 assignee: tijereta

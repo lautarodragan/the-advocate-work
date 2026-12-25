@@ -2,8 +2,8 @@
 name: "A picture beside a shadow is drawn black"
 description: "A shadow says sprite palette 0 and has no colours, and the picture after it in that palette pointed at the shadow's sixteen blacks"
 type: bug
-status: doing
-status-changed: 2026-12-25T06:06:39-03:00
+status: coded
+status-changed: 2026-12-25T06:47:33-03:00
 created: 2026-12-25T06:06:39-03:00
 author: tijereta
 assignee: tijereta

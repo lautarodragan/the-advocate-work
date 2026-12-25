@@ -2,8 +2,8 @@
 name: "A map's still pictures go with the common events' where the hud needs the room"
 description: "Where the pictures of the common events yield their room to the project's hud, the still ones of the map that had gone in with them were left out too, and nothing said so"
 type: bug
-status: doing
-status-changed: 2026-12-25T06:06:39-03:00
+status: coded
+status-changed: 2026-12-25T06:47:33-03:00
 created: 2026-12-25T06:06:39-03:00
 author: tijereta
 assignee: tijereta

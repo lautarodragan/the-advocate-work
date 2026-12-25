@@ -2,8 +2,8 @@
 name: "A map with rows for its substitutions loses the pictures drawn into it"
 description: "On a map without a panorama, a TileSubstitution its own cells cannot build makes it be converted from a second drawing, which the map's pictures were not drawn into"
 type: bug
-status: doing
-status-changed: 2026-12-25T06:06:39-03:00
+status: coded
+status-changed: 2026-12-25T06:47:33-03:00
 created: 2026-12-25T06:06:39-03:00
 author: tijereta
 assignee: tijereta
