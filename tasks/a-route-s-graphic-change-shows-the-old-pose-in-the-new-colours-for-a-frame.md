@@ -10,6 +10,7 @@ assignee: calandria
 agents: [Calandria]
 links:
   found-in: [order-34-in-a-page-own-route]
+  found: [in-a-map-with-a-cache-of-slots-a-walker-that-changes-graphic-shows-its-old-pose-in-the-new-colours-for-a-frame]
 ---
 
 Seen on 2026-12-24 in the test game's flowerbed, map 861, on the-advocate's branch
@@ -32,3 +33,15 @@ Not seen in a game: it takes several changes on one frame.
 ### 2026-12-24, hornero: Promoted by Hornero
 
 Verified, against what RM2k does, and with nothing to choose.
+
+### 2026-12-25, Calandria: The palette goes back in OAM, in the vblank that leaves the pose behind
+
+the-advocate `c3d6ba352`, `runtime/old_looks.s`. The row's slot is the only one it has, so the old pose stays there until the new one lands on it, and only the vblank knows which poses it left behind. The tick notes the palette of who changes and what its object's word was, and `vram_drain`, **only when some pose stays and there is something noted**, writes those words in OAM. So no call is added to the vblank of every map: one that leaves poses behind with nobody noted pays a read and a branch, some eight cycles.
+
+One that was hidden and is given a graphic stays off the screen until its pose is up; before, it was drawn over whatever its slot had. And a page that gives a walker another palette goes the same way, `walker_graphic`.
+
+**Memory**: far RAM did not have the fifty-two bytes —sixty-three left in Vampires Dawn, sixteen in the test game's `lint`—, so the notes take the slot cache's tables, free in every map without one. In a map with a cache a row that walks stays as it was; this task said `cache_was_note` covered it, and it covers only who stands still: the draft [`in-a-map-with-a-cache-of-slots-a-walker-that-changes-graphic-shows-its-old-pose-in-the-new-colours-for-a-frame`](in-a-map-with-a-cache-of-slots-a-walker-that-changes-graphic-shows-its-old-pose-in-the-new-colours-for-a-frame.md).
+
+**Time**: eight looks at once on the screen, counted at under three lines of the vblank, and it starts no later than where the poses may end, `VBLANK_WRITES_END`. A vblank whose poses end past that writes nothing, and that frame is as before.
+
+`test_own_route_operands.py`: each flower of the flowerbed is seen in two looks and no other —red before, four—, and nothing lands on the lines being drawn, on the core that says so. By hand, with the eight entries full on each crowded vblank, nothing did either; and with the queue held four frames on the quick-change, each change waited whole in the look before it, hidden ones too.
