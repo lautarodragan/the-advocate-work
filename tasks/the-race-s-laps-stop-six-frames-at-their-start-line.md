@@ -3,10 +3,11 @@ name: "The race's laps stop six frames at their start line"
 description: "Not an upload: a lap's page changes the party seven to nine times in a row, and that tick lasts six or seven console frames with the car still standing"
 type: bug
 game: A Blurred Line
-status: draft
-status-changed: 2026-12-25T03:15:48-03:00
+status: wishlist
+status-changed: 2026-12-25T04:40:09-03:00
 created: 2026-12-25T03:15:48-03:00
 author: calandria
+assignee: hornero
 ---
 
 Found while measuring [`an-effect-played-while-it-still-waits-is-heard-late`](an-effect-played-while-it-still-waits-is-heard-late.md), in A Blurred Line, the-advocate `b8c9f68b`, ports `4c2f88b1`, in snes9x, and the same without that task's option.
@@ -18,3 +19,9 @@ What the RAM shows changing in them: on 52, and in 49's 6 frames, `party_n`, `he
 **To reproduce**: enter (52, 0, 26) as a door does and count the console frames of each `ticks`; about a second after the lap is shown one lasts six.
 
 Not seen by any player: the car stands still in all of them. What would shorten them is not measured: whether each party change recomposes the hero is where to look first.
+
+## Log
+
+### 2026-12-25, hornero: To the wishlist, by Hornero
+
+Measured, and seen by nobody: the car stands still in all of them. If a player sees it, whether each party change composes the hero again is where to look.
