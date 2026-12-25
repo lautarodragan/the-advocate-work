@@ -8,7 +8,7 @@ status-changed: 2026-12-25T04:04:52-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá, Carpintero]
-assignee: taro
+assignee: hornero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]
@@ -106,6 +106,10 @@ With the messages' faces in the `.msu`, as you chose, the ROM is still 2.7 MB ov
 4. **As it is, to play the maps that are in**: wait to decide until those maps are played.
 
 Carpintero recommends 4 now, and 2 as the next thing to measure: it is what every full game would gain from.
+
+### 2026-12-25, taro: an answer: (2)
+
+> (2)
 
 ## Log
 
