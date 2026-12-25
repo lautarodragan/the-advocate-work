@@ -29,3 +29,14 @@ transparency. Not seen in the game: which switches bring page 4 was not looked a
 ### 2026-12-24, hornero: Promoted by Hornero
 
 Verified, against what RM2k does, and with nothing to choose.
+
+### 2026-12-25, Mulita: The three that ask go in a jump
+
+the-advocate `mulita-branches`. EasyRPG's `BeginMoveRouteJump`: random, toward and away turn the character
+—`TurnRandom`, `TurnTowardCharacter` from the cell it has not left yet— and add a step that way; the faces and
+turns only turn; forward adds one the way the last of them left it. The console does the first three, in a
+page's own route and in a `MoveEvent` alike, the hero's at random included; a jump that is tried again draws
+again. Forward stays refused with its warning: the console would have to keep that heading through the
+sum, and no port asks for it.
+
+The hopscotch, map 862 of the test game, `tests/test_jumps_that_look.py`: six red before, on the two cores.

@@ -48,3 +48,13 @@ which are up together. Loops, labels and `EndEventProcessing` are followed too.
 
 Two tests in `tests/message_frames.rs`, red before: a frame on each side, and a side that erases the frame while
 the other speaks in it.
+
+### 2026-12-25, Mulita: What a message shows in, and what other games do
+
+Built in Düsterburg, the first version took the other frame, `xrahmen` over `xfarbe`, from 281 maps: a page of
+map 289 speaks in the frame with no fill, so that alone is a window too, and the common event passes through
+it between its two `ShowPicture`. Now a command is asked what a message shows in with no other picture shown
+or erased since. A third test, red with the first version.
+
+`paths::next_of` in the walk of the pictures that take turns changed Ib's ROM, so that one keeps letting a side run
+on into the next: the draft `pictures-of-the-two-sides-of-a-branch-could-take-turns`.
