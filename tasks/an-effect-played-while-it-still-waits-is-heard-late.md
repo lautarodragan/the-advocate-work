@@ -158,3 +158,7 @@ Branches `calandria-late`: the-advocate `b8c9f68b6`, the ports `4c2f88b1`, the b
 `just test`, 41 passed; the tests of `rm2k-snes-audio`; Goombario over the test game's cartridges; clippy only on `rm2k-snes-audio`. A Blurred Line's suite, 665 passed and 2 skipped; every port built, and `just boot`, 656 passed. The test game whole, 2877 passed and 11 failed, all of them because the guide had not been made again from `hub.toml` for the two new maps: `src/maps/Map0001.json` was, and the eleven pass.
 
 **Not covered by a test**: the console, where how long an upload takes was not measured; the race entered by the story, whose map before may leave other effects up —the three laps were entered from outside, one from the other—; a listed map entered with the cut or with the screen erased, whose fade ends on the load's tick; and a `PlayBGM` that rebuilds a listed map's package, which uploads its effects at once.
+
+### 2026-12-25, Calandria: The test game whole again
+
+At `b8c9f68b6`, with the guide made again: 2888 passed, 8 skipped, no red.
