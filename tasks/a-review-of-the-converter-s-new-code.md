@@ -2,8 +2,8 @@
 name: "A review of the converter's new code"
 description: "What entered rm2k-snes/ and snes/ since 2026-12-22, read looking for wrong results that no test sees"
 type: research
-status: doing
-status-changed: 2026-12-24T22:39:41-03:00
+status: coded
+status-changed: 2026-12-25T06:53:42-03:00
 created: 2026-12-24T22:17:31-03:00
 author: hornero
 assignee: tijereta
@@ -112,3 +112,10 @@ The-advocate branch `tijereta-review`, from `cf7ba48e1`; ports branch `tijereta-
 #### Not read
 
 `images/src/background.rs` past `convert`, `screens/`, `patches/`, and the tests.
+
+### 2026-12-25, Tijereta: no cartridge changes
+
+Every port's cartridge and the test game's nineteen, 32 in all, built with the tools of `cf7ba48e1` and with those of
+`51b7f2993`: `advocate compare` says all of them equal byte for byte, ROM and `.msu`. So no suite was run whole. Green: the
+tests of `rm2k-snes-convert`, `wally` and `rm2k-snes-mapdata`, `just test`, `just lint` —Goombario's too—, and Tradan's two.
+To reinstall when merging: `advocate`.
