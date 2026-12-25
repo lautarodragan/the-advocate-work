@@ -2,8 +2,8 @@
 name: "A bare message over a screen a black picture took to black gets a box"
 description: "bare_boxed leaves the letters bare on a screen tinted black, and does not know of a black picture over the screen at transparency 0: there the window comes up with its background"
 type: bug
-status: doing
-status-changed: 2026-12-24T22:41:28-03:00
+status: coded
+status-changed: 2026-12-25T06:44:55-03:00
 created: 2026-12-24T22:37:24-03:00
 author: cardon
 assignee: cardon
@@ -62,3 +62,10 @@ the one that has the box on a tinted screen.
 ### 2026-12-24, hornero: Promoted by Hornero, and taken
 
 Verified in the code, with one right fix; no port shows it today, so nothing seen changes.
+
+### 2026-12-25, Cardón: fixed
+
+the-advocate, `cardon-review`, `5af73afa7`: `bare_boxed` asks `DIM_BLACK` after the
+tint. The ferryman of the test game's pier says one under the black picture;
+`test_letters_over_a_panorama.py` was red before, on `release` and
+`test-vblank`.

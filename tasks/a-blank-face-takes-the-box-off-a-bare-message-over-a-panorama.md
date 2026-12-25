@@ -2,8 +2,8 @@
 name: "A blank face takes the box off a bare message over a panorama"
 description: "face_decide puts MessageOptions' bare bit back for a blank face, after bare_boxed took it off: the message the build boxed comes out bare; no port has frames and a boxed map yet"
 type: bug
-status: doing
-status-changed: 2026-12-24T22:41:28-03:00
+status: coded
+status-changed: 2026-12-25T06:44:56-03:00
 created: 2026-12-24T22:37:43-03:00
 author: cardon
 assignee: cardon
@@ -55,3 +55,10 @@ case in the test game: a blank face, a bare message, a boxed position.
 ### 2026-12-24, hornero: Promoted by Hornero, and taken
 
 Verified in the code, with one right fix; no port shows it today, so nothing seen changes.
+
+### 2026-12-25, Cardón: fixed
+
+the-advocate, `cardon-review`, `6725593c4`: with frames in the cartridge a face
+forces the background in `face_decide`, where it is known to be drawn, and a
+blank one leaves what `msg_place` decided. The ferryman says one with a blank face
+set; `test_letters_over_a_panorama.py` was red before, on `release`.

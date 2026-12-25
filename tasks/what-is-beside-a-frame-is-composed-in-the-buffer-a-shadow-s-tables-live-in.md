@@ -2,8 +2,8 @@
 name: "What is beside a frame is composed in the buffer a shadow's tables live in"
 description: "message_beside.s reads the window's rows into GOLD_BUF, where shadow.s keeps the HDMA tables of a shadow: a game with both on a map gets a garbage shadow, and no port has both yet"
 type: bug
-status: doing
-status-changed: 2026-12-24T22:41:28-03:00
+status: coded
+status-changed: 2026-12-25T06:44:56-03:00
 created: 2026-12-24T22:37:00-03:00
 author: cardon
 assignee: cardon
@@ -73,3 +73,17 @@ enough: both in one cartridge on different maps is fine.
 ### 2026-12-24, hornero: Promoted by Hornero, and taken
 
 Verified in the code, with one right fix; no port shows it today, so nothing seen changes.
+
+### 2026-12-25, Cardón: refused by the build, and the inn's tick
+
+the-advocate, `cardon-review`, `452936aef`. No RAM spent: the build stops on a map
+with a shadow and a frame, as it did with a shadow and an inn, and says what to
+take out of which list. A frame a common event puts up counts. Tried by hand on
+the thicket of the test game with a picture made a shadow; what is committed is a
+test of the message, not of a whole build.
+
+The inn's tick: `gold_begin` ends the steps of what is beside a frame before it
+composes in their rows. `test_inn.py` pokes a composition due on that tick and
+looks at the greeting's golden: red before, 1245 pixels.
+
+The book: `what-a-shadow-does-not-model.md` says it, in docs `cardon-review`.

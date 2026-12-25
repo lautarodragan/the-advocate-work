@@ -2,8 +2,8 @@
 name: "A review of the engine's new code: messages, windows, events and the screen"
 description: "What entered runtime/ since 2026-12-22 for messages, the screen's dimming, names, pages, routes and the vblank, read looking for what one change breaks of another"
 type: research
-status: doing
-status-changed: 2026-12-24T22:41:29-03:00
+status: coded
+status-changed: 2026-12-25T06:44:56-03:00
 created: 2026-12-24T22:17:31-03:00
 author: hornero
 assignee: cardon
@@ -91,3 +91,15 @@ None is reached by a port today; each says which game would.
 * **Zounds, a frame and a ShowWindow**: with a box's lines blanked and no
   window up, `beside_room` lets the steps run to line 258, and `sw_vblank`
   comes after them on that road.
+
+### 2026-12-25, Cardón: the drafts fixed, and the first suspicion measured
+
+The three drafts are fixed, each in its log. The first suspicion is true of the
+bush and was not seen of the hole nor of the shadow:
+[`what-channel-7-draws-goes-out-for-a-frame-when-a-vblank-runs-past`](what-channel-7-draws-goes-out-for-a-frame-when-a-vblank-runs-past.md),
+with its numbers. The other five stay as they are told above, read and not
+measured.
+
+Learnt on the way: a map with a bush and one with a hole in the `test-vblank`
+cartridge took the easel's copy to line 259 on bsnes, one past the margin its
+test asks and still in the vblank: those two have a cartridge of their own.
