@@ -174,3 +174,14 @@ cell on the hero's layer, which are not painted, and whether the ground and the 
 
 **178** is another case: 332 of its 353 are still, on one page and without conditions, 216 of them trees, and it still asks for 1280.
 Which of them stay as sprites, and why, was not looked at.
+
+### 2026-12-25, hornero: The order, and how far to go with the ring
+
+taro agreed, in chat: the trees first, the ring last. And on the ring:
+
+> Respecto al ring: como siempre, propongo ir por el camino que no sea demasiado barato ni demasiado caro. Si analizar estáticamente el caso en el conversor mismo es complejo o flaky, entonces aprovechemos el que podamos analizarlo "a mano" y hagamos los cambios genéricos en el motor y herramientas, y .toml o edición de /data para el resto.
+
+So: what the engine or the tools need, generic; what only this map knows, such as that two rivals are never up at once, in the
+`.toml` or in `data/`. After the poses the order is: 200 and 216,
+[`a-map-left-out-says-what-asks-for-its-room`](a-map-left-out-says-what-asks-for-its-room.md), which should also say why the forest of 178 does not fit,
+[`still-events-with-a-day-and-a-night-page-are-painted`](still-events-with-a-day-and-a-night-page-are-painted.md), the clouds of 175, 205, 217 and 220, and the ring.
