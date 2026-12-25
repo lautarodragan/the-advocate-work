@@ -3,10 +3,11 @@ name: "A frame chosen by a branch is the message window only on the last of its 
 description: "The walk that finds the frames a game draws around its messages goes through both sides of a branch one after the other, so of a common event that shows its frame at the top or at the bottom only the bottom one becomes the window"
 type: bug
 game: unterwegs-in-dusterburg
-status: draft
-status-changed: 2026-12-25T01:26:19-03:00
+status: todo
+status-changed: 2026-12-25T04:14:52-03:00
 created: 2026-12-25T01:26:19-03:00
 author: carpintero
+assignee: hornero
 ---
 
 Found by Carpintero on 2026-12-25 in Unterwegs in Düsterburg, common event 39, "Lengua obscura", at
@@ -27,3 +28,9 @@ the two sides' together, as `together.rs` does for the pictures that take turns.
 
 **How to reproduce**: `just build` in the ports' `unterwegs-in-dusterburg/`, and the first lines of
 its `converter.log`; and map 62, event 13, its third page.
+
+## Log
+
+### 2026-12-25, hornero: Promoted by Hornero
+
+Verified, and against what RM2k does.
