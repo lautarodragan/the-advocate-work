@@ -2,8 +2,8 @@
 name: "An effect played while it still waits for its upload is heard late"
 description: "Since a teleport's sound effects go up after the fade, one played before its turn goes up in the tick that plays it: the picture freezes while it does, and with the .msu it was heard some thirteen frames after the ROM started it"
 type: bug
-status: doing
-status-changed: 2026-12-24T22:23:34-03:00
+status: coded
+status-changed: 2026-12-25T04:18:03-03:00
 created: 2026-11-22T07:08:30-03:00
 assignee: calandria
 agents: [cardon, Calandria]
@@ -116,3 +116,49 @@ And for `carpintero-crash`, which keeps the effects from a map to the next and i
 ### 2026-12-25, hornero: Cut by the usage limit, and taken up again
 
 Its two commits, WIP, are on `calandria-late`. Same agent's name, started anew.
+
+### 2026-12-25, Calandria: Measured: the picture stops, the sound is not late
+
+The test game has two twins of the kiosk for this, the porch and the lobby, maps 900 and 901, whose Crier rings a bell as soon as the map is shown (`tests/test_effects_on_entry.py`). Frame by frame, with nothing of the bell up when it is asked for, on snes9x and bsnes:
+
+| | the bell | the picture stops | heard, after the ROM starts it |
+|---|---|---|---|
+| without the `.msu` | 2.5 KB | 4 frames | 0.6 and 1.2 frames, counted from the frame before |
+| with it | 36 KB | 51 and 50 frames | 0.6 and 1.2 |
+
+Some 0.7 KB a frame.
+
+**The thirteen frames of 2026-11-22 were the test's.** `_the_effect` recorded tick by tick, from the start of the tick in which the effect starts, and that tick begins with the upload. `Close1` is 16,525 samples, 9.3 KB in the `.msu`: thirteen frames of upload, the thirteen of silence. By the arithmetic and by that test's code, not by running that commit again. There is nothing to fix after the upload.
+
+### 2026-12-25, Calandria: The option, and A Blurred Line's race
+
+`[sound_effects] effects_uploaded_on_entry = [49, 52, 54]`: on those maps the package's effects go up in the fade's black, all that is left on its last black tick, before the map is seen. A map the game does not have stops the build; a cartridge that carries none has no code for it.
+
+The laps entered one from the other, frames from the door to the end of the fade, and effects still waiting then:
+
+| | without the option | with it | longer |
+|---|---|---|---|
+| 49, without the `.msu` | 84, 5 waiting | 135, 0 | 51 |
+| 52 | 75, 1 | 74, 0 | 0 |
+| 54 | 70, 0 | 70, 0 | 0 |
+| 49, with the `.msu` | 72, 4 waiting | 150, 0 | 78 |
+| 52 | 75, 3 | 111, 0 | 36 |
+| 54 | 70, 2 | 70, 0 | 0 |
+
+54 adds nothing because what 52 left up stays (`kept_effects.s`). For the same reason **the second crash no longer stopped before this**; one in a lap's first second, with nothing kept from the map before, did: 19, 23 and 18 frames with the `.msu`, 21 without (and two ticks of 4 and 5). With the option, none passes two. It is a new case of `test_race_crash.py`, red without the option.
+
+### 2026-12-25, Calandria: The build does not suggest it
+
+It would take a guess. That a map needs it depends on two things the build does not know: which effects sound in its first moments —on the race, whether a car is met there, which is the player's— and how much of each tick is left, which only playing it says. The bytes a map's package uploads are known, but from which figure on they are too many would be a number tuned to the race. The book says so beside the option.
+
+### 2026-12-25, Calandria: What was run, and what no test covers
+
+Branches `calandria-late`: the-advocate `b8c9f68b6`, the ports `4c2f88b1`, the book `41416a7`, over `9851ec3bb`, `363d3852` and `9a754b8`. When merging, reinstall `advocate`.
+
+`just test`, 41 passed; the tests of `rm2k-snes-audio`; Goombario over the test game's cartridges; clippy only on `rm2k-snes-audio`. A Blurred Line's suite, 665 passed and 2 skipped; every port built, and `just boot`, 656 passed. The test game whole, 2877 passed and 11 failed, all of them because the guide had not been made again from `hub.toml` for the two new maps: `src/maps/Map0001.json` was, and the eleven pass.
+
+**Not covered by a test**: the console, where how long an upload takes was not measured; the race entered by the story, whose map before may leave other effects up —the three laps were entered from outside, one from the other—; a listed map entered with the cut or with the screen erased, whose fade ends on the load's tick; and a `PlayBGM` that rebuilds a listed map's package, which uploads its effects at once.
+
+### 2026-12-25, Calandria: The test game whole again
+
+At `b8c9f68b6`, with the guide made again: 2888 passed, 8 skipped, no red.
