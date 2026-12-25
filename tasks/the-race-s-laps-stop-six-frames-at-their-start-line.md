@@ -9,7 +9,7 @@ created: 2026-12-25T03:15:48-03:00
 author: calandria
 ---
 
-Found while measuring [`an-effect-played-while-it-still-waits-is-heard-late`](an-effect-played-while-it-still-waits-is-heard-late.md), in A Blurred Line, the-advocate `ffd28deb0`, ports `4c2f88b1`, in snes9x, and the same without that task's option.
+Found while measuring [`an-effect-played-while-it-still-waits-is-heard-late`](an-effect-played-while-it-still-waits-is-heard-late.md), in A Blurred Line, the-advocate `b8c9f68b`, ports `4c2f88b1`, in snes9x, and the same without that task's option.
 
 With the car still at the start line, before it moves, one tick of map 52 lasts **6 console frames** and one of 54, **7**, with MSU-1 and without. On 49 there are two: **14 frames** when A takes the instructions picture off, and 6 on the later page.
 

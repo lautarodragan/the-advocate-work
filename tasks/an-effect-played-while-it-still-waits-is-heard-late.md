@@ -2,8 +2,8 @@
 name: "An effect played while it still waits for its upload is heard late"
 description: "Since a teleport's sound effects go up after the fade, one played before its turn goes up in the tick that plays it: the picture freezes while it does, and with the .msu it was heard some thirteen frames after the ROM started it"
 type: bug
-status: doing
-status-changed: 2026-12-24T22:23:34-03:00
+status: coded
+status-changed: 2026-12-25T04:18:03-03:00
 created: 2026-11-22T07:08:30-03:00
 assignee: calandria
 agents: [cardon, Calandria]
@@ -150,3 +150,11 @@ The laps entered one from the other, frames from the door to the end of the fade
 ### 2026-12-25, Calandria: The build does not suggest it
 
 It would take a guess. That a map needs it depends on two things the build does not know: which effects sound in its first moments —on the race, whether a car is met there, which is the player's— and how much of each tick is left, which only playing it says. The bytes a map's package uploads are known, but from which figure on they are too many would be a number tuned to the race. The book says so beside the option.
+
+### 2026-12-25, Calandria: What was run, and what no test covers
+
+Branches `calandria-late`: the-advocate `b8c9f68b6`, the ports `4c2f88b1`, the book `41416a7`, over `9851ec3bb`, `363d3852` and `9a754b8`. When merging, reinstall `advocate`.
+
+`just test`, 41 passed; the tests of `rm2k-snes-audio`; Goombario over the test game's cartridges; clippy only on `rm2k-snes-audio`. A Blurred Line's suite, 665 passed and 2 skipped; every port built, and `just boot`, 656 passed. The test game whole, 2877 passed and 11 failed, all of them because the guide had not been made again from `hub.toml` for the two new maps: `src/maps/Map0001.json` was, and the eleven pass.
+
+**Not covered by a test**: the console, where how long an upload takes was not measured; the race entered by the story, whose map before may leave other effects up —the three laps were entered from outside, one from the other—; a listed map entered with the cut or with the screen erased, whose fade ends on the load's tick; and a `PlayBGM` that rebuilds a listed map's package, which uploads its effects at once.
