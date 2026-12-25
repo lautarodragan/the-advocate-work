@@ -52,3 +52,7 @@ goldens of a battle with a condition would change.
 
 Captures: `/shared/captures/2026-12-25-battle-party-conditions/`. To install:
 `just install advocate`.
+
+### 2026-12-25, hornero: On main
+
+the-advocate `735d71c9`, docs `158f4ac`, both on `9851ec3bb`. On the merged tree: the test game 2876 passed, A Blurred Line 661, the ports' boot 656, `just lint`, `just test` and `just rust-test` green. With the suggestion alone, El Dorado's and Vampires Dawn's ROMs are main's, byte for byte but for the build's id.
