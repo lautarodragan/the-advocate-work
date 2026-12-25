@@ -2,8 +2,8 @@
 name: "Ib: the rose in the corner shows on 58 of the 146 maps"
 description: "The rose with its number of petals, Ib's health, and Garry's, are pictures two common events keep in the corner: the rose fits on 58 maps and Garry's on 46, and on the rest nothing says how much life is left without opening the menu"
 type: bug
-status: doing
-status-changed: 2026-12-24T00:16:23-03:00
+status: coded
+status-changed: 2026-12-24T22:17:31-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
 assignee: chaja
@@ -11,6 +11,7 @@ game: ib
 agents: [Chajá]
 links:
   found-in: [ib-what-the-build-leaves-out]
+  found: [ib-the-rose-in-the-corner-has-no-room-on-three-maps]
 ---
 
 Common events 5 and 6 keep the rose —Ib's and Garry's— in the top left corner, with the petals left in
@@ -129,3 +130,72 @@ Zounds, Desert Nightmare, The Longing Ribbon and Vampires Dawn have sets like it
 ### 2026-12-23, hornero: Queued, for Hurón
 
 It waits for the timer's two tasks: all three change who gets a sprite palette, and the timer taking less leaves the rose more.
+
+### 2026-12-24, Chajá: It shows on 116 of the 121 maps where it can be up
+
+the-advocate `chaja-rose`, over `hornero-night2`; ports the same branch: `[graphics] hud = [5, 6]` in Ib's
+`advocate.toml`. Beside the original, `/shared/captures/2026-12-24-ib-rose/`.
+
+| Maps of the 146 | Ib's | Garry's |
+|---|---|---|
+| before, with the timer's colours out | 66 | 56 |
+| now | 125 | 125 |
+
+* **The maps where neither can be up do not pay**: the converter follows the two common events' switches over the maps'
+  teleports, and errs by too many. It leaves 18 out on its own; seven more are in `hud_never_in` with why: the gallery, 1
+  and 4 to 8, whose way in closes before she finds the rose and is open again with it gone, and 107.
+* **Of the 121 left, five have no room**: 62, 63, 121, 131 and 134. On the first two, 121 and 131 what is missing is tiles, a
+  bank that fills its layout; on 134 too. Option 2, the layer above, is what is left for them.
+* **What it costs**: on 35 maps two of the characters' palettes share one. I looked at the twelve that move the most
+  beside the original and could not see it. No map loses anything but shades, by rule; and on twelve the battle
+  animations have a row of blocks less past the bank, where the game's need one and have it.
+* **15 tiles and not 64**: one rose at a time, in 8x8 objects, which reserve what they draw. The table above said 112 with
+  64.
+* The message's arrow yields its palette to it where there was one left: there it is drawn in the window's cells, as
+  on the maps that never had one.
+* When a petal falls the rose is off for the frame its tiles take to go up.
+
+**Tijereta's pictures in turns were read and not built on**: they are a map's own, in its bank, and two under the same number
+count as up together, since one replaces the other on the spot; the rose is that very case, and its common events' sets
+already went up when shown. The two do not meet: this does not need that merged first.
+
+### 2026-12-24, Chajá: Merged with the evening's main, and measured again: 118 of the 121
+
+With the-advocate `00b9c597` and Ib's still events drawn into the map, what each map has had moved. Built alone, that main draws Ib's
+rose on 8 maps and Garry's on 5: the pictures of the common events every map runs a copy of take turns since that day, and
+their 276 tiles fill the bank.
+
+| Of the 121 maps where it can be up | Ib's and Garry's |
+|---|---|
+| this branch, before that merge | 116 |
+| merged with it | 116: 62 and 63 have it now, 35 and 110 had lost it to those pictures |
+| the project's `hud` before those copies' pictures too | 118 |
+
+Missing on 121, 131 and 134, whose banks fill their layout. On 32 maps two palettes share one. Eight of the maps that moved are
+beside the original in `sheet-4.png` and `sheet-5.png` of the same folder.
+
+What is not run every frame went to a loose segment, and `MSU_MISSING` takes a bit per song of the cartridge instead of 256: the test
+game's far RAM was full.
+
+### 2026-12-25, Chajá: Merged with the own routes that change graphic: 118 still
+
+the-advocate `edfaf04d`, ports `66fea7ff`: the same maps have it and the same three lack it, and the same 32 share a palette.
+
+What yields to a character without being only a drawing, Mary's puddles in the other task, does it now only where a character
+gains and none pays: on The Way's map 47 four drawings on the ground cost the hero's looks their colours, seen comparing the builds' logs.
+
+To install when merging: `just install advocate`.
+
+### 2026-12-25, hornero: What the rose leaves out on 35 and 110 is not seen there
+
+taro, on the pictures those two maps lose to the rose:
+
+> Eso suena como algo que podría ser importante para el juego
+
+They are not the maps' own, which stay: the converter gives every map a copy
+of the pictures of the automatic common events, 24 and 27 to 29, since it cannot
+tell where they run. Read in `data/`: common 23 starts all four, over 80 seconds, by
+switch 532, which only event 4 of map 1 turns on, page 3. From there map 35 is 14
+doors away at the least and 110 is 32, so within that time neither is reached. The
+number of doors is of the teleports alone, without what each asks for; it was not
+played.
