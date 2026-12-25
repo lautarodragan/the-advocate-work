@@ -3,8 +3,8 @@ name: "What channel 7 draws goes out for a frame when a vblank runs past"
 description: "The light in the dark, the hero's feet in a bush and a picture's shadow are HDMA on the channel the poses zero their tiles with; a vblank that ends past its end leaves it there"
 type: bug
 game: Cardón
-status: doing
-status-changed: 2026-12-25T06:01:55-03:00
+status: coded
+status-changed: 2026-12-25T06:44:55-03:00
 created: 2026-12-25T06:01:55-03:00
 author: cardon
 assignee: cardon
@@ -48,12 +48,12 @@ On Ib's map the vblank asks on line 244 at the latest walking and 255 with a
 box: no frame came out dark. So of the three it is the bush that is seen, a
 frame of whole feet, and the same lines of code are behind the others.
 
-**Fixed** in the-advocate, `cardon-review`, `7109a6ddd`: `vram_drain` keeps the
+**Fixed** in the-advocate, `cardon-review`, `18692d457`: `vram_drain` keeps the
 channel's registers while it uses them, only in a cartridge with one of the
 three and only while one is up. With it, Vampires Dawn's vblank still runs past
 and its frame reads its table. It costs some 25 cycles in a vblank with poses
 on a cartridge with one of the three, and some 80 while one is up.
 
 Its case, `test_channel_7_kept.py` of the test game, makes every vblank run past
-on `test-vblank`, in the bush and under the light: red before, every frame but
+on a cartridge of its own, `test-channel-7`, in the bush and under the light: red before, every frame but
 the first. A shadow has no scene there.

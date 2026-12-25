@@ -2,8 +2,8 @@
 name: "What is beside a frame is composed in the buffer a shadow's tables live in"
 description: "message_beside.s reads the window's rows into GOLD_BUF, where shadow.s keeps the HDMA tables of a shadow: a game with both on a map gets a garbage shadow, and no port has both yet"
 type: bug
-status: doing
-status-changed: 2026-12-24T22:41:28-03:00
+status: coded
+status-changed: 2026-12-25T06:44:56-03:00
 created: 2026-12-24T22:37:00-03:00
 author: cardon
 assignee: cardon
@@ -76,7 +76,7 @@ Verified in the code, with one right fix; no port shows it today, so nothing see
 
 ### 2026-12-25, Cardón: refused by the build, and the inn's tick
 
-the-advocate, `cardon-review`, `fab443b6f`. No RAM spent: the build stops on a map
+the-advocate, `cardon-review`, `452936aef`. No RAM spent: the build stops on a map
 with a shadow and a frame, as it did with a shadow and an inn, and says what to
 take out of which list. A frame a common event puts up counts. Tried by hand on
 the thicket of the test game with a picture made a shadow; what is committed is a
