@@ -28,3 +28,35 @@ On the terminal a few lines a map, with the whole in the file and its path said.
 
 **How it is judged**: someone who knows nothing of the port, given only the build's output and the book, says for maps 298, 312 and 178
 what is in the way and what they would do. The other warnings are not in this task: what this one teaches goes to them later.
+
+## Log
+
+### 2026-12-25, hornero: The shape taro gave it
+
+taro, in chat:
+
+> Me encanta. Es como una lista de estrategias que, o se probaron y fallaron, o ni se probaron, por X razón.
+>
+> Map1234: failed to convert. 
+> Stast:
+> - 56 total events
+> - 15 decorative events
+> - 200x300 size
+> - snes mode 3
+> - has panorama 
+> - etc
+>
+> Problem:
+> - too many events
+> - no vram
+> - etc
+>
+> Strategies Tried:
+> - x: failed because Y
+>
+> Strategies the map did not qualify for:
+> - baked events (because x)
+
+So each map's entry has those four parts: **stats, problem, strategies tried** with why each failed and by how much, and **strategies it did not qualify for**,
+with why. The ways out go last. The same four are the fields in `degradations.json`. For the second list to be complete, each strategy the
+converter has should answer for itself, "tried" or "does not apply, because", rather than a text written by hand apart, which would go stale when a strategy is added.
