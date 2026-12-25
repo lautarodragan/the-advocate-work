@@ -144,3 +144,33 @@ for the four past 239, which the ROM does not hold today anyway.
 The nearest are 205, 217 and 220, a panorama in mode 1 with more ground than the new layout has: their
 ground or their panorama fused, which nothing does today for a panorama's map in mode 1. The others ask for
 twice the sprites there are. Back to `todo` with that.
+
+### 2026-12-25, hornero: What the sprites are, by reading the data: a scoreboard and trees
+
+Asked by taro what is on the six maps whose sprites do not fit. Read in the game's `data/` and seen in EasyRPG
+(`/shared/captures/2026-12-25-dusterburg-crowded-maps/`); **nothing was converted or measured with it**.
+
+**298, the ring**: what asks for 5662 tiles is mostly not the people. Over the match there is a scoreboard made of events: the
+rival's face and the hero's, six events each and a drawing for each of eight states of the blows, for four rivals, and two
+panels with a number. One face of each and one number are up at a time.
+
+![The ring with a match on, in EasyRPG; forced by its switches, so the rival is missing](images/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram/ring.png)
+
+**221, 312, 313 and 314**: trees, mostly, and windows and doors. Each has a page for the day and another for the night under
+switch 3001, and so `decorative_events`, which asks for one page without conditions, takes none of them:
+
+| map | events drawn | still and without commands on every page | of them, trees by day and by night |
+|---|--:|--:|--:|
+| 221 | 177 | 139 | 123 |
+| 312 | 379 | 286 | 219 |
+| 313 | 247 | 188 | 62 |
+| 314 | 165 | 129 | 91 |
+
+![The town by day, in EasyRPG](images/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram/town.png)
+
+**An idea to measure**: the map drawn twice, by day and by night, with those events painted into each, and the switch choosing at
+the load. To look at first: whether 3001 ever changes with one of these maps up, how many of the pieces stick out of their
+cell on the hero's layer, which are not painted, and whether the ground and the layer above, which are already full, hold them.
+
+**178** is another case: 332 of its 353 are still, on one page and without conditions, 216 of them trees, and it still asks for 1280.
+Which of them stay as sprites, and why, was not looked at.
