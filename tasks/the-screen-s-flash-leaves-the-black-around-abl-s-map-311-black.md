@@ -3,8 +3,8 @@ name: "The screen's flash leaves the black around ABL's map 311 black"
 description: "Under animation 82's orange flashes RPG_RT's whole screen is orange, and the ROM's only where the map draws something"
 type: bug
 game: abl
-status: doing
-status-changed: 2026-12-25T07:19:29-03:00
+status: coded
+status-changed: 2026-12-25T08:23:58-03:00
 created: 2026-12-24T11:00:27-03:00
 author: carpintero
 assignee: calandria
@@ -44,4 +44,8 @@ Seen beside the original, and the fix goes towards RM2k with nothing to choose.
 
 the-advocate `631e0bf3d`: a character's flash is built straight into `FAR_FLASH_PAL`, where the vblank reads it. It is also cheaper, without the copy. Of the ports, those with `CGRAM_BASE` under 16 had it: 13 in A Blurred Line, The Book of Three and others, down to 8.
 
-The test game cannot show it: every cartridge of it has 16, tried on the islet, map 190, with the hero flashing under the screen's. So the case is A Blurred Line's `test_fire_over_black.py`, ports `23bf621b`: no black pixel under 82's flashes. Red before —some nineteen thousand—, green after. Captures: `/shared/captures/2026-12-25-flash-over-the-black/`.
+The test game cannot show it: every cartridge of it has 16, tried on the islet, map 190, with the hero flashing under the screen's. So the case is A Blurred Line's `test_fire_over_black.py`, ports `d4c7c965`: no black pixel under 82's flashes. Red before —some nineteen thousand—, green after. Captures: `/shared/captures/2026-12-25-flash-over-the-black/`.
+
+### 2026-12-25, Calandria: Coded
+
+Branch `calandria-flash` in the-advocate `c3d6ba352`, the ports `d4c7c965` and the book `4690c06`. The test game 2915 passed, the ports' build whole, their boot 669, A Blurred Line's suite 666, `just lint`, and `just test` 41. No golden moves. When merging, `just install advocate`.

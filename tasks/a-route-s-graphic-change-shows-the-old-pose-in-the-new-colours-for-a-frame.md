@@ -2,8 +2,8 @@
 name: "A graphic changed by a route shows the old pose in the new colours for a frame"
 description: "When a route's command 34 gives an event another CharSet and the pose has to wait its turn in the upload queue, the row takes the new graphic's palette at once: for a frame it is drawn in the pose of before with somebody else's colours"
 type: bug
-status: doing
-status-changed: 2026-12-25T07:19:29-03:00
+status: coded
+status-changed: 2026-12-25T08:23:59-03:00
 created: 2026-12-24T01:55:27-03:00
 author: calandria
 assignee: calandria
@@ -45,3 +45,7 @@ One that was hidden and is given a graphic stays off the screen until its pose i
 **Time**: eight looks at once on the screen, counted at under three lines of the vblank, and it starts no later than where the poses may end, `VBLANK_WRITES_END`. A vblank whose poses end past that writes nothing, and that frame is as before.
 
 `test_own_route_operands.py`: each flower of the flowerbed is seen in two looks and no other —red before, four—, and nothing lands on the lines being drawn, on the core that says so. By hand, with the eight entries full on each crowded vblank, nothing did either; and with the queue held four frames on the quick-change, each change waited whole in the look before it, hidden ones too.
+
+### 2026-12-25, Calandria: Coded
+
+Branch `calandria-flash` in the-advocate `c3d6ba352`, the ports `d4c7c965` and the book `4690c06`. The test game 2915 passed, the ports' build whole, their boot 669, A Blurred Line's suite 666, `just lint`, and `just test` 41. No golden moves. When merging, `just install advocate`.
