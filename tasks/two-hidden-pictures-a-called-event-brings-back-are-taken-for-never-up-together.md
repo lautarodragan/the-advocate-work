@@ -2,8 +2,8 @@
 name: "Two hidden pictures a called event brings back are taken for never up together"
 description: "together.rs walks a called body one picture at a time, so two pictures shown hidden and both made visible inside one CallEvent are never paired, and may be given the same tiles"
 type: bug
-status: doing
-status-changed: 2026-12-24T22:39:40-03:00
+status: coded
+status-changed: 2026-12-25T06:47:33-03:00
 created: 2026-12-24T22:35:18-03:00
 author: tijereta
 assignee: tijereta
@@ -69,3 +69,7 @@ more together, as everything not known does there. With the test above, shown re
 ### 2026-12-24, hornero: Promoted by Hornero, and taken
 
 Seen red in a unit test, against what RM2k shows, and with its fix written.
+
+### 2026-12-25, Tijereta: fixed
+
+`Walk::through` counts the hidden pictures the body has brought back so far as drawn for the ones after them: both are paired, one and two calls deep. The test above, red first. the-advocate `d17b67224`, branch `tijereta-review`. Every port's cartridge and the test game's come out byte for byte the same.

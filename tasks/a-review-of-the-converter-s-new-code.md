@@ -2,8 +2,8 @@
 name: "A review of the converter's new code"
 description: "What entered rm2k-snes/ and snes/ since 2026-12-22, read looking for wrong results that no test sees"
 type: research
-status: doing
-status-changed: 2026-12-24T22:39:41-03:00
+status: coded
+status-changed: 2026-12-25T06:53:42-03:00
 created: 2026-12-24T22:17:31-03:00
 author: hornero
 assignee: tijereta
@@ -74,3 +74,48 @@ past `in_turns` and its places —the big pictures fed row by row, the holes in 
   or a loop; none was looked at by hand.
 * `together.rs` counts a `ShowMessage`, a choice or a battle as a tenth of a second gone by, whatever the compiler
   made of the command. With the runtime's `PICT_AWAY`, the worst is a picture gone a few frames early.
+
+### 2026-12-25, Tijereta: the suspicions settled, and the rest read
+
+The-advocate branch `tijereta-review`, from `cf7ba48e1`; ports branch `tijereta-tradan`, from `15ed96f3`.
+
+#### The suspicions of the first entry
+
+* **`whole_battle_animations` and `uncompressed_battle_animations`** stop the build at a number that is no animation of the
+  game, `f2bb76b84`, as `[sound_effects] effects_uploaded_on_entry` does with a map: one past an `i32` was cut down to another's
+  number. One this cartridge does not show is still accepted, since the list is every cartridge's.
+* **`bare_messages::Walk::list`** goes round until a turn finds no state that was not there, `37075b7e7`. No bound is chosen:
+  each turn but the last finds a state more and they are finite. A test needs a third turn and another a fourth, both red
+  before. **Over the sixteen lists** —Ib 3, The Longing Ribbon 5, The Way 6, Vampires Dawn 2—, walked both ways by the same
+  build: the answer changes in Ib, two boxes more on map 62, only as a page before leaves the window, and in The Way, 305 more
+  on map 40; none less anywhere. The Longing Ribbon's is the same.
+* The tenth of a second a message counts for in `together.rs` stays as it was: not looked at further.
+
+#### Read now
+
+`wally/src/sprites/split.rs` and `extras.rs` whole but their tests; `wally/src/map.rs` and `layers.rs` but their tests;
+`convert/src/pictures.rs` but its tests. Five findings, each red in a test before its fix, none seen in a port:
+
+1. [`a-leader-s-palette-may-join-a-translucent-palette-with-an-opaque-one`](a-leader-s-palette-may-join-a-translucent-palette-with-an-opaque-one.md)
+2. [`a-map-with-rows-for-its-substitutions-loses-the-pictures-drawn-into-it`](a-map-with-rows-for-its-substitutions-loses-the-pictures-drawn-into-it.md)
+3. [`a-picture-beside-a-shadow-is-drawn-black`](a-picture-beside-a-shadow-is-drawn-black.md)
+4. [`still-events-drawn-over-a-panorama-forget-where-the-hero-can-be`](still-events-drawn-over-a-panorama-forget-where-the-hero-can-be.md)
+5. [`a-map-s-still-pictures-go-with-the-common-events-where-the-hud-needs-the-room`](a-map-s-still-pictures-go-with-the-common-events-where-the-hud-needs-the-room.md)
+
+#### Suspicions left, not proven
+
+* On a map whose timer opens the battle animation's palette, `timer_opens`, the room for `hud` is counted without it, so the
+  `hud` may be refused where joining a pair more would have made it. The log says it has no room.
+* On a map with characters the console mixes, the split looks for the timer's room in the mixed palettes too, where the
+  timer may not go: no character yields, and the digits are lent colours.
+
+#### Not read
+
+`images/src/background.rs` past `convert`, `screens/`, `patches/`, and the tests.
+
+### 2026-12-25, Tijereta: no cartridge changes
+
+Every port's cartridge and the test game's nineteen, 32 in all, built with the tools of `cf7ba48e1` and with those of
+`51b7f2993`: `advocate compare` says all of them equal byte for byte, ROM and `.msu`. So no suite was run whole. Green: the
+tests of `rm2k-snes-convert`, `wally` and `rm2k-snes-mapdata`, `just test`, `just lint` —Goombario's too—, and Tradan's two.
+To reinstall when merging: `advocate`.
