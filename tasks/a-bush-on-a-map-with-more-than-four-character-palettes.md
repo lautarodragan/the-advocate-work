@@ -124,7 +124,7 @@ in the list. The maps that fit in four palettes go on as they were.
 #### What it costs
 
 0.018 of a frame standing in the bush and 0.004 on the same map out of it,
-with the ports' profiler on The Book of Three's 56; 19 bytes of far RAM, and
+with the ports' profiler on The Book of Three's 56; 18 bytes of low RAM, and
 the code only in a cartridge with such a map. No object, palette nor VRAM.
 Channel 7 and window 2 are the ones a message leaves free: with a box up the
 feet stay as they were.
@@ -158,3 +158,26 @@ The captures: `/shared/captures/2026-12-24-bush-palettes/`.
 Which is near its limit: on the world map's forest and in 201's Giftwasser
 the work of a tick is the same with the window as before it, 0.87 and 0.89
 of a frame, and the frames lost are the same two of sixty on 201.
+
+### 2026-12-25, Hurón: who else wants the window, the RAM and the two cores
+
+**Who wins over the feet: everyone**, and they are opaque meanwhile. A shadow
+and a hole in the black take the same window and channel: with a shadow there
+is a picture up, which already meant no bush, and with a hole
+`bush_window_hero` does not start. Zounds' windows and a picture's band do not
+touch window 2 nor channel 7, but have the mask that says where the window
+counts, so on their lines it counts nowhere; Zounds has no map with a bush.
+A veil up and a translucent picture come first in `pic_blend`, and without
+the colour math the window goes too, `BUSH_WIN_LIT`. A framed message of Ib's
+has its own mask, and leaves them opaque; none of Ib's maps is one of these.
+
+**The RAM is the low one, not the far**: the test game's `lint`, with
+everything on, has no far byte left since the status and the order screens,
+and did not link.
+
+**The goldens are one per core for the known difference, checked**: only the
+green differs, by one, in 20 pixels of the feet in the four captures, and
+none outside. snes9x mixes in RGB565, filling green's sixth bit with a copy
+of its highest; so two greens of 16 or more round an odd sum up, and the chip
+and bsnes down. `half`, in the test, says it exactly for each core, pixel by
+pixel.
