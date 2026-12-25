@@ -26,7 +26,10 @@ blank ones, so past 32 lines of a move the other end shows. Sideways a picture t
 than a screen is off it ("What large pictures do not model", in the book); up and down nothing says
 so.
 
-**What is right**: RM2k's: the part past its edge is nothing. Not looked into: a second blank
-screen of tilemap, or the layer hidden by the window on the lines past the picture.
+**What is right**: RM2k's: the part past its edge is nothing. Two ways, neither tried: a layer of 64
+rows, whose blank ones cover a move of up to 288 lines —this one is of 355—; or feeding it row by
+row, as a picture taller than its layer is since 2026-12-23, which already blanks the rows out of
+the canvas. That is decided by `rises` in rm2k-snes-convert's `pictures.rs`, by the picture's height
+and not by how far it goes; but a fed layer is alone, with no small picture over it.
 
 **How to reproduce**: `just build` in `unterwegs-in-dusterburg/`, New Game, "Yes" to "Play Intro?".
