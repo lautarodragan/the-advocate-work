@@ -158,3 +158,7 @@ whole again after it: its file, on both cores.
 Last night's whole run had two other reds, guards of the test game that did
 not know the new cases nor the branch of the class, which only a 2003 game
 assembles; both are fixed and passed in this one.
+
+### 2026-12-25, hornero: On main
+
+the-advocate `9851ec3bb`, ports `363d3852`, docs `9a754b8`: the branches had main whole, so what Mulita ran is what is on main. I looked at the captures beside RPG_RT's.
