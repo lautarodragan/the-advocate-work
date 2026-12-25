@@ -2,8 +2,8 @@
 name: "A battle animation built after a big picture is shown zeroes far RAM past its buffer"
 description: "big_load decompresses into LZ2_BUFFER without telling the animation its last row's tile list went; the next row built erases 'the previous one' from the picture's tilemap, and a tile number of 64 to 127 zeroes 32 bytes past ANIMB_BUF; read, not seen"
 type: bug
-status: doing
-status-changed: 2026-12-24T22:31:51-03:00
+status: coded
+status-changed: 2026-12-25T05:41:34-03:00
 created: 2026-12-24T22:26:05-03:00
 author: aguara
 assignee: aguara
@@ -98,3 +98,17 @@ The veil's and the shade's loads (`veil.s`, `shade.s`) decompress into
 ### 2026-12-24, hornero: Promoted, and taken
 
 Read again by Hornero in the code, and it holds: `big_ahead` writes `LZ2_BUFFER` and nothing says so to `ANIMB_PREV`. A bug with one right fix; first seen red in the test game.
+
+### 2026-12-25, Aguará: Fixed on aguara-bigprev: big_ahead erases the row and forgets its list
+
+Branch `aguara-bigprev` of the-advocate, worktree `~/scratch/aguara/bigprev`, head `cf7ba48e1`, with main `a1f647ad` merged in.
+
+**The case**, `animation-under-a-big-picture` in the test game (workshop map 24, the Director's page 21, variable 2210 at 21; hub group "Under a picture") and `tests/test_animation_under_a_big_picture.py`: the Blow started without waiting, the Curtain shown a tenth of a second later, the Blow again under it. After every row built it compares `ANIMB_BUF` with that row's list, and the far RAM after the buffer across the tick.
+
+**Seen red on snes9x and bsnes** before the fix: on the tick the Curtain comes up a row is built after `big_load`, and it kept nine tiles of the row before (2, 3, 5, 17, 18, 33, 34, 37, 53), erased by the picture's tilemap instead of by its list. So the bug is reached on the very tick of the load when an animation is running, not only by a later animation. **What the case does not execute**: the write past `ANIMB_BUF`. The Curtain's tilemap has no byte from 64 to 127 where the walk looks; another picture's would.
+
+**The fix**, in `big_ahead` (FAR4, no byte in bank 1): with a row built, `ANIMB_BUF` is zeroed and `ANIMB_PREV`'s bank cleared, before the tilemap or the sprites go through the buffer, for a fed layer too. Not `anim_buf_clear`: it zeroes `BIG_SET`, which `big_load` reads further down, and forgets the rows in VRAM. The zeroed buffer is never uploaded: `anim_drawing_oam` gives no row its vblank while `BIG_ON`, and the picture's going passes through `back_to_map`.
+
+**The other writers of `LZ2_BUFFER` on a live map**, read again on this main: the veil's and the shade's loads run only from `load_above`, under `enter_map` and `back_to_map`; a panorama's change, live or not, a tileset's and a substitution's layer call `anim_buf_clear`; menus, the custom menu's portrait, the debug screen's stage and the movie come back through `back_to_map`; `big_move_pictures` and `big_reload_sprites` run inside `big_load`, after `big_ahead`; a face from the `.msu` is held in the text layer's RAM.
+
+**Run on the branch, with its tools**: `just test-game`, 2908 passed, 8 skipped, 1 xfailed; A Blurred Line's `just tests`, 665 passed, 2 skipped; the ports' `just build` and `just boot`, 669 passed; `just lint` and `just test` (41 passed), green. No golden changed.

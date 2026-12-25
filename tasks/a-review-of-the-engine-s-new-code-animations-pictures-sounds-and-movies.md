@@ -2,8 +2,8 @@
 name: "A review of the engine's new code: animations, pictures, sounds and movies"
 description: "What entered runtime/ since 2026-12-22 for battle animations, big pictures, movies and kept sound effects, read looking for what one change breaks of another"
 type: research
-status: doing
-status-changed: 2026-12-24T22:31:51-03:00
+status: coded
+status-changed: 2026-12-25T05:41:34-03:00
 created: 2026-12-24T22:17:31-03:00
 author: hornero
 assignee: aguara
@@ -103,3 +103,21 @@ not `se_msu_choose` nor the voices. `msu1.s`: the seek, the save's flush
 and the signature. `battle_scene.s` and `battle_tone.s`: the diff only.
 `msu_versions.s`, `screen_dim.s`, `screen_hole.s`, `message_*.s`: not
 mine, and not read beyond what `vblank.s` calls.
+
+### 2026-12-25, Aguará: The second pass: what entered since, the rest of the reading, the suspicions
+
+Read on the-advocate `a1f647ad`.
+
+**What entered since the first pass, no finding**: `msu_data_seek` marking the port moved always; `face_from_msu` and the `mvn` in `face_row_dma` (message_face.s) —a swapped face is first read from the main loop, in `msg_face_fill`, never in the vblank; `face_row_dma` now clobbers Y on such cartridges, which no caller keeps—; `on_entry_l` and `package_settle`'s untimed pump (audio_package.s) —the `.msu`'s effects go up too when the pump is not timed—; picture_common.s whole, with the pictures one at a time; bush_window.s whole and its three calls in vblank.s —channel 7 is set after `vram_drain`, which uses it for DMA in the same vblank—.
+
+**The rest of the reading, no finding**: battle_animation.s whole; big_picture_zoom.s whole (the matrix, the division, the pieces, `big_m7_vblank`); in msu_effects.s the extra voices, `se_msu_choose`, `ex_take`, `se_extras_before`, `se_extras_after`, `ex_start`.
+
+**Not read**: audio_package.s's older routines (`aram_*`, `sample_block`, `write_directory`, `song_now`, `song_list`, `place_song`, `song_per_msu`, the middle of `package_load_done`, `exit_extra` and the lists); msu_effects.s's `msu_pitch`, `se_msu_row`, `se_msu_length`, `msu_a_aram`, `place_effect`, `msu_point`, `msu_byte`, `msu_token`.
+
+**The suspicions.**
+
+1. `source` in `big_fed_row` against the main loop: **refuted**. The scratch is used only by spc700.s's upload, set and consumed inside one synchronous call, and by big_picture.s; `flush_video` runs only from the main loop's top and three other places, none inside an upload.
+2. A turn picture shown under a layer that keeps the sprites gets no tiles until the layer goes: **true by reading, not run**. `pict_drain` is only `vram_drain`'s, skipped with `BIG_ON`. The same limit the common events' sets document; no cartridge found that reaches it. Open, no draft.
+3. The scroll's snap when a ramp arrives: at most DY/256 lines, zero for the two games that scroll a big picture. Cosmetic, closed.
+
+The one finding stays `a-battle-animation-built-after-a-big-picture-is-shown-zeroes-far-ram-past-its-buffer`, fixed on `aguara-bigprev`.
