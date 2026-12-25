@@ -205,3 +205,7 @@ To install: `advocate`.
 ### 2026-12-25, hornero: Its question cost every map a box's frame, now and then
 
 On the merge with Chajá's, `test_anchored` of the test game was red on bsnes about one run in two: the bush's question at the end of the vblank, a call on every map, made a box that opened there miss its line and wait a frame. Asked in place now, as the hole in the black is; 48 runs green.
+
+### 2026-12-25, hornero: On main
+
+the-advocate `a1f647ad`, ports `15ed96f3`, docs `4863ff5`, with tonight's other branches. On the merged tree: the test game 2906 passed, A Blurred Line 665, the ports' boot 669, `just lint`, `just test` and `just rust-test` green.

@@ -73,3 +73,7 @@ cores say so.
 ### 2026-12-25, Chajá: Merged with the own routes that change graphic: the three hold
 
 Their goldens, on both cores, with the-advocate `edfaf04d` in. To install when merging: `just install advocate`.
+
+### 2026-12-25, hornero: On main
+
+the-advocate `a1f647ad`, ports `15ed96f3`, docs `4863ff5`, with tonight's other branches. On the merged tree: the test game 2906 passed, A Blurred Line 665, the ports' boot 669, `just lint`, `just test` and `just rust-test` green.

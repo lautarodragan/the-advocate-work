@@ -162,3 +162,7 @@ Branches `calandria-late`: the-advocate `b8c9f68b6`, the ports `4c2f88b1`, the b
 ### 2026-12-25, Calandria: The test game whole again
 
 At `b8c9f68b6`, with the guide made again: 2888 passed, 8 skipped, no red.
+
+### 2026-12-25, hornero: On main
+
+the-advocate `a1f647ad`, ports `15ed96f3`, docs `4863ff5`, with tonight's other branches. On the merged tree: the test game 2906 passed, A Blurred Line 665, the ports' boot 669, `just lint`, `just test` and `just rust-test` green.

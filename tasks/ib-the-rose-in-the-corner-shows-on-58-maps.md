@@ -199,3 +199,7 @@ switch 532, which only event 4 of map 1 turns on, page 3. From there map 35 is 1
 doors away at the least and 110 is 32, so within that time neither is reached. The
 number of doors is of the teleports alone, without what each asks for; it was not
 played.
+
+### 2026-12-25, hornero: On main
+
+the-advocate `a1f647ad`, ports `15ed96f3`, docs `4863ff5`, with tonight's other branches. On the merged tree: the test game 2906 passed, A Blurred Line 665, the ports' boot 669, `just lint`, `just test` and `just rust-test` green.

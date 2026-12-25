@@ -234,3 +234,7 @@ be told no.
 **With those 231 maps it builds and plays**: 12.9 MB in the `.msu`, 769 of the 878 faces its maps name
 among them, and no bank left in the ROM. The intro to its end and maps 2 and 4 from map 1's own doors
 are a test of the ports' branch, `tests/test_unterwegs_in_dusterburg.py`, green on this cartridge.
+
+### 2026-12-25, hornero: The engine's part is on main
+
+The engine's part —the faces in the `.msu`, the layout for a crowded map with its panorama in mode 1, a band of more than 255 cells— is on main, the-advocate `a1f647ad`, docs `4863ff5`. The game's project stays on the ports' `carpintero-dusterburg`, `af30d94c`.
