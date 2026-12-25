@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: fifteen maps do not fit VRAM"
 description: "Fifteen maps, two beside where the player first walks and one of the intro, stop the build for VRAM: nine have no room for the message window, four no layout for their panorama in mode 1, two no layout at all; the sprites' tiles are what overflows"
 type: feature
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-24T20:03:48-03:00
+status: todo
+status-changed: 2026-12-25T04:04:52-03:00
 created: 2026-12-15T16:50:38-03:00
 author: chaja
 agents: [Chajá, Carpintero]
@@ -100,3 +100,47 @@ Nothing technical holds it. It waits for taro to say the batch starts, in chat, 
 taro, 2026-12-24, in chat, asked whether an agent goes on this game tonight, the fog and map 17 first, with Alter Aila after:
 
 > Dale!
+
+### 2026-12-24, Carpintero: 17 fits, with a layout more; and its credits are text
+
+**What stopped it** was not the ground nor the panorama: the only layout of a panorama in mode 1 has
+128 upper tiles and 256 of sprites, and the forest asks for 166 of the first, whatever its events do.
+In bytes there was room. So **a layout more for every game**, tried after that one
+(`LAYOUT_PANORAMA_MODE1_ABOVE`, the-advocate `carpintero-dusterburg`): 384 sprites, 256 upper, 384 of
+ground at 4 bits and 640 of panorama. Map 17 takes 380, 166, 340 and 566, with a cache of 22 slots
+for up to 37 events in view: the hut's walls and some trees come in late.
+
+**205, 217 and 220 stay out**: their ground and their panorama, 209 units and 748 tiles the first, pass
+what is left beside 256 upper tiles even with 256 of sprites, by 384 words the nearest.
+
+**With it in, its eight credit cards hid it**: each is a big picture, so the forest was seen only
+between one and the next, and three of them had no room at all. The same on 37, the snow that
+follows. As objects the cards ask for up to 240 tiles, and there are 384 for a map whose events
+already wait. The one closest to the original of what could be done is an edit of `data/`: **the
+names are messages without a window**, in the first lines, where nothing of the layer above is lost
+on 17. The other two were the names over black, and the forest without names. In the book's page of
+what the port changes.
+
+![The original, the port, and the pictures as the console showed them](images/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram/credits.png)
+
+**2 and 4 fit at 4 bits**, as measured on 2026-12-22, and are what they are in the original:
+
+![Maps 1, 2, 4, 7, 5 and 88 in snes9x, after skipping the intro](images/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram/first-maps.png)
+
+### 2026-12-24, Carpintero: The intro to its end
+
+In snes9x, New Game, "Yes" to "Play Intro?": maps 41, 6, 16, 6, 16, 6, 17, 37, 89, 90 and 1, with
+control on Die Ostmark at 15,208 ticks; EasyRPG with the same presses goes through the same maps and
+gives it at 16,095. Skipping it, control at 244. Captures beside the original's:
+`/shared/captures/2026-12-24-dusterburg-first-minutes/`.
+
+### 2026-12-25, Carpintero: What is left: nine of the fifteen, and one more
+
+With every map tried, on main `edfaf04d`: in are 2, 4, 17, 99, 122 and 231, and 175 is new among the
+ones that are not. Out for their VRAM: 175, 178, 205, 217, 220, 221, 298, 312, 313 and 314; and past
+the 1024 tiles a tilemap entry names, 200 and 216. Their numbers are in the project's `excluded`, but
+for the four past 239, which the ROM does not hold today anyway.
+
+The nearest are 205, 217 and 220, a panorama in mode 1 with more ground than the new layout has: their
+ground or their panorama fused, which nothing does today for a panorama's map in mode 1. The others ask for
+twice the sprites there are. Back to `todo` with that.

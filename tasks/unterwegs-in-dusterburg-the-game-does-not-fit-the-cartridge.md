@@ -3,12 +3,12 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: queued
-status-changed: 2026-12-24T14:17:15-03:00
+status: todo
+status-changed: 2026-12-25T04:04:52-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá, Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]
@@ -95,6 +95,17 @@ Chajá recommends 1.
 Noted: the messages' faces go to the `.msu`, for any game that requires the MSU-1. Nothing is seen different and the ROM gets 1.04 MB back, which is enough for this game's maps.
 
 It waits with the rest, since we're launching nothing new for now. The other two questions, the fog and the maps past 1024 tiles, can be answered whenever you like: this one doesn't depend on them.
+
+### 2026-12-25, Carpintero: a question for taro
+
+With the messages' faces in the `.msu`, as you chose, the ROM is still 2.7 MB over with every map in: it holds 231 maps, the ones numbered below 240 of 356. What was measured on 2026-12-19 counted more room than there is, and since then the battle animations at their size and the tall pictures that scroll take 2.4 MB. No one thing is enough alone:
+
+1. **Two cartridges**: the game cut where its story allows, each with its own ROM and its `.msu`, and the save carried from one to the other. Nothing of it is lost, and it is the only one that is sure to be enough.
+2. **The poses first**: they are 3.05 MB, the biggest thing there is, and they are uploaded in the vblank from the ROM. Investigate reading a map's into WRAM or compressing them, for every game; whether it is enough is not known.
+3. **The songs only with their tracks**: 1.86 MB. A card without the `.pcm` is silent; not enough without something more.
+4. **As it is, to play the maps that are in**: wait to decide until those maps are played.
+
+Carpintero recommends 4 now, and 2 as the next thing to measure: it is what every full game would gain from.
 
 ## Log
 
@@ -191,3 +202,35 @@ taro chose (1) on 2026-12-19. To todo; not started.
 ### 2026-12-24, hornero: What it waits for: the game's first minutes
 
 After the fog and map 17, by the same agent: the faces to the `.msu`, as taro chose on 2026-12-19.
+
+### 2026-12-25, Carpintero: The faces can go to the .msu, and the ROM is 2.7 MB over
+
+Done for any game that requires the MSU-1, the-advocate `carpintero-dusterburg`: a box that changes
+face reads it whole into WRAM, one seek, and takes it from there; nothing is seen different, frame by
+frame, against a cartridge with the same faces in the ROM. The WRAM is the screens' text layer's,
+since Vampires Dawn has 63 bytes of far RAM left. **The faces a troop's page or a common event names
+stay in the ROM**, 109 of this game's 879: a battle uploads them a piece a vblank. Vampires Dawn and
+The Longing Ribbon keep all theirs in the ROM, since faces are the last to go.
+
+**It was not enough, and the measure of 2026-12-19 was short by two things.** The room for data is
+7,634,944 bytes and not 8,257,536: of the 126 "banks" 19 are halves. And since then a battle
+animation goes at its size, 1.12 MB of rows, and a picture taller than its layer is fed from the ROM,
+1.24 MB, for any game. What has to stay in the ROM, with the faces out, on main `edfaf04d`:
+
+| maps | what the ROM keeps | over |
+|---|--:|--:|
+| every one with room in the VRAM, 344 of 356 | 10,307,871 | 2,672,927 |
+| below 270, 261 | 8,032,281 | 397,337 |
+| below 245, 236 | 7,652,691 | 17,747 |
+| **below 240, 231** | **7,629,864** | **it fits, with 5 KB to spare** |
+
+Of the 10.3 MB, by kind: the poses 3.05, the songs' streams 1.86, the fed pictures 1.24, the battle
+animations' rows 1.12, the messages 0.47, the events' pose tables 0.46.
+
+The twelve that have no room in the VRAM are in `excluded` with their numbers, those that are below
+the cut: the converter leaves them out on its own, but the slowest takes three quarters of an hour to
+be told no.
+
+**With those 231 maps it builds and plays**: 12.9 MB in the `.msu`, 769 of the 878 faces its maps name
+among them, and no bank left in the ROM. The intro to its end and maps 2 and 4 from map 1's own doors
+are a test of the ports' branch, `tests/test_unterwegs_in_dusterburg.py`, green on this cartridge.
