@@ -57,3 +57,14 @@ taro's, on [`ib-a-character-is-drawn-in-five-colours-to-make-room-for-the-timer`
 The thumbnail was the wrong one: its height was fixed, so a picture wider
 than the page was squashed to its width, 58 of the 522 on a phone. Checked in
 Chromium with 18 pictures, the widest among them, at a phone's width and a desktop's.
+
+### 2026-12-24, hornero: Quick presses of the buttons do not zoom
+
+taro's:
+
+> tocar muy rápidamente el botón de siguiente imagen hace que el navegador haga zoom. es evitable eso?
+
+`touch-action: manipulation`, which leaves the pinch. And at an end the
+button stays, dimmed: it went away, and the next quick press fell outside the
+picture and closed it. Eight quick taps checked in Chromium; Safari's double
+tap only taro can see.
