@@ -73,3 +73,7 @@ What each port would be told, `release`. No key was turned on:
   never this one, so it is told of this one and not of the other.
 * A Blurred Line, Zounds, The Frozen World, LISA, Dooms 2 and Sunset over
   Imdahl, nothing.
+
+### 2026-12-25, hornero: On main
+
+the-advocate `735d71c9`, docs `158f4ac`, both on `9851ec3bb`. On the merged tree: the test game 2876 passed, A Blurred Line 661, the ports' boot 656, `just lint`, `just test` and `just rust-test` green. With the suggestion alone, El Dorado's and Vampires Dawn's ROMs are main's, byte for byte but for the build's id.
