@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: a map past 1024 background tiles stops the buil
 description: "Maps 200 (KLIPPING, 80x33) and 216 (zeitreise, 55x60) need more than the 1024 distinct tiles a tilemap entry numbers, and Wally stops the whole conversion instead of leaving them out or degrading them"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-25T19:30:54-03:00
+status: coded
+status-changed: 2026-12-25T20:34:51-03:00
 created: 2026-12-15T14:41:28-03:00
 author: chaja
 agents: [Chajá, Carpintero]
@@ -99,3 +99,11 @@ the-advocate `carpintero-fuse`. **`fused_first`, in Wally's `layers.rs`**: a map
 **Tests**: Wally's `a_background_past_what_an_entry_names_is_fused_too`, red without the step; and in the test game the attic, map 563, 1,161 distinct tiles, with two goldens. The kaleidoscope, 561, is still left out, by the table of its 2,150 blocks, and its test says the same as before; it now takes 42 s of a cold build, since its 10,789 tiles are fused before that is known.
 
 Captures: `/shared/captures/2026-12-25-dusterburg-map-past-1024/`.
+
+### 2026-12-25, Carpintero: What ran, and what is to be installed
+
+With the branch's tools: `just lint`, `just test`, `just rust-test`, the whole test game, the ports' `just build` and `just boot`, and A Blurred Line's suite, all green; the last commit, which only shortens Wally's test, with that test file alone. `advocate compare` over the thirteen ports against `7efd9a08a`: equal, and their degradations too. In Unterwegs in Düsterburg, whole, a jump to 200 and the first maps' walk.
+
+No test looks at 200 itself with a golden, nor walks it to the end; it was seen in snes9x, at five cells.
+
+**To install when merging**: `just install advocate`. The game's branches, `carpintero-dusterburg` in the ports and the book, are not for main; 200 is in there and 216 in `excluded`.
