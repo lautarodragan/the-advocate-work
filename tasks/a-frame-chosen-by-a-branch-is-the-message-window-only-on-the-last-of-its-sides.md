@@ -58,3 +58,11 @@ or erased since. A third test, red with the first version.
 
 `paths::next_of` in the walk of the pictures that take turns changed Ib's ROM, so that one keeps letting a side run
 on into the next: the draft `pictures-of-the-two-sides-of-a-branch-could-take-turns`.
+
+### 2026-12-25, Mulita: Which ROMs change
+
+`advocate compare` before and after, the runtime the same: equal byte for byte but for the id in every port that
+has none of the other task's jumps, except Ib. There 25 pages' portraits, which are the same walk, change on the maps where
+they are the message's face: after the common event that clears it, the face given back is the one that was
+up before the choice, and not the one the option above left. On map 48, event 10, page 2, a line showed the
+other option's portrait. The rest change a face that the next command replaces.

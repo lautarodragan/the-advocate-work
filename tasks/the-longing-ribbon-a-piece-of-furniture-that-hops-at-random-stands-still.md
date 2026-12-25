@@ -40,3 +40,9 @@ again. Forward stays refused with its warning: the console would have to keep th
 sum, and no port asks for it.
 
 The hopscotch, map 862 of the test game, `tests/test_jumps_that_look.py`: six red before, on the two cores.
+
+### 2026-12-25, Mulita: Which ROMs change
+
+With the runtime apart, The Longing Ribbon, whose map 33 has no `own-route-not-walked` left, and El Dorado: on its
+map 3, event 4's two pages, which talk and then jump two cells toward the hero, were left out for that jump,
+and run now. The task said it was the only one of the ports; it was of the pages' own routes.
