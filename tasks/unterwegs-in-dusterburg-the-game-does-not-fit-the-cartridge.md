@@ -345,3 +345,8 @@ do not know this one yet: its first control is on the title's questions, map 41,
 
 **Branches**: the-advocate and the docs, `carpintero-poses-wram`, for every game; the ports have nothing to merge. This
 game's project, not to be merged, the ports' and the docs' `carpintero-dusterburg`.
+
+### 2026-12-25, hornero: On main, and to be delivered from its branch
+
+the-advocate 7efd9a08a, docs cc4ce1d: test game 2941, A Blurred Line 666, boot 669, lint, just test and rust-test green on the merged tree. The game's project
+stays on the ports' `carpintero-dusterburg`, `2840877f`. taro, asked whether to have a build of it to try: "dale :D".
