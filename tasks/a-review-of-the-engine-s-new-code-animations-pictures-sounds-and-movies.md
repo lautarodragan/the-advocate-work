@@ -2,8 +2,8 @@
 name: "A review of the engine's new code: animations, pictures, sounds and movies"
 description: "What entered runtime/ since 2026-12-22 for battle animations, big pictures, movies and kept sound effects, read looking for what one change breaks of another"
 type: research
-status: coded
-status-changed: 2026-12-25T05:41:34-03:00
+status: done
+status-changed: 2026-12-25T05:42:28-03:00
 created: 2026-12-24T22:17:31-03:00
 author: hornero
 assignee: aguara

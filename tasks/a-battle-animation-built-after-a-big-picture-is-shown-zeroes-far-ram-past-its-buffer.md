@@ -112,3 +112,7 @@ Branch `aguara-bigprev` of the-advocate, worktree `~/scratch/aguara/bigprev`, he
 **The other writers of `LZ2_BUFFER` on a live map**, read again on this main: the veil's and the shade's loads run only from `load_above`, under `enter_map` and `back_to_map`; a panorama's change, live or not, a tileset's and a substitution's layer call `anim_buf_clear`; menus, the custom menu's portrait, the debug screen's stage and the movie come back through `back_to_map`; `big_move_pictures` and `big_reload_sprites` run inside `big_load`, after `big_ahead`; a face from the `.msu` is held in the text layer's RAM.
 
 **Run on the branch, with its tools**: `just test-game`, 2908 passed, 8 skipped, 1 xfailed; A Blurred Line's `just tests`, 665 passed, 2 skipped; the ports' `just build` and `just boot`, 669 passed; `just lint` and `just test` (41 passed), green. No golden changed.
+
+### 2026-12-25, hornero: On main
+
+the-advocate `cf7ba48e`, which had main whole: what Aguará ran is what is on main.
