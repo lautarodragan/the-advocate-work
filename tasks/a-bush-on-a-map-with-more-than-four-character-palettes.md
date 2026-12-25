@@ -201,3 +201,7 @@ Not covered by any test: the feet on a map whose panorama goes in BG3, which
 no port with a bush has; a `ShowWindow`, a band, a hole or a shadow up with
 the hero in such a bush, which is read in the code; and the console itself.
 To install: `advocate`.
+
+### 2026-12-25, hornero: Its question cost every map a box's frame, now and then
+
+On the merge with Chajá's, `test_anchored` of the test game was red on bsnes about one run in two: the bush's question at the end of the vblank, a call on every map, made a box that opened there miss its line and wait a frame. Asked in place now, as the hole in the black is; 48 runs green.
