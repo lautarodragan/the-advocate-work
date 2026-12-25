@@ -69,3 +69,7 @@ more together, as everything not known does there. With the test above, shown re
 ### 2026-12-24, hornero: Promoted by Hornero, and taken
 
 Seen red in a unit test, against what RM2k shows, and with its fix written.
+
+### 2026-12-25, Tijereta: fixed
+
+`Walk::through` counts the hidden pictures the body has brought back so far as drawn for the ones after them: both are paired, one and two calls deep. The test above, red first. the-advocate `d17b67224`, branch `tijereta-review`. Every port's cartridge and the test game's come out byte for byte the same.
