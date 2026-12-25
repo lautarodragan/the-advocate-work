@@ -90,3 +90,47 @@ All that RPG_RT shows is there but the battle row.
 A 2000 game asks with `[menu] status`, the name of the command. `[menu]
 order` does the same for Order: it is the same mechanism, off in every game,
 and what lets the test game, a 2000 one, run that screen in a ROM.
+
+### 2026-12-24, Mulita: Status and Order, in the menu that asks for them
+
+Branches `mulita-status` of the-advocate, the ports and the book, from
+`00b9c597`, `1db43194` and `d940bf3`.
+
+- **Status** (`runtime/status_screen.s`): the command, whose on the menu,
+  and the screen. Left and right go round the party, and the face changes in
+  the vblank its text does. HP and SP go in the System's warning colours, as
+  RPG_RT's.
+- **Order** (`runtime/order_screen.s`): grey with fewer than two in the
+  party. B gives the last one taken back, and leaves with none; the question
+  confirms or starts over. The new order reaches the menu, the hero on the
+  map and the battle.
+- **A 2000 game** asks with `[menu] status` and `[menu] order`; no port
+  does. The keys and `[menu.words]` are in the book's page on the pause
+  menu, since the book has no page with every key of the project file.
+- **With Order anyone who can join can lead**, so the converter gives every
+  map everyone's walking poses. No port pays it: none asks for Order.
+- **A face's black is a colour in a game with Status**, on the menu too:
+  over a window, the menu's transparent black was a hole.
+
+**What it costs.** No RAM, near or far: it uses the custom menus' and the
+skills screen's. In ROM, Zounds pays 1.5 KB of loose code, some thirty bytes
+in the fixed banks and about 3.4 KB of data, most of it the windows. A game
+with neither pays nothing: the twelve other ports and the test game's
+eighteen other cartridges are the same byte for byte with
+`advocate compare`.
+
+**Verified**: `test-game/tests/test_status_and_order.py` on snes9x and bsnes
+—each of a party of four, one alone, every frame of a change, an order
+canceled, started over and taken—; the ports' `test_zounds_status.py`, with
+the class, and Zounds' other tests; the tests of the four crates, clippy,
+Goombario and `just test`. By hand, on the bsnes that counts what the PPU
+refuses, no write of either screen falls out of the vblank.
+
+**What no test covers**: a status screen over a game with a renamed or a
+typed name —the text goes through the same routine as the skills screen's—,
+saving after an order, a class or a title cut for its length, and a 2003
+game's Order, which was seen only in RPG_RT.
+
+The captures, beside RPG_RT's, are in
+`/shared/captures/2026-12-24-status-and-order/`. To install when merging:
+`just install advocate`.
