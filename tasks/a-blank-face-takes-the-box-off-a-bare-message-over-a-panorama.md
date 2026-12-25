@@ -2,10 +2,12 @@
 name: "A blank face takes the box off a bare message over a panorama"
 description: "face_decide puts MessageOptions' bare bit back for a blank face, after bare_boxed took it off: the message the build boxed comes out bare; no port has frames and a boxed map yet"
 type: bug
-status: draft
-status-changed: 2026-12-24T22:37:43-03:00
+status: doing
+status-changed: 2026-12-24T22:41:28-03:00
 created: 2026-12-24T22:37:43-03:00
 author: cardon
+assignee: cardon
+agents: [Cardón]
 ---
 
 Found reading, in the review
@@ -47,3 +49,9 @@ only what `msg_face_begin` did three lines above it.
 `FAR_MSG_OPTIONS`: `msg_face_begin` keeps `MSG_PLACE`'s `MSG_BARE` before it
 clears it and hands it on, or `bare_boxed` runs after the face is decided. A
 case in the test game: a blank face, a bare message, a boxed position.
+
+## Log
+
+### 2026-12-24, hornero: Promoted by Hornero, and taken
+
+Verified in the code, with one right fix; no port shows it today, so nothing seen changes.

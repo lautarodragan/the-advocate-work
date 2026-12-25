@@ -2,10 +2,12 @@
 name: "What is beside a frame is composed in the buffer a shadow's tables live in"
 description: "message_beside.s reads the window's rows into GOLD_BUF, where shadow.s keeps the HDMA tables of a shadow: a game with both on a map gets a garbage shadow, and no port has both yet"
 type: bug
-status: draft
-status-changed: 2026-12-24T22:37:00-03:00
+status: doing
+status-changed: 2026-12-24T22:41:28-03:00
 created: 2026-12-24T22:37:00-03:00
 author: cardon
+assignee: cardon
+agents: [Cardón]
 ---
 
 Found reading, in the review
@@ -65,3 +67,9 @@ does for the gold window —`bg2_place`'s carry, so the cells stay black beside
 the frame on that map, the look from before— and the converter says so in the
 build; and `beside_tick` asks `GOLD_ON` before composing. An `.assert` is not
 enough: both in one cartridge on different maps is fine.
+
+## Log
+
+### 2026-12-24, hornero: Promoted by Hornero, and taken
+
+Verified in the code, with one right fix; no port shows it today, so nothing seen changes.
