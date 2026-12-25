@@ -2,14 +2,15 @@
 name: "Order 34 in a page's own route"
 description: "change_graphic inside a page's own route, which route::own rejects —the page is left out whole—: 11 pages in Sunset over Imdahl, 1 in Vampires Dawn. Own routes carry operands since the switches (2026-10-20); the graphic's would go the same way, with the row's bank of poses given by Wally"
 type: feature
-status: doing
-status-changed: 2026-12-24T00:16:24-03:00
+status: coded
+status-changed: 2026-12-24T22:21:45-03:00
 created: 2026-10-05T02:44:48-03:00
 author: tijereta
 assignee: calandria
 agents: [Calandria]
 links:
   relates: [characters-a-route-gives-a-graphic-are-not-drawn]
+  found: [a-route-s-graphic-change-shows-the-old-pose-in-the-new-colours-for-a-frame, the-longing-ribbon-a-piece-of-furniture-that-hops-at-random-stands-still]
 ---
 
 # What
@@ -79,3 +80,60 @@ Counted on 2026-12-23 over Ib's `data/`, ports `55fbfaae`, the-advocate `94e742b
 
 **The sound of order 35 has the same hole** and could go in the same change: on Ib's map 63 Mary tries a door's
 knob in her page's route, and it is not heard.
+
+### 2026-12-24, Calandria: an own route goes with its operands
+
+**The format**: the switches' operands already went after their codes, in the map's code, and
+the console walks an own route with the forced ones' machine. So a 34 goes there too, with its
+graphic's index in a byte: a route without one is the same bytes as before, and the runtime
+reads it as it is. Wally hears of the graphics, `ScannedPage::given_graphics`: they go into the
+map's sprite bank, and who draws nothing on its pages gets its row.
+
+**They were not thirteen pages but about a hundred and seventy**: this task's count is from
+before The Way and The Longing Ribbon were ports. Counted over every port's `data/`:
+
+| game | maps |
+|---|---|
+| Sunset over Imdahl | 56, one; 63, ten |
+| Vampires Dawn | 177, one |
+| Ib | 104, one; and 57's, which was a `MoveEvent` meanwhile |
+| The Way | 3, 7, 36, 37 and 38: a hundred and sixteen splashes and flickers |
+| The Longing Ribbon | 103: forty pieces of two dancers |
+
+**That brought its own trouble: the console walks twelve routes at once.** With thirty-nine
+own routes on a map the first twelve kept every slot, the ones on the screen stood still, and a
+scene's `MoveEvent` found none: seen red on the test game's flowerbed, map 861. So a route that
+repeats and does not leave its cell lends its slot, as the walkers by type do. And The Longing
+Ribbon's forty go in step, two figures the size of the screen: twelve of them dancing would cut
+them in two, so all stand still, as until now, and the build says `own-route-out-of-step`. It is
+the only page left without its route for this, and
+[`the-longing-ribbon-s-map-103-figures-miss-pieces`](the-longing-ribbon-s-map-103-figures-miss-pieces.md)
+has it.
+
+**The sound of a 35 too, and 40 and 41**, in the same change: Ib's door knob, Sunset's
+silhouette, four maps of Vampires Dawn, A Blurred Line's map 2 and The Longing Ribbon's 33. A
+route too long for the console's byte with its sounds would go without them; no port has one.
+In Vampires Dawn those effects take room in those maps' packages, and its instruments are
+resampled by about a fiftieth, some up and some down.
+
+**Ib's ball**, map 57, is its page's own route again, as in the original, and its neighbour's
+`ProceedWithMovement`s are back: the edit went, with its entry in the book's changes of Ib.
+
+Seen before and after: `/shared/captures/2026-12-24-own-route-graphics/`. Sunset's bats fly off,
+the silhouette runs over the roofs, and the one on Vampires Dawn's stage dances. Ib's was looked
+at too, and is not in the captures.
+
+### 2026-12-24, Calandria: merged with main, and handed over
+
+With `main` of the evening of 2026-12-24 in: the test game 2852 passed, `just lint`, `just test`
+41, `just rust-test` 1784, the thirteen builds, `just boot` 654 and one golden, A Blurred Line
+661. The last commits after them are the names test's exceptions and that golden.
+
+**The golden**, `vampires-dawn-tradan-under-the-tree`: 61 pixels, the flowers at the edge a tick
+before. Tradan's package is 18 bytes longer and its arrival loses one tick more; one tick
+later the screen is the old golden, pixel by pixel.
+
+The-advocate, the ports and the book: branch `calandria-own34` in each, for this task,
+[`the-battles-item-list-opens-at-the-top`](the-battles-item-list-opens-at-the-top.md) and
+[`msu-data-seek-does-not-forget-where-the-effects-left-the-port`](msu-data-seek-does-not-forget-where-the-effects-left-the-port.md).
+When merging, `just install advocate`.

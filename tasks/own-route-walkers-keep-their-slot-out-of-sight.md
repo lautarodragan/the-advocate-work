@@ -41,3 +41,10 @@ start its route again from another cell, and a guard's round would drift. And
 the warning, for a map with more walkers than slots.
 
 ## Log
+
+### 2026-12-24, Calandria: the ones that do not leave their cell lend theirs
+
+A page's own route that repeats on its cell —it turns, waits and changes graphic— lends its
+slot, by the same way as a walker by type: `route::lends` in rm2k-snes-events, since
+[`order-34-in-a-page-own-route`](order-34-in-a-page-own-route.md). It can start over, and
+nothing drifts. The ones here, which walk, still do not.
