@@ -100,3 +100,29 @@ Nothing technical holds it. It waits for taro to say the batch starts, in chat, 
 taro, 2026-12-24, in chat, asked whether an agent goes on this game tonight, the fog and map 17 first, with Alter Aila after:
 
 > Dale!
+
+### 2026-12-24, Carpintero: 17 fits, with a layout more; and its credits are text
+
+**What stopped it** was not the ground nor the panorama: the only layout of a panorama in mode 1 has
+128 upper tiles and 256 of sprites, and the forest asks for 166 of the first, whatever its events do.
+In bytes there was room. So **a layout more for every game**, tried after that one
+(`LAYOUT_PANORAMA_MODE1_ABOVE`, the-advocate `carpintero-dusterburg`): 384 sprites, 256 upper, 384 of
+ground at 4 bits and 640 of panorama. Map 17 takes 380, 166, 340 and 566, with a cache of 22 slots
+for up to 37 events in view: the hut's walls and some trees come in late.
+
+**205, 217 and 220 stay out**: their ground and their panorama, 209 units and 748 tiles the first, pass
+what is left beside 256 upper tiles even with 256 of sprites, by 384 words the nearest.
+
+**With it in, its eight credit cards hid it**: each is a big picture, so the forest was seen only
+between one and the next, and three of them had no room at all. The same on 37, the snow that
+follows. As objects the cards ask for up to 240 tiles, and there are 384 for a map whose events
+already wait. The one closest to the original of what could be done is an edit of `data/`: **the
+names are messages without a window**, in the first lines, where nothing of the layer above is lost
+on 17. The other two were the names over black, and the forest without names. In the book's page of
+what the port changes.
+
+![The original, the port, and the pictures as the console showed them](images/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram/credits.png)
+
+**2 and 4 fit at 4 bits**, as measured on 2026-12-22, and are what they are in the original:
+
+![Maps 1, 2, 4, 7, 5 and 88 in snes9x, after skipping the intro](images/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram/first-maps.png)
