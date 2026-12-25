@@ -60,3 +60,9 @@ taro, in chat:
 So each map's entry has those four parts: **stats, problem, strategies tried** with why each failed and by how much, and **strategies it did not qualify for**,
 with why. The ways out go last. The same four are the fields in `degradations.json`. For the second list to be complete, each strategy the
 converter has should answer for itself, "tried" or "does not apply, because", rather than a text written by hand apart, which would go stale when a strategy is added.
+
+### 2026-12-25, hornero: The original's map, a command away
+
+Each map's report can end with how to see it in the original, with EasyRPG Player as it comes:
+`easyrpg-player --project-path <game> --new-game --start-map-id <map> --start-position <x> <y>`. To drive it from a script, setting switches and
+keeping pictures, there is the `probe` branch of taro's fork, https://github.com/lautarodragan/EasyRPGPlayer/tree/probe, in `builds/libretro/probe/`.
