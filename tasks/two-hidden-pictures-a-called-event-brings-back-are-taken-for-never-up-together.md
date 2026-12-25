@@ -2,10 +2,12 @@
 name: "Two hidden pictures a called event brings back are taken for never up together"
 description: "together.rs walks a called body one picture at a time, so two pictures shown hidden and both made visible inside one CallEvent are never paired, and may be given the same tiles"
 type: bug
-status: draft
-status-changed: 2026-12-24T22:35:18-03:00
+status: doing
+status-changed: 2026-12-24T22:39:40-03:00
 created: 2026-12-24T22:35:18-03:00
 author: tijereta
+assignee: tijereta
+agents: [Tijereta]
 ---
 
 Found reading `rm2k-snes/convert/src/together.rs` at the-advocate `00b9c597`, in the review
@@ -61,3 +63,9 @@ makes every pair together, `Walk::run`— and show those pictures drawn first.
 In `Walk::through`, the pictures of the caller's state that were `Up::Hidden` and that the body draws are together
 with each other, besides with what the caller has drawn: gather them over the loop and pair them all. It only keeps
 more together, as everything not known does there. With the test above, shown red first.
+
+## Log
+
+### 2026-12-24, hornero: Promoted by Hornero, and taken
+
+Seen red in a unit test, against what RM2k shows, and with its fix written.

@@ -2,8 +2,8 @@
 name: "A review of the converter's new code"
 description: "What entered rm2k-snes/ and snes/ since 2026-12-22, read looking for wrong results that no test sees"
 type: research
-status: coded
-status-changed: 2026-12-24T22:38:33-03:00
+status: doing
+status-changed: 2026-12-24T22:39:41-03:00
 created: 2026-12-24T22:17:31-03:00
 author: hornero
 assignee: tijereta
