@@ -112,3 +112,7 @@ Three effects waiting on A Blurred Line's map 49 stopped the picture for 20, 24 
 ### 2026-12-24, hornero: What it waits for: an agent free tonight
 
 And for `carpintero-crash`, which keeps the effects from a map to the next and is being tested, to be on main.
+
+### 2026-12-25, hornero: Cut by the usage limit, and taken up again
+
+Its two commits, WIP, are on `calandria-late`. Same agent's name, started anew.
