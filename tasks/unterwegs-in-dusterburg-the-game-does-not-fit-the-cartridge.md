@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: todo
-status-changed: 2026-12-25T04:04:52-03:00
+status: queued
+status-changed: 2026-12-25T11:05:50-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá, Carpintero]
@@ -110,6 +110,10 @@ Carpintero recommends 4 now, and 2 as the next thing to measure: it is what ever
 ### 2026-12-25, taro: an answer: (2)
 
 > (2)
+
+### 2026-12-25, hornero: (2): the poses are measured first
+
+Carpintero measures the poses, for every game: [`the-poses-in-less-rom-compressed-or-read-into-wram`](the-poses-in-less-rom-compressed-or-read-into-wram.md). Only the measure: what to do with it comes back here as a question, with its numbers.
 
 ## Log
 
@@ -242,3 +246,7 @@ are a test of the ports' branch, `tests/test_unterwegs_in_dusterburg.py`, green 
 ### 2026-12-25, hornero: The engine's part is on main
 
 The engine's part —the faces in the `.msu`, the layout for a crowded map with its panorama in mode 1, a band of more than 255 cells— is on main, the-advocate `a1f647ad`, docs `4863ff5`. The game's project stays on the ports' `carpintero-dusterburg`, `af30d94c`.
+
+### 2026-12-25, hornero: Queued
+
+It waits for that measure.
