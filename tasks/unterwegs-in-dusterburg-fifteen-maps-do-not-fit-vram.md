@@ -126,3 +126,10 @@ what the port changes.
 **2 and 4 fit at 4 bits**, as measured on 2026-12-22, and are what they are in the original:
 
 ![Maps 1, 2, 4, 7, 5 and 88 in snes9x, after skipping the intro](images/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram/first-maps.png)
+
+### 2026-12-24, Carpintero: The intro to its end
+
+In snes9x, New Game, "Yes" to "Play Intro?": maps 41, 6, 16, 6, 16, 6, 17, 37, 89, 90 and 1, with
+control on Die Ostmark at 15,208 ticks; EasyRPG with the same presses goes through the same maps and
+gives it at 16,095. Skipping it, control at 244. Captures beside the original's:
+`/shared/captures/2026-12-24-dusterburg-first-minutes/`.
