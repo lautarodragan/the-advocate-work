@@ -168,8 +168,10 @@ is a picture up, which already meant no bush, and with a hole
 touch window 2 nor channel 7, but have the mask that says where the window
 counts, so on their lines it counts nowhere; Zounds has no map with a bush.
 A veil up and a translucent picture come first in `pic_blend`, and without
-the colour math the window goes too, `BUSH_WIN_LIT`. A framed message of Ib's
-has its own mask, and leaves them opaque; none of Ib's maps is one of these.
+the colour math the window goes too, `BUSH_WIN_LIT`. A message in a frame of
+its own, Ib's and the test game's theatre, keeps the feet as they are, like
+any other: its mask gets the bush's bits too. Two of Ib's maps are among
+those that have it now.
 
 **The RAM is the low one, not the far**: the test game's `lint`, with
 everything on, has no far byte left since the status and the order screens,
