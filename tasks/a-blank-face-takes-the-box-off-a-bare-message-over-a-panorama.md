@@ -55,3 +55,10 @@ case in the test game: a blank face, a bare message, a boxed position.
 ### 2026-12-24, hornero: Promoted by Hornero, and taken
 
 Verified in the code, with one right fix; no port shows it today, so nothing seen changes.
+
+### 2026-12-25, Cardón: fixed
+
+the-advocate, `cardon-review`, `1f69e91c2`: with frames in the cartridge a face
+forces the background in `face_decide`, where it is known to be drawn, and a
+blank one leaves what `msg_place` decided. The ferryman says one with a blank face
+set; `test_letters_over_a_panorama.py` was red before, on `release`.

@@ -62,3 +62,10 @@ the one that has the box on a tinted screen.
 ### 2026-12-24, hornero: Promoted by Hornero, and taken
 
 Verified in the code, with one right fix; no port shows it today, so nothing seen changes.
+
+### 2026-12-25, Cardón: fixed
+
+the-advocate, `cardon-review`, `31c3f1a4c`: `bare_boxed` asks `DIM_BLACK` after the
+tint. The ferryman of the test game's pier says one under the black picture;
+`test_letters_over_a_panorama.py` was red before, on `release` and
+`test-vblank`.
