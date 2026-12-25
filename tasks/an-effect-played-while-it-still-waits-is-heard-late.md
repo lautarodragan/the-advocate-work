@@ -2,11 +2,11 @@
 name: "An effect played while it still waits for its upload is heard late"
 description: "Since a teleport's sound effects go up after the fade, one played before its turn goes up in the tick that plays it: the picture freezes while it does, and with the .msu it was heard some thirteen frames after the ROM started it"
 type: bug
-status: queued
-status-changed: 2026-12-24T15:09:01-03:00
+status: doing
+status-changed: 2026-12-24T22:23:34-03:00
 created: 2026-11-22T07:08:30-03:00
-assignee: hornero
-agents: [cardon]
+assignee: calandria
+agents: [cardon, Calandria]
 author: chaja
 links:
   found-in: [frozen-world-every-turn-re-uploads-the-battle-screens-audio]
@@ -112,3 +112,7 @@ Three effects waiting on A Blurred Line's map 49 stopped the picture for 20, 24 
 ### 2026-12-24, hornero: What it waits for: an agent free tonight
 
 And for `carpintero-crash`, which keeps the effects from a map to the next and is being tested, to be on main.
+
+### 2026-12-25, hornero: Cut by the usage limit, and taken up again
+
+Its two commits, WIP, are on `calandria-late`. Same agent's name, started anew.
