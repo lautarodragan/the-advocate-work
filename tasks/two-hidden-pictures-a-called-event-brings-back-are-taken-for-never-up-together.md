@@ -26,11 +26,11 @@ a `ShowPicture` or a `MovePicture` of either in the page itself while the other 
 
 ## Where
 
-`Walk::through`, `rm2k-snes/convert/src/together.rs:409`. A called body is walked once with no picture and once for
+`Walk::through`, `rm2k-snes/convert/src/together.rs:414`. A called body is walked once with no picture and once for
 each picture that is up, alone, "since what happens to one does not depend on the others that are up". That holds for
 what the body *leaves* of each, and not for who is drawn with whom: a `MovePicture` pairs the picture it brings back
-with what its own walk has up (`step`, line 497), and in the walk of one hidden picture the other is not there. The
-patch-up at line 425 pairs the one brought back with what the caller's state has **drawn** (`Walk::show` skips
+with what its own walk has up (`step`, line 504), and in the walk of one hidden picture the other is not there. The
+patch-up at line 429 pairs the one brought back with what the caller's state has **drawn** (`Walk::show` skips
 `Up::Hidden`, line 344), and the other one is hidden there too. So two that were both `Up::Hidden` when the call was
 made come out `Up::Seen`, and never in `pairs`.
 
