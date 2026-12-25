@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: queued
-status-changed: 2026-12-24T14:17:15-03:00
+status: doing
+status-changed: 2026-12-25T02:32:08-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá, Carpintero]
@@ -95,6 +95,16 @@ Chajá recommends 1.
 Noted: the messages' faces go to the `.msu`, for any game that requires the MSU-1. Nothing is seen different and the ROM gets 1.04 MB back, which is enough for this game's maps.
 
 It waits with the rest, since we're launching nothing new for now. The other two questions, the fog and the maps past 1024 tiles, can be answered whenever you like: this one doesn't depend on them.
+
+### 2026-12-25, Carpintero: a question for taro
+
+With the faces in the `.msu` the ROM is still 190 KB over with every map in, and today the credits after the end, map 351, are what is left out. What goes instead:
+
+1. **Battle animations whole and not smooth**: the game's longest go as they did before 2026-12-23, their drawings changing less often, until the credits fit. It is a list in the project; how many there have to be is not measured.
+2. **The credits' pictures as they are, and other pictures cut**: the letters one reads in the menu, taller than the screen, are fed too: shown still, they would not scroll to their end.
+3. **The credits stay out**: the game ends on the last scene and goes nowhere, until something else makes room.
+
+Carpintero recommends 1, measured first: nothing of the game is missing, and which ones is a look at each.
 
 ## Log
 
@@ -191,3 +201,31 @@ taro chose (1) on 2026-12-19. To todo; not started.
 ### 2026-12-24, hornero: What it waits for: the game's first minutes
 
 After the fog and map 17, by the same agent: the faces to the `.msu`, as taro chose on 2026-12-19.
+
+### 2026-12-25, Carpintero: The faces can go to the .msu, and 190 KB are still over
+
+Done for any game that requires the MSU-1, the-advocate `carpintero-dusterburg`: a box that changes
+face reads it whole into WRAM, one seek, and takes it from there; nothing is seen different, frame by
+frame, against a cartridge with the same faces in the ROM. The WRAM is the screens' text layer's,
+since Vampires Dawn has 63 bytes of far RAM left. **The faces a troop's page or a common event names
+stay in the ROM**, 109 of this game's 879: a battle uploads them a piece a vblank. Vampires Dawn and
+The Longing Ribbon keep all theirs in the ROM, since faces are the last to go.
+
+With it, and every map that has room in the VRAM —344 of 356—, on main `edfaf04d`:
+
+| | bytes |
+|---|--:|
+| may go to the `.msu` | 10,983,542 |
+| of those, the faces | 908,958 |
+| what the ROM keeps | 8,444,975 |
+| the 126 banks | 8,257,536 |
+
+**190 KB over, where on 2026-12-19 it would have fitted with room.** What grew since is main's, not
+the game's: a battle animation's rows, 1.12 MB, smooth unless the game lists it as whole
+(2026-12-23), and the pictures taller than the layer, fed row by row from the ROM, 1.24 MB
+(2026-12-23). The poses are 3.05 MB.
+
+**With one map less it fits**: 351, the credits after the end, whose eleven pictures are fed. It is out
+for now, in `excluded` with its why, and so are the twelve that have no room in the VRAM, since the
+slowest of them takes three quarters of an hour to be told no: 175, 178, 200, 205, 216, 217, 220, 221,
+298, 312, 313 and 314.
