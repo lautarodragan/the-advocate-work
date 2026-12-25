@@ -2,8 +2,8 @@
 name: "The tasks page opens a picture enlarged over the page"
 description: "A click on a task's picture opens it over the page, as large as fits; Esc or a press outside closes it, and the arrows go through the task's pictures"
 type: feature
-status: testing
-status-changed: 2026-12-24T20:26:42-03:00
+status: done
+status-changed: 2026-12-24T21:53:15-03:00
 created: 2026-12-24T20:26:42-03:00
 author: taro
 assignee: taro
@@ -68,3 +68,9 @@ taro's:
 button stays, dimmed: it went away, and the next quick press fell outside the
 picture and closed it. Eight quick taps checked in Chromium; Safari's double
 tap only taro can see.
+
+### 2026-12-24, hornero: Done: taro saw it working
+
+On their phone, in chat:
+
+> funciona! gracias ☺️
