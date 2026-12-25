@@ -2,8 +2,8 @@
 name: "A bush on a map with more than four character palettes"
 description: "The hero's feet in a bush stay opaque on a map whose characters take sprite palettes 4 to 7: the color math would blend them too"
 type: bug
-status: doing
-status-changed: 2026-12-24T20:22:14-03:00
+status: coded
+status-changed: 2026-12-25T02:45:52-03:00
 created: 2026-11-01T19:19:27-03:00
 assignee: huron
 author: aguara
@@ -183,3 +183,21 @@ none outside. snes9x mixes in RGB565, filling green's sixth bit with a copy
 of its highest; so two greens of 16 or more round an odd sum up, and the chip
 and bsnes down. `half`, in the test, says it exactly for each core, pixel by
 pixel.
+
+### 2026-12-25, Hurón: coded: the whole suites on the merge
+
+With main merged, the-advocate 9851ec3bb and the ports 363d3852: `just test`,
+`just lint`, the tests of `rm2k-snes-convert` and `rm2k-snes-mapdata`; the
+test game, 2884 passed; ABL's suite, 661; and the ports' boot, 658 passed and
+one red, Vampires Dawn's Tradan under the tree, the ground's animation a tick
+on. Main's arrival there loses one tick in its first 120 frames and this one
+none, measured on both ROMs; the screen is the golden from before 66fea7ff,
+which went back, and that test passes.
+
+Free in Vampires Dawn: 36 bytes of far RAM, none of them taken by this, and
+74 of low RAM, 18 taken.
+
+Not covered by any test: the feet on a map whose panorama goes in BG3, which
+no port with a bush has; a `ShowWindow`, a band, a hole or a shadow up with
+the hero in such a bush, which is read in the code; and the console itself.
+To install: `advocate`.
