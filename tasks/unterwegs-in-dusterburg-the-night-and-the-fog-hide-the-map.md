@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: the night and the fog hide the map"
 description: "The game lays its night over 43 maps and its fogs over a dozen more as big translucent pictures; each is a big picture on the console, which hides the map: on the first one the player walks there is only fog"
 type: feature
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-24T20:03:48-03:00
+status: coded
+status-changed: 2026-12-25T04:04:52-03:00
 created: 2026-12-19T10:15:32-03:00
 author: chaja
 agents: [Chajá, Carpintero]

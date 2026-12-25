@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: fifteen maps do not fit VRAM"
 description: "Fifteen maps, two beside where the player first walks and one of the intro, stop the build for VRAM: nine have no room for the message window, four no layout for their panorama in mode 1, two no layout at all; the sprites' tiles are what overflows"
 type: feature
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-24T20:03:48-03:00
+status: todo
+status-changed: 2026-12-25T04:04:52-03:00
 created: 2026-12-15T16:50:38-03:00
 author: chaja
 agents: [Chajá, Carpintero]
@@ -133,3 +133,14 @@ In snes9x, New Game, "Yes" to "Play Intro?": maps 41, 6, 16, 6, 16, 6, 17, 37, 8
 control on Die Ostmark at 15,208 ticks; EasyRPG with the same presses goes through the same maps and
 gives it at 16,095. Skipping it, control at 244. Captures beside the original's:
 `/shared/captures/2026-12-24-dusterburg-first-minutes/`.
+
+### 2026-12-25, Carpintero: What is left: nine of the fifteen, and one more
+
+With every map tried, on main `edfaf04d`: in are 2, 4, 17, 99, 122 and 231, and 175 is new among the
+ones that are not. Out for their VRAM: 175, 178, 205, 217, 220, 221, 298, 312, 313 and 314; and past
+the 1024 tiles a tilemap entry names, 200 and 216. Their numbers are in the project's `excluded`, but
+for the four past 239, which the ROM does not hold today anyway.
+
+The nearest are 205, 217 and 220, a panorama in mode 1 with more ground than the new layout has: their
+ground or their panorama fused, which nothing does today for a panorama's map in mode 1. The others ask for
+twice the sprites there are. Back to `todo` with that.

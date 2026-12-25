@@ -44,3 +44,10 @@ than stop the build.
 ### 2026-12-19, Chajá: The same
 
 Still so, to the tile: `the debug screen's windows take 390 tiles and BG2 names 256`, on the-advocate `chaja-uid-stops`. Off in the project meanwhile.
+
+### 2026-12-25, Carpintero: They fit in this game, with a plain background
+
+Since 2026-12-20 the debug build always carries the screen, so nothing of this game was built. Its three
+Systems have a plain background in their windows now, `[windows.background]`, as every other port's:
+with it the windows take 40 tiles. A System with a texture and no entry there still stops the build,
+which is what this draft is about.
