@@ -37,3 +37,13 @@ is out of the flow now, the window's height is the one Safari's bar leaves, and 
 finger to a side passes to the next picture. Checked in Chromium with the twelve
 widest and tallest pictures of the tasks and one small, at 390x664, 320x568, 844x390 and 1400x900. Not
 on a real phone.
+
+### 2026-12-24, hornero: Closing is animated too
+
+taro's, on their phone, where the rest works:
+
+> nitpick: la apertura tiene animación, pero el cierre no, al menos en mobile
+
+It goes back to its thumbnail, or fades when that one is out of sight.
+Pinching enlarges the whole page and not only the picture; taro thought of a
+picture that scrolls under the finger, and expects it to be fragile: not done.

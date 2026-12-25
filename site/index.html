@@ -1604,7 +1604,7 @@
 <script>
   // A task's picture opens over the page, enlarged (taro's, 2026-12-24).
   // The link stays a link: only the plain click is taken, so the middle
-  // one, Ctrl or ⌘ still open the file in a tab. Esc is the dialog's own.
+  // one, Ctrl or ⌘ still open the file in a tab.
   (() => {
     const viewer = document.getElementById('viewer');
     const figure = viewer.querySelector('figure'), img = viewer.querySelector('img');
@@ -1638,14 +1638,46 @@
       if (!img.complete) await new Promise(done => img.addEventListener('load', done, {once: true}));
       if (shots[at] !== shot || !viewer.open) return;
       size();
-      if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const to = img.getBoundingClientRect();
-      if (!to.width) return;
-      const x = from.left + from.width / 2 - to.left - to.width / 2, y = from.top + from.height / 2 - to.top - to.height / 2;
-      img.animate([{transform: `translate(${x}px, ${y}px) scale(${from.width / to.width})`}, {transform: 'none'}],
-        {duration: 220, easing: 'cubic-bezier(.3, .8, .3, 1)'});
+      if (!from || still()) return;
+      viewer.animate([{backgroundColor: 'transparent'}, {}], MOVE);
+      const small = onto(from);
+      if (small) img.animate([{transform: small}, {transform: 'none'}], MOVE);
     }
-    const step = d => { if (shots[at + d]) show(at + d); };
+
+    const MOVE = {duration: 220, easing: 'cubic-bezier(.3, .8, .3, 1)'};
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // What takes the picture, where it is laid out, onto a thumbnail's place.
+    function onto(r) {
+      const to = img.getBoundingClientRect();
+      if (!to.width || !r.width) return null;
+      const x = r.left + r.width / 2 - to.left - to.width / 2, y = r.top + r.height / 2 - to.top - to.height / 2;
+      return `translate(${x}px, ${y}px) scale(${r.width / to.width})`;
+    }
+
+    // It goes back to its thumbnail, or only fades when that one is out of
+    // sight, as after going through several (taro's, 2026-12-24).
+    let closing = false;
+    async function close() {
+      if (closing || !viewer.open) return;
+      if (still()) { viewer.close(); return; }
+      closing = true;
+      // From where it is, if it was still opening.
+      const now = getComputedStyle(img).transform;
+      for (const a of img.getAnimations()) a.cancel();
+      const r = shots[at].querySelector('img').getBoundingClientRect();
+      const small = r.bottom > 0 && r.top < innerHeight && onto(r);
+      const last = {...MOVE, fill: 'forwards'};
+      const moves = [
+        viewer.animate({backgroundColor: 'transparent'}, last),
+        img.animate(small ? [{transform: now}, {transform: small}] : {opacity: 0}, last),
+        ...[caption, previous, next].map(el => el.animate({opacity: 0}, last)),
+      ];
+      try { await Promise.all(moves.map(m => m.finished)); } catch {}
+      viewer.close();
+      for (const m of moves) m.cancel();
+      closing = false;
+    }
+    const step = d => { if (!closing && shots[at + d]) show(at + d); };
 
     document.addEventListener('click', e => {
       const shot = e.target.closest?.('a.shot');
@@ -1661,7 +1693,9 @@
     });
     previous.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
-    viewer.addEventListener('click', e => { if (e.target !== img && !e.target.closest('button')) viewer.close(); });
+    viewer.addEventListener('click', e => { if (e.target !== img && !e.target.closest('button')) close(); });
+    // Esc, which the dialog would close at once.
+    viewer.addEventListener('cancel', e => { e.preventDefault(); close(); });
     // On the document: a button that hides at an end takes the focus with it.
     document.addEventListener('keydown', e => {
       if (!viewer.open || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
