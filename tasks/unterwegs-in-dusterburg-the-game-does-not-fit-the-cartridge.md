@@ -3,12 +3,12 @@ name: "Unterwegs in Düsterburg: the game does not fit the cartridge"
 description: "With every map in and the MSU-1 required, what has to stay in the ROM passes its 126 banks by 750 KB; with maps 1 to 269 it builds and plays"
 type: feature
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-25T19:04:21-03:00
+status: testing
+status-changed: 2026-12-25T19:30:54-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá, Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]
@@ -350,3 +350,7 @@ game's project, not to be merged, the ports' and the docs' `carpintero-dusterbur
 
 the-advocate 7efd9a08a, docs cc4ce1d: test game 2941, A Blurred Line 666, boot 669, lint, just test and rust-test green on the merged tree. The game's project
 stays on the ports' `carpintero-dusterburg`, `2840877f`. taro, asked whether to have a build of it to try: "dale :D".
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 7efd9a08a, the ports 2840877f, branch carpintero-dusterburg.

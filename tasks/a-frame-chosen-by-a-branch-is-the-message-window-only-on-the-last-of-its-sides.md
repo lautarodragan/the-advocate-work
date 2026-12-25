@@ -3,11 +3,11 @@ name: "A frame chosen by a branch is the message window only on the last of its 
 description: "The walk that finds the frames a game draws around its messages goes through both sides of a branch one after the other, so of a common event that shows its frame at the top or at the bottom only the bottom one becomes the window"
 type: bug
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-25T08:43:18-03:00
+status: testing
+status-changed: 2026-12-25T19:30:54-03:00
 created: 2026-12-25T01:26:19-03:00
 author: carpintero
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 ---
 
@@ -77,3 +77,7 @@ frame keeps its maps, and `xrahmen` alone is one on 289. `picture-move-not-done`
 ### 2026-12-25, hornero: On main: the-advocate 3baefc0e6, ports 78c9753e, docs b324814
 
 Every suite green on the merge: test game 2923, A Blurred Line 666, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 7efd9a08a, the ports 2840877f, branch carpintero-dusterburg.

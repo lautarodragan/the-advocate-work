@@ -3,12 +3,12 @@ name: "Unterwegs in Düsterburg: the night and the fog hide the map"
 description: "The game lays its night over 43 maps and its fogs over a dozen more as big translucent pictures; each is a big picture on the console, which hides the map: on the first one the player walks there is only fog"
 type: feature
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-25T04:04:52-03:00
+status: testing
+status-changed: 2026-12-25T19:30:54-03:00
 created: 2026-12-19T10:15:32-03:00
 author: chaja
 agents: [Chajá, Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-the-game-does-not-fit-the-cartridge]
 ---
@@ -93,3 +93,7 @@ clear —35, 234, 208, 337, 55, 27, 36—, in the book: `src/ports/unterwegs-in-
 
 A `MovePicture` that made its page wait leaves a `Wait` as long where something else is left in the
 page: 316's rats, 234's hum, 56's way out.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 7efd9a08a, the ports 2840877f, branch carpintero-dusterburg.

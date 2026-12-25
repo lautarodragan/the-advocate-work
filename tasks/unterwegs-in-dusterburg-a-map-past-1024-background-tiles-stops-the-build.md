@@ -3,11 +3,11 @@ name: "Unterwegs in Düsterburg: a map past 1024 background tiles stops the buil
 description: "Maps 200 (KLIPPING, 80x33) and 216 (zeitreise, 55x60) need more than the 1024 distinct tiles a tilemap entry numbers, and Wally stops the whole conversion instead of leaving them out or degrading them"
 type: bug
 game: unterwegs-in-dusterburg
-status: queued
-status-changed: 2026-12-25T18:01:14-03:00
+status: doing
+status-changed: 2026-12-25T19:30:54-03:00
 created: 2026-12-15T14:41:28-03:00
 author: chaja
-agents: [Chajá]
+agents: [Chajá, Carpintero]
 assignee: carpintero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
