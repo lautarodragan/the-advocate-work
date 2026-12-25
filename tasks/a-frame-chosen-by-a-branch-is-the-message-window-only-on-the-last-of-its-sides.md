@@ -1,0 +1,29 @@
+---
+name: "A frame chosen by a branch is the message window only on the last of its sides"
+description: "The walk that finds the frames a game draws around its messages goes through both sides of a branch one after the other, so of a common event that shows its frame at the top or at the bottom only the bottom one becomes the window"
+type: bug
+game: unterwegs-in-dusterburg
+status: draft
+status-changed: 2026-12-25T01:26:19-03:00
+created: 2026-12-25T01:26:19-03:00
+author: carpintero
+---
+
+Found by Carpintero on 2026-12-25 in Unterwegs in Düsterburg, common event 39, "Lengua obscura", at
+the-advocate `carpintero-dusterburg`.
+
+**What is seen**: the grey frame `xparadox` over `xgrau`, which the game puts around some speech,
+is the message window when it is at the bottom, and stays two pictures when it is at the top. On
+maps 62, 78, 216, 217 and 218 those have no room, so there the text goes with no frame.
+
+**Where**: `message_frames.rs` in rm2k-snes-convert. The event asks for a switch, and shows the pair
+at y 40 with the window on top, or at y 200 with it at the bottom, under the same two numbers. The
+walk takes the commands in order and does not tell a branch's sides apart: the second pair replaces
+the first before any message, and no message is ever seen with the first one up. The log says it:
+"'xgrau' under 'xparadox' are the message window at the bottom, on 5 maps", and nothing of the top.
+
+**What is right**: each side of a branch followed from the state before it, and what is up after it
+the two sides' together, as `together.rs` does for the pictures that take turns.
+
+**How to reproduce**: `just build` in the ports' `unterwegs-in-dusterburg/`, and the first lines of
+its `converter.log`; and map 62, event 13, its third page.
