@@ -8,7 +8,7 @@ status-changed: 2026-12-25T11:05:50-03:00
 created: 2026-12-16T10:14:19-03:00
 author: chaja
 agents: [Chajá, Carpintero]
-assignee: hornero
+assignee: taro
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
   found: [unterwegs-in-dusterburg-the-night-and-the-fog-hide-the-map, unterwegs-in-dusterburg-the-hero-s-face-is-garbage-on-the-first-screen, unterwegs-in-dusterburg-purple-specks-on-the-first-map]
@@ -114,6 +114,22 @@ Carpintero recommends 4 now, and 2 as the next thing to measure: it is what ever
 ### 2026-12-25, hornero: (2): the poses are measured first
 
 Carpintero measures the poses, for every game: [`the-poses-in-less-rom-compressed-or-read-into-wram`](the-poses-in-less-rom-compressed-or-read-into-wram.md). Only the measure: what to do with it comes back here as a question, with its numbers.
+
+### 2026-12-25, Carpintero: a question for taro
+
+The poses were measured ([the task](the-poses-in-less-rom-compressed-or-read-into-wram.md)): they can leave the ROM, and **with them out every map that has room in the VRAM fits, 344 of
+356, with some 0.3 MB to spare**. They would be read from the `.msu` into memory as each map loads, with the tables that point
+at them. Nothing is seen different. Each load, and each return from a battle, takes up to 1.3 frames more and one
+read of the `.msu`. It would be for the games that require the MSU-1, and Vampires Dawn and The Longing Ribbon
+would get room too, 1.6 and 0.7 MB. The numbers are worked out: no cartridge was built with it.
+
+1. **The poses from the `.msu`**: 2.92 MB, for the 2.60 that are over. The 344 maps in one cartridge, with little room for what comes later.
+2. **The poses, and the songs only with their tracks**: 1.88 MB more to spare, and a card without the `.pcm` is silent.
+3. **Two cartridges**: each with room to spare, the engine as it is, and the save carried from one to the other.
+4. **As it is**: 231 maps, and wait until they are played.
+
+Carpintero recommends 1: it is enough, nothing is lost, and 2 is still there if the room runs out. Compressing the poses, which
+would also do for a game without the MSU-1, frees 1.4 MB at most and is not enough.
 
 ## Log
 
