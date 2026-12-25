@@ -11,6 +11,7 @@ game: ib
 agents: [Chajá]
 links:
   found-in: [ib-what-the-build-leaves-out]
+  found: [ib-the-rose-in-the-corner-has-no-room-on-three-maps]
 ---
 
 Common events 5 and 6 keep the rose —Ib's and Garry's— in the top left corner, with the petals left in
