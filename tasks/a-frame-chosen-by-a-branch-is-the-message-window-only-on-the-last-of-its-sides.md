@@ -3,8 +3,8 @@ name: "A frame chosen by a branch is the message window only on the last of its 
 description: "The walk that finds the frames a game draws around its messages goes through both sides of a branch one after the other, so of a common event that shows its frame at the top or at the bottom only the bottom one becomes the window"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-25T07:19:29-03:00
+status: coded
+status-changed: 2026-12-25T08:43:18-03:00
 created: 2026-12-25T01:26:19-03:00
 author: carpintero
 assignee: mulita
@@ -66,3 +66,10 @@ has none of the other task's jumps, except Ib. There 25 pages' portraits, which 
 they are the message's face: after the common event that clears it, the face given back is the one that was
 up before the choice, and not the one the option above left. On map 48, event 10, page 2, a line showed the
 other option's portrait. The rest change a face that the next command replaces.
+
+### 2026-12-25, Mulita: Düsterburg built with it
+
+With a worktree of the ports' `carpintero-dusterburg`: `xgrau` under `xparadox` is the window at the top and at the
+bottom on maps 62, 78, 216, 217 and 218, and nothing of the two is left in `degradations.json`; every other
+frame keeps its maps, and `xrahmen` alone is one on 289. `picture-move-not-done` goes from 401 to 237,
+`pictures-not-drawn` from 14 to 11. It was built, not played. To install: `advocate`.

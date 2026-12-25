@@ -3,8 +3,8 @@ name: "The Longing Ribbon: a piece of furniture that hops at random stands still
 description: "A page's own route with a random step inside a jump is left out whole: map 33, event 1, page 4, in the vault by the waterfall. It is the only one of the ports"
 type: bug
 game: the-longing-ribbon
-status: doing
-status-changed: 2026-12-25T07:19:29-03:00
+status: coded
+status-changed: 2026-12-25T08:43:18-03:00
 created: 2026-12-24T02:05:04-03:00
 author: calandria
 assignee: mulita
@@ -46,3 +46,8 @@ The hopscotch, map 862 of the test game, `tests/test_jumps_that_look.py`: six re
 With the runtime apart, The Longing Ribbon, whose map 33 has no `own-route-not-walked` left, and El Dorado: on its
 map 3, event 4's two pages, which talk and then jump two cells toward the hero, were left out for that jump,
 and run now. The task said it was the only one of the ports; it was of the pages' own routes.
+
+### 2026-12-25, Mulita: Done
+
+Not played on The Longing Ribbon's map 33 nor on El Dorado's map 3: the test game's hopscotch is what walks the
+three. To install: `advocate`, and the runtime of its checkout.
