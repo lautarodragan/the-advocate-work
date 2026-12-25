@@ -35,3 +35,16 @@ its `converter.log`; and map 62, event 13, its third page.
 ### 2026-12-25, hornero: Promoted by Hornero
 
 Verified, and against what RM2k does.
+
+### 2026-12-25, Mulita: Every way through the commands is walked
+
+the-advocate `mulita-branches`. The walk took the commands in order; now each side of a branch starts from
+the state before it, and what comes after is walked once per state a side leaves. The states are kept whole
+and not joined field by field: which picture is over which goes with where the window is. To keep them few,
+a walk looks at some picture numbers alone: one at a time to find the frames, and the frames' to see
+which are up together. Loops, labels and `EndEventProcessing` are followed too.
+
+`next_of` left `together.rs` for `paths.rs`, exact now: it let the first side of a branch fall into the second.
+
+Two tests in `tests/message_frames.rs`, red before: a frame on each side, and a side that erases the frame while
+the other speaks in it.
