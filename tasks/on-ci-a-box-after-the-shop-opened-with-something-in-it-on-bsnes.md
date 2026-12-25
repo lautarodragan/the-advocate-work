@@ -2,8 +2,8 @@
 name: "On CI a box after the shop opened with something in it, on bsnes"
 description: "test_a_box_after_a_screen_opens_empty was red once on GitHub, on the-advocate 157bbe02, on bsnes alone, whose RAM starts with garbage; twelve runs here were green"
 type: bug
-status: coded
-status-changed: 2026-12-24T16:50:50-03:00
+status: done
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-24T13:57:34-03:00
 author: hornero
 assignee: tijereta
@@ -109,3 +109,7 @@ cores, green. In the same folder of `/shared/captures/`.
 On the-advocate `0df288cd` and ports `73caa5c2`: the task's case 100 times on bsnes,
 green; the test game 2814 passed; `just lint`; ABL 661 passed; the ports' build and
 boot 655 passed. To reinstall when merging: `advocate`.
+
+### 2026-12-25, hornero: Done: the-advocate 3baefc0e6, the ports 78c9753e
+
+Nothing one can look for while playing: its tests hold it. In the builds of 2026-12-25 too.

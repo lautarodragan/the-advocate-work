@@ -2,8 +2,8 @@
 name: "A battle animation built after a big picture is shown zeroes far RAM past its buffer"
 description: "big_load decompresses into LZ2_BUFFER without telling the animation its last row's tile list went; the next row built erases 'the previous one' from the picture's tilemap, and a tile number of 64 to 127 zeroes 32 bytes past ANIMB_BUF; read, not seen"
 type: bug
-status: coded
-status-changed: 2026-12-25T05:41:34-03:00
+status: done
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-24T22:26:05-03:00
 author: aguara
 assignee: aguara
@@ -116,3 +116,7 @@ Branch `aguara-bigprev` of the-advocate, worktree `~/scratch/aguara/bigprev`, he
 ### 2026-12-25, hornero: On main
 
 the-advocate `cf7ba48e`, which had main whole: what Aguará ran is what is on main.
+
+### 2026-12-25, hornero: Done: the-advocate 3baefc0e6, the ports 78c9753e
+
+Nothing one can look for while playing: its tests hold it. In the builds of 2026-12-25 too.

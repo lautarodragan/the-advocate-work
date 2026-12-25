@@ -2,12 +2,12 @@
 name: "The battle's item list opens at the top, and not where it was left"
 description: "In RPG_RT the cursor of the battle's item list stays where the last one left it, for the next actor and the next turn; the console's goes back to the first item each time"
 type: bug
-status: coded
-status-changed: 2026-12-24T22:21:46-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-19T16:18:24-03:00
 author: cardon
 agents: [Cardón, Calandria]
-assignee: calandria
+assignee: taro
 links:
   found-in: [the-battle-greys-switch-items-and-medicines-rm2k-lets-use]
 ---
@@ -62,3 +62,7 @@ How RPG_RT was asked is kept in `~/wine/battle-log/`.
 ### 2026-12-24, hornero: On main
 
 the-advocate `edfaf04d`, ports `66fea7ff`, docs `829092b`. The branches had main whole, so what Calandria ran is what is on main; I read the runtime's changes, and looked at the captures and at the golden that moves.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

@@ -2,11 +2,11 @@
 name: "Ib: the rose in the corner shows on 58 of the 146 maps"
 description: "The rose with its number of petals, Ib's health, and Garry's, are pictures two common events keep in the corner: the rose fits on 58 maps and Garry's on 46, and on the rest nothing says how much life is left without opening the menu"
 type: bug
-status: coded
-status-changed: 2026-12-24T22:17:31-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-23T00:24:37-03:00
 author: huron
-assignee: chaja
+assignee: taro
 game: ib
 agents: [Chajá]
 links:
@@ -203,3 +203,7 @@ played.
 ### 2026-12-25, hornero: On main
 
 the-advocate `a1f647ad`, ports `15ed96f3`, docs `4863ff5`, with tonight's other branches. On the merged tree: the test game 2906 passed, A Blurred Line 665, the ports' boot 669, `just lint`, `just test` and `just rust-test` green.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

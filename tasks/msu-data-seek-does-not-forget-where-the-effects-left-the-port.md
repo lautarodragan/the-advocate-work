@@ -2,8 +2,8 @@
 name: "msu_data_seek does not forget where the effects left the port"
 description: "The backdrops' seeks and the save's flush move the MSU-1's data port without resetting MSU_SE_NEXT, so the next sound effect from the .msu could take the port as in place and read from wherever the seek left it; read, not seen"
 type: bug
-status: coded
-status-changed: 2026-12-24T22:21:46-03:00
+status: done
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-11-23T04:19:38-03:00
 author: chaja
 agents: [Chajá, cardon, Calandria]
@@ -86,3 +86,7 @@ Who seeks in the `.msu`, one by one, on the merge:
 ### 2026-12-24, hornero: On main
 
 the-advocate `edfaf04d`, ports `66fea7ff`, docs `829092b`. The branches had main whole, so what Calandria ran is what is on main; I read the runtime's changes, and looked at the captures and at the golden that moves.
+
+### 2026-12-25, hornero: Done: the-advocate 3baefc0e6, the ports 78c9753e
+
+Nothing one can look for while playing: its tests hold it. In the builds of 2026-12-25 too.

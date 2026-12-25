@@ -2,11 +2,11 @@
 name: "The battle's party lines say Normal for whatever condition"
 description: "In battle the party's lines show Normal or the dead one's name; a poisoned actor says Normal, where RM2k names its condition"
 type: bug
-status: coded
-status-changed: 2026-12-25T01:33:29-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-25T01:16:42-03:00
 author: hornero
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 ---
 
@@ -56,3 +56,7 @@ Captures: `/shared/captures/2026-12-25-battle-party-conditions/`. To install:
 ### 2026-12-25, hornero: On main
 
 the-advocate `735d71c9`, docs `158f4ac`, both on `9851ec3bb`. On the merged tree: the test game 2876 passed, A Blurred Line 661, the ports' boot 656, `just lint`, `just test` and `just rust-test` green. With the suggestion alone, El Dorado's and Vampires Dawn's ROMs are main's, byte for byte but for the build's id.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

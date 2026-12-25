@@ -2,11 +2,11 @@
 name: "A graphic changed by a route shows the old pose in the new colours for a frame"
 description: "When a route's command 34 gives an event another CharSet and the pose has to wait its turn in the upload queue, the row takes the new graphic's palette at once: for a frame it is drawn in the pose of before with somebody else's colours"
 type: bug
-status: coded
-status-changed: 2026-12-25T08:23:59-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-24T01:55:27-03:00
 author: calandria
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 links:
   found-in: [order-34-in-a-page-own-route]
@@ -53,3 +53,7 @@ Branch `calandria-flash` in the-advocate `c3d6ba352`, the ports `d4c7c965` and t
 ### 2026-12-25, hornero: On main: the-advocate 3baefc0e6, ports 78c9753e, docs b324814
 
 Every suite green on the merge: test game 2923, A Blurred Line 666, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

@@ -2,10 +2,10 @@
 name: "An effect played while it still waits for its upload is heard late"
 description: "Since a teleport's sound effects go up after the fade, one played before its turn goes up in the tick that plays it: the picture freezes while it does, and with the .msu it was heard some thirteen frames after the ROM started it"
 type: bug
-status: coded
-status-changed: 2026-12-25T04:18:03-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-11-22T07:08:30-03:00
-assignee: calandria
+assignee: taro
 agents: [cardon, Calandria]
 author: chaja
 links:
@@ -166,3 +166,7 @@ At `b8c9f68b6`, with the guide made again: 2888 passed, 8 skipped, no red.
 ### 2026-12-25, hornero: On main
 
 the-advocate `a1f647ad`, ports `15ed96f3`, docs `4863ff5`, with tonight's other branches. On the merged tree: the test game 2906 passed, A Blurred Line 665, the ports' boot 669, `just lint`, `just test` and `just rust-test` green.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

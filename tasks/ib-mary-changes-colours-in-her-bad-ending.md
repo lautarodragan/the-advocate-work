@@ -77,3 +77,7 @@ Their goldens, on both cores, with the-advocate `edfaf04d` in. To install when m
 ### 2026-12-25, hornero: On main
 
 the-advocate `a1f647ad`, ports `15ed96f3`, docs `4863ff5`, with tonight's other branches. On the merged tree: the test game 2906 passed, A Blurred Line 665, the ports' boot 669, `just lint`, `just test` and `just rust-test` green.
+
+### 2026-12-25, hornero: In the builds, and not yet for taro: the-advocate 3baefc0e6, the ports 78c9753e
+
+Kept in `coded` with Hornero, though the build has it: taro has not finished the game, and this is its end. It goes to `testing` when they get there.

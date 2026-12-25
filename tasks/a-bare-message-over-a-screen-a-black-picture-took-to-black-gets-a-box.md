@@ -2,11 +2,11 @@
 name: "A bare message over a screen a black picture took to black gets a box"
 description: "bare_boxed leaves the letters bare on a screen tinted black, and does not know of a black picture over the screen at transparency 0: there the window comes up with its background"
 type: bug
-status: coded
-status-changed: 2026-12-25T06:44:55-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-24T22:37:24-03:00
 author: cardon
-assignee: cardon
+assignee: taro
 agents: [Cardón]
 ---
 
@@ -73,3 +73,7 @@ tint. The ferryman of the test game's pier says one under the black picture;
 ### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
 
 Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

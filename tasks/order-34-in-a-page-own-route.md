@@ -2,11 +2,11 @@
 name: "Order 34 in a page's own route"
 description: "change_graphic inside a page's own route, which route::own rejects —the page is left out whole—: 11 pages in Sunset over Imdahl, 1 in Vampires Dawn. Own routes carry operands since the switches (2026-10-20); the graphic's would go the same way, with the row's bank of poses given by Wally"
 type: feature
-status: coded
-status-changed: 2026-12-24T22:21:45-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-10-05T02:44:48-03:00
 author: tijereta
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 links:
   relates: [characters-a-route-gives-a-graphic-are-not-drawn]
@@ -141,3 +141,7 @@ When merging, `just install advocate`.
 ### 2026-12-24, hornero: On main
 
 the-advocate `edfaf04d`, ports `66fea7ff`, docs `829092b`. The branches had main whole, so what Calandria ran is what is on main; I read the runtime's changes, and looked at the captures and at the golden that moves.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

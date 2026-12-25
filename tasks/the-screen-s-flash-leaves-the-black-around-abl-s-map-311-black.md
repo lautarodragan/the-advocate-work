@@ -3,11 +3,11 @@ name: "The screen's flash leaves the black around ABL's map 311 black"
 description: "Under animation 82's orange flashes RPG_RT's whole screen is orange, and the ROM's only where the map draws something"
 type: bug
 game: abl
-status: coded
-status-changed: 2026-12-25T08:23:58-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-24T11:00:27-03:00
 author: carpintero
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 links:
   found: [a-picture-whose-tone-moves-under-the-screen-s-flash-leaves-two-or-three-colours-of-the-map-wrong]
@@ -53,3 +53,7 @@ Branch `calandria-flash` in the-advocate `c3d6ba352`, the ports `d4c7c965` and t
 ### 2026-12-25, hornero: On main: the-advocate 3baefc0e6, ports 78c9753e, docs b324814
 
 Every suite green on the merge: test game 2923, A Blurred Line 666, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

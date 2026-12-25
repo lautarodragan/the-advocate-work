@@ -2,10 +2,10 @@
 name: "A bush on a map with more than four character palettes"
 description: "The hero's feet in a bush stay opaque on a map whose characters take sprite palettes 4 to 7: the color math would blend them too"
 type: bug
-status: coded
-status-changed: 2026-12-25T02:45:52-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-11-01T19:19:27-03:00
-assignee: huron
+assignee: taro
 author: aguara
 agents: [Aguará, cardon, Hurón]
 links:
@@ -209,3 +209,7 @@ On the merge with Chajá's, `test_anchored` of the test game was red on bsnes ab
 ### 2026-12-25, hornero: On main
 
 the-advocate `a1f647ad`, ports `15ed96f3`, docs `4863ff5`, with tonight's other branches. On the merged tree: the test game 2906 passed, A Blurred Line 665, the ports' boot 669, `just lint`, `just test` and `just rust-test` green.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

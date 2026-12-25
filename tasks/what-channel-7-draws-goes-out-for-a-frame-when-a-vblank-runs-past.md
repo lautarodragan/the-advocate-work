@@ -2,12 +2,12 @@
 name: "What channel 7 draws goes out for a frame when a vblank runs past"
 description: "The light in the dark, the hero's feet in a bush and a picture's shadow are HDMA on the channel the poses zero their tiles with; a vblank that ends past its end leaves it there"
 type: bug
-game: Cardón
-status: coded
-status-changed: 2026-12-25T06:44:55-03:00
+game: vampires-dawn
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-25T06:01:55-03:00
 author: cardon
-assignee: cardon
+assignee: taro
 ---
 
 Found reading, in the review
@@ -61,3 +61,7 @@ the first. A shadow has no scene there.
 ### 2026-12-25, hornero: On main: the-advocate 8018e7ac5, ports 15249b11, docs 8fbb97e
 
 Every suite green on the merge: test game 2914, A Blurred Line 665, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

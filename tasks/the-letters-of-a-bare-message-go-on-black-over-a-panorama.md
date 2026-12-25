@@ -2,11 +2,11 @@
 name: "The letters of a bare message go on black over a panorama"
 description: "On a map whose panorama is BG2 —mode 3—, a message without its background shows the panorama beside its letters but not under them: each letter's cell is black where the map has no ground. A Blurred Line's farewell to Lashe City, map 64, and the beach, 205"
 type: feature
-status: coded
-status-changed: 2026-12-24T18:22:32-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-23T01:09:25-03:00
 author: calandria
-assignee: cardon
+assignee: taro
 agents: [Calandria, Cardón]
 game: abl
 links:
@@ -212,3 +212,7 @@ Not looked at on the screen: Sunset Over Imdahl's 60, whose way in the harness
 does not reach, The Longing Ribbon's 64 and 74, and The Way's boxes but 29's,
 33's and 7's. No test asks for a map that loops, nor for a panorama that moves
 against the map without a page that swaps it.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

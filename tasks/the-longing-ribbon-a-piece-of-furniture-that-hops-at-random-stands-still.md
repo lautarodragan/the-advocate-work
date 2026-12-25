@@ -3,11 +3,11 @@ name: "The Longing Ribbon: a piece of furniture that hops at random stands still
 description: "A page's own route with a random step inside a jump is left out whole: map 33, event 1, page 4, in the vault by the waterfall. It is the only one of the ports"
 type: bug
 game: the-longing-ribbon
-status: coded
-status-changed: 2026-12-25T08:43:18-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-24T02:05:04-03:00
 author: calandria
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 links:
   found-in: [order-34-in-a-page-own-route]
@@ -55,3 +55,7 @@ three. To install: `advocate`, and the runtime of its checkout.
 ### 2026-12-25, hornero: On main: the-advocate 3baefc0e6, ports 78c9753e, docs b324814
 
 Every suite green on the merge: test game 2923, A Blurred Line 666, ports' boot 669, lint, just test and rust-test. It waits for the next delivery.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.

@@ -2,8 +2,8 @@
 name: "The build suggests baked_events where it would give colours back"
 description: "A still event drawn as an object in colours that are not its own could go into the background and have them back; the build knows both things and says neither together, so Ib went without the key until taro saw a square on a wall"
 type: feature
-status: coded
-status-changed: 2026-12-24T22:15:14-03:00
+status: done
+status-changed: 2026-12-25T11:00:53-03:00
 created: 2026-12-24T14:01:16-03:00
 author: hornero
 assignee: huron
@@ -77,3 +77,7 @@ What each port would be told, `release`. No key was turned on:
 ### 2026-12-25, hornero: On main
 
 the-advocate `735d71c9`, docs `158f4ac`, both on `9851ec3bb`. On the merged tree: the test game 2876 passed, A Blurred Line 661, the ports' boot 656, `just lint`, `just test` and `just rust-test` green. With the suggestion alone, El Dorado's and Vampires Dawn's ROMs are main's, byte for byte but for the build's id.
+
+### 2026-12-25, hornero: Done: the-advocate 3baefc0e6, the ports 78c9753e
+
+Nothing one can look for while playing: its tests hold it. In the builds of 2026-12-25 too.

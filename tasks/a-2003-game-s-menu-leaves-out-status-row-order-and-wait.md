@@ -2,13 +2,13 @@
 name: "A 2003 game's menu leaves out Status, Row, Order and Wait"
 description: "RPG Maker 2003's System.menu_commands can ask for Status, Row, Order and Wait; the console's menu follows the list since 2026-12-15 but has none of the four, so it leaves them out: Zounds asks for Status and Wait"
 type: feature
-status: coded
-status-changed: 2026-12-25T01:04:38-03:00
+status: testing
+status-changed: 2026-12-25T11:00:52-03:00
 created: 2026-12-15T19:07:52-03:00
 author: mulita
 agents: [Mulita]
 game: [zounds]
-assignee: mulita
+assignee: taro
 links:
   found-in: [a-2003-game-s-main-menu-shows-rm2000-s-commands]
 ---
@@ -162,3 +162,7 @@ assembles; both are fixed and passed in this one.
 ### 2026-12-25, hornero: On main
 
 the-advocate `9851ec3bb`, ports `363d3852`, docs `9a754b8`: the branches had main whole, so what Mulita ran is what is on main. I looked at the captures beside RPG_RT's.
+
+### 2026-12-25, hornero: delivered
+
+In the builds to play: the-advocate 3baefc0e6, the ports 78c9753e.
