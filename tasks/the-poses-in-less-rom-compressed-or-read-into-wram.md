@@ -2,8 +2,8 @@
 name: "The poses in less ROM: compressed, or read into WRAM"
 description: "The characters' poses are 3.05 MB of Unterwegs in Düsterburg's ROM, the biggest thing in it, uploaded in the vblank straight from the ROM: what a map's in WRAM, from the .msu or compressed, would free and cost, for every game"
 type: research
-status: coded
-status-changed: 2026-12-25T11:26:56-03:00
+status: done
+status-changed: 2026-12-25T11:27:38-03:00
 created: 2026-12-25T11:05:50-03:00
 author: hornero
 assignee: carpintero
@@ -59,3 +59,7 @@ Not known: the runtime's size, a load's time played, and anything on the console
 
 The scripts are throwaway, in `~/scratch/carpintero/poses/`. Nothing to install when merging. Found:
 [`the-pose-tables-repeat-a-character-s-twelve-pointers-in-every-map`](the-pose-tables-repeat-a-character-s-twelve-pointers-in-every-map.md).
+
+### 2026-12-25, hornero: Done: the research is on main
+
+docs 943eb4c. What to do with it is asked in Unterwegs' task.
