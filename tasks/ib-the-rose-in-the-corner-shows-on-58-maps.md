@@ -185,3 +185,17 @@ What yields to a character without being only a drawing, Mary's puddles in the o
 gains and none pays: on The Way's map 47 four drawings on the ground cost the hero's looks their colours, seen comparing the builds' logs.
 
 To install when merging: `just install advocate`.
+
+### 2026-12-25, hornero: What the rose leaves out on 35 and 110 is not seen there
+
+taro, on the pictures those two maps lose to the rose:
+
+> Eso suena como algo que podría ser importante para el juego
+
+They are not the maps' own, which stay: the converter gives every map a copy
+of the pictures of the automatic common events, 24 and 27 to 29, since it cannot
+tell where they run. Read in `data/`: common 23 starts all four, over 80 seconds, by
+switch 532, which only event 4 of map 1 turns on, page 3. From there map 35 is 14
+doors away at the least and 110 is 32, so within that time neither is reached. The
+number of doors is of the teleports alone, without what each asks for; it was not
+played.
