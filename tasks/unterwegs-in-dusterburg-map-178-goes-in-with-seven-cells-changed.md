@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: map 178 goes in with seven cells changed"
 description: "The castle's entrance and its forest fit if seven cells above the hero change: the tip of a tower's roof and a shield over the gate"
 type: feature
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-26T04:08:28-03:00
+status: queued
+status-changed: 2026-12-26T05:56:14-03:00
 created: 2026-12-26T03:54:58-03:00
 author: hornero
 assignee: hornero
@@ -44,3 +44,13 @@ Recommendation: **In, with those eight tiles below the hero**.
 ### 2026-12-26, hornero: Started
 
 taro, in chat, on the eight tiles drawn in the ground: "Dale".
+
+### 2026-12-26, hornero: It goes in, and it does not look right yet
+
+With the eight tiles below the hero the layer above is 254 tiles and the map goes in. Converting it took an hour and three quarters, with the machine busy.
+
+![The tower, the gate and two torches: the original above, the console below](images/unterwegs-in-dusterburg-map-178-goes-in-with-seven-cells-changed/first-try.png)
+
+**The roof ends in steps**: its tiles went to the ground, and there 596 of 961 are fused into others, those at the edge of the roof among them. And there is a brown box under the forest's torches. The gate, the moat, the walls and most of the forest look well.
+
+So it waits, out of the game, for `a-ground-at-4-bits-is-not-fused-to-fit` and `a-still-light-with-a-lent-palette-is-a-brown-box`. The edit is kept in the ports' branch `hornero-dusterburg-178`. Captures: `/shared/captures/2026-12-26-dusterburg-map-178/`.
