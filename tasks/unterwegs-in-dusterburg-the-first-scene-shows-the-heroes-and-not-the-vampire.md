@@ -98,3 +98,7 @@ Ports `carpintero-dusterburg-scene`, from `carpintero-dusterburg`: a new picture
 Built whole with the global tools of `d64ca843b`; the game's tests pass, six with the new one on both cores: `test_the_first_scene_goes_up_to_the_vampire`, red on the cartridge of before. Ports `07f3d697`; docs `45490b2`, branch `carpintero-dusterburg-scene` too. Nothing to reinstall.
 
 The captures, beside the original: `/shared/captures/2026-12-26-dusterburg-first-scene/`. The colours come out well, through NTSC too: what is lost is the clouds' lilac, which goes grey, the pink of the vampire's eyes, and some bands on his face and on the red hair, seen in the raw pixels. Not covered by any test: those colours, and the sounds, whose commands are where they were.
+
+### 2026-12-26, hornero: Reviewed
+
+Looked at the captures, sheet and NTSC: the scene is told as in the original, and the colours hold. The branch goes into the game's, `carpintero-dusterburg`, once Cardón and Calandria are done reading that worktree's cartridge; the game is still not on `main`. The original's own three speeds are what is lost, as taro chose.

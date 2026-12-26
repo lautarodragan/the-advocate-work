@@ -2,11 +2,12 @@
 name: "One common event nobody calls keeps every still event of a game a sprite"
 description: "A common event that moves or flashes \"this event\" turns baked_events off on every map, whoever calls it; in Unterwegs in Düsterburg it is one that no page of the game calls"
 type: bug
-status: todo
-status-changed: 2026-12-25T23:59:44-03:00
+status: doing
+status-changed: 2026-12-26T01:00:54-03:00
 created: 2026-12-25T21:34:44-03:00
 author: mulita
-assignee: hornero
+assignee: mulita
+agents: [Mulita]
 ---
 
 Found by Mulita on 2026-12-25, reading what the report of a map left out says of map 312 of Unterwegs in Düsterburg
