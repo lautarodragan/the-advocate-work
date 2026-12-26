@@ -2,8 +2,8 @@
 name: "The layer above keeps one palette and loses its hues"
 description: "At 8 bits the ground takes the colour memory first and the layer above what is left, often one palette, merged by luma: on The Longing Ribbon's map 7 the lavender walls above the hero come out brown and the cream ones blue"
 type: bug
-status: doing
-status-changed: 2026-12-26T04:31:50-03:00
+status: coded
+status-changed: 2026-12-26T10:28:13-03:00
 created: 2026-12-22T01:09:45-03:00
 author: carpintero
 agents: [Carpintero, Mulita]
@@ -139,7 +139,8 @@ Captures: `/shared/captures/2026-12-26-the-layer-above-with-the-ground-s-colours
 **A cold build takes the same**: with `NO_CACHE=1`, in seconds of CPU before and after, 188.3 and 187.9 on El Dorado, 640.1 and 622.5 on Zounds. The search is once a map, at its end, 86 ms on average and
 433 the longest over 69 maps. The first build after merging is a cold one for every game: Adeleine's code changes, and with it the key of whatever asks her, the big pictures too.
 
-**A Blurred Line's suite** is green with nine goldens changed, of four places, and its patches rewritten for 22 maps. **The test game** changed seven, the same on both cores.
+**The goldens that change**, all looked at, and only in the layer above: nine in A Blurred Line, of four places, with its patches rewritten for 22 maps; ten in the test game, the same on both
+cores; and twenty-three of The Book of Three, The Frozen World, Ib, Vampires Dawn and Zounds in the ports' boot.
 
 **What no test sees**: the ground's animated tiles after moving, on the console, with a layer above in its rows —the unit test reads them back out of the tiles—; a `ChangeMapTileset` on a map moved; a tint
 or a flash over cells drawn with the ground's rows, though the same routine reaches both; and the map asked both ways for its text, which no game takes.
