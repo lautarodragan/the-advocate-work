@@ -3,11 +3,11 @@ name: "Unterwegs in Düsterburg: map 2 runs at half speed"
 description: "At (44, 24) taro sees one lag frame for every two; a tick's work there is right at one frame, and nine hundredths of it is the 28 automatic common events' switches read twice every tick"
 type: bug
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-26T02:09:00-03:00
+status: testing
+status-changed: 2026-12-26T03:40:32-03:00
 created: 2026-12-25T23:16:33-03:00
 author: hornero
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 ---
 
@@ -135,3 +135,7 @@ To install when merging: `just install advocate`. Branches: `calandria-half-spee
 ### 2026-12-26, hornero: Merged
 
 On `main`, the-advocate `072dbc52c`, ports `88d3040a`, the book `1b46dbd`: the two branches of the night merged together. On the merged tree, all green: `just test`, `rust-test`, `lint`, the test game (2966 passed), the ports' build and boot (670), A Blurred Line's suite (666). The runtime's diff read.
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 072dbc52c, the ports 04765986.

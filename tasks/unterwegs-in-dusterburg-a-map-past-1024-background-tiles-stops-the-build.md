@@ -3,12 +3,12 @@ name: "Unterwegs in Düsterburg: a map past 1024 background tiles stops the buil
 description: "Maps 200 (KLIPPING, 80x33) and 216 (zeitreise, 55x60) need more than the 1024 distinct tiles a tilemap entry numbers, and Wally stops the whole conversion instead of leaving them out or degrading them"
 type: bug
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-25T20:34:51-03:00
+status: testing
+status-changed: 2026-12-26T03:40:32-03:00
 created: 2026-12-15T14:41:28-03:00
 author: chaja
 agents: [Chajá, Carpintero]
-assignee: carpintero
+assignee: taro
 links:
   found: [a-fused-map-could-keep-its-panorama-by-fusing-further, the-tiles-of-the-layer-above-could-be-fused-too]
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
@@ -113,3 +113,7 @@ No test looks at 200 itself with a golden, nor walks it to the end; it was seen 
 On the-advocate `959985b11` and the book `35e4c47`. On the merged tree, all green: `just test`, `rust-test`, `lint`, the test game (2946 passed), the thirteen ports' build and boot (669), and A Blurred Line's suite (666). Looked at the captures and the attic's goldens: the ground is a little worse, as taro accepted; what stands out on map 200 is the people in others' colours and the trees cut or missing.
 
 The build of Unterwegs in Düsterburg in taro's hands is from before this: map 200 is not in it.
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 072dbc52c, the ports 04765986.

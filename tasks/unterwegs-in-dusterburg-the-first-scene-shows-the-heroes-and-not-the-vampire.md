@@ -2,11 +2,11 @@
 name: "Unterwegs in Düsterburg: the first scene shows the heroes and not the vampire"
 description: "The intro's first scene slides the three heroes away to uncover the vampire behind them, over a sky of clouds: three big pictures at once, and the console shows only the top one, the heroes"
 type: bug
-status: coded
-status-changed: 2026-12-26T00:59:37-03:00
+status: testing
+status-changed: 2026-12-26T03:40:32-03:00
 created: 2026-12-24T20:59:52-03:00
 author: carpintero
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 links:
   relates: [big-picture-that-slides-down-past-the-screen-comes-back-in-at-the-top]
@@ -102,3 +102,7 @@ The captures, beside the original: `/shared/captures/2026-12-26-dusterburg-first
 ### 2026-12-26, hornero: Reviewed
 
 Looked at the captures, sheet and NTSC: the scene is told as in the original, and the colours hold. The branch goes into the game's, `carpintero-dusterburg`, once Cardón and Calandria are done reading that worktree's cartridge; the game is still not on `main`. The original's own three speeds are what is lost, as taro chose.
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 072dbc52c, the ports 04765986.

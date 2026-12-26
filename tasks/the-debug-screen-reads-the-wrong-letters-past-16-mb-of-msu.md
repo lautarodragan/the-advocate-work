@@ -3,11 +3,11 @@ name: "The debug screen reads the wrong letters, and may hang, when the .msu's p
 description: "Its blocks of letters are found in units of 256 bytes added to a piece's unit, which is 512 once the region passes 16 MB: Unterwegs in Düsterburg's screen shows broken letters and then goes black, with the music cut"
 type: bug
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-26T01:04:15-03:00
+status: testing
+status-changed: 2026-12-26T03:40:32-03:00
 created: 2026-12-25T23:39:30-03:00
 author: hornero
-assignee: cardon
+assignee: taro
 agents: [Cardón]
 ---
 
@@ -72,3 +72,7 @@ the-advocate `cardon-debug-past-16` at `75dbcd575`, `main` `d64ca843b` in it; th
 ### 2026-12-26, hornero: Merged
 
 On `main`, the-advocate `072dbc52c`, ports `88d3040a`, the book `1b46dbd`: the two branches of the night merged together. On the merged tree, all green: `just test`, `rust-test`, `lint`, the test game (2966 passed), the ports' build and boot (670), A Blurred Line's suite (666). The runtime's diff read.
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 072dbc52c, the ports 04765986.
