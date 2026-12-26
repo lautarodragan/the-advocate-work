@@ -3,11 +3,12 @@ name: "A big picture's wave costs more than half the frame"
 description: "big_wave_table works out each of the 224 lines with its own product, 0.58 frames a tick, where a frame's wave has only 32 different values: Unterwegs in Düsterburg's map 337 loses a tick in four"
 type: optimization
 game: unterwegs-in-dusterburg
-status: todo
-status-changed: 2026-12-26T02:58:54-03:00
+status: doing
+status-changed: 2026-12-26T03:54:58-03:00
 created: 2026-12-26T01:13:22-03:00
 author: calandria
-assignee: hornero
+assignee: calandria
+agents: [Calandria]
 ---
 
 Found by Calandria on 2026-12-26 in [`unterwegs-in-dusterburg-map-2-runs-at-half-speed`](unterwegs-in-dusterburg-map-2-runs-at-half-speed.md), measuring

@@ -3,11 +3,12 @@ name: "A big picture that slides down past the screen comes back in at the top"
 description: "A big picture as tall as the screen, moved up or down by more than its layer leaves free, wraps: its layer's tilemap is 256 lines and nothing hides what comes round"
 type: bug
 game: unterwegs-in-dusterburg
-status: todo
-status-changed: 2026-12-25T04:14:53-03:00
+status: doing
+status-changed: 2026-12-26T03:54:58-03:00
 created: 2026-12-24T20:59:52-03:00
 author: carpintero
-assignee: hornero
+assignee: calandria
+agents: [Calandria]
 links:
   relates: [unterwegs-in-dusterburg-the-first-scene-shows-the-heroes-and-not-the-vampire]
 ---

@@ -2,8 +2,8 @@
 name: "A map left out says what asks for its room, and what can be done"
 description: "Today the build gives a map's tile totals and no more. It should name the events and sheets that take the room, the pages that kept an event from being painted, and the ways out, so that a person or an AI with only the build's output can fix it"
 type: feature
-status: coded
-status-changed: 2026-12-26T03:28:41-03:00
+status: done
+status-changed: 2026-12-26T03:54:58-03:00
 created: 2026-12-25T18:32:44-03:00
 author: hornero
 assignee: mulita
@@ -426,3 +426,10 @@ with the tools of before and these.
 
 **To install when merging**: `just install advocate`. Wally's answers go from the cache, for its crate changed: the first build of each game converts its maps again. The keys of
 `maps_left_out` changed: `strategies_that_do_not_apply` is `strategies_not_qualified_for`, and lists of events are text.
+
+### 2026-12-26, hornero: On main, and read again by someone new: enough for the three maps
+
+the-advocate `7639f3002`, the book `af3244b`; on the merged tree all the suites are green (the test game 2966, boot 670, A Blurred Line's 666).
+
+A second reader, with the build's output, `degradations.json` and the book only, gave for each map the edits that were tried and work: the seven cells of 178, the six events of 298 and event 25 of 312.
+What it still missed is `the-report-of-a-map-left-out-says-what-comes-after-its-first-obstacle`.

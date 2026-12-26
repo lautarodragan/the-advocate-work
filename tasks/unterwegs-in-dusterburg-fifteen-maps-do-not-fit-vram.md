@@ -226,3 +226,9 @@ and a shield over the gate. The map goes in, its ground at 8 bits, with 568 of i
 ![Map 178 with the seven cells emptied, beside the original](images/unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram/map-178-seven-cells.png)
 
 On the left the console, on the right the original. Emptied is what was tried and shows at the tower; a tile the map already draws above the hero would cost as little. It was not played, nor put in the port.
+
+### 2026-12-26, hornero: What is done with each of the three
+
+- **312**: without its edit. The converter naming only the poses a turn can show may give the seven names it lacks: Carpintero, with the trees.
+- **178**: a question for taro, `unterwegs-in-dusterburg-map-178-goes-in-with-seven-cells-changed`.
+- **298**, the ring, is last, as agreed. The edit that lets it in takes the rival's face; something better is looked for first.

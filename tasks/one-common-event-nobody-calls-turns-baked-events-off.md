@@ -59,3 +59,7 @@ shows, for there the swap is refused anyway. The three have their swaps back, an
 the fog the port takes out and, on 123, pieces of the great tree that wait for a slot in both. The groups of 206, 210, 328 and 340 were not seen with their switch on.
 
 **No test covers** that the converter tells Wally a map swaps its ChipSet: the test asks Wally with it said.
+
+### 2026-12-26, hornero: Merged
+
+On `main`, the-advocate `7639f3002`, all the suites green. To play, it goes in the next build of Unterwegs in Düsterburg.

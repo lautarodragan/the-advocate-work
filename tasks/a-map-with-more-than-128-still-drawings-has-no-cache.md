@@ -2,11 +2,12 @@
 name: "A map whose still events ask for more than 128 drawings has no slot cache"
 description: "The cache names a still drawing in seven bits, and names all twelve poses of a character a route turns: 312 of Unterwegs in Düsterburg asks for 135, shows 68, and is left out for its sprites, though it fits with a cache"
 type: feature
-status: todo
-status-changed: 2026-12-25T23:59:44-03:00
+status: doing
+status-changed: 2026-12-26T03:54:58-03:00
 created: 2026-12-25T21:34:44-03:00
 author: mulita
-assignee: hornero
+assignee: carpintero
+agents: [Carpintero]
 ---
 
 Found by Mulita on 2026-12-25, from the report of the maps left out

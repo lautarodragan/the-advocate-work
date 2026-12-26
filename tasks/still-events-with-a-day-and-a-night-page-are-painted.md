@@ -2,11 +2,12 @@
 name: "Still events with a page for the day and one for the night are painted into the map"
 description: "decorative_events paints an event of one page without conditions; the towns of Unterwegs in Düsterburg have hundreds of trees with a second page under the night's switch, all sprites, and four of its maps do not fit the VRAM for it"
 type: feature
-status: queued
-status-changed: 2026-12-25T18:32:44-03:00
+status: doing
+status-changed: 2026-12-26T03:54:58-03:00
 created: 2026-12-25T18:32:44-03:00
 author: hornero
 assignee: carpintero
+agents: [Carpintero]
 ---
 
 Maps 221, 312, 313 and 314 of Unterwegs in Düsterburg; the counts are in
