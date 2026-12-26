@@ -7,6 +7,7 @@ status: draft
 status-changed: 2026-12-26T01:13:22-03:00
 created: 2026-12-26T01:13:22-03:00
 author: calandria
+assignee: hornero
 ---
 
 Found by Calandria on 2026-12-26 in [`unterwegs-in-dusterburg-map-2-runs-at-half-speed`](unterwegs-in-dusterburg-map-2-runs-at-half-speed.md), measuring
@@ -19,3 +20,9 @@ rows placed find it full on every frame, and each looks through all the slots tw
 
 The second one can be asked once a frame: inside a pass ages only go back to 0, so once a row found none old enough, no later row of the same pass will. It needs a flag, which `cache_age` would clear, and whoever frees a slot in the middle of a pass
 has to be looked for first. That alone does not bring the map under a frame.
+
+## Log
+
+### 2026-12-26, hornero: Stays a draft
+
+Stays a draft: what was found does not bring the map under a frame, so what the whole fix is has to be measured first.

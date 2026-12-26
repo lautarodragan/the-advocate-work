@@ -3,10 +3,11 @@ name: "A big picture's wave costs more than half the frame"
 description: "big_wave_table works out each of the 224 lines with its own product, 0.58 frames a tick, where a frame's wave has only 32 different values: Unterwegs in Düsterburg's map 337 loses a tick in four"
 type: optimization
 game: unterwegs-in-dusterburg
-status: draft
-status-changed: 2026-12-26T01:13:22-03:00
+status: todo
+status-changed: 2026-12-26T02:58:54-03:00
 created: 2026-12-26T01:13:22-03:00
 author: calandria
+assignee: hornero
 ---
 
 Found by Calandria on 2026-12-26 in [`unterwegs-in-dusterburg-map-2-runs-at-half-speed`](unterwegs-in-dusterburg-map-2-runs-at-half-speed.md), measuring
@@ -20,3 +21,9 @@ The routine works out every line on its own: a phase, a look in the sine's table
 to the lines gives the same table for a fraction of the work, and nothing seen changes.
 
 Where it needs care: the value of each line is the same byte for byte, so the old and the new table can be compared whole; and the 32 need somewhere to be for as long as it lasts, with far RAM and `BSS` nearly full.
+
+## Log
+
+### 2026-12-26, hornero: Promoted by Hornero
+
+Promoted by Hornero: measured, the same table byte for byte, and nothing to choose.

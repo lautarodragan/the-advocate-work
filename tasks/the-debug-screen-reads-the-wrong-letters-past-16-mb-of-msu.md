@@ -68,3 +68,7 @@ the-advocate `cardon-debug-past-16` at `75dbcd575`, `main` `d64ca843b` in it; th
 * `advocate compare` of the thirteen ports against `main`: all differ, by where the code lands. By the `.dbg`, only six routines change size, all the debug screen's,
   57 bytes more of loose code; the `.msu` are equal up to the id's tail.
 * No test covers a shift of 2, a region past 32 MB, nor the seek's wait on the console or in Mednafen.
+
+### 2026-12-26, hornero: Merged
+
+On `main`, the-advocate `072dbc52c`, ports `88d3040a`, the book `1b46dbd`: the two branches of the night merged together. On the merged tree, all green: `just test`, `rust-test`, `lint`, the test game (2966 passed), the ports' build and boot (670), A Blurred Line's suite (666). The runtime's diff read.

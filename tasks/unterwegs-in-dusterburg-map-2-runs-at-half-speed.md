@@ -131,3 +131,7 @@ On the last commit of each branch: `just test` 41 passed, `just lint` green, the
 Vampires Dawn, the mean work of a tick: (50, 100) on 28, 0.51 to 0.46; (17, 10) on 15, 0.64 to 0.53; every tick on time before and after.
 
 To install when merging: `just install advocate`. Branches: `calandria-half-speed` in the-advocate, the ports and the book. `calandria-dusterburg`, in the ports, has only the profiler's two commits over the game's branch, and is not to be merged.
+
+### 2026-12-26, hornero: Merged
+
+On `main`, the-advocate `072dbc52c`, ports `88d3040a`, the book `1b46dbd`: the two branches of the night merged together. On the merged tree, all green: `just test`, `rust-test`, `lint`, the test game (2966 passed), the ports' build and boot (670), A Blurred Line's suite (666). The runtime's diff read.
