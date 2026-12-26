@@ -2,8 +2,8 @@
 name: "A map left out says what asks for its room, and what can be done"
 description: "Today the build gives a map's tile totals and no more. It should name the events and sheets that take the room, the pages that kept an event from being painted, and the ways out, so that a person or an AI with only the build's output can fix it"
 type: feature
-status: doing
-status-changed: 2026-12-26T01:00:54-03:00
+status: coded
+status-changed: 2026-12-26T03:28:41-03:00
 created: 2026-12-25T18:32:44-03:00
 author: hornero
 assignee: mulita
@@ -385,3 +385,44 @@ calls", against the way out's "common events nobody calls"; `baked_events` "can 
 **What was in the way**: entries of `strategies_tried` nearly the same, the picture and panorama strategies on a map with neither, hundreds of ids on 178.
 
 A second round goes over this, in Mulita's hands when a place frees up.
+
+### 2026-12-26, Mulita: a second round, over what the reader missed
+
+The list of the entry above, by what it gives. Branch `mulita-left-out-2` in the-advocate and in the docs.
+
+**What lets one act.** Each way out has its **edits**, worked out from what the conversion counted, the ones that give the most first:
+
+* the layer above: which tiles of the ChipSet, in which cells, and the 8x8 tiles each saves once the ones before it are gone, up to what the nearest layout asks for
+  (`above.rs`). A tile that two of them share goes with the last; a cell with an event painted there is not one of them, for its tiles are not the map's;
+* the cache's names: whom to stop turning, and what page turns them, or whom to take out, up to the names there are (`cache_names.rs`); and `cache_names_asked_by`, what each
+  character asks for;
+* the events that are only a drawing: their ids, the edit, how many drawings go, and what they stop changing with;
+* the keys of `[graphics]` that make room and are on, in `stats`, and in the way out that needs one.
+
+**What contradicted itself.** Every count is the nearest conversion's, and where there are two for one thing the text says why. The events add up: as sprites, drawn into the map
+—with how many of those the RAM had left out—, that draw nothing, and left out. A cache is "did not qualify for" in both places, taro's words for the list. The loss of
+`losses` says what the report says. Common event 25 goes with the other task's fix.
+
+**What was in the way.** A strategy with the numbers of another says only whose they are; pictures and panoramas go in one line on a map with neither; ids are written by
+their ends, `3, 12-17`; `events` names only the ones that ask for sprites; and the log says five edits of each way out, and the file all.
+
+**Left out on purpose**: which page shows each drawing, 350 lines on map 298 that `data/` answers with the ids at hand; and what a player loses, but for what the edit
+takes away for sure.
+
+### 2026-12-26, Mulita: the three maps go in with the first edits of their reports, and what was run
+
+**Each report was followed to the letter in a scratch copy, and each map went in**: 178 with seven cells, 298 with six events of one page, 312 with one door that does not
+turn. The log of [`unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram`](unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram.md) has them.
+
+For another reader: `~/scratch/mulita/left-out/reader2/`, the build's output and its `degradations.json`, and nothing else.
+
+**Run**, on `c3edb1ef6`: `just lint`, `just test`, the test game whole (2947 passed), and the thirteen ports against the tools of `d64ca843b`, all equal by `advocate compare`,
+their `degradations.json` too. On the last commit, with `main` merged (`072dbc52c`): `just test` before a change to one test, and after it `just rust-test` and `just lint`. The test game was not repeated
+on the merge. A Blurred Line's suite and the ports' boot were not run: with the ROMs equal neither can come out different. Unterwegs in Düsterburg's own boot, on its branch: the same three reds
+with the tools of before and these.
+
+**What no test covers**: a cell with an event painted above the hero, which is left out of the edits only in a unit test; the edits' numbers on a map with a panorama; and what `project_has_on` says of
+`painted_events`.
+
+**To install when merging**: `just install advocate`. Wally's answers go from the cache, for its crate changed: the first build of each game converts its maps again. The keys of
+`maps_left_out` changed: `strategies_that_do_not_apply` is `strategies_not_qualified_for`, and lists of events are text.
