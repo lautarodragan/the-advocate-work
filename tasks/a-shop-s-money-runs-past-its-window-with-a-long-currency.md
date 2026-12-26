@@ -3,8 +3,8 @@ name: "A shop's money runs past its window with a long currency"
 description: "The shop puts the number at a fixed place and the currency after it, with room for some two letters: Unterwegs in Düsterburg's Taler goes over the frame and is cut at the screen's edge"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-26T15:43:51-03:00
+status: coded
+status-changed: 2026-12-26T16:48:39-03:00
 created: 2026-12-26T15:43:51-03:00
 author: taro
 assignee: tijereta
@@ -66,3 +66,16 @@ caught a member still in colour over a vest he cannot wear, since the members ar
 test waits for them now.
 
 Before and after, with 999999, in `/shared/captures/2026-12-26-the-shop-s-money/`.
+
+### 2026-12-26, Tijereta: coded, and what was run
+
+On the-advocate `1f098e650`, with its tools: `just test-game` 2996 passed; the ports' `just boot` 670 passed; A Blurred
+Line's suite 666 passed; `just test` and `lint-rust` green. `just rust-test` had eleven reds, all of rm2k-snes-mapdata's
+made-up requests, which name the geometry by hand; fixed in `800267f8f`, and that crate run again, green. The rest were
+not run again: that commit is two test files.
+
+**What no test covers**: a shop of the ports with a long term, looked at by hand on Unterwegs, Vampires Dawn and Zounds; a
+shop with no term, which no game we have opens —only the crate's test of the place—; and 999999 beside the longest term
+in the shop, which the test game does not reach, looked at by hand on those three.
+
+To install when merging: `just install advocate`.
