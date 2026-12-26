@@ -2,8 +2,8 @@
 name: "Unterwegs in Düsterburg: the first scene shows the heroes and not the vampire"
 description: "The intro's first scene slides the three heroes away to uncover the vampire behind them, over a sky of clouds: three big pictures at once, and the console shows only the top one, the heroes"
 type: bug
-status: doing
-status-changed: 2026-12-25T23:52:47-03:00
+status: coded
+status-changed: 2026-12-26T00:59:37-03:00
 created: 2026-12-24T20:59:52-03:00
 author: carpintero
 assignee: carpintero
@@ -92,3 +92,9 @@ Ports `carpintero-dusterburg-scene`, from `carpintero-dusterburg`: a new picture
 - **The lower half was 776 tiles as it came**, eight too many. What the half tone leaves below the console's first level is now black in the file, which changes nothing that is seen, and it fits.
 - **The white at the end** was a big picture: a black frame and then grey, with the vampire gone. It is now the tone of the three pictures taken to 200 in the same time, which ends in white with him in it, as in the original. On the way the light parts go white first, where the original's go all at once.
 - Against the original, frame by frame from the answer: the scroll is frames 236 to 534 here and 241 to 540 there, the eyes some 5 frames early, the fangs too, the white some 6. The fade to map 6 is 20 frames shorter, as it was.
+
+### 2026-12-26, Carpintero: Checked on the whole cartridge
+
+Built whole with the global tools of `d64ca843b`; the game's tests pass, six with the new one on both cores: `test_the_first_scene_goes_up_to_the_vampire`, red on the cartridge of before. Ports `07f3d697`; docs `45490b2`, branch `carpintero-dusterburg-scene` too. Nothing to reinstall.
+
+The captures, beside the original: `/shared/captures/2026-12-26-dusterburg-first-scene/`. The colours come out well, through NTSC too: what is lost is the clouds' lilac, which goes grey, the pink of the vampire's eyes, and some bands on his face and on the red hair, seen in the raw pixels. Not covered by any test: those colours, and the sounds, whose commands are where they were.
