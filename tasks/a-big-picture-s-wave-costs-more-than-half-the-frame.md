@@ -3,8 +3,8 @@ name: "A big picture's wave costs more than half the frame"
 description: "big_wave_table works out each of the 224 lines with its own product, 0.58 frames a tick, where a frame's wave has only 32 different values: Unterwegs in Düsterburg's map 337 loses a tick in four"
 type: optimization
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-26T03:54:58-03:00
+status: coded
+status-changed: 2026-12-26T07:26:53-03:00
 created: 2026-12-26T01:13:22-03:00
 author: calandria
 assignee: calandria
@@ -28,3 +28,21 @@ Where it needs care: the value of each line is the same byte for byte, so the ol
 ### 2026-12-26, hornero: Promoted by Hornero
 
 Promoted by Hornero: measured, the same table byte for byte, and nothing to choose.
+
+### 2026-12-26, Calandria: Done: the 32 scrolls worked out once
+
+The-advocate's `calandria-waves`, `e2bdb63ab`. Sixteen products a frame and not 224 —half a turn on, the sine is the same negated—, into a ring of 32 scrolls and
+the first sixteen again; the table is copied from it with `mvn`, fourteen lines at a time, each run starting fifteen after the last. The ring is in the 8 KB of
+the ChipSet animation's drawings, beside the two tables: no far RAM nor `BSS`.
+
+**The same table byte for byte**: 960 of them —the ten strengths, the 32 phases, three slides— compared whole with RM2k's arithmetic, green with the routine before and with the new
+one, in snes9x and bsnes. `test_the_wave_s_table` keeps forty.
+
+`just profile unterwegs-in-dusterburg 337:8:3`, whole game, ports `04765986`:
+
+| | before | after |
+|---|---|---|
+| frames a tick | 1.200 | 1.000 |
+| work a tick, mean | 0.969 | 0.505 |
+| ticks past the frame | 27 of 119 | 0 |
+| `big_wave_table` | 0.575 | 0.119 |
