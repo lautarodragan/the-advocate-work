@@ -3,11 +3,11 @@ name: "A big picture's wave costs more than half the frame"
 description: "big_wave_table works out each of the 224 lines with its own product, 0.58 frames a tick, where a frame's wave has only 32 different values: Unterwegs in Düsterburg's map 337 loses a tick in four"
 type: optimization
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-26T07:26:53-03:00
+status: testing
+status-changed: 2026-12-26T09:28:34-03:00
 created: 2026-12-26T01:13:22-03:00
 author: calandria
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 ---
 
@@ -46,3 +46,7 @@ one, in snes9x and bsnes. `test_the_wave_s_table` keeps forty.
 | work a tick, mean | 0.969 | 0.505 |
 | ticks past the frame | 27 of 119 | 0 |
 | `big_wave_table` | 0.575 | 0.119 |
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 0716f6f2d, the ports 87575de9.
