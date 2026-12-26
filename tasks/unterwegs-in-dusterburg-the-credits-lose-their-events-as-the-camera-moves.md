@@ -41,3 +41,14 @@ Those frames were taken before still events side by side went in one object, whi
 **Read in the code**: `decor_fits` in Wally's `map.rs` lets painting cost pixels only for what `unseen_pixels` counts, the events the console's RAM left out. One that is an object is taken to be seen, so painting it may cost `GROUND_LOST_MAX` and no more; and here an object is one that may wait for a slot, or has no row, and is not seen either.
 
 The other half, that who waits is measured from the hero while the camera is elsewhere, is [`vampires-dawn-the-execution-s-crowd-still-waits-far-from-the-hero`](vampires-dawn-the-execution-s-crowd-still-waits-far-from-the-hero.md).
+
+## Log
+
+### 2026-12-26, Carpintero: who plays there, and what limits it
+
+* **Nobody plays on either.** The only ways in are map 6 to 17 and 17 to 37, and each has a page that starts on its own, asks for nothing and ends jumping to another map: the hero never has the control. But both are copies of maps that are played, with
+  their people, and `MessageOptions` lets events move during the messages: the villagers walk about under the trees, so what is above whom still matters.
+* **On 17 the limit was the rule, not the console.** With every decoration let cost as many pixels as it draws, 64 of 95 go in and nobody waits: 24 on a screen for 24 slots. It takes 189 tiles of ground and 234 above, of the 256 its layout has. The ground
+  merges colours without any decoration, 19,557 pixels of 268,800, and 28,000 or so with them; in a picture the two grounds cannot be told apart.
+* **On 37 it is the layout**: with all of them the ground takes 132 tiles and the layer above 179, and the layout with more than 128 above has 640 tiles of panorama, where its sky takes 768.
+* **The house**, events 160 to 180: on the hero's layer and drawn past their cell, which alone keeps them out. One with commands, 176, the door, stays an object whatever is done. The 13 empty events under it close its cells.
