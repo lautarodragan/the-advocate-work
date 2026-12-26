@@ -144,3 +144,30 @@ cores; and twenty-three of The Book of Three, The Frozen World, Ib, Vampires Daw
 
 **What no test sees**: the ground's animated tiles after moving, on the console, with a layer above in its rows —the unit test reads them back out of the tiles—; a `ChangeMapTileset` on a map moved; a tint
 or a flash over cells drawn with the ground's rows, though the same routine reaches both; and the map asked both ways for its text, which no game takes.
+
+### 2026-12-26, Mulita: main merged in, with the maps by a switch, and the towns
+
+The three `mulita-rows` have `main` in them: the-advocate `7f0053137`, ports `8e243ce7`, docs `29e4714`. The one conflict, in `map.rs`, was two lists side by side. Nothing new was added.
+
+**What could have gone wrong without a conflict**, since both branches count a map's colours: checked by a build with asserts inside, over the thirteen ports and the seven towns, 343 maps with rows, none tripped:
+
+1. The rows go in once in a conversion, over what is painted in the end: also on both sides of a map by a switch, which are two maps to every stage, and with events in two pieces —312 by day has 185 in 212—.
+2. No count that decides what is painted has rows on either side: `decor_fits` and `lost_more` compare what `layered` answers, before them.
+3. The ground is the same colour for colour, in its tiles, its animation and its cells.
+
+**In the towns the rows paint nothing more and nothing less**, events painted of those that could be, the same before and after:
+
+| | by day | by night |
+|---|---:|---:|
+| 200 | 70 of 202 | 2 of 201 |
+| 201 | 3 of 21 | 0 of 20 |
+| 310 | 32 of 94 | 42 of 104 |
+| 311 | 121 of 159 | 113 of 168 |
+| 312 | 185 of 278 | 185 of 302 |
+| 313 | 44 of 118 | 78 of 123 |
+| 314 | 10 of 111 | 27 of 116 |
+
+And the layer above comes nearer the game's drawing on eleven of the fourteen sides: 200 by day from 86.1 to 5.6, 314 by day from 208.5 to 15.9, 313 by day from 169.8 to 20.2. 310 by night gets none and 312 by day little:
+[`a-layer-above-that-fills-its-layout-gets-no-rows`](a-layer-above-that-fills-its-layout-gets-no-rows.md). 200 and 313 by night have their ground at 4 bits.
+
+Console captures: `/shared/captures/2026-12-26-the-towns-with-the-ground-s-colours/`.
