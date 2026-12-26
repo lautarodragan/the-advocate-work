@@ -3,11 +3,11 @@ name: "A shop's money runs past its window with a long currency"
 description: "The shop puts the number at a fixed place and the currency after it, with room for some two letters: Unterwegs in Düsterburg's Taler goes over the frame and is cut at the screen's edge"
 type: bug
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-26T16:48:39-03:00
+status: testing
+status-changed: 2026-12-26T18:10:44-03:00
 created: 2026-12-26T15:43:51-03:00
 author: taro
-assignee: tijereta
+assignee: taro
 agents: [Tijereta]
 ---
 
@@ -79,3 +79,7 @@ shop with no term, which no game we have opens —only the crate's test of the p
 in the shop, which the test game does not reach, looked at by hand on those three.
 
 To install when merging: `just install advocate`.
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 10c9d955b, the ports 6cdaca1c.
