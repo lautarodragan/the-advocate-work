@@ -80,3 +80,14 @@ The share is of all the events' pixels, by how far each is from its colour, over
 * Left: the ChipSet's treetops on the lines of the text, [`unterwegs-in-dusterburg-the-credits-trees-are-cut-on-the-lines-of-the-text`](unterwegs-in-dusterburg-the-credits-trees-are-cut-on-the-lines-of-the-text.md), taro's to decide.
 
 It merges with Mulita's `mulita-rows` without a conflict, and compiles.
+
+### 2026-12-26, Carpintero: the rest of the game
+
+Of the 34 maps of Unterwegs in Düsterburg asked, besides 17 and 37:
+
+* **The panorama in fewer tiles**: 28 and 42, from 58% and 41% not shown to none; 202, 59% to 41%; 213, 33% to 6%; 215, 29% to none.
+* **More painted**: 8, 110, 181, 199, 207, 214, 230, 325, 348 and 363. Pictures and banners on the castle's walls, the piano, the trees of a town by night, trees of the winter forest. The ground looked the same in all of them. 207 shows no more than before, 39%, but fewer in another's palette.
+* **As they were, since it did not pay**: 86, 109, 123, 137, 150, 182, 206, 211, 256, 310, 312, 314, 316, 321, 337, 359 and 361.
+* 7 and 99 change a little for the other fix, what sticks up going under the ChipSet's tiles.
+
+Tried and taken back: a panorama's layout chosen for what goes above the hero too, [`a-map-with-much-above-the-hero-gives-up-its-panorama-though-a-layout-holds-both`](a-map-with-much-above-the-hero-gives-up-its-panorama-though-a-layout-holds-both.md).
