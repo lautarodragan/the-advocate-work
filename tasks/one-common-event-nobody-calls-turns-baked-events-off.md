@@ -2,11 +2,11 @@
 name: "One common event nobody calls keeps every still event of a game a sprite"
 description: "A common event that moves or flashes \"this event\" turns baked_events off on every map, whoever calls it; in Unterwegs in Düsterburg it is one that no page of the game calls"
 type: bug
-status: coded
-status-changed: 2026-12-26T03:28:41-03:00
+status: testing
+status-changed: 2026-12-26T07:27:21-03:00
 created: 2026-12-25T21:34:44-03:00
 author: mulita
-assignee: mulita
+assignee: taro
 agents: [Mulita]
 ---
 
@@ -63,3 +63,7 @@ the fog the port takes out and, on 123, pieces of the great tree that wait for a
 ### 2026-12-26, hornero: Merged
 
 On `main`, the-advocate `7639f3002`, all the suites green. To play, it goes in the next build of Unterwegs in Düsterburg.
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 9a000a379, the ports 04765986.
