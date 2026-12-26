@@ -339,3 +339,17 @@ Map 0312 "# zentrum-rechts" is left out: 36x78 cells, 463 events, 343 of them le
 **What a reader would do.** The first way out: seven names fewer for the cache, and the text says whose they are, thirteen doors and gates that routes turn. They make some of
 those the same door, and build. **It was tried so in a scratch copy, and the map goes in**: see the log of
 [`unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram`](unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram.md).
+
+### 2026-12-25, Mulita: what it does not say, and what no test covers
+
+**Its limits.** The strategies are tried in an order, each on top of others, and the report gives for each the conversion that came nearest: one that would fit in a combination nobody
+tried is not seen, and the report says "not worked out". The ways of showing a panorama are settled before the sprites are weighed, so for 175, 205, 217 and 220 it can only say
+which were not tried. What a way out would give is said in sprite tiles, never whether the map then fits. The palettes are in it only as a reason not to paint an event.
+
+**A map left out for something else** —a table of blocks past the WRAM, which has its own strategies; a band of a picture without a palette, which has only its words— has the same fields, with
+fewer of them.
+
+**What no test covers**: the report of a map whose swapped ChipSet is what does not fit, and of one left out for a picture's band; the text of the ways out for painted events above the hero;
+the strategies of a map with small pictures, which are written down but were only seen on maps without them; and `easyrpg-player`'s command, which was not run.
+
+**To install when merging**: `just install advocate`. The caches of Wally's maps go, for the change is in its crate: the first build of each game converts its maps again.
