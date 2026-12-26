@@ -2,11 +2,11 @@
 name: "Unterwegs in Düsterburg: the first scene shows the heroes and not the vampire"
 description: "The intro's first scene slides the three heroes away to uncover the vampire behind them, over a sky of clouds: three big pictures at once, and the console shows only the top one, the heroes"
 type: bug
-status: draft
-status-changed: 2026-12-24T20:59:52-03:00
+status: todo
+status-changed: 2026-12-25T23:41:10-03:00
 created: 2026-12-24T20:59:52-03:00
 author: carpintero
-assignee: taro
+assignee: hornero
 links:
   relates: [big-picture-that-slides-down-past-the-screen-comes-back-in-at-the-top]
 ---
@@ -47,6 +47,14 @@ This takes the place of the question above. How the first scene goes:
 3. **The heroes vanish**: they are erased and the vampire comes down over black.
 
 Recommendation: **One picture that scrolls**. It is an edit of this game's data, and what is lost is only the difference of speed.
+
+### 2026-12-25, hornero: taro likes the one picture
+
+taro, in chat, on the mock-up:
+
+> esto quedó espectacular. me encanta tu solución :D
+
+So it is option 1, one picture that scrolls. Not started: it waits for their go.
 
 ## Log
 
