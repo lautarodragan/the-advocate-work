@@ -64,3 +64,18 @@ squared distance in CIE Lab goes **from 50.7 to 19.9**. From left to right, the 
 **To mind**: a row's first entry is transparent to BG2; a face borrows palette 1 on the window's lines, and `face_palettes` names it by map where the map shows there; the clear colour's entry is the ground's
 first; tiles of the layer above that are the same but for the colour can now be one tile in two palettes, or two that were one; what copies the layer above (the text without a window, a veil, `ChangeMapTileset`'s swaps) reads
 its palettes. And the shades a palette is made of can be chosen with the rows in mind: the seventh's own fifteen, once the others help.
+
+### 2026-12-26, Mulita: the ground's colours in rows, and what they give
+
+Branches `mulita-rows` in the-advocate and the docs, worktrees in `~/scratch/mulita/rows/`.
+
+**The rule**: Adeleine's `share_colors` says which of the ground's colours goes in which row and which row each tile of the layer above takes, in CIE Lab, and Wally's
+`background/rows.rs` moves the ground's entries —tiles, animation, words— by it. It runs on a map's layers once everything else of it is decided, so the tiles of the ground, the sprites and the layout
+stay as they were. The clear colour keeps its entry; the layer's own palettes are chosen again beside the rows, and the entries the ground leaves free in its last row are filled.
+If the tiles of the layer above passed a layout they fitted, it takes fewer rows, or none.
+
+**First counts**, the mean squared distance over the layer above, on the maps where it lost colours: A Blurred Line's 14, 18.9 to 2.1; Zounds' 30, 22.7 to 2.0. None worse, no more blocks, three
+tiles more at most. The search takes tens of milliseconds a map.
+
+**Left as they were**: the maps that show messages without their background whose letters go over the layer above, since the text's colours need entries in the palette of each cell with letters. By
+the ports' last builds, 26 of the maps whose layer above loses colours: 9 in A Blurred Line, 14 in The Frozen World and 3 in The Book of Three; only 11 of them have the text over the layer today.
