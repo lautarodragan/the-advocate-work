@@ -3,8 +3,8 @@ name: "Vampires Dawn: the execution's crowd still waits, far from the hero"
 description: "On map 57 about ten villagers still wait for a sprite slot through the execution; with the camera on the scaffold and not on the hero, the ones by the scaffold can be those that wait"
 type: bug
 game: vampires-dawn
-status: doing
-status-changed: 2026-12-26T16:26:05-03:00
+status: coded
+status-changed: 2026-12-26T18:46:21-03:00
 created: 2026-12-08T06:34:36-03:00
 author: Calandria
 assignee: calandria
@@ -113,3 +113,11 @@ Better: the pit's fire and who lies by it, drawn on some 1000 ticks and now on 2
 **So yes, one in view gives its slot up**, and keeping it is what stops it, for more that are never seen. The third column is measured with a change that is not in the branch: it is a choice of who is missing.
 
 Cost: four bytes of bank 1 and four of far RAM; 0.002 frames a tick at the execution, Mesen2. Captures and two videos: `/shared/captures/2026-12-26-who-waits-from-the-camera/`.
+
+### 2026-12-26, Calandria: Run, and coded
+
+On the branch before merging `main`: the test game, 2998 passed; `lint`, green; the ports' boot, 672 passed and 3 red, all three on a stray copy of a cartridge I had left among the ports; Unterwegs in Düsterburg's tests, 12 passed and the 3 red it already had; A Blurred Line's suite, 666. Every port links. On the merged tree, with Tijereta's shop money: `just test`, the cache's, the pan's, the camera's and the shop's tests of the test game, and `lint-runtime`.
+
+**What no test covers**: a camera locked and not panned; a map that loops, where both the camera and the rows are on their own lap; and the execution and the credits themselves, looked at in the videos.
+
+To install when merging: `advocate`, for the runtime.
