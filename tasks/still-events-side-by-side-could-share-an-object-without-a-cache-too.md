@@ -18,3 +18,7 @@ Two more things it would give:
 **Not looked at**: how many events of those maps stand side by side and are still for good. Without a cache each still pose has a block of the bank, which is built from the sheets (`build_characters` in Wally), so the joined ones would need their tiles put there.
 
 ## Log
+
+### 2026-12-26, hornero: Kept as a draft
+
+Stays a draft until somebody counts how many still events of those three maps stand side by side: without that it is not known whether it gives any of them a row.
