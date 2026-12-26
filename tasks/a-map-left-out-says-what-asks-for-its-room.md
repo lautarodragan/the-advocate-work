@@ -2,8 +2,8 @@
 name: "A map left out says what asks for its room, and what can be done"
 description: "Today the build gives a map's tile totals and no more. It should name the events and sheets that take the room, the pages that kept an event from being painted, and the ways out, so that a person or an AI with only the build's output can fix it"
 type: feature
-status: doing
-status-changed: 2026-12-25T21:00:08-03:00
+status: coded
+status-changed: 2026-12-25T23:25:51-03:00
 created: 2026-12-25T18:32:44-03:00
 author: hornero
 assignee: mulita
@@ -353,3 +353,13 @@ fewer of them.
 the strategies of a map with small pictures, which are written down but were only seen on maps without them; and `easyrpg-player`'s command, which was not run.
 
 **To install when merging**: `just install advocate`. The caches of Wally's maps go, for the change is in its crate: the first build of each game converts its maps again.
+
+### 2026-12-25, Mulita: coded, and what was run
+
+On the last commit of `mulita-left-out`, with its tools:
+
+* `advocate compare` of the thirteen ports of `main` against the tools of `959985b11`: every ROM and `.msu` equal, and every `degradations.json` byte for byte the same.
+* The test game, whole; `just test`, `just lint`, and every crate's tests, ten new ones of `left_out.rs` among them.
+* 178, 298 and 312 converted from nothing and out of the cache: the same `degradations.json`.
+
+ABL's suite and `just boot` were not run: with the ROMs equal neither can come out different.
