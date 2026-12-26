@@ -79,3 +79,57 @@ tiles more at most. The search takes tens of milliseconds a map.
 
 **A map whose bare messages go over the layer above** is asked of Wally both ways, and the emission takes the layer in its own palettes alone where they have a place for the text's colours,
 as today, and the one in the ground's rows where they have none. The first try left all such maps as they were, and among them was every map of The Longing Ribbon, the gate of map 7 too.
+
+### 2026-12-26, Mulita: the count over every port, and what reads those entries
+
+#### What it gives
+
+The mean over the layer above's pixels of the squared distance to the game's drawing, in CIE Lab, by the converter's own log, over the maps it moves. **No map comes out further**, and no map is left out. 520 maps:
+
+| game | maps moved | before | after |
+|---|---:|---:|---:|
+| Unterwegs in Düsterburg | 188 | 15.3 | 2.0 |
+| Vampires Dawn | 156 | 11.6 | 0.9 |
+| The Longing Ribbon | 56 | 7.0 | 0.4 |
+| Zounds | 30 | 22.7 | 1.8 |
+| The Frozen World | 24 | 17.5 | 5.2 |
+| A Blurred Line | 22 | 15.9 | 1.3 |
+| Desert Nightmare | 19 | 3.6 | 0.3 |
+| The Book of Three | 12 | 10.0 | 2.0 |
+| Ib | 7 | 26.0 | 4.3 |
+| The Way | 3 | 19.6 | 0.9 |
+| El Dorado | 3 | 27.8 | 5.8 |
+| Dooms 2, Sunset Over Imdahl, LISA: The First | 0 | | |
+
+taro's well, on map 7 of Unterwegs, after:
+
+![The original, before and after, as composite and raw](images/the-layer-above-keeps-one-palette-and-loses-its-hues/the-well-after.png)
+
+**In two steps**, over the first 56 maps of The Longing Ribbon: the rows alone take 7.0 to 1.2, and choosing the layer's own palettes again beside them, to 0.5. Choosing them again without any row, to 2.9.
+
+**The ground is the same colour for colour**: a build with a check inside compared every pixel of every ground tile and of its animation, by the word it draws, on every map it moved in the thirteen ports
+and Unterwegs, and it never failed.
+
+**The layer above's tiles** hardly change: from two fewer to six more, and it never passed a layout, so no map gave up a row for it. Two maps of Unterwegs change by a block.
+
+#### What reads those entries by their place
+
+* **The face's palette 1** on the window's lines: BG2 is the window there, and what comes back after it is read from `cgram_shadow`. In Ib, whose frames leave the map in sight, `face_palettes` already
+  counted the layer above's cells: over the map 38 pixels go from 33 to 161, 45's from 572 to 431, 65's from 64 to none.
+* **The clear colour's entry** does not move.
+* **Tints, flashes, the sandstorm**: they walk ranges of entries, with each colour's own word. `nothing_untinted` reads only the clear colour's.
+* **Animated tiles** move with the ground; **swapped ones** are blocks, made after. **`ChangeMapTileset`'s variants** are conversions of their own, each with its colours.
+* **The text without a window**: a map that may show one is converted both ways, and takes the layer in its own palettes if the text has a place in them. On no map of the ports did that happen: where the
+  layer loses colours its palettes are full. So it is a guard, with its unit tests, and no game shows it.
+* **Veils, mode 1, a panorama in BG2, big pictures**: none has a layer above at 4 bits over a ground at 8, or they replace all of colour memory and the map's load writes it again.
+* **A band** takes the first palette past the ground's, and the ground does not grow past its last one.
+* **The debug screen, the battle and the menus** upload their own and come back through the map's load.
+
+#### The gate, and the ground at 4 bits
+
+**Map 7 of The Longing Ribbon is not moved**: its project already has it at 4 bits. It would now be nearer at 8, with six more; that is
+[`the-longing-ribbon-seven-of-its-4-bit-maps-are-nearer-at-8`](the-longing-ribbon-seven-of-its-4-bit-maps-are-nearer-at-8.md), asked of taro.
+
+Of the 14 maps of Unterwegs the log compares, 4 bits was nearer on four, 7, 88, 123 and 159, and now on three: map 7 by 18.35 against 33.10, 159 by 7.56 against 13.59, and 88 by a hair, 14.35 against 14.78.
+
+Captures: `/shared/captures/2026-12-26-the-layer-above-with-the-ground-s-colours/`.
