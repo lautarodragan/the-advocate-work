@@ -62,3 +62,28 @@ thousandth, 0.749. So forcing it off helps while it moves. The switches written 
 
 **The ticks of 1.88 were the profiler's**: it did not watch the `LOOSE_*` segments, so a call into one never popped and the end-of-tick
 pump, which streams the effects in what is left of the frame, counted as work. Fixed, with `on<n>` to turn a switch on once settled.
+
+### 2026-12-26, Calandria: seven cuts in the runtime
+
+the-advocate, branch `calandria-half-speed`, one commit each; `just profile` on the whole game, 600 or 900 ticks from the jump, frames per tick and, in brackets, the mean work of a tick:
+
+| | standing (44, 24) | pushing up from there |
+|---|---|---|
+| before | 1.51 (1.01) | 1.92 (1.20) |
+| who imposes on a cell, only among the lowest layer's rows; the common events' switches, only when something changed | 1.14 (0.88) | 1.59 (1.04) |
+| who stands on a cell, eight events a turn | 1.10 (0.86) | 1.46 (1.00) |
+| the OAM's walk asks the X first | 1.05 (0.84) | 1.42 (0.98) |
+| a walker on its cell is not sorted; tiles across an edge | 1.04 (0.83) | 1.32 (0.95) |
+| a moving row refreshed without copying its slot | 1.03 (0.80) | 1.23 (0.93) |
+| who imposes, four rows a turn | **1.02 (0.80)** | **1.17 (0.92)** |
+
+Walking up and down there: 1.01 (0.75). (20, 15): 1.19 to 1.03 before the last two.
+
+**The common events' switches.** `common_none` says that the last look found none on; a refresh asked for, or taken, has them read again. Whoever writes a switch
+already asks for a refresh, the tests that write RAM too, so nobody has to remember it. The byte comes out of the six `refresh_npc` gave back.
+
+**What is left** pushing against a wall, one tick in six past the frame: the OAM 0.36, the twelve walkers 0.33, the rain 0.07. No one thing is large any more.
+
+**The tint on its way still takes the map to 2.03**, and that is not for the runtime to decide: [`a-tint-on-its-way-halves-the-speed-of-a-map-with-many-colours`](a-tint-on-its-way-halves-the-speed-of-a-map-with-many-colours.md), with a question for taro.
+
+**The test**: `test_automatic_commons.py`, on the test game, the Sexton. Seen red in its four cases on both cores with the refresh left out.
