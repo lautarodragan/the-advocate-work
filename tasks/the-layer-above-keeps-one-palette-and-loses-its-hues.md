@@ -171,3 +171,7 @@ And the layer above comes nearer the game's drawing on eleven of the fourteen si
 [`a-layer-above-that-fills-its-layout-gets-no-rows`](a-layer-above-that-fills-its-layout-gets-no-rows.md). 200 and 313 by night have their ground at 4 bits.
 
 Console captures: `/shared/captures/2026-12-26-the-towns-with-the-ground-s-colours/`.
+
+### 2026-12-26, hornero: Main merged in, and still not in main
+
+The code is on the branches `mulita-rows` with main in them, all suites green in Mulita's run, no golden changed beyond the 42 of before. Hornero looked at the towns' captures of 310, 312 and 314 by day: lamp posts and chimneys get their hue back, nothing is worse. It still waits for taro's answer to go into main.
