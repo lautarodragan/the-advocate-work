@@ -3,8 +3,8 @@ name: "The debug screen reads the wrong letters, and may hang, when the .msu's p
 description: "Its blocks of letters are found in units of 256 bytes added to a piece's unit, which is 512 once the region passes 16 MB: Unterwegs in Düsterburg's screen shows broken letters and then goes black, with the music cut"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-25T23:39:30-03:00
+status: coded
+status-changed: 2026-12-26T01:04:15-03:00
 created: 2026-12-25T23:39:30-03:00
 author: hornero
 assignee: cardon
@@ -56,3 +56,15 @@ The explanation holds for both, and they are two things:
 units carry into the last byte of the seek. A unit doubled by hand in a small file would not have. `lint-debug` and `test-msu-poses` ask for it; no cartridge
 added, and nothing in the repo: the file is in the build alone. Red with the old runtime: the walk on `lint-debug`, which read 59367 letters for a block of 51,
 the state's page on both cores, and the four counts too large on both. The poses and `decompress.s` were right.
+
+### 2026-12-26, Cardón: coded
+
+the-advocate `cardon-debug-past-16` at `75dbcd575`, `main` `d64ca843b` in it; the book `cardon-past16`. Reinstall `advocate`.
+
+* A block with more letters than the converter's longest, `DBG_BLOCK_MAX`, is not read either.
+* **Unterwegs in Düsterburg**, built with it from `7e4b7e2c`: its 532 ranges, page by page, on snes9x and bsnes, each block and each letter in the cache against the `.msu`;
+  and the state's page with the map's name. It links, with 2472 B for loose code.
+* The test game 2958 passed, 8 skipped, 1 expected to fail; `just test` 41; `rust-test` and `lint` green; the ports' boot 669; A Blurred Line 666, 2 skipped.
+* `advocate compare` of the thirteen ports against `main`: all differ, by where the code lands. By the `.dbg`, only six routines change size, all the debug screen's,
+  57 bytes more of loose code; the `.msu` are equal up to the id's tail.
+* No test covers a shift of 2, a region past 32 MB, nor the seek's wait on the console or in Mednafen.
