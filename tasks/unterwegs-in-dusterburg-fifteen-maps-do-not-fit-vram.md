@@ -196,9 +196,12 @@ none—, and no VRAM layout has more than 256 for it: 24 too many, whatever is d
 events matter less than they looked: 317 decorative ones are not painted because they would cost the map its colours, which is a loss of looks and not of room.
 221, with 319, and 216, with 302, pass the same 256 by their numbers above; their reports were not made.
 
-**312, the town, is seven drawings from having a cache of slots at all**: its still events show 135 and the cache names 128. Whether it fits with one was not worked out.
-**298, the ring, shows 338**: the same limit. Both in
+**312, the town, fits as soon as it can have a cache of slots, and is seven names from it**: its still events ask the cache for 135 names and there are 128. They show 68
+drawings; the other 67 are the rest of the twelve poses of thirteen doors and gates a route turns to open. Tried in a scratch copy of the game: with three kinds of gate made one
+(events 201 to 206), it asks for 112 and **it goes in**, with 26 slots for the 22 events there are at once at the most, nobody waiting, and 530 tiles of its ground fused, which
+was not looked at.
+**298, the ring, asks for 338**, all of them drawings it shows: the same limit. Both in
 [`a-map-with-more-than-128-still-drawings-has-no-cache`](a-map-with-more-than-128-still-drawings-has-no-cache.md).
 
 **`baked_events` does nothing in the whole game**, for a common event nobody calls, 0025 "Dankwart rein":
-[`one-common-event-nobody-calls-turns-baked-events-off`](one-common-event-nobody-calls-turns-baked-events-off.md). It is the first to try for 312 to 314, before painting the map twice.
+[`one-common-event-nobody-calls-turns-baked-events-off`](one-common-event-nobody-calls-turns-baked-events-off.md). Tried in the same copy without it: 312 paints ten events more, 298 one, and neither fits by that alone.

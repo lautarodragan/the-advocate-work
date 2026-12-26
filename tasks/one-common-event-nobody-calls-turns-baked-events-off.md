@@ -24,6 +24,7 @@ already —`may_call`, beside it, asks just that for the report—, and a call b
 decides who takes turns in a slot, has the same rule and the same fix.
 
 **What it reaches**: no other port has such a common event in its `data/`, counted the same day over the commands above, so the others' cartridges should
-come out the same. How many still events the ground of each map would take was not measured.
+come out the same. With the common event emptied in a scratch copy, the ground of
+map 312 takes nine still events and 298's one: the trees are drawn past their cells, and stay. The other maps were not measured.
 
 **How to see it**: map 312 out of `excluded` in the port's branch `carpintero-dusterburg`, and `just build`.
