@@ -55,3 +55,13 @@ room for the trees by day and by night only at a cost; and the trees on the hero
 1. Painting may not cost the map colours. Now the ones left out may cost as many pixels as they draw.
 2. All the drawings of a CharSet or none, and the layer above has 256 tiles at the most: 312 with every tree takes 300. Now, if not all go in, the most repeated do.
 3. One on the hero's layer that sticks out of its cell is not painted. Now one left out goes in two, its cell's rows in the ground and the rest in the layer above.
+
+### 2026-12-26, Carpintero: 313 goes in too; 201, 310 and 311 gain; and what the rules did on the other ports
+
+**313 goes in**: the ChipSets its pages swap in, 66 and 81, are copies of the day's and the night's that only let through otherwise, so nothing kept its ground from going at 4 bits.
+
+**Three maps more by the switch**, all in the cartridge already: 201, whose night was drawn over the day's ground, and 310 and 311, which lost trees by day and by night. 231 gains nothing: its night is a tint.
+
+**On the other ports** the rules move The Longing Ribbon's 12 and 77 —the forest, whose 276 painted pieces had stayed sprites that waited for a slot—, and one try left Vampires Dawn's
+239 without its battle animations and its 28 with fewer pieces painted than before. So what was tried before is still tried first, and a map that fits as it is may not be fused for its decorations. The rest of the differences are the
+cache's table alone, shorter by the first task.
