@@ -31,3 +31,13 @@ one goes round the WRAM, which would be the hang.
 **It is not the number of switches**, and no other port has it: none passes 16 MB.
 
 **No test covers a region past 16 MB**, as `test_every_branch_is_assembled.py` lists (`PAST_16_MB`).
+
+## Log
+
+### 2026-12-25, Cardón: reproduced, frame by frame
+
+On the build taro played, in snes9x: START, down twice to the range of 21, and right. The digits break at 301, and after 701 the picture is black, as in the frames.
+With the range of 1 it hangs at 201 already: which page depends on what the wrong place of the file has. The explanation above holds for the letters: at 301 the
+screen takes 49344 for the number of letters of a block of 130, and at 801, where it goes black, 28784 instead of 72. For the hang, see the entry of the fix.
+
+Another one found by reading `block_take`: with no slot of the cache left it asked for a DMA of 0 bytes, which is 64 KB. Fixed too.
