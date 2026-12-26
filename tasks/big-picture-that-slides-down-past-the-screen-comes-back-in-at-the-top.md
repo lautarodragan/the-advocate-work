@@ -40,3 +40,7 @@ and not by how far it goes; but a fed layer is alone, with no small picture over
 ### 2026-12-25, hornero: Promoted by Hornero
 
 Verified, and against what RM2k does.
+
+### 2026-12-26, Carpintero: Unterwegs in Düsterburg's first scene no longer shows it
+
+Its heroes no longer slide past the screen: the scene is one tall picture that ends on it, in the ports' `carpintero-dusterburg-scene`. The fault is still in the engine, and to see it, build `carpintero-dusterburg` at `7e4b7e2c`.

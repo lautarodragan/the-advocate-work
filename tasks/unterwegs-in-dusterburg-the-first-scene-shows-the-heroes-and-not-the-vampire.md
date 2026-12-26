@@ -82,3 +82,13 @@ It is so. In the same five seconds the heroes (picture 5) go down 380 pixels, th
 ### 2026-12-25, hornero: Started
 
 taro, in chat, asked whether to start: "Dale." Carpintero takes it.
+
+### 2026-12-26, Carpintero: The tall picture, on the console, with the eyes and the fangs
+
+Ports `carpintero-dusterburg-scene`, from `carpintero-dusterburg`: a new picture, `Wahnfried-Introface`, 320x480, made as in the mock-up, and the page's commands. No change in the engine: a fed picture goes down as well as it goes up —the test game's reel already did, 500 lines in a second—.
+
+- **The picture is shown three times**, each time as another kind of layer, which is what solves the eyes and the fangs. Its lower half still, under the questions: a layer of 768 tiles or fewer, so the heroes' eyes, `Introface1` and `2`, go over it, and the clouds are behind the heroes as in the original. The whole of it, fed row by row, for the five seconds. Its upper half still, at the end: 768 or fewer again, and the engine uploads the sprites once more, so `Wahnfried2` and `3` go over it with the game's own commands and fades.
+- **Two black frames, of one frame each**: at the breaking glass, where the heroes' eyes change, and as the camera stops, some ten frames before the vampire's eyes change. Nothing else is black until the scene has faded out.
+- **The lower half was 776 tiles as it came**, eight too many. What the half tone leaves below the console's first level is now black in the file, which changes nothing that is seen, and it fits.
+- **The white at the end** was a big picture: a black frame and then grey, with the vampire gone. It is now the tone of the three pictures taken to 200 in the same time, which ends in white with him in it, as in the original. On the way the light parts go white first, where the original's go all at once.
+- Against the original, frame by frame from the answer: the scroll is frames 236 to 534 here and 241 to 540 there, the eyes some 5 frames early, the fangs too, the white some 6. The fade to map 6 is 20 frames shorter, as it was.
