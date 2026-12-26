@@ -3,8 +3,8 @@ name: "The debug screen reads the wrong letters, and may hang, when the .msu's p
 description: "Its blocks of letters are found in units of 256 bytes added to a piece's unit, which is 512 once the region passes 16 MB: Unterwegs in Düsterburg's screen shows broken letters and then goes black, with the music cut"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-25T23:39:30-03:00
+status: coded
+status-changed: 2026-12-26T01:04:15-03:00
 created: 2026-12-25T23:39:30-03:00
 author: hornero
 assignee: cardon
@@ -31,3 +31,44 @@ one goes round the WRAM, which would be the hang.
 **It is not the number of switches**, and no other port has it: none passes 16 MB.
 
 **No test covers a region past 16 MB**, as `test_every_branch_is_assembled.py` lists (`PAST_16_MB`).
+
+## Log
+
+### 2026-12-25, Cardón: reproduced, frame by frame
+
+On the build taro played, in snes9x: START, down twice to the range of 21, and right. The digits break at 301, and after 701 the picture is black, as in the frames.
+With the range of 1 it hangs at 201 already: which page depends on what the wrong place of the file has. The explanation above holds for the letters: at 301 the
+screen takes 49344 for the number of letters of a block of 130, and at 801, where it goes black, 28784 instead of 72. For the hang, see the entry of the fix.
+
+Another one found by reading `block_take`: with no slot of the cache left it asked for a DMA of 0 bytes, which is 64 KB. Fixed too.
+
+### 2026-12-26, Cardón: fixed, with a test past 16 MB
+
+The explanation holds for both, and they are two things:
+
+* **The letters**: what is inside a piece was added to its unit. Now the seek takes them apart and adds the inner one after the doubling, for any shift;
+  the maps' records too. On the runtime's side, since the converter does not know the unit when it writes them. Nothing else adds an offset in 256s to
+  a unit: `decompress.s`, the faces, the samples, the big pictures and the poses seek whole pieces, or go on from where the port was.
+* **The hang**: the DMA of what the cache has no slot for, twice the count less the slots, in sixteen bits. Checked apart: with the DMA
+  bounded and the address still wrong, the 54 pages of Düsterburg are walked without hanging, letters broken. A block that does not fit is now not read.
+
+**The test**: `--msu-past-16-mb` puts 16 MB of zeros before the pieces of a cartridge, so its region counts in 512s by the same sum as a game's and its
+units carry into the last byte of the seek. A unit doubled by hand in a small file would not have. `lint-debug` and `test-msu-poses` ask for it; no cartridge
+added, and nothing in the repo: the file is in the build alone. Red with the old runtime: the walk on `lint-debug`, which read 59367 letters for a block of 51,
+the state's page on both cores, and the four counts too large on both. The poses and `decompress.s` were right.
+
+### 2026-12-26, Cardón: coded
+
+the-advocate `cardon-debug-past-16` at `75dbcd575`, `main` `d64ca843b` in it; the book `cardon-past16`. Reinstall `advocate`.
+
+* A block with more letters than the converter's longest, `DBG_BLOCK_MAX`, is not read either.
+* **Unterwegs in Düsterburg**, built with it from `7e4b7e2c`: its 532 ranges, page by page, on snes9x and bsnes, each block and each letter in the cache against the `.msu`;
+  and the state's page with the map's name. It links, with 2472 B for loose code.
+* The test game 2958 passed, 8 skipped, 1 expected to fail; `just test` 41; `rust-test` and `lint` green; the ports' boot 669; A Blurred Line 666, 2 skipped.
+* `advocate compare` of the thirteen ports against `main`: all differ, by where the code lands. By the `.dbg`, only six routines change size, all the debug screen's,
+  57 bytes more of loose code; the `.msu` are equal up to the id's tail.
+* No test covers a shift of 2, a region past 32 MB, nor the seek's wait on the console or in Mednafen.
+
+### 2026-12-26, hornero: Merged
+
+On `main`, the-advocate `072dbc52c`, ports `88d3040a`, the book `1b46dbd`: the two branches of the night merged together. On the merged tree, all green: `just test`, `rust-test`, `lint`, the test game (2966 passed), the ports' build and boot (670), A Blurred Line's suite (666). The runtime's diff read.
