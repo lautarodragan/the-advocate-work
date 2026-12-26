@@ -62,3 +62,21 @@ In the-advocate, branch `carpintero-credits`. A map with a cache of slots, where
 * **What goes in**: on 17, 58 of 95, and on 37, 47 of 60, with the ones on the hero's layer past their cell in two, as those the RAM leaves out. By where they stand, nobody is left waiting on either: 0 of what was not seen.
 * **37 gets 20 slots where it had 8**: with 170 tiles above, its panorama goes in the layout with 640 tiles for it, which has more sprite tiles too. The panorama loses some tiles, counted in the cost. Until now a map in mode 1 took the first layout its ground fitted, whether what goes above fitted it or not.
 * **Found on the way**: what sticks up of an event painted in two went over the ChipSet's tiles above the hero, which RM2k draws over it. A plank of the house came out over the tree in front of it.
+
+### 2026-12-26, Carpintero: painting them all was not the answer; what goes in, and the other ports
+
+**What the last entry says went in, 58 and 47 pieces, is not what stays.** On the console the pan has text over it from end to end, and a box without its background takes the layer above the hero on its lines while the camera moves. A treetop that is an object stays there; painted, it is cut. So that is counted too, by row, and so is an object drawn in another's palette.
+
+| | not shown before | now | how |
+|---|---:|---:|---|
+| 37 | 39% | 0% | its panorama goes in 640 tiles and not 768, and the cache has 15 slots where it had 7: nothing had to be painted |
+| 17 | 6% | 3% | 24 events painted where it had 8, trunks and the hut's walls; its ground takes 180 of the 192 units its layout has, and what else would go in passes them or merges its colours |
+
+The share is of all the events' pixels, by how far each is from its colour, over every place of the camera. Seen on the console: the hut, the villagers and the bats are there at the end of 17, and the bare trees of 37 whole, with their flames. **What got worse**: a white stone of 17 is brown, in another palette than before.
+
+* **A hand edit of the two maps is not better.** The house into the ChipSet would take the same tiles of the same ground, which is what 17 has none of, and 37 needed none.
+* **The other ports**: eleven of the thirteen come out byte for byte equal. In Vampires Dawn one map changes, 201: ten statues painted, 2% not shown to 1%. Its 57, the execution, is asked and stays as it was: painting would cost as much as it gives.
+* Captures: `/shared/captures/2026-12-26-the-credits-events/`.
+* Left: the ChipSet's treetops on the lines of the text, [`unterwegs-in-dusterburg-the-credits-trees-are-cut-on-the-lines-of-the-text`](unterwegs-in-dusterburg-the-credits-trees-are-cut-on-the-lines-of-the-text.md), taro's to decide.
+
+It merges with Mulita's `mulita-rows` without a conflict, and compiles.
