@@ -37,3 +37,28 @@ event on every tick; this game has 28 or 29, so 56 `switch_of` calls, 0.09 frame
 switch does, or the map.
 
 **Not explained**: the ticks of 1.88, about one in eight, twice the median; and what pushing a wall costs, 0.09 more in the hero and 0.15 in the effects.
+
+## Log
+
+### 2026-12-25, Calandria: taro on the tint, and the 2.0 reproduced
+
+taro, 2026-12-25, in chat, playing on from the same save:
+
+> pude observar que el lag es menor... y luego incrementó notoriamente... durante un tint. hay lag constantemente, igualmente. eliminé a un monstruo que se me acercó, unos cerdos, y el lag luego parece haber bajado.
+>
+> Map 0002 "Krötenwald", event 0006 "EV0006" at (37, 23), page 2, line 1: Tint Screen: (R40,G40,B40,S90), 2.0s
+>
+> sin embargo, hay bastante lag incluso sin el tint. probé apagar el clima y no parece haber cambiado el lag. probé apagar el tint via debug menu y eso sí disminuyó mucho el lag.
+
+**Two things give the steady 2.0, and neither is in a jump that stands still:**
+
+* **A tint on its way.** `event_tint` is 0.585 frames a tick while it moves, and every tick passes the frame: 2.034 frames a
+  tick, 117 ticks of 117. taro's cell is beside one: event 27, at (45, 24), starts the 100,100,100,100 fade when stepped on.
+* **Pushing.** 1.92 frames a tick held against the wall at (44, 24), over 900 ticks. Standing there, 1.51, not 1.29: 200 ticks are too few,
+  the walkers bunch.
+
+**A tint that has arrived costs nothing**: at (38, 24), with `tint_r`..`tint_s` read as 40, 40, 40, 90, the work is the same as at neutral to the
+thousandth, 0.749. So forcing it off helps while it moves. The switches written before a jump did take: the tint had arrived before the measure began.
+
+**The ticks of 1.88 were the profiler's**: it did not watch the `LOOSE_*` segments, so a call into one never popped and the end-of-tick
+pump, which streams the effects in what is left of the frame, counted as work. Fixed, with `on<n>` to turn a switch on once settled.
