@@ -41,3 +41,18 @@ With the range of 1 it hangs at 201 already: which page depends on what the wron
 screen takes 49344 for the number of letters of a block of 130, and at 801, where it goes black, 28784 instead of 72. For the hang, see the entry of the fix.
 
 Another one found by reading `block_take`: with no slot of the cache left it asked for a DMA of 0 bytes, which is 64 KB. Fixed too.
+
+### 2026-12-26, Cardón: fixed, with a test past 16 MB
+
+The explanation holds for both, and they are two things:
+
+* **The letters**: what is inside a piece was added to its unit. Now the seek takes them apart and adds the inner one after the doubling, for any shift;
+  the maps' records too. On the runtime's side, since the converter does not know the unit when it writes them. Nothing else adds an offset in 256s to
+  a unit: `decompress.s`, the faces, the samples, the big pictures and the poses seek whole pieces, or go on from where the port was.
+* **The hang**: the DMA of what the cache has no slot for, twice the count less the slots, in sixteen bits. Checked apart: with the DMA
+  bounded and the address still wrong, the 54 pages of Düsterburg are walked without hanging, letters broken. A block that does not fit is now not read.
+
+**The test**: `--msu-past-16-mb` puts 16 MB of zeros before the pieces of a cartridge, so its region counts in 512s by the same sum as a game's and its
+units carry into the last byte of the seek. A unit doubled by hand in a small file would not have. `lint-debug` and `test-msu-poses` ask for it; no cartridge
+added, and nothing in the repo: the file is in the build alone. Red with the old runtime: the walk on `lint-debug`, which read 59367 letters for a block of 51,
+the state's page on both cores, and the four counts too large on both. The poses and `decompress.s` were right.
