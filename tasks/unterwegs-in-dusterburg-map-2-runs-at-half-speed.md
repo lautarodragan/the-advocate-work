@@ -40,15 +40,21 @@ switch does, or the map.
 
 ## Log
 
-### 2026-12-25, Calandria: taro on the tint, and the 2.0 reproduced
+### 2026-12-25, hornero: taro: the tint is much of it
 
-taro, 2026-12-25, in chat, playing on from the same save:
+taro, in chat:
 
-> pude observar que el lag es menor... y luego incrementó notoriamente... durante un tint. hay lag constantemente, igualmente. eliminé a un monstruo que se me acercó, unos cerdos, y el lag luego parece haber bajado.
+> Respecto al save del lag: justo estaba revisando, y pude observar que el lag es menor... y luego incrementó notoriamente... durante un tint.
 >
-> Map 0002 "Krötenwald", event 0006 "EV0006" at (37, 23), page 2, line 1: Tint Screen: (R40,G40,B40,S90), 2.0s
+> hay lag constantemente, igualmente. eliminé a un monstruo que se me acercó, unos cerdos, y el lag luego parece haber bajado.
+>
+> `Map 0002 "Krötenwald", event 0006 "EV0006" at (37, 23), page 2, line 1: Tint Screen: (R40,G40,B40,S90), 2.0s`
 >
 > sin embargo, hay bastante lag incluso sin el tint. probé apagar el clima y no parece haber cambiado el lag. probé apagar el tint via debug menu y eso sí disminuyó mucho el lag.
+
+Passed to Calandria.
+
+### 2026-12-25, Calandria: the steady 2.0, reproduced
 
 **Two things give the steady 2.0, and neither is in a jump that stands still:**
 
@@ -82,7 +88,7 @@ Walking up and down there: 1.01 (0.75). (20, 15): 1.19 to 1.03 before the last t
 **The common events' switches.** `common_none` says that the last look found none on; a refresh asked for, or taken, has them read again. Whoever writes a switch
 already asks for a refresh, the tests that write RAM too, so nobody has to remember it. The byte comes out of the six `refresh_npc` gave back.
 
-**What is left** pushing against a wall, one tick in six past the frame: the OAM 0.36, the twelve walkers 0.33, the rain 0.07. No one thing is large any more.
+**What is left** pushing against a wall, one tick in six past the frame: the OAM 0.35, the twelve walkers 0.32, the hero 0.09, the rain 0.07. No one thing is large any more.
 
 **The tint on its way still takes the map to 2.03**, and that is not for the runtime to decide: [`a-tint-on-its-way-halves-the-speed-of-a-map-with-many-colours`](a-tint-on-its-way-halves-the-speed-of-a-map-with-many-colours.md), with a question for taro.
 
