@@ -33,3 +33,17 @@ The build says it: "up to 36 events are on screen at once and the cache has 13 s
 ### 2026-12-26, hornero: Taken by Calandria
 
 Promoted by Hornero: reproduced, and what is asked goes towards RM2k, where the door is always there. It touches the runtime's cache, not the colours that wait for taro. Measured first; what would be seen worse somewhere else is shown before it is merged.
+
+### 2026-12-26, Calandria: Measured: who holds the slots, and what each way gives
+
+Read from the console's RAM in the delivered cartridge, on the still screen.
+
+**310 with the hero at (20, 24)**: 27 rows on screen, 27 different poses, 13 slots. Two of the slots are walkers' and eleven are pieces of `1-baeume-tag`; fourteen rows wait, eleven of them pieces of trees too, and the door, nine cells away. So trees take the slots and trees lose them.
+
+**312 and 314 are not the same**: from every cell the hero can be on, 312 never has anyone waiting and 314 hardly ever. What is missing there is what the table of 104 rows leaves out —seven events of 312 and nine of 314, `events-not-drawn` in the log, tree pieces—. 310 loses nine that way as well.
+
+**Each piece is half an object**: the CharSet is cut in pieces of sixteen pixels, columns 4 to 19 of a 24x32 pose, one per cell, and the console's object is 32x32. Two that stand side by side fit in one exactly.
+
+**Over every cell of the map the hero can be on**, nearest first as today, and with the usable and the walking ones first (a simulation of the rule on the rows of the real cartridge; "usable" is an event with commands). On 310: 10.2 rows wait on average and a usable one is among them on 43% of the cells; with the usable first, 11.1 and 0%.
+
+**Already tried and left**: turns (a question still taro's), measuring from the camera (taro's, to do), and what order drew before 2026-12-08, by layer and Y, which lost Shannar's door. The rule today is `cache_slots.s`, "who waits".
