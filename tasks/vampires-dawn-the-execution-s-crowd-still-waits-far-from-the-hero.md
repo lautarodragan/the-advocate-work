@@ -3,11 +3,11 @@ name: "Vampires Dawn: the execution's crowd still waits, far from the hero"
 description: "On map 57 about ten villagers still wait for a sprite slot through the execution; with the camera on the scaffold and not on the hero, the ones by the scaffold can be those that wait"
 type: bug
 game: vampires-dawn
-status: coded
-status-changed: 2026-12-26T18:46:21-03:00
+status: queued
+status-changed: 2026-12-26T19:06:06-03:00
 created: 2026-12-08T06:34:36-03:00
 author: Calandria
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 links:
   relates: [a-crowd-too-big-for-the-sprite-cache-takes-turns]
@@ -66,6 +66,19 @@ it is the same point as the hero whenever the camera follows him.
 ### 2026-12-14, Hornero: To todo
 
 To todo, on its own: measure from the camera's centre.
+
+### 2026-12-26, hornero: a question for taro
+
+Measuring from the camera, as you chose on 2026-12-14, is written and works, on the branch `calandria-camera` and not in `main`. In the execution it gains and it loses: the fire of the pit and who lies by it are there twice as long, and **the top of the guillotine, five cells from the middle of the screen, is missing for some seconds** where it was always there.
+
+![Before and after, by pairs; the guillotine at 0:40 and 0:58](images/vampires-dawn-the-execution-s-crowd-still-waits-far-from-the-hero/stills.png)
+
+In Unterwegs' credits it is a small gain: fewer things come back after going, 2 for 6. Videos in `/shared/captures/2026-12-26-who-waits-from-the-camera/`.
+
+1. **Merge it as it is**: the picture is followed everywhere, and the guillotine loses its top for those seconds.
+2. **Wait for what makes room**: leave `main` as it is until more of the still pieces are painted or joined, and look at the execution again with both.
+
+I recommend the second: the guillotine is what that scene is about, and what the credits lack most is room.
 
 ## Log
 
