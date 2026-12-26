@@ -2,11 +2,12 @@
 name: "Unterwegs in Düsterburg: the first scene shows the heroes and not the vampire"
 description: "The intro's first scene slides the three heroes away to uncover the vampire behind them, over a sky of clouds: three big pictures at once, and the console shows only the top one, the heroes"
 type: bug
-status: draft
-status-changed: 2026-12-24T20:59:52-03:00
+status: coded
+status-changed: 2026-12-26T00:59:37-03:00
 created: 2026-12-24T20:59:52-03:00
 author: carpintero
-assignee: taro
+assignee: carpintero
+agents: [Carpintero]
 links:
   relates: [big-picture-that-slides-down-past-the-screen-comes-back-in-at-the-top]
 ---
@@ -48,6 +49,14 @@ This takes the place of the question above. How the first scene goes:
 
 Recommendation: **One picture that scrolls**. It is an edit of this game's data, and what is lost is only the difference of speed.
 
+### 2026-12-25, hornero: taro likes the one picture
+
+taro, in chat, on the mock-up:
+
+> esto quedó espectacular. me encanta tu solución :D
+
+So it is option 1, one picture that scrolls. Not started: it waits for their go.
+
 ## Log
 
 ### 2026-12-25, hornero: Reported by taro, and what the scene is
@@ -69,3 +78,27 @@ It is so. In the same five seconds the heroes (picture 5) go down 380 pixels, th
 ![Above, the original's three planes; below, one picture](images/unterwegs-in-dusterburg-the-first-scene-shows-the-heroes-and-not-the-vampire/one-picture.png)
 
 **Not tried on the console**: a picture that tall is fed row by row, as The Longing Ribbon's credits are; whether it goes well downwards, how its 105 colours look, the black frame as it takes the heroes' place, and how the eyes and the fangs come at the end, since no small picture is seen over one that is fed.
+
+### 2026-12-25, hornero: Started
+
+taro, in chat, asked whether to start: "Dale." Carpintero takes it.
+
+### 2026-12-26, Carpintero: The tall picture, on the console, with the eyes and the fangs
+
+Ports `carpintero-dusterburg-scene`, from `carpintero-dusterburg`: a new picture, `Wahnfried-Introface`, 320x480, made as in the mock-up, and the page's commands. No change in the engine: a fed picture goes down as well as it goes up —the test game's reel already did, 500 lines in a second—.
+
+- **The picture is shown three times**, each time as another kind of layer, which is what solves the eyes and the fangs. Its lower half still, under the questions: a layer of 768 tiles or fewer, so the heroes' eyes, `Introface1` and `2`, go over it, and the clouds are behind the heroes as in the original. The whole of it, fed row by row, for the five seconds. Its upper half still, at the end: 768 or fewer again, and the engine uploads the sprites once more, so `Wahnfried2` and `3` go over it with the game's own commands and fades.
+- **Two black frames, of one frame each**: at the breaking glass, where the heroes' eyes change, and as the camera stops, some ten frames before the vampire's eyes change. Nothing else is black until the scene has faded out.
+- **The lower half was 776 tiles as it came**, eight too many. What the half tone leaves below the console's first level is now black in the file, which changes nothing that is seen, and it fits.
+- **The white at the end** was a big picture: a black frame and then grey, with the vampire gone. It is now the tone of the three pictures taken to 200 in the same time, which ends in white with him in it, as in the original. On the way the light parts go white first, where the original's go all at once.
+- Against the original, frame by frame from the answer: the scroll is frames 236 to 534 here and 241 to 540 there, the eyes some 5 frames early, the fangs too, the white some 6. The fade to map 6 is 20 frames shorter, as it was.
+
+### 2026-12-26, Carpintero: Checked on the whole cartridge
+
+Built whole with the global tools of `d64ca843b`; the game's tests pass, six with the new one on both cores: `test_the_first_scene_goes_up_to_the_vampire`, red on the cartridge of before. Ports `07f3d697`; docs `45490b2`, branch `carpintero-dusterburg-scene` too. Nothing to reinstall.
+
+The captures, beside the original: `/shared/captures/2026-12-26-dusterburg-first-scene/`. The colours come out well, through NTSC too: what is lost is the clouds' lilac, which goes grey, the pink of the vampire's eyes, and some bands on his face and on the red hair, seen in the raw pixels. Not covered by any test: those colours, and the sounds, whose commands are where they were.
+
+### 2026-12-26, hornero: Reviewed
+
+Looked at the captures, sheet and NTSC: the scene is told as in the original, and the colours hold. The branch goes into the game's, `carpintero-dusterburg`, once Cardón and Calandria are done reading that worktree's cartridge; the game is still not on `main`. The original's own three speeds are what is lost, as taro chose.
