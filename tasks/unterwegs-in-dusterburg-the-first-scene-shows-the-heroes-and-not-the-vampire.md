@@ -2,11 +2,12 @@
 name: "Unterwegs in Düsterburg: the first scene shows the heroes and not the vampire"
 description: "The intro's first scene slides the three heroes away to uncover the vampire behind them, over a sky of clouds: three big pictures at once, and the console shows only the top one, the heroes"
 type: bug
-status: todo
-status-changed: 2026-12-25T23:41:10-03:00
+status: doing
+status-changed: 2026-12-25T23:52:47-03:00
 created: 2026-12-24T20:59:52-03:00
 author: carpintero
-assignee: hornero
+assignee: carpintero
+agents: [Carpintero]
 links:
   relates: [big-picture-that-slides-down-past-the-screen-comes-back-in-at-the-top]
 ---
@@ -77,3 +78,7 @@ It is so. In the same five seconds the heroes (picture 5) go down 380 pixels, th
 ![Above, the original's three planes; below, one picture](images/unterwegs-in-dusterburg-the-first-scene-shows-the-heroes-and-not-the-vampire/one-picture.png)
 
 **Not tried on the console**: a picture that tall is fed row by row, as The Longing Ribbon's credits are; whether it goes well downwards, how its 105 colours look, the black frame as it takes the heroes' place, and how the eyes and the fangs come at the end, since no small picture is seen over one that is fed.
+
+### 2026-12-25, hornero: Started
+
+taro, in chat, asked whether to start: "Dale." Carpintero takes it.
