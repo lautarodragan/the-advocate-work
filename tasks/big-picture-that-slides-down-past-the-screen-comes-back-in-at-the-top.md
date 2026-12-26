@@ -3,8 +3,8 @@ name: "A big picture that slides down past the screen comes back in at the top"
 description: "A big picture as tall as the screen, moved up or down by more than its layer leaves free, wraps: its layer's tilemap is 256 lines and nothing hides what comes round"
 type: bug
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-26T07:26:53-03:00
+status: done
+status-changed: 2026-12-26T09:02:58-03:00
 created: 2026-12-24T20:59:52-03:00
 author: carpintero
 assignee: calandria
@@ -82,3 +82,7 @@ where it had 1776. No Rust touched. To install when merging: nothing but what `m
 
 What no test covers: a move faster than 32 lines a frame that is **still on the screen**, half out of its layer —the jump of `big-picture-away` lands on its place—; and one
 with pieces over it scrolled past its end, whose pieces would come back without them: nothing scrolls those.
+
+### 2026-12-26, hornero: Merged
+
+On `main` since the-advocate `0716f6f2d`, every suite green on the merged tree. Nothing to play for it: the scene that showed it is drawn another way in the delivered build, and the test game has its three cases.
