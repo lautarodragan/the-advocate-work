@@ -1,0 +1,39 @@
+---
+name: "Unterwegs in Düsterburg: map 2 runs at half speed"
+description: "At (44, 24) taro sees one lag frame for every two; a tick's work there is right at one frame, and nine hundredths of it is the 28 automatic common events' switches read twice every tick"
+type: bug
+game: unterwegs-in-dusterburg
+status: doing
+status-changed: 2026-12-25T23:16:33-03:00
+created: 2026-12-25T23:16:33-03:00
+author: hornero
+assignee: calandria
+agents: [Calandria]
+---
+
+taro, 2026-12-25, playing the build delivered that day (`7efd9a08a` / `2840877f`), in chat:
+
+> pequeño reporte: acá tengo 100% de lag (según mesen, 2 frames de juego = 1 frame de lag, consistentemente)
+
+![The debug screen: map 2, hero at (44, 24)](images/unterwegs-in-dusterburg-map-2-runs-at-half-speed/debug.png)
+
+**Measured by Hornero**, with the ports' `just profile` on `carpintero-dusterburg` (`7e4b7e2c`), jumping there from a new game:
+
+| state | frames per tick | work, median | p90 | ticks past a frame |
+|---|---|---|---|---|
+| standing at (44, 24) | 1.29 | 0.94 | 1.11 | 55 of 199 |
+| pushing up from there | 1.70 | 1.04 | 1.89 | 137 of 199 |
+| standing, switch 3460 on, as the intro leaves it | 1.33 | 0.95 | 1.12 | 37 of 119 |
+| standing at (20, 15) | 1.18 | 0.87 | 1.08 | 21 of 119 |
+
+**The work is right at one frame**, and a tick past it costs two. taro's 2.0 is not reproduced: something of a real game —the
+tint, the party, a switch— adds what is missing. The rain is not it: without it, the same.
+
+**Where a tick goes**, standing, in frames: `move_events` 0.36 (12 walkers), `build_oam_of_tick` 0.33 (23 rows), the automatic common
+events 0.09, the effects streamed from the `.msu` 0.06, the hero 0.05, the rain 0.07 in all.
+
+**The clear one**: `common_start` and `common_waiting`, in `runtime/common_events.s`, each read the switch of every automatic common
+event on every tick; this game has 28 or 29, so 56 `switch_of` calls, 0.09 frames, on every map of the game. Their answer only changes when a
+switch does, or the map.
+
+**Not explained**: the ticks of 1.88, about one in eight, twice the median; and what pushing a wall costs, 0.09 more in the hero and 0.15 in the effects.
