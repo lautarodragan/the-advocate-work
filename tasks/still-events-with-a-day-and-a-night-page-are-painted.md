@@ -2,8 +2,8 @@
 name: "Still events with a page for the day and one for the night are painted into the map"
 description: "decorative_events paints an event of one page without conditions; the towns of Unterwegs in Düsterburg have hundreds of trees with a second page under the night's switch, all sprites, and four of its maps do not fit the VRAM for it"
 type: feature
-status: doing
-status-changed: 2026-12-26T03:54:58-03:00
+status: coded
+status-changed: 2026-12-26T11:12:36-03:00
 created: 2026-12-25T18:32:44-03:00
 author: hornero
 assignee: carpintero
@@ -65,3 +65,16 @@ room for the trees by day and by night only at a cost; and the trees on the hero
 **On the other ports** the rules move The Longing Ribbon's 12 and 77 —the forest, whose 276 painted pieces had stayed sprites that waited for a slot—, and one try left Vampires Dawn's
 239 without its battle animations and its 28 with fewer pieces painted than before. So what was tried before is still tried first, and a map that fits as it is may not be fused for its decorations. The rest of the differences are the
 cache's table alone, shorter by the first task.
+
+### 2026-12-26, Carpintero: the whole game, and what it costs
+
+The whole of Unterwegs in Düsterburg builds and links with the seven towns on both sides: 200, 201, 310, 311, 312, 313 and 314. Captures from it, beside the original's: `/shared/captures/2026-12-26-dusterburg-day-and-night/`.
+
+* **ROM**: 0 free data banks and 0 halves, as before it; what the ten maps more take pushed other pieces to the `.msu`, which goes from 46.0 to 47.5 MB.
+* **A table nearly full**: the pitches of the `.msu`'s sound effects have a bank, 32,768 entries, and the first whole build passed it with 33,558. The two sides of a map now ask the music for the same, one package, and it is 32,586. Room for one map more, or two.
+* **Time**: converting it all again takes some three hours of CPU, and 200 alone about an hour on a busy machine.
+
+**What is left**: most of 200's trees, [`klipping-still-misses-most-of-its-trees`](klipping-still-misses-most-of-its-trees.md); half a tree on 310, 312's pines, some trees of 313 by day and some lit windows. 221 stays out,
+[`unterwegs-in-dusterburg-map-221-has-63-tiles-too-many-above-the-hero`](unterwegs-in-dusterburg-map-221-has-63-tiles-too-many-above-the-hero.md).
+
+To install when merging: `advocate`. The game's `[[maps.by_switch]]` needs it.
