@@ -3,10 +3,12 @@ name: "On Düsterburg's towns a door far from the hero waits for a slot behind a
 description: "Map 310 has up to 36 events on screen and 13 slots, and the furthest from the hero go without: a house's door is not there until the hero comes near, and trees made of several events are cut"
 type: bug
 game: unterwegs-in-dusterburg
-status: draft
-status-changed: 2026-12-26T13:03:06-03:00
+status: doing
+status-changed: 2026-12-26T13:03:40-03:00
 created: 2026-12-26T13:03:06-03:00
 author: hornero
+assignee: calandria
+agents: [Calandria]
 ---
 
 Seen by Hornero on 2026-12-26 in the delivered cartridge (the-advocate `5f5ec9c22`, ports `6cdaca1c`), map 310 by day, snes9x, still after 160 ticks:
@@ -25,3 +27,9 @@ The build says it: "up to 36 events are on screen at once and the cache has 13 s
 
 **To look at**: whether the pieces of one drawing can go in and out together, and whether what the hero can use, a door, can go before what only decorates. More trees painted into the background would also free slots:
 [`klipping-still-misses-most-of-its-trees`](klipping-still-misses-most-of-its-trees.md) is that for map 200.
+
+## Log
+
+### 2026-12-26, hornero: Taken by Calandria
+
+Promoted by Hornero: reproduced, and what is asked goes towards RM2k, where the door is always there. It touches the runtime's cache, not the colours that wait for taro. Measured first; what would be seen worse somewhere else is shown before it is merged.
