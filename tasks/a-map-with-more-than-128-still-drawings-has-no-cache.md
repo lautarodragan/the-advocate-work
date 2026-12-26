@@ -2,11 +2,11 @@
 name: "A map whose still events ask for more than 128 drawings has no slot cache"
 description: "The cache names a still drawing in seven bits, and names all twelve poses of a character a route turns: 312 of Unterwegs in Düsterburg asks for 135, shows 68, and is left out for its sprites, though it fits with a cache"
 type: feature
-status: coded
-status-changed: 2026-12-26T11:12:36-03:00
+status: testing
+status-changed: 2026-12-26T11:56:02-03:00
 created: 2026-12-25T21:34:44-03:00
 author: mulita
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -50,3 +50,7 @@ characters turned in one column take the twelve places one took. The runtime doe
 Measured with a cartridge of maps 41 and 312, its data as it is: 312 asks for fewer than 128 names and goes in, its ground fused by 530 tiles, a cache of 26 slots for the 25 there can be at once. Beside the original it is the town without
 its trees: 342 of its 447 events are left out for the RAM, and none of its trees is painted, for they have a page for the night. That is
 [`still-events-with-a-day-and-a-night-page-are-painted`](still-events-with-a-day-and-a-night-page-are-painted.md).
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 5f5ec9c22, the ports 6cdaca1c.

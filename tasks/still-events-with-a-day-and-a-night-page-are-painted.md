@@ -2,11 +2,11 @@
 name: "Still events with a page for the day and one for the night are painted into the map"
 description: "decorative_events paints an event of one page without conditions; the towns of Unterwegs in Düsterburg have hundreds of trees with a second page under the night's switch, all sprites, and four of its maps do not fit the VRAM for it"
 type: feature
-status: coded
-status-changed: 2026-12-26T11:12:36-03:00
+status: testing
+status-changed: 2026-12-26T11:56:02-03:00
 created: 2026-12-25T18:32:44-03:00
 author: hornero
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -78,3 +78,7 @@ The whole of Unterwegs in Düsterburg builds and links with the seven towns on b
 [`unterwegs-in-dusterburg-map-221-has-63-tiles-too-many-above-the-hero`](unterwegs-in-dusterburg-map-221-has-63-tiles-too-many-above-the-hero.md).
 
 To install when merging: `advocate`. The game's `[[maps.by_switch]]` needs it.
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 5f5ec9c22, the ports 6cdaca1c.
