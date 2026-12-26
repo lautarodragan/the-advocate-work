@@ -52,3 +52,13 @@ The other half, that who waits is measured from the hero while the camera is els
   merges colours without any decoration, 19,557 pixels of 268,800, and 28,000 or so with them; in a picture the two grounds cannot be told apart.
 * **On 37 it is the layout**: with all of them the ground takes 132 tiles and the layer above 179, and the layout with more than 128 above has 640 tiles of panorama, where its sky takes 768.
 * **The house**, events 160 to 180: on the hero's layer and drawn past their cell, which alone keeps them out. One with commands, 176, the door, stays an object whatever is done. The 13 empty events under it close its cells.
+
+### 2026-12-26, Carpintero: the rule: what waits is counted, and by how it looks
+
+In the-advocate, branch `carpintero-credits`. A map with a cache of slots, where some event that is only a drawing stands on a screen where one waits, is converted a second time knowing who waits (`waits.rs` in Wally).
+
+* **What an event that waits is worth**: its pixels, by the share of the places of the camera with it on screen where it has no slot, given by the console's rule from the middle of the screen. For the whole map and not one by one: a slot freed goes to somebody else.
+* **In pixels it was not enough**: on 37 what waits is 3,950 pixels on average and painting merges some 9,000 of the ground. But a merged pixel is a shade off and a missing one is a trunk that is not there. So both are counted by how far each pixel is from its own colour, with the distance Adeleine merges with, and there is no number to choose.
+* **What goes in**: on 17, 58 of 95, and on 37, 47 of 60, with the ones on the hero's layer past their cell in two, as those the RAM leaves out. By where they stand, nobody is left waiting on either: 0 of what was not seen.
+* **37 gets 20 slots where it had 8**: with 170 tiles above, its panorama goes in the layout with 640 tiles for it, which has more sprite tiles too. The panorama loses some tiles, counted in the cost. Until now a map in mode 1 took the first layout its ground fitted, whether what goes above fitted it or not.
+* **Found on the way**: what sticks up of an event painted in two went over the ChipSet's tiles above the hero, which RM2k draws over it. A plank of the house came out over the tree in front of it.
