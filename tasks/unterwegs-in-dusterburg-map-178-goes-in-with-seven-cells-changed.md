@@ -26,3 +26,14 @@ Map 178 can go in if seven cells of its layer above change, an edit of the port'
 3. **Left out**: its door goes on showing the box.
 
 Recommendation: **In, with other tiles there**.
+
+### 2026-12-26, hornero: a question for taro
+
+taro, in chat: "Contame un poco más." Looking for how to answer, a way that takes nothing off the picture. It takes the place of the question above.
+
+The seven upper tiles of the tower's roof, 10127, 10132 to 10134 and 10138 to 10140, are each in one cell of the whole map, and so is 10014, a battlement at (10, 21); ChipSet 42 is this map's alone. If in the port's `data/db/chipsets.json` those eight are drawn below the hero and not above, the layer above loses 26 tiles by the report's count, which is what it has too many, and they are drawn just the same, in the ground. The hero does not get there: walking from the map's two entrances by its tiles' passage, without counting events, none of those cells is reached. The shield stays as it is. **Worked out, not built.**
+
+1. **In, with those eight tiles below the hero**: the tower whole. If building it does not bear the count out, the captures come before anything else is changed.
+2. **Left out**: its door goes on showing the box.
+
+Recommendation: **In, with those eight tiles below the hero**.
