@@ -3,11 +3,11 @@ name: "On Düsterburg's towns a door far from the hero waits for a slot behind a
 description: "Map 310 has up to 36 events on screen and 13 slots, and the furthest from the hero go without: a house's door is not there until the hero comes near, and trees made of several events are cut"
 type: bug
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-26T15:25:43-03:00
+status: testing
+status-changed: 2026-12-26T16:00:53-03:00
 created: 2026-12-26T13:03:06-03:00
 author: hornero
-assignee: calandria
+assignee: taro
 agents: [Calandria]
 ---
 
@@ -69,3 +69,7 @@ Written, in the-advocate's branch `calandria-door`: `89197c139` the change, `dab
 **What no test covers**: two pieces of different palettes on the console, only in Wally's own tests; and the rows given back to the events the table left out, seen in the captures and not in a test of the test game.
 
 Captures: `/shared/captures/2026-12-26-still-events-in-one-object/`. To install when merging: `advocate`.
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 46df7dd73, the ports 6cdaca1c.
