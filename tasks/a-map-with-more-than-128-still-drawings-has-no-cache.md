@@ -38,3 +38,15 @@ key; for 298, a second byte for the names past 128, which costs RAM and cycles i
 ### 2026-12-25, hornero: Promoted by Hornero
 
 Promoted by Hornero for its first half: only the poses a turn can show get a name, which may let map 312 in. The second byte, for the ring, only if the ring still needs it once its turn comes.
+
+### 2026-12-26, Carpintero: a turned character asks for the poses a turn can show
+
+the-advocate `carpintero-day-night`. A turn moves the row's key by as much as the pose, so a turned character's poses have to be as far apart in the cache's list as they are in the character, but what is between
+them need not be its own: `cache::keys` places each one's facings at their distance, first the ones with more, and fills the places between with other characters' and with the drawings nobody turns. Three
+characters turned in one column take the twelve places one took. The runtime does not change. The report of a map left out counts the same way.
+
+### 2026-12-26, Carpintero: 312 goes in
+
+Measured with a cartridge of maps 41 and 312, its data as it is: 312 asks for fewer than 128 names and goes in, its ground fused by 530 tiles, a cache of 26 slots for the 25 there can be at once. Beside the original it is the town without
+its trees: 342 of its 447 events are left out for the RAM, and none of its trees is painted, for they have a page for the night. That is
+[`still-events-with-a-day-and-a-night-page-are-painted`](still-events-with-a-day-and-a-night-page-are-painted.md).
