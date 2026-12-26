@@ -107,3 +107,9 @@ With the branch's tools: `just lint`, `just test`, `just rust-test`, the whole t
 No test looks at 200 itself with a golden, nor walks it to the end; it was seen in snes9x, at five cells.
 
 **To install when merging**: `just install advocate`. The game's branches, `carpintero-dusterburg` in the ports and the book, are not for main; 200 is in there and 216 in `excluded`.
+
+### 2026-12-25, hornero: Merged
+
+On the-advocate `959985b11` and the book `35e4c47`. On the merged tree, all green: `just test`, `rust-test`, `lint`, the test game (2946 passed), the thirteen ports' build and boot (669), and A Blurred Line's suite (666). Looked at the captures and the attic's goldens: the ground is a little worse, as taro accepted; what stands out on map 200 is the people in others' colours and the trees cut or missing.
+
+The build of Unterwegs in Düsterburg in taro's hands is from before this: map 200 is not in it.

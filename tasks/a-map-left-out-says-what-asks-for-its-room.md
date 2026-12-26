@@ -2,11 +2,12 @@
 name: "A map left out says what asks for its room, and what can be done"
 description: "Today the build gives a map's tile totals and no more. It should name the events and sheets that take the room, the pages that kept an event from being painted, and the ways out, so that a person or an AI with only the build's output can fix it"
 type: feature
-status: queued
-status-changed: 2026-12-25T18:32:44-03:00
+status: doing
+status-changed: 2026-12-25T21:00:08-03:00
 created: 2026-12-25T18:32:44-03:00
 author: hornero
-assignee: hornero
+assignee: mulita
+agents: [Mulita]
 ---
 
 taro, 2026-12-25, in chat, on Unterwegs in Düsterburg's maps that do not fit the VRAM:
