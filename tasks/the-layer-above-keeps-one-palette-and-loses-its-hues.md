@@ -133,3 +133,13 @@ and Unterwegs, and it never failed.
 Of the 14 maps of Unterwegs the log compares, 4 bits was nearer on four, 7, 88, 123 and 159, and now on three: map 7 by 18.35 against 33.10, 159 by 7.56 against 13.59, and 88 by a hair, 14.35 against 14.78.
 
 Captures: `/shared/captures/2026-12-26-the-layer-above-with-the-ground-s-colours/`.
+
+### 2026-12-26, Mulita: what it costs, and what no test sees
+
+**A cold build takes the same**: with `NO_CACHE=1`, in seconds of CPU before and after, 188.3 and 187.9 on El Dorado, 640.1 and 622.5 on Zounds. The search is once a map, at its end, 86 ms on average and
+433 the longest over 69 maps. The first build after merging is a cold one for every game: Adeleine's code changes, and with it the key of whatever asks her, the big pictures too.
+
+**A Blurred Line's suite** is green with nine goldens changed, of four places, and its patches rewritten for 22 maps. **The test game** changed seven, the same on both cores.
+
+**What no test sees**: the ground's animated tiles after moving, on the console, with a layer above in its rows —the unit test reads them back out of the tiles—; a `ChangeMapTileset` on a map moved; a tint
+or a flash over cells drawn with the ground's rows, though the same routine reaches both; and the map asked both ways for its text, which no game takes.
