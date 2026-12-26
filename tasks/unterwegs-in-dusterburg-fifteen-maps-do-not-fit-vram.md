@@ -7,7 +7,7 @@ status: todo
 status-changed: 2026-12-25T04:04:52-03:00
 created: 2026-12-15T16:50:38-03:00
 author: chaja
-agents: [Chajá, Carpintero]
+agents: [Chajá, Carpintero, Mulita]
 assignee: carpintero
 links:
   found-in: [unterwegs-in-dusterburg-what-it-takes-to-port]
@@ -185,3 +185,20 @@ So: what the engine or the tools need, generic; what only this map knows, such a
 `.toml` or in `data/`. After the poses the order is: 200 and 216,
 [`a-map-left-out-says-what-asks-for-its-room`](a-map-left-out-says-what-asks-for-its-room.md), which should also say why the forest of 178 does not fit,
 [`still-events-with-a-day-and-a-night-page-are-painted`](still-events-with-a-day-and-a-night-page-are-painted.md), the clouds of 175, 205, 217 and 220, and the ring.
+
+### 2026-12-25, Mulita: why 178, 312 and 298 do not fit, from their reports
+
+Read in the report each now has in `degradations.json`
+([`a-map-left-out-says-what-asks-for-its-room`](a-map-left-out-says-what-asks-for-its-room.md)), converted again with the-advocate's `mulita-left-out` and the port's `7e4b7e2c`.
+
+**178, the forest, does not fit for what is above the hero, not for its sprites.** Its layer above takes 280 tiles, all of them the map's own —painting its events adds
+none—, and no VRAM layout has more than 256 for it: 24 too many, whatever is done with the rest. With its ground at 4 bits and a cache, the sprites do go in. Its 332 still
+events matter less than they looked: 317 decorative ones are not painted because they would cost the map its colours, which is a loss of looks and not of room.
+221, with 319, and 216, with 302, pass the same 256 by their numbers above; their reports were not made.
+
+**312, the town, is seven drawings from having a cache of slots at all**: its still events show 135 and the cache names 128. Whether it fits with one was not worked out.
+**298, the ring, shows 338**: the same limit. Both in
+[`a-map-with-more-than-128-still-drawings-has-no-cache`](a-map-with-more-than-128-still-drawings-has-no-cache.md).
+
+**`baked_events` does nothing in the whole game**, for a common event nobody calls, 0025 "Dankwart rein":
+[`one-common-event-nobody-calls-turns-baked-events-off`](one-common-event-nobody-calls-turns-baked-events-off.md). It is the first to try for 312 to 314, before painting the map twice.
