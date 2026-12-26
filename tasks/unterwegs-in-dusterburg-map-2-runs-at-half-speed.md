@@ -37,3 +37,19 @@ event on every tick; this game has 28 or 29, so 56 `switch_of` calls, 0.09 frame
 switch does, or the map.
 
 **Not explained**: the ticks of 1.88, about one in eight, twice the median; and what pushing a wall costs, 0.09 more in the hero and 0.15 in the effects.
+
+## Log
+
+### 2026-12-25, hornero: taro: the tint is much of it
+
+taro, in chat:
+
+> Respecto al save del lag: justo estaba revisando, y pude observar que el lag es menor... y luego incrementó notoriamente... durante un tint.
+>
+> hay lag constantemente, igualmente. eliminé a un monstruo que se me acercó, unos cerdos, y el lag luego parece haber bajado.
+>
+> `Map 0002 "Krötenwald", event 0006 "EV0006" at (37, 23), page 2, line 1: Tint Screen: (R40,G40,B40,S90), 2.0s`
+>
+> sin embargo, hay bastante lag incluso sin el tint. probé apagar el clima y no parece haber cambiado el lag. probé apagar el tint via debug menu y eso sí disminuyó mucho el lag.
+
+Passed to Calandria.
