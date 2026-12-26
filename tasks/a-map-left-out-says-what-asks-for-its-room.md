@@ -385,3 +385,26 @@ calls", against the way out's "common events nobody calls"; `baked_events` "can 
 **What was in the way**: entries of `strategies_tried` nearly the same, the picture and panorama strategies on a map with neither, hundreds of ids on 178.
 
 A second round goes over this, in Mulita's hands when a place frees up.
+
+### 2026-12-26, Mulita: a second round, over what the reader missed
+
+The list of the entry above, by what it gives. Branch `mulita-left-out-2` in the-advocate and in the docs.
+
+**What lets one act.** Each way out has its **edits**, worked out from what the conversion counted, the ones that give the most first:
+
+* the layer above: which tiles of the ChipSet, in which cells, and the 8x8 tiles each saves once the ones before it are gone, up to what the nearest layout asks for
+  (`above.rs`). A tile that two of them share goes with the last; a cell with an event painted there is not one of them, for its tiles are not the map's;
+* the cache's names: whom to stop turning, and what page turns them, or whom to take out, up to the names there are (`cache_names.rs`); and `cache_names_asked_by`, what each
+  character asks for;
+* the events that are only a drawing: their ids, the edit, how many drawings go, and what they stop changing with;
+* the keys of `[graphics]` that make room and are on, in `stats`, and in the way out that needs one.
+
+**What contradicted itself.** Every count is the nearest conversion's, and where there are two for one thing the text says why. The events add up: as sprites, drawn into the map
+—with how many of those the RAM had left out—, that draw nothing, and left out. A cache is "did not qualify for" in both places, taro's words for the list. The loss of
+`losses` says what the report says. Common event 25 goes with the other task's fix.
+
+**What was in the way.** A strategy with the numbers of another says only whose they are; pictures and panoramas go in one line on a map with neither; ids are written by
+their ends, `3, 12-17`; `events` names only the ones that ask for sprites; and the log says five edits of each way out, and the file all.
+
+**Left out on purpose**: which page shows each drawing, 350 lines on map 298 that `data/` answers with the ids at hand; and what a player loses, but for what the edit
+takes away for sure.
