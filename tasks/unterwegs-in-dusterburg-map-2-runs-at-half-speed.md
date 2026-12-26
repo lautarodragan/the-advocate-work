@@ -69,9 +69,9 @@ thousandth, 0.749. So forcing it off helps while it moves. The switches written 
 **The ticks of 1.88 were the profiler's**: it did not watch the `LOOSE_*` segments, so a call into one never popped and the end-of-tick
 pump, which streams the effects in what is left of the frame, counted as work. Fixed, with `on<n>` to turn a switch on once settled.
 
-### 2026-12-26, Calandria: seven cuts in the runtime
+### 2026-12-26, Calandria: the cuts in the runtime
 
-the-advocate, branch `calandria-half-speed`, one commit each; `just profile` on the whole game, 600 or 900 ticks from the jump, frames per tick and, in brackets, the mean work of a tick:
+the-advocate, branch `calandria-half-speed`, in commits apart; `just profile` on the whole game, 600 or 900 ticks from the jump, frames per tick and, in brackets, the mean work of a tick:
 
 | | standing (44, 24) | pushing up from there |
 |---|---|---|
@@ -81,14 +81,33 @@ the-advocate, branch `calandria-half-speed`, one commit each; `just profile` on 
 | the OAM's walk asks the X first | 1.05 (0.84) | 1.42 (0.98) |
 | a walker on its cell is not sorted; tiles across an edge | 1.04 (0.83) | 1.32 (0.95) |
 | a moving row refreshed without copying its slot | 1.03 (0.80) | 1.23 (0.93) |
-| who imposes, four rows a turn | **1.02 (0.80)** | **1.17 (0.92)** |
+| who imposes, four rows a turn | 1.02 (0.80) | 1.17 (0.92) |
+| a character that keeps its slot of the sprite cache is told so at once; the objects hidden without a loop | **1.02 (0.76)** | **1.08 (0.86)** |
 
-Walking up and down there: 1.01 (0.75). (20, 15): 1.19 to 1.03 before the last two.
+Walking up and down there, 1.02 (0.75). Of 300 ticks, 5 pass the frame standing, 5 walking and 21 pushing.
+
+**The game's twenty maps with the most walkers**, one place each: fourteen lost ticks. The ones that lost the most, in frames a tick, 150 ticks before and 300 after:
+
+| map | before | after | |
+|---|---|---|---|
+| 337 | 1.64 | 1.28 | a picture's wave, 0.58 of the frame: [a draft](a-big-picture-s-wave-costs-more-than-half-the-frame.md) |
+| 207 | 1.23 | 1.03 | |
+| 348 | 2.02 | 2.00 | fifty characters on one screen: [a draft](fifty-characters-on-one-screen-go-at-half-speed.md) |
+| 122 | 1.21 | 1.02 | |
+| 108 | 1.17 | 1.01 | |
+| 141 | 1.62 | 1.20 | the rain at half strength, 0.2 of the frame |
+| 321 | 1.30 | 1.07 | |
+| 124 | 2.00 | 1.12 | |
+| 123 | 1.64 | 1.02 | |
+| 109 | 1.09 | 1.01 | |
 
 **The common events' switches.** `common_none` says that the last look found none on; a refresh asked for, or taken, has them read again. Whoever writes a switch
 already asks for a refresh, the tests that write RAM too, so nobody has to remember it. The byte comes out of the six `refresh_npc` gave back.
 
-**What is left** pushing against a wall, one tick in six past the frame: the OAM 0.35, the twelve walkers 0.32, the hero 0.09, the rain 0.07. No one thing is large any more.
+**What is left** pushing against a wall: the OAM, the twelve walkers, a third of the frame each. No one routine is large any more.
+
+**Shorter ticks found a trap.** On a map with next to nothing to do the tick now ends in the vblank it began in, and `pump_room` took that for a tick that had overrun: the sound effects
+that go up in the idle end of the ticks waited for ever, and the page that played one uploaded it whole, in three frames. A Blurred Line's `scene-311` golden caught it; it is fixed and the golden stays.
 
 **The tint on its way still takes the map to 2.03**, and that is not for the runtime to decide: [`a-tint-on-its-way-halves-the-speed-of-a-map-with-many-colours`](a-tint-on-its-way-halves-the-speed-of-a-map-with-many-colours.md), with a question for taro.
 
