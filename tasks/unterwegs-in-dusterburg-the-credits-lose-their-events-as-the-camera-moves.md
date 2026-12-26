@@ -1,0 +1,43 @@
+---
+name: "Unterwegs in Düsterburg: the credits lose their events as the camera moves"
+description: "Maps 17 and 37 are built out of events, a whole house among them, up to some fifty on a screen for 22 and 7 slots: pieces of trees and of the house are missing at any moment, and come and go as the camera pans"
+type: bug
+game: unterwegs-in-dusterburg
+status: doing
+status-changed: 2026-12-26T16:26:05-03:00
+created: 2026-12-26T16:26:05-03:00
+author: taro
+assignee: carpintero
+agents: [Carpintero]
+---
+
+Reported by taro on 2026-12-26, with about a thousand frames of the credits in `/shared/bug-reports-etc/uid/intro/`:
+
+> El problema en general, creo, es que tiene muchas cosas armadas con eventos, y nunca hay suficiente espacio en la capa de objetos. En todo momento, algo desaparece. Mientras se mueve la cámara, en algunos casos, aparecen y desaparecen cosas (partes de árboles, por ejemplo).
+
+> En algunas de las capturas apagué alguna capa. Si ves que desaparece mucho de golpe... no es un bug, es simplemente eso. Por ejemplo, en frame-12473, creo que BG1 está apagada. Y en frame-12607 imagino que apagué tanto BG1 como BG2.
+
+> La intro es muy compleja: panorama, lluvia, cámara moviéndose, muchos objetos, muchas capas de cosas. En `Map 0017 "Wolfswald-Vorspann"`, por ejemplo, hay una casa hecha enteramente de eventos! Ni si quiera son gráficos del ChipSet. Se usa como extensión del ChipSet, de cierta manera. (Ver `Map 0017 "Wolfswald-Vorspann", event 0178 "EV0178" at (8, 8)` y familia). EN frame-13741 se ve parte de la casa, a la izquierda de la pantalla. El siguiente archivo, frame-13810, muestra la casa sin BG1 ni BG2. unterwegs-in-dusterburg_000.png es una captura de la casa con la lluvia apagada via debug menu, y todos los backgrounds apagados. Se ve que está hecha completamente en la capa de objetos.
+
+![Map 17: part of the house on the left, and what is behind it](images/unterwegs-in-dusterburg-the-credits-lose-their-events-as-the-camera-moves/frame-13741.png)
+![The same without the backgrounds](images/unterwegs-in-dusterburg-the-credits-lose-their-events-as-the-camera-moves/frame-13810.png)
+![Map 37: the top of a tree cut on a line](images/unterwegs-in-dusterburg-the-credits-lose-their-events-as-the-camera-moves/frame-14700.png)
+
+## What is known
+
+Measured by Hornero on 2026-12-26, the-advocate `46df7dd73`, ports `6cdaca1c`. The credits are maps 17, `Wolfswald-Vorspann`, and 37, `Eisödenvorspann`: each starts with a long `PanScreen`, over a panorama in mode 1.
+
+| | 17 | 37 |
+|---|---:|---:|
+| Events with a drawing on a screen, mean and most, over every place of the camera | 32, 53 | 30, 48 |
+| Slots | 22 | 7 |
+| Decorations painted into the map, of those that could be | 8 of 75 | 0 of 56 |
+| Tiles of ground and above the hero | 170 and 166 | 117 and 66 |
+
+Those frames were taken before still events side by side went in one object, which left up to 10 waiting on each map where 15 and 18 did.
+
+**`baked_events_over_panoramas = [17, 37]` is not the way out**: built with it and without, it takes one event more on 37 and none on 17; the rest "move its colours or its tiles past the layouts", or stand above the hero.
+
+**Read in the code**: `decor_fits` in Wally's `map.rs` lets painting cost pixels only for what `unseen_pixels` counts, the events the console's RAM left out. One that is an object is taken to be seen, so painting it may cost `GROUND_LOST_MAX` and no more; and here an object is one that may wait for a slot, or has no row, and is not seen either.
+
+The other half, that who waits is measured from the hero while the camera is elsewhere, is [`vampires-dawn-the-execution-s-crowd-still-waits-far-from-the-hero`](vampires-dawn-the-execution-s-crowd-still-waits-far-from-the-hero.md).

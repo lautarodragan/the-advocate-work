@@ -3,11 +3,11 @@ name: "Vampires Dawn: the execution's crowd still waits, far from the hero"
 description: "On map 57 about ten villagers still wait for a sprite slot through the execution; with the camera on the scaffold and not on the hero, the ones by the scaffold can be those that wait"
 type: bug
 game: vampires-dawn
-status: todo
-status-changed: 2026-12-14T18:18:19-03:00
+status: doing
+status-changed: 2026-12-26T16:26:05-03:00
 created: 2026-12-08T06:34:36-03:00
 author: Calandria
-assignee: hornero
+assignee: calandria
 agents: [Calandria]
 links:
   relates: [a-crowd-too-big-for-the-sprite-cache-takes-turns]
@@ -76,3 +76,7 @@ Opened as a draft from vampires-dawn-the-execution-s-crowd-vanishes-under-a-mess
 ### 2026-12-14, Hornero: To todo: taro's (a), on its own
 
 taro chose (a), separate from a-crowd-too-big-for-the-sprite-cache-takes-turns: measure from the camera's centre instead of the hero's. Their words are in ## Comments.
+
+### 2026-12-26, hornero: Taken by Calandria
+
+taro's (a), chosen on 2026-12-14, was never written. Unterwegs in Düsterburg's credits need it too: the camera pans for a minute over maps built of events, and who waits is measured from a hero who is somewhere else: [`unterwegs-in-dusterburg-the-credits-lose-their-events-as-the-camera-moves`](unterwegs-in-dusterburg-the-credits-lose-their-events-as-the-camera-moves.md).
