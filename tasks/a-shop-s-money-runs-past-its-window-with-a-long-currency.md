@@ -23,3 +23,31 @@ its length. The price of several, at `TI_TOTAL_POS`, does the same.
 **What RM2k does**: `Window_Base::DrawCurrencyValue` in EasyRPG draws the term right-aligned at the window's edge, and the number right-aligned where the term starts.
 
 **Whose terms are long**, by each port's `data/db/terms.json`: Unterwegs' and Vampires Dawn's, with a space before (` Taler`, ` Filar`), Zounds' `Billet`, The Way's `Seru` and Sunset over Imdahl's `Mark`. The rest have two letters or fewer, or none. Those four were not looked at.
+
+## Log
+
+### 2026-12-26, Tijereta: the term's place comes from its width, and no byte of the runtime changes
+
+Branches `tijereta-shop-money` of the-advocate (from `46df7dd73`), the ports and the docs.
+
+**To the cell, not to the pixel**, unlike what was asked: a cell of the text layer has one palette, and the number and the
+term have a colour each, so they cannot share one. The term starts at the last cell from which it ends inside the window and
+the number ends where it starts; what is left over, less than eight pixels, goes at the edge. The converter works it out,
+`ti_currency_col` in `layout.rs`, and the gold and the total of several use it. With no term the number ends at the edge.
+
+**Every other place that writes the currency**:
+
+| place | was it right |
+|---|---|
+| the pause menu, `menu_currency` | no: three columns whatever the length, and the rest cut. " Taler", 26 pixels of 24, lost the end of its r. Now it starts as many cells before as it needs; one that fits did not move |
+| the inn's gold window | yes: it is `DrawCurrencyValue`, to the pixel, in one palette |
+| the status screen | yes: the term takes the cells it needs and the number ends before it |
+| the victory's line, and the inn's greeting | yes: text one after the other |
+
+**999999 with the longest term**: RM2k draws both right-aligned and cuts at the left whatever does not fit in its window's
+72 pixels. No term reaches that here: the inn's window is made for every game, and the converter refuses a term that does
+not fit beside six digits. In the shop, whose line is the whole window, both always fit.
+
+**The test game's currency is now " Coins"**, six letters, the most that fits beside 999999 in RM2k's gold window.
+`test_the_money_leaves_the_frame_alone` is red with the tools from before. From the list to how many the shop takes five
+frames instead of four, with the old tools too: five letters more to typeset.
