@@ -112,3 +112,13 @@ that go up in the idle end of the ticks waited for ever, and the page that playe
 **The tint on its way still takes the map to 2.03**, and that is not for the runtime to decide: [`a-tint-on-its-way-halves-the-speed-of-a-map-with-many-colours`](a-tint-on-its-way-halves-the-speed-of-a-map-with-many-colours.md), with a question for taro.
 
 **The test**: `test_automatic_commons.py`, on the test game, the Sexton. Seen red in its four cases on both cores with the refresh left out.
+
+### 2026-12-26, Calandria: what the suites caught, and what no test covers
+
+Two things of this branch were wrong and the suites said so: the slot of the cache told at once left out the measure of how far each drawn character is, so the one beside the hero waited for ever (the throng and
+the pageant, on both cores), and the short tick above. The Frozen World's turn audio asked for its effect on the very tick it went up; it may be the next one now, and the test looks at both.
+
+**No test covers**: a tile event that walks or is planted by a `ChangeEventLocation` while others stand on the lowest layer, asked by a step on the same tick; a tile drawn by objects across the bottom of the screen, whose OAM
+was not compared object by object; and the short tick in the test game, where every map with effects has ticks too long for it: A Blurred Line's `scene-311` is the only guard.
+
+**taro's own save was not tried**: the numbers are a jump to the cell in a new game.

@@ -12,7 +12,7 @@ author: calandria
 Found by Calandria on 2026-12-26 in [`unterwegs-in-dusterburg-map-2-runs-at-half-speed`](unterwegs-in-dusterburg-map-2-runs-at-half-speed.md), measuring
 the game's maps with the most walkers: `just profile unterwegs-in-dusterburg 348:9:14`, the-advocate's branch `calandria-half-speed`.
 
-Map 348 is 20x15 with 114 events, and some fifty of them are characters on screen at once: 2.0 frames a tick, the work of a tick 1.57 frames before that branch and 1.38 with it.
+Map 348 is 20x15 with 114 events, and some fifty of them are characters on screen at once: 2.0 frames a tick, the work of a tick 1.57 frames before that branch and 1.43 with it.
 
 **Most of it is asking for a slot in vain.** `build_oam` is 0.92 frames a tick, and in it `cache_quick` with the `cache_want` it falls back on, 0.50. The cache holds 32 slots at most, so some twenty of the fifty-three
 rows placed find it full on every frame, and each looks through all the slots twice in `cache_want` (`runtime/cache_slots.s`): `seek_one`, for its key, and `oldest`, for a slot not drawn for two frames.
