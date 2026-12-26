@@ -192,7 +192,8 @@ Read in the report each now has in `degradations.json`
 ([`a-map-left-out-says-what-asks-for-its-room`](a-map-left-out-says-what-asks-for-its-room.md)), converted again with the-advocate's `mulita-left-out` and the port's `7e4b7e2c`.
 
 **178, the forest, does not fit for what is above the hero, not for its sprites.** Its layer above takes 280 tiles, all of them the map's own —painting its events adds
-none—, and no VRAM layout has more than 256 for it: 24 too many, whatever is done with the rest. With its ground at 4 bits and a cache, the sprites do go in. Its 332 still
+none—, and no VRAM layout has more than 256 for it: 24 too many, whatever is done with the rest. With its ground at 4 bits and a cache of a single slot, that layer is all it lacks; with how many slots its sprites would go in was not
+worked out. Its 332 still
 events matter less than they looked: 317 decorative ones are not painted because they would cost the map its colours, which is a loss of looks and not of room.
 221, with 319, and 216, with 302, pass the same 256 by their numbers above; their reports were not made.
 

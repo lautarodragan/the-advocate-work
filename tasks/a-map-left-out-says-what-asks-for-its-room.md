@@ -91,3 +91,251 @@ strategy; and one declared in `strategies!` that never answers is red in `rm2k-s
 [`one-common-event-nobody-calls-turns-baked-events-off`](one-common-event-nobody-calls-turns-baked-events-off.md).
 
 Branches: `mulita-left-out` in the-advocate and in the docs.
+
+### 2026-12-25, Mulita: what it says of 178, 298 and 312, and what a reader would do
+
+What follows is the port's branch `carpintero-dusterburg` with 41, 178, 298 and 312 and no other map, whole, with the tools of `mulita-left-out`. The same files, for somebody to be given
+them alone: `~/scratch/mulita/left-out/reader/`, each map's few lines of `advocate build`, its text in the converter's log and its entry of `degradations.json`.
+
+#### Map 178, at the end of `advocate build`
+
+```text
+Map 0178 "eingang" is left out: 55x100 cells, 515 events, 395 of them left out before, for the console's RAM, 104 as sprites, 26 drawn into the map, ChipSet "4-schloss-main", at the nearest in the console's mode 1, its ground at 4 bits
+  problem: its layer above the hero alone cannot go in: 280 tiles at the least, of every way tried, and no layout has room for more than 256. Making room elsewhere does not help
+  problem: the nearest it came, with slot-cache and ground-at-4-bits: it takes 916 ground tiles, 128 sprite tiles and 282 tiles above the hero with a single slot of the cache, the layout has 960 ground tiles, 256 sprite tiles and 128 tiles above the hero, so it is short by 154 tiles above the hero
+  tried, and not enough: as-it-is, decorative-events, small-tile-events, slot-cache, fewer-animated-events, without-battle-animations, ground-at-4-bits; do not apply: opaque-tile-events, baked-events, grouped-events, painted-events, unreachable-above-below, slots-in-turns, without-pictures, fewer-pictures, without-masks, ground-fused, panorama-ways
+  ways out, how and what each gives in the file: draw fewer different tiles above the hero; leave the map out on purpose
+```
+
+#### Map 178, whole, as the converter's log has it
+
+```text
+  Map 0178 "eingang": left out of the cartridge
+    stats:
+      - 55x100 cells, 515 events, 395 of them left out before, for the console's RAM, 104 as sprites, 26 drawn into the map, ChipSet "4-schloss-main", at the nearest in the console's mode 1, its ground at 4 bits
+    problem:
+      - its layer above the hero alone cannot go in: 280 tiles at the least, of every way tried, and no layout has room for more than 256. Making room elsewhere does not help
+      - the nearest it came, with slot-cache and ground-at-4-bits: it takes 916 ground tiles, 128 sprite tiles and 282 tiles above the hero with a single slot of the cache, the layout has 960 ground tiles, 256 sprite tiles and 128 tiles above the hero, so it is short by 154 tiles above the hero
+      - its ground and its layer above the hero, in tiles, as events are drawn into them: the map's own tiles, 926 and 280; with its decorative events painted, 926 and 280
+      - with a slot for each drawing its sprites are 1536: 91 drawings of 16 tiles each, 64 of the battle animations' box
+    what asks for its sprite tiles:
+      - CharSet 45-licht-ganz, translucent: blended with its cell, a drawing for each place: 320 tiles, for 20 event(s)
+      - tiles of the ChipSet, as 32x32 objects: 256 tiles, for 25 event(s)
+      - CharSet wasseranimation-2: 160 tiles, for 10 event(s)
+      - CharSet schloss-items: 144 tiles, for 9 event(s)
+      - CharSet wasservoegel: 144 tiles, for 9 event(s)
+      - CharSet schloss-items-3: 112 tiles, for 7 event(s)
+      - CharSet 1-baeume-tag: 96 tiles, for 6 event(s)
+      - CharSet 4-vampirgarde: 64 tiles, for 5 event(s)
+      - the battle animations' box: 64 tiles
+      - CharSet dankwart: 32 tiles, for 2 event(s)
+      - CharSet schloss-items-2: 32 tiles, for 2 event(s)
+      - the hero, and the event he turns: 32 tiles
+      - CharSet 1-item-etc: 16 tiles, for 1 event(s)
+      - CharSet 1on-hero-touch: 16 tiles, for 2 event(s)
+      - CharSet Chara4: 16 tiles, for 1 event(s)
+      - CharSet duesterleute: 16 tiles, for 1 event(s)
+      - the timer, the weather, the events drawn with a ChipSet tile as 8x8 objects, and what the bank's rows leave empty: 16 tiles
+    strategies tried:
+      - as-it-is: it takes 926 ground tiles, 1536 sprite tiles and 280 tiles above the hero, and the nearest layout has 448 ground tiles, 448 sprite tiles and 128 tiles above the hero: short by 478 ground tiles, 1088 sprite tiles and 152 tiles above the hero
+      - decorative-events: it took 26 events, and it is not enough; 400 events it did not: 39 because it spins (608 sprite tiles only theirs); 317 because painted, they cost the map its colours (320 sprite tiles only theirs); 8 because it moves, and a command names it, and it animates above the hero (128 sprite tiles only theirs); and 15 more reason(s), in `events_not_taken`
+      - small-tile-events (together with slot-cache, ground-at-4-bits): with a single slot, which is the least a cache has, it takes 916 ground tiles, 186 sprite tiles and 282 tiles above the hero, and the nearest layout has 960 ground tiles, 256 sprite tiles and 128 tiles above the hero: short by 154 tiles above the hero
+      - slot-cache (together with ground-at-4-bits): with a single slot, which is the least a cache has, it takes 916 ground tiles, 128 sprite tiles and 282 tiles above the hero, and the nearest layout has 960 ground tiles, 256 sprite tiles and 128 tiles above the hero: short by 154 tiles above the hero
+      - fewer-animated-events (together with slot-cache, ground-at-4-bits): with a single slot, which is the least a cache has, it takes 916 ground tiles, 128 sprite tiles and 282 tiles above the hero, and the nearest layout has 960 ground tiles, 256 sprite tiles and 128 tiles above the hero: short by 154 tiles above the hero
+      - without-battle-animations (together with slot-cache, ground-at-4-bits): with a single slot, which is the least a cache has, it takes 916 ground tiles, 60 sprite tiles and 282 tiles above the hero, and the nearest layout has 960 ground tiles, 256 sprite tiles and 128 tiles above the hero: short by 154 tiles above the hero
+      - ground-at-4-bits (together with slot-cache): with a single slot, which is the least a cache has, it takes 916 ground tiles, 128 sprite tiles and 282 tiles above the hero, and the nearest layout has 960 ground tiles, 256 sprite tiles and 128 tiles above the hero: short by 154 tiles above the hero
+    strategies that do not apply:
+      - opaque-tile-events: it took no event; 26 events it did not: 20 because it is not on the layer below the hero (176 sprite tiles only theirs); 4 because it moves, or a command changes it (64 sprite tiles only theirs); 2 because its tile goes above the hero (16 sprite tiles only theirs)
+      - baked-events: it took no event; 104 events it did not: 104 because a common event moves or flashes "this event", and one is enough for no still event of the game to be taken: Common event 0025 "Dankwart rein", which no event of this map calls (1424 sprite tiles only theirs)
+      - grouped-events: a common event moves or flashes "this event"
+      - painted-events: the project does not ask for it here
+      - unreachable-above-below: a character may stand under every cell that draws above the hero, as far as can be told
+      - slots-in-turns: a common event places "this event", which can be anyone
+      - without-pictures: it draws no small picture
+      - fewer-pictures: it draws no small picture
+      - without-masks: a map gives its masks up only to keep its small pictures, and it draws none
+      - ground-fused: its layer above the hero is 282 tiles and no layout has more than 256 for it, however few the ground's
+      - panorama-ways: the map shows no panorama
+    ways out:
+      - draw fewer different tiles above the hero: in maps/Map0178.tiles in the game's data/, the cells of the upper layer, and of the lower one, whose ChipSet tile goes above him. how many 8x8 tiles fewer: at least 24, since the map takes 280 and no layout has more than 256 there, and nothing else helps before; 154 for the layout it came nearest to. A tile used again, or mirrored, costs nothing. Whether the map fits then was not worked out: build it to know (https://lautarodragan.github.io/the-advocate-docs/internals/maps.html#what-goes-in-the-layer-above)
+      - leave the map out on purpose: `178` in `excluded`, under `[maps]` in advocate.toml. the build stops trying it, which is slow. The game goes without the map as now: a teleport there shows a message box instead (https://lautarodragan.github.io/the-advocate-docs/divergences/a-teleport-to-a-map-not-carried.html)
+    see the original:
+      - easyrpg-player --project-path <the game's folder> --new-game --start-map-id 178 --start-position 27 50
+```
+
+**What a reader who knows only this and the book would do.** The second line says it whole: the layer above the hero is what is in the way, by 24 tiles, and nothing done to the
+sprites or the ground helps. So they open the map with the command at the end, look at the treetops, and redraw cells of `maps/Map0178.tiles` until that layer has 256 different
+tiles or fewer, or give the map up in `excluded`. They would also see that more may lack after that: the nearest layout with 256 there is not the one it came nearest to.
+
+#### Map 298, at the end of `advocate build`
+
+```text
+Map 0298 "boxring" is left out: 20x15 cells, 99 events, 52 as sprites, 4 drawn into the map, ChipSet "fliegender-fisch", at the nearest in the console's mode 3, its ground at 8 bits
+  problem: its sprites alone cannot go in: 5564 tiles at the least, of every way tried, and no layout has room for more than 512. Making room elsewhere does not help
+  problem: a cache of slots, which gives one only to what is in view, was not tried: its still events ask it for 338 names, and there are 128. Whether the map would fit with one was not worked out
+  tried, and not enough: as-it-is, decorative-events, small-tile-events, fewer-animated-events, without-battle-animations, ground-fused, ground-at-4-bits; do not apply: opaque-tile-events, baked-events, grouped-events, painted-events, unreachable-above-below, slots-in-turns, slot-cache, without-pictures, fewer-pictures, without-masks, panorama-ways
+  ways out, how and what each gives in the file: ask a cache of slots for at least 210 still drawings fewer; make 33 events that do nothing a drawing and no more, to be painted into the map; free its still events of the common event that moves "this event"; take out, or make alike, the events that ask for the most sprite tiles; leave the map out on purpose
+```
+
+#### Map 298, whole, as the converter's log has it
+
+```text
+  Map 0298 "boxring": left out of the cartridge
+    stats:
+      - 20x15 cells, 99 events, 52 as sprites, 4 drawn into the map, ChipSet "fliegender-fisch", at the nearest in the console's mode 3, its ground at 8 bits
+    problem:
+      - its sprites alone cannot go in: 5564 tiles at the least, of every way tried, and no layout has room for more than 512. Making room elsewhere does not help
+      - a cache of slots, which gives one only to what is in view, was not tried: its still events ask it for 338 names, and there are 128. Whether the map would fit with one was not worked out
+      - the nearest it came, with small-tile-events and without-battle-animations: it takes 230 ground tiles, 5564 sprite tiles and 31 tiles above the hero, the layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero, so it is short by 5052 sprite tiles
+      - its ground and its layer above the hero, in tiles, as events are drawn into them: the map's own tiles, 226 and 29; with its decorative events painted, 230 and 31
+      - with a slot for each drawing its sprites are 5696: 350 drawings of 16 tiles each, 64 of the battle animations' box
+    what asks for its sprite tiles:
+      - CharSet 5-box-f-grandy: 864 tiles, for 6 event(s)
+      - CharSet 5-box-face-ali: 864 tiles, for 6 event(s)
+      - CharSet 5-box-face-bart: 864 tiles, for 6 event(s)
+      - CharSet 5-box-face-glatze: 864 tiles, for 6 event(s)
+      - CharSet 5-box-face-kamui: 864 tiles, for 6 event(s)
+      - CharSet 5-box-p-grandy: 768 tiles, for 12 event(s)
+      - tiles of the ChipSet, as 32x32 objects: 80 tiles, for 6 event(s)
+      - the battle animations' box: 64 tiles
+      - CharSet koenigsberger-7: 48 tiles, for 3 event(s)
+      - CharSet 1autostart: 32 tiles, for 2 event(s)
+      - CharSet 5-box-1-Grandy: 32 tiles, for 2 event(s)
+      - CharSet 5-box-2: 32 tiles, for 2 event(s)
+      - CharSet gastrollen1: 32 tiles, for 2 event(s)
+      - CharSet koenigsberger-3: 32 tiles, for 2 event(s)
+      - CharSet koenigsberger-6: 32 tiles, for 2 event(s)
+      - the hero, and the event he turns: 32 tiles
+      - the timer, the weather, the events drawn with a ChipSet tile as 8x8 objects, and what the bank's rows leave empty: 32 tiles
+      - CharSet 1-chara: 16 tiles, for 1 event(s)
+      - CharSet 1-item-etc: 16 tiles, for 1 event(s)
+      - CharSet 1ambient: 16 tiles, for 1 event(s)
+      - CharSet 5-box-3: 16 tiles, for 1 event(s)
+      - CharSet 5-box-ring: 16 tiles, for 1 event(s)
+      - CharSet 5-flieg-fisch: 16 tiles, for 1 event(s)
+      - CharSet Chara4: 16 tiles, for 1 event(s)
+      - CharSet Malthur: 16 tiles, for 1 event(s)
+      - CharSet gefolgsleute: 16 tiles, for 2 event(s)
+      - CharSet koenigsberger-4: 16 tiles, for 1 event(s)
+    strategies tried:
+      - as-it-is: it takes 230 ground tiles, 5696 sprite tiles and 31 tiles above the hero, and the nearest layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero: short by 5184 sprite tiles
+      - decorative-events: it took 4 events, and it is not enough; 52 events it did not: 6 because it has pages that come and go with item 0206 "Ali" and item 0207 "Ebald" and item 0208 "Hagolf" and item 0209 "Kamui" and switch 3101 "BOX" and switch 3104 "Gegner defensiv" and switch 3134 "Gegner-Face-boden" and variable 0174 "lebenspunkte gegner" (3456 sprite tiles only theirs); 6 because it has pages that come and go with switch 3101 "BOX" and switch 3106 "Grandy defensiv" and switch 3133 "Grandy-face-boden" and variable 0165 "lebenspunkte grandy" (864 sprite tiles only theirs); 2 because it has pages that come and go with switch 3101 "BOX" and variable 0166 "move-points-Grandy" (320 sprite tiles only theirs); and 21 more reason(s), in `events_not_taken`
+      - small-tile-events (together with without-battle-animations): it takes 230 ground tiles, 5564 sprite tiles and 31 tiles above the hero, and the nearest layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero: short by 5052 sprite tiles
+      - fewer-animated-events (together with small-tile-events, without-battle-animations): it takes 230 ground tiles, 5564 sprite tiles and 31 tiles above the hero, and the nearest layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero: short by 5052 sprite tiles
+      - without-battle-animations (together with small-tile-events): it takes 230 ground tiles, 5564 sprite tiles and 31 tiles above the hero, and the nearest layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero: short by 5052 sprite tiles
+      - ground-fused (together with small-tile-events, without-battle-animations): it takes 230 ground tiles, 5564 sprite tiles and 31 tiles above the hero, and the nearest layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero: short by 5052 sprite tiles
+      - ground-at-4-bits (together with small-tile-events, without-battle-animations): it takes 224 ground tiles, 5564 sprite tiles and 31 tiles above the hero, and the nearest layout has 768 ground tiles, 512 sprite tiles and 128 tiles above the hero: short by 5052 sprite tiles
+    strategies that do not apply:
+      - opaque-tile-events: it took no event; 9 events it did not: 4 because it moves, or a command changes it (48 sprite tiles only theirs); 5 because it is not on the layer below the hero (16 sprite tiles only theirs)
+      - baked-events: it took no event; 52 events it did not: 52 because a common event moves or flashes "this event", and one is enough for no still event of the game to be taken: Common event 0025 "Dankwart rein", which no event of this map calls (5568 sprite tiles only theirs)
+      - grouped-events: a common event moves or flashes "this event"
+      - painted-events: the project does not ask for it here
+      - unreachable-above-below: a character may stand under every cell that draws above the hero, as far as can be told
+      - slots-in-turns: a common event places "this event", which can be anyone
+      - slot-cache: its still events ask it for 338 names, and there are 128
+      - without-pictures: it draws no small picture
+      - fewer-pictures: it draws no small picture
+      - without-masks: a map gives its masks up only to keep its small pictures, and it draws none
+      - panorama-ways: the map shows no panorama
+    ways out:
+      - ask a cache of slots for at least 210 still drawings fewer: in maps/Map0298.json in the game's data/, have some of its still events draw what others do, or nothing: the same character, pose and direction is one drawing, whoever shows it. the cache, which has 128 names and is asked for 338, is tried then. Whether the map fits then was not worked out: build it to know (https://lautarodragan.github.io/the-advocate-docs/internals/vram.html#when-not-even-taking-turns-is-enough-a-slot-cache)
+      - make 33 events that do nothing a drawing and no more, to be painted into the map: in maps/Map0298.json in the game's data/, the events are among the ones of `events_not_taken` of `decorative-events`: for 25 of them, leave a single page without conditions, the one to be seen; for 7 of them, leave a single page without conditions, the one to be seen, and put the page's `layer` below or above the hero, who no longer goes behind one and before another; for 1 of them, put the page's `layer` below or above the hero, who no longer goes behind one and before another. `[graphics] decorative_events` can paint those 33 events into the map, and with them go 326 drawings of 5216 sprite tiles; what they changed with is lost, and the ground takes them. Whether the map fits then was not worked out: build it to know (https://lautarodragan.github.io/the-advocate-docs/divergences/baked-decorative-events.html)
+      - free its still events of the common event that moves "this event": in db/commonevents.json in the game's data/, take out the commands that move or flash "this event" of the common events nobody calls, and in the others name the event, or move the command to the pages that call them: Common event 0025 "Dankwart rein", which no event of this map calls. `[graphics] baked_events` can then look at the map's still events, 52 of which it does not today. How many it would take, and whether the map fits then, was not worked out (https://lautarodragan.github.io/the-advocate-docs/divergences/still-events-drawn-into-the-background.html)
+      - take out, or make alike, the events that ask for the most sprite tiles: in maps/Map0298.json in the game's data/: CharSet 5-box-f-grandy, 864 tiles in 54 drawings for 6 events; CharSet 5-box-face-ali, 864 tiles in 54 drawings for 6 events; CharSet 5-box-face-bart, 864 tiles in 54 drawings for 6 events. 16 sprite tiles for each different drawing no event shows any more. Whether the map fits then was not worked out: build it to know (https://lautarodragan.github.io/the-advocate-docs/internals/vram.html#where-the-ceiling-is)
+      - leave the map out on purpose: `298` in `excluded`, under `[maps]` in advocate.toml. the build stops trying it, which is slow. The game goes without the map as now: a teleport there shows a message box instead (https://lautarodragan.github.io/the-advocate-docs/divergences/a-teleport-to-a-map-not-carried.html)
+    see the original:
+      - easyrpg-player --project-path <the game's folder> --new-game --start-map-id 298 --start-position 12 8
+```
+
+**What a reader would do.** They see that six sheets of faces ask for nearly all of it, a drawing for each of dozens of pages of thirty events, and that a cache needs
+210 names fewer. Two ways are at hand: a single page for the 33 events that do nothing else, which takes 5216 of the 5696 tiles and the scoreboard's changes with them; or the same
+faces for every rival. Both change the minigame, so they would ask whoever owns the port, or leave the ring out.
+
+#### Map 312, at the end of `advocate build`
+
+```text
+Map 0312 "# zentrum-rechts" is left out: 36x78 cells, 463 events, 343 of them left out before, for the console's RAM, 104 as sprites, 1 drawn into the map, ChipSet "5-fachwerkb", at the nearest in the console's mode 3, its ground at 8 bits
+  problem: its sprites alone cannot go in: 1302 tiles at the least, of every way tried, and no layout has room for more than 512. Making room elsewhere does not help
+  problem: a cache of slots, which gives one only to what is in view, was not tried: its still events ask it for 135 names, 68 for the drawings they show and 67 for the other poses of the characters a route turns, all of whose twelve it names (events 25, 26, 28, 110, 201, 202, 203, 204, 205, 206, 263, 620 and 731), and there are 128. Whether the map would fit with one was not worked out
+  tried, and not enough: as-it-is, decorative-events, small-tile-events, without-battle-animations, ground-fused; do not apply: opaque-tile-events, baked-events, grouped-events, painted-events, unreachable-above-below, slots-in-turns, slot-cache, fewer-animated-events, without-pictures, fewer-pictures, without-masks, ground-at-4-bits, panorama-ways
+  ways out, how and what each gives in the file: ask a cache of slots for at least 7 still drawings fewer; make 42 events that do nothing a drawing and no more, to be painted into the map; free its still events of the common event that moves "this event"; take out, or make alike, the events that ask for the most sprite tiles; draw the ground with fewer different tiles; leave the map out on purpose
+```
+
+#### Map 312, whole, as the converter's log has it
+
+```text
+  Map 0312 "# zentrum-rechts": left out of the cartridge
+    stats:
+      - 36x78 cells, 463 events, 343 of them left out before, for the console's RAM, 104 as sprites, 1 drawn into the map, ChipSet "5-fachwerkb", at the nearest in the console's mode 3, its ground at 8 bits
+    problem:
+      - its sprites alone cannot go in: 1302 tiles at the least, of every way tried, and no layout has room for more than 512. Making room elsewhere does not help
+      - a cache of slots, which gives one only to what is in view, was not tried: its still events ask it for 135 names, 68 for the drawings they show and 67 for the other poses of the characters a route turns, all of whose twelve it names (events 25, 26, 28, 110, 201, 202, 203, 204, 205, 206, 263, 620 and 731), and there are 128. Whether the map would fit with one was not worked out
+      - the nearest it came, with small-tile-events, without-battle-animations and ground-fused: it takes 385 ground tiles, 1302 sprite tiles and 119 tiles above the hero, the layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero, so it is short by 1 ground tiles and 790 sprite tiles
+      - its ground and its layer above the hero, in tiles, as events are drawn into them: the map's own tiles, 912 and 119; with its decorative events painted, 917 and 131
+      - with a slot for each drawing its sprites are 1408: 81 drawings of 16 tiles each, 64 of the battle animations' box
+    what asks for its sprite tiles:
+      - CharSet 1-baeume-nacht: 176 tiles, for 20 event(s)
+      - CharSet 1-baeume-tag: 176 tiles, for 20 event(s)
+      - CharSet 5-stadtportale: 112 tiles, for 7 event(s)
+      - CharSet mb-tueren-bei-nacht: 112 tiles, for 7 event(s)
+      - CharSet 5-koenigsberger-x: 80 tiles, for 5 event(s)
+      - CharSet 2-ronsen: 64 tiles, for 4 event(s)
+      - CharSet friedhof: 64 tiles, for 7 event(s)
+      - CharSet friedhof-nacht: 64 tiles, for 7 event(s)
+      - the battle animations' box: 64 tiles
+      - the timer, the weather, the events drawn with a ChipSet tile as 8x8 objects, and what the bank's rows leave empty: 48 tiles
+      - tiles of the ChipSet, as 32x32 objects: 48 tiles, for 12 event(s)
+      - CharSet 1-chara: 32 tiles, for 2 event(s)
+      - CharSet 5-nacht-tag: 32 tiles, for 1 event(s)
+      - CharSet 5-schilder: 32 tiles, for 1 event(s)
+      - CharSet 5-zentrum-fenster: 32 tiles, for 8 event(s)
+      - the hero, and the event he turns: 32 tiles
+      - CharSet 1-item-etc: 16 tiles, for 1 event(s)
+      - CharSet 1ambient: 16 tiles, for 1 event(s)
+      - CharSet 1autostart: 16 tiles, for 3 event(s)
+      - CharSet 1on-hero-touch: 16 tiles, for 24 event(s)
+      - CharSet 5-box-2: 16 tiles, for 1 event(s)
+      - CharSet 5-box-ring: 16 tiles, for 1 event(s)
+      - CharSet 5-stadtportale-nacht: 16 tiles, for 1 event(s)
+      - CharSet 5-tuer-nix-platte: 16 tiles, for 4 event(s)
+      - CharSet Chara1: 16 tiles, for 1 event(s)
+      - CharSet gastrollen1: 16 tiles, for 1 event(s)
+      - CharSet koenigsberger-1: 16 tiles, for 1 event(s)
+      - CharSet koenigsberger-2: 16 tiles, for 1 event(s)
+      - CharSet koenigsberger-3: 16 tiles, for 1 event(s)
+      - CharSet koenigsberger-4: 16 tiles, for 1 event(s)
+      - CharSet koenigsberger-6: 16 tiles, for 1 event(s)
+    strategies tried:
+      - as-it-is: it takes 917 ground tiles, 1408 sprite tiles and 131 tiles above the hero, and the nearest layout has 448 ground tiles, 448 sprite tiles and 128 tiles above the hero: short by 469 ground tiles, 960 sprite tiles and 3 tiles above the hero
+      - decorative-events: it took 1 event, and it is not enough; 129 events it did not: 14 because it has pages that come and go with switch 3001 "NACHT!!!!!", and it has commands, and it is on the hero's layer and drawn past its cell (256 sprite tiles only theirs); 19 because it has pages that come and go with switch 3001 "NACHT!!!!!", and it is on the hero's layer and drawn past its cell (224 sprite tiles only theirs); 23 because it has pages that come and go with switch 3001 "NACHT!!!!!" (144 sprite tiles only theirs); and 29 more reason(s), in `events_not_taken`
+      - small-tile-events (together with without-battle-animations, ground-fused): it takes 385 ground tiles, 1302 sprite tiles and 119 tiles above the hero, and the nearest layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero: short by 1 ground tiles and 790 sprite tiles
+      - without-battle-animations (together with small-tile-events, ground-fused): it takes 385 ground tiles, 1302 sprite tiles and 119 tiles above the hero, and the nearest layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero: short by 1 ground tiles and 790 sprite tiles
+      - ground-fused (together with small-tile-events, without-battle-animations): it takes 385 ground tiles, 1302 sprite tiles and 119 tiles above the hero, and the nearest layout has 384 ground tiles, 512 sprite tiles and 128 tiles above the hero: short by 1 ground tiles and 790 sprite tiles
+    strategies that do not apply:
+      - opaque-tile-events: no event is drawn with a ChipSet tile
+      - baked-events: it took no event; 104 events it did not: 104 because a common event moves or flashes "this event", and one is enough for no still event of the game to be taken: Common event 0025 "Dankwart rein", which no event of this map calls (1264 sprite tiles only theirs)
+      - grouped-events: a common event moves or flashes "this event"
+      - painted-events: the project does not ask for it here
+      - unreachable-above-below: a character may stand under every cell that draws above the hero, as far as can be told
+      - slots-in-turns: a common event places "this event", which can be anyone
+      - slot-cache: its still events ask it for 135 names, 68 for the drawings they show and 67 for the other poses of the characters a route turns, all of whose twelve it names (events 25, 26, 28, 110, 201, 202, 203, 204, 205, 206, 263, 620 and 731), and there are 128
+      - fewer-animated-events: no still event animates
+      - without-pictures: it draws no small picture
+      - fewer-pictures: it draws no small picture
+      - without-masks: a map gives its masks up only to keep its small pictures, and it draws none
+      - ground-at-4-bits: its pages swap its ChipSet
+      - panorama-ways: the map shows no panorama
+    ways out:
+      - ask a cache of slots for at least 7 still drawings fewer: in maps/Map0312.json in the game's data/, have some of its still events draw what others do, or nothing: the same character, pose and direction is one drawing, whoever shows it; or take out the routes that turn events 25, 26, 28, 110, 201, 202, 203, 204, 205, 206, 263, 620 and 731, for whose characters it names all twelve poses: that is 67 of the names. the cache, which has 128 names and is asked for 135, is tried then. Whether the map fits then was not worked out: build it to know (https://lautarodragan.github.io/the-advocate-docs/internals/vram.html#when-not-even-taking-turns-is-enough-a-slot-cache)
+      - make 42 events that do nothing a drawing and no more, to be painted into the map: in maps/Map0312.json in the game's data/, the events are among the ones of `events_not_taken` of `decorative-events`: for 23 of them, leave a single page without conditions, the one to be seen; for 19 of them, leave a single page without conditions, the one to be seen, and put the page's `layer` below or above the hero, who no longer goes behind one and before another. `[graphics] decorative_events` can paint those 42 events into the map, and with them go 23 drawings of 368 sprite tiles; what they changed with is lost, and the ground takes them. Whether the map fits then was not worked out: build it to know (https://lautarodragan.github.io/the-advocate-docs/divergences/baked-decorative-events.html)
+      - free its still events of the common event that moves "this event": in db/commonevents.json in the game's data/, take out the commands that move or flash "this event" of the common events nobody calls, and in the others name the event, or move the command to the pages that call them: Common event 0025 "Dankwart rein", which no event of this map calls. `[graphics] baked_events` can then look at the map's still events, 104 of which it does not today. How many it would take, and whether the map fits then, was not worked out (https://lautarodragan.github.io/the-advocate-docs/divergences/still-events-drawn-into-the-background.html)
+      - take out, or make alike, the events that ask for the most sprite tiles: in maps/Map0312.json in the game's data/: CharSet 1-baeume-nacht, 176 tiles in 11 drawings for 20 events; CharSet 1-baeume-tag, 176 tiles in 11 drawings for 20 events; CharSet 5-stadtportale, 112 tiles in 7 drawings for 7 events. 16 sprite tiles for each different drawing no event shows any more. Whether the map fits then was not worked out: build it to know (https://lautarodragan.github.io/the-advocate-docs/internals/vram.html#where-the-ceiling-is)
+      - draw the ground with fewer different tiles: in maps/Map0312.tiles in the game's data/. a tile used again, or mirrored, costs nothing. Whether the map fits then was not worked out: build it to know (https://lautarodragan.github.io/the-advocate-docs/optimizations/lossy/tiles.html#similar-background-tiles-are-fused-as-a-last-resort)
+      - leave the map out on purpose: `312` in `excluded`, under `[maps]` in advocate.toml. the build stops trying it, which is slow. The game goes without the map as now: a teleport there shows a message box instead (https://lautarodragan.github.io/the-advocate-docs/divergences/a-teleport-to-a-map-not-carried.html)
+    see the original:
+      - easyrpg-player --project-path <the game's folder> --new-game --start-map-id 312 --start-position 18 40
+```
+
+**What a reader would do.** The first way out: seven names fewer for the cache, and the text says whose they are, thirteen doors and gates that routes turn. They make some of
+those the same door, and build. **It was tried so in a scratch copy, and the map goes in**: see the log of
+[`unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram`](unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram.md).
