@@ -206,3 +206,14 @@ was not looked at.
 
 **`baked_events` does nothing in the whole game**, for a common event nobody calls, 0025 "Dankwart rein":
 [`one-common-event-nobody-calls-turns-baked-events-off`](one-common-event-nobody-calls-turns-baked-events-off.md). Tried in the same copy without it: 312 paints ten events more, 298 one, and neither fits by that alone.
+
+### 2026-12-26, Mulita: 312 and 298 go in with the first edit their report gives
+
+In a scratch copy of `data/`, each with only what the report of
+[`a-map-left-out-says-what-asks-for-its-room`](a-map-left-out-says-what-asks-for-its-room.md) puts first, converted with a map 41:
+
+* **312** goes in if the route of event 25's page 1 that turns it is taken out: a door that no longer swings open before the teleport. Eleven names fewer for the cache, of the seven it lacked.
+* **298** goes in if events 55 and 62 to 66, the rival's face on the scoreboard, keep only their first page, without conditions: the face no longer changes with the rival nor with
+  the fight. 216 names fewer, of the 209 it lacked.
+
+Neither was played. The edits were not made in the port: 312's is small, and 298's changes the minigame.
