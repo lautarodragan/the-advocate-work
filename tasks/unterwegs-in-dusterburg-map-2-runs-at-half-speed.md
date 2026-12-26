@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: map 2 runs at half speed"
 description: "At (44, 24) taro sees one lag frame for every two; a tick's work there is right at one frame, and nine hundredths of it is the 28 automatic common events' switches read twice every tick"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-25T23:16:33-03:00
+status: coded
+status-changed: 2026-12-26T02:09:00-03:00
 created: 2026-12-25T23:16:33-03:00
 author: hornero
 assignee: calandria
@@ -124,3 +124,10 @@ the pageant, on both cores), and the short tick above. The Frozen World's turn a
 runtime of `main` and with this one, on Mesen2's core. Throwaway script, not committed.
 
 **taro's own save was not tried**: the numbers are a jump to the cell in a new game.
+
+### 2026-12-26, Calandria: coded
+
+On the last commit of each branch: `just test` 41 passed, `just lint` green, the test game 2955 passed, 8 skipped, 1 xfailed, the ports built whole and `just boot` 670 passed, A Blurred Line's suite 666 passed, 2 skipped. No golden moved.
+Vampires Dawn, the mean work of a tick: (50, 100) on 28, 0.51 to 0.46; (17, 10) on 15, 0.64 to 0.53; every tick on time before and after.
+
+To install when merging: `just install advocate`. Branches: `calandria-half-speed` in the-advocate, the ports and the book. `calandria-dusterburg`, in the ports, has only the profiler's two commits over the game's branch, and is not to be merged.
