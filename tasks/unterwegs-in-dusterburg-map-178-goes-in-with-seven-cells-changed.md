@@ -3,11 +3,12 @@ name: "Unterwegs in Düsterburg: map 178 goes in with seven cells changed"
 description: "The castle's entrance and its forest fit if seven cells above the hero change: the tip of a tower's roof and a shield over the gate"
 type: feature
 game: unterwegs-in-dusterburg
-status: draft
-status-changed: 2026-12-26T03:54:58-03:00
+status: doing
+status-changed: 2026-12-26T04:08:28-03:00
 created: 2026-12-26T03:54:58-03:00
 author: hornero
-assignee: taro
+assignee: hornero
+agents: [Hornero]
 ---
 
 Tried by Mulita in a scratch copy: [`unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram`](unterwegs-in-dusterburg-fifteen-maps-do-not-fit-vram.md), 2026-12-26. The map has 26 tiles more above the hero than the console's
@@ -37,3 +38,9 @@ The seven upper tiles of the tower's roof, 10127, 10132 to 10134 and 10138 to 10
 2. **Left out**: its door goes on showing the box.
 
 Recommendation: **In, with those eight tiles below the hero**.
+
+## Log
+
+### 2026-12-26, hornero: Started
+
+taro, in chat, on the eight tiles drawn in the ground: "Dale".
