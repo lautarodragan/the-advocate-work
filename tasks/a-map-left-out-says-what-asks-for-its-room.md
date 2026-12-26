@@ -74,3 +74,20 @@ taro's fork of the EasyRPG editor copies references as text, and it is what they
 `Map 0028 "Asgars Schloss", event 0012 "Guard" at (14, 7)`, and `Common event 0002 "Skelette beleben"`
 (`src/ui/event/event_text.cpp` of https://github.com/lautarodragan/EasyRPGEditor). The report names maps and events the same way, so that
 one can be looked up in the other.
+
+### 2026-12-25, Mulita: how it is made, and what it found on the way
+
+**The design.** Every conversion of a map goes through one function, `convert_with` in Wally's `map.rs`. It now writes down in a journal the strategies it was asked
+with, what the map took and the layouts it could have got; the strategies that take events out of the sprites say who they took and why not the rest; and
+the conditions that skip a strategy say why. A map that does not fit gets a report out of that, `left-out.json` in Wally's answer, so it goes through the cache like
+the rest. The converter puts it in `degradations.json` under `maps_left_out`, in its log as text, and `advocate build` ends with a few lines a map.
+
+**Complete by construction** in two ways: `strategies_of` takes `MapRequest` apart field by field, so a new field does not compile until somebody says there whether it is a
+strategy; and one declared in `strategies!` that never answers is red in `rm2k-snes/wally/tests/left_out.rs`.
+
+**What the reports say that nobody knew**: 312 and 298 have no cache of slots because their still events show more than 128 drawings, and in this game
+`baked_events` does nothing, on any map, for a common event nobody calls. Both are drafts:
+[`a-map-with-more-than-128-still-drawings-has-no-cache`](a-map-with-more-than-128-still-drawings-has-no-cache.md) and
+[`one-common-event-nobody-calls-turns-baked-events-off`](one-common-event-nobody-calls-turns-baked-events-off.md).
+
+Branches: `mulita-left-out` in the-advocate and in the docs.
