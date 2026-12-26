@@ -77,5 +77,5 @@ If the tiles of the layer above passed a layout they fitted, it takes fewer rows
 **First counts**, the mean squared distance over the layer above, on the maps where it lost colours: A Blurred Line's 14, 18.9 to 2.1; Zounds' 30, 22.7 to 2.0. None worse, no more blocks, three
 tiles more at most. The search takes tens of milliseconds a map.
 
-**Left as they were**: the maps that show messages without their background whose letters go over the layer above, since the text's colours need entries in the palette of each cell with letters. By
-the ports' last builds, 26 of the maps whose layer above loses colours: 9 in A Blurred Line, 14 in The Frozen World and 3 in The Book of Three; only 11 of them have the text over the layer today.
+**A map whose bare messages go over the layer above** is asked of Wally both ways, and the emission takes the layer in its own palettes alone where they have a place for the text's colours,
+as today, and the one in the ground's rows where they have none. The first try left all such maps as they were, and among them was every map of The Longing Ribbon, the gate of map 7 too.
