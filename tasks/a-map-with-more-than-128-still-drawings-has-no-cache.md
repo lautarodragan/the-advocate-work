@@ -2,10 +2,11 @@
 name: "A map whose still events ask for more than 128 drawings has no slot cache"
 description: "The cache names a still drawing in seven bits, and names all twelve poses of a character a route turns: 312 of Unterwegs in Düsterburg asks for 135, shows 68, and is left out for its sprites, though it fits with a cache"
 type: feature
-status: draft
-status-changed: 2026-12-25T21:34:44-03:00
+status: todo
+status-changed: 2026-12-25T23:59:44-03:00
 created: 2026-12-25T21:34:44-03:00
 author: mulita
+assignee: hornero
 ---
 
 Found by Mulita on 2026-12-25, from the report of the maps left out
@@ -30,3 +31,9 @@ the cartridge carries only the facings it can turn to and "the rest of the cache
 
 **What would fix it**, none of it measured: for 312, to name only the poses a turned character can show, which is less than the twelve and has to keep a turn a fixed step of the
 key; for 298, a second byte for the names past 128, which costs RAM and cycles in `runtime/cache_slots.s`.
+
+## Log
+
+### 2026-12-25, hornero: Promoted by Hornero
+
+Promoted by Hornero for its first half: only the poses a turn can show get a name, which may let map 312 in. The second byte, for the ring, only if the ring still needs it once its turn comes.

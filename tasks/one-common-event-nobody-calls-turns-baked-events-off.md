@@ -2,10 +2,11 @@
 name: "One common event nobody calls keeps every still event of a game a sprite"
 description: "A common event that moves or flashes \"this event\" turns baked_events off on every map, whoever calls it; in Unterwegs in Düsterburg it is one that no page of the game calls"
 type: bug
-status: draft
-status-changed: 2026-12-25T21:34:44-03:00
+status: todo
+status-changed: 2026-12-25T23:59:44-03:00
 created: 2026-12-25T21:34:44-03:00
 author: mulita
+assignee: hornero
 ---
 
 Found by Mulita on 2026-12-25, reading what the report of a map left out says of map 312 of Unterwegs in Düsterburg
@@ -28,3 +29,9 @@ come out the same. With the common event emptied in a scratch copy, the ground o
 map 312 takes nine still events and 298's one: the trees are drawn past their cells, and stay. The other maps were not measured.
 
 **How to see it**: map 312 out of `excluded` in the port's branch `carpintero-dusterburg`, and `just build`.
+
+## Log
+
+### 2026-12-25, hornero: Promoted by Hornero
+
+Promoted by Hornero: a rule wider than its reason, with the fix's function already there; the other ports' cartridges have to come out equal.

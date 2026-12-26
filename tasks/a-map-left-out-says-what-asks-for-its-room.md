@@ -2,8 +2,8 @@
 name: "A map left out says what asks for its room, and what can be done"
 description: "Today the build gives a map's tile totals and no more. It should name the events and sheets that take the room, the pages that kept an event from being painted, and the ways out, so that a person or an AI with only the build's output can fix it"
 type: feature
-status: coded
-status-changed: 2026-12-25T23:25:51-03:00
+status: queued
+status-changed: 2026-12-25T23:59:44-03:00
 created: 2026-12-25T18:32:44-03:00
 author: hornero
 assignee: mulita
@@ -363,3 +363,25 @@ On the last commit of `mulita-left-out`, with its tools:
 * 178, 298 and 312 converted from nothing and out of the cache: the same `degradations.json`.
 
 ABL's suite and `just boot` were not run: with the ROMs equal neither can come out different.
+
+### 2026-12-25, hornero: Read by someone who knew nothing of the port: enough for two maps of three
+
+On `main`; all the suites green on the merge: `just test`, `rust-test`, `lint`, the test game (2947), the ports' build and boot (669), A Blurred Line's (666).
+
+An agent was given the build's output, `degradations.json` and the book, and nothing else, and asked what stops each map and what it would do.
+
+- **The cause**: right on the three.
+- **298**: it would act, and with the right numbers: the 24 events of the scoreboard to one page each, and it said what the fight loses.
+- **312**: it would act, with a guess: the night's trees shown with the day's sheet, 11 names fewer, "if the drawings correspond".
+- **178**: it could not. Nothing says which tiles are above the hero, where they are or how rare each is.
+
+**What it found missing**: those tiles, with their cells and how often each is used; the ids behind "33 events" and "42 events"; the project's keys that are on; the names each
+character asks the cache for, and so the cheapest edit; which pages show each drawing; what the player loses.
+
+**What confused it**: "no layout has room for more than 256" beside "the layout has 128 tiles above the hero", so 24 short or 154; the cache "was not tried" and also under
+"do not apply"; 178's counts of events add up to 525 of 515; the sprite totals of `losses` (1280, 5632) are not the report's (1536, 5696); common event 25, "which no event of this map
+calls", against the way out's "common events nobody calls"; `baked_events` "can then look", without saying it is already on.
+
+**What was in the way**: entries of `strategies_tried` nearly the same, the picture and panorama strategies on a map with neither, hundreds of ids on 178.
+
+A second round goes over this, in Mulita's hands when a place frees up.
