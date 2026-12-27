@@ -2,12 +2,12 @@
 name: "A review of the Nintendo 64 engine"
 description: "Ten findings from reading rm2k-n64 and running Zounds on the emulator: a recorded song read from a stale cache, an enemy that stops acting in a fight of gauges, a boat lost from a saved game, and the refactors worth their cost"
 type: research
-status: coded
-status-changed: 2026-12-27T16:58:30-03:00
+status: done
+status-changed: 2026-12-27T17:40:30-03:00
 created: 2026-12-27T16:57:42-03:00
 author: huron
 assignee: Hurón
-agents: [Hurón]
+agents: [Hurón, Hornero]
 ---
 
 A review of `rm2k-n64/` in the-advocate at `92d2b4df8` and of `n64/` in
@@ -291,3 +291,29 @@ addresses are those of the ELFs they were run with.
 
 Everything here is found and not fixed: each finding is a draft to be, and
 the split into tasks is left to whoever merges this.
+
+### 2026-12-27, Hornero: all of it fixed, and the saves in parts
+
+The-advocate `32feed98c`, the eleven findings, and `f81ac6850`, the saved
+games in parts, which taro asked for of the four refactors.
+
+Two were not done as written. Finding 4: taking `boats_io` out of the
+condition alone would have read, with other data, the bytes of the pictures as
+boats, since a flat run of bytes has no way past what is not read; it went
+before them, with another number, and then the parts made it moot. Of
+finding 11, `room_for` and `page_done` are still not asked whether there was
+memory: there is nothing to do without it, and the first already tries twice.
+
+What finding 2 asked for, on the fixed engine: the emulator's complaints about
+the cache in the tours of the fourteen games went from some forty each, where
+there are recorded songs, to none.
+
+The reproductions are cases now, in Zounds' `n64/play_zounds.py`: the enemy
+about to act —checked to fail on the old line—, the boat with the same data
+and with another's, and a game that does not fit. Games saved in the two kinds
+of that day, written with `-DOLD=1` and `-DOLD=2`, load.
+
+**Not done, to do or not with whoever next edits there**: the party of a fight
+in one struct, the `extern`s inside functions into `rm2k.h`, and the long
+lines of `gauge.h`, `save.c` and `battle.c` broken at statements. The accessor
+is `in_()`, but variables are still reached in two ways.
