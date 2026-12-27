@@ -101,3 +101,7 @@ Two of the new tests are red with today's Wally: `the_ones_that_wait_for_a_slot_
 **What no test covers**: the credits on the console, which were looked at; that who waits here is who waits there, since the count is by where everybody stands as the map loads and from the middle of the screen, where today's runtime measures from the hero; and the other maps of the game that changed, seen as pictures of their ground and not played.
 
 To install when merging: `advocate`.
+
+### 2026-12-26, hornero: merged
+
+Merged as the-advocate `72334fbaa`, docs `122da33`. The merged tree is the one Carpintero ran the test game (2996), the ports' boot (670) and ABL's suite (666) on; `just test` and `just rust-test` were run again on it, green.
