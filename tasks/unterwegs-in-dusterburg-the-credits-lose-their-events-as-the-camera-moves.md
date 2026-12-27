@@ -3,8 +3,8 @@ name: "Unterwegs in Düsterburg: the credits lose their events as the camera mov
 description: "Maps 17 and 37 are built out of events, a whole house among them, up to some fifty on a screen for 22 and 7 slots: pieces of trees and of the house are missing at any moment, and come and go as the camera pans"
 type: bug
 game: unterwegs-in-dusterburg
-status: doing
-status-changed: 2026-12-26T16:26:05-03:00
+status: coded
+status-changed: 2026-12-26T21:11:16-03:00
 created: 2026-12-26T16:26:05-03:00
 author: taro
 assignee: carpintero
@@ -75,7 +75,7 @@ In the-advocate, branch `carpintero-credits`. A map with a cache of slots, where
 The share is of all the events' pixels, by how far each is from its colour, over every place of the camera. Seen on the console: the hut, the villagers and the bats are there at the end of 17, and the bare trees of 37 whole, with their flames. **What got worse**: a white stone of 17 is brown, in another palette than before.
 
 * **A hand edit of the two maps is not better.** The house into the ChipSet would take the same tiles of the same ground, which is what 17 has none of, and 37 needed none.
-* **The other ports**: eleven of the thirteen come out byte for byte equal. In Vampires Dawn one map changes, 201: ten statues painted, 2% not shown to 1%. Its 57, the execution, is asked and stays as it was: painting would cost as much as it gives.
+* **The other ports**: twelve of the thirteen come out byte for byte equal. In Vampires Dawn one map changes, 201: ten statues painted, 2% not shown to 1%. Its 57, the execution, is asked and stays as it was: painting would cost as much as it gives.
 * Captures: `/shared/captures/2026-12-26-the-credits-events/`.
 * Left: the ChipSet's treetops on the lines of the text, [`unterwegs-in-dusterburg-the-credits-trees-are-cut-on-the-lines-of-the-text`](unterwegs-in-dusterburg-the-credits-trees-are-cut-on-the-lines-of-the-text.md), taro's to decide.
 
@@ -83,7 +83,7 @@ It merges with Mulita's `mulita-rows` without a conflict, and compiles.
 
 ### 2026-12-26, Carpintero: the rest of the game
 
-Of the 34 maps of Unterwegs in Düsterburg asked, besides 17 and 37:
+Of the maps of Unterwegs in Düsterburg asked, besides 17 and 37:
 
 * **The panorama in fewer tiles**: 28 and 42, from 58% and 41% not shown to none; 202, 59% to 41%; 213, 33% to 6%; 215, 29% to none.
 * **More painted**: 8, 110, 181, 199, 207, 214, 230, 325, 348 and 363. Pictures and banners on the castle's walls, the piano, the trees of a town by night, trees of the winter forest. The ground looked the same in all of them. 207 shows no more than before, 39%, but fewer in another's palette.
@@ -91,3 +91,13 @@ Of the 34 maps of Unterwegs in Düsterburg asked, besides 17 and 37:
 * 7 and 99 change a little for the other fix, what sticks up going under the ChipSet's tiles.
 
 Tried and taken back: a panorama's layout chosen for what goes above the hero too, [`a-map-with-much-above-the-hero-gives-up-its-panorama-though-a-layout-holds-both`](a-map-with-much-above-the-hero-gives-up-its-panorama-though-a-layout-holds-both.md).
+
+### 2026-12-26, Carpintero: verified, on the final tree
+
+The-advocate `8eef572f5`, with `main` at `10c9d955b` in it. Green: the test game, 2996 cases in both cores; the ports' boot, 670; A Blurred Line's suite, 666; `just test`, `just lint`, and Wally's tests. No golden changes. Unterwegs in Düsterburg builds whole and links: no free bank, as before, and bank 1 with 580 bytes. In the whole cartridge 17 ends at 4% not shown.
+
+Two of the new tests are red with today's Wally: `the_ones_that_wait_for_a_slot_are_painted_as_those_nobody_draws` and `a_panorama_leaves_its_tiles_to_the_sprites_if_events_wait`.
+
+**What no test covers**: the credits on the console, which were looked at; that who waits here is who waits there, since the count is by where everybody stands as the map loads and from the middle of the screen, where today's runtime measures from the hero; and the other maps of the game that changed, seen as pictures of their ground and not played.
+
+To install when merging: `advocate`.
