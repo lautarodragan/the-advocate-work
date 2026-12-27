@@ -3,11 +3,11 @@ name: "Unterwegs in Düsterburg: the credits lose their events as the camera mov
 description: "Maps 17 and 37 are built out of events, a whole house among them, up to some fifty on a screen for 22 and 7 slots: pieces of trees and of the house are missing at any moment, and come and go as the camera pans"
 type: bug
 game: unterwegs-in-dusterburg
-status: coded
-status-changed: 2026-12-26T21:11:16-03:00
+status: testing
+status-changed: 2026-12-26T21:24:45-03:00
 created: 2026-12-26T16:26:05-03:00
 author: taro
-assignee: carpintero
+assignee: taro
 agents: [Carpintero]
 ---
 
@@ -105,3 +105,7 @@ To install when merging: `advocate`.
 ### 2026-12-26, hornero: merged
 
 Merged as the-advocate `72334fbaa`, docs `122da33`. The merged tree is the one Carpintero ran the test game (2996), the ports' boot (670) and ABL's suite (666) on; `just test` and `just rust-test` were run again on it, green.
+
+### 2026-12-26, hornero: delivered
+
+In the builds to play: the-advocate 72334fbaa, ports 6cdaca1c (carpintero-dusterburg).
