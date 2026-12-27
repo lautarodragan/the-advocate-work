@@ -249,11 +249,14 @@ to "which colour was lost" (taro's).
 
 `rm2k-n64/` in `the-advocate`, since 2026-12-27 (taro's; the book's "A second
 console has its own engine"): it shares `rm2k/` and the ports' `data/` with the
-SNES, and no runtime. Its README says how it is built and tested; what is
-ABL's of it is `abl/n64/` in the ports. Here libdragon, its toolchain and
-ares-64 are in `~/scratch/hornero/n64/`, and `env-abl.sh` there sets what the
-scripts ask for. The ROMs for taro go to `/shared/n64/abl/`, by the date and
-time of the build, **and none is deleted** (taro's, 2026-12-26).
+SNES, and no runtime. Its README says how it is built and tested. A game of the
+ports is on it when it has an `n64.toml`; `n64/` at the root of the ports
+builds and delivers any of them —`n64/build.sh <game> pack`, `n64/deliver.sh
+<game> "<what is new>"`—, and `<game>/n64/` is what plays it. Here libdragon,
+its toolchain and ares-64 are in `~/scratch/hornero/n64/`, and `env-abl.sh`
+there sets what the scripts ask for; each game has its own `N64_OUT`. The ROMs
+for taro go to `/shared/n64/<game>/`, by the date and time of the build, **and
+none is deleted** (taro's, 2026-12-26).
 
 ## An opcode's number is chosen in the declaration
 
