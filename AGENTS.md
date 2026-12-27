@@ -245,6 +245,16 @@ seen. Giving Voodoo back any decision of that kind —it once had a
 `--merge`— undoes the design, however convenient: there is a single answer
 to "which colour was lost" (taro's).
 
+### The Nintendo 64 has its own engine, in the same repo
+
+`rm2k-n64/` in `the-advocate`, since 2026-12-27 (taro's; the book's "A second
+console has its own engine"): it shares `rm2k/` and the ports' `data/` with the
+SNES, and no runtime. Its README says how it is built and tested; what is
+ABL's of it is `abl/n64/` in the ports. Here libdragon, its toolchain and
+ares-64 are in `~/scratch/hornero/n64/`, and `env-abl.sh` there sets what the
+scripts ask for. The ROMs for taro go to `/shared/n64/abl/`, by the date and
+time of the build, **and none is deleted** (taro's, 2026-12-26).
+
 ## An opcode's number is chosen in the declaration
 
 In `rm2k-snes/bytecode/` and nowhere else. There are two declarations,
