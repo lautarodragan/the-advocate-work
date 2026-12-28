@@ -29,3 +29,7 @@ START on the title.
 ## Comments
 
 ## Log
+
+### 2026-12-28, Hornero: done and delivered
+
+the-advocate d52bb380b and d25d95832, the ports 3ea66ee8. Delivered to /shared/n64/<game>/ as 2026-12-28-1537, with -4mb and -release beside it. tests/release.sh and tests/save.sh pass on the fourteen, and the suites of the ports. The save test had been passing without saving, in Ib at least: mended.
