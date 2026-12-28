@@ -50,6 +50,25 @@ to play, and on which map; `wait`, the longest it was not looked after; and
 * It stays: it is something else, and the emulator's sound and the console's
   have to be put side by side.
 
+## The sound does run out, and on the emulator too
+
+Measured on 2026-12-28, by every run of the suites that play a game: they leave
+in `out/sound.txt` when there was no sound left to play and the longest it was not
+looked after, and `n64/sound.py` of the ports tells it.
+
+| what | how long | where |
+|---|--:|---|
+| a picture undone by libdragon in one go; the longest, a panorama that is 6.5 KB in the cartridge | 157 ms | Ib ran out of sound on six maps; Vampires Dawn and A Blurred Line got to 81 ms |
+| the ground of a window, with a division for each pixel, painted twice for each line of a fight | 40 ms, 80 and up to 102 when they come together | A Blurred Line's fights; and a hitch of two frames or more at every box |
+
+It is not the cartridge: those 6.5 KB come off it in a little over a thousandth
+of a second. Files over 48 KB are undone by `src/unpack.c` now, with the sound
+looked after on the way, and a window is painted in 3 ms.
+
+And for taro to tell on the console, a ROM of its own, `-DSOUND_RAM
+-DSOUND_AHEAD=12`: half a second of sound ready, and the instruments and each
+map's noises in the memory. Z shows what takes the memory too, which they asked for.
+
 ## Log
 
 ### 2026-12-27, Hornero: The cuts mended, and the console asked
@@ -61,3 +80,11 @@ Run with the engine before Z's lines, which are all that changed after: Vampires
 With loadings made slow on purpose, `dry` counts them: 32. As they are, none on the emulator.
 
 Waiting for taro: the two numbers, on their console.
+
+### 2026-12-28, Hornero: The sound is not kept waiting
+
+the-advocate `b9e3239f5`, the ports `69f55635`; ROMs `2026-12-28-0108` of the fourteen games, each saving and loading; and before them `2026-12-28-0012-sound-in-ram`, the test for taro.
+
+Run with that engine: A Blurred Line's stretches and its race, Ib 77 of 77, Vampires Dawn 46 of 46, Zounds 13, the cases of the other four, the tours of twelve games with 4 MB. In 191 minutes of game of the first three no sound was missing; the longest wait, 40 ms, on Vampires Dawn's map 16.
+
+Whether that is the noise taro hears, only their console can say.
